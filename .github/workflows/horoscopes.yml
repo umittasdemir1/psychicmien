@@ -1,0 +1,40 @@
+# Daily just after 00:00 UTC: write the day's horoscopes in every site language and commit them (triggers a rebuild).
+name: Daily horoscopes
+on:
+  schedule:
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date (YYYY-MM-DD), empty for today (UTC)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run gen:horoscopes -- ${{ inputs.date && format('--date={0}', inputs.date) || '' }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
+      - name: Commit changes
+        run: |
+          git add src/data/horoscopes
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: daily horoscopes"
+          git pull --rebase
+          git push

@@ -1,0 +1,24 @@
+---
+// Root URL: sends the visitor to their browser's language when we have it, otherwise to English. On the host this is
+// normally answered earlier by a language redirect (netlify.toml); this page is the fallback.
+import { DEFAULT_LOCALE, LOCALES } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+const fallback = localeUrl(DEFAULT_LOCALE);
+const targets = Object.fromEntries(LOCALES.map((l) => [l, localeUrl(l)]));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(fallback, Astro.site)} />
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+    <script is:inline define:vars={{ targets, fallback }}>
+      const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+      const hit = prefs.map((p) => p.slice(0, 2).toLowerCase()).find((p) => p in targets);
+      location.replace(hit ? targets[hit] : fallback);
+    </script>
+  </head>
+  <body><a href={fallback}>Continue</a></body>
+</html>

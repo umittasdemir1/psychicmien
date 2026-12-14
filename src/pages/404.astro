@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { DEFAULT_LOCALE } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+
+const t = useT(DEFAULT_LOCALE);
+---
+
+<Base lang={DEFAULT_LOCALE} title={t("notFound.title")} description={t("notFound.title")} path="">
+  <section class="container">
+    <h1>{t("notFound.title")}</h1>
+    <p><a href={localeUrl(DEFAULT_LOCALE)}>{t("notFound.back")}</a></p>
+  </section>
+</Base>

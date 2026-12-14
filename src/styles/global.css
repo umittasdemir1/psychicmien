@@ -1,0 +1,166 @@
+/*
+ * Base styles only: the visual design comes later. Layout uses logical properties (inline/block, start/end) so the
+ * Arabic pages mirror correctly under dir="rtl" without separate rules.
+ */
+:root {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --text: #1f1b24;
+  --text-muted: #5f5868;
+  --border: #e6e0d8;
+  --accent: #3b2a6b;
+  --accent-contrast: #ffffff;
+  --radius: 12px;
+  --space: 1rem;
+  --max: 1120px;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+.container {
+  inline-size: min(100% - 2 * var(--space), var(--max));
+  margin-inline: auto;
+}
+
+.site-header {
+  border-block-end: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding-block: 0.75rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.header-row nav {
+  display: flex;
+  gap: var(--space);
+  margin-inline-start: auto;
+}
+
+.header-row nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.header-row nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lang-switch {
+  position: relative;
+}
+
+.lang-switch summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.lang-switch ul {
+  position: absolute;
+  inset-inline-end: 0;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  z-index: 10;
+}
+
+.lang-switch li a {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+}
+
+main {
+  padding-block: 2rem 4rem;
+}
+
+.site-footer {
+  border-block-start: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  padding-block: 2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+  text-decoration: none;
+  color: inherit;
+}
+
+.card img {
+  border-radius: calc(var(--radius) - 4px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  inline-size: 100%;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  padding: 0;
+  list-style: none;
+}

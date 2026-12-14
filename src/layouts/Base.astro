@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+import { SITE, ETSY_ATTRIBUTION } from "../config/site";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** The page's path without the locale prefix ("" for home), used for hreflang links and the language switcher. */
+  path: string;
+}
+
+const { lang, title, description, path } = Astro.props;
+const t = useT(lang);
+const meta = LOCALE_META[lang];
+const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(localeUrl(lang, path), Astro.site);
+const nav = [
+  { href: localeUrl(lang), label: t("nav.home") },
+  { href: localeUrl(lang, "readings"), label: t("nav.readings") },
+  { href: localeUrl(lang, "horoscope"), label: t("nav.horoscope") },
+];
+---
+
+<!doctype html>
+<html lang={meta.tag} dir={meta.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href={localeUrl(lang)}>{SITE.name}</a>
+        <nav aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.replace(/\/$/, "") === n.href.replace(/\/$/, "") ? "page" : undefined}>{n.label}</a>)}
+        </nav>
+        <details class="lang-switch">
+          <summary aria-label={t("nav.language")}>{meta.name}</summary>
+          <ul>
+            {LOCALES.map((l) => (
+              <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_META[l].name}</a></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>{t("footer.entertainment")}</p>
+        <p>{t("footer.affiliate")}</p>
+        <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
+        <p>© {new Date().getFullYear()} {SITE.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>

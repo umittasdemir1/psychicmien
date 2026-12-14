@@ -1,27 +1,56 @@
+# Netlify is the temporary host. Everything here has a Cloudflare equivalent; the site itself is plain static files in dist/.
 [build]
   command = "npm run build"
-  publish = ".next"
+  publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+# Root URL → the visitor's browser language (force: dist/index.html exists and would otherwise win).
+# dist/index.html does the same in the browser when these rules are not available (e.g. on Cloudflare).
+[[redirects]]
+  from = "/"
+  to = "/es/"
+  status = 302
+  force = true
+  conditions = { Language = ["es"] }
+
+[[redirects]]
+  from = "/"
+  to = "/tr/"
+  status = 302
+  force = true
+  conditions = { Language = ["tr"] }
+
+[[redirects]]
+  from = "/"
+  to = "/ar/"
+  status = 302
+  force = true
+  conditions = { Language = ["ar"] }
+
+[[redirects]]
+  from = "/"
+  to = "/ru/"
+  status = 302
+  force = true
+  conditions = { Language = ["ru"] }
+
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 302
+  force = true
 
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
 
 [[headers]]
-  for = "/admin/*"
+  for = "/_astro/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
-
-[[redirects]]
-  from = "/admin/login"
-  to = "/auth/login"
-  status = 301
+    Cache-Control = "public, max-age=31536000, immutable"

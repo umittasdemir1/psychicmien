@@ -1,0 +1,20 @@
+---
+import { etsyLink, formatPrice, type Listing } from "../lib/etsy";
+import { LOCALE_META, type Locale } from "../i18n/locales";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  listing: Listing;
+  lang: Locale;
+}
+const { listing, lang } = Astro.props;
+const t = useT(lang);
+const img = listing.images[0];
+---
+
+<a class="card" href={etsyLink(listing)} rel="noopener" target="_blank">
+  {img && <img src={img.small} alt="" width="570" height="570" loading="lazy" decoding="async" />}
+  <strong lang="en" dir="auto">{listing.title}</strong>
+  <span>{formatPrice(listing.price, LOCALE_META[lang].tag)}</span>
+  <span class="button">{t("cta.getThisReading")}</span>
+</a>

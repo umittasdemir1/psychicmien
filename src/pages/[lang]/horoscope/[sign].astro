@@ -1,0 +1,40 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ListingCard from "../../../components/ListingCard.astro";
+import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { useT } from "../../../i18n/ui";
+import { readingForSign } from "../../../lib/etsy";
+import { daily, horoscopeFor } from "../../../lib/horoscopes";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../lib/zodiac";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => SIGN_SLUGS.map((sign) => ({ params: { lang, sign } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const sign = Astro.params.sign as SignSlug;
+const t = useT(lang);
+const tag = LOCALE_META[lang].tag;
+const name = SIGN_NAMES[lang][sign];
+const text = horoscopeFor(lang, sign);
+const reading = readingForSign(SIGN_NAMES.en[sign]);
+const dateLabel = daily.date
+  ? new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${daily.date}T00:00:00Z`))
+  : null;
+---
+
+<Base lang={lang} title={`${name} · ${t("horoscope.today")}`} description={`${name} ${signDateRange(sign, tag)} · ${t("horoscope.today")}`} path={`horoscope/${sign}`}>
+  <article class="container">
+    <img src={signIcon(sign)} alt="" width="96" height="96" />
+    <h1>{name}</h1>
+    <p class="muted">{signDateRange(sign, tag)}</p>
+    <h2>{t("horoscope.today")}{dateLabel && <span class="muted"> · {dateLabel}</span>}</h2>
+    <p>{text ?? t("horoscope.pending")}</p>
+    {reading && (
+      <aside>
+        <p><strong>{t("horoscope.signReading", { sign: name })}</strong></p>
+        <div class="grid"><ListingCard listing={reading} lang={lang} /></div>
+      </aside>
+    )}
+  </article>
+</Base>

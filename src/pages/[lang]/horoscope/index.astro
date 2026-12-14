@@ -1,0 +1,28 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon } from "../../../lib/zodiac";
+
+export const getStaticPaths = localePaths;
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+---
+
+<Base lang={lang} title={t("horoscope.title")} description={t("horoscope.subtitle")} path="horoscope">
+  <section class="container">
+    <h1>{t("horoscope.title")}</h1>
+    <p class="muted">{t("horoscope.subtitle")}</p>
+    <div class="grid">
+      {SIGN_SLUGS.map((s) => (
+        <a class="card" href={localeUrl(lang, `horoscope/${s}`)}>
+          <img src={signIcon(s)} alt="" width="64" height="64" />
+          <strong>{SIGN_NAMES[lang][s]}</strong>
+          <span class="muted">{signDateRange(s, LOCALE_META[lang].tag)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
