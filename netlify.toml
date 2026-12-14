@@ -5,6 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The Next.js runtime is still installed on this site from the old app (Netlify UI). This tells it to stand down.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # Root URL → the visitor's browser language (force: dist/index.html exists and would otherwise win).
 # dist/index.html does the same in the browser when these rules are not available (e.g. on Cloudflare).

@@ -12,7 +12,7 @@ export default defineConfig({
   i18n: {
     locales: [...LOCALES],
     defaultLocale: DEFAULT_LOCALE,
-    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: true },
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
   integrations: [
     sitemap({
