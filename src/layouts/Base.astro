@@ -98,6 +98,16 @@ const isCurrent = (href: string) => {
   </head>
   <body>
     <a class="skip-link" href="#main">{t("a11y.skip")}</a>
+    {ANNOUNCEMENT.enabled && (
+      <aside class="announcement" aria-label={t("announcement.label")}>
+        <div class="container-wide">
+          <p>
+            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text")}</a> : t("announcement.text")}
+          </p>
+        </div>
+      </aside>
+    )}
+
     <header class="site-header">
       <div class="container-wide header-row">
         <nav class="header-pages" aria-label={t("nav.main")}>
@@ -235,16 +245,6 @@ const isCurrent = (href: string) => {
         </details>
       </div>
     </header>
-    {ANNOUNCEMENT.enabled && (
-      <aside class="announcement" aria-label={t("announcement.label")}>
-        <div class="container-wide">
-          <p>
-            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text")}</a> : t("announcement.text")}
-          </p>
-        </div>
-      </aside>
-    )}
-
     <main id="main">
       <slot />
     </main>

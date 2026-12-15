@@ -23,7 +23,7 @@
   --btn: #722f37;
   --btn-hover: #5a232a;
   --clay: #c92519;
-  /* The brand gradient: red → mid → wine. Used by every button, the announcement bar and the reviews section. */
+  /* The brand gradient: red → mid → wine. Used by every button, the announcement bar, the reviews section and the footer. */
   --btn-gradient: linear-gradient(135deg, #c92519 0%, #9a2a33 50%, #722f37 100%);
   --btn-gradient-hover: linear-gradient(135deg, #a81d12 0%, #7e2229 50%, #5a232a 100%);
   --brand-gradient: var(--btn-gradient);
@@ -300,11 +300,11 @@ b {
 
 /* ---------- Announcement bar ---------- */
 
-/* The announcement bar sits under the header; once the header scrolls away, the bar stays at the top of the screen. */
+/* The announcement bar stays at the top while scrolling; the header scrolls away under it. */
 .announcement {
   position: sticky;
   inset-block-start: 0;
-  z-index: 30; /* below the header, so the open menu panel drops over the bar */
+  z-index: 50; /* above the header, which scrolls away under it */
   background: var(--brand-gradient);
   color: var(--night-ink);
   font-size: 0.9rem;
@@ -328,7 +328,7 @@ b {
    its bottom. */
 .site-header {
   position: relative;
-  z-index: 40; /* keeps the menus above the page and the announcement bar */
+  z-index: 40; /* keeps the menus above the page, below the sticky announcement bar */
   background: var(--bg);
 }
 
@@ -1300,7 +1300,7 @@ summary.icon-btn::-webkit-details-marker {
   color: var(--muted);
 }
 
-/* ---------- Night sections (reviews, final CTA) ---------- */
+/* ---------- Night sections (reviews, upsell) ---------- */
 
 .on-night {
   background:
@@ -1775,21 +1775,13 @@ summary.icon-btn::-webkit-details-marker {
 
 /* ---------- Final CTA ---------- */
 
-.final-cta {
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
-  border-radius: var(--radius-l);
-  text-align: center;
-}
-
 /* ---------- Footer ---------- */
 
+/* The same ground and text colour as the reviews section. */
 .site-footer {
   padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
-  background: var(--night);
-  color: var(--night-muted);
+  background: var(--brand-gradient);
+  color: var(--night-ink);
   font-size: 0.925rem;
 }
 
