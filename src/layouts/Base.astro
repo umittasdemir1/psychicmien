@@ -102,6 +102,15 @@ const isCurrent = (href: string) => {
               {readingTypes.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
             </ul>
             <a class="mobile-panel-link" href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
+            <p class="mobile-panel-title mobile-panel-lang">
+              <Languages size={16} stroke-width={1.5} aria-hidden="true" />
+              {t("nav.language")}
+            </p>
+            <ul class="mobile-langs">
+              {LOCALES.map((l) => (
+                <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_META[l].name}</a></li>
+              ))}
+            </ul>
           </nav>
         </details>
         <details class="search dropdown">
@@ -137,7 +146,7 @@ const isCurrent = (href: string) => {
         <details class="lang-switch dropdown">
           <summary aria-label={t("nav.language")}>
             <Languages size={18} aria-hidden="true" />
-            <span class="lang-name">{meta.name}</span>
+            {meta.name}
           </summary>
           <ul>
             {LOCALES.map((l) => (
