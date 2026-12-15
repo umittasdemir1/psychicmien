@@ -566,7 +566,7 @@ const isCurrent = (href: string) => {
         const norm = (v) => v.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
         let items = [], active = -1;
         const groupHead = (g) => el("li", { class: "nr-group", role: "presentation" },
-          el("span", { class: "hashtag nr-group-pill" }, el("span", { class: "nr-group-text" }, results.dataset[g])));
+          el("span", { class: "nr-group-text" }, results.dataset[g]));
         const openItem = (id) => { recentPut(id); searchBox.open = false; window.open(data[id].url, "_blank", "noopener"); };
         const mark = () => {
           results.querySelectorAll(".nr-item").forEach((li, i) => li.classList.toggle("on", i === active));
