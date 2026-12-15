@@ -2,6 +2,10 @@ import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
 
+// The dev server is slow to serve fonts (many unbundled files, often through a tunnel), so "optional" would leave it
+// on the fallback font; use "swap" there so what you see locally matches the live site.
+const fontDisplay = process.argv.includes("dev") ? "swap" : "optional";
+
 // The site is fully static: every page is built ahead of time and served from Cloudflare as static assets.
 // Data that changes (Etsy listings, horoscopes) is written to src/data/ by the GitHub Actions jobs, which commit it
 // and then deploy (.github/workflows/deploy.yml). Nothing here depends on the host.
@@ -22,7 +26,7 @@ export default defineConfig({
       options: { experimental: { variableAxis: { FLAR: [["0", "100"]] } } },
       // "optional": no swap after the page is drawn, so no flicker. The files are preloaded and small, so they are
       // almost always ready in time; if one is late, that one page view keeps the fallback and the next uses it.
-      display: "optional",
+      display: fontDisplay,
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
@@ -33,12 +37,14 @@ export default defineConfig({
       weights: ["400 700"],
       styles: ["normal"],
       subsets: ["arabic"],
-      display: "optional",
+      display: fontDisplay,
       fallbacks: [],
       optimizedFallbacks: false,
     },
   ],
   trailingSlash: "ignore",
+  // Dev server only: allow the GitHub Codespaces forwarded address.
+  server: { allowedHosts: [".app.github.dev"] },
   i18n: {
     locales: [...LOCALES],
     defaultLocale: DEFAULT_LOCALE,

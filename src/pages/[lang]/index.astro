@@ -38,7 +38,6 @@ const faqLd = {
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><StarMark size={14} /> {t("home.eyebrow", { name: SITE.etsyShopName })}</span>
         <h1>{t("home.title")}</h1>
         <p class="lead">{t("home.subtitle")}</p>
         <div class="hero-actions">
@@ -63,13 +62,6 @@ const faqLd = {
         <div class="tarot tarot-1"><Image src={fool} alt="" width={320} loading="eager" fetchpriority="high" /></div>
         <div class="tarot tarot-back"><StarMark size={64} /></div>
         <div class="tarot tarot-2"><Image src={magician} alt="" width={320} loading="eager" /></div>
-        {avg && (
-          <div class="rating-badge">
-            <Stars rating={shop.reviewAverage ?? 5} label="" />
-            <strong>{avg}</strong>
-            <span>{shop.reviewCount !== null && `${num.format(shop.reviewCount)} ${t("stat.reviews")}`}</span>
-          </div>
-        )}
       </div>
     </div>
   </section>
