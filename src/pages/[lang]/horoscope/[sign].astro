@@ -2,7 +2,6 @@
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import SignGrid from "../../../components/SignGrid.astro";
-import StarMark from "../../../components/StarMark.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -60,10 +59,10 @@ const description = text ? `${name} (${range}): ${text.slice(0, 140).replace(/\s
       <div class="container">
         <div class="upsell on-night">
           <div class="upsell-copy">
-            <span class="eyebrow"><StarMark size={14} /> {name}</span>
+            <span class="eyebrow">{name}</span>
             <h2>{t("horoscope.signReading", { sign: name })}</h2>
             <p class="lead">{t("horoscope.signReadingText")}</p>
-            <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")} <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
           </div>
           <ListingCard listing={reading} lang={lang} />
         </div>

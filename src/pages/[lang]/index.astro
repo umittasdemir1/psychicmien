@@ -1,11 +1,10 @@
 ---
+import Plus from "@lucide/astro/icons/plus";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import ListingCard from "../../components/ListingCard.astro";
 import ReviewList from "../../components/ReviewList.astro";
 import SignGrid from "../../components/SignGrid.astro";
-import Stars from "../../components/Stars.astro";
-import StarMark from "../../components/StarMark.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
@@ -18,9 +17,14 @@ export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
-const num = new Intl.NumberFormat(LOCALE_META[lang].tag);
-const avg = shop.reviewAverage !== null ? new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 2 }).format(shop.reviewAverage) : null;
-const featured = featuredListings(6);
+// Hero numbers, short and rounded: rating to one decimal (4.8/5), readings in thousands (2.7K).
+const rating = shop.reviewAverage !== null
+  ? new Intl.NumberFormat(LOCALE_META[lang].tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shop.reviewAverage)
+  : null;
+const readingsShort = shop.salesCount !== null
+  ? `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(shop.salesCount / 100) / 10)}K`
+  : null;
+const featured = featuredListings(4);
 const picked = featuredReviews(6);
 const photo = shopPhoto(500);
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
@@ -41,26 +45,28 @@ const faqLd = {
         <h1>{t("home.title")}</h1>
         <p class="lead">{t("home.subtitle")}</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
           <a class="btn btn-ghost btn-lg" href={localeUrl(lang, "horoscope")}>{t("cta.readHoroscope")}</a>
         </div>
         <ul class="stats">
-          {avg && (
+          {rating && (
             <li>
-              <strong>{avg}</strong>
-              <Stars rating={shop.reviewAverage ?? 5} label={t("a11y.rating", { n: avg })} />
+              <strong>{rating}/5</strong>
               <span>{t("stat.rating")}</span>
             </li>
           )}
-          {shop.reviewCount !== null && <li><strong>{num.format(shop.reviewCount)}</strong><span>{t("stat.reviews")}</span></li>}
-          {shop.salesCount !== null && <li><strong>{num.format(shop.salesCount)}+</strong><span>{t("stat.sales")}</span></li>}
-          <li><strong>{t("stat.fastValue")}</strong><span>{t("stat.fast")}</span></li>
+          {readingsShort && (
+            <li>
+              <strong>{readingsShort}</strong>
+              <span>{t("stat.readings")}</span>
+            </li>
+          )}
         </ul>
       </div>
 
       <div class="hero-art" aria-hidden="true">
         <div class="tarot tarot-1"><Image src={fool} alt="" width={320} loading="eager" fetchpriority="high" /></div>
-        <div class="tarot tarot-back"><StarMark size={64} /></div>
+        <div class="tarot tarot-back"></div>
         <div class="tarot tarot-2"><Image src={magician} alt="" width={320} loading="eager" /></div>
       </div>
     </div>
@@ -85,30 +91,32 @@ const faqLd = {
   <section class="section" style="padding-block-start: 0">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Etsy · {SITE.etsyShopName}</span>
         <h2>{t("home.featured")}</h2>
         <p class="lead">{t("home.featuredText")}</p>
       </div>
-      <div class="grid">
+      <div class="grid grid-4">
         {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
       </div>
       <div class="center-row">
-        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
       </div>
     </div>
   </section>
 
   {picked.length > 0 && (
-    <section class="section on-night">
+    <section class="section on-night reviews-section">
       <div class="container">
         <div class="section-head center">
-          <span class="eyebrow"><StarMark size={14} /> {avg && shop.reviewCount !== null && t("reviews.summary", { avg, n: num.format(shop.reviewCount) })}</span>
           <h2>{t("reviews.title")}</h2>
           {lang !== "en" && <p class="muted">{t("reviews.original")}</p>}
         </div>
+      </div>
+      <div class="container-wide">
         <ReviewList reviews={picked} lang={lang} />
+      </div>
+      <div class="container">
         <div class="review-summary">
-          <a class="btn btn-ghost" href={shopReviewsUrl()} rel="noopener" target="_blank">{t("reviews.all")} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href={shopReviewsUrl()} rel="noopener" target="_blank">{t("reviews.all")}</a>
         </div>
       </div>
     </section>
@@ -128,7 +136,7 @@ const faqLd = {
         <ul class="facts">
           {([1, 2, 3, 4] as const).map((i) => <li>{t(`about.f${i}` as UiKey)}</li>)}
         </ul>
-        <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("cta.getReading")} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
       </div>
     </div>
   </section>
@@ -152,7 +160,7 @@ const faqLd = {
       <div class="faq">
         {faqs.map((f) => (
           <details>
-            <summary>{f.q}</summary>
+            <summary>{f.q}<Plus size={18} class="faq-icon" aria-hidden="true" /></summary>
             <p>{f.a}</p>
           </details>
         ))}
@@ -163,10 +171,9 @@ const faqLd = {
   <section class="section" style="padding-block-start: 0">
     <div class="container">
       <div class="final-cta on-night">
-        <StarMark size={36} />
         <h2>{t("final.title")}</h2>
         <p class="lead">{t("final.text")}</p>
-        <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
       </div>
     </div>
   </section>

@@ -1,10 +1,13 @@
 ---
+import Languages from "@lucide/astro/icons/languages";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
-import { useT } from "../i18n/ui";
-import { SITE, ETSY_ATTRIBUTION } from "../config/site";
+import { useT, type UiKey } from "../i18n/ui";
+import { readingCategories } from "../lib/etsy";
+import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
 
 interface Props {
   lang: Locale;
@@ -22,10 +25,18 @@ const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(localeUrl(lang, path), Astro.site);
 const here = Astro.url.pathname.replace(/\/$/, "");
+// Header tabs: the logo already links home, so no "Home" tab. "Readings" opens a menu of reading types, each one the
+// readings page with that filter on (?c=love). The footer keeps the full list.
+const readingsHref = localeUrl(lang, "readings");
+const horoscopeHref = localeUrl(lang, "horoscope");
+const readingTypes = [
+  { href: readingsHref, label: t("filter.all") },
+  ...readingCategories.map((c) => ({ href: `${readingsHref}?c=${c}`, label: t(`filter.${c}` as UiKey) })),
+];
 const nav = [
   { href: localeUrl(lang), label: t("nav.home") },
-  { href: localeUrl(lang, "readings"), label: t("nav.readings") },
-  { href: localeUrl(lang, "horoscope"), label: t("nav.horoscope") },
+  { href: readingsHref, label: t("nav.readings") },
+  { href: horoscopeHref, label: t("nav.horoscope") },
 ];
 // Preload the basic Latin file on every page (most letters, digits, the brand) plus the language's own letters.
 const fontPreload = [
@@ -46,7 +57,7 @@ const isCurrent = (href: string) => {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbf6ee" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
@@ -65,18 +76,35 @@ const isCurrent = (href: string) => {
   </head>
   <body>
     <a class="skip-link" href="#main">{t("a11y.skip")}</a>
+    {ANNOUNCEMENT.enabled && (
+      <aside class="announcement" aria-label={t("announcement.label")}>
+        <div class="container-wide">
+          <p>
+            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text")}</a> : t("announcement.text")}
+          </p>
+        </div>
+      </aside>
+    )}
     <header class="site-header">
-      <div class="container header-row">
+      <div class="container-wide header-row">
         <a class="brand" href={localeUrl(lang)}>
-          <img src="/images/logo-light.svg" alt={SITE.name} width="144" height="36" />
+          <img src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
         </a>
         <nav class="main-nav" aria-label={t("nav.main")}>
-          {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
+          <details class="nav-menu dropdown">
+            <summary aria-current={isCurrent(readingsHref) ? "page" : undefined}>
+              {t("nav.readings")}
+              <ChevronDown size={16} stroke-width={1.5} class="chevron" aria-hidden="true" />
+            </summary>
+            <ul>
+              {readingTypes.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+            </ul>
+          </details>
+          <a href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
         </nav>
-        <a class="btn btn-primary header-cta" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
-        <details class="lang-switch">
+        <details class="lang-switch dropdown">
           <summary aria-label={t("nav.language")}>
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" /></svg>
+            <Languages size={18} aria-hidden="true" />
             {meta.name}
           </summary>
           <ul>
@@ -93,11 +121,11 @@ const isCurrent = (href: string) => {
     </main>
 
     <footer class="site-footer">
-      <div class="container">
+      <div class="container-wide">
         <div class="footer-grid">
           <div>
             <a class="brand" href={localeUrl(lang)}>
-              <img src="/images/logo-dark.svg" alt={SITE.name} width="160" height="40" loading="lazy" />
+              <img src="/images/logo-dark.svg" alt={SITE.name} width="208" height="52" loading="lazy" />
             </a>
             <p>{t("footer.tagline")}</p>
           </div>
@@ -125,12 +153,15 @@ const isCurrent = (href: string) => {
     </footer>
 
     <script is:inline>
-      // Close the language menu when clicking elsewhere or pressing Escape.
+      // Header menus (reading types, language): one open at a time; close on outside click or Escape.
       (() => {
-        const d = document.querySelector(".lang-switch");
-        if (!d) return;
-        document.addEventListener("click", (e) => { if (d.open && !d.contains(e.target)) d.open = false; });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+        const menus = [...document.querySelectorAll("details.dropdown")];
+        menus.forEach((d) => d.addEventListener("toggle", () => { if (d.open) menus.forEach((o) => { if (o !== d) o.open = false; }); }));
+        document.addEventListener("click", (e) => menus.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          menus.forEach((d) => { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
+        });
       })();
     </script>
   </body>

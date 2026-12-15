@@ -1,20 +1,16 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
-import Stars from "../../../components/Stars.astro";
-import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
+import { localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
-import { CATEGORIES, categoriesOf, popularListings, shop } from "../../../lib/etsy";
+import { popularListings, readingCategories } from "../../../lib/etsy";
 
 export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
-const tag = LOCALE_META[lang].tag;
-const avg = shop.reviewAverage !== null ? new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(shop.reviewAverage) : null;
-// Only offer filters that match at least one listing.
-const filters = CATEGORIES.filter((c) => popularListings.some((l) => categoriesOf(l).includes(c)));
+const filters = readingCategories;
 ---
 
 <Base lang={lang} title={t("readings.title")} description={t("readings.subtitle")} path="readings">
@@ -23,12 +19,6 @@ const filters = CATEGORIES.filter((c) => popularListings.some((l) => categoriesO
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("readings.title")}</span></nav>
       <h1>{t("readings.title")}</h1>
       <p class="lead">{t("readings.subtitle")}</p>
-      {avg && shop.reviewCount !== null && (
-        <p class="muted" style="display:flex;gap:.5rem;align-items:center">
-          <Stars rating={shop.reviewAverage ?? 5} label={t("a11y.rating", { n: avg })} />
-          {t("reviews.summary", { avg, n: new Intl.NumberFormat(tag).format(shop.reviewCount) })}
-        </p>
-      )}
     </div>
   </section>
 
@@ -58,12 +48,21 @@ const filters = CATEGORIES.filter((c) => popularListings.some((l) => categoriesO
       const cards = document.querySelectorAll("#listings .listing");
       if (!bar) return;
       bar.classList.add("js-ready");
+      const apply = (f) => {
+        const btn = bar.querySelector(`[data-filter="${f}"]`) ? f : "";
+        bar.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === btn)));
+        cards.forEach((c) => { c.hidden = !!btn && !c.dataset.categories.split(" ").includes(btn); });
+        return btn;
+      };
+      // The header's reading-type menu links here with ?c=<type>.
+      apply(new URLSearchParams(location.search).get("c") || "");
       bar.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-filter]");
         if (!btn) return;
-        const f = btn.dataset.filter;
-        bar.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        cards.forEach((c) => { c.hidden = !!f && !c.dataset.categories.split(" ").includes(f); });
+        const f = apply(btn.dataset.filter);
+        const url = new URL(location.href);
+        f ? url.searchParams.set("c", f) : url.searchParams.delete("c");
+        history.replaceState(null, "", url);
       });
     })();
   </script>

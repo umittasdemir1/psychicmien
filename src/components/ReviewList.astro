@@ -1,8 +1,8 @@
 ---
 import Stars from "./Stars.astro";
-import { listingById, shortTitle, type Review } from "../lib/etsy";
-import { LOCALE_META, type Locale } from "../i18n/locales";
-import { useT } from "../i18n/ui";
+import { etsyLink, listingById, mainCategory, shortTitle, type Review } from "../lib/etsy";
+import type { Locale } from "../i18n/locales";
+import { useT, type UiKey } from "../i18n/ui";
 
 interface Props {
   reviews: Review[];
@@ -10,21 +10,26 @@ interface Props {
 }
 const { reviews, lang } = Astro.props;
 const t = useT(lang);
-const month = new Intl.DateTimeFormat(LOCALE_META[lang].tag, { month: "long", year: "numeric", timeZone: "UTC" });
 ---
 
 <ul class="reviews">
   {reviews.map((r) => {
     const listing = listingById(r.listingId);
+    const img = listing?.images[0];
+    const category = listing ? mainCategory(listing) : undefined;
     return (
       <li>
         <figure class="review">
           <Stars rating={r.rating} label={t("a11y.rating", { n: r.rating })} />
           <blockquote lang="en" dir="auto"><p>“{r.text.trim()}”</p></blockquote>
-          <figcaption>
-            {listing && <span lang="en" dir="auto">{shortTitle(listing)}</span>}
-            <time datetime={r.date}>{month.format(new Date(`${r.date}T00:00:00Z`))}</time>
-          </figcaption>
+          {listing && (
+            <figcaption>
+              <a class="review-listing" href={etsyLink(listing)} rel="noopener" target="_blank">
+                {img && <img src={img.small} alt={shortTitle(listing)} width="570" height="570" loading="lazy" decoding="async" />}
+                {category && <span>{t(`type.${category}` as UiKey)}</span>}
+              </a>
+            </figcaption>
+          )}
         </figure>
       </li>
     );

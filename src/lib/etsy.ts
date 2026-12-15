@@ -85,9 +85,6 @@ export function titleDetail(listing: Listing): string | null {
   return rest || null;
 }
 
-/** Listings that offer the one-hour ("Same Hour") delivery option. */
-export const isSameHour = (listing: Listing) => /same hour/i.test(listing.title);
-
 export const CATEGORIES = ["love", "career", "tarot", "psychic", "yesno", "coffee"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -102,6 +99,19 @@ const CATEGORY_PATTERNS: Record<Category, RegExp> = {
 
 export const categoriesOf = (listing: Listing): Category[] =>
   CATEGORIES.filter((c) => CATEGORY_PATTERNS[c].test(listing.title));
+
+/**
+ * The one reading type that best names a listing ("Love reading", "Tarot reading"): matched against its short title
+ * first, most specific type first, then against the full title.
+ */
+const MAIN_ORDER: Category[] = ["coffee", "yesno", "love", "career", "tarot", "psychic"];
+export const mainCategory = (listing: Listing): Category | undefined => {
+  const short = shortTitle(listing);
+  return MAIN_ORDER.find((c) => CATEGORY_PATTERNS[c].test(short)) ?? MAIN_ORDER.find((c) => CATEGORY_PATTERNS[c].test(listing.title));
+};
+
+/** The reading types that have at least one listing, in CATEGORIES order (menu and filter chips). */
+export const readingCategories: Category[] = CATEGORIES.filter((c) => listings.some((l) => categoriesOf(l).includes(c)));
 
 /** All listings, most favourited first (Etsy's own order breaks ties). */
 export const popularListings: Listing[] = listings

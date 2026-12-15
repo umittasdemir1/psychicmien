@@ -1,5 +1,5 @@
 ---
-import { etsyLink, formatPrice, isSameHour, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
+import { etsyLink, formatPrice, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT } from "../i18n/ui";
 
@@ -21,14 +21,13 @@ const detail = titleDetail(listing);
 <a class="listing" href={etsyLink(listing)} rel="noopener" target="_blank" data-categories={categoriesOf(listing).join(" ")}>
   <div class="listing-media">
     {img && <img src={img.small} alt="" width="570" height="570" loading={eager ? "eager" : "lazy"} decoding="async" />}
-    {isSameHour(listing) && <span class="badge">⚡ {t("badge.sameHour")}</span>}
   </div>
   <div class="listing-body">
     <Heading lang="en" dir="auto">{shortTitle(listing)}</Heading>
     {detail && <p class="listing-detail" lang="en" dir="auto">{detail}</p>}
     <div class="listing-foot">
       <span class="price">{t("price.from", { price: formatPrice(listing.price, LOCALE_META[lang].tag) })}</span>
-      <span class="listing-cta">{t("cta.getThisReading")} <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="listing-cta">{t("cta.getThisReading")}</span>
     </div>
   </div>
 </a>
