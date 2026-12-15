@@ -12,6 +12,8 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   (`margin-inline-start`, not `margin-left`) so Arabic mirrors correctly.
 - **Data comes from GitHub Actions, never from the browser or at request time:**
   - `scripts/sync-etsy.ts` → `src/data/etsy/*.json`, every 6 h (Etsy API Terms: listing content ≤ 6 h old).
+  - `scripts/sync-fx.ts` → `src/data/fx/rates.json` (USD → menu currencies, keyless currency-api), in the same job.
+    Prices stay in USD in the HTML (`data-usd`); the menu's currency choice converts them in the browser.
   - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI).
   After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
 - **Etsy:** only public, API-key-only endpoints. Never use or refresh the OAuth token of the private panel
@@ -35,5 +37,6 @@ npm run build          # static build into dist/
 npx wrangler deploy    # deploy dist/ (normally done by CI; needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID)
 npx astro check        # type check
 npm run sync:etsy      # needs ETSY_API_KEYSTRING, ETSY_SHARED_SECRET
+npm run sync:fx        # exchange rates, no key
 npm run gen:horoscopes # needs OPENAI_API_KEY, OPENAI_MODEL
 ```

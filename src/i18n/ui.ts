@@ -5,6 +5,11 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
  * English. Long-form content (horoscopes, guides) does not live here.
  */
 const en = {
+  "menu.pages": "Pages",
+  "menu.types": "Reading types",
+  "menu.currency": "Currency",
+  "menu.back": "Back",
+  "account.text": "Your readings and messages on Etsy",
   "nav.menu": "Menu",
   "nav.close": "Close",
   "search.open": "Search",
@@ -102,6 +107,11 @@ export type UiKey = keyof typeof en;
 type Strings = Partial<Record<UiKey, string>>;
 
 const es: Strings = {
+  "menu.pages": "Páginas",
+  "menu.types": "Tipos de lectura",
+  "menu.currency": "Moneda",
+  "menu.back": "Volver",
+  "account.text": "Tus lecturas y mensajes en Etsy",
   "nav.menu": "Menú",
   "nav.close": "Cerrar",
   "search.open": "Buscar",
@@ -196,6 +206,11 @@ const es: Strings = {
 };
 
 const tr: Strings = {
+  "menu.pages": "Sayfalar",
+  "menu.types": "Okuma türleri",
+  "menu.currency": "Para birimi",
+  "menu.back": "Geri",
+  "account.text": "Etsy'deki okumaların ve mesajların",
   "nav.menu": "Menü",
   "nav.close": "Kapat",
   "search.open": "Ara",
@@ -290,6 +305,11 @@ const tr: Strings = {
 };
 
 const ar: Strings = {
+  "menu.pages": "الصفحات",
+  "menu.types": "أنواع القراءات",
+  "menu.currency": "العملة",
+  "menu.back": "رجوع",
+  "account.text": "قراءاتك ورسائلك على Etsy",
   "nav.menu": "القائمة",
   "nav.close": "إغلاق",
   "search.open": "بحث",
@@ -384,6 +404,11 @@ const ar: Strings = {
 };
 
 const ru: Strings = {
+  "menu.pages": "Страницы",
+  "menu.types": "Виды раскладов",
+  "menu.currency": "Валюта",
+  "menu.back": "Назад",
+  "account.text": "Ваши расклады и сообщения на Etsy",
   "nav.menu": "Меню",
   "nav.close": "Закрыть",
   "search.open": "Поиск",

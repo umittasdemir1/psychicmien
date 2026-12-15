@@ -8,14 +8,16 @@ export interface LocaleMeta {
   dir: "ltr" | "rtl";
   /** BCP 47 tag for <html lang>, hreflang and Intl date formatting. */
   tag: string;
+  /** Region whose round flag stands for the language in the menu (public/images/flags/). */
+  flag: string;
 }
 
 export const LOCALE_META: Record<Locale, LocaleMeta> = {
-  en: { name: "English", dir: "ltr", tag: "en" },
-  es: { name: "Español", dir: "ltr", tag: "es" },
-  tr: { name: "Türkçe", dir: "ltr", tag: "tr" },
-  ar: { name: "العربية", dir: "rtl", tag: "ar" },
-  ru: { name: "Русский", dir: "ltr", tag: "ru" },
+  en: { name: "English", dir: "ltr", tag: "en", flag: "US" },
+  es: { name: "Español", dir: "ltr", tag: "es", flag: "ES" },
+  tr: { name: "Türkçe", dir: "ltr", tag: "tr", flag: "TR" },
+  ar: { name: "العربية", dir: "rtl", tag: "ar", flag: "SA" },
+  ru: { name: "Русский", dir: "ltr", tag: "ru", flag: "RU" },
 };
 
 export const isLocale = (v: unknown): v is Locale => typeof v === "string" && (LOCALES as readonly string[]).includes(v);

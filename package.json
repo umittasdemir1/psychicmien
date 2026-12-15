@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "sync:etsy": "node --experimental-strip-types scripts/sync-etsy.ts",
+    "sync:fx": "node --experimental-strip-types scripts/sync-fx.ts",
     "gen:horoscopes": "node --experimental-strip-types scripts/generate-horoscopes.ts"
   },
   "dependencies": {

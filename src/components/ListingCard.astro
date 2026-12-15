@@ -17,6 +17,8 @@ const img = listing.images[0];
 const Heading = level;
 const detail = titleDetail(listing);
 const categories = categoriesOf(listing);
+// "from {price}": the amount gets its own element, which the menu's currency choice converts in the browser.
+const [priceBefore, priceAfter = ""] = t("price.from").split("{price}");
 // Text the header search matches: the English title plus the category names in the page's language.
 const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as UiKey))].join(" ").toLowerCase();
 ---
@@ -29,7 +31,7 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
     <Heading lang="en" dir="auto">{shortTitle(listing)}</Heading>
     {detail && <p class="listing-detail" lang="en" dir="auto">{detail}</p>}
     <div class="listing-foot">
-      <span class="price">{t("price.from", { price: formatPrice(listing.price, LOCALE_META[lang].tag) })}</span>
+      <span class="price">{priceBefore}<span data-usd={listing.price.currency === "USD" ? listing.price.amount : undefined}>{formatPrice(listing.price, LOCALE_META[lang].tag)}</span>{priceAfter}</span>
       <span class="listing-cta">{t("cta.getThisReading")}</span>
     </div>
   </div>

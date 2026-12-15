@@ -1,4 +1,4 @@
-# Every 6 hours: read the shop's public Etsy data and commit it when it changed (then deploys the site).
+# Every 6 hours: read the shop's public Etsy data (and the day's exchange rates) and commit it when it changed (then deploys the site).
 # Etsy API Terms: listing content shown no older than 6 hours. Uses only the API key, never the panel's OAuth token.
 name: Sync Etsy data
 on:
@@ -28,14 +28,17 @@ jobs:
           ETSY_API_KEYSTRING: ${{ secrets.ETSY_API_KEYSTRING }}
           ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
           ETSY_SHOP_ID: ${{ vars.ETSY_SHOP_ID }}
+      # Exchange rates for the menu's currency choice; a failure keeps yesterday's rates and never stops the Etsy sync.
+      - run: npm run sync:fx
+        continue-on-error: true
       - name: Commit changes
         id: commit
         run: |
-          git add src/data/etsy
+          git add src/data/etsy src/data/fx
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: Etsy sync"
+          git commit -m "data: Etsy sync and exchange rates"
           git pull --rebase
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
