@@ -444,37 +444,389 @@ summary.icon-btn::-webkit-details-marker {
   display: none;
 }
 
-/* Search: the bar covers the whole header while open. */
+/* Search, as in solimbic: a pill box over the header (dark round button: search, or clear once something is typed)
+   and the results in a card below it. */
 .search-bar {
   position: absolute;
   z-index: 20;
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   padding-inline: var(--gutter-wide);
   background: var(--bg);
   color: var(--text);
+  font-family: var(--font-menu), var(--font-body);
 }
 
-.search-bar input {
+.search-inner {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  max-inline-size: var(--max);
+  margin-inline: auto;
+}
+
+.probe-wrap {
+  position: relative;
   flex: 1;
   min-inline-size: 0;
-  padding-block: 0.6rem;
+}
+
+.probe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.probe input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 48px;
+  padding: 0 12px 0 18px;
   border: 0;
-  background: none;
+  background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 1.125rem;
+  font-size: 16px;
   outline: none;
 }
 
-.search-bar input::placeholder {
-  color: rgb(17 17 17 / 50%);
+[dir="rtl"] .probe input {
+  padding: 0 18px 0 12px;
 }
 
-.search-bar input::-webkit-search-cancel-button {
+.probe input::placeholder {
+  color: var(--text);
+  opacity: 0.62;
+}
+
+.probe input::-webkit-search-cancel-button {
   display: none;
+}
+
+.probe-go {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.probe-go:hover {
+  opacity: 0.88;
+}
+
+.probe-x,
+.search.filled .probe-search {
+  display: none;
+}
+
+.search.filled .probe-x {
+  display: block;
+}
+
+/* The results card. */
+.name-results {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + 8px);
+  inset-inline: 0;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 0 10px rgb(var(--shadow-rgb) / 4.3%), 0 0 48px rgb(var(--shadow-rgb) / 12%);
+  color: var(--text);
+  scrollbar-width: none;
+}
+
+.name-results::-webkit-scrollbar {
+  display: none;
+}
+
+.name-results[hidden] {
+  display: none;
+}
+
+.nr-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hashtag.nr-group-pill {
+  gap: 6px;
+  block-size: 26px;
+  padding: 0 calc(11px - 0.14em) 0 9px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.nr-group-text {
+  position: relative;
+  top: 1px;
+}
+
+.nr-group-img {
+  display: block;
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.nr-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  block-size: 60px;
+  margin-block-start: 2px;
+  padding: 0 12px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.nr-item.on,
+.nr-item:hover {
+  background: var(--hover);
+}
+
+.name-results .nr-pic {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+.nr-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.nr-name .nr-title {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.hashtag.nr-rank {
+  flex: none;
+  block-size: 22px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+.nr-val {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.nr-empty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Popular: a row of cards that scrolls sideways, with arrows on the heading's line. */
+.nr-pop {
+  padding: 2px 0 6px;
+}
+
+.nr-pop-nav {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.nr-pop-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-block-start: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nr-pop-arrow svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.nr-pop-arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.nr-pop-wrap {
+  padding: 0 6px;
+}
+
+.nr-pop-row {
+  display: flex;
+  gap: 8px;
+  margin-block-end: -8px;
+  padding: 4px 4px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.nr-pop-row::-webkit-scrollbar {
+  display: none;
+}
+
+.hashtag.nr-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  inline-size: 172px;
+  block-size: auto;
+  padding: 12px;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.hashtag.nr-card:hover {
+  background: var(--surface);
+}
+
+.nr-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.nr-card .nr-pic {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+}
+
+.nr-card-id {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+.nr-card-name {
+  display: flex;
+  min-inline-size: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nr-card-title,
+.nr-card-sym {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nr-card-sym {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nr-card-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+}
+
+.nr-card-img img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.nr-card-price {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .probe {
+    padding: 4px;
+  }
+
+  .probe input {
+    block-size: 44px;
+    padding: 0 10px 0 14px;
+    font-size: 16px;
+  }
+
+  .probe-go {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  .search-inner {
+    gap: 4px;
+  }
+
+  .nr-pop-nav {
+    display: none;
+  }
+
+  .nr-pop-wrap {
+    padding: 0;
+  }
+
+  .nr-pop-row {
+    padding: 4px 12px 14px;
+    scroll-padding-inline: 12px;
+  }
+
+  .hashtag.nr-card {
+    inline-size: 140px;
+  }
+
+  .nr-item {
+    gap: 10px;
+    padding: 0 8px;
+  }
 }
 
 /* Menu: the icon turns into a close icon while open. */

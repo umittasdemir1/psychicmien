@@ -5,6 +5,12 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
  * English. Long-form content (horoscopes, guides) does not live here.
  */
 const en = {
+  "search.popular": "Popular readings",
+  "search.recent": "Recent searches",
+  "search.results": "Readings",
+  "search.prev": "Previous",
+  "search.next": "More",
+  "search.placeholderShort": "Search readings",
   "theme.title": "Theme",
   "theme.light": "Light mode",
   "theme.dark": "Dark mode",
@@ -117,6 +123,12 @@ export type UiKey = keyof typeof en;
 type Strings = Partial<Record<UiKey, string>>;
 
 const es: Strings = {
+  "search.popular": "Lecturas populares",
+  "search.recent": "Búsquedas recientes",
+  "search.results": "Lecturas",
+  "search.prev": "Anteriores",
+  "search.next": "Más",
+  "search.placeholderShort": "Buscar lecturas",
   "theme.title": "Tema",
   "theme.light": "Modo claro",
   "theme.dark": "Modo oscuro",
@@ -226,6 +238,12 @@ const es: Strings = {
 };
 
 const tr: Strings = {
+  "search.popular": "Popüler okumalar",
+  "search.recent": "Son aramalar",
+  "search.results": "Okumalar",
+  "search.prev": "Önceki",
+  "search.next": "Diğer",
+  "search.placeholderShort": "Okuma ara",
   "theme.title": "Tema",
   "theme.light": "Açık mod",
   "theme.dark": "Koyu mod",
@@ -335,6 +353,12 @@ const tr: Strings = {
 };
 
 const ar: Strings = {
+  "search.popular": "القراءات الشائعة",
+  "search.recent": "عمليات البحث الأخيرة",
+  "search.results": "القراءات",
+  "search.prev": "السابق",
+  "search.next": "المزيد",
+  "search.placeholderShort": "ابحث عن قراءة",
   "theme.title": "المظهر",
   "theme.light": "الوضع الفاتح",
   "theme.dark": "الوضع الداكن",
@@ -444,6 +468,12 @@ const ar: Strings = {
 };
 
 const ru: Strings = {
+  "search.popular": "Популярные расклады",
+  "search.recent": "Недавние поиски",
+  "search.results": "Расклады",
+  "search.prev": "Назад",
+  "search.next": "Ещё",
+  "search.placeholderShort": "Найти расклад",
   "theme.title": "Тема",
   "theme.light": "Светлая тема",
   "theme.dark": "Тёмная тема",

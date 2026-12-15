@@ -28,7 +28,7 @@ import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { etsyLink, listings, readingCategories, shortTitle, type Category } from "../lib/etsy";
+import { etsyLink, listings, mainCategory, popularListings, readingCategories, shortTitle, titleDetail, categoriesOf, type Category } from "../lib/etsy";
 import { BASE_CURRENCY, flagSrc } from "../lib/currency";
 import fx from "../data/fx/rates.json";
 import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
@@ -63,11 +63,18 @@ const TYPE_ICONS: Record<Category, typeof Heart> = {
   love: Heart, career: BriefcaseBusiness, tarot: WandSparkles, psychic: Eye, yesno: Hourglass, coffee: Coffee,
 };
 const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${c}`, label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
-// Favorites and the watchlist keep only listing ids in the browser; the page carries each reading's name, picture,
-// link and price so the lists can be drawn anywhere.
-const savedData = Object.fromEntries(listings.map((l) => [l.id, {
-  t: shortTitle(l), img: l.images[0]?.small ?? "", url: etsyLink(l), usd: l.price.currency === "USD" ? l.price.amount : null,
-}]));
+// Favorites, the watchlist and the header search keep only listing ids in the browser; the page carries each
+// reading's name, picture, link, price, detail line, type (in the page's language) and the words search matches, and
+// the order of the most popular ones.
+const savedData = Object.fromEntries(listings.map((l) => {
+  const main = mainCategory(l);
+  return [l.id, {
+    t: shortTitle(l), img: l.images[0]?.small ?? "", url: etsyLink(l), usd: l.price.currency === "USD" ? l.price.amount : null,
+    d: titleDetail(l) ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
+    s: [l.title, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
+  }];
+}));
+const popularIds = popularListings.slice(0, 10).map((l) => l.id);
 // Preload the basic Latin file on every page (most letters, digits, the brand) plus the language's own letters.
 const fontPreload = [
   { subset: "latin" },
@@ -140,13 +147,26 @@ const isCurrent = (href: string) => {
           <summary class="icon-btn" aria-label={t("search.open")}>
             <Search size={22} stroke-width={1.5} aria-hidden="true" />
           </summary>
-          <form class="search-bar" role="search" action={readingsHref} method="get">
-            <Search size={22} stroke-width={1.5} aria-hidden="true" />
-            <input type="search" name="q" aria-label={t("search.label")} placeholder={t("search.placeholder")} autocomplete="off" required />
-            <button class="icon-btn search-close" type="button" aria-label={t("nav.close")}>
-              <X size={22} stroke-width={1.5} aria-hidden="true" />
-            </button>
-          </form>
+          <!-- Solimbic's search: a pill box over the header, the results in a card below it. -->
+          <div class="search-bar">
+            <div class="search-inner">
+              <div class="probe-wrap">
+                <form class="probe" role="search" action={readingsHref} method="get">
+                  <input type="search" name="q" aria-label={t("search.label")} placeholder={t("search.placeholderShort")} autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" required />
+                  <button class="probe-go" type="submit" aria-label={t("search.open")} data-clear={t("nav.close")}>
+                    <Search size={22} stroke-width={2} class="probe-search" aria-hidden="true" />
+                    <X size={20} stroke-width={2} class="probe-x" aria-hidden="true" />
+                  </button>
+                </form>
+                <ul class="name-results" id="search-results" role="listbox" aria-label={t("search.label")} hidden
+                  data-popular={t("search.popular")} data-recent={t("search.recent")} data-fav={t("saved.fav")} data-watch={t("saved.watch")}
+                  data-results={t("search.results")} data-none={t("search.none")} data-prev={t("search.prev")} data-next={t("search.next")}></ul>
+              </div>
+              <button class="icon-btn search-close" type="button" aria-label={t("nav.close")}>
+                <X size={22} stroke-width={1.5} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </details>
         <a class="brand" href={localeUrl(lang)}>
           <img class="logo-on-light" src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
@@ -349,6 +369,7 @@ const isCurrent = (href: string) => {
       <ul class="saved-list" data-fav-empty={t("saved.favEmpty")} data-watch-empty={t("saved.watchEmpty")} data-remove={t("saved.remove")} data-since={t("saved.since")}></ul>
     </dialog>
     <script type="application/json" id="saved-data" set:html={JSON.stringify(savedData)} />
+    <script type="application/json" id="popular-ids" set:html={JSON.stringify(popularIds)} />
     <script type="application/json" id="fx-rates" set:html={JSON.stringify(fx.rates)} />
     <script is:inline>
       // Header menus (search, menu): one open at a time; close on outside click or Escape.
@@ -529,6 +550,129 @@ const isCurrent = (href: string) => {
           if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
         });
         addEventListener("storage", (e) => { if (Object.values(STORE).includes(e.key)) drawSaved(); });
+
+        // Header search (as in solimbic): the icon opens a pill box over the header and a card of results below it.
+        // Before anything is typed: the most popular readings in a row that scrolls sideways, then this browser's recent
+        // searches, favorites and watchlist. From two letters on: the readings that match every word typed (name,
+        // detail and type, in the page's language too), the most popular first. Up/down and Enter work in the list;
+        // Enter with nothing picked opens the readings page filtered by the words.
+        const searchBox = document.querySelector("details.search");
+        const input = searchBox.querySelector(".probe input");
+        const results = searchBox.querySelector(".name-results");
+        const popular = JSON.parse(document.getElementById("popular-ids").textContent).filter((id) => data[id]);
+        const RECENT = "wizy.recent";
+        const recentGet = () => { try { const v = JSON.parse(localStorage.getItem(RECENT) || "[]"); return Array.isArray(v) ? v.filter((id) => data[id]) : []; } catch { return []; } };
+        const recentPut = (id) => { try { localStorage.setItem(RECENT, JSON.stringify([id, ...recentGet().filter((x) => x !== id)].slice(0, 5))); } catch {} };
+        const norm = (v) => v.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+        const GROUP_IMG = { popular: "fire", recent: "circular-clock", fav: "star", watch: "bookmark" };
+        let items = [], active = -1;
+        const groupHead = (g) => el("li", { class: "nr-group", role: "presentation" },
+          el("span", { class: "hashtag nr-group-pill" },
+            GROUP_IMG[g] ? el("img", { class: "nr-group-img", src: `/images/search/${GROUP_IMG[g]}.png`, alt: "", width: "16", height: "16" }) : null,
+            el("span", { class: "nr-group-text" }, results.dataset[g])));
+        const openItem = (id) => { recentPut(id); searchBox.open = false; window.open(data[id].url, "_blank", "noopener"); };
+        const mark = () => {
+          results.querySelectorAll(".nr-item").forEach((li, i) => li.classList.toggle("on", i === active));
+          const on = results.querySelector(".nr-item.on");
+          if (on) { on.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", on.id); } else input.removeAttribute("aria-activedescendant");
+        };
+        const row = (id, i) => {
+          const d = data[id];
+          const li = el("li", { role: "option", class: "nr-item", id: `sr-${i}` },
+            el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
+            el("span", { class: "nr-main" },
+              el("span", { class: "nr-name" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t), d.c ? el("span", { class: "hashtag nr-rank" }, d.c) : null),
+              d.d ? el("span", { class: "nr-sub", lang: "en", dir: "auto" }, d.d) : null),
+            el("span", { class: "nr-val" }, money(d.usd)));
+          li.addEventListener("click", () => openItem(id));
+          li.addEventListener("mouseenter", () => { active = i; mark(); });
+          return li;
+        };
+        const reveal = () => {
+          const top = results.getBoundingClientRect().top || input.getBoundingClientRect().bottom + 14;
+          results.style.height = `${Math.max(200, Math.min(520, Math.floor((visualViewport?.height ?? innerHeight) - top - 24)))}px`;
+          results.hidden = false;
+          input.setAttribute("aria-expanded", "true");
+        };
+        const closeResults = () => { results.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; };
+        const popRow = () => {
+          const chips = el("div", { class: "nr-pop-row" });
+          const arrow = (dir) => {
+            const b = el("button", { type: "button", class: `nr-pop-arrow ${dir}`, "aria-label": results.dataset[dir] }, menu.querySelector(dir === "prev" ? ".menu-back svg" : ".menu-chev").cloneNode(true));
+            b.querySelector("svg").setAttribute("class", "flip"); // the menu's own chevrons, turned for Arabic
+            b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") chips.scrollBy({ left: (dir === "prev" ? -1 : 1) * chips.clientWidth * (getComputedStyle(root).direction === "rtl" ? -1 : 1), behavior: "smooth" }); });
+            return b;
+          };
+          const prev = arrow("prev"), next = arrow("next");
+          const page = () => {
+            const x = Math.abs(chips.scrollLeft), max = chips.scrollWidth - chips.clientWidth - 2;
+            prev.setAttribute("aria-disabled", String(x <= 2));
+            next.setAttribute("aria-disabled", String(x >= max));
+          };
+          chips.addEventListener("scroll", page, { passive: true });
+          chips.replaceChildren(...popular.map((id) => {
+            const d = data[id];
+            const c = el("button", { type: "button", class: "hashtag nr-card", title: d.t },
+              el("span", { class: "nr-card-top" }, el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "32", height: "32", loading: "lazy" })),
+                el("span", { class: "nr-card-id" }, el("span", { class: "nr-card-name" }, el("span", { class: "nr-card-title", lang: "en", dir: "auto" }, d.t)),
+                  el("span", { class: "nr-card-sym" }, d.c))),
+              el("span", { class: "nr-card-img" }, el("img", { src: d.img, alt: "", loading: "lazy" })),
+              el("span", { class: "nr-card-price" }, money(d.usd)));
+            c.addEventListener("click", () => openItem(id));
+            return c;
+          }));
+          const head = groupHead("popular");
+          head.append(el("span", { class: "nr-pop-nav" }, prev, next));
+          requestAnimationFrame(page);
+          return [head, el("li", { class: "nr-pop", role: "presentation" }, el("div", { class: "nr-pop-wrap" }, chips))];
+        };
+        const start = () => {
+          items = []; active = -1;
+          const rows = [];
+          for (const [g, ids] of [["recent", recentGet()], ["fav", listGet("fav").map((it) => it.id)], ["watch", listGet("watch").map((it) => it.id)]]) {
+            if (!ids.length) continue;
+            rows.push(groupHead(g));
+            for (const id of ids) { rows.push(row(id, items.length)); items.push(id); }
+          }
+          results.replaceChildren(...popRow(), ...rows);
+          reveal();
+        };
+        const find = (q) => {
+          const words = norm(q).split(/\s+/).filter(Boolean);
+          const order = (id) => { const i = popular.indexOf(Number(id)); return i < 0 ? 1e6 : i; };
+          items = Object.keys(data).filter((id) => { const text = norm(`${data[id].t} ${data[id].d} ${data[id].s}`); return words.every((w) => text.includes(w)); })
+            .sort((a, b) => order(a) - order(b)).map(Number);
+          active = items.length ? 0 : -1;
+          results.replaceChildren(...(items.length ? [groupHead("results"), ...items.map(row)] : [el("li", { class: "nr-empty" }, results.dataset.none)]));
+          mark();
+          reveal();
+        };
+        const update = () => {
+          searchBox.classList.toggle("filled", !!input.value);
+          const q = input.value.trim();
+          q.length < 2 ? start() : find(q);
+        };
+        searchBox.addEventListener("toggle", () => { if (searchBox.open) update(); else closeResults(); });
+        input.addEventListener("input", update);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (!items.length) return;
+            e.preventDefault();
+            active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+            mark();
+          } else if (e.key === "Enter" && active >= 0 && items[active]) {
+            e.preventDefault();
+            openItem(items[active]);
+          }
+        });
+        // The round button: search while the box is empty, clear it once something is typed.
+        searchBox.querySelector(".probe-go").addEventListener("click", (e) => {
+          if (!input.value) { e.preventDefault(); input.focus(); return; }
+          e.preventDefault();
+          input.value = "";
+          update();
+          input.focus();
+        });
 
         let saved = null;
         try { saved = localStorage.getItem(KEY); } catch {}
