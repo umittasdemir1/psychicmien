@@ -8,25 +8,17 @@ import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://wizyclub.com",
   output: "static",
-  // Fonts are downloaded at build time and served from the site itself: no request to Google from the visitor.
+  // One font, Mulish, downloaded at build time and served from the site itself: no request to Google from the visitor.
+  // Mulish has no Arabic; the Arabic pages use the device's own Arabic font.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Playfair Display",
-      cssVariable: "--font-display",
-      weights: ["500 800"],
+      name: "Mulish",
+      cssVariable: "--font-sans",
+      weights: ["400 800"],
       styles: ["normal"],
       subsets: ["latin", "latin-ext", "cyrillic"],
-      fallbacks: ["Georgia", "serif"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Noto Naskh Arabic",
-      cssVariable: "--font-arabic",
-      weights: ["500 700"],
-      styles: ["normal"],
-      subsets: ["arabic"],
-      fallbacks: ["serif"],
+      fallbacks: ["system-ui", "sans-serif"],
     },
   ],
   trailingSlash: "ignore",
