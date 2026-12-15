@@ -349,7 +349,39 @@ b {
   margin-inline-end: auto;
 }
 
-/* Round icon buttons: search, menu. */
+/* Wide screens: the pages as text links before the icons. Phones: in the menu instead. */
+.header-pages {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-end: 0.5rem;
+}
+
+.header-pages a {
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  color: var(--btn);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.header-pages a:hover,
+.header-pages a[aria-current="page"] {
+  color: var(--accent);
+}
+
+@media (min-width: 821px) {
+  .menu-panel .menu-pages {
+    display: none;
+  }
+
+  /* the reading types head is then the first thing in the card */
+  .menu-panel .menu-head:not(.menu-pages) {
+    padding-block-start: 0.25rem;
+  }
+}
+
+/* Round icon buttons: search, account, menu. */
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -447,61 +479,8 @@ summary.icon-btn::-webkit-details-marker {
   scale: -1 1;
 }
 
-.menu-profile {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-inline: 1.25rem;
-  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 0 2px rgb(114 47 55 / 8%);
-  color: var(--btn);
-  text-decoration: none;
-}
-
-.menu-profile:hover {
-  background: var(--bg-soft);
-}
-
-.mp-avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border-radius: 50%;
-  background: var(--btn-gradient);
-  color: #fff;
-}
-
-.mp-text {
-  display: grid;
-  flex: 1;
-  gap: 0.1rem;
-  min-inline-size: 0;
-}
-
-.mp-text b {
-  overflow: hidden;
-  font-size: 1rem;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mp-text small {
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.menu-profile > svg {
-  flex: none;
-  color: var(--muted);
+.menu-head:first-child {
+  padding-block-start: 0.25rem;
 }
 
 .menu-head {
@@ -704,6 +683,10 @@ a.pref-row {
   .header-row .icon-btn {
     inline-size: 2.5rem;
     block-size: 2.5rem;
+  }
+
+  .header-pages {
+    display: none;
   }
 
   /* The whole screen under the header; the page behind stays still. */

@@ -23,7 +23,7 @@ import { useT, type UiKey } from "../i18n/ui";
 import { readingCategories, type Category } from "../lib/etsy";
 import { BASE_CURRENCY, CURRENCIES, flagSrc } from "../lib/currency";
 import fx from "../data/fx/rates.json";
-import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT, ETSY_ACCOUNT_URL } from "../config/site";
+import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
 
 interface Props {
   lang: Locale;
@@ -41,9 +41,9 @@ const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(localeUrl(lang, path), Astro.site);
 const here = Astro.url.pathname.replace(/\/$/, "");
-// Header menu (solimbic's layout): the visitor's Etsy orders at the top, then the pages and the reading types (each
-// one the readings page with that filter on, ?c=love), and at the foot the language and the currency, each opening its
-// own list. The logo links home. The footer keeps the full list.
+// Header: the logo (home), the pages (wide screens), search, account and the menu. The menu (solimbic's layout): the
+// pages (phones only; wide screens have them in the header) and the reading types (each one the readings page with
+// that filter on, ?c=love), and at the foot the language and the currency, each opening its own list.
 const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
 const nav = [
@@ -104,6 +104,9 @@ const isCurrent = (href: string) => {
     <a class="skip-link" href="#main">{t("a11y.skip")}</a>
     <header class="site-header">
       <div class="container-wide header-row">
+        <nav class="header-pages" aria-label={t("nav.main")}>
+          {nav.slice(1).map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
+        </nav>
         <details class="search dropdown">
           <summary class="icon-btn" aria-label={t("search.open")}>
             <Search size={22} stroke-width={1.5} aria-hidden="true" />
@@ -119,6 +122,9 @@ const isCurrent = (href: string) => {
         <a class="brand" href={localeUrl(lang)}>
           <img src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
         </a>
+        <button class="icon-btn account" type="button" aria-label={t("account.label")} title={t("account.label")}>
+          <UserRound size={22} stroke-width={1.5} aria-hidden="true" />
+        </button>
         <details class="site-menu dropdown">
           <summary class="icon-btn" aria-label={t("nav.menu")}>
             <TextAlignStart size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
@@ -126,13 +132,8 @@ const isCurrent = (href: string) => {
           </summary>
           <div class="menu-panel">
             <div class="menu-main">
-              <a class="menu-profile" href={ETSY_ACCOUNT_URL} rel="noopener" target="_blank">
-                <span class="mp-avatar"><UserRound size={22} stroke-width={1.5} aria-hidden="true" /></span>
-                <span class="mp-text"><b>{t("account.label")}</b><small>{t("account.text")}</small></span>
-                <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
-              </a>
-              <p class="menu-head" id="menu-pages">{t("menu.pages")}</p>
-              <nav class="menu-nav" aria-labelledby="menu-pages">
+              <p class="menu-head menu-pages" id="menu-pages">{t("menu.pages")}</p>
+              <nav class="menu-nav menu-pages" aria-labelledby="menu-pages">
                 {nav.map((n) => (
                   <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
                     <n.icon size={20} stroke-width={1.75} aria-hidden="true" />
