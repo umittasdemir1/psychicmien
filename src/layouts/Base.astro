@@ -41,8 +41,8 @@ const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(localeUrl(lang, path), Astro.site);
 const here = Astro.url.pathname.replace(/\/$/, "");
-// Header: the logo (home), the pages (wide screens), search, account and the menu. The menu (solimbic's layout): the
-// pages (phones only; wide screens have them in the header) and the reading types (each one the readings page with
+// Header: the logo (home), the pages (wide screens), search and the menu. The menu (solimbic's layout): the account
+// icon, the pages (phones only; wide screens have them in the header) and the reading types (each one the readings page with
 // that filter on, ?c=love), and at the foot the language and the currency, each opening its own list.
 const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
@@ -122,9 +122,6 @@ const isCurrent = (href: string) => {
         <a class="brand" href={localeUrl(lang)}>
           <img src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
         </a>
-        <button class="icon-btn account" type="button" aria-label={t("account.label")} title={t("account.label")}>
-          <UserRound size={22} stroke-width={1.5} aria-hidden="true" />
-        </button>
         <details class="site-menu dropdown">
           <summary class="icon-btn" aria-label={t("nav.menu")}>
             <TextAlignStart size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
@@ -132,6 +129,9 @@ const isCurrent = (href: string) => {
           </summary>
           <div class="menu-panel">
             <div class="menu-main">
+              <button class="menu-account" type="button" aria-label={t("account.label")} title={t("account.label")}>
+                <UserRound size={24} stroke-width={1.5} aria-hidden="true" />
+              </button>
               <p class="menu-head menu-pages" id="menu-pages">{t("menu.pages")}</p>
               <nav class="menu-nav menu-pages" aria-labelledby="menu-pages">
                 {nav.map((n) => (

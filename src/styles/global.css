@@ -375,7 +375,7 @@ b {
 .header-pages a {
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
-  color: var(--btn);
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 500;
   text-decoration: none;
@@ -383,7 +383,7 @@ b {
 
 .header-pages a:hover,
 .header-pages a[aria-current="page"] {
-  color: var(--accent);
+  background: var(--bg-soft);
 }
 
 @media (min-width: 821px) {
@@ -391,10 +391,6 @@ b {
     display: none;
   }
 
-  /* the reading types head is then the first thing in the card */
-  .menu-panel .menu-head:not(.menu-pages) {
-    padding-block-start: 0.25rem;
-  }
 }
 
 /* Round icon buttons: search, account, menu. */
@@ -480,7 +476,7 @@ summary.icon-btn::-webkit-details-marker {
   overscroll-behavior: contain;
   padding-block: 1rem 0;
   background: var(--bg);
-  color: var(--btn);
+  color: var(--text);
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-lift);
@@ -493,6 +489,25 @@ summary.icon-btn::-webkit-details-marker {
 /* RTL: chevrons point the other way. */
 [dir="rtl"] .flip {
   scale: -1 1;
+}
+
+/* The account icon at the top of the menu (no accounts yet: a place for them). */
+.menu-account {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline: 1.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-account:hover {
+  background: var(--bg-soft);
 }
 
 .menu-head:first-child {
@@ -520,7 +535,7 @@ summary.icon-btn::-webkit-details-marker {
   align-items: center;
   gap: 0.9rem;
   padding-block: 0.7rem;
-  color: var(--btn);
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.3;
@@ -529,7 +544,9 @@ summary.icon-btn::-webkit-details-marker {
 
 .menu-nav a:hover span,
 .menu-nav a[aria-current="page"] span {
-  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .menu-nav svg {
@@ -561,7 +578,7 @@ summary.icon-btn::-webkit-details-marker {
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 0 2px rgb(114 47 55 / 8%);
-  color: var(--btn);
+  color: var(--text);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 500;
@@ -606,7 +623,7 @@ summary.icon-btn::-webkit-details-marker {
   padding: 0.4rem 0.15rem 0.7rem;
   border: 0;
   background: none;
-  color: var(--btn);
+  color: var(--text);
   font: inherit;
   font-size: 1.05rem;
   font-weight: 500;
@@ -680,12 +697,6 @@ a.pref-row {
 .pref-row[aria-current="true"],
 .pref-row[aria-pressed="true"] {
   font-weight: 600;
-  color: var(--btn);
-}
-
-.pref-row[aria-current="true"] .pref-check,
-.pref-row[aria-pressed="true"] .pref-check {
-  color: var(--btn);
 }
 
 .pref-row[aria-current="true"] .pref-check,
