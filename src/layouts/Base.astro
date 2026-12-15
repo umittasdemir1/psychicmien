@@ -461,8 +461,14 @@ const isCurrent = (href: string) => {
         let cur = "USD", fmt = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
         const money = (usd) => (usd == null ? "—" : fmt.format(usd * rates[cur]));
         // A reading's price in the lists the script draws (search, favorites, watchlist): during a sale, Etsy's price
-        // struck through, then the sale price.
-        const priceNodes = (d) => [d.was != null ? el("s", { class: "price-was" }, money(d.was)) : null, el("span", { class: "price-now" }, money(d.usd))];
+        // struck through, then the sale price, then the discount ("-20%"), which only phones show, in the search card,
+        // in place of Etsy's price (as the review cards).
+        const pct = new Intl.NumberFormat(locale, { style: "percent", signDisplay: "always" });
+        const priceNodes = (d) => [
+          d.was != null ? el("s", { class: "price-was" }, money(d.was)) : null,
+          el("span", { class: "price-now" }, money(d.usd)),
+          d.was ? el("span", { class: "price-off" }, pct.format(-Math.round((1 - d.usd / d.was) * 100) / 100)) : null,
+        ];
         const apply = (code) => {
           if (!rates[code]) code = "USD";
           cur = code;

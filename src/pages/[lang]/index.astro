@@ -31,11 +31,13 @@ const readingsShort = shop.salesCount !== null
   : null;
 // The hero's four cards (as keen.com's): cream ones with a tarot picture, red ones plain, each a short line that turns
 // over to a sentence about our readings.
+// In this order a picture card and a red one take turns in the phones' deck; on wide screens each card keeps its own
+// place (aff-1 … aff-4 in global.css) whatever the order.
 const heroCards = [
   { n: 1, tone: "cream", art: fool },
   { n: 2, tone: "red" },
-  { n: 3, tone: "red" },
   { n: 4, tone: "cream", art: star },
+  { n: 3, tone: "red" },
 ] as const;
 const featured = featuredListings(18);
 const picked = featuredReviews(6);
