@@ -27,6 +27,11 @@ const nav = [
   { href: localeUrl(lang, "readings"), label: t("nav.readings") },
   { href: localeUrl(lang, "horoscope"), label: t("nav.horoscope") },
 ];
+// Preload the basic Latin file on every page (most letters, digits, the brand) plus the language's own letters.
+const fontPreload = [
+  { subset: "latin" },
+  ...(lang === "tr" || lang === "es" ? [{ subset: "latin-ext" }] : lang === "ru" ? [{ subset: "cyrillic" }] : []),
+];
 const isCurrent = (href: string) => {
   const h = href.replace(/\/$/, "");
   // The home link is only current on the home page; section links also on their sub-pages.
@@ -54,7 +59,7 @@ const isCurrent = (href: string) => {
     <meta property="og:locale" content={meta.tag} />
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
-    <Font cssVariable="--font-sans" preload={[{ subset: lang === "ru" ? "cyrillic" : lang === "tr" || lang === "es" ? "latin-ext" : "latin" }]} />
+    <Font cssVariable="--font-sans" preload={fontPreload} />
     {lang === "ar" && <Font cssVariable="--font-arabic" preload={[{ subset: "arabic" }]} />}
     <slot name="head" />
   </head>

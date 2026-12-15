@@ -18,6 +18,9 @@ export default defineConfig({
       weights: ["400 800"],
       styles: ["normal"],
       subsets: ["latin", "latin-ext", "cyrillic"],
+      // "optional": no swap after the page is drawn, so no flicker. The files are preloaded and small, so they are
+      // almost always ready in time; if one is late, that one page view keeps the fallback and the next uses Mulish.
+      display: "optional",
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
@@ -28,6 +31,7 @@ export default defineConfig({
       weights: ["400 700"],
       styles: ["normal"],
       subsets: ["arabic"],
+      display: "optional",
       fallbacks: [],
       optimizedFallbacks: false,
     },
