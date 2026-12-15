@@ -1,6 +1,6 @@
 ---
-// Root URL: sends the visitor to their browser's language when we have it, otherwise to English. On the host this is
-// normally answered earlier by a language redirect (netlify.toml); this page is the fallback.
+// Root URL: sends the visitor to their browser's language when we have it, otherwise to English. Cloudflare
+// serves it as a plain static file (no Worker code runs), so the redirect happens here, in the browser.
 import { DEFAULT_LOCALE, LOCALES } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 const fallback = localeUrl(DEFAULT_LOCALE);

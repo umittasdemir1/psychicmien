@@ -2,9 +2,9 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
 
-// The site is fully static: every page is built ahead of time and served from a CDN (Netlify now, Cloudflare later).
+// The site is fully static: every page is built ahead of time and served from Cloudflare as static assets.
 // Data that changes (Etsy listings, horoscopes) is written to src/data/ by the GitHub Actions jobs, which commit it
-// and so trigger a rebuild. Nothing here depends on the host.
+// and then deploy (.github/workflows/deploy.yml). Nothing here depends on the host.
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://wizyclub.com",
   output: "static",

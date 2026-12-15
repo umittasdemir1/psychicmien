@@ -1,4 +1,4 @@
-# Daily just after 00:00 UTC: write the day's horoscopes in every site language and commit them (triggers a rebuild).
+# Daily just after 00:00 UTC: write the day's horoscopes in every site language and commit them (then deploys the site).
 name: Daily horoscopes
 on:
   schedule:
@@ -15,6 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,6 +32,7 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
       - name: Commit changes
+        id: commit
         run: |
           git add src/data/horoscopes
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
@@ -38,3 +41,9 @@ jobs:
           git commit -m "data: daily horoscopes"
           git pull --rebase
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

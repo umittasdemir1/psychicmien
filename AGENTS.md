@@ -13,12 +13,15 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
 - **Data comes from GitHub Actions, never from the browser or at request time:**
   - `scripts/sync-etsy.ts` → `src/data/etsy/*.json`, every 6 h (Etsy API Terms: listing content ≤ 6 h old).
   - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI).
-  The commit triggers a rebuild on the host.
+  After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
 - **Etsy:** only public, API-key-only endpoints. Never use or refresh the OAuth token of the private panel
   (thedottiefamily.com, repo `umittasdemir1/etsy`): only the panel's live Worker may refresh it. The Etsy attribution
   notice (`src/config/site.ts`) must stay on every page. All outbound Etsy links go through `etsyLink()`.
-- **Hosting:** Netlify now (`netlify.toml`), Cloudflare later (same account as the panel). Keep the site host-agnostic:
-  no host-specific runtime features. Do not add Cloudflare D1: its free-plan limits are shared with the panel.
+- **Hosting:** Cloudflare Workers, static assets only (`wrangler.jsonc`, `public/_headers`), on wizyclub.com, in the same
+  account as the private panel. Deployed only from GitHub Actions (`deploy.yml`, secrets `CLOUDFLARE_API_TOKEN`,
+  `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and
+  unlimited, Worker invocations count against the free-plan limits shared with the panel. Do not add Cloudflare D1
+  either, for the same reason. Never touch the account's other Workers (`psychicmien-panel`, `thedottiefamily`, ...).
 - **Brand name** lives only in `src/config/site.ts`.
 
 ## Commands
@@ -26,6 +29,7 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
 ```bash
 npm run dev            # local dev server
 npm run build          # static build into dist/
+npx wrangler deploy    # deploy dist/ (normally done by CI; needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID)
 npx astro check        # type check
 npm run sync:etsy      # needs ETSY_API_KEYSTRING, ETSY_SHARED_SECRET
 npm run gen:horoscopes # needs OPENAI_API_KEY, OPENAI_MODEL
