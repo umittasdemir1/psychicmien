@@ -8,23 +8,25 @@ import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://wizyclub.com",
   output: "static",
-  // One font, Mulish, downloaded at build time and served from the site itself: no request to Google from the visitor.
-  // Mulish has no Arabic, so the Arabic pages add Google Sans for Arabic letters.
+  // One font, Commissioner, downloaded at build time and served from the site itself: no request to Google from the visitor.
+  // Commissioner has no Arabic, so the Arabic pages add Google Sans for Arabic letters.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Mulish",
+      name: "Commissioner",
       cssVariable: "--font-sans",
-      weights: ["400 800"],
+      weights: ["300 800"],
       styles: ["normal"],
       subsets: ["latin", "latin-ext", "cyrillic"],
+      // FLAR (flair) 0 = plain sans for text, 100 = flared, serif-like ends for headings: one file, two voices.
+      options: { experimental: { variableAxis: { FLAR: [["0", "100"]] } } },
       // "optional": no swap after the page is drawn, so no flicker. The files are preloaded and small, so they are
-      // almost always ready in time; if one is late, that one page view keeps the fallback and the next uses Mulish.
+      // almost always ready in time; if one is late, that one page view keeps the fallback and the next uses it.
       display: "optional",
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
-      // Arabic letters only, loaded only on the Arabic pages; Latin text there stays in Mulish.
+      // Arabic letters only, loaded only on the Arabic pages; Latin text there stays in Commissioner.
       provider: fontProviders.google(),
       name: "Google Sans",
       cssVariable: "--font-arabic",

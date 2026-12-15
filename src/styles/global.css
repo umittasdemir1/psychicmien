@@ -35,7 +35,7 @@
   color-scheme: light;
 }
 
-/* Arabic letters in Google Sans (its font file covers only the Arabic range), everything else stays in Mulish. */
+/* Arabic letters in Google Sans (its font file covers only the Arabic range), everything else stays in Commissioner. */
 :lang(ar) {
   --font-body: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
 }
@@ -87,9 +87,10 @@ h1,
 h2,
 h3 {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: 700;
+  font-variation-settings: "FLAR" 100;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   margin: 0;
   text-wrap: balance;
 }
