@@ -142,7 +142,7 @@ const isCurrent = (href: string) => {
     <header class="site-header">
       <div class="container-wide header-row">
         <nav class="header-pages" aria-label={t("nav.main")}>
-          {nav.slice(1).map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
         </nav>
         <details class="search dropdown">
           <summary class="icon-btn" aria-label={t("search.open")}>
