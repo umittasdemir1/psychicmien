@@ -15,8 +15,8 @@ import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
 import { SITE } from "../../config/site";
 import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
-import fool from "../../assets/tarot/fool.png";
-import star from "../../assets/tarot/star.png";
+import fool from "../../assets/tarot/00-fool.png";
+import star from "../../assets/tarot/17-star.png";
 
 export const getStaticPaths = localePaths;
 
@@ -74,7 +74,7 @@ const faqLd = {
           )}
         </ul>
         <div class="hero-actions">
-          <a class="hero-link" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
+          <a class="hero-link" href={localeUrl(lang, "free-tarot")}>{t("cta.getReading")}</a>
           <a class="hero-link" href={localeUrl(lang, "horoscope")}>{t("cta.readHoroscope")}</a>
         </div>
       </div>

@@ -2350,6 +2350,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   inline-size: 100%;
   block-size: 68%;
   object-fit: cover;
+  object-position: top;
   -webkit-mask-image: linear-gradient(#000 55%, transparent);
   mask-image: linear-gradient(#000 55%, transparent);
 }
@@ -3639,6 +3640,270 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   .product-buy {
     max-inline-size: none;
   }
+}
+
+/* ---------- Free tarot reading (/free-tarot) ----------
+   The hero cards' paper: our card back picture, sand grained faces with the card's picture
+   or its icon on a red circle, its number and name. The deck is dealt left to right on a shallow arc (positions --x,
+   --y, --r set by the page's script), picks fly to the three slots and turn over. Card text scales with the card
+   (cqi). */
+.tarot-table {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: #fefaf4;
+  --tarot-red: #c23a2c;
+  padding-block: 0 var(--section);
+}
+
+.tarot-step {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.tarot-spread {
+  --tc-w: clamp(54px, 7vw, 100px);
+  position: relative;
+  min-block-size: calc(var(--tc-w) * 2.2);
+  transition: block-size 0.3s;
+}
+
+.tc {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0; /* the script's --x counts from the left edge in every language */
+  inline-size: var(--tc-w);
+  aspect-ratio: 5 / 8;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  container-type: inline-size;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg));
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), translate 0.25s ease-out, opacity 0.4s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gathered .tc {
+  transition: none;
+}
+
+@media (hover: hover) {
+  .tarot-spread .tc:hover {
+    translate: 0 -14px;
+  }
+}
+
+/* Once three are picked the rest of the deck fades back as one (per card, the overlaps showed as darker bands). */
+.tarot-spread.spent {
+  opacity: 0.3;
+  pointer-events: none;
+  transition: opacity 0.5s, block-size 0.3s;
+}
+
+/* In a slot: full width of the slot, no spread position. */
+.tc.in-slot {
+  position: relative;
+  inline-size: 100%;
+  transform: none;
+  cursor: default;
+}
+
+.tc-inner {
+  position: relative;
+  display: block;
+  block-size: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tc.open .tc-inner {
+  transform: rotateY(180deg);
+}
+
+.tc-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 8cqi;
+  box-shadow: 0 1px 3px rgb(40 20 12 / 14%), 0 10px 22px -10px rgb(40 20 12 / 40%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* The back: our card back picture (src/assets/tarot/back.png, set as --tc-back by the page). */
+.tc-back {
+  background: var(--tc-back) center / cover no-repeat, var(--tarot-red);
+}
+
+/* The face: the grain softened under a wash of the paper colour, so the card reads cream, not grey. */
+.tc-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(rgb(254 250 244 / 80%), rgb(254 250 244 / 80%)), var(--grain), var(--paper);
+  background-size: auto, 180px 180px, auto;
+  color: #3a1d14;
+}
+
+.tc-art {
+  position: absolute;
+  inset: 0 0 auto;
+  inline-size: 100%;
+  block-size: 74%;
+  object-fit: cover;
+  object-position: top; /* the deck's pictures keep their subject in the upper part */
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+
+.tc-emblem {
+  position: absolute;
+  inset-block-start: 22%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  inline-size: 54cqi;
+  block-size: 54cqi;
+  border-radius: 50%;
+  background: var(--grain), var(--tarot-red);
+  background-size: 180px 180px, auto;
+  color: #ffffff;
+}
+
+[dir="rtl"] .tc-emblem {
+  translate: 50% 0;
+}
+
+.tc-emblem svg {
+  inline-size: 30cqi;
+  block-size: 30cqi;
+}
+
+.tc-num {
+  position: absolute;
+  inset-block-start: 6cqi;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: max-content;
+  padding: 0.5cqi 3.5cqi;
+  border-radius: 999px;
+  background: rgb(254 250 244 / 88%);
+  font-family: var(--font-head);
+  font-size: 9cqi;
+  letter-spacing: 0.08em;
+}
+
+.tc-name {
+  position: absolute;
+  inset-inline: 5cqi;
+  inset-block-end: 7cqi;
+  font-family: var(--font-head);
+  font-size: 11cqi;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* The three places for the picks, each with its label; the card's name, keywords and meaning come under it. */
+.tarot-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+
+.tarot-slot {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.slot-label {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slot-card {
+  inline-size: min(100%, 12rem);
+  aspect-ratio: 5 / 8;
+  border: 1.5px dashed var(--line);
+  border-radius: 1rem;
+}
+
+.slot-card:has(.tc) {
+  border-color: transparent;
+}
+
+.slot-text {
+  display: grid;
+  gap: 0.35rem;
+  max-inline-size: 22rem;
+}
+
+.slot-name {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+}
+
+.slot-keys {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.slot-meaning {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* After the reading: draw again, and the way on to a personal reading on a sand-to-red paper card. */
+.tarot-after {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.tarot-cta {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  inline-size: min(100%, 44rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.5rem;
+  background: var(--grain), linear-gradient(160deg, var(--paper) 35%, #f1d9cf 100%);
+  background-size: 180px 180px, auto;
+  box-shadow: 0 2px 6px rgb(40 20 12 / 10%), 0 22px 40px -14px rgb(40 20 12 / 30%);
+}
+
+.tarot-cta p {
+  margin: 0;
+  max-inline-size: 34rem;
+}
+
+/* Phones: each slot a row, the card at the start and its text beside it. */
+@media (max-width: 640px) {
+  .tarot-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .tarot-slot {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-areas: "card label" "card text";
+    justify-items: start;
+    align-items: start;
+    column-gap: 1rem;
+    text-align: start;
+  }
+
+  .slot-label { grid-area: label; }
+  .slot-card { grid-area: card; inline-size: 100%; }
+  .slot-text { grid-area: text; }
 }
 
 /* ---------- FAQ ---------- */
