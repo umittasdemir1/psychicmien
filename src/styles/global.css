@@ -1294,9 +1294,12 @@ summary.icon-btn::-webkit-details-marker {
     animation: menu-in 0.25s ease;
   }
 
-  .menu-open,
-  .menu-open body {
-    overflow: hidden;
+  /* The page behind stays still without locking its scrolling (on phones, overflow: hidden on the page sent it back
+     to the top and shook the announcement bar): the sheet keeps its own scrolling to itself, and the bar and the
+     header above it do not scroll the page while the menu is open. */
+  .menu-open .announcement,
+  .menu-open .site-header {
+    touch-action: none;
   }
 
   .search-bar {
