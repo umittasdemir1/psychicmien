@@ -609,12 +609,11 @@ const isCurrent = (href: string) => {
           chips.addEventListener("scroll", page, { passive: true });
           chips.replaceChildren(...popular.map((id) => {
             const d = data[id];
-            const c = el("button", { type: "button", class: "hashtag nr-card", title: d.t },
-              el("span", { class: "nr-card-top" }, el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "32", height: "32", loading: "lazy" })),
-                el("span", { class: "nr-card-id" }, el("span", { class: "nr-card-name" }, el("span", { class: "nr-card-title", lang: "en", dir: "auto" }, d.t)),
-                  el("span", { class: "nr-card-sym" }, d.c))),
-              el("span", { class: "nr-card-img" }, el("img", { src: d.img, alt: "", loading: "lazy" })),
-              el("span", { class: "nr-card-price" }, money(d.usd)));
+            // The product picture, square with round corners: its type on top, its price at the bottom left.
+            const c = el("button", { type: "button", class: "nr-card", title: d.t, "aria-label": `${d.t}, ${money(d.usd)}` },
+              el("img", { src: d.img, alt: "", loading: "lazy" }),
+              d.c ? el("span", { class: "hashtag nr-card-type" }, d.c) : null,
+              el("span", { class: "hashtag nr-card-price" }, money(d.usd)));
             c.addEventListener("click", () => openItem(id));
             return c;
           }));
