@@ -117,8 +117,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The page's own scrollbar is not drawn (as in solimbic): the page still scrolls, with no bar on its right and no
+   sideways jump when the bar would come and go. */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 /* Scrollbars inside the page (menu lists, dialogs, …) as in solimbic: no arrow buttons, a clear track kept 18px from
-   the ends, a thin round thumb. The page's own scrollbar is left to the browser. */
+   the ends, a thin round thumb. */
 body *::-webkit-scrollbar {
   inline-size: 12px;
   block-size: 12px;
