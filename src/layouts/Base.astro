@@ -1,7 +1,7 @@
 ---
 import Languages from "@lucide/astro/icons/languages";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
-import Menu from "@lucide/astro/icons/menu";
+import TextAlignStart from "@lucide/astro/icons/text-align-start";
 import Search from "@lucide/astro/icons/search";
 import UserRound from "@lucide/astro/icons/user-round";
 import X from "@lucide/astro/icons/x";
@@ -93,7 +93,7 @@ const isCurrent = (href: string) => {
       <div class="container-wide header-row">
         <details class="mobile-menu dropdown">
           <summary class="icon-btn" aria-label={t("nav.menu")}>
-            <Menu size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
+            <TextAlignStart size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
             <X size={24} stroke-width={1.5} class="when-open" aria-hidden="true" />
           </summary>
           <nav class="mobile-panel" aria-label={t("nav.main")}>
@@ -102,6 +102,10 @@ const isCurrent = (href: string) => {
               {readingTypes.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
             </ul>
             <a class="mobile-panel-link" href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
+            <a class="mobile-panel-link mobile-panel-account" href={ETSY_ACCOUNT_URL} rel="noopener" target="_blank">
+              <UserRound size={20} stroke-width={1.5} aria-hidden="true" />
+              {t("account.label")}
+            </a>
             <p class="mobile-panel-title mobile-panel-lang">
               <Languages size={16} stroke-width={1.5} aria-hidden="true" />
               {t("nav.language")}

@@ -609,6 +609,16 @@ summary.icon-btn::-webkit-details-marker {
   border-color: var(--accent);
 }
 
+.mobile-panel .mobile-panel-account {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 0;
+  border-block-start: 0;
+  padding-block-start: 0.7rem;
+  font-weight: 400;
+}
+
 .mobile-panel-link {
   margin-block-start: 0.5rem;
   border-block-start: 1px solid var(--line);
@@ -617,21 +627,29 @@ summary.icon-btn::-webkit-details-marker {
   font-weight: 500;
 }
 
-/* Mobile: hamburger at the start, logo in the middle, search and account at the end; the language is in the menu. */
+/* Mobile: search at the start, logo in the middle, menu at the end; account and language are in the menu. */
 @media (max-width: 820px) {
   .header-row {
     gap: 0;
     min-block-size: 4rem;
   }
 
-  /* Search and account sit close together; the tap area stays 40px, at the edge of the phone's touch target size. */
   .header-row .icon-btn {
     inline-size: 2.5rem;
     block-size: 2.5rem;
   }
 
   .search {
-    margin-inline-end: -0.25rem;
+    margin-inline-start: 0;
+  }
+
+  .mobile-menu {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
+  .header-row > .account {
+    display: none;
   }
 
   .mobile-menu {
