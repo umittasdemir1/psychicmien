@@ -2151,7 +2151,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
    cards drop their detail line and get tighter so all six fit). */
 .grid-6 {
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem; /* as the reviews */
 }
 
 .grid-6 .listing-body {

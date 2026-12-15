@@ -78,9 +78,14 @@ const faqLd = {
         <h2>{t("home.featured")}</h2>
         <p class="lead">{t("home.featuredText")}</p>
       </div>
+    </div>
+    <!-- Edge to edge, as the reviews below. -->
+    <div class="container-wide">
       <div class="grid grid-6">
         {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
       </div>
+    </div>
+    <div class="container">
       <div class="center-row">
         <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
       </div>
