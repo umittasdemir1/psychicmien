@@ -88,7 +88,8 @@ async function main() {
     try {
       const raw = await ask(
         `You are a professional translator for a psychic and tarot website. Translate naturally for native ${LANGUAGE_NAMES[lang]} readers, keeping the warm, personal tone. Keep the same JSON keys. Answer with a JSON object only.`,
-        JSON.stringify(en),
+        // The input itself must mention JSON: OpenAI ignores the instructions for this json_object check.
+        `Translate the values of this JSON object:\n${JSON.stringify(en)}`,
       );
       texts[lang] = complete(raw, LANGUAGE_NAMES[lang]);
     } catch (e) {
