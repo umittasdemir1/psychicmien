@@ -410,11 +410,11 @@ b {
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
   color: var(--text);
-  /* The hero lead's type, at the search's 16px. */
+  /* Exactly the hero lead's type. */
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
   font-weight: 300;
-  line-height: 1.65;
+  line-height: 1.3;
   text-decoration: none;
 }
 
