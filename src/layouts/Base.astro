@@ -7,7 +7,7 @@ import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Coffee from "@lucide/astro/icons/coffee";
-import Eye from "@lucide/astro/icons/eye";
+import Bubbles from "@lucide/astro/icons/bubbles";
 import Heart from "@lucide/astro/icons/heart";
 import Languages from "@lucide/astro/icons/languages";
 import NepaliRupee from "@lucide/astro/icons/nepali-rupee";
@@ -60,7 +60,7 @@ const nav = [
   { href: horoscopeHref, label: t("nav.horoscope"), icon: ZodiacCancer },
 ];
 const TYPE_ICONS: Record<Category, typeof Heart> = {
-  love: Heart, career: HandCoins, tarot: PlayingCardsFan, psychic: Eye, yesno: ChevronsDownUpOffset, coffee: Coffee,
+  love: Heart, career: HandCoins, tarot: PlayingCardsFan, psychic: Bubbles, yesno: ChevronsDownUpOffset, coffee: Coffee,
 };
 const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${c}`, label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
 // Favorites, the watchlist and the header search keep only listing ids in the browser; the page carries each
