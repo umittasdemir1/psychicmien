@@ -1,0 +1,199 @@
+---
+// A reading's own page: its pictures, name, rating, price, the buy button (the only link on to Etsy), its Etsy
+// description, its reviews and similar readings. One page per Etsy listing id and language: /{lang}/readings/{id}/.
+import Base from "../../../layouts/Base.astro";
+import ListingCard from "../../../components/ListingCard.astro";
+import ReviewList from "../../../components/ReviewList.astro";
+import Stars from "../../../components/Stars.astro";
+import Bookmark from "@lucide/astro/icons/bookmark";
+import Heart from "@lucide/astro/icons/heart";
+import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl, readingUrl } from "../../../i18n/url";
+import { useT, type UiKey } from "../../../i18n/ui";
+import { SALE } from "../../../config/site";
+import {
+  categoriesOf, etsyLink, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
+  shortTitle, titleDetail, type Listing,
+} from "../../../lib/etsy";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) =>
+    listings.filter((l) => l.id).map((listing) => ({ params: { lang, id: String(listing.id) }, props: { listing } })),
+  );
+}
+
+interface Props {
+  listing: Listing;
+}
+const { listing } = Astro.props;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const tag = LOCALE_META[lang].tag;
+
+const name = shortTitle(listing);
+const detail = titleDetail(listing);
+const main = mainCategory(listing);
+const usd = listing.price.currency === "USD";
+const now = salePrice(listing.price);
+const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" }).format(-SALE.percent / 100);
+const rating = listingRating(listing);
+const own = reviews.filter((r) => r.listingId === listing.id).sort((a, b) => b.date.localeCompare(a.date));
+const shown = [...own.filter((r) => r.text.trim().length >= 20)].slice(0, 6);
+const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// The Etsy description, kept in English (lang="en"), cut into blocks at blank lines: a short line in capitals is a
+// heading, a block whose lines all start with a bullet or a number is a list, anything else a paragraph.
+type Block = { kind: "h" | "p"; text: string } | { kind: "ul" | "ol"; items: string[] };
+const blocks: Block[] = listing.description
+  .split(/\n\s*\n/)
+  .map((b) => b.trim())
+  .filter(Boolean)
+  .map((b): Block => {
+    const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (lines.length === 1 && lines[0].length <= 40 && /[A-Z]/.test(lines[0]) && lines[0] === lines[0].toUpperCase()) {
+      const h = lines[0].toLowerCase();
+      return { kind: "h", text: h.charAt(0).toUpperCase() + h.slice(1) };
+    }
+    if (lines.every((l) => /^[•●▪\-–*]\s*/.test(l))) return { kind: "ul", items: lines.map((l) => l.replace(/^[•●▪\-–*]\s*/, "")) };
+    if (lines.every((l) => /^\d+[.)]\s+/.test(l))) return { kind: "ol", items: lines.map((l) => l.replace(/^\d+[.)]\s+/, "")) };
+    return { kind: "p", text: lines.join("\n") };
+  });
+
+// Similar readings: the same type first, then the most popular, never this one.
+const related = [
+  ...popularListings.filter((l) => l.id !== listing.id && main && categoriesOf(l).includes(main)),
+  ...popularListings.filter((l) => l.id !== listing.id),
+].filter((l, i, all) => all.findIndex((x) => x.id === l.id) === i).slice(0, 4);
+
+const firstSentence = listing.description.split(/\n/)[0]?.trim() ?? "";
+const description = firstSentence.length > 155 ? `${firstSentence.slice(0, 152).replace(/\s+\S*$/, "")}…` : firstSentence;
+const productLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name,
+  description: firstSentence,
+  image: listing.images.map((i) => i.full),
+  offers: {
+    "@type": "Offer",
+    price: now.amount.toFixed(2),
+    priceCurrency: now.currency,
+    availability: "https://schema.org/InStock",
+    url: etsyLink(listing),
+  },
+  ...(own.length && rating != null
+    ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.toFixed(1), reviewCount: own.length } }
+    : {}),
+};
+---
+
+<Base lang={lang} title={name} description={description} path={`readings/${listing.id}`} image={listing.images[0]?.full}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
+
+  <section class="section product" style="padding-block-start: 1rem">
+    <div class="container">
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
+        <a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span>
+        <a href={localeUrl(lang, "readings")}>{t("readings.title")}</a><span aria-hidden="true">/</span>
+        <span lang="en" dir="auto">{name}</span>
+      </nav>
+
+      <div class="product-grid">
+        <div class="product-gallery">
+          <div class="product-main">
+            {listing.images[0] && (
+              <img id="product-photo" src={listing.images[0].full} alt={name} width="794" height="794" loading="eager" fetchpriority="high" decoding="async" />
+            )}
+          </div>
+          {listing.images.length > 1 && (
+            <div class="product-thumbs">
+              {listing.images.map((img, i) => (
+                <button class="product-thumb" type="button" data-full={img.full} aria-label={t("product.photo", { n: i + 1 })} aria-pressed={i === 0 ? "true" : "false"}>
+                  <img src={img.small} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="product-info">
+          {main && <p class="product-type">{t(`type.${main}` as UiKey)}</p>}
+          <h1 lang="en" dir="auto">{name}</h1>
+          {detail && <p class="product-detail" lang="en" dir="auto">{detail}</p>}
+          {rating != null && (
+            <p class="product-rating">
+              <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={18} />
+              <span>{ratingText}</span>
+              {own.length > 0 && <a href="#product-reviews">{t("product.reviewCount", { n: own.length })}</a>}
+            </p>
+          )}
+          <p class="product-price">
+            <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
+            {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+            {SALE.percent > 0 && <span class="price-off">{off}</span>}
+          </p>
+          <div class="product-actions">
+            <a class="btn btn-primary btn-lg product-buy" href={etsyLink(listing)} rel="noopener" target="_blank">{t("product.buy")}</a>
+            <button class="icon-btn product-save" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
+              <Heart size={22} stroke-width={1.75} aria-hidden="true" />
+            </button>
+            <button class="icon-btn product-save" type="button" data-save="watch" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addWatch")} title={t("saved.addWatch")}>
+              <Bookmark size={22} stroke-width={1.75} aria-hidden="true" />
+            </button>
+          </div>
+          <p class="product-note">{t("product.etsyNote")}</p>
+        </div>
+      </div>
+
+      <div class="product-about">
+        <h2>{t("product.about")}</h2>
+        <div class="product-desc" lang="en" dir="auto">
+          {blocks.map((b) =>
+            b.kind === "h" ? <h3>{b.text}</h3>
+            : b.kind === "ul" ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+            : b.kind === "ol" ? <ol>{b.items.map((i) => <li>{i}</li>)}</ol>
+            : <p>{(b as { text: string }).text}</p>,
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {shown.length > 0 && (
+    <section class="section on-night reviews-section" id="product-reviews">
+      <div class="container">
+        <div class="section-head center">
+          <h2>{t("product.reviews")}</h2>
+        </div>
+      </div>
+      <div class="container-wide">
+        <ReviewList reviews={shown} lang={lang} />
+      </div>
+      {lang !== "en" && <div class="container"><p class="muted reviews-original">{t("reviews.original")}</p></div>}
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <h2>{t("product.related")}</h2>
+        </div>
+        <div class="grid">
+          {related.map((l) => <ListingCard listing={l} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <script is:inline>
+    // The gallery: a thumbnail shows its picture in the big frame.
+    (() => {
+      const photo = document.getElementById("product-photo");
+      const thumbs = [...document.querySelectorAll(".product-thumb")];
+      thumbs.forEach((b) => b.addEventListener("click", () => {
+        photo.src = b.dataset.full;
+        thumbs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      }));
+    })();
+  </script>
+</Base>

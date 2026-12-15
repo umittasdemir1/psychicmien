@@ -42,7 +42,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 ## To do
 
 1. Design review on real phones and desktop; tune spacing, copy and images from feedback.
-2. Confirm the Share & Save link format and apply it in `etsyLink()` (`src/lib/etsy.ts`).
+2. Done: Share & Save links use the shop subdomain (`https://psychicmien.etsy.com/listing/{id}/{slug}`), applied in
+   `etsyLink()` / `etsyShopLink()` (`src/lib/etsy.ts`).
 3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
    live-psychic page with affiliate links, email signup, privacy/terms pages.
 4. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.

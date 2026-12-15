@@ -1,8 +1,9 @@
 ---
-import { etsyLink, formatPrice, listingRating, salePrice, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
+import { formatPrice, listingRating, salePrice, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
 import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
+import { readingUrl } from "../i18n/url";
 import Bookmark from "@lucide/astro/icons/bookmark";
 import Heart from "@lucide/astro/icons/heart";
 import Star from "@lucide/astro/icons/star";
@@ -34,7 +35,7 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
 ---
 
 <article class="listing-card" data-categories={categories.join(" ")} data-search={searchText}>
-  <a class="listing" href={etsyLink(listing)} rel="noopener" target="_blank">
+  <a class="listing" href={readingUrl(lang, listing.id)}>
     <div class="listing-media">
       {img && <img src={img.small} alt="" width="570" height="570" loading={eager ? "eager" : "lazy"} decoding="async" />}
       {rating != null && (

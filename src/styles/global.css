@@ -3429,6 +3429,205 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   }
 }
 
+/* ---------- Reading page (/readings/{id}) ----------
+   The gallery at the start, the name, rating, price and buy button beside it (one above the other on phones); the
+   Etsy description under them, then the reading's reviews and similar readings. */
+.product .crumbs {
+  margin-block-end: 1.25rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.product-gallery {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.product-main {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.product-main img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.product-thumbs {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.product-thumb {
+  flex: none;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  cursor: pointer;
+}
+
+.product-thumb[aria-pressed="true"] {
+  border-color: var(--text);
+}
+
+.product-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.product-type {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.product-info h1 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+}
+
+.product-detail {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.product-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.product-rating a {
+  color: var(--text);
+  text-underline-offset: 0.25em;
+}
+
+.product-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0;
+}
+
+.product-price .price-now {
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.product-price .price-was {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.product-price .price-off {
+  display: inline-block;
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 0.5rem;
+}
+
+.product-buy {
+  flex: 1;
+  max-inline-size: 22rem;
+}
+
+.product-save {
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border: 1px solid var(--line);
+}
+
+.product-save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.product-save[data-save="fav"][aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.product-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.product-about {
+  max-inline-size: 48rem;
+  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+}
+
+.product-about h2 {
+  margin-block-end: 1rem;
+}
+
+.product-desc {
+  display: grid;
+  gap: 0.9rem;
+  line-height: 1.65;
+}
+
+.product-desc p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.product-desc h3 {
+  margin-block-start: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.product-desc :is(ul, ol) {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.product-desc li + li {
+  margin-block-start: 0.3rem;
+}
+
+@media (max-width: 760px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-buy {
+    max-inline-size: none;
+  }
+}
+
 /* ---------- FAQ ---------- */
 
 /* No cards: the questions sit on the page, a thin line between them, a plain + that turns to − when open. */

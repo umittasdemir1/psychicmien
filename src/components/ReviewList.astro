@@ -1,10 +1,11 @@
 ---
 import X from "@lucide/astro/icons/x";
 import Stars from "./Stars.astro";
-import { etsyLink, formatPrice, listingById, mainCategory, salePrice, shortTitle, type Review } from "../lib/etsy";
+import { formatPrice, listingById, mainCategory, salePrice, shortTitle, type Review } from "../lib/etsy";
 import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
+import { readingUrl } from "../i18n/url";
 
 interface Props {
   reviews: Review[];
@@ -31,7 +32,7 @@ const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always"
           <blockquote lang="en" dir="auto"><p>“{r.text.trim()}”</p></blockquote>
           {listing && (
             <figcaption>
-              <a class="review-listing" href={etsyLink(listing)} rel="noopener" target="_blank">
+              <a class="review-listing" href={readingUrl(lang, listing.id)}>
                 {img && <img src={img.small} alt={shortTitle(listing)} width="570" height="570" loading="lazy" decoding="async" />}
                 <span class="review-listing-text">
                   {category && <span class="review-listing-name">{t(`type.${category}` as UiKey)}</span>}

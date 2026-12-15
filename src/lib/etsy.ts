@@ -55,12 +55,20 @@ export const shop = shopFile as Synced & Shop;
 export const reviews = (reviewsFile as Synced & { reviews: Review[] }).reviews;
 
 /**
- * Link to a listing on Etsy. Every outbound Etsy link goes through here so the Share & Save format can be applied in
- * one place once it is confirmed (the shop's Share & Save credit only counts links made in Etsy's share format).
+ * Etsy's Share & Save format: links on the shop's own subdomain (https://psychicmien.etsy.com/...), the form Etsy gives
+ * when the shop shares a listing; the shop's Share & Save credit only counts links made this way. Every outbound Etsy
+ * link goes through etsyLink() or etsyShopLink().
  */
+const SHARE_ORIGIN = `https://${SITE.etsyShopName.toLowerCase()}.etsy.com`;
+
+/** A listing on Etsy, Share & Save form: https://psychicmien.etsy.com/listing/{id}/{slug}. */
 export function etsyLink(listing: Listing): string {
-  return listing.url;
+  const path = listing.url ? new URL(listing.url).pathname : `/listing/${listing.id}`;
+  return `${SHARE_ORIGIN}${path}`;
 }
+
+/** The shop on Etsy, Share & Save form (the subdomain is the shop's home page). */
+export const etsyShopLink = (): string => `${SHARE_ORIGIN}/`;
 
 /** The shop's per-sign tarot reading, matched by the sign's English name in the title (e.g. "Scorpio Tarot Reading"). */
 export function readingForSign(englishName: string): Listing | undefined {
@@ -69,7 +77,7 @@ export function readingForSign(englishName: string): Listing | undefined {
 }
 
 export function formatPrice(p: Listing["price"], localeTag: string): string {
-  return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency }).format(p.amount);
+  return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency, currencyDisplay: "narrowSymbol" }).format(p.amount);
 }
 
 /** A price with the site-wide sale (SALE in src/config/site.ts) taken off, to the cent. */
@@ -174,4 +182,4 @@ export function listingRating(listing: Listing): number | null {
   return shop.reviewAverage ?? null;
 }
 
-export const shopReviewsUrl = () => `${shop.url || SITE.etsyShopUrl}#reviews`;
+export const shopReviewsUrl = () => `${etsyShopLink()}#reviews`;
