@@ -27,7 +27,7 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
 - **Brand name** lives only in `src/config/site.ts`.
 - **Icons:** Lucide only, via `@lucide/astro` with per-icon imports (`import Star from "@lucide/astro/icons/star"`).
   No emoji or text glyphs (→ ★ ⚡) as icons. No arrow icons on buttons or links (one exception, asked for: the
-  announcement link shows an arrow-right on mouse hover).
+  announcement link shows a move-right arrow on mouse hover).
 - **Logo:** `public/images/logo-light.svg` (light backgrounds) and `logo-dark.svg` (dark); the favicon is its swirl.
 
 ## Commands
