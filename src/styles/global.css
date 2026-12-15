@@ -31,6 +31,8 @@
   /* The bands (announcement bar, reviews, footer): the same red → wine, left to right, so a thin bar and a tall section
      look alike. */
   --band-gradient: linear-gradient(90deg, #c92519 0%, #9a2a33 50%, #722f37 100%);
+  /* The footer: black in four stops, white text. */
+  --footer-gradient: linear-gradient(90deg, #000000 0%, #161616 34%, #0b0b0b 68%, #1d1d1d 100%);
   --clay-hover: #a81d12;
   --gold: #722f37;
   --star: #ffc700;
@@ -3099,9 +3101,10 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* The same ground and text colour as the reviews section. */
 .site-footer {
+  --night-ink: #ffffff;
   padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
-  background: var(--band-gradient);
-  color: var(--night-ink);
+  background: var(--footer-gradient);
+  color: #ffffff;
   font-size: 0.925rem;
 }
 
