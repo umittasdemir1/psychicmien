@@ -13,9 +13,8 @@ import Languages from "@lucide/astro/icons/languages";
 import NepaliRupee from "@lucide/astro/icons/nepali-rupee";
 import Hourglass from "@lucide/astro/icons/hourglass";
 import LampDesk from "@lucide/astro/icons/lamp-desk";
-import House from "@lucide/astro/icons/house";
-import MoonStar from "@lucide/astro/icons/moon-star";
-import Sparkles from "@lucide/astro/icons/sparkles";
+import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
+import ZodiacCancer from "@lucide/astro/icons/zodiac-cancer";
 import Star from "@lucide/astro/icons/star";
 import WandSparkles from "@lucide/astro/icons/wand-sparkles";
 import TextAlignStart from "@lucide/astro/icons/text-align-start";
@@ -55,10 +54,10 @@ const here = Astro.url.pathname.replace(/\/$/, "");
 // settings panel (account, language, currency). Reading types open the readings page with that filter on (?c=love).
 const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
+// (no Home: the logo goes home)
 const nav = [
-  { href: localeUrl(lang), label: t("nav.home"), icon: House },
-  { href: readingsHref, label: t("nav.readings"), icon: Sparkles },
-  { href: horoscopeHref, label: t("nav.horoscope"), icon: MoonStar },
+  { href: readingsHref, label: t("nav.readings"), icon: PlayingCardsFan },
+  { href: horoscopeHref, label: t("nav.horoscope"), icon: ZodiacCancer },
 ];
 const TYPE_ICONS: Record<Category, typeof Heart> = {
   love: Heart, career: BriefcaseBusiness, tarot: WandSparkles, psychic: Eye, yesno: Hourglass, coffee: Coffee,
