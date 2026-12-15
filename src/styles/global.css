@@ -1961,6 +1961,17 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   letter-spacing: -0.02em;
 }
 
+/* Arabic letters reach far above and below the line, and spacing letters apart breaks their joins: Arabic headings get
+   more room between lines and no letter spacing. */
+:lang(ar) :is(h1, h2, h3) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+:lang(ar) .hero h1 {
+  line-height: 1.3;
+}
+
 .hero h1 em {
   font-style: italic;
   color: var(--accent);
@@ -1987,18 +1998,12 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   container-type: inline-size;
 }
 
-/* Too narrow for both side by side: one above the other, still the same size (the wider one's, at least 15rem). */
-@container (max-width: 42rem) {
+/* Too narrow for both side by side (two 15rem buttons and the gap): one above the other, both as wide as the
+   column. */
+@container (max-width: 31rem) {
   .hero-actions {
+    grid-auto-columns: 1fr;
     grid-auto-flow: row;
-    grid-template-columns: minmax(15rem, max-content);
-  }
-}
-
-/* Phones: both as wide as the column. */
-@container (max-width: 30rem) {
-  .hero-actions {
-    grid-template-columns: 1fr;
     inline-size: 100%;
   }
 }
