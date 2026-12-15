@@ -423,6 +423,16 @@ b {
   background: var(--bg-soft);
 }
 
+/* The header's buttons and links are never selected as text. */
+.site-header summary,
+.site-header button,
+.site-header .brand,
+.header-pages a,
+.icon-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Round icon buttons: search, account, menu. */
 .icon-btn {
   display: inline-grid;
@@ -1924,7 +1934,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 }
 
 /* The two hero buttons are always the same size, in every language: side by side, each 20.5rem (room for the longest
-   label, Russian) or as wide as the wider one; stacked when the column is too narrow, both as wide as the column. */
+   label, Russian) or as wide as the wider one. */
 .hero-actions {
   display: grid;
   grid-auto-columns: minmax(20.5rem, 1fr);
@@ -1940,10 +1950,22 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   text-align: center;
 }
 
-@media (max-width: 1100px) {
+.hero-copy {
+  container-type: inline-size;
+}
+
+/* Too narrow for both side by side: one above the other, still the same size (the wider one's, at least 20.5rem). */
+@container (max-width: 42rem) {
   .hero-actions {
-    grid-auto-columns: 1fr;
     grid-auto-flow: row;
+    grid-template-columns: minmax(20.5rem, max-content);
+  }
+}
+
+/* Phones: both as wide as the column. */
+@container (max-width: 30rem) {
+  .hero-actions {
+    grid-template-columns: 1fr;
     inline-size: 100%;
   }
 }

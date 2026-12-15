@@ -380,6 +380,12 @@ const isCurrent = (href: string) => {
           menus.forEach((o) => { if (o !== d) o.open = false; });
           d.querySelector("input")?.focus();
         }));
+        // Quick clicks on the header's buttons (opening and closing the menu) count as a double or triple click, and the
+        // browser then selected the nearest text, the hero's. In the header and its menus, a press after the first never
+        // starts a selection (the search box keeps double-click to select a word).
+        document.querySelector(".site-header").addEventListener("mousedown", (e) => {
+          if (e.detail > 1 && !e.target.closest("input")) e.preventDefault();
+        });
         const search = document.querySelector("details.search");
         search.querySelector(".search-close").addEventListener("click", () => { search.open = false; search.querySelector("summary").focus(); });
         // (a dialog opened from the menu, the saved lists, keeps the menu open under it)
@@ -403,7 +409,10 @@ const isCurrent = (href: string) => {
           pages.forEach((p) => { p.hidden = p.dataset.page !== name; });
           if (focus) (name ? menu.querySelector(`[data-page="${name}"] .menu-back`) : menu.querySelector(`[data-open="${focus}"]`))?.focus({ focusVisible: false });
         };
-        const folds = [...menu.querySelectorAll(".pref-fold")];
+        // Only the heads that fold something open (Theme, Language, Currency): the Favorites and Watchlist rows share
+        // their look but open a dialog, and folding them hid the row after each one (the Watchlist and Theme vanished
+        // after the menu was closed).
+        const folds = [...menu.querySelectorAll(".pref-fold:not(.pref-saved)")];
         const fold = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.hidden = !open; };
         // Inter (the menu's font) is fetched once the page has loaded, so the menu opens in it without a swap.
         addEventListener("load", () => setTimeout(() => {
