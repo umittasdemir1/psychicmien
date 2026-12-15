@@ -1,6 +1,5 @@
 ---
 import Languages from "@lucide/astro/icons/languages";
-import ChevronDown from "@lucide/astro/icons/chevron-down";
 import TextAlignStart from "@lucide/astro/icons/text-align-start";
 import Search from "@lucide/astro/icons/search";
 import UserRound from "@lucide/astro/icons/user-round";
@@ -29,8 +28,8 @@ const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(localeUrl(lang, path), Astro.site);
 const here = Astro.url.pathname.replace(/\/$/, "");
-// Header tabs: the logo already links home, so no "Home" tab. "Readings" opens a menu of reading types, each one the
-// readings page with that filter on (?c=love). The footer keeps the full list.
+// Header menu: the reading types (each one the readings page with that filter on, ?c=love), horoscopes, the visitor's
+// Etsy orders and the languages. The logo links home. The footer keeps the full list.
 const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
 const readingTypes = [
@@ -91,32 +90,6 @@ const isCurrent = (href: string) => {
     )}
     <header class="site-header">
       <div class="container-wide header-row">
-        <details class="mobile-menu dropdown">
-          <summary class="icon-btn" aria-label={t("nav.menu")}>
-            <TextAlignStart size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
-            <X size={24} stroke-width={1.5} class="when-open" aria-hidden="true" />
-          </summary>
-          <nav class="mobile-panel" aria-label={t("nav.main")}>
-            <p class="mobile-panel-title">{t("nav.readings")}</p>
-            <ul>
-              {readingTypes.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
-            </ul>
-            <a class="mobile-panel-link" href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
-            <a class="mobile-panel-link mobile-panel-account" href={ETSY_ACCOUNT_URL} rel="noopener" target="_blank">
-              <UserRound size={20} stroke-width={1.5} aria-hidden="true" />
-              {t("account.label")}
-            </a>
-            <p class="mobile-panel-title mobile-panel-lang">
-              <Languages size={16} stroke-width={1.5} aria-hidden="true" />
-              {t("nav.language")}
-            </p>
-            <ul class="mobile-langs">
-              {LOCALES.map((l) => (
-                <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_META[l].name}</a></li>
-              ))}
-            </ul>
-          </nav>
-        </details>
         <details class="search dropdown">
           <summary class="icon-btn" aria-label={t("search.open")}>
             <Search size={22} stroke-width={1.5} aria-hidden="true" />
@@ -132,31 +105,31 @@ const isCurrent = (href: string) => {
         <a class="brand" href={localeUrl(lang)}>
           <img src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
         </a>
-        <nav class="main-nav" aria-label={t("nav.main")}>
-          <details class="nav-menu dropdown">
-            <summary aria-current={isCurrent(readingsHref) ? "page" : undefined}>
-              {t("nav.readings")}
-              <ChevronDown size={16} stroke-width={1.5} class="chevron" aria-hidden="true" />
-            </summary>
+        <details class="site-menu dropdown">
+          <summary class="icon-btn" aria-label={t("nav.menu")}>
+            <TextAlignStart size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
+            <X size={24} stroke-width={1.5} class="when-open" aria-hidden="true" />
+          </summary>
+          <nav class="menu-panel" aria-label={t("nav.main")}>
+            <p class="menu-title">{t("nav.readings")}</p>
             <ul>
               {readingTypes.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
             </ul>
-          </details>
-          <a href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
-        </nav>
-        <a class="icon-btn account" href={ETSY_ACCOUNT_URL} rel="noopener" target="_blank" aria-label={t("account.label")} title={t("account.label")}>
-          <UserRound size={22} stroke-width={1.5} aria-hidden="true" />
-        </a>
-        <details class="lang-switch dropdown">
-          <summary aria-label={t("nav.language")}>
-            <Languages size={18} aria-hidden="true" />
-            {meta.name}
-          </summary>
-          <ul>
-            {LOCALES.map((l) => (
-              <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_META[l].name}</a></li>
-            ))}
-          </ul>
+            <a class="menu-link" href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
+            <a class="menu-link menu-account" href={ETSY_ACCOUNT_URL} rel="noopener" target="_blank">
+              <UserRound size={20} stroke-width={1.5} aria-hidden="true" />
+              {t("account.label")}
+            </a>
+            <p class="menu-title menu-lang">
+              <Languages size={16} stroke-width={1.5} aria-hidden="true" />
+              {t("nav.language")}
+            </p>
+            <ul class="menu-langs">
+              {LOCALES.map((l) => (
+                <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_META[l].name}</a></li>
+              ))}
+            </ul>
+          </nav>
         </details>
       </div>
     </header>
@@ -196,7 +169,7 @@ const isCurrent = (href: string) => {
     </footer>
 
     <script is:inline>
-      // Header menus (mobile menu, search, reading types, language): one open at a time; close on outside click or Escape.
+      // Header menus (search, menu): one open at a time; close on outside click or Escape.
       (() => {
         const menus = [...document.querySelectorAll("details.dropdown")];
         menus.forEach((d) => d.addEventListener("toggle", () => {
