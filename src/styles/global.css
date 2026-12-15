@@ -27,6 +27,9 @@
   --btn-gradient: linear-gradient(135deg, #c92519 0%, #9a2a33 50%, #722f37 100%);
   --btn-gradient-hover: linear-gradient(135deg, #a81d12 0%, #7e2229 50%, #5a232a 100%);
   --brand-gradient: var(--btn-gradient);
+  /* The bands (announcement bar, reviews, footer): the same red → wine, left to right, so a thin bar and a tall section
+     look alike. */
+  --band-gradient: linear-gradient(90deg, #c92519 0%, #9a2a33 50%, #722f37 100%);
   --clay-hover: #a81d12;
   --gold: #722f37;
   --star: #ffc700;
@@ -305,7 +308,7 @@ b {
   position: sticky;
   inset-block-start: 0;
   z-index: 50; /* above the header, which scrolls away under it */
-  background: var(--brand-gradient);
+  background: var(--band-gradient);
   color: var(--night-ink);
   font-size: 0.9rem;
   text-align: center;
@@ -1320,7 +1323,7 @@ summary.icon-btn::-webkit-details-marker {
 }
 
 .reviews-section {
-  background: var(--brand-gradient);
+  background: var(--band-gradient);
 }
 
 .reviews-section .muted,
@@ -1780,7 +1783,7 @@ summary.icon-btn::-webkit-details-marker {
 /* The same ground and text colour as the reviews section. */
 .site-footer {
   padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
-  background: var(--brand-gradient);
+  background: var(--band-gradient);
   color: var(--night-ink);
   font-size: 0.925rem;
 }
