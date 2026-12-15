@@ -88,6 +88,10 @@ const faqLd = {
         {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
       </div>
     </div>
+    <!-- Phones: the first six, two by three, and a link to all of them instead of the chevrons. -->
+    <div class="container feat-all">
+      <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
+    </div>
     <div class="feat-nav">
       <button class="feat-arrow" type="button" data-dir="-1" aria-controls="feat-row" aria-label={t("search.prev")} aria-disabled="true">
         <ChevronLeft size={20} stroke-width={2} class="flip" aria-hidden="true" />

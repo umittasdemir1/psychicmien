@@ -2250,11 +2250,31 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   }
 }
 
+.feat-all {
+  display: none;
+}
+
 @media (max-width: 560px) {
+  /* Phones: no sideways row, the first six two by three, and "view all" in place of the chevrons. */
   .feat-row {
     --feat-gap: 0.75rem;
-    --feat-per: 2;
-    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .feat-row > :nth-child(n + 7) {
+    display: none;
+  }
+
+  .feat-nav {
+    display: none;
+  }
+
+  .feat-all {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 2rem;
   }
 
   .feat-row .listing-detail {
@@ -2392,7 +2412,10 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   margin-inline-end: 0.4em;
   color: var(--text);
   font-weight: 300;
-  text-decoration: line-through 1px var(--text);
+  /* longhands: some phone browsers drop the whole shorthand when it carries a thickness */
+  text-decoration-line: line-through;
+  text-decoration-color: var(--text);
+  text-decoration-thickness: 1px;
 }
 
 .price-now {
