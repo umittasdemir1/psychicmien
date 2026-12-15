@@ -534,7 +534,7 @@ const isCurrent = (href: string) => {
         }
         document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => toggleSaved(b.dataset.save, Number(b.dataset.id))));
 
-        const dialog = document.querySelector(".saved-dialog");
+        const dialog = document.querySelector(".saved-dialog:not(.review-dialog)");
         const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");
         let kind = "fav";
         function drawDialog() {

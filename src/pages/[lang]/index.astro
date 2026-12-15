@@ -1,4 +1,6 @@
 ---
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Plus from "@lucide/astro/icons/plus";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
@@ -24,7 +26,7 @@ const rating = shop.reviewAverage !== null
 const readingsShort = shop.salesCount !== null
   ? `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(shop.salesCount / 100) / 10)}K`
   : null;
-const featured = featuredListings(6);
+const featured = featuredListings(18);
 const picked = featuredReviews(6);
 const photo = shopPhoto(500);
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
@@ -79,17 +81,41 @@ const faqLd = {
         <p class="lead">{t("home.featuredText")}</p>
       </div>
     </div>
-    <!-- Edge to edge, as the reviews below. -->
+    <!-- Edge to edge, as the reviews below: a row that scrolls sideways, six at a time (two by three on phones), with
+         the search card's chevrons under it. -->
     <div class="container-wide">
-      <div class="grid grid-6">
+      <div class="feat-row" id="feat-row">
         {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
       </div>
     </div>
-    <div class="container">
-      <div class="center-row">
-        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
-      </div>
+    <div class="feat-nav">
+      <button class="feat-arrow" type="button" data-dir="-1" aria-controls="feat-row" aria-label={t("search.prev")} aria-disabled="true">
+        <ChevronLeft size={20} stroke-width={2} class="flip" aria-hidden="true" />
+      </button>
+      <button class="feat-arrow" type="button" data-dir="1" aria-controls="feat-row" aria-label={t("search.next")}>
+        <ChevronRight size={20} stroke-width={2} class="flip" aria-hidden="true" />
+      </button>
     </div>
+    <script is:inline>
+      // The chevrons move the row by one screenful; each greys out at its end.
+      (() => {
+        const row = document.getElementById("feat-row");
+        const [prev, next] = document.querySelectorAll(".feat-arrow");
+        const rtl = getComputedStyle(row).direction === "rtl";
+        const update = () => {
+          const x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth - 2;
+          prev.setAttribute("aria-disabled", String(x <= 2));
+          next.setAttribute("aria-disabled", String(x >= max));
+        };
+        [prev, next].forEach((b) => b.addEventListener("click", () => {
+          if (b.getAttribute("aria-disabled") === "true") return;
+          row.scrollBy({ left: Number(b.dataset.dir) * (rtl ? -1 : 1) * row.clientWidth, behavior: "smooth" });
+        }));
+        row.addEventListener("scroll", update, { passive: true });
+        addEventListener("resize", update);
+        update();
+      })();
+    </script>
   </section>
 
   {picked.length > 0 && (

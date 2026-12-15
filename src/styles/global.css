@@ -42,6 +42,11 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 8px 24px -12px rgb(0 0 0 / 14%);
   --shadow-float: 0 2px 6px rgb(0 0 0 / 5%), 0 20px 40px -20px rgb(0 0 0 / 22%);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 5%), 0 18px 40px -16px rgb(0 0 0 / 20%);
+  /* Reading cards side by side: a shadow that stays inside half the gap between them (at most 6px to each side), so
+     neighbours' shadows never meet and darken into a line. */
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 6%), 0 12px 18px -12px rgb(0 0 0 / 24%);
+  --shadow-card-lift: 0 2px 4px rgb(0 0 0 / 6%), 0 16px 18px -12px rgb(0 0 0 / 26%);
+  --radius-card: 14px;
   /* solimbic's glass (menu, switch, saved lists) */
   --glass-rgb: 245 248 250;
   --glass-edge: rgb(255 255 255 / 80%);
@@ -79,6 +84,8 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px -12px rgb(0 0 0 / 60%);
   --shadow-float: 0 2px 6px rgb(0 0 0 / 30%), 0 20px 40px -20px rgb(0 0 0 / 70%);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 18px 40px -16px rgb(0 0 0 / 70%);
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 30%), 0 12px 18px -12px rgb(0 0 0 / 70%);
+  --shadow-card-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 16px 18px -12px rgb(0 0 0 / 75%);
   --glass-rgb: 42 32 33;
   --glass-edge: rgb(255 255 255 / 7%);
   --glass-even: 0 0 2px rgb(0 0 0 / 25%);
@@ -2147,74 +2154,141 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
 }
 
-/* Home page: six readings, in one row of six on desktop, three by two on tablets, two by three on phones (where the
-   cards drop their detail line and get tighter so all six fit). */
-.grid-6 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.25rem; /* as the reviews */
+/* Home page: the popular readings in a row that scrolls sideways a screenful at a time: six side by side on desktop,
+   three on tablets, two by three on phones (where the cards drop their detail line and get tighter). */
+.feat-row {
+  --feat-gap: 1.25rem; /* as the reviews */
+  --feat-per: 6;
+  display: grid;
+  grid-auto-columns: calc((100% - (var(--feat-per) - 1) * var(--feat-gap)) / var(--feat-per));
+  grid-auto-flow: column;
+  gap: var(--feat-gap);
+  padding-block: 6px 32px; /* room for the cards' shadows, which the scrolling box would cut */
+  margin-block: -6px -32px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.grid-6 .listing-body {
+.feat-row::-webkit-scrollbar {
+  display: none;
+}
+
+.feat-row > * {
+  scroll-snap-align: start;
+}
+
+.feat-row .listing-body {
   padding: 0.9rem 0.9rem 1rem;
 }
 
-.grid-6 .listing-body h3 {
+/* Titles take two lines at most and always two lines of room, so the stars and prices line up across the row. */
+.feat-row .listing-body h3 {
+  display: -webkit-box;
+  min-block-size: calc(2 * 1.12em);
+  overflow: hidden;
   font-size: 1.15rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.grid-6 .listing-detail {
+.feat-row .listing-detail {
+  min-block-size: calc(2 * 1.65em);
+}
+
+.feat-row .listing-detail {
   font-size: 0.85rem;
 }
 
-.grid-6 .listing-foot {
+.feat-nav {
+  position: relative; /* above the row's shadow room */
+}
+
+.feat-row .listing-foot {
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
+/* The chevrons, where the "view all" button was: round glass buttons as in the search card. */
+.feat-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-block-start: 2rem;
+}
+
+.feat-arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.15s;
+}
+
+.feat-arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .feat-arrow:not([aria-disabled="true"]):hover {
+    background: var(--bg-soft);
+  }
+}
+
 @media (max-width: 1024px) {
-  .grid-6 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .feat-row {
+    --feat-per: 3;
   }
 }
 
 @media (max-width: 560px) {
-  .grid-6 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+  .feat-row {
+    --feat-gap: 0.75rem;
+    --feat-per: 2;
+    grid-template-rows: repeat(3, auto);
   }
 
-  .grid-6 .listing-detail {
+  .feat-row .listing-detail {
     display: none;
   }
 
-  .grid-6 .listing-body {
+  .feat-row .listing-body {
     gap: 0.2rem;
     padding: 0.7rem 0.75rem 0.8rem;
   }
 
-  .grid-6 .listing-body h3 {
+  .feat-row .listing-body h3 {
     font-size: 1.05rem;
   }
 
-  .grid-6 .listing-stars {
+  .feat-row .listing-stars {
     margin-block-start: 0.15rem;
   }
 
-  .grid-6 .listing-stars svg {
+  .feat-row .listing-stars svg {
     inline-size: 13px;
     block-size: 13px;
   }
 
-  .grid-6 .listing-foot {
+  .feat-row .listing-foot {
     padding-block-start: 0.6rem;
   }
 
-  .grid-6 .listing-cta {
+  .feat-row .listing-cta {
     padding: 0.45rem 0.8rem;
     font-size: 0.95rem;
   }
 
-  .grid-6 .save-btn {
+  .feat-row .save-btn {
     inline-size: 2rem;
     block-size: 2rem;
   }
@@ -2225,8 +2299,8 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  box-shadow: var(--shadow-float);
-  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
   overflow: hidden;
   text-decoration: none;
   color: var(--text);
@@ -2235,7 +2309,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 .listing:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
+  box-shadow: var(--shadow-card-lift);
 }
 
 .listing-media {
@@ -2452,7 +2526,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  aspect-ratio: 1;
+  block-size: 100%;
   overflow: hidden;
   margin: 0;
   padding: clamp(1.1rem, 1.6vw, 1.5rem);
@@ -2461,7 +2535,8 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   border-radius: var(--radius-l);
 }
 
-/* Small square cards: the quote is cut after a few lines, the listing name stays on one line. */
+/* The quote is cut after five lines ("…"), so a long review never pushes the reading out of its card; a card cut short
+   opens the whole review in a window (ReviewList.astro). The listing name stays on one line. */
 .review blockquote {
   margin: 0;
   font-size: clamp(0.875rem, 1.05vw, 1rem);
@@ -2471,9 +2546,74 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 .review blockquote p {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 6;
-  line-clamp: 6;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
   overflow: hidden;
+}
+
+.review.cut {
+  cursor: pointer;
+}
+
+/* The reviewed reading under its picture: its name, then Etsy's price struck through and the sale price. */
+.review-listing-text {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+.review-listing-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.reviews-section .review .price-was {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+/* The whole review, in a window. */
+.review-dialog {
+  position: fixed;
+  padding: 30px;
+}
+
+.review-dialog-x {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+}
+
+.review-dialog .review {
+  block-size: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.review-dialog .review blockquote {
+  font-size: 1.05rem;
+}
+
+.review-dialog .review blockquote p {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+.review-dialog .review figcaption {
+  color: var(--text);
+  font-size: 0.9rem;
 }
 
 .review .stars svg {
@@ -2509,11 +2649,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   object-fit: cover;
 }
 
-.review-listing span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
 
 .review-summary {
   display: flex;

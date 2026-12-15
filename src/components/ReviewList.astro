@@ -1,7 +1,9 @@
 ---
+import X from "@lucide/astro/icons/x";
 import Stars from "./Stars.astro";
-import { etsyLink, listingById, mainCategory, shortTitle, type Review } from "../lib/etsy";
-import type { Locale } from "../i18n/locales";
+import { etsyLink, formatPrice, listingById, mainCategory, salePrice, shortTitle, type Review } from "../lib/etsy";
+import { SALE } from "../config/site";
+import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
 
 interface Props {
@@ -10,13 +12,16 @@ interface Props {
 }
 const { reviews, lang } = Astro.props;
 const t = useT(lang);
+const tag = LOCALE_META[lang].tag;
 ---
 
-<ul class="reviews">
+<ul class="reviews" data-more={t("reviews.more")}>
   {reviews.map((r) => {
     const listing = listingById(r.listingId);
     const img = listing?.images[0];
     const category = listing ? mainCategory(listing) : undefined;
+    const usd = listing?.price.currency === "USD";
+    const now = listing ? salePrice(listing.price) : null;
     return (
       <li>
         <figure class="review">
@@ -26,7 +31,15 @@ const t = useT(lang);
             <figcaption>
               <a class="review-listing" href={etsyLink(listing)} rel="noopener" target="_blank">
                 {img && <img src={img.small} alt={shortTitle(listing)} width="570" height="570" loading="lazy" decoding="async" />}
-                {category && <span>{t(`type.${category}` as UiKey)}</span>}
+                <span class="review-listing-text">
+                  {category && <span class="review-listing-name">{t(`type.${category}` as UiKey)}</span>}
+                  {now && (
+                    <span class="review-price">
+                      {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+                      <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
+                    </span>
+                  )}
+                </span>
               </a>
             </figcaption>
           )}
@@ -35,3 +48,47 @@ const t = useT(lang);
     );
   })}
 </ul>
+
+<!-- A review cut short ("…") opens whole in this window. -->
+<dialog class="saved-dialog review-dialog" aria-label={t("reviews.title")}>
+  <button class="ta-close review-dialog-x" type="button" aria-label={t("nav.close")}>
+    <X size={18} stroke-width={2} aria-hidden="true" />
+  </button>
+  <div class="review-dialog-body"></div>
+</dialog>
+
+<script is:inline>
+  // A quote too long for its card ends in "…"; the card then opens the whole review in a window.
+  (() => {
+    const list = document.querySelector(".reviews"), dialog = document.querySelector(".review-dialog");
+    if (!list || !dialog) return;
+    const body = dialog.querySelector(".review-dialog-body");
+    const open = (fig) => {
+      body.replaceChildren(fig.cloneNode(true));
+      body.querySelector(".review").removeAttribute("tabindex");
+      body.querySelector(".review").removeAttribute("role");
+      body.querySelector(".review").removeAttribute("aria-label");
+      dialog.showModal();
+    };
+    const mark = () => list.querySelectorAll(".review").forEach((fig) => {
+      const p = fig.querySelector("blockquote p");
+      const cut = p.scrollHeight > p.clientHeight + 1;
+      fig.classList.toggle("cut", cut);
+      if (cut) { fig.tabIndex = 0; fig.setAttribute("role", "button"); fig.setAttribute("aria-label", list.dataset.more); }
+      else { fig.removeAttribute("tabindex"); fig.removeAttribute("role"); fig.removeAttribute("aria-label"); }
+    });
+    list.addEventListener("click", (e) => {
+      const fig = e.target.closest(".review.cut");
+      if (fig && !e.target.closest("a")) open(fig);
+    });
+    list.addEventListener("keydown", (e) => {
+      const fig = e.target.closest?.(".review.cut");
+      if (fig && e.target === fig && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(fig); }
+    });
+    dialog.querySelector(".review-dialog-x").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    addEventListener("resize", mark);
+    document.fonts?.ready.then(mark);
+    mark();
+  })();
+</script>
