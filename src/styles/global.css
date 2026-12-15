@@ -579,7 +579,7 @@ summary.icon-btn::-webkit-details-marker {
 .hashtag.nr-group-pill {
   gap: 6px;
   block-size: 26px;
-  padding: 0 calc(11px - 0.14em) 0 9px;
+  padding: 0 calc(11px - 0.14em) 0 11px;
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
@@ -588,13 +588,6 @@ summary.icon-btn::-webkit-details-marker {
 .nr-group-text {
   position: relative;
   top: 1px;
-}
-
-.nr-group-img {
-  display: block;
-  flex: none;
-  inline-size: 16px;
-  block-size: 16px;
 }
 
 .nr-item {
