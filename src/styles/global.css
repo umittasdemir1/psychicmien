@@ -2224,6 +2224,19 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--ink);
 }
 
+/* During a sale (SALE in src/config/site.ts): Etsy's price in black with one black line through it, then the sale
+   price. Used on the reading cards and in the lists the script draws (search, favorites, watchlist). */
+.price-was {
+  margin-inline-end: 0.4em;
+  color: var(--text);
+  font-weight: 300;
+  text-decoration: line-through 1px var(--text);
+}
+
+.price-now {
+  white-space: nowrap;
+}
+
 .price small {
   display: block;
   font-size: 0.75rem;

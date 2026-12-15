@@ -5,7 +5,7 @@
 import listingsFile from "../data/etsy/listings.json";
 import shopFile from "../data/etsy/shop.json";
 import reviewsFile from "../data/etsy/reviews.json";
-import { SITE } from "../config/site";
+import { SALE, SITE } from "../config/site";
 
 export interface ListingImage {
   /** ~570 px wide, for cards. */
@@ -71,6 +71,12 @@ export function readingForSign(englishName: string): Listing | undefined {
 export function formatPrice(p: Listing["price"], localeTag: string): string {
   return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency }).format(p.amount);
 }
+
+/** A price with the site-wide sale (SALE in src/config/site.ts) taken off, to the cent. */
+export const saleAmount = (amount: number): number => Math.round(amount * (100 - SALE.percent)) / 100;
+
+/** A listing's price after the sale. */
+export const salePrice = (p: Listing["price"]): Listing["price"] => ({ ...p, amount: saleAmount(p.amount) });
 
 /** Short display name: the part of the Etsy title before " - " or " | ", without the "Same Hour" marketing prefix. */
 export function shortTitle(listing: Listing): string {

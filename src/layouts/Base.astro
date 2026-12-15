@@ -28,10 +28,10 @@ import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { etsyLink, listings, mainCategory, popularListings, readingCategories, shortTitle, titleDetail, categoriesOf, type Category } from "../lib/etsy";
+import { etsyLink, listings, mainCategory, saleAmount, popularListings, readingCategories, shortTitle, titleDetail, categoriesOf, type Category } from "../lib/etsy";
 import { BASE_CURRENCY, flagSrc } from "../lib/currency";
 import fx from "../data/fx/rates.json";
-import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
+import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT, SALE } from "../config/site";
 
 interface Props {
   lang: Locale;
@@ -69,7 +69,10 @@ const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${
 const savedData = Object.fromEntries(listings.map((l) => {
   const main = mainCategory(l);
   return [l.id, {
-    t: shortTitle(l), img: l.images[0]?.small ?? "", url: etsyLink(l), usd: l.price.currency === "USD" ? l.price.amount : null,
+    t: shortTitle(l), img: l.images[0]?.small ?? "", url: etsyLink(l),
+    // the price after the sale (SALE), and Etsy's own while a sale is on
+    usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
+    was: SALE.percent > 0 && l.price.currency === "USD" ? l.price.amount : null,
     d: titleDetail(l) ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
     s: [l.title, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
   }];
@@ -133,7 +136,7 @@ const isCurrent = (href: string) => {
       <aside class="announcement" aria-label={t("announcement.label")}>
         <div class="container-wide">
           <p>
-            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text")}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a> : t("announcement.text")}
+            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text", { percent: SALE.percent })}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a> : t("announcement.text", { percent: SALE.percent })}
           </p>
         </div>
       </aside>
@@ -448,6 +451,9 @@ const isCurrent = (href: string) => {
         const rows = [...menu.querySelectorAll("[data-currency]")];
         let cur = "USD", fmt = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
         const money = (usd) => (usd == null ? "—" : fmt.format(usd * rates[cur]));
+        // A reading's price in the lists the script draws (search, favorites, watchlist): during a sale, Etsy's price
+        // struck through, then the sale price.
+        const priceNodes = (d) => [d.was != null ? el("s", { class: "price-was" }, money(d.was)) : null, el("span", { class: "price-now" }, money(d.usd))];
         const apply = (code) => {
           if (!rates[code]) code = "USD";
           cur = code;
@@ -547,7 +553,7 @@ const isCurrent = (href: string) => {
                 el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
                 el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t),
                   kind === "watch" ? el("span", { class: "nr-sub" }, list.dataset.since.replace("{price}", money(it.usd))) : null),
-                el("span", { class: "saved-nums" }, el("b", {}, money(d.usd)), change)),
+                el("span", { class: "saved-nums" }, el("b", {}, ...priceNodes(d)), change)),
               remove);
           }));
         }
@@ -590,7 +596,7 @@ const isCurrent = (href: string) => {
             el("span", { class: "nr-main" },
               el("span", { class: "nr-name" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t)),
               d.d ? el("span", { class: "nr-sub", lang: "en", dir: "auto" }, d.d) : null),
-            el("span", { class: "nr-val" }, money(d.usd)));
+            el("span", { class: "nr-val" }, ...priceNodes(d)));
           li.addEventListener("click", () => openItem(id));
           li.addEventListener("mouseenter", () => { active = i; mark(); });
           return li;
@@ -623,7 +629,7 @@ const isCurrent = (href: string) => {
             const c = el("button", { type: "button", class: "nr-card", title: d.t, "aria-label": `${d.t}, ${money(d.usd)}` },
               el("span", { class: "nr-card-img" }, el("img", { src: d.img, alt: "", loading: "lazy" })),
               el("span", { class: "nr-card-type", lang: "en", dir: "auto" }, d.t),
-              el("span", { class: "nr-card-price" }, money(d.usd)));
+              el("span", { class: "nr-card-price" }, ...priceNodes(d)));
             c.addEventListener("click", () => openItem(id));
             return c;
           }));

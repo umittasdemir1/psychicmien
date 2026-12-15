@@ -25,6 +25,8 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   unlimited, Worker invocations count against the free-plan limits shared with the panel. Do not add Cloudflare D1
   either, for the same reason. Never touch the account's other Workers (`psychicmien-panel`, `thedottiefamily`, ...).
 - **Brand name** lives only in `src/config/site.ts`.
+- **Sale:** one setting, `SALE.percent` in `src/config/site.ts`. Every price shows the Etsy price struck through and the
+  sale price beside it; the announcement text uses `{percent}`. 0 turns it off. Keep it equal to the Etsy shop's sale.
 - **Icons:** Lucide only, via `@lucide/astro` with per-icon imports (`import Star from "@lucide/astro/icons/star"`).
   No emoji or text glyphs (→ ★ ⚡) as icons. No arrow icons on buttons or links (one exception, asked for: the
   announcement link shows a move-right arrow on mouse hover).
