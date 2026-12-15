@@ -211,6 +211,7 @@ const positions = [
         }
         spread.classList.add("spent");
         await reveal();
+        busy = false; // the reading is shown: "Draw again" may start a new one
       });
 
       table.querySelector(".tarot-again").addEventListener("click", async () => {
