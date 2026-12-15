@@ -56,6 +56,7 @@ const isCurrent = (href: string) => {
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <Font cssVariable="--font-sans" preload={[{ subset: lang === "ru" ? "cyrillic" : lang === "tr" || lang === "es" ? "latin-ext" : "latin" }]} />
+    {lang === "ar" && <Font cssVariable="--font-arabic" preload={[{ subset: "arabic" }]} />}
     <slot name="head" />
   </head>
   <body>

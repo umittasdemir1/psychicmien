@@ -35,6 +35,11 @@
   color-scheme: light;
 }
 
+/* Arabic letters in Google Sans (its font file covers only the Arabic range), everything else stays in Mulish. */
+:lang(ar) {
+  --font-body: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+}
+
 *,
 *::before,
 *::after {

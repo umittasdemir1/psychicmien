@@ -9,7 +9,7 @@ export default defineConfig({
   site: process.env.SITE_URL ?? "https://wizyclub.com",
   output: "static",
   // One font, Mulish, downloaded at build time and served from the site itself: no request to Google from the visitor.
-  // Mulish has no Arabic; the Arabic pages use the device's own Arabic font.
+  // Mulish has no Arabic, so the Arabic pages add Google Sans for Arabic letters.
   fonts: [
     {
       provider: fontProviders.google(),
@@ -19,6 +19,17 @@ export default defineConfig({
       styles: ["normal"],
       subsets: ["latin", "latin-ext", "cyrillic"],
       fallbacks: ["system-ui", "sans-serif"],
+    },
+    {
+      // Arabic letters only, loaded only on the Arabic pages; Latin text there stays in Mulish.
+      provider: fontProviders.google(),
+      name: "Google Sans",
+      cssVariable: "--font-arabic",
+      weights: ["400 700"],
+      styles: ["normal"],
+      subsets: ["arabic"],
+      fallbacks: [],
+      optimizedFallbacks: false,
     },
   ],
   trailingSlash: "ignore",
