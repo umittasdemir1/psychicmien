@@ -127,7 +127,6 @@ const faqLd = {
       <div class="container">
         <div class="section-head center">
           <h2>{t("reviews.title")}</h2>
-          {lang !== "en" && <p class="muted">{t("reviews.original")}</p>}
         </div>
       </div>
       <div class="container-wide">
@@ -137,6 +136,7 @@ const faqLd = {
         <div class="review-summary">
           <a class="btn btn-ghost" href={shopReviewsUrl()} rel="noopener" target="_blank">{t("reviews.all")}</a>
         </div>
+        {lang !== "en" && <p class="muted reviews-original">{t("reviews.original")}</p>}
       </div>
     </section>
   )}

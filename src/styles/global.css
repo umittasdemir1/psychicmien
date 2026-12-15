@@ -47,6 +47,7 @@
   --shadow-card: 0 1px 3px rgb(0 0 0 / 6%), 0 12px 18px -12px rgb(0 0 0 / 24%);
   --shadow-card-lift: 0 2px 4px rgb(0 0 0 / 6%), 0 16px 18px -12px rgb(0 0 0 / 26%);
   --radius-card: 14px;
+  --scroll-rgb: 16 28 43;
   /* solimbic's glass (menu, switch, saved lists) */
   --glass-rgb: 245 248 250;
   --glass-edge: rgb(255 255 255 / 80%);
@@ -86,6 +87,7 @@
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 18px 40px -16px rgb(0 0 0 / 70%);
   --shadow-card: 0 1px 3px rgb(0 0 0 / 30%), 0 12px 18px -12px rgb(0 0 0 / 70%);
   --shadow-card-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 16px 18px -12px rgb(0 0 0 / 75%);
+  --scroll-rgb: 237 229 227;
   --glass-rgb: 42 32 33;
   --glass-edge: rgb(255 255 255 / 7%);
   --glass-even: 0 0 2px rgb(0 0 0 / 25%);
@@ -111,6 +113,46 @@
   /* No blue (grey on some phones) flash on tap, anywhere on the site. Set on every element so no component rule
      can bring it back; keyboard users still get the :focus-visible outline below. */
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollbars inside the page (menu lists, dialogs, …) as in solimbic: no arrow buttons, a clear track kept 18px from
+   the ends, a thin round thumb. The page's own scrollbar is left to the browser. */
+body *::-webkit-scrollbar {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+body *::-webkit-scrollbar-button {
+  display: none;
+  inline-size: 0;
+  block-size: 0;
+}
+
+body *::-webkit-scrollbar-track {
+  margin: 18px;
+  background: transparent;
+}
+
+body *::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background: rgb(var(--scroll-rgb) / 22%);
+  background-clip: padding-box;
+}
+
+body *::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--scroll-rgb) / 36%);
+}
+
+body *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body * {
+    scrollbar-color: rgb(var(--scroll-rgb) / 25%) transparent;
+    scrollbar-width: thin;
+  }
 }
 
 html {
@@ -1943,7 +1985,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 8vw, 6rem);
+  padding-block: clamp(1rem, 3vw, 2.5rem) clamp(3rem, 8vw, 6rem);
   background: var(--bg);
 }
 
@@ -3169,3 +3211,10 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   gap: 0;
 }
 
+
+/* Under the reviews' button: they are shown in their original language. */
+.reviews-original {
+  margin-block-start: 1.25rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
