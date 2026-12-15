@@ -93,6 +93,7 @@ const isCurrent = (href: string) => {
     <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <Font cssVariable="--font-sans" preload={fontPreload} />
     {lang === "ar" && <Font cssVariable="--font-arabic" preload={[{ subset: "arabic" }]} />}
+    <Font cssVariable="--font-menu" />
     <slot name="head" />
   </head>
   <body>
@@ -312,6 +313,11 @@ const isCurrent = (href: string) => {
         };
         const folds = [...menu.querySelectorAll(".pref-fold")];
         const fold = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.hidden = !open; };
+        // Inter (the menu's font) is fetched once the page has loaded, so the menu opens in it without a swap.
+        addEventListener("load", () => setTimeout(() => {
+          const family = getComputedStyle(menu).fontFamily;
+          ["400", "500", "600"].forEach((w) => document.fonts?.load(`${w} 16px ${family}`, document.documentElement.lang === "ru" ? "Русский" : "Aa").catch(() => {}));
+        }, 300), { once: true });
         menu.addEventListener("toggle", () => {
           if (menu.open) document.documentElement.style.setProperty("--menu-top", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
           else { show(null, false); folds.forEach((f) => fold(f, false)); }

@@ -12,7 +12,7 @@ const fontDisplay = process.argv.includes("dev") ? "swap" : "optional";
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://wizyclub.com",
   output: "static",
-  // One font, Commissioner, downloaded at build time and served from the site itself: no request to Google from the visitor.
+  // Commissioner for the site and Inter for the menu, downloaded at build time and served from the site itself: no request to Google from the visitor.
   // Commissioner has no Arabic, so the Arabic pages add Google Sans for Arabic letters.
   fonts: [
     {
@@ -27,6 +27,18 @@ export default defineConfig({
       // "optional": no swap after the page is drawn, so no flicker. The files are preloaded and small, so they are
       // almost always ready in time; if one is late, that one page view keeps the fallback and the next uses it.
       display: fontDisplay,
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+    {
+      // The menu's font (as in solimbic's menu). The menu is closed when the page opens, so nothing is preloaded: the
+      // files are fetched once the page has loaded (Base.astro) and "swap" shows them as soon as they arrive.
+      provider: fontProviders.google(),
+      name: "Inter",
+      cssVariable: "--font-menu",
+      weights: ["400 600"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext", "cyrillic"],
+      display: "swap",
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
