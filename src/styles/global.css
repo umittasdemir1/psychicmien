@@ -307,9 +307,9 @@ b {
 
 /* ---------- Header ---------- */
 
-/* One layout on every screen: search at the start, logo in the middle, menu at the end. The header is the positioning
-   box for the centred logo, the menu panel and the search bar, which covers the whole header when open. A hairline
-   red → wine line runs along its bottom. */
+/* One layout on every screen: logo at the start, search and menu at the end. The header is the positioning box for
+   the menu panel and the search bar, which covers the whole header when open. A hairline red → wine line runs along
+   its bottom. */
 .site-header {
   position: relative;
   z-index: 40; /* keeps the menus above the page and the announcement bar */
@@ -328,7 +328,7 @@ b {
 .header-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.25rem;
   min-block-size: 5rem;
 }
 
@@ -343,11 +343,10 @@ b {
   inline-size: auto;
 }
 
+/* The logo comes after the search button in the markup; it is shown first. */
 .site-header .brand {
-  position: absolute;
-  inset-block-start: 50%;
-  left: 50%;
-  translate: -50% -50%;
+  order: -1;
+  margin-inline-end: auto;
 }
 
 /* Round icon buttons: search, menu. */
