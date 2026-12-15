@@ -475,8 +475,11 @@ b {
   transition: background-color 0.15s;
 }
 
-.icon-btn:hover {
-  background: var(--bg-soft);
+/* Grey under a mouse only: on touch screens a tap left the hover on (the menu's X stayed grey after closing). */
+@media (hover: hover) {
+  .icon-btn:hover {
+    background: var(--bg-soft);
+  }
 }
 
 summary.icon-btn::-webkit-details-marker {
