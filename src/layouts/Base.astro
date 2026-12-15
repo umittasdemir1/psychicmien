@@ -609,10 +609,10 @@ const isCurrent = (href: string) => {
           chips.addEventListener("scroll", page, { passive: true });
           chips.replaceChildren(...popular.map((id) => {
             const d = data[id];
-            // The product picture, square with round corners; under it its type, then its price.
+            // The product picture, square with round corners; under it its name (Tarot Reading...), then its price.
             const c = el("button", { type: "button", class: "nr-card", title: d.t, "aria-label": `${d.t}, ${money(d.usd)}` },
               el("span", { class: "nr-card-img" }, el("img", { src: d.img, alt: "", loading: "lazy" })),
-              d.c ? el("span", { class: "nr-card-type" }, d.c) : null,
+              el("span", { class: "nr-card-type", lang: "en", dir: "auto" }, d.t),
               el("span", { class: "nr-card-price" }, money(d.usd)));
             c.addEventListener("click", () => openItem(id));
             return c;

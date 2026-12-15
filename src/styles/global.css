@@ -688,7 +688,7 @@ summary.icon-btn::-webkit-details-marker {
   display: none;
 }
 
-/* A popular reading: its picture, square with round corners; under it its type, then its price, in thin small text. */
+/* A popular reading: its picture, square with round corners; under it its name, then its price, in thin small text. */
 .nr-card {
   display: flex;
   flex: none;
@@ -739,7 +739,9 @@ summary.icon-btn::-webkit-details-marker {
 }
 
 .nr-card-type {
-  color: var(--muted);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
 }
 
 .nr-card-price {
