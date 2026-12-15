@@ -1,20 +1,70 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
-import { localePaths, type Locale } from "../../../i18n/locales";
-import { useT } from "../../../i18n/ui";
-import { listings } from "../../../lib/etsy";
+import Stars from "../../../components/Stars.astro";
+import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT, type UiKey } from "../../../i18n/ui";
+import { CATEGORIES, categoriesOf, popularListings, shop } from "../../../lib/etsy";
 
 export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
+const tag = LOCALE_META[lang].tag;
+const avg = shop.reviewAverage !== null ? new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(shop.reviewAverage) : null;
+// Only offer filters that match at least one listing.
+const filters = CATEGORIES.filter((c) => popularListings.some((l) => categoriesOf(l).includes(c)));
 ---
 
 <Base lang={lang} title={t("readings.title")} description={t("readings.subtitle")} path="readings">
-  <section class="container">
-    <h1>{t("readings.title")}</h1>
-    <p class="muted">{t("readings.subtitle")}</p>
-    {listings.length === 0 ? <p>{t("readings.empty")}</p> : <div class="grid">{listings.map((l) => <ListingCard listing={l} lang={lang} />)}</div>}
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("readings.title")}</span></nav>
+      <h1>{t("readings.title")}</h1>
+      <p class="lead">{t("readings.subtitle")}</p>
+      {avg && shop.reviewCount !== null && (
+        <p class="muted" style="display:flex;gap:.5rem;align-items:center">
+          <Stars rating={shop.reviewAverage ?? 5} label={t("a11y.rating", { n: avg })} />
+          {t("reviews.summary", { avg, n: new Intl.NumberFormat(tag).format(shop.reviewCount) })}
+        </p>
+      )}
+    </div>
   </section>
+
+  <section class="section" style="padding-block-start: 1rem">
+    <div class="container">
+      {popularListings.length === 0 ? (
+        <p class="note">{t("readings.empty")}</p>
+      ) : (
+        <>
+          <div class="chips" role="group" aria-label={t("readings.filter")} data-js-only>
+            <button class="chip" type="button" data-filter="" aria-pressed="true">{t("filter.all")}</button>
+            {filters.map((c) => <button class="chip" type="button" data-filter={c} aria-pressed="false">{t(`filter.${c}` as UiKey)}</button>)}
+          </div>
+          <div class="grid" id="listings">
+            {popularListings.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
+          </div>
+          <p class="note">{t("readings.note")}</p>
+        </>
+      )}
+    </div>
+  </section>
+
+  <script is:inline>
+    // Category filter: progressive enhancement, every reading is visible without JavaScript.
+    (() => {
+      const bar = document.querySelector(".chips");
+      const cards = document.querySelectorAll("#listings .listing");
+      if (!bar) return;
+      bar.classList.add("js-ready");
+      bar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        const f = btn.dataset.filter;
+        bar.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        cards.forEach((c) => { c.hidden = !!f && !c.dataset.categories.split(" ").includes(f); });
+      });
+    })();
+  </script>
 </Base>

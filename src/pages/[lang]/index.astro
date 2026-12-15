@@ -1,50 +1,181 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import ListingCard from "../../components/ListingCard.astro";
+import ReviewList from "../../components/ReviewList.astro";
+import SignGrid from "../../components/SignGrid.astro";
+import Stars from "../../components/Stars.astro";
+import StarMark from "../../components/StarMark.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
-import { useT } from "../../i18n/ui";
+import { useT, type UiKey } from "../../i18n/ui";
 import { SITE } from "../../config/site";
-import { listings, shop } from "../../lib/etsy";
-import { SIGN_NAMES, SIGN_SLUGS, signIcon } from "../../lib/zodiac";
+import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
+import fool from "../../assets/tarot/fool.png";
+import magician from "../../assets/tarot/magician.png";
 
 export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const num = new Intl.NumberFormat(LOCALE_META[lang].tag);
-const featured = listings.slice(0, 6);
+const avg = shop.reviewAverage !== null ? new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 2 }).format(shop.reviewAverage) : null;
+const featured = featuredListings(6);
+const picked = featuredReviews(6);
+const photo = shopPhoto(500);
+const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: LOCALE_META[lang].tag,
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 ---
 
-<Base lang={lang} title={SITE.name} description={t("home.subtitle")} path="">
-  <section class="container">
-    <h1>{t("home.title")}</h1>
-    <p class="muted">{t("home.subtitle")}</p>
-    <ul class="trust">
-      {shop.salesCount !== null && <li>{t("home.trust.sales", { n: num.format(shop.salesCount) })}</li>}
-      {shop.reviewCount !== null && <li>{t("home.trust.reviews", { n: num.format(shop.reviewCount) })}</li>}
-      {shop.reviewAverage !== null && <li>{t("home.trust.rating", { n: num.format(shop.reviewAverage) })}</li>}
-    </ul>
-    <a class="button" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
-  </section>
+<Base lang={lang} title={SITE.name} description={t("home.subtitle")} path="" image={photo}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
-  <section class="container">
-    <h2>{t("home.featured")}</h2>
-    <div class="grid">
-      {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><StarMark size={14} /> {t("home.eyebrow", { name: SITE.etsyShopName })}</span>
+        <h1>{t("home.title")}</h1>
+        <p class="lead">{t("home.subtitle")}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href={localeUrl(lang, "horoscope")}>{t("cta.readHoroscope")}</a>
+        </div>
+        <ul class="stats">
+          {avg && (
+            <li>
+              <strong>{avg}</strong>
+              <Stars rating={shop.reviewAverage ?? 5} label={t("a11y.rating", { n: avg })} />
+              <span>{t("stat.rating")}</span>
+            </li>
+          )}
+          {shop.reviewCount !== null && <li><strong>{num.format(shop.reviewCount)}</strong><span>{t("stat.reviews")}</span></li>}
+          {shop.salesCount !== null && <li><strong>{num.format(shop.salesCount)}+</strong><span>{t("stat.sales")}</span></li>}
+          <li><strong>{t("stat.fastValue")}</strong><span>{t("stat.fast")}</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="tarot tarot-1"><Image src={fool} alt="" width={320} loading="eager" fetchpriority="high" /></div>
+        <div class="tarot tarot-back"><StarMark size={64} /></div>
+        <div class="tarot tarot-2"><Image src={magician} alt="" width={320} loading="eager" /></div>
+        {avg && (
+          <div class="rating-badge">
+            <Stars rating={shop.reviewAverage ?? 5} label="" />
+            <strong>{avg}</strong>
+            <span>{shop.reviewCount !== null && `${num.format(shop.reviewCount)} ${t("stat.reviews")}`}</span>
+          </div>
+        )}
+      </div>
     </div>
-    <p><a href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a></p>
   </section>
 
-  <section class="container">
-    <h2>{t("home.signs")}</h2>
-    <div class="grid">
-      {SIGN_SLUGS.map((s) => (
-        <a class="card" href={localeUrl(lang, `horoscope/${s}`)}>
-          <img src={signIcon(s)} alt="" width="64" height="64" />
-          <strong>{SIGN_NAMES[lang][s]}</strong>
-        </a>
-      ))}
+  <section class="section" style="padding-block-start: 1rem">
+    <div class="container">
+      <div class="section-head center">
+        <h2>{t("how.title")}</h2>
+      </div>
+      <ol class="steps">
+        {([1, 2, 3] as const).map((i) => (
+          <li>
+            <h3>{t(`how.${i}.title` as UiKey)}</h3>
+            <p>{t(`how.${i}.text` as UiKey)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start: 0">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Etsy · {SITE.etsyShopName}</span>
+        <h2>{t("home.featured")}</h2>
+        <p class="lead">{t("home.featuredText")}</p>
+      </div>
+      <div class="grid">
+        {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
+      </div>
+      <div class="center-row">
+        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  {picked.length > 0 && (
+    <section class="section on-night">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow"><StarMark size={14} /> {avg && shop.reviewCount !== null && t("reviews.summary", { avg, n: num.format(shop.reviewCount) })}</span>
+          <h2>{t("reviews.title")}</h2>
+          {lang !== "en" && <p class="muted">{t("reviews.original")}</p>}
+        </div>
+        <ReviewList reviews={picked} lang={lang} />
+        <div class="review-summary">
+          <a class="btn btn-ghost" href={shopReviewsUrl()} rel="noopener" target="_blank">{t("reviews.all")} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container about">
+      {photo && (
+        <div class="about-photo">
+          <img src={photo} alt={t("about.photoAlt")} width="500" height="500" loading="lazy" decoding="async" />
+        </div>
+      )}
+      <div class="about-copy">
+        <span class="eyebrow">{t("about.eyebrow")}</span>
+        <h2>{t("about.title")}</h2>
+        <p class="lead">{t("about.text")}</p>
+        <ul class="facts">
+          {([1, 2, 3, 4] as const).map((i) => <li>{t(`about.f${i}` as UiKey)}</li>)}
+        </ul>
+        <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("cta.getReading")} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start: 0">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{t("horoscope.updated")}</span>
+        <h2>{t("home.signs")}</h2>
+        <p class="lead">{t("home.signsText")}</p>
+      </div>
+      <SignGrid lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start: 0">
+    <div class="container">
+      <div class="section-head center">
+        <h2>{t("faq.title")}</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start: 0">
+    <div class="container">
+      <div class="final-cta on-night">
+        <StarMark size={36} />
+        <h2>{t("final.title")}</h2>
+        <p class="lead">{t("final.text")}</p>
+        <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 </Base>

@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import { Font } from "astro:assets";
+import StarMark from "../components/StarMark.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
@@ -11,18 +13,26 @@ interface Props {
   description: string;
   /** The page's path without the locale prefix ("" for home), used for hreflang links and the language switcher. */
   path: string;
+  /** Absolute URL of the social preview image, if the page has a better one than the default. */
+  image?: string | null;
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, image } = Astro.props;
 const t = useT(lang);
 const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(localeUrl(lang, path), Astro.site);
+const here = Astro.url.pathname.replace(/\/$/, "");
 const nav = [
   { href: localeUrl(lang), label: t("nav.home") },
   { href: localeUrl(lang, "readings"), label: t("nav.readings") },
   { href: localeUrl(lang, "horoscope"), label: t("nav.horoscope") },
 ];
+const isCurrent = (href: string) => {
+  const h = href.replace(/\/$/, "");
+  // The home link is only current on the home page; section links also on their sub-pages.
+  return h === localeUrl(lang).replace(/\/$/, "") ? here === h : here === h || here.startsWith(`${h}/`);
+};
 ---
 
 <!doctype html>
@@ -32,6 +42,8 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbf6ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />
@@ -40,16 +52,30 @@ const nav = [
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={meta.tag} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <Font cssVariable="--font-display" preload={[{ subset: lang === "ru" ? "cyrillic" : lang === "tr" || lang === "es" ? "latin-ext" : "latin" }]} />
+    {lang === "ar" && <Font cssVariable="--font-arabic" preload={[{ subset: "arabic" }]} />}
+    <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main">{t("a11y.skip")}</a>
     <header class="site-header">
       <div class="container header-row">
-        <a class="brand" href={localeUrl(lang)}>{SITE.name}</a>
-        <nav aria-label="Main">
-          {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.replace(/\/$/, "") === n.href.replace(/\/$/, "") ? "page" : undefined}>{n.label}</a>)}
+        <a class="brand" href={localeUrl(lang)}>
+          <span class="brand-mark"><StarMark size={16} /></span>
+          <span>{SITE.name}</span>
+        </a>
+        <nav class="main-nav" aria-label={t("nav.main")}>
+          {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
         </nav>
+        <a class="btn btn-primary header-cta" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
         <details class="lang-switch">
-          <summary aria-label={t("nav.language")}>{meta.name}</summary>
+          <summary aria-label={t("nav.language")}>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" /></svg>
+            {meta.name}
+          </summary>
           <ul>
             {LOCALES.map((l) => (
               <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_META[l].name}</a></li>
@@ -58,16 +84,52 @@ const nav = [
         </details>
       </div>
     </header>
-    <main>
+
+    <main id="main">
       <slot />
     </main>
+
     <footer class="site-footer">
       <div class="container">
-        <p>{t("footer.entertainment")}</p>
-        <p>{t("footer.affiliate")}</p>
-        <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
-        <p>© {new Date().getFullYear()} {SITE.name}</p>
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={localeUrl(lang)}>
+              <span class="brand-mark"><StarMark size={16} /></span>
+              <span>{SITE.name}</span>
+            </a>
+            <p>{t("footer.tagline")}</p>
+          </div>
+          <nav aria-labelledby="footer-explore">
+            <h2 id="footer-explore">{t("footer.explore")}</h2>
+            <ul>
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+              <li><a href={SITE.etsyShopUrl} rel="noopener" target="_blank">Etsy · {SITE.etsyShopName}</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-languages">
+            <h2 id="footer-languages">{t("footer.languages")}</h2>
+            <ul>
+              {LOCALES.map((l) => <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag}>{LOCALE_META[l].name}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-legal">
+          <p>{t("footer.etsy")} {t("footer.entertainment")}</p>
+          <p>{t("footer.affiliate")}</p>
+          <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
+          <p>© {new Date().getFullYear()} {SITE.name}</p>
+        </div>
       </div>
     </footer>
+
+    <script is:inline>
+      // Close the language menu when clicking elsewhere or pressing Escape.
+      (() => {
+        const d = document.querySelector(".lang-switch");
+        if (!d) return;
+        document.addEventListener("click", (e) => { if (d.open && !d.contains(e.target)) d.open = false; });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+      })();
+    </script>
   </body>
 </html>

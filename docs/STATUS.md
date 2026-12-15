@@ -18,7 +18,9 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## State
 
-- Live on https://wizyclub.com: skeleton only (home, readings, 12 sign pages × 5 languages), no visual design yet.
+- Live on https://wizyclub.com with the first full design (2026-12-15): home (hero, how it works, popular readings,
+  real reviews, Meet Mien, signs, FAQ), readings with category filter, horoscope index and 12 sign pages, × 5 languages.
+  Fonts (Playfair Display, Noto Naskh Arabic) are fetched at build time and self-hosted; tarot art in `src/assets/`.
 - Real Etsy data (26 listings, 300 latest reviews; shop id 39478590) synced 2026-12-15.
 - GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ETSY_API_KEYSTRING`, `ETSY_SHARED_SECRET`,
   `OPENAI_API_KEY`; variables `OPENAI_MODEL` (gpt-6.2-sol), `ETSY_SHOP_ID`.
@@ -27,8 +29,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## To do
 
-1. Design: mobile + desktop drafts for home, reading and horoscope pages (Keen-inspired: light, warm, one clear CTA,
-   trust numbers, real reviews). Then build them.
+1. Design review on real phones and desktop; tune spacing, copy and images from feedback.
 2. Confirm the Share & Save link format and apply it in `etsyLink()` (`src/lib/etsy.ts`).
 3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
    live-psychic page with affiliate links, email signup, privacy/terms pages.

@@ -5,6 +5,7 @@
 import listingsFile from "../data/etsy/listings.json";
 import shopFile from "../data/etsy/shop.json";
 import reviewsFile from "../data/etsy/reviews.json";
+import { SITE } from "../config/site";
 
 export interface ListingImage {
   /** ~570 px wide, for cards. */
@@ -70,3 +71,81 @@ export function readingForSign(englishName: string): Listing | undefined {
 export function formatPrice(p: Listing["price"], localeTag: string): string {
   return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency }).format(p.amount);
 }
+
+/** Short display name: the part of the Etsy title before " - " or " | ", without the "Same Hour" marketing prefix. */
+export function shortTitle(listing: Listing): string {
+  const head = listing.title.split(/\s+[-|–]\s+/)[0]!.trim();
+  return head.replace(/^same hour\s+/i, "").trim() || head;
+}
+
+/** The rest of the Etsy title after the short name, if any (e.g. "Soulmate, Twin Flame and Relationship Guidance"). */
+export function titleDetail(listing: Listing): string | null {
+  const parts = listing.title.split(/\s+[-|–]\s+/);
+  const rest = parts.slice(1).join(" · ").replace(/^same hour\s*/i, "").trim();
+  return rest || null;
+}
+
+/** Listings that offer the one-hour ("Same Hour") delivery option. */
+export const isSameHour = (listing: Listing) => /same hour/i.test(listing.title);
+
+export const CATEGORIES = ["love", "career", "tarot", "psychic", "yesno", "coffee"] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+const CATEGORY_PATTERNS: Record<Category, RegExp> = {
+  love: /love|soulmate|twin flame|relationship|marr|feel about me/i,
+  career: /career|job|business|money|work/i,
+  tarot: /tarot/i,
+  psychic: /psychic|clairvoyant|medium|akashic|dream|intuitive/i,
+  yesno: /yes or no|pendulum|time frame|timing/i,
+  coffee: /coffee/i,
+};
+
+export const categoriesOf = (listing: Listing): Category[] =>
+  CATEGORIES.filter((c) => CATEGORY_PATTERNS[c].test(listing.title));
+
+/** All listings, most favourited first (Etsy's own order breaks ties). */
+export const popularListings: Listing[] = listings
+  .map((l, i) => ({ l, i }))
+  .sort((a, b) => (b.l.favorites ?? 0) - (a.l.favorites ?? 0) || a.i - b.i)
+  .map(({ l }) => l);
+
+/** The `n` most popular listings with distinct short names, for the home page. */
+export function featuredListings(n: number): Listing[] {
+  const seen = new Set<string>();
+  return popularListings.filter((l) => {
+    const key = shortTitle(l).toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, n);
+}
+
+export const listingById = (id: number | null) => (id === null ? undefined : listings.find((l) => l.id === id));
+
+/** Recent five-star reviews of a readable length, newest first, at most one per listing where possible. */
+export function featuredReviews(n: number): Review[] {
+  const good = reviews
+    .filter((r) => r.rating === 5 && r.text.length >= 80 && r.text.length <= 260)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const picked: Review[] = [];
+  const listingsSeen = new Set<number | null>();
+  for (const r of good) {
+    if (picked.length === n) break;
+    if (listingsSeen.has(r.listingId)) continue;
+    listingsSeen.add(r.listingId);
+    picked.push(r);
+  }
+  for (const r of good) {
+    if (picked.length === n) break;
+    if (!picked.includes(r)) picked.push(r);
+  }
+  return picked;
+}
+
+/** The shop owner's photo at a sensible size (Etsy serves resized variants of the shop icon). */
+export function shopPhoto(size: 180 | 300 | 500 = 500): string | null {
+  return shop.iconUrl ? shop.iconUrl.replace("isla_fullxfull", `isla_${size}x${size}`) : null;
+}
+
+/** The shop's reviews page on Etsy. */
+export const shopReviewsUrl = () => `${shop.url || SITE.etsyShopUrl}#reviews`;

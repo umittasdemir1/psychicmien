@@ -1,0 +1,32 @@
+---
+import Stars from "./Stars.astro";
+import { listingById, shortTitle, type Review } from "../lib/etsy";
+import { LOCALE_META, type Locale } from "../i18n/locales";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  reviews: Review[];
+  lang: Locale;
+}
+const { reviews, lang } = Astro.props;
+const t = useT(lang);
+const month = new Intl.DateTimeFormat(LOCALE_META[lang].tag, { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<ul class="reviews">
+  {reviews.map((r) => {
+    const listing = listingById(r.listingId);
+    return (
+      <li>
+        <figure class="review">
+          <Stars rating={r.rating} label={t("a11y.rating", { n: r.rating })} />
+          <blockquote lang="en" dir="auto"><p>“{r.text.trim()}”</p></blockquote>
+          <figcaption>
+            {listing && <span lang="en" dir="auto">{shortTitle(listing)}</span>}
+            <time datetime={r.date}>{month.format(new Date(`${r.date}T00:00:00Z`))}</time>
+          </figcaption>
+        </figure>
+      </li>
+    );
+  })}
+</ul>

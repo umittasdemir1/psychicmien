@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import StarMark from "../components/StarMark.astro";
 import { DEFAULT_LOCALE } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
@@ -8,8 +9,16 @@ const t = useT(DEFAULT_LOCALE);
 ---
 
 <Base lang={DEFAULT_LOCALE} title={t("notFound.title")} description={t("notFound.title")} path="">
-  <section class="container">
-    <h1>{t("notFound.title")}</h1>
-    <p><a href={localeUrl(DEFAULT_LOCALE)}>{t("notFound.back")}</a></p>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="page-hero" style="padding-block: clamp(4rem, 12vw, 8rem)">
+    <div class="container">
+      <span class="sign-hero-icon" style="color: var(--gold)"><StarMark size={44} /></span>
+      <h1>{t("notFound.title")}</h1>
+      <p class="lead">{t("notFound.text")}</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href={localeUrl(DEFAULT_LOCALE)}>{t("notFound.back")}</a>
+        <a class="btn btn-ghost" href={localeUrl(DEFAULT_LOCALE, "readings")}>{t("cta.viewAll")}</a>
+      </div>
+    </div>
   </section>
 </Base>

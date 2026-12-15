@@ -1,20 +1,34 @@
 ---
-import { etsyLink, formatPrice, type Listing } from "../lib/etsy";
+import { etsyLink, formatPrice, isSameHour, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT } from "../i18n/ui";
 
 interface Props {
   listing: Listing;
   lang: Locale;
+  /** Heading level of the card title, to keep the page outline right. */
+  level?: "h2" | "h3";
+  /** Load the image eagerly (cards visible without scrolling). */
+  eager?: boolean;
 }
-const { listing, lang } = Astro.props;
+const { listing, lang, level = "h3", eager = false } = Astro.props;
 const t = useT(lang);
 const img = listing.images[0];
+const Heading = level;
+const detail = titleDetail(listing);
 ---
 
-<a class="card" href={etsyLink(listing)} rel="noopener" target="_blank">
-  {img && <img src={img.small} alt="" width="570" height="570" loading="lazy" decoding="async" />}
-  <strong lang="en" dir="auto">{listing.title}</strong>
-  <span>{formatPrice(listing.price, LOCALE_META[lang].tag)}</span>
-  <span class="button">{t("cta.getThisReading")}</span>
+<a class="listing" href={etsyLink(listing)} rel="noopener" target="_blank" data-categories={categoriesOf(listing).join(" ")}>
+  <div class="listing-media">
+    {img && <img src={img.small} alt="" width="570" height="570" loading={eager ? "eager" : "lazy"} decoding="async" />}
+    {isSameHour(listing) && <span class="badge">⚡ {t("badge.sameHour")}</span>}
+  </div>
+  <div class="listing-body">
+    <Heading lang="en" dir="auto">{shortTitle(listing)}</Heading>
+    {detail && <p class="listing-detail" lang="en" dir="auto">{detail}</p>}
+    <div class="listing-foot">
+      <span class="price">{t("price.from", { price: formatPrice(listing.price, LOCALE_META[lang].tag) })}</span>
+      <span class="listing-cta">{t("cta.getThisReading")} <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+  </div>
 </a>

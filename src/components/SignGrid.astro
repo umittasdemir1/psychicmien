@@ -1,0 +1,23 @@
+---
+import { LOCALE_META, type Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../lib/zodiac";
+
+interface Props {
+  lang: Locale;
+  /** The sign whose page this is, marked as current. */
+  current?: SignSlug;
+}
+const { lang, current } = Astro.props;
+const tag = LOCALE_META[lang].tag;
+---
+
+<div class="signs">
+  {SIGN_SLUGS.map((s) => (
+    <a class="sign" href={localeUrl(lang, `horoscope/${s}`)} aria-current={s === current ? "page" : undefined}>
+      <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>
+      <strong>{SIGN_NAMES[lang][s]}</strong>
+      <small>{signDateRange(s, tag)}</small>
+    </a>
+  ))}
+</div>
