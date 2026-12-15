@@ -2430,18 +2430,31 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* Phones: one card in front, the next two peeking out at its end side; dots under the deck. */
 @media (max-width: 860px) {
-  /* The hero is exactly one screen: the text at the top, the deck takes the room left under it. */
+  /* The hero is exactly one screen: the title, text and numbers at the top, the deck in the room left under them, the
+     two links at the very foot. The text's wrappers step aside (display: contents) so the links can be ordered after
+     the deck. */
   .hero {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
     block-size: var(--hero-h);
-    padding-block: 0.75rem 1rem;
+    padding: 0.75rem var(--gutter) 1rem;
+    text-align: center;
   }
 
-  /* Phones: the text kept short in height so the deck gets most of the screen: a smaller title, the two buttons side
-     by side, smaller numbers. */
+  .hero-grid,
   .hero-copy {
-    gap: 0.75rem;
+    display: contents;
+  }
+
+  .hero-cards {
+    order: 1;
+    align-self: stretch;
+  }
+
+  .hero .hero-actions {
+    order: 2;
   }
 
   .hero h1 {
@@ -2454,7 +2467,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
   .hero .hero-actions {
     gap: 0.4rem 1.5rem;
-    margin-block-start: 0.2rem;
+    margin-block-start: 0;
   }
 
   .hero-link {
@@ -2487,7 +2500,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
     align-items: center;
     justify-items: center;
     gap: 1rem;
-    margin-block-start: 1.25rem;
+    margin-block-start: 0.5rem;
     container-type: size;
     touch-action: pan-y;
   }
