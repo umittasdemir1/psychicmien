@@ -1,10 +1,11 @@
 ---
-import { etsyLink, formatPrice, salePrice, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
+import { etsyLink, formatPrice, listingRating, salePrice, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
 import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
 import Bookmark from "@lucide/astro/icons/bookmark";
 import Star from "@lucide/astro/icons/star";
+import StarHalf from "@lucide/astro/icons/star-half";
 
 interface Props {
   listing: Listing;
@@ -25,6 +26,10 @@ const categories = categoriesOf(listing);
 const usd = listing.price.currency === "USD";
 const now = salePrice(listing.price);
 const tag = LOCALE_META[lang].tag;
+// Five stars, black and white: filled up to the rating (to the nearest half), outlined after it.
+const rating = listingRating(listing);
+const halves = rating == null ? 0 : Math.round(rating * 2);
+const stars = Array.from({ length: 5 }, (_, i) => (halves >= (i + 1) * 2 ? "full" : halves === i * 2 + 1 ? "half" : "empty"));
 // Text the header search matches: the English title plus the category names in the page's language.
 const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as UiKey))].join(" ").toLowerCase();
 ---
@@ -37,6 +42,16 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
     <div class="listing-body">
       <Heading lang="en" dir="auto">{shortTitle(listing)}</Heading>
       {detail && <p class="listing-detail" lang="en" dir="auto">{detail}</p>}
+      {rating != null && (
+        <p class="listing-stars" role="img" aria-label={t("rating.label", { rating: rating.toLocaleString(tag, { maximumFractionDigits: 1 }) })}>
+          {stars.map((s) => (
+            <span class={`star star-${s}`} aria-hidden="true">
+              <Star size={16} stroke-width={1.5} />
+              {s === "half" && <StarHalf size={16} stroke-width={1.5} class="star-half flip" />}
+            </span>
+          ))}
+        </p>
+      )}
       <div class="listing-foot">
         <span class="price">
           {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}

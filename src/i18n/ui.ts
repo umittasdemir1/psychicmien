@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
  * English. Long-form content (horoscopes, guides) does not live here.
  */
 const en = {
+  "rating.label": "Rated {rating} out of 5",
   "search.popular": "Popular readings",
   "search.recent": "Recent searches",
   "search.results": "Readings",
@@ -122,6 +123,7 @@ export type UiKey = keyof typeof en;
 type Strings = Partial<Record<UiKey, string>>;
 
 const es: Strings = {
+  "rating.label": "Valoración: {rating} de 5",
   "search.popular": "Lecturas populares",
   "search.recent": "Búsquedas recientes",
   "search.results": "Lecturas",
@@ -236,6 +238,7 @@ const es: Strings = {
 };
 
 const tr: Strings = {
+  "rating.label": "5 üzerinden {rating} puan",
   "search.popular": "Popüler okumalar",
   "search.recent": "Son aramalar",
   "search.results": "Okumalar",
@@ -350,6 +353,7 @@ const tr: Strings = {
 };
 
 const ar: Strings = {
+  "rating.label": "التقييم {rating} من 5",
   "search.popular": "القراءات الشائعة",
   "search.recent": "عمليات البحث الأخيرة",
   "search.results": "القراءات",
@@ -464,6 +468,7 @@ const ar: Strings = {
 };
 
 const ru: Strings = {
+  "rating.label": "Оценка {rating} из 5",
   "search.popular": "Популярные расклады",
   "search.recent": "Недавние поиски",
   "search.results": "Расклады",

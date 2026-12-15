@@ -164,4 +164,14 @@ export function shopPhoto(size: 180 | 300 | 500 = 500): string | null {
 }
 
 /** The shop's reviews page on Etsy. */
+/**
+ * A listing's star rating: the average of its reviews among the synced ones, or the shop's average when it has
+ * none. Null when neither is known.
+ */
+export function listingRating(listing: Listing): number | null {
+  const own = reviews.filter((r) => r.listingId === listing.id);
+  if (own.length) return own.reduce((sum, r) => sum + r.rating, 0) / own.length;
+  return shop.reviewAverage ?? null;
+}
+
 export const shopReviewsUrl = () => `${shop.url || SITE.etsyShopUrl}#reviews`;
