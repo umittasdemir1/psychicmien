@@ -298,6 +298,7 @@ b {
 
 .announcement a {
   text-decoration: underline;
+  text-decoration-thickness: 0.5px;
   text-underline-offset: 3px;
 }
 
@@ -316,7 +317,7 @@ b {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
-  block-size: 1px;
+  block-size: 0.5px; /* a hairline: one device pixel on high-density phone screens */
   background: var(--brand-gradient);
 }
 
