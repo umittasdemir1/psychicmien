@@ -5,6 +5,8 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
  * English. Long-form content (horoscopes, guides) does not live here.
  */
 const en = {
+  "account.signIn": "Sign in",
+  "account.create": "or create an account",
   "menu.pages": "Pages",
   "menu.types": "Reading types",
   "menu.currency": "Currency",
@@ -106,6 +108,8 @@ export type UiKey = keyof typeof en;
 type Strings = Partial<Record<UiKey, string>>;
 
 const es: Strings = {
+  "account.signIn": "Iniciar sesión",
+  "account.create": "o crea una cuenta",
   "menu.pages": "Páginas",
   "menu.types": "Tipos de lectura",
   "menu.currency": "Moneda",
@@ -204,6 +208,8 @@ const es: Strings = {
 };
 
 const tr: Strings = {
+  "account.signIn": "Giriş yap",
+  "account.create": "ya da hesap oluştur",
   "menu.pages": "Sayfalar",
   "menu.types": "Okuma türleri",
   "menu.currency": "Para birimi",
@@ -302,6 +308,8 @@ const tr: Strings = {
 };
 
 const ar: Strings = {
+  "account.signIn": "تسجيل الدخول",
+  "account.create": "أو أنشئ حسابًا",
   "menu.pages": "الصفحات",
   "menu.types": "أنواع القراءات",
   "menu.currency": "العملة",
@@ -400,6 +408,8 @@ const ar: Strings = {
 };
 
 const ru: Strings = {
+  "account.signIn": "Войти",
+  "account.create": "или создайте аккаунт",
   "menu.pages": "Страницы",
   "menu.types": "Виды раскладов",
   "menu.currency": "Валюта",

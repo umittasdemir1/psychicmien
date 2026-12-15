@@ -1,11 +1,14 @@
 ---
 import BriefcaseBusiness from "@lucide/astro/icons/briefcase-business";
 import Check from "@lucide/astro/icons/check";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Coffee from "@lucide/astro/icons/coffee";
 import Eye from "@lucide/astro/icons/eye";
 import Heart from "@lucide/astro/icons/heart";
+import Languages from "@lucide/astro/icons/languages";
+import NepaliRupee from "@lucide/astro/icons/nepali-rupee";
 import Hourglass from "@lucide/astro/icons/hourglass";
 import House from "@lucide/astro/icons/house";
 import MoonStar from "@lucide/astro/icons/moon-star";
@@ -15,13 +18,14 @@ import TextAlignStart from "@lucide/astro/icons/text-align-start";
 import Search from "@lucide/astro/icons/search";
 import UserRound from "@lucide/astro/icons/user-round";
 import X from "@lucide/astro/icons/x";
+import CurrencyRows from "../components/CurrencyRows.astro";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { readingCategories, type Category } from "../lib/etsy";
-import { BASE_CURRENCY, CURRENCIES, flagSrc } from "../lib/currency";
+import { BASE_CURRENCY, flagSrc } from "../lib/currency";
 import fx from "../data/fx/rates.json";
 import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
 
@@ -41,9 +45,9 @@ const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(localeUrl(lang, path), Astro.site);
 const here = Astro.url.pathname.replace(/\/$/, "");
-// Header: the logo (home), the pages (wide screens), search and the menu. The menu (solimbic's layout): the account
-// icon, the pages (phones only; wide screens have them in the header) and the reading types (each one the readings page with
-// that filter on, ?c=love), and at the foot the language and the currency, each opening its own list.
+// Header: the logo (home), the pages (wide screens), search and the menu button. The menu follows solimbic's: on phones
+// a full-screen sheet (account, pages, reading types, and language and currency at the foot); on wide screens a
+// settings panel (account, language, currency). Reading types open the readings page with that filter on (?c=love).
 const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
 const nav = [
@@ -55,15 +59,6 @@ const TYPE_ICONS: Record<Category, typeof Heart> = {
   love: Heart, career: BriefcaseBusiness, tarot: WandSparkles, psychic: Eye, yesno: Hourglass, coffee: Coffee,
 };
 const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${c}`, label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
-// Currencies with the country's name in the page's language and the currency's own short symbol.
-const regionNames = new Intl.DisplayNames([meta.tag], { type: "region" });
-const currencies = CURRENCIES.map(([code, region]) => ({
-  code,
-  region,
-  name: regionNames.of(region) ?? region,
-  symbol: new Intl.NumberFormat(meta.tag, { style: "currency", currency: code, currencyDisplay: "narrowSymbol" })
-    .formatToParts(0).find((p) => p.type === "currency")?.value ?? code,
-}));
 // Preload the basic Latin file on every page (most letters, digits, the brand) plus the language's own letters.
 const fontPreload = [
   { subset: "latin" },
@@ -127,13 +122,17 @@ const isCurrent = (href: string) => {
             <TextAlignStart size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
             <X size={24} stroke-width={1.5} class="when-open" aria-hidden="true" />
           </summary>
-          <div class="menu-panel">
-            <div class="menu-main">
-              <button class="menu-account" type="button" aria-label={t("account.label")} title={t("account.label")}>
-                <UserRound size={24} stroke-width={1.5} aria-hidden="true" />
+          <!-- Phones: the full-screen sheet. -->
+          <div class="menu-sheet">
+            <div class="menu-home">
+              <p class="menu-head">{t("account.label")}</p>
+              <button class="menu-profile" type="button">
+                <img class="mp-avatar" src="/images/avatar.png" alt="" width="44" height="44" />
+                <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
+                <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
               </button>
-              <p class="menu-head menu-pages" id="menu-pages">{t("menu.pages")}</p>
-              <nav class="menu-nav menu-pages" aria-labelledby="menu-pages">
+              <p class="menu-head pages" id="menu-pages">{t("menu.pages")}</p>
+              <nav class="menu-nav" aria-labelledby="menu-pages">
                 {nav.map((n) => (
                   <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>
                     <n.icon size={20} stroke-width={1.75} aria-hidden="true" />
@@ -142,7 +141,7 @@ const isCurrent = (href: string) => {
                   </a>
                 ))}
               </nav>
-              <p class="menu-head" id="menu-types">{t("menu.types")}</p>
+              <p class="menu-head pages" id="menu-types">{t("menu.types")}</p>
               <nav class="menu-nav" aria-labelledby="menu-types">
                 {readingTypes.map((r) => (
                   <a href={r.href}>
@@ -155,50 +154,82 @@ const isCurrent = (href: string) => {
             </div>
             <div class="menu-prefs">
               <button class="menu-pref" type="button" data-open="lang" aria-label={`${t("nav.language")}: ${meta.name}`}>
-                <img class="flag" src={flagSrc(meta.flag)} alt="" width="24" height="24" />
-                <span>{meta.name}</span>
+                <span class="menu-pref-value" translate="no">
+                  <img class="flag" src={flagSrc(meta.flag)} alt="" width="24" height="24" />
+                  <span>{meta.name}</span>
+                </span>
               </button>
-              <button class="menu-pref" type="button" data-open="cur" aria-label={`${t("menu.currency")}: ${BASE_CURRENCY}`}>
-                <img class="flag" src={flagSrc("US")} alt="" width="24" height="24" data-cur-flag />
-                <span data-cur-code>{BASE_CURRENCY}</span>
+              <button class="menu-pref" type="button" data-open="cur" data-cur-label={t("menu.currency")} aria-label={`${t("menu.currency")}: ${BASE_CURRENCY}`}>
+                <span class="menu-pref-value" translate="no">
+                  <img class="flag" src={flagSrc("US")} alt="" width="24" height="24" data-cur-flag />
+                  <span data-cur-code>{BASE_CURRENCY}</span>
+                </span>
               </button>
             </div>
             <div class="menu-page" data-page="lang" hidden>
-              <button class="menu-back" type="button" aria-label={t("menu.back")}>
+              <button class="menu-back" type="button">
                 <ChevronLeft size={20} stroke-width={2} class="flip" aria-hidden="true" />
                 <span>{t("nav.language")}</span>
               </button>
-              <ul class="pref-rows">
+              <ul class="pref-curs pref-langrows">
                 {LOCALES.map((l) => (
                   <li>
-                    <a class="pref-row" href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} aria-current={l === lang ? "true" : undefined}>
-                      <img class="flag" src={flagSrc(LOCALE_META[l].flag)} alt="" width="22" height="22" loading="lazy" />
-                      <span class="pref-name">{LOCALE_META[l].name}</span>
-                      <Check size={16} stroke-width={2.2} class="pref-check" aria-hidden="true" />
+                    <a class:list={["pref-cur", { on: l === lang }]} href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} translate="no" aria-current={l === lang ? "true" : undefined}>
+                      <img class="flag" src={flagSrc(LOCALE_META[l].flag)} alt="" width="20" height="20" loading="lazy" />
+                      <span class="pref-cur-name">{LOCALE_META[l].name}</span>
+                      <Check size={16} stroke-width={2.2} aria-hidden="true" />
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
             <div class="menu-page" data-page="cur" hidden>
-              <button class="menu-back" type="button" aria-label={t("menu.back")}>
+              <button class="menu-back" type="button">
                 <ChevronLeft size={20} stroke-width={2} class="flip" aria-hidden="true" />
                 <span>{t("menu.currency")}</span>
               </button>
-              <ul class="pref-rows">
-                {currencies.map((c) => (
-                  <li>
-                    <button class="pref-row" type="button" data-currency={c.code} data-flag={flagSrc(c.region)} aria-pressed={c.code === BASE_CURRENCY ? "true" : "false"}>
-                      <img class="flag" src={flagSrc(c.region)} alt="" width="22" height="22" loading="lazy" />
-                      <span class="pref-name">{c.name}</span>
-                      <span class="pref-code" translate="no">{c.code}</span>
-                      <span class="pref-sym" translate="no">{c.symbol}</span>
-                      <Check size={16} stroke-width={2.2} class="pref-check" aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <CurrencyRows lang={lang} />
             </div>
+          </div>
+
+          <!-- Wide screens: the settings panel. -->
+          <div class="prefs-pop" role="dialog" aria-label={t("nav.menu")}>
+            <div class="pref-head">
+              <UserRound size={18} stroke-width={1.9} aria-hidden="true" />
+              <span>{t("account.label")}</span>
+            </div>
+            <button class="menu-profile prefs-profile" type="button">
+              <img class="mp-avatar" src="/images/avatar.png" alt="" width="44" height="44" />
+              <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
+              <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
+            </button>
+            <button class="pref-head pref-fold" type="button" aria-expanded="false">
+              <Languages size={18} stroke-width={1.9} aria-hidden="true" />
+              <span>{t("nav.language")}</span>
+              <span class="pref-fold-value" translate="no">
+                <span>{lang.toUpperCase()}</span>
+                <img class="flag" src={flagSrc(meta.flag)} alt="" width="18" height="18" />
+              </span>
+              <ChevronDown size={16} stroke-width={2} aria-hidden="true" />
+            </button>
+            <div class="pref-langs" role="group" aria-label={t("nav.language")} hidden>
+              {LOCALES.map((l) => (
+                <a class:list={["hashtag pref-lang", { on: l === lang }]} href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} translate="no" title={LOCALE_META[l].name} aria-label={LOCALE_META[l].name} aria-current={l === lang ? "true" : undefined}>
+                  <img class="flag" src={flagSrc(LOCALE_META[l].flag)} alt="" width="20" height="20" loading="lazy" />
+                  {l.toUpperCase()}
+                </a>
+              ))}
+            </div>
+            <button class="pref-head pref-fold" type="button" aria-expanded="false">
+              <NepaliRupee size={18} stroke-width={1.9} aria-hidden="true" />
+              <span>{t("menu.currency")}</span>
+              <span class="pref-fold-value" translate="no">
+                <span data-cur-code>{BASE_CURRENCY}</span>
+                <img class="flag" src={flagSrc("US")} alt="" width="18" height="18" data-cur-flag />
+              </span>
+              <ChevronDown size={16} stroke-width={2} aria-hidden="true" />
+            </button>
+            <CurrencyRows lang={lang} hidden />
           </div>
         </details>
       </div>
@@ -266,25 +297,29 @@ const isCurrent = (href: string) => {
         });
       })();
 
-      // The menu: full screen under the header on phones (the page behind does not scroll), a card on wide screens.
-      // The language and currency cards at its foot each open their own list, with a way back.
+      // The menu (as in solimbic). Phones: a full-screen sheet under the header (the page behind does not scroll); the
+      // language and currency cards at its foot each open their own page, with a way back. Wide screens: a settings
+      // panel whose Language and Currency fold open under their heads.
       (() => {
         const menu = document.querySelector("details.site-menu");
         const header = document.querySelector(".site-header");
-        const main = menu.querySelector(".menu-main"), prefs = menu.querySelector(".menu-prefs");
+        const home = menu.querySelector(".menu-home"), prefs = menu.querySelector(".menu-prefs");
         const pages = [...menu.querySelectorAll(".menu-page")];
         const show = (name, focus = true) => {
-          main.hidden = prefs.hidden = !!name;
+          home.hidden = prefs.hidden = !!name;
           pages.forEach((p) => { p.hidden = p.dataset.page !== name; });
-          if (focus) (name ? menu.querySelector(`[data-page="${name}"] .menu-back`) : menu.querySelector(`[data-open]`))?.focus({ focusVisible: false });
+          if (focus) (name ? menu.querySelector(`[data-page="${name}"] .menu-back`) : menu.querySelector(`[data-open="${focus}"]`))?.focus({ focusVisible: false });
         };
+        const folds = [...menu.querySelectorAll(".pref-fold")];
+        const fold = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.hidden = !open; };
         menu.addEventListener("toggle", () => {
           if (menu.open) document.documentElement.style.setProperty("--menu-top", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
-          else show(null, false);
+          else { show(null, false); folds.forEach((f) => fold(f, false)); }
           document.documentElement.classList.toggle("menu-open", menu.open);
         });
         menu.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => show(b.dataset.open)));
-        menu.querySelectorAll(".menu-back").forEach((b) => b.addEventListener("click", () => show(null)));
+        pages.forEach((p) => p.querySelector(".menu-back").addEventListener("click", () => show(null, p.dataset.page)));
+        folds.forEach((f) => f.addEventListener("click", () => fold(f, f.getAttribute("aria-expanded") !== "true")));
 
         // Currency: Etsy prices are in US dollars; the chosen currency converts every [data-usd] amount with the day's
         // rates (built into the page). The choice is kept in this browser.
@@ -296,12 +331,16 @@ const isCurrent = (href: string) => {
           if (!rates[code]) code = "USD";
           const fmt = new Intl.NumberFormat(locale, { style: "currency", currency: code });
           document.querySelectorAll("[data-usd]").forEach((el) => { el.textContent = fmt.format(Number(el.dataset.usd) * rates[code]); });
-          rows.forEach((r) => r.setAttribute("aria-pressed", String(r.dataset.currency === code)));
-          const row = rows.find((r) => r.dataset.currency === code);
-          const btn = menu.querySelector('[data-open="cur"]');
-          btn.querySelector("[data-cur-flag]").src = row.dataset.flag;
-          btn.querySelector("[data-cur-code]").textContent = code;
-          btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/[A-Z]{3}$/, code));
+          rows.forEach((r) => {
+            const on = r.dataset.currency === code;
+            r.classList.toggle("on", on);
+            r.setAttribute("aria-pressed", String(on));
+          });
+          const flag = rows.find((r) => r.dataset.currency === code).dataset.flag;
+          menu.querySelectorAll("[data-cur-flag]").forEach((img) => { img.src = flag; });
+          menu.querySelectorAll("[data-cur-code]").forEach((el) => { el.textContent = code; });
+          const card = menu.querySelector('[data-open="cur"]');
+          card.setAttribute("aria-label", `${card.dataset.curLabel}: ${code}`);
         };
         let saved = null;
         try { saved = localStorage.getItem(KEY); } catch {}
@@ -309,7 +348,7 @@ const isCurrent = (href: string) => {
         rows.forEach((r) => r.addEventListener("click", () => {
           try { localStorage.setItem(KEY, r.dataset.currency); } catch {}
           apply(r.dataset.currency);
-          show(null);
+          if (r.closest(".menu-page")) show(null, "cur");
         }));
       })();
     </script>
