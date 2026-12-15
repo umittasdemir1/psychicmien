@@ -1,4 +1,5 @@
 ---
+import ArrowRight from "@lucide/astro/icons/arrow-right";
 import Bookmark from "@lucide/astro/icons/bookmark";
 import BriefcaseBusiness from "@lucide/astro/icons/briefcase-business";
 import Check from "@lucide/astro/icons/check";
@@ -133,7 +134,7 @@ const isCurrent = (href: string) => {
       <aside class="announcement" aria-label={t("announcement.label")}>
         <div class="container-wide">
           <p>
-            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text")}</a> : t("announcement.text")}
+            {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text")}<ArrowRight size={15} stroke-width={1.75} class="flip announce-arrow" aria-hidden="true" /></a> : t("announcement.text")}
           </p>
         </div>
       </aside>

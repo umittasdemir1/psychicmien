@@ -364,10 +364,31 @@ b {
   white-space: nowrap;
 }
 
+/* No underline; with a mouse, an arrow slides in after the text (beside it, so the text never moves). */
 .announcement a {
-  text-decoration: underline;
-  text-decoration-thickness: 0.5px;
-  text-underline-offset: 3px;
+  position: relative;
+  text-decoration: none;
+}
+
+.announce-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + 6px);
+  opacity: 0;
+  translate: -4px -50%;
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+[dir="rtl"] .announce-arrow {
+  translate: 4px -50%;
+}
+
+@media (hover: hover) {
+  .announcement a:hover .announce-arrow,
+  .announcement a:focus-visible .announce-arrow {
+    opacity: 1;
+    translate: 0 -50%;
+  }
 }
 
 /* ---------- Header ---------- */
