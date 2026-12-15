@@ -723,28 +723,28 @@ summary.icon-btn::-webkit-details-marker {
   text-overflow: ellipsis;
   white-space: nowrap;
   /* Frosted glass over the picture. */
-  border: 1px solid rgb(255 255 255 / 45%);
-  background: rgb(255 255 255 / 52%);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 12%), inset 0 1px 0 rgb(255 255 255 / 35%);
+  border: 0;
+  background: rgb(255 255 255 / 55%);
+  box-shadow: none;
   color: #111111;
   -webkit-backdrop-filter: blur(14px) saturate(180%);
   backdrop-filter: blur(14px) saturate(180%);
 }
 
-.nr-card-type {
-  inset-block-start: 8px;
-  block-size: 24px;
-  padding: 0 9px;
-  font-size: 11.5px;
-  font-weight: 500;
+.nr-card .hashtag.nr-card-type {
+  inset-block-start: 7px;
+  block-size: 20px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  font-weight: 400;
 }
 
-.nr-card-price {
-  inset-block-end: 8px;
-  block-size: 26px;
-  padding: 0 10px;
-  font-size: 13px;
-  font-weight: 600;
+.nr-card .hashtag.nr-card-price {
+  inset-block-end: 7px;
+  block-size: 20px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
