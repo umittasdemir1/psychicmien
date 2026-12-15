@@ -351,12 +351,16 @@ b {
   z-index: 50; /* above the header, which scrolls away under it */
   background: var(--band-gradient);
   color: var(--night-ink);
-  font-size: 0.9rem;
+  /* Exactly the hero lead's type (white on the band). */
+  font-family: var(--font-body);
+  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.65;
   text-align: center;
 }
 
 .announcement p {
-  padding-block: 0.5rem;
+  padding-block: 0.3rem;
 }
 
 .announcement a {
