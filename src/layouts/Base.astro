@@ -13,6 +13,7 @@ import Languages from "@lucide/astro/icons/languages";
 import NepaliRupee from "@lucide/astro/icons/nepali-rupee";
 import ChevronsDownUpOffset from "@lucide/astro/icons/chevrons-down-up-offset";
 import LampDesk from "@lucide/astro/icons/lamp-desk";
+import LayoutTemplate from "@lucide/astro/icons/layout-template";
 import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
 import ZodiacCancer from "@lucide/astro/icons/zodiac-cancer";
 import Star from "@lucide/astro/icons/star";
@@ -55,7 +56,7 @@ const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
 // (no Home: the logo goes home)
 const nav = [
-  { href: readingsHref, label: t("nav.readings"), icon: PlayingCardsFan },
+  { href: readingsHref, label: t("nav.readings"), icon: LayoutTemplate },
   { href: horoscopeHref, label: t("nav.horoscope"), icon: ZodiacCancer },
 ];
 const TYPE_ICONS: Record<Category, typeof Heart> = {
