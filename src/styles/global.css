@@ -351,18 +351,14 @@ b {
   z-index: 50; /* above the header, which scrolls away under it */
   background: var(--band-gradient);
   color: var(--night-ink);
-  /* Exactly the hero lead's type (white on the band). */
-  font-family: var(--font-body);
-  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
-  font-weight: 300;
-  line-height: 1.65;
+  font-size: 0.9rem;
   text-align: center;
 }
 
 /* Always one line: the texts are kept short enough for a small phone; anything longer ends in "…". */
 .announcement p {
   overflow: hidden;
-  padding-block: 0.3rem;
+  padding-block: 0.5rem;
   padding-inline: var(--gutter);
   text-overflow: ellipsis;
   white-space: nowrap;
