@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import StarMark from "../components/StarMark.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
@@ -64,8 +63,7 @@ const isCurrent = (href: string) => {
     <header class="site-header">
       <div class="container header-row">
         <a class="brand" href={localeUrl(lang)}>
-          <span class="brand-mark"><StarMark size={16} /></span>
-          <span>{SITE.name}</span>
+          <img src="/images/logo-light.svg" alt={SITE.name} width="144" height="36" />
         </a>
         <nav class="main-nav" aria-label={t("nav.main")}>
           {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
@@ -94,8 +92,7 @@ const isCurrent = (href: string) => {
         <div class="footer-grid">
           <div>
             <a class="brand" href={localeUrl(lang)}>
-              <span class="brand-mark"><StarMark size={16} /></span>
-              <span>{SITE.name}</span>
+              <img src="/images/logo-dark.svg" alt={SITE.name} width="160" height="40" loading="lazy" />
             </a>
             <p>{t("footer.tagline")}</p>
           </div>
