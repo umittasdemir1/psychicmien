@@ -13,6 +13,8 @@ interface Props {
 const { reviews, lang } = Astro.props;
 const t = useT(lang);
 const tag = LOCALE_META[lang].tag;
+// The sale as a small mark ("-20%"), shown beside Etsy's price on phones, where both prices do not fit.
+const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" }).format(-SALE.percent / 100);
 ---
 
 <ul class="reviews" data-more={t("reviews.more")}>
@@ -37,6 +39,7 @@ const tag = LOCALE_META[lang].tag;
                     <span class="review-price">
                       {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
                       <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
+                      {SALE.percent > 0 && <span class="review-off">{off}</span>}
                     </span>
                   )}
                 </span>

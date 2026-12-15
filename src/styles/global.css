@@ -2600,6 +2600,31 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   text-decoration-color: currentColor;
 }
 
+/* Phones: Etsy's price and a small "-20%" beside it, instead of two prices. */
+.review-off {
+  display: none;
+  margin-inline-start: 0.35em;
+  padding: 0.05em 0.45em;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 18%);
+  font-size: 0.85em;
+}
+
+@media (max-width: 640px) {
+  .reviews .review-price .price-now {
+    display: none;
+  }
+
+  .reviews .review-price .price-was {
+    margin: 0;
+    text-decoration: none;
+  }
+
+  .reviews .review-off {
+    display: inline-block;
+  }
+}
+
 /* The whole review, in a window. */
 .review-dialog {
   position: fixed;
