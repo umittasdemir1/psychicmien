@@ -394,6 +394,17 @@ const isCurrent = (href: string) => {
           else { show(null, false); folds.forEach((f) => fold(f, false)); }
           document.documentElement.classList.toggle("menu-open", menu.open);
         });
+        // A page brought back from the browser's memory (Back, especially Safari on phones) comes back as it was left:
+        // the menu open, maybe on its language page. Start it fresh, closed and on its first page.
+        addEventListener("pageshow", (e) => {
+          if (!e.persisted) return;
+          menu.open = false;
+          show(null, false);
+          folds.forEach((f) => fold(f, false));
+          document.documentElement.classList.remove("menu-open", "theme-snap");
+          syncTheme();
+          drawSaved();
+        });
         menu.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => show(b.dataset.open)));
         pages.forEach((p) => p.querySelector(".menu-back").addEventListener("click", () => show(null, p.dataset.page)));
         folds.forEach((f) => f.addEventListener("click", () => fold(f, f.getAttribute("aria-expanded") !== "true")));
