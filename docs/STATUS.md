@@ -22,16 +22,14 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 - Real Etsy data (26 listings, 300 latest reviews; shop id 39478590) synced 2026-12-15.
 - GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ETSY_API_KEYSTRING`, `ETSY_SHARED_SECRET`,
   `OPENAI_API_KEY`; variables `OPENAI_MODEL` (gpt-6.2-sol), `ETSY_SHOP_ID`.
+- www.wizyclub.com → 301 → wizyclub.com (Cloudflare Single Redirect rule). Old Netlify site deleted 2026-12-15.
 - The root URL picks the language in the browser (`src/pages/index.astro`); no server-side redirect on purpose.
 
 ## To do
 
-1. www.wizyclub.com serves the same pages as the apex (canonical tags point to the apex). Add a 301 redirect rule
-   www → apex: the deploy token needs Zone | Single Redirect | Edit, or add it in the dashboard (Rules → Redirect Rules).
-2. Delete the old Netlify site `psychicmien` (psychicmien.netlify.app) once Cloudflare is confirmed.
-3. Design: mobile + desktop drafts for home, reading and horoscope pages (Keen-inspired: light, warm, one clear CTA,
+1. Design: mobile + desktop drafts for home, reading and horoscope pages (Keen-inspired: light, warm, one clear CTA,
    trust numbers, real reviews). Then build them.
-4. Confirm the Share & Save link format and apply it in `etsyLink()` (`src/lib/etsy.ts`).
-5. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
+2. Confirm the Share & Save link format and apply it in `etsyLink()` (`src/lib/etsy.ts`).
+3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
    live-psychic page with affiliate links, email signup, privacy/terms pages.
-6. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.
+4. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.
