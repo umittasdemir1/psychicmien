@@ -20,7 +20,7 @@ const img = listing.images[0];
 const Heading = level;
 const detail = titleDetail(listing);
 const categories = categoriesOf(listing);
-// The price: during a sale (SALE), Etsy's price struck through and the sale price beside it. Each amount has its own
+// The price: during a sale (SALE), Etsy's price struck through, and the price to pay in the button beside it. Each amount has its own
 // element, which the menu's currency choice converts in the browser.
 const usd = listing.price.currency === "USD";
 const now = salePrice(listing.price);
@@ -40,9 +40,8 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
       <div class="listing-foot">
         <span class="price">
           {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
-          <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
         </span>
-        <span class="listing-cta">{t("cta.getThisReading")}</span>
+        <span class="listing-cta"><span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span></span>
       </div>
     </div>
   </a>
