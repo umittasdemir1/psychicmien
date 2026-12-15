@@ -23,6 +23,16 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   Fonts: Commissioner everywhere (FLAR axis: 100 for headings, 0 for text), plus Google Sans for Arabic letters on the Arabic pages; fetched at build time and self-hosted; tarot art in `src/assets/`.
 - Menu after solimbic's (Inter): account card (no accounts yet), favorites and watchlist (kept in the browser),
   light/dark theme (follows the device until chosen), pages, and language and currency (daily rates, `scripts/sync-fx.ts`).
+- Header search after solimbic: pill box over the header, results card with popular readings (sideways), recent
+  searches, favorites, watchlist and live matches; type as the hero lead line at 16px.
+- Site-wide sale: one setting, `SALE.percent` in `src/config/site.ts` (now 20). Prices show Etsy's price struck
+  through and the sale price (in the card button); the announcement text takes the same percent. Must match the sale
+  running in the Etsy shop. Phones' review cards show Etsy's price with a small "-20%".
+- Home: popular readings as a sideways row with chevrons on tablets and desktop (18, six at a time), the first six two
+  by three with "View all" on phones; reading cards with black-and-white stars (the reading's review average, else the
+  shop's); reviews cut after five lines, opening whole in a dialog.
+- Arabic pages mirror the layout (logo on the right): decided 2026-12-15, keep it.
+- Favicon: the swirl alone, black, white when the device is in dark mode.
 - Real Etsy data (26 listings, 300 latest reviews; shop id 39478590) synced 2026-12-15.
 - GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ETSY_API_KEYSTRING`, `ETSY_SHARED_SECRET`,
   `OPENAI_API_KEY`; variables `OPENAI_MODEL` (gpt-6.2-sol), `ETSY_SHOP_ID`.
