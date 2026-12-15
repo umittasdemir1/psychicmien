@@ -359,8 +359,13 @@ b {
   text-align: center;
 }
 
+/* Always one line: the texts are kept short enough for a small phone; anything longer ends in "…". */
 .announcement p {
+  overflow: hidden;
   padding-block: 0.3rem;
+  padding-inline: var(--gutter);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .announcement a {
@@ -1937,11 +1942,11 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--accent);
 }
 
-/* The two hero buttons are always the same size, in every language: side by side, each 20.5rem (room for the longest
+/* The two hero buttons are always the same size, in every language: side by side, each 15rem (room for the longest
    label, Russian) or as wide as the wider one. */
 .hero-actions {
   display: grid;
-  grid-auto-columns: minmax(20.5rem, 1fr);
+  grid-auto-columns: minmax(15rem, 1fr);
   grid-auto-flow: column;
   gap: 0.75rem;
   inline-size: max-content;
@@ -1958,11 +1963,11 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   container-type: inline-size;
 }
 
-/* Too narrow for both side by side: one above the other, still the same size (the wider one's, at least 20.5rem). */
+/* Too narrow for both side by side: one above the other, still the same size (the wider one's, at least 15rem). */
 @container (max-width: 42rem) {
   .hero-actions {
     grid-auto-flow: row;
-    grid-template-columns: minmax(20.5rem, max-content);
+    grid-template-columns: minmax(15rem, max-content);
   }
 }
 
