@@ -352,6 +352,7 @@ b {
   background: var(--band-gradient);
   color: var(--night-ink);
   font-size: 0.9rem;
+  font-weight: 400;
   text-align: center;
 }
 
