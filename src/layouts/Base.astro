@@ -578,7 +578,7 @@ const isCurrent = (href: string) => {
           const li = el("li", { role: "option", class: "nr-item", id: `sr-${i}` },
             el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
             el("span", { class: "nr-main" },
-              el("span", { class: "nr-name" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t), d.c ? el("span", { class: "hashtag nr-rank" }, d.c) : null),
+              el("span", { class: "nr-name" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t)),
               d.d ? el("span", { class: "nr-sub", lang: "en", dir: "auto" }, d.d) : null),
             el("span", { class: "nr-val" }, money(d.usd)));
           li.addEventListener("click", () => openItem(id));

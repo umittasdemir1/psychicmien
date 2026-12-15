@@ -613,13 +613,6 @@ summary.icon-btn::-webkit-details-marker {
   min-inline-size: 0;
 }
 
-.hashtag.nr-rank {
-  flex: none;
-  block-size: 22px;
-  padding: 0 8px;
-  font-size: 11.5px;
-}
-
 .nr-val {
   flex: none;
   margin-inline-start: auto;
@@ -2788,8 +2781,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 .search-bar .nr-val,
 .search-bar .nr-card-type,
 .search-bar .nr-card-price,
-.search-bar .nr-empty,
-.search-bar .hashtag.nr-rank {
+.search-bar .nr-empty {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -2816,7 +2808,3 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   gap: 0;
 }
 
-.search-bar .hashtag.nr-rank {
-  block-size: auto;
-  padding: 0 10px;
-}
