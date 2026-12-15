@@ -2026,24 +2026,42 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* ---------- Hero ---------- */
 
+/* One screen tall on every device: the screen less the announcement bar and the header (--chrome, measured in
+   index.astro), the text centred in it. */
 .hero {
+  --hero-h: max(30rem, 100svh - var(--chrome, 7.5rem));
   position: relative;
-  overflow: hidden;
-  padding-block: clamp(1rem, 3vw, 2.5rem) clamp(3rem, 8vw, 6rem);
+  display: grid;
+  align-content: center;
+  min-block-size: var(--hero-h);
+  /* Clipped only at the sides: the cards' shadows fade out past the hero's foot instead of ending in a line. */
+  overflow-x: clip;
+  padding-block: 1rem 1.5rem;
   background: var(--bg);
 }
 
+/* The text in the middle, the cards (.hero-cards) around it on wide screens and under it on phones. */
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  align-items: center;
-  gap: clamp(2.5rem, 6vw, 4rem);
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  justify-items: center;
+  /* Its box runs the hero's full width over the cards: only the text itself takes the mouse, so a card under the box's
+     empty sides answers at once. */
+  pointer-events: none;
+}
+
+.hero-copy {
+  pointer-events: auto;
 }
 
 .hero-copy {
   display: grid;
   gap: 1.35rem;
-  justify-items: start;
+  justify-items: center;
+  /* a set width, so the text wraps the same whatever its length */
+  inline-size: min(100%, 44rem);
+  text-align: center;
 }
 
 /* Keen-style display headline: big, tight lines, regular weight. */
@@ -2070,40 +2088,31 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--accent);
 }
 
-/* The two hero buttons are always the same size, in every language: side by side, each 15rem (room for the longest
-   label, Russian) or as wide as the wider one. */
+/* Under the numbers, the two ways on as plain text links (no buttons), side by side. */
 .hero-actions {
-  display: grid;
-  grid-auto-columns: minmax(15rem, 1fr);
-  grid-auto-flow: column;
-  gap: 0.75rem;
-  inline-size: max-content;
-  max-inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
   margin-block-start: 0.4rem;
 }
 
-.hero-actions .btn {
-  justify-content: center;
-  text-align: center;
+.hero-link {
+  color: var(--text);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
-.hero-copy {
-  container-type: inline-size;
-}
-
-/* Too narrow for both side by side (two 15rem buttons and the gap): one above the other, both as wide as the
-   column. */
-@container (max-width: 31rem) {
-  .hero-actions {
-    grid-auto-columns: 1fr;
-    grid-auto-flow: row;
-    inline-size: 100%;
-  }
+.hero-link:hover {
+  text-decoration-thickness: 2px;
 }
 
 .stats {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem 4rem;
   margin: 1.5rem 0 0;
   padding: 1.5rem 0 0;
@@ -2139,66 +2148,361 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   line-height: 1;
 }
 
-.hero-art {
+/* The hero's numbers on a paper pill like the hero cards: sand at the start fading softly into their red at the end,
+   the same grain over both; the first number dark on the sand, the last white on the red. */
+.hero .stats {
+  --stats-gap: 2.75rem;
+  gap: 1rem var(--stats-gap);
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-block-start: 1.25rem;
+  padding: 0.5rem 2.25rem 0.55rem;
+  border: 0;
+  border-radius: 999px; /* a pill */
+  background: var(--grain), linear-gradient(to right, var(--paper) calc(var(--mix) - 35%), #c23a2c calc(var(--mix) + 35%));
+  background-size: 180px 180px, auto;
+  box-shadow: 0 2px 6px rgb(40 20 12 / 10%), 0 22px 40px -14px rgb(40 20 12 / 38%);
+  /* The colours move: the meeting of sand and red sways slowly to and fro and the grain drifts with it. */
+  animation: stats-flow 9s ease-in-out infinite;
+}
+
+[dir="rtl"] .hero .stats {
+  background: var(--grain), linear-gradient(to left, var(--paper) calc(var(--mix) - 35%), #c23a2c calc(var(--mix) + 35%));
+  background-size: 180px 180px, auto;
+}
+
+/* --mix: where the sand meets the red; registered so it can be animated. */
+@property --mix {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@keyframes stats-flow {
+  0%, 100% { --mix: 42%; background-position: 0 0, 0 0; }
+  50% { --mix: 58%; background-position: 90px 30px, 0 0; }
+}
+
+/* A thin line between the two numbers, in the middle of the gap. */
+.hero .stats li + li {
   position: relative;
-  justify-self: center;
-  inline-size: min(100%, 27rem);
-  aspect-ratio: 1 / 1.05;
 }
 
-.tarot {
+.hero .stats li + li::before {
+  content: "";
   position: absolute;
-  inline-size: 56%;
-  aspect-ratio: 5 / 8;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 6px solid #fff;
-  box-shadow: var(--shadow-lift);
-  background: var(--night);
+  inset-block: 12%;
+  inset-inline-start: calc(-0.5 * var(--stats-gap));
+  inline-size: 1px;
+  background: rgb(255 255 255 / 70%);
 }
 
-.tarot img {
+.hero .stats strong {
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+}
+
+.hero .stats span {
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.hero .stats li {
+  gap: 0.15rem;
+}
+
+.hero .stats li:first-child :is(strong, span) {
+  color: #3a1d14;
+}
+
+.hero .stats li:last-child:not(:first-child) :is(strong, span) {
+  color: #ffffff;
+}
+
+/* ---------- Hero cards (as keen.com's) ----------
+   Paper cards with a fine grain: cream ones with a tarot picture and red ones, each a short line; pressed, a card turns
+   over to a sentence about our readings (its corner icon: forward on the front, reply, back, on the back).
+   The cards float on their own. Wide screens: four cards around the text, tilted, lifting and tilting toward the
+   mouse, the one it reaches on top. Phones: a deck under the text (data-pos 0 in front), swiped or moved with its
+   dots. */
+.hero {
+  --card-w: clamp(9rem, min(15vw, var(--hero-h) * 0.34), 15.5rem);
+  --paper: #fefaf4;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.aff {
+  position: absolute;
+  inline-size: var(--card-w);
+  aspect-ratio: 2 / 3;
+  perspective: 1000px;
+  rotate: var(--r, 0deg);
+  transition: rotate 0.72s cubic-bezier(0.4, 0, 0.2, 1), translate 0.45s ease, opacity 0.45s ease;
+  /* Each card floats on its own, slowly rising and leaning; the four out of step with each other. */
+  animation: aff-float var(--float-t, 7s) ease-in-out var(--float-d, 0s) infinite;
+}
+
+.aff-2 { --float-t: 8.5s; --float-d: -2s; }
+.aff-3 { --float-t: 7.5s; --float-d: -4.5s; }
+.aff-4 { --float-t: 9s; --float-d: -1s; }
+
+@keyframes aff-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+/* A turned card straightens so its sentence reads level. */
+.aff.turned {
+  rotate: 0deg;
+}
+
+.aff-btn {
+  display: block;
   inline-size: 100%;
   block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.3s ease-out, translate 0.3s ease-out, scale 0.3s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .aff-btn:hover {
+    translate: 0 -4px;
+    scale: 1.05;
+  }
+
+  /* Lifted, the card throws a longer shadow. */
+  .aff-btn:hover .aff-face {
+    box-shadow: 0 4px 10px rgb(40 20 12 / 12%), 0 32px 52px -16px rgb(40 20 12 / 45%);
+  }
+}
+
+.aff-flip {
+  position: relative;
+  display: block;
+  block-size: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aff.turned .aff-flip {
+  transform: rotateY(180deg);
+}
+
+.aff-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--grain), var(--paper);
+  background-size: 180px 180px, auto;
+  /* A soft lift off the page: a close shadow at the edge and a long one under the card. */
+  box-shadow: 0 2px 6px rgb(40 20 12 / 10%), 0 22px 40px -14px rgb(40 20 12 / 38%);
+  transition: box-shadow 0.3s ease-out;
+  color: #3a1d14;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* The grain is dark speckle: faint on the cream, stronger on the red. */
+.aff-cream .aff-face,
+.aff-back {
+  background-blend-mode: multiply;
+}
+
+.aff-cream .aff-front {
+  background: linear-gradient(rgb(254 250 244 / 86%), rgb(254 250 244 / 86%)), var(--grain), var(--paper);
+  background-size: auto, 180px 180px, auto;
+}
+
+.aff-red .aff-front {
+  background: var(--grain), #c23a2c;
+  background-size: 180px 180px, auto;
+  color: #fff;
+}
+
+.aff-back {
+  transform: rotateY(180deg);
+}
+
+/* The tarot picture fills the card's upper part and fades into the paper. */
+.aff-art {
+  position: absolute;
+  inset: 0 0 auto;
+  inline-size: 100%;
+  block-size: 68%;
   object-fit: cover;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
 }
 
-.tarot-1 {
-  inset-inline-start: 2%;
-  inset-block-start: 10%;
-  rotate: -9deg;
-}
-
-.tarot-2 {
-  inset-inline-end: 2%;
-  inset-block-start: 4%;
-  rotate: 7deg;
-  z-index: 2;
-}
-
-.tarot-back {
-  inset-inline-start: 22%;
-  inset-block-end: 0;
-  rotate: -1deg;
+.aff-plus {
+  position: absolute;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 50%, rgb(233 162 59 / 30%) 0 18%, transparent 19%),
-    repeating-conic-gradient(from 0deg, rgb(255 255 255 / 4%) 0 10deg, transparent 10deg 20deg),
-    var(--night);
-  color: var(--star);
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  color: #ffffff; /* white on every card */
 }
 
+.aff-text,
+.aff-back-text {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 0.9rem 1rem 1.1rem;
+  font-family: var(--font-head);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.aff-text {
+  font-size: calc(var(--card-w) * 0.12);
+  line-height: 1.12;
+}
+
+.aff-back-text {
+  inset-block: 0;
+  display: flex;
+  align-items: flex-end;
+  font-size: calc(var(--card-w) * 0.085);
+  line-height: 1.35;
+}
+
+.aff-dots {
+  display: none;
+}
+
+/* Wide screens: the cards around the text, partly off the edges. */
+@media (min-width: 861px) {
+  /* The text keeps clear of the cards on both sides. */
+  .hero-copy {
+    inline-size: min(42rem, 100% - 2 * var(--card-w) - 25%);
+  }
+
+  .hero-cards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .aff {
+    pointer-events: auto;
+  }
+
+  /* All four inside the hero, tilted less than keen's so no corner leaves it; the top ones over the bottom ones. */
+  .aff-1 { --r: -12deg; inset-inline-start: 10%; inset-block-start: 6%; z-index: 1; }
+  .aff-2 { --r: -20deg; inset-inline-start: 7%; inset-block-end: 5%; }
+  .aff-3 { --r: 12deg; inset-inline-end: 8%; inset-block-start: 6%; z-index: 1; }
+  .aff-4 { --r: 18deg; inset-inline-end: 10%; inset-block-end: 5%; }
+}
+
+/* Phones: one card in front, the next two peeking out at its end side; dots under the deck. */
 @media (max-width: 860px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
+  /* The hero is exactly one screen: the text at the top, the deck takes the room left under it. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    block-size: var(--hero-h);
+    padding-block: 0.75rem 1rem;
   }
 
-  .hero-art {
-    inline-size: min(80%, 19rem);
+  /* Phones: the text kept short in height so the deck gets most of the screen: a smaller title, the two buttons side
+     by side, smaller numbers. */
+  .hero-copy {
+    gap: 0.75rem;
   }
 
+  .hero h1 {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+
+  .hero .lead {
+    font-size: 1rem;
+  }
+
+  .hero .hero-actions {
+    gap: 0.4rem 1.5rem;
+    margin-block-start: 0.2rem;
+  }
+
+  .hero-link {
+    font-size: 0.95rem;
+  }
+
+  .hero .stats {
+    --stats-gap: 2.5rem;
+    gap: 0.75rem var(--stats-gap);
+    margin-block-start: 0.3rem;
+    padding: 0.4rem 1.9rem 0.45rem;
+  }
+
+  .hero .stats strong {
+    font-size: 1.25rem;
+  }
+
+  .hero .stats span {
+    font-size: 0.75rem;
+  }
+
+  .hero-cards {
+    /* the card's width from the room's height (2:3, the dots under it), no wider than the screen allows */
+    --card-w: min(68vw, 17rem, (100cqh - 2.25rem) * 2 / 3);
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: center;
+    gap: 1rem;
+    margin-block-start: 1.25rem;
+    container-type: size;
+    touch-action: pan-y;
+  }
+
+  .aff {
+    position: relative;
+    grid-area: 1 / 1;
+  }
+
+  .aff[data-pos="0"] { z-index: 4; }
+  .aff[data-pos="1"] { z-index: 3; translate: 7% 0; --r: 3deg; }
+  .aff[data-pos="2"] { z-index: 2; translate: 13% 0; --r: 6deg; }
+  .aff[data-pos="3"] { z-index: 1; translate: 13% 0; --r: 6deg; opacity: 0; }
+
+  /* Only the front card turns over or answers a tap. */
+  .aff:not([data-pos="0"]) {
+    pointer-events: none;
+  }
+
+  .aff-dots {
+    display: flex;
+    grid-area: 2 / 1;
+    gap: 0.5rem;
+  }
+
+  .aff-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(58 29 20 / 45%);
+    cursor: pointer;
+    transition: inline-size 0.3s, background-color 0.3s;
+  }
+
+  .aff-dot[aria-current] {
+    inline-size: 1.5rem;
+    background: #3a1d14;
+  }
 }
 
 /* ---------- Page hero (inner pages) ---------- */
@@ -2875,11 +3179,14 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
+/* Square cards (1:1), rounded corners, the icon, name and dates centred in them. */
 .sign {
   display: grid;
+  align-content: center;
   justify-items: center;
   gap: 0.45rem;
-  padding: 1.2rem 0.5rem 1rem;
+  aspect-ratio: 1;
+  padding: 0.75rem 0.5rem;
   background: var(--surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow-float);
@@ -2903,8 +3210,23 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 }
 
 .sign-icon img {
-  inline-size: 72%;
-  block-size: 72%;
+  inline-size: 78%;
+  block-size: 78%;
+}
+
+/* In the square cards: a bigger icon, the name and dates close together under it. */
+.sign .sign-icon {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.sign strong,
+.sign small {
+  line-height: 1.15;
+}
+
+.sign small {
+  margin-block-start: -0.3rem;
 }
 
 .sign strong {
@@ -2942,6 +3264,26 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   .signs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.6rem;
+  }
+
+  /* Small squares: a smaller icon and text so all three fit. */
+  .sign {
+    gap: 0.25rem;
+    padding: 0.4rem;
+  }
+
+  .sign .sign-icon {
+    inline-size: 3.2rem;
+    block-size: 3.2rem;
+  }
+
+  .sign strong {
+    font-size: 0.95rem;
+  }
+
+  .sign small {
+    margin-block-start: -0.15rem;
+    font-size: 0.7rem;
   }
 }
 

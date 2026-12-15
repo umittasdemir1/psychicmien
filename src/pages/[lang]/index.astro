@@ -3,6 +3,8 @@ import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Minus from "@lucide/astro/icons/minus";
 import Plus from "@lucide/astro/icons/plus";
+import Forward from "@lucide/astro/icons/forward";
+import Reply from "@lucide/astro/icons/reply";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import ListingCard from "../../components/ListingCard.astro";
@@ -14,7 +16,7 @@ import { useT, type UiKey } from "../../i18n/ui";
 import { SITE } from "../../config/site";
 import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
 import fool from "../../assets/tarot/fool.png";
-import magician from "../../assets/tarot/magician.png";
+import star from "../../assets/tarot/star.png";
 
 export const getStaticPaths = localePaths;
 
@@ -27,6 +29,14 @@ const rating = shop.reviewAverage !== null
 const readingsShort = shop.salesCount !== null
   ? `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(shop.salesCount / 100) / 10)}K`
   : null;
+// The hero's four cards (as keen.com's): cream ones with a tarot picture, red ones plain, each a short line that turns
+// over to a sentence about our readings.
+const heroCards = [
+  { n: 1, tone: "cream", art: fool },
+  { n: 2, tone: "red" },
+  { n: 3, tone: "red" },
+  { n: 4, tone: "cream", art: star },
+] as const;
 const featured = featuredListings(18);
 const picked = featuredReviews(6);
 const photo = shopPhoto(500);
@@ -47,10 +57,6 @@ const faqLd = {
       <div class="hero-copy">
         <h1>{t("home.title")}</h1>
         <p class="lead">{t("home.subtitle")}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
-          <a class="btn btn-ghost btn-lg" href={localeUrl(lang, "horoscope")}>{t("cta.readHoroscope")}</a>
-        </div>
         <ul class="stats">
           {rating && (
             <li>
@@ -65,19 +71,101 @@ const faqLd = {
             </li>
           )}
         </ul>
-      </div>
-
-      <div class="hero-art" aria-hidden="true">
-        <div class="tarot tarot-1"><Image src={fool} alt="" width={320} loading="eager" fetchpriority="high" /></div>
-        <div class="tarot tarot-back"></div>
-        <div class="tarot tarot-2"><Image src={magician} alt="" width={320} loading="eager" /></div>
+        <div class="hero-actions">
+          <a class="hero-link" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
+          <a class="hero-link" href={localeUrl(lang, "horoscope")}>{t("cta.readHoroscope")}</a>
+        </div>
       </div>
     </div>
+    <!-- Wide screens: the cards around the text, tilted, lifting under the mouse. Phones: a deck under the text, swiped
+         (or its dots tapped) one card at a time. A card turns over when pressed. -->
+    <div class="hero-cards" role="group" aria-label={t("hero.cards")}>
+      {heroCards.map((c, i) => (
+        <div class={`aff aff-${c.n} aff-${c.tone}`} data-pos={i}>
+          <button class="aff-btn" type="button" aria-pressed="false" aria-label={`${t(`hero.card${c.n}` as UiKey)} ${t("hero.turn")}`}>
+            <span class="aff-flip">
+              <span class="aff-face aff-front">
+                {"art" in c && <Image class="aff-art" src={c.art} alt="" width={360} loading="eager" />}
+                <Forward size={24} stroke-width={1.5} class="aff-plus" aria-hidden="true" />
+                <span class="aff-text">{t(`hero.card${c.n}` as UiKey)}</span>
+              </span>
+              <span class="aff-face aff-back">
+                <Reply size={24} stroke-width={1.5} class="aff-plus" aria-hidden="true" />
+                <span class="aff-back-text">{t(`hero.card${c.n}Back` as UiKey)}</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      ))}
+      <div class="aff-dots">
+        {heroCards.map((c, i) => (
+          <button class="aff-dot" type="button" aria-label={`${i + 1} / ${heroCards.length}`} aria-current={i === 0 ? "true" : undefined}></button>
+        ))}
+      </div>
+    </div>
+    <script is:inline>
+      // The hero cards. Pressed: the card turns over (and back). Under a mouse it tilts toward the pointer. Phones: the
+      // cards are a deck (data-pos 0 in front); a swipe or a dot brings the next one forward.
+      (() => {
+        // The hero is one screen tall less what is above it (the announcement bar and the header): --chrome.
+        const top = document.querySelector(".site-header");
+        const chrome = () => document.documentElement.style.setProperty("--chrome", `${top.offsetTop + top.offsetHeight}px`);
+        chrome();
+        addEventListener("resize", chrome);
+        const box = document.querySelector(".hero-cards");
+        const cards = [...box.querySelectorAll(".aff")];
+        const dots = [...box.querySelectorAll(".aff-dot")];
+        let front = 0, swiped = false;
+        const place = (i) => {
+          front = (i + cards.length) % cards.length;
+          cards.forEach((c, k) => { c.dataset.pos = String((k - front + cards.length) % cards.length); });
+          dots.forEach((d, k) => d.toggleAttribute("aria-current", k === front));
+        };
+        // Wide screens: the card the mouse reaches comes to the top of the pile and stays there until the mouse reaches
+        // another one (dropping back on leaving made it flicker at its edge as it lifted and grew).
+        const wide = matchMedia("(min-width: 861px)");
+        let topZ = 2;
+        wide.addEventListener("change", () => cards.forEach((c) => c.style.removeProperty("z-index")));
+        cards.forEach((c) => {
+          const btn = c.querySelector(".aff-btn");
+          c.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "mouse" && wide.matches) c.style.zIndex = String(++topZ);
+          });
+          btn.addEventListener("click", () => {
+            if (swiped) return;
+            const on = !c.classList.contains("turned");
+            c.classList.toggle("turned", on);
+            btn.setAttribute("aria-pressed", String(on));
+          });
+          btn.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse") return;
+            const r = btn.getBoundingClientRect();
+            btn.style.setProperty("--tilt-x", `${(((e.clientY - r.top) / r.height) - 0.5) * -10}deg`);
+            btn.style.setProperty("--tilt-y", `${(((e.clientX - r.left) / r.width) - 0.5) * 10}deg`);
+          });
+          btn.addEventListener("pointerleave", () => { btn.style.removeProperty("--tilt-x"); btn.style.removeProperty("--tilt-y"); });
+        });
+        dots.forEach((d, k) => d.addEventListener("click", () => place(k)));
+        let x0 = null;
+        box.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { x0 = e.clientX; swiped = false; } });
+        box.addEventListener("pointerup", (e) => {
+          if (x0 == null) return;
+          const dx = e.clientX - x0;
+          x0 = null;
+          if (Math.abs(dx) < 40) return;
+          swiped = true;
+          setTimeout(() => { swiped = false; }, 50);
+          const rtl = getComputedStyle(box).direction === "rtl";
+          place(front + ((dx < 0) !== rtl ? 1 : -1));
+        });
+        box.addEventListener("pointercancel", () => { x0 = null; });
+      })();
+    </script>
   </section>
 
   <section class="section" style="padding-block-start: 0">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head center">
         <h2>{t("home.featured")}</h2>
         <p class="lead">{t("home.featuredText")}</p>
       </div>
