@@ -284,11 +284,11 @@ b {
 
 /* ---------- Announcement bar ---------- */
 
-/* The announcement bar stays at the top while scrolling; the header scrolls away under it. */
+/* The announcement bar sits under the header; once the header scrolls away, the bar stays at the top of the screen. */
 .announcement {
   position: sticky;
   inset-block-start: 0;
-  z-index: 50;
+  z-index: 30; /* below the header, so the open menu panel drops over the bar */
   background: var(--brand-gradient);
   color: var(--night-ink);
   font-size: 0.9rem;
@@ -312,7 +312,7 @@ b {
    red → wine line runs along its bottom. */
 .site-header {
   position: relative;
-  z-index: 40; /* keeps the menus above the page, below the sticky announcement bar */
+  z-index: 40; /* keeps the menus above the page and the announcement bar */
   background: var(--bg);
 }
 
