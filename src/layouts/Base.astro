@@ -1,13 +1,17 @@
 ---
 import Languages from "@lucide/astro/icons/languages";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
+import Menu from "@lucide/astro/icons/menu";
+import Search from "@lucide/astro/icons/search";
+import UserRound from "@lucide/astro/icons/user-round";
+import X from "@lucide/astro/icons/x";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { readingCategories } from "../lib/etsy";
-import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
+import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT, ETSY_ACCOUNT_URL } from "../config/site";
 
 interface Props {
   lang: Locale;
@@ -87,6 +91,31 @@ const isCurrent = (href: string) => {
     )}
     <header class="site-header">
       <div class="container-wide header-row">
+        <details class="mobile-menu dropdown">
+          <summary class="icon-btn" aria-label={t("nav.menu")}>
+            <Menu size={24} stroke-width={1.5} class="when-closed" aria-hidden="true" />
+            <X size={24} stroke-width={1.5} class="when-open" aria-hidden="true" />
+          </summary>
+          <nav class="mobile-panel" aria-label={t("nav.main")}>
+            <p class="mobile-panel-title">{t("nav.readings")}</p>
+            <ul>
+              {readingTypes.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+            </ul>
+            <a class="mobile-panel-link" href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
+          </nav>
+        </details>
+        <details class="search dropdown">
+          <summary class="icon-btn" aria-label={t("search.open")}>
+            <Search size={22} stroke-width={1.5} aria-hidden="true" />
+          </summary>
+          <form class="search-bar" role="search" action={readingsHref} method="get">
+            <Search size={22} stroke-width={1.5} aria-hidden="true" />
+            <input type="search" name="q" aria-label={t("search.label")} placeholder={t("search.placeholder")} autocomplete="off" required />
+            <button class="icon-btn search-close" type="button" aria-label={t("nav.close")}>
+              <X size={22} stroke-width={1.5} aria-hidden="true" />
+            </button>
+          </form>
+        </details>
         <a class="brand" href={localeUrl(lang)}>
           <img src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
         </a>
@@ -102,10 +131,13 @@ const isCurrent = (href: string) => {
           </details>
           <a href={horoscopeHref} aria-current={isCurrent(horoscopeHref) ? "page" : undefined}>{t("nav.horoscope")}</a>
         </nav>
+        <a class="icon-btn account" href={ETSY_ACCOUNT_URL} rel="noopener" target="_blank" aria-label={t("account.label")} title={t("account.label")}>
+          <UserRound size={22} stroke-width={1.5} aria-hidden="true" />
+        </a>
         <details class="lang-switch dropdown">
           <summary aria-label={t("nav.language")}>
             <Languages size={18} aria-hidden="true" />
-            {meta.name}
+            <span class="lang-name">{meta.name}</span>
           </summary>
           <ul>
             {LOCALES.map((l) => (
@@ -144,8 +176,6 @@ const isCurrent = (href: string) => {
           </nav>
         </div>
         <div class="footer-legal">
-          <p>{t("footer.etsy")} {t("footer.entertainment")}</p>
-          <p>{t("footer.affiliate")}</p>
           <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
           <p>© {new Date().getFullYear()} {SITE.name}</p>
         </div>
@@ -153,10 +183,16 @@ const isCurrent = (href: string) => {
     </footer>
 
     <script is:inline>
-      // Header menus (reading types, language): one open at a time; close on outside click or Escape.
+      // Header menus (mobile menu, search, reading types, language): one open at a time; close on outside click or Escape.
       (() => {
         const menus = [...document.querySelectorAll("details.dropdown")];
-        menus.forEach((d) => d.addEventListener("toggle", () => { if (d.open) menus.forEach((o) => { if (o !== d) o.open = false; }); }));
+        menus.forEach((d) => d.addEventListener("toggle", () => {
+          if (!d.open) return;
+          menus.forEach((o) => { if (o !== d) o.open = false; });
+          d.querySelector("input")?.focus();
+        }));
+        const search = document.querySelector("details.search");
+        search.querySelector(".search-close").addEventListener("click", () => { search.open = false; search.querySelector("summary").focus(); });
         document.addEventListener("click", (e) => menus.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
         document.addEventListener("keydown", (e) => {
           if (e.key !== "Escape") return;

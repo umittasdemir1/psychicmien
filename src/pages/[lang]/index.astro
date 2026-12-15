@@ -72,22 +72,6 @@ const faqLd = {
     </div>
   </section>
 
-  <section class="section" style="padding-block-start: 1rem">
-    <div class="container">
-      <div class="section-head center">
-        <h2>{t("how.title")}</h2>
-      </div>
-      <ol class="steps">
-        {([1, 2, 3] as const).map((i) => (
-          <li>
-            <h3>{t(`how.${i}.title` as UiKey)}</h3>
-            <p>{t(`how.${i}.text` as UiKey)}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <section class="section" style="padding-block-start: 0">
     <div class="container">
       <div class="section-head">

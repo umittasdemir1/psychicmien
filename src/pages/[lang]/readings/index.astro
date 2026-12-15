@@ -35,6 +35,7 @@ const filters = readingCategories;
           <div class="grid" id="listings">
             {popularListings.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
           </div>
+          <p class="note" id="no-results" hidden>{t("search.none")}</p>
           <p class="note">{t("readings.note")}</p>
         </>
       )}
@@ -42,25 +43,38 @@ const filters = readingCategories;
   </section>
 
   <script is:inline>
-    // Category filter: progressive enhancement, every reading is visible without JavaScript.
+    // Category filter and header search (?q=): progressive enhancement, every reading is visible without JavaScript.
     (() => {
       const bar = document.querySelector(".chips");
-      const cards = document.querySelectorAll("#listings .listing");
+      const cards = [...document.querySelectorAll("#listings .listing")];
+      const none = document.getElementById("no-results");
       if (!bar) return;
       bar.classList.add("js-ready");
+      const fold = (s) => s.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+      const params = new URLSearchParams(location.search);
+      let words = fold(params.get("q") || "").split(/\s+/).filter(Boolean);
+      const search = document.querySelector(".search-bar input");
+      if (search && params.get("q")) search.value = params.get("q");
       const apply = (f) => {
         const btn = bar.querySelector(`[data-filter="${f}"]`) ? f : "";
         bar.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === btn)));
-        cards.forEach((c) => { c.hidden = !!btn && !c.dataset.categories.split(" ").includes(btn); });
+        cards.forEach((c) => {
+          const text = fold(c.dataset.search);
+          c.hidden = (!!btn && !c.dataset.categories.split(" ").includes(btn)) || !words.every((w) => text.includes(w));
+        });
+        none.hidden = cards.some((c) => !c.hidden);
         return btn;
       };
-      // The header's reading-type menu links here with ?c=<type>.
-      apply(new URLSearchParams(location.search).get("c") || "");
+      // The header's reading-type menu links here with ?c=<type>, the header search with ?q=<words>.
+      apply(params.get("c") || "");
       bar.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-filter]");
         if (!btn) return;
+        // Choosing a type starts a fresh browse: the search words are dropped.
+        words = [];
         const f = apply(btn.dataset.filter);
         const url = new URL(location.href);
+        url.searchParams.delete("q");
         f ? url.searchParams.set("c", f) : url.searchParams.delete("c");
         history.replaceState(null, "", url);
       });
