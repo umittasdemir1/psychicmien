@@ -95,6 +95,8 @@ const isCurrent = (href: string) => {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    <!-- The swirl: black, white in the dark theme (the script below picks the file for the site's own theme). -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // The theme, set before the page paints so the other one never flashes: the one chosen here before, else the
       // device's (and while it follows the device, its changes too). Base.astro's toggle saves a choice.
@@ -104,12 +106,12 @@ const isCurrent = (href: string) => {
         const paint = () => {
           root.dataset.theme = chosen() || (dark.matches ? "dark" : "light");
           document.querySelector('meta[name="theme-color"]')?.setAttribute("content", root.dataset.theme === "dark" ? "#120d0e" : "#ffffff");
+          document.querySelector('link[rel="icon"]')?.setAttribute("href", root.dataset.theme === "dark" ? "/favicon-dark.svg" : "/favicon-light.svg");
         };
         paint();
         dark.addEventListener?.("change", () => { if (!chosen()) { paint(); document.dispatchEvent(new Event("wizy:theme")); } });
       })();
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />
@@ -482,6 +484,7 @@ const isCurrent = (href: string) => {
           const paint = () => {
             root.dataset.theme = theme;
             document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#120d0e" : "#ffffff");
+            document.querySelector('link[rel="icon"]')?.setAttribute("href", dark ? "/favicon-dark.svg" : "/favicon-light.svg");
             syncTheme();
           };
           root.classList.add("theme-snap");
