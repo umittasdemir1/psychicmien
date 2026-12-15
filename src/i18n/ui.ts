@@ -5,6 +5,17 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
  * English. Long-form content (horoscopes, guides) does not live here.
  */
 const en = {
+  "theme.title": "Theme",
+  "theme.light": "Light mode",
+  "theme.dark": "Dark mode",
+  "saved.fav": "Favorites",
+  "saved.watch": "Watchlist",
+  "saved.favEmpty": "No favorites yet. Tap the star on a reading to add it.",
+  "saved.watchEmpty": "Your watchlist is empty. Tap the bookmark on a reading to follow its price.",
+  "saved.remove": "Remove",
+  "saved.addFav": "Add to favorites",
+  "saved.addWatch": "Add to watchlist",
+  "saved.since": "Added at {price}",
   "account.signIn": "Sign in",
   "account.create": "or create an account",
   "menu.pages": "Pages",
@@ -106,6 +117,17 @@ export type UiKey = keyof typeof en;
 type Strings = Partial<Record<UiKey, string>>;
 
 const es: Strings = {
+  "theme.title": "Tema",
+  "theme.light": "Modo claro",
+  "theme.dark": "Modo oscuro",
+  "saved.fav": "Favoritos",
+  "saved.watch": "Seguimiento",
+  "saved.favEmpty": "Aún no tienes favoritos. Toca la estrella de una lectura para añadirla.",
+  "saved.watchEmpty": "Tu lista de seguimiento está vacía. Toca el marcador de una lectura para seguir su precio.",
+  "saved.remove": "Quitar",
+  "saved.addFav": "Añadir a favoritos",
+  "saved.addWatch": "Añadir a seguimiento",
+  "saved.since": "Al añadir: {price}",
   "account.signIn": "Iniciar sesión",
   "account.create": "o crea una cuenta",
   "menu.pages": "Páginas",
@@ -204,6 +226,17 @@ const es: Strings = {
 };
 
 const tr: Strings = {
+  "theme.title": "Tema",
+  "theme.light": "Açık mod",
+  "theme.dark": "Koyu mod",
+  "saved.fav": "Favoriler",
+  "saved.watch": "İzleme listesi",
+  "saved.favEmpty": "Henüz favorin yok. Eklemek için bir okumadaki yıldıza dokun.",
+  "saved.watchEmpty": "İzleme listen boş. Fiyatını takip etmek için bir okumadaki yer imine dokun.",
+  "saved.remove": "Kaldır",
+  "saved.addFav": "Favorilere ekle",
+  "saved.addWatch": "İzleme listesine ekle",
+  "saved.since": "Eklenince: {price}",
   "account.signIn": "Giriş yap",
   "account.create": "ya da hesap oluştur",
   "menu.pages": "Sayfalar",
@@ -302,6 +335,17 @@ const tr: Strings = {
 };
 
 const ar: Strings = {
+  "theme.title": "المظهر",
+  "theme.light": "الوضع الفاتح",
+  "theme.dark": "الوضع الداكن",
+  "saved.fav": "المفضلة",
+  "saved.watch": "قائمة المتابعة",
+  "saved.favEmpty": "لا توجد مفضلات بعد. اضغط على النجمة في أي قراءة لإضافتها.",
+  "saved.watchEmpty": "قائمة المتابعة فارغة. اضغط على الإشارة المرجعية في أي قراءة لمتابعة سعرها.",
+  "saved.remove": "إزالة",
+  "saved.addFav": "أضف إلى المفضلة",
+  "saved.addWatch": "أضف إلى قائمة المتابعة",
+  "saved.since": "عند الإضافة: {price}",
   "account.signIn": "تسجيل الدخول",
   "account.create": "أو أنشئ حسابًا",
   "menu.pages": "الصفحات",
@@ -400,6 +444,17 @@ const ar: Strings = {
 };
 
 const ru: Strings = {
+  "theme.title": "Тема",
+  "theme.light": "Светлая тема",
+  "theme.dark": "Тёмная тема",
+  "saved.fav": "Избранное",
+  "saved.watch": "Список наблюдения",
+  "saved.favEmpty": "В избранном пока пусто. Нажмите на звезду у расклада, чтобы добавить его.",
+  "saved.watchEmpty": "Список наблюдения пуст. Нажмите на закладку у расклада, чтобы следить за его ценой.",
+  "saved.remove": "Удалить",
+  "saved.addFav": "В избранное",
+  "saved.addWatch": "В список наблюдения",
+  "saved.since": "Было: {price}",
   "account.signIn": "Войти",
   "account.create": "или создайте аккаунт",
   "menu.pages": "Страницы",

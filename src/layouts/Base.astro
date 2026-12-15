@@ -1,4 +1,5 @@
 ---
+import Bookmark from "@lucide/astro/icons/bookmark";
 import BriefcaseBusiness from "@lucide/astro/icons/briefcase-business";
 import Check from "@lucide/astro/icons/check";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
@@ -10,21 +11,24 @@ import Heart from "@lucide/astro/icons/heart";
 import Languages from "@lucide/astro/icons/languages";
 import NepaliRupee from "@lucide/astro/icons/nepali-rupee";
 import Hourglass from "@lucide/astro/icons/hourglass";
+import LampDesk from "@lucide/astro/icons/lamp-desk";
 import House from "@lucide/astro/icons/house";
 import MoonStar from "@lucide/astro/icons/moon-star";
 import Sparkles from "@lucide/astro/icons/sparkles";
+import Star from "@lucide/astro/icons/star";
 import WandSparkles from "@lucide/astro/icons/wand-sparkles";
 import TextAlignStart from "@lucide/astro/icons/text-align-start";
 import Search from "@lucide/astro/icons/search";
 import UserRound from "@lucide/astro/icons/user-round";
 import X from "@lucide/astro/icons/x";
 import CurrencyRows from "../components/CurrencyRows.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { readingCategories, type Category } from "../lib/etsy";
+import { etsyLink, listings, readingCategories, shortTitle, type Category } from "../lib/etsy";
 import { BASE_CURRENCY, flagSrc } from "../lib/currency";
 import fx from "../data/fx/rates.json";
 import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT } from "../config/site";
@@ -59,6 +63,11 @@ const TYPE_ICONS: Record<Category, typeof Heart> = {
   love: Heart, career: BriefcaseBusiness, tarot: WandSparkles, psychic: Eye, yesno: Hourglass, coffee: Coffee,
 };
 const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${c}`, label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
+// Favorites and the watchlist keep only listing ids in the browser; the page carries each reading's name, picture,
+// link and price so the lists can be drawn anywhere.
+const savedData = Object.fromEntries(listings.map((l) => [l.id, {
+  t: shortTitle(l), img: l.images[0]?.small ?? "", url: etsyLink(l), usd: l.price.currency === "USD" ? l.price.amount : null,
+}]));
 // Preload the basic Latin file on every page (most letters, digits, the brand) plus the language's own letters.
 const fontPreload = [
   { subset: "latin" },
@@ -79,6 +88,20 @@ const isCurrent = (href: string) => {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      // The theme, set before the page paints so the other one never flashes: the one chosen here before, else the
+      // device's (and while it follows the device, its changes too). Base.astro's toggle saves a choice.
+      (() => {
+        const root = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)");
+        const chosen = () => { try { const t = localStorage.getItem("wizy.theme"); return t === "light" || t === "dark" ? t : ""; } catch { return ""; } };
+        const paint = () => {
+          root.dataset.theme = chosen() || (dark.matches ? "dark" : "light");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", root.dataset.theme === "dark" ? "#120d0e" : "#ffffff");
+        };
+        paint();
+        dark.addEventListener?.("change", () => { if (!chosen()) { paint(); document.dispatchEvent(new Event("wizy:theme")); } });
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
@@ -126,7 +149,8 @@ const isCurrent = (href: string) => {
           </form>
         </details>
         <a class="brand" href={localeUrl(lang)}>
-          <img src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
+          <img class="logo-on-light" src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
+          <img class="logo-on-dark" src="/images/logo-dark.svg" alt={SITE.name} width="192" height="48" />
         </a>
         <details class="site-menu dropdown">
           <summary class="icon-btn" aria-label={t("nav.menu")}>
@@ -142,6 +166,22 @@ const isCurrent = (href: string) => {
                 <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
                 <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
               </button>
+              <div class="menu-saved">
+                <button class="menu-saved-row" type="button" data-saved="fav">
+                  <Star size={20} stroke-width={2} aria-hidden="true" />
+                  <span>{t("saved.fav")}</span>
+                  <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
+                </button>
+                <button class="menu-saved-row" type="button" data-saved="watch">
+                  <Bookmark size={20} stroke-width={2} aria-hidden="true" />
+                  <span>{t("saved.watch")}</span>
+                  <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
+                </button>
+              </div>
+              <div class="menu-theme">
+                <p class="menu-head">{t("theme.title")}</p>
+                <div class="theme-row"><ThemeToggle lang={lang} /><span class="tt-word" data-light={t("theme.light")} data-dark={t("theme.dark")}>{t("theme.light")}</span></div>
+              </div>
               <p class="menu-head pages" id="menu-pages">{t("menu.pages")}</p>
               <nav class="menu-nav" aria-labelledby="menu-pages">
                 {nav.map((n) => (
@@ -214,6 +254,26 @@ const isCurrent = (href: string) => {
               <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
               <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
             </button>
+            <button class="pref-head pref-fold pref-saved" type="button" data-saved="fav">
+              <Star size={18} stroke-width={1.9} aria-hidden="true" />
+              <span>{t("saved.fav")}</span>
+              <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
+            </button>
+            <button class="pref-head pref-fold pref-saved" type="button" data-saved="watch">
+              <Bookmark size={18} stroke-width={1.9} aria-hidden="true" />
+              <span>{t("saved.watch")}</span>
+              <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
+            </button>
+            <button class="pref-head pref-fold" type="button" aria-expanded="false">
+              <LampDesk size={18} stroke-width={1.9} aria-hidden="true" />
+              <span>{t("theme.title")}</span>
+              <span class="pref-fold-value">
+                <span class="sr-only tt-word" data-light={t("theme.light")} data-dark={t("theme.dark")}>{t("theme.light")}</span>
+                <span class="pref-fold-mark" aria-hidden="true"><span class="pref-orb"><span class="tt-crater c1"></span><span class="tt-crater c2"></span><span class="tt-crater c3"></span></span></span>
+              </span>
+              <ChevronDown size={16} stroke-width={2} aria-hidden="true" />
+            </button>
+            <div class="theme-row" hidden><ThemeToggle lang={lang} /><span class="tt-word" data-light={t("theme.light")} data-dark={t("theme.dark")}>{t("theme.light")}</span></div>
             <button class="pref-head pref-fold" type="button" aria-expanded="false">
               <Languages size={18} stroke-width={1.9} aria-hidden="true" />
               <span>{t("nav.language")}</span>
@@ -279,6 +339,16 @@ const isCurrent = (href: string) => {
       </div>
     </footer>
 
+    <!-- Favorites / watchlist, as in solimbic's saved dialog: filled by the script below. -->
+    <dialog class="saved-dialog" aria-labelledby="saved-title" tabindex="-1">
+      <div class="ta-head with-back">
+        <button class="ta-close ta-back" type="button" aria-label={t("menu.back")} title={t("menu.back")}><ChevronLeft size={18} stroke-width={2} class="flip" aria-hidden="true" /></button>
+        <h2 id="saved-title" data-fav={t("saved.fav")} data-watch={t("saved.watch")}></h2>
+        <button class="ta-close ta-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={16} stroke-width={2} aria-hidden="true" /></button>
+      </div>
+      <ul class="saved-list" data-fav-empty={t("saved.favEmpty")} data-watch-empty={t("saved.watchEmpty")} data-remove={t("saved.remove")} data-since={t("saved.since")}></ul>
+    </dialog>
+    <script type="application/json" id="saved-data" set:html={JSON.stringify(savedData)} />
     <script type="application/json" id="fx-rates" set:html={JSON.stringify(fx.rates)} />
     <script is:inline>
       // Header menus (search, menu): one open at a time; close on outside click or Escape.
@@ -291,9 +361,10 @@ const isCurrent = (href: string) => {
         }));
         const search = document.querySelector("details.search");
         search.querySelector(".search-close").addEventListener("click", () => { search.open = false; search.querySelector("summary").focus(); });
-        document.addEventListener("click", (e) => menus.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }));
+        // (a dialog opened from the menu, the saved lists, keeps the menu open under it)
+        document.addEventListener("click", (e) => { if (!e.target.closest?.("dialog")) menus.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }); });
         document.addEventListener("keydown", (e) => {
-          if (e.key !== "Escape") return;
+          if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
           menus.forEach((d) => { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
         });
       })();
@@ -333,10 +404,13 @@ const isCurrent = (href: string) => {
         const rates = JSON.parse(document.getElementById("fx-rates").textContent);
         const locale = document.documentElement.lang;
         const rows = [...menu.querySelectorAll("[data-currency]")];
+        let cur = "USD", fmt = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
+        const money = (usd) => (usd == null ? "—" : fmt.format(usd * rates[cur]));
         const apply = (code) => {
           if (!rates[code]) code = "USD";
-          const fmt = new Intl.NumberFormat(locale, { style: "currency", currency: code });
-          document.querySelectorAll("[data-usd]").forEach((el) => { el.textContent = fmt.format(Number(el.dataset.usd) * rates[code]); });
+          cur = code;
+          fmt = new Intl.NumberFormat(locale, { style: "currency", currency: code });
+          document.querySelectorAll("[data-usd]").forEach((el) => { el.textContent = money(Number(el.dataset.usd)); });
           rows.forEach((r) => {
             const on = r.dataset.currency === code;
             r.classList.toggle("on", on);
@@ -347,10 +421,108 @@ const isCurrent = (href: string) => {
           menu.querySelectorAll("[data-cur-code]").forEach((el) => { el.textContent = code; });
           const card = menu.querySelector('[data-open="cur"]');
           card.setAttribute("aria-label", `${card.dataset.curLabel}: ${code}`);
+          if (dialog.open) drawDialog();
         };
+
+        // Theme (as in solimbic): the switch saves the choice; the new theme opens as a circle growing from the top left
+        // corner over a still picture of the old one. Every switch, its word and the sun/moon mark follow.
+        const root = document.documentElement;
+        const isDark = () => root.dataset.theme === "dark";
+        const syncTheme = () => {
+          document.querySelectorAll(".theme-toggle").forEach((b) => b.setAttribute("aria-checked", String(isDark())));
+          document.querySelectorAll(".tt-word").forEach((w) => { w.textContent = isDark() ? w.dataset.dark : w.dataset.light; });
+          document.querySelectorAll(".pref-orb").forEach((o) => o.classList.toggle("moon", isDark()));
+        };
+        syncTheme();
+        document.addEventListener("wizy:theme", syncTheme);
+        const setTheme = (dark) => {
+          const theme = dark ? "dark" : "light";
+          try { localStorage.setItem("wizy.theme", theme); } catch {}
+          const paint = () => {
+            root.dataset.theme = theme;
+            document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#120d0e" : "#ffffff");
+            syncTheme();
+          };
+          root.classList.add("theme-snap");
+          const done = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-snap")));
+          if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { paint(); done(); return; }
+          const vt = document.startViewTransition(paint);
+          vt.ready.then(() => {
+            const end = Math.hypot(innerWidth, innerHeight) * 1.25;
+            root.animate({ clipPath: ["circle(0px at 0px 0px)", `circle(${end}px at 0px 0px)`] },
+              { duration: 1000, easing: "cubic-bezier(.45,.05,.55,.95)", pseudoElement: "::view-transition-new(root)" });
+          }).catch(() => {});
+          vt.finished.finally(done);
+        };
+        document.querySelectorAll(".theme-toggle").forEach((b) => b.addEventListener("click", () => setTheme(!isDark())));
+
+        // Favorites (star) and watchlist (bookmark): reading ids kept in this browser, newest first. The watchlist also
+        // keeps the price when added, to show the change since. Cards, the menu rows and the dialog all follow.
+        const data = JSON.parse(document.getElementById("saved-data").textContent);
+        const STORE = { fav: "wizy.saved.fav", watch: "wizy.saved.watch" };
+        const listGet = (k) => {
+          try { const v = JSON.parse(localStorage.getItem(STORE[k]) || "[]"); return Array.isArray(v) ? v.filter((it) => data[it.id]) : []; } catch { return []; }
+        };
+        const listSet = (k, items) => { try { localStorage.setItem(STORE[k], JSON.stringify(items)); } catch {} drawSaved(); };
+        const toggleSaved = (k, id) => {
+          const items = listGet(k), i = items.findIndex((it) => it.id === id);
+          if (i >= 0) items.splice(i, 1); else items.unshift({ id, usd: data[id].usd });
+          listSet(k, items);
+        };
+        const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [a, v] of Object.entries(attrs)) n.setAttribute(a, v); n.append(...kids.filter(Boolean)); return n; };
+        function drawSaved() {
+          for (const k of ["fav", "watch"]) {
+            const items = listGet(k), ids = new Set(items.map((it) => it.id));
+            document.querySelectorAll(`[data-save="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", String(ids.has(Number(b.dataset.id)))));
+            document.querySelectorAll(`[data-saved="${k}"]`).forEach((row) => {
+              row.querySelector(".sv-pics").replaceChildren(...items.slice(0, 3).map((it) => el("span", { class: "sv-pic" }, el("img", { src: data[it.id].img, alt: "", width: "18", height: "18" }))));
+              const count = row.querySelector(".sv-count");
+              count.textContent = String(items.length);
+              count.classList.toggle("none", !items.length);
+              row.setAttribute("aria-label", `${row.querySelector(":scope > span").textContent}: ${items.length}`);
+            });
+          }
+          if (dialog.open) drawDialog();
+        }
+        document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => toggleSaved(b.dataset.save, Number(b.dataset.id))));
+
+        const dialog = document.querySelector(".saved-dialog");
+        const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");
+        let kind = "fav";
+        function drawDialog() {
+          const items = listGet(kind);
+          title.textContent = title.dataset[kind];
+          if (!items.length) { list.replaceChildren(el("li", { class: "saved-empty" }, list.dataset[kind === "fav" ? "favEmpty" : "watchEmpty"])); return; }
+          list.replaceChildren(...items.map((it) => {
+            const d = data[it.id];
+            const pct = kind === "watch" && it.usd && d.usd ? (d.usd / it.usd - 1) * 100 : null;
+            const change = kind !== "watch" ? null : el("span", { class: `saved-ch ${pct == null || Math.abs(pct) < 0.05 ? "none" : pct > 0 ? "up" : "down"}` },
+              pct == null || Math.abs(pct) < 0.05 ? "0%" : `${pct > 0 ? "+" : ""}${pct.toFixed(Math.abs(pct) < 10 ? 1 : 0)}%`);
+            const remove = el("button", { type: "button", class: "f-clear", "aria-label": list.dataset.remove, title: list.dataset.remove }, dialog.querySelector(".ta-x svg").cloneNode(true));
+            remove.addEventListener("click", () => listSet(kind, listGet(kind).filter((x) => x.id !== it.id)));
+            return el("li", { class: "saved-row" },
+              el("a", { class: "saved-open", href: d.url, target: "_blank", rel: "noopener" },
+                el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
+                el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t),
+                  kind === "watch" ? el("span", { class: "nr-sub" }, list.dataset.since.replace("{price}", money(it.usd))) : null),
+                el("span", { class: "saved-nums" }, el("b", {}, money(d.usd)), change)),
+              remove);
+          }));
+        }
+        const openSaved = (k) => { kind = k; drawDialog(); dialog.showModal(); dialog.focus({ focusVisible: false }); };
+        document.querySelectorAll("[data-saved]").forEach((b) => b.addEventListener("click", () => openSaved(b.dataset.saved)));
+        dialog.querySelector(".ta-back").addEventListener("click", () => dialog.close());
+        dialog.querySelector(".ta-x").addEventListener("click", () => { dialog.close(); menu.open = false; });
+        dialog.addEventListener("click", (e) => {
+          const r = dialog.getBoundingClientRect();
+          if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+        });
+        addEventListener("storage", (e) => { if (Object.values(STORE).includes(e.key)) drawSaved(); });
+
         let saved = null;
         try { saved = localStorage.getItem(KEY); } catch {}
         if (saved && saved !== "USD") apply(saved);
+        drawSaved();
         rows.forEach((r) => r.addEventListener("click", () => {
           try { localStorage.setItem(KEY, r.dataset.currency); } catch {}
           apply(r.dataset.currency);

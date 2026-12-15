@@ -46,7 +46,7 @@ const filters = readingCategories;
     // Category filter and header search (?q=): progressive enhancement, every reading is visible without JavaScript.
     (() => {
       const bar = document.querySelector(".chips");
-      const cards = [...document.querySelectorAll("#listings .listing")];
+      const cards = [...document.querySelectorAll("#listings .listing-card")];
       const none = document.getElementById("no-results");
       if (!bar) return;
       bar.classList.add("js-ready");

@@ -1,0 +1,33 @@
+---
+// The theme switch, as in solimbic: light is a sun on the left of a sky with clouds, dark a moon on the right of a
+// night with stars over a hill. Every switch on the page follows the theme (Base.astro's script sets aria-checked).
+import type { Locale } from "../i18n/locales";
+import { useT } from "../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+const t = useT(Astro.props.lang);
+const clouds: [number, number, number][] = [[37, 9.5, 0.62], [53, 6.5, 0.42], [57, 14.5, 0.36]];
+const stars: [number, number, number][] = [[9, 8, 0.6], [16, 13, 0.45], [22, 7, 0.5], [29, 12, 0.45], [35, 7.5, 0.55], [12, 17, 0.4], [25, 17, 0.4], [33, 16, 0.35]];
+---
+
+<button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={t("theme.dark")} dir="ltr">
+  <span class="tt-track">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 28" aria-hidden="true" class="tt-sky">
+      <g class="tt-clouds">
+        {clouds.map(([x, y, s]) => (
+          <g transform={`translate(${x} ${y}) scale(${s})`}>
+            <path class="tt-cloud" d="M6 14a5 5 0 0 1 .6-9.96A6.5 6.5 0 0 1 19 3.5a4.5 4.5 0 0 1 4.5 4.5A3.5 3.5 0 0 1 23 14z" />
+            <path class="tt-cloud-shade" d="M6 14a5 5 0 0 1-3.2-1.2c1.5.6 3.6.7 5.4.2 2.4.9 6.2 1 9-.1 1.9.8 4.3.9 6.1-.1A3.5 3.5 0 0 1 23 14z" />
+          </g>
+        ))}
+      </g>
+      <g class="tt-night">
+        {stars.map(([x, y, r]) => <circle class="tt-star" cx={x} cy={y} r={r} />)}
+        <path class="tt-hill" d="M0 19c9-4 20-4.5 30 1.5 5 3 8 5.5 10 7.5H0z" />
+      </g>
+    </svg>
+  </span>
+  <span class="tt-knob" aria-hidden="true"><span class="tt-crater c1"></span><span class="tt-crater c2"></span><span class="tt-crater c3"></span></span>
+</button>

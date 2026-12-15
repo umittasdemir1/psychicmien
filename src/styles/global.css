@@ -41,6 +41,14 @@
   --shadow: 0 1px 2px rgb(114 47 55 / 6%), 0 8px 24px -12px rgb(114 47 55 / 18%);
   --shadow-float: 0 2px 6px rgb(114 47 55 / 7%), 0 20px 40px -20px rgb(114 47 55 / 30%);
   --shadow-lift: 0 2px 4px rgb(114 47 55 / 6%), 0 18px 40px -16px rgb(114 47 55 / 26%);
+  /* solimbic's glass (menu, switch, saved lists) */
+  --glass-rgb: 245 248 250;
+  --glass-edge: rgb(255 255 255 / 80%);
+  --glass-even: 0 0 2px rgb(16 28 43 / 8%);
+  --hover: #f1f3f5;
+  --shadow-rgb: 16 28 43;
+  --dialog-bg: rgb(249 251 252 / 96%);
+  --dialog-edge: rgb(255 255 255 / 85%);
   --max: 1160px;
   --gutter: clamp(1rem, 4vw, 2rem);
   --gutter-wide: clamp(1rem, 4vw, 4rem);
@@ -49,6 +57,38 @@
   --font-body: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
   --font-head: var(--font-body);
   color-scheme: light;
+}
+
+/* Dark theme: the toggle in the menu, or the device's setting until one is chosen. Warm near-black grounds, light
+   text, the brand red lightened so it reads on dark; the red → wine bands stay as they are. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120d0e;
+  --bg-soft: #261c1d;
+  --surface: #1c1516;
+  --ink: #f2675b;
+  --text: #ede5e3;
+  --line: #352a2b;
+  --accent: #f2675b;
+  --accent-hover: #ff7d72;
+  --accent-soft: #3d1e1f;
+  --clay: #f2675b;
+  --clay-hover: #ff7d72;
+  --gold: #f2675b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px -12px rgb(0 0 0 / 60%);
+  --shadow-float: 0 2px 6px rgb(0 0 0 / 30%), 0 20px 40px -20px rgb(0 0 0 / 70%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 30%), 0 18px 40px -16px rgb(0 0 0 / 70%);
+  --glass-rgb: 42 32 33;
+  --glass-edge: rgb(255 255 255 / 7%);
+  --glass-even: 0 0 2px rgb(0 0 0 / 25%);
+  --hover: #2a2021;
+  --shadow-rgb: 0 0 0;
+  --dialog-bg: rgb(30 23 24 / 97%);
+  --dialog-edge: rgb(255 255 255 / 8%);
+}
+
+[data-theme="dark"] .stats strong {
+  color: var(--ink);
 }
 
 /* Arabic letters in Google Sans (its font file covers only the Arabic range), everything else stays in Commissioner. */
@@ -463,11 +503,6 @@ summary.icon-btn::-webkit-details-marker {
    Currency (rows), each folding open under its head. Solimbic's glass, sizes and spacing; our font and colours. */
 .site-menu {
   font-family: var(--font-menu), var(--font-body);
-  --glass-rgb: 245 248 250;
-  --glass-edge: rgb(255 255 255 / 80%);
-  --glass-even: 0 0 2px rgb(16 28 43 / 8%);
-  --hover: #f1f3f5;
-  --shadow-rgb: 16 28 43;
 }
 
 .menu-sheet {
@@ -786,7 +821,7 @@ summary.icon-btn::-webkit-details-marker {
   padding: 16px 10px 10px;
   border: 1px solid var(--glass-edge);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 0 10px rgb(var(--shadow-rgb) / 4.5%), 0 0 48px rgb(var(--shadow-rgb) / 12%);
   color: var(--text);
   animation: menu-in 0.2s ease;
@@ -890,7 +925,7 @@ summary.icon-btn::-webkit-details-marker {
 }
 
 .hashtag.pref-lang:hover {
-  background-color: #fff;
+  background-color: var(--surface);
 }
 
 .hashtag.pref-lang.on {
@@ -935,7 +970,7 @@ summary.icon-btn::-webkit-details-marker {
     flex-direction: column;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: #fff;
+    background: var(--bg);
     color: var(--text);
     animation: menu-in 0.25s ease;
   }
@@ -967,6 +1002,586 @@ summary.icon-btn::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   .menu-sheet,
   .prefs-pop { animation: none; }
+}
+
+/* ---------- Theme switch, saved lists (as in solimbic) ---------- */
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.logo-on-dark {
+  display: none;
+}
+
+[data-theme="dark"] .site-header .logo-on-light {
+  display: none;
+}
+
+[data-theme="dark"] .site-header .logo-on-dark {
+  display: block;
+}
+
+.theme-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0 6px;
+}
+
+.pref-fold + .theme-row {
+  margin: 6px 0 14px;
+}
+
+.tt-word {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The switch sits in the tags' glass, with a glass sheen over all. */
+.theme-toggle {
+  position: relative;
+  flex: none;
+  inline-size: 80px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: rgb(var(--glass-rgb) / 92%);
+  box-shadow: var(--glass-even);
+  cursor: pointer;
+}
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 3;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%), inset 0 0 6px rgb(255 255 255 / 12%);
+  pointer-events: none;
+}
+
+.tt-track {
+  position: absolute;
+  inset: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  isolation: isolate;
+}
+
+.tt-track::before,
+.tt-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.45s ease;
+}
+
+.tt-track::before {
+  background: #6dbccb;
+}
+
+.tt-track::after {
+  opacity: 0;
+  background: #0d1f31;
+}
+
+.tt-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tt-cloud { fill: #fff; }
+.tt-cloud-shade { fill: #dbe9ef; }
+.tt-star { fill: #fff; }
+.tt-hill { fill: #14364a; }
+
+.tt-clouds {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+
+.tt-night {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+}
+
+/* the knob: the sun (light) or the moon (dark) */
+.tt-knob {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 5px;
+  inline-size: 24px;
+  block-size: 24px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #ffe55c 0%, #ffd60a 55%, #f4b400 100%);
+  box-shadow: inset 0 0 3px rgb(190 120 0 / 30%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.45s ease, box-shadow 0.45s ease;
+}
+
+.tt-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: #d8d2b4;
+  box-shadow: inset 0 0 1.5px rgb(120 110 80 / 40%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.tt-crater.c1 { inline-size: 7px; block-size: 7px; left: 11px; top: 5px; }
+.tt-crater.c2 { inline-size: 5px; block-size: 5px; left: 5px; top: 13px; }
+.tt-crater.c3 { inline-size: 4px; block-size: 4px; left: 14px; top: 15px; }
+
+.theme-toggle[aria-checked="true"] .tt-track::before { opacity: 0; }
+.theme-toggle[aria-checked="true"] .tt-track::after { opacity: 1; }
+.theme-toggle[aria-checked="true"] .tt-clouds { opacity: 0; transform: translateX(14px); }
+.theme-toggle[aria-checked="true"] .tt-night { opacity: 1; transform: none; }
+.theme-toggle[aria-checked="true"] .tt-crater { opacity: 1; }
+
+.theme-toggle[aria-checked="true"] .tt-knob {
+  transform: translateX(44px);
+  background: radial-gradient(circle at 50% 50%, #f8f4e2 0%, #efe9cf 60%, #ddd5b5 100%);
+  box-shadow: inset 0 0 3px rgb(120 110 80 / 28%);
+}
+
+.theme-toggle[aria-checked="true"]::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%), inset 0 0 6px rgb(255 255 255 / 4%);
+}
+
+/* the knob at 3/4 size beside the Theme head (wide screens) */
+.pref-fold-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.pref-orb {
+  position: relative;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  margin: -3px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #ffe55c 0%, #ffd60a 55%, #f4b400 100%);
+  box-shadow: inset 0 0 3px rgb(190 120 0 / 30%);
+  transform: scale(0.75);
+}
+
+.pref-orb.moon {
+  background: radial-gradient(circle at 50% 50%, #f8f4e2 0%, #efe9cf 60%, #ddd5b5 100%);
+  box-shadow: inset 0 0 3px rgb(120 110 80 / 28%);
+}
+
+.pref-orb .tt-crater { transition: none; }
+.pref-orb.moon .tt-crater { opacity: 1; }
+
+/* Phones: the theme's head and its switch on one line. */
+.menu-theme {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px 0;
+}
+
+.menu-theme > .menu-head {
+  flex: none;
+  padding: 0;
+}
+
+.menu-theme > .theme-row {
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+[dir="rtl"] .menu-theme > .theme-row {
+  margin: 0 auto 0 0;
+}
+
+.menu-theme .tt-word {
+  display: none;
+}
+
+/* Favorites and watchlist rows. */
+.menu-saved {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 22px 0;
+}
+
+.menu-saved-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+
+.menu-saved-row > svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.pref-saved .hashtag.sv-pill,
+.menu-saved-row .hashtag.sv-pill {
+  gap: 2px;
+  block-size: 32px;
+  margin-inline-start: auto;
+  padding: 0 6px 0 8px;
+}
+
+.sv-pics {
+  display: flex;
+}
+
+.sv-pic {
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.sv-pic img {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.sv-pic + .sv-pic {
+  margin-inline-start: 1px;
+}
+
+.sv-pics:not(:empty) + .sv-count {
+  margin-inline-start: 2px;
+}
+
+.sv-count {
+  min-inline-size: 16px;
+  padding: 0 4px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.sv-count.none {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.sv-pill > svg {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--muted);
+}
+
+/* Reading cards: star and bookmark over the picture. */
+.listing-card {
+  position: relative;
+  display: flex;
+}
+
+.listing-card > .listing {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.card-save {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.save-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.save-btn[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.save-btn[data-save="fav"][aria-pressed="true"] {
+  color: #f4b400;
+}
+
+/* The saved dialog (solimbic's dialog: glass ground, back and close in round glass buttons). */
+.saved-dialog {
+  inline-size: min(520px, calc(100% - 32px));
+  max-block-size: calc(100svh - 40px);
+  margin: auto;
+  padding: 30px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--dialog-edge);
+  border-radius: 28px;
+  background: var(--dialog-bg);
+  box-shadow: 0 0 80px rgb(var(--shadow-rgb) / 18%);
+  color: var(--text);
+  font-family: var(--font-menu), var(--font-body);
+}
+
+.saved-dialog::backdrop {
+  background: rgb(var(--shadow-rgb) / 25%);
+  backdrop-filter: blur(12px);
+}
+
+.saved-dialog:focus {
+  outline: none;
+}
+
+.ta-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.saved-dialog h2 {
+  overflow: hidden;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 24px;
+  font-variation-settings: normal;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ta-close {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 92%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.saved-list {
+  display: grid;
+  grid-auto-rows: 60px;
+  align-content: start;
+  gap: 2px;
+  max-block-size: min(60svh, 520px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.saved-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline-end: 40px;
+  border-radius: 14px;
+}
+
+.saved-row:hover {
+  background: var(--hover);
+}
+
+.saved-row + .saved-row::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1.5px;
+  inset-inline: 10px;
+  border-block-start: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.saved-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 0 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nr-pic {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.nr-pic img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.nr-main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.nr-title {
+  overflow: hidden;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nr-sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-nums {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: 2px;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.saved-nums b {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.saved-ch {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.saved-ch.up { color: #1d8a55; background: rgb(29 138 85 / 12%); }
+.saved-ch.down { color: #c0392b; background: rgb(192 57 43 / 12%); }
+.saved-ch.none { color: var(--muted); background: var(--hover); }
+
+.f-clear {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.f-clear svg {
+  inline-size: 13px;
+  block-size: 13px;
+}
+
+.saved-empty {
+  padding: 18px 4px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .saved-dialog {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .saved-dialog h2 {
+    font-size: 21px;
+  }
+}
+
+/* Theme change: the new theme opens over a still picture of the old; meanwhile nothing else fades. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+html.theme-snap body {
+  min-block-size: 100lvh;
+}
+
+html.theme-snap :where(*:not(.theme-toggle, .theme-toggle *)),
+html.theme-snap :where(*:not(.theme-toggle *))::before,
+html.theme-snap :where(*:not(.theme-toggle *))::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-track::before, .tt-track::after, .tt-clouds, .tt-night, .tt-knob, .tt-crater { transition: none; }
 }
 
 /* ---------- Hero ---------- */
@@ -1173,7 +1788,7 @@ summary.icon-btn::-webkit-details-marker {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow-float);
   border-radius: var(--radius-l);
   overflow: hidden;
@@ -1853,6 +2468,6 @@ summary.icon-btn::-webkit-details-marker {
   display: none;
 }
 
-.listing[hidden] {
+.listing-card[hidden] {
   display: none;
 }

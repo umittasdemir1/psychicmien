@@ -21,6 +21,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 - Live on https://wizyclub.com with the first full design (2026-12-15): home (hero, popular readings,
   real reviews, Meet Mien, signs, FAQ), readings with category filter and header search (?q=), horoscope index and 12 sign pages, × 5 languages.
   Fonts: Commissioner everywhere (FLAR axis: 100 for headings, 0 for text), plus Google Sans for Arabic letters on the Arabic pages; fetched at build time and self-hosted; tarot art in `src/assets/`.
+- Menu after solimbic's (Inter): account card (no accounts yet), favorites and watchlist (kept in the browser),
+  light/dark theme (follows the device until chosen), pages, and language and currency (daily rates, `scripts/sync-fx.ts`).
 - Real Etsy data (26 listings, 300 latest reviews; shop id 39478590) synced 2026-12-15.
 - GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ETSY_API_KEYSTRING`, `ETSY_SHARED_SECRET`,
   `OPENAI_API_KEY`; variables `OPENAI_MODEL` (gpt-6.2-sol), `ETSY_SHOP_ID`.
