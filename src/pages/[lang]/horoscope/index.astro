@@ -33,7 +33,7 @@ const dateLabel = daily.date
         return (
           <a class="sign-card" href={localeUrl(lang, `horoscope/${s}`)}>
             <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>
-            <h2>{SIGN_NAMES[lang][s]}</h2>
+            <h2 class="sign-name">{SIGN_NAMES[lang][s]}</h2>
             <span class="muted" style="font-size:.85rem">{signDateRange(s, tag)}</span>
             {text && <p>{text}</p>}
             <span class="link-arrow">{t("horoscope.read")}</span>

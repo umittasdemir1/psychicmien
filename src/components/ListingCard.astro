@@ -4,8 +4,8 @@ import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
 import Bookmark from "@lucide/astro/icons/bookmark";
+import Heart from "@lucide/astro/icons/heart";
 import Star from "@lucide/astro/icons/star";
-import StarHalf from "@lucide/astro/icons/star-half";
 
 interface Props {
   listing: Listing;
@@ -26,10 +26,9 @@ const categories = categoriesOf(listing);
 const usd = listing.price.currency === "USD";
 const now = salePrice(listing.price);
 const tag = LOCALE_META[lang].tag;
-// Five stars, black and white: filled up to the rating (to the nearest half), outlined after it.
+// The rating on the picture's top corner: the number with one decimal (5.0, 4.8) and a filled yellow star.
 const rating = listingRating(listing);
-const halves = rating == null ? 0 : Math.round(rating * 2);
-const stars = Array.from({ length: 5 }, (_, i) => (halves >= (i + 1) * 2 ? "full" : halves === i * 2 + 1 ? "half" : "empty"));
+const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 // Text the header search matches: the English title plus the category names in the page's language.
 const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as UiKey))].join(" ").toLowerCase();
 ---
@@ -38,20 +37,16 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
   <a class="listing" href={etsyLink(listing)} rel="noopener" target="_blank">
     <div class="listing-media">
       {img && <img src={img.small} alt="" width="570" height="570" loading={eager ? "eager" : "lazy"} decoding="async" />}
+      {rating != null && (
+        <span class="listing-rating" role="img" aria-label={t("rating.label", { rating: ratingText })}>
+          <span aria-hidden="true">{ratingText}</span>
+          <Star size={14} stroke-width={1.5} aria-hidden="true" />
+        </span>
+      )}
     </div>
     <div class="listing-body">
       <Heading lang="en" dir="auto">{shortTitle(listing)}</Heading>
       {detail && <p class="listing-detail" lang="en" dir="auto">{detail}</p>}
-      {rating != null && (
-        <p class="listing-stars" role="img" aria-label={t("rating.label", { rating: rating.toLocaleString(tag, { maximumFractionDigits: 1 }) })}>
-          {stars.map((s) => (
-            <span class={`star star-${s}`} aria-hidden="true">
-              <Star size={16} stroke-width={1.5} />
-              {s === "half" && <StarHalf size={16} stroke-width={1.5} class="star-half flip" />}
-            </span>
-          ))}
-        </p>
-      )}
       <div class="listing-foot">
         <span class="price">
           {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
@@ -62,10 +57,10 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
   </a>
   <div class="card-save">
     <button class="save-btn" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
-      <Star size={18} stroke-width={1.75} aria-hidden="true" />
+      <Heart size={14} stroke-width={1.75} aria-hidden="true" />
     </button>
     <button class="save-btn" type="button" data-save="watch" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addWatch")} title={t("saved.addWatch")}>
-      <Bookmark size={18} stroke-width={1.75} aria-hidden="true" />
+      <Bookmark size={14} stroke-width={1.75} aria-hidden="true" />
     </button>
   </div>
 </article>

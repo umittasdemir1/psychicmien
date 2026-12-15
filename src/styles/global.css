@@ -1,7 +1,7 @@
 /*
- * WizyClub design system. White pages, red → wine bands and buttons, bold text in the brand red and thin text in
- * black (a warm dark theme beside it). Layout uses logical properties only (inline/block, start/end) so the Arabic pages
- * mirror under dir="rtl" without separate rules.
+ * WizyClub design system. White pages, red → wine bands and buttons, text in black; only the home page title, the
+ * zodiac sign names and sale prices in the brand red (a warm dark theme beside it). Layout uses logical properties only
+ * (inline/block, start/end) so the Arabic pages mirror under dir="rtl" without separate rules.
  */
 :root {
   --bg: #ffffff;
@@ -100,7 +100,7 @@
 }
 
 [data-theme="dark"] .stats strong {
-  color: var(--ink);
+  color: var(--text);
 }
 
 /* Arabic letters in Google Sans (its font file covers only the Arabic range), everything else stays in Commissioner. */
@@ -210,6 +210,13 @@ h2,
 h3,
 strong,
 b {
+  color: var(--text);
+}
+
+/* Red text only in the home page title, the zodiac sign names and sale prices (.listing-cta, the search card's
+   .price-now); everything else is black. */
+.hero h1,
+.sign-name {
   color: var(--ink);
 }
 
@@ -309,7 +316,7 @@ b {
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text);
 }
 
 :lang(ar) .eyebrow,
@@ -394,7 +401,7 @@ b {
   align-items: center;
   gap: 0.4rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -455,7 +462,7 @@ b {
 
 /* ---------- Header ---------- */
 
-/* One layout on every screen: logo at the start, search and menu at the end. The header is the positioning box for
+/* One layout on every screen: menu at the start, logo in the middle, search at the end. The header is the positioning box for
    the menu panel and the search bar, which covers the whole header when open. */
 .site-header {
   position: relative;
@@ -463,11 +470,26 @@ b {
   background: var(--bg);
 }
 
+/* The menu button at the start, the logo in the middle, the pages (wide screens) and search at the end; mirrored in
+   Arabic. The two side columns share the room left by the logo, which stays centred. */
 .header-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.25rem;
   min-block-size: 5rem;
+}
+
+.header-row .site-menu {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.header-end {
+  display: flex;
+  grid-area: 1 / 3;
+  align-items: center;
+  justify-self: end;
 }
 
 .brand {
@@ -481,10 +503,8 @@ b {
   inline-size: auto;
 }
 
-/* The logo comes after the search button in the markup; it is shown first. */
 .site-header .brand {
-  order: -1;
-  margin-inline-end: auto;
+  grid-area: 1 / 2;
 }
 
 /* Wide screens: the pages as text links before the icons. Phones: in the menu instead. */
@@ -569,8 +589,9 @@ summary.icon-btn::-webkit-details-marker {
   flex: 1;
   align-items: center;
   gap: 10px;
-  max-inline-size: var(--max);
-  margin-inline: auto;
+  /* The pill's border and padding (1px + 6px) reach past the header's edges, so its X sits exactly where the
+     header's search icon is. */
+  margin-inline: -7px;
 }
 
 .probe-wrap {
@@ -615,32 +636,9 @@ summary.icon-btn::-webkit-details-marker {
   display: none;
 }
 
+/* The X: the header's own round icon button (.icon-btn), the same size as the search icon it replaces. */
 .probe-go {
-  display: inline-grid;
   flex: none;
-  place-items: center;
-  inline-size: 48px;
-  block-size: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.probe-go:hover {
-  opacity: 0.88;
-}
-
-.probe-x,
-.search.filled .probe-search {
-  display: none;
-}
-
-.search.filled .probe-x {
-  display: block;
 }
 
 /* The results card. */
@@ -855,11 +853,6 @@ summary.icon-btn::-webkit-details-marker {
   .probe input {
     block-size: 44px;
     padding: 0 10px 0 14px;
-  }
-
-  .probe-go {
-    inline-size: 44px;
-    block-size: 44px;
   }
 
   .search-inner {
@@ -1214,7 +1207,7 @@ summary.icon-btn::-webkit-details-marker {
   position: absolute;
   z-index: 20;
   inset-block-start: calc(100% + 8px);
-  inset-inline-end: var(--gutter-wide);
+  inset-inline-start: var(--gutter-wide);
   display: flex;
   flex-direction: column;
   inline-size: 380px;
@@ -1387,10 +1380,6 @@ summary.icon-btn::-webkit-details-marker {
   .menu-open .site-header {
     touch-action: none;
   }
-
-  .search-bar {
-    padding-inline: var(--gutter);
-  }
 }
 
 @media (max-width: 820px) and (max-height: 720px) {
@@ -1410,6 +1399,37 @@ summary.icon-btn::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   .menu-sheet,
   .prefs-pop { animation: none; }
+}
+
+/* The love reading type's icon (Hearts.astro): a big heart, and a small one at its bottom end corner whose filling hides
+   the big one's line behind it. */
+.hearts {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--hearts-size);
+  block-size: var(--hearts-size);
+}
+
+.hearts svg {
+  position: absolute;
+}
+
+/* Sizes in the box's share (as Hearts.astro draws them): the small heart starts halfway across the big one, down and
+   to the end side. Set above the rules that size every icon in a row (.menu-nav a svg). */
+.hearts .hearts-back {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 72%;
+  block-size: 72%;
+}
+
+.hearts .hearts-front {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 64%;
+  block-size: 64%;
+  fill: var(--bg);
 }
 
 /* ---------- Theme switch, saved lists (as in solimbic) ---------- */
@@ -1731,27 +1751,39 @@ summary.icon-btn::-webkit-details-marker {
   gap: 6px;
 }
 
+/* Each save button its own plain white circle, as tall as the rating pill on the other corner (.listing-rating);
+   white in the dark theme too, with dark icons. */
 .save-btn {
   display: grid;
   place-items: center;
-  inline-size: 36px;
-  block-size: 36px;
+  inline-size: 26px;
+  block-size: 26px;
   padding: 0;
-  border: 1px solid var(--glass-edge);
+  border: 0;
   border-radius: 50%;
-  background: rgb(var(--glass-rgb) / 88%);
-  box-shadow: var(--glass-even);
-  color: var(--text);
+  background: #ffffff;
+  color: #111111;
   cursor: pointer;
-  backdrop-filter: blur(12px) saturate(160%);
+}
+
+/* The buttons look small but take a finger: each answers a tap a little around it (up to half the gap to the other). */
+.card-save .save-btn {
+  position: relative;
+}
+
+.card-save .save-btn::before {
+  content: "";
+  position: absolute;
+  inset: -9px -3px;
 }
 
 .save-btn[aria-pressed="true"] svg {
   fill: currentColor;
 }
 
+/* A favorite's heart fills in the brand red. */
 .save-btn[data-save="fav"][aria-pressed="true"] {
-  color: #f4b400;
+  color: var(--ink);
 }
 
 /* The saved dialog (solimbic's dialog: glass ground, back and close in round glass buttons). */
@@ -2089,7 +2121,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   font-family: var(--font-head);
   font-size: clamp(2.25rem, 4vw, 3rem);
   font-weight: 300;
-  color: var(--btn);
+  color: var(--text);
   font-variation-settings: "FLAR" 100;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -2233,26 +2265,22 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   scroll-snap-align: start;
 }
 
+
 .feat-row .listing-body {
   padding: 0.9rem 0.9rem 1rem;
 }
 
-/* Titles take two lines at most and always two lines of room, so the stars and prices line up across the row. */
+/* Titles take one line; a longer one ends in "…". */
 .feat-row .listing-body h3 {
-  display: -webkit-box;
-  min-block-size: calc(2 * 1.12em);
   overflow: hidden;
   font-size: 1.15rem;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* Home: the reading cards show no detail line under the title, on every screen. */
 .feat-row .listing-detail {
-  min-block-size: calc(2 * 1.65em);
-}
-
-.feat-row .listing-detail {
-  font-size: 0.85rem;
+  display: none;
 }
 
 .feat-nav {
@@ -2298,7 +2326,9 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   }
 }
 
-@media (max-width: 1024px) {
+/* The reading cards are always as wide as the review cards below them (.reviews): six to a row, three from 760px
+   down, and on phones a sideways row of cards 62% of the screen wide, the same gap, centred as they snap. */
+@media (max-width: 760px) {
   .feat-row {
     --feat-per: 3;
   }
@@ -2308,17 +2338,17 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   display: none;
 }
 
-@media (max-width: 560px) {
-  /* Phones: no sideways row, the first six two by three, and "view all" in place of the chevrons. */
+@media (max-width: 640px) {
+  /* Phones: no chevrons (the row is swiped), "view all" in their place. */
   .feat-row {
-    --feat-gap: 0.75rem;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: visible;
+    --feat-gap: 0.9rem;
+    grid-auto-columns: 62%;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
   }
 
-  .feat-row > :nth-child(n + 7) {
-    display: none;
+  .feat-row > * {
+    scroll-snap-align: center;
   }
 
   .feat-nav {
@@ -2330,10 +2360,9 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
     justify-content: center;
     margin-block-start: 2rem;
   }
+}
 
-  .feat-row .listing-detail {
-    display: none;
-  }
+@media (max-width: 560px) {
 
   .feat-row .listing-body {
     gap: 0.2rem;
@@ -2344,27 +2373,16 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
     font-size: 1.05rem;
   }
 
-  .feat-row .listing-stars {
-    margin-block-start: 0.15rem;
-  }
-
-  .feat-row .listing-stars svg {
-    inline-size: 13px;
-    block-size: 13px;
-  }
-
   .feat-row .listing-foot {
     padding-block-start: 0.6rem;
   }
 
   .feat-row .listing-cta {
-    padding: 0.45rem 0.8rem;
-    font-size: 0.95rem;
+    font-size: 1.15rem;
   }
 
-  .feat-row .save-btn {
-    inline-size: 2rem;
-    block-size: 2rem;
+  .feat-row .listing-foot .price {
+    font-size: 0.85rem;
   }
 }
 
@@ -2419,45 +2437,46 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--muted);
 }
 
-/* Five black-and-white stars under the detail line: filled black up to the rating, black outline after it. */
-.listing-stars {
-  display: flex;
-  gap: 2px;
-  margin-block-start: 0.5rem;
-  color: var(--text);
-}
-
-.listing-stars .star {
-  position: relative;
-  display: inline-grid;
-}
-
-.listing-stars .star svg {
-  display: block;
-}
-
-.listing-stars .star-full svg,
-.listing-stars .star-half .star-half {
-  fill: currentColor;
-}
-
-.listing-stars .star-half .star-half {
+/* The rating on the picture's top start corner (the save buttons are on the other): a plain white pill, as theirs,
+   with the number and a filled yellow star. */
+.listing-rating {
   position: absolute;
-  inset: 0;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  block-size: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.listing-rating svg {
+  fill: var(--star);
+  color: var(--star);
 }
 
 .listing-foot {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  align-items: baseline;
+  gap: 0.4rem;
   margin-block-start: auto;
   padding-block-start: 0.9rem;
 }
 
 .price {
   font-weight: 400;
-  color: var(--ink);
+  color: var(--text);
+}
+
+/* On a card Etsy's struck-through price is the smaller one, the sale price beside it (.listing-cta) the bigger. */
+.listing-foot .price {
+  font-size: 0.95rem;
 }
 
 /* During a sale (SALE in src/config/site.ts): Etsy's price in black with one black line through it, then the sale
@@ -2483,21 +2502,12 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--muted);
 }
 
+/* The sale price: plain text in the brand red, right after Etsy's struck-through price (no button around it). */
 .listing-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.6rem 1.25rem;
-  border-radius: 999px;
-  background: var(--btn-gradient);
-  color: #fff;
-  font-size: 1.05rem;
+  color: var(--ink);
+  font-size: 1.3rem;
   font-weight: 500;
   white-space: nowrap;
-}
-
-.listing:hover .listing-cta {
-  background: var(--btn-gradient-hover);
 }
 
 .center-row {
@@ -2522,7 +2532,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   border-radius: 999px;
   background: var(--surface);
   box-shadow: var(--shadow-float);
-  color: var(--ink);
+  color: var(--text);
   font: inherit;
   font-size: 0.925rem;
   font-weight: 400;
@@ -2573,9 +2583,10 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--night-ink);
 }
 
+
 .reviews-section .btn-ghost {
   background: var(--night-ink);
-  color: var(--btn);
+  color: var(--text);
 }
 
 .reviews-section .btn-ghost:hover {
@@ -2654,7 +2665,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   text-decoration-color: currentColor;
 }
 
-/* Phones: Etsy's price and a small "-20%" beside it, instead of two prices. */
+/* Phones: the sale price and a small "-20%" beside it, instead of two prices. */
 .review-off {
   display: none;
   margin-inline-start: 0.35em;
@@ -2665,13 +2676,8 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 }
 
 @media (max-width: 640px) {
-  .reviews .review-price .price-now {
-    display: none;
-  }
-
   .reviews .review-price .price-was {
-    margin: 0;
-    text-decoration: none;
+    display: none;
   }
 
   .reviews .review-off {
@@ -2844,7 +2850,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   gap: 0.6rem;
   align-items: flex-start;
   font-weight: 400;
-  color: var(--ink);
+  color: var(--text);
 }
 
 @media (max-width: 820px) {
@@ -3058,17 +3064,14 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* ---------- FAQ ---------- */
 
+/* No cards: the questions sit on the page, a thin line between them, a plain + that turns to − when open. */
 .faq {
-  display: grid;
-  gap: 1rem;
   max-inline-size: 48rem;
   margin-inline: auto;
 }
 
 .faq details {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-float);
+  border-block-end: 1px solid var(--line);
 }
 
 .faq summary {
@@ -3076,9 +3079,9 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem 1.35rem;
+  padding-block: 1.1rem;
   font-weight: 400;
-  color: var(--ink);
+  color: var(--text);
   cursor: pointer;
   list-style: none;
 }
@@ -3089,19 +3092,19 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 .faq-icon {
   flex: none;
-  box-sizing: content-box;
-  padding: 0.3rem;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  transition: rotate 0.2s;
 }
 
-.faq details[open] .faq-icon {
-  rotate: 45deg;
+.faq-minus,
+.faq details[open] .faq-plus {
+  display: none;
+}
+
+.faq details[open] .faq-minus {
+  display: block;
 }
 
 .faq details p {
-  padding: 0 1.35rem 1.25rem;
+  padding-block-end: 1.25rem;
   color: var(--muted);
 }
 
@@ -3206,6 +3209,11 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   line-height: 1.65;
   text-transform: none;
   text-rendering: optimizeLegibility;
+}
+
+/* In the search card the sale price is in the brand red. */
+.search-bar .price-now {
+  color: var(--ink);
 }
 
 .search-bar .probe input::placeholder {

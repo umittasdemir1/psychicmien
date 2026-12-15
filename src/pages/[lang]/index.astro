@@ -1,6 +1,7 @@
 ---
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Minus from "@lucide/astro/icons/minus";
 import Plus from "@lucide/astro/icons/plus";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
@@ -81,14 +82,14 @@ const faqLd = {
         <p class="lead">{t("home.featuredText")}</p>
       </div>
     </div>
-    <!-- Edge to edge, as the reviews below: a row that scrolls sideways, six at a time (two by three on phones), with
-         the search card's chevrons under it. -->
+    <!-- Edge to edge, as the reviews below and with cards as wide as theirs: a row that scrolls sideways, six at a time,
+         with the search card's chevrons under it (on phones a swiped row). -->
     <div class="container-wide">
       <div class="feat-row" id="feat-row">
         {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
       </div>
     </div>
-    <!-- Phones: the first six, two by three, and a link to all of them instead of the chevrons. -->
+    <!-- Phones: a link to all of them instead of the chevrons. -->
     <div class="container feat-all">
       <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
     </div>
@@ -179,7 +180,7 @@ const faqLd = {
       <div class="faq">
         {faqs.map((f) => (
           <details>
-            <summary>{f.q}<Plus size={18} class="faq-icon" aria-hidden="true" /></summary>
+            <summary>{f.q}<Plus size={16} stroke-width={1.5} class="faq-icon faq-plus" aria-hidden="true" /><Minus size={16} stroke-width={1.5} class="faq-icon faq-minus" aria-hidden="true" /></summary>
             <p>{f.a}</p>
           </details>
         ))}
