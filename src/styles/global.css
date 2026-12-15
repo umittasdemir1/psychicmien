@@ -2147,20 +2147,76 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
 }
 
-/* Home page: one row of four on desktop, two by two on tablet, one column on phones. */
-.grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Home page: six readings, in one row of six on desktop, three by two on tablets, two by three on phones (where the
+   cards drop their detail line and get tighter so all six fit). */
+.grid-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grid-6 .listing-body {
+  padding: 0.9rem 0.9rem 1rem;
+}
+
+.grid-6 .listing-body h3 {
+  font-size: 1.15rem;
+}
+
+.grid-6 .listing-detail {
+  font-size: 0.85rem;
+}
+
+.grid-6 .listing-foot {
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 @media (max-width: 1024px) {
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .grid-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
-  .grid-4 {
-    grid-template-columns: 1fr;
+  .grid-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .grid-6 .listing-detail {
+    display: none;
+  }
+
+  .grid-6 .listing-body {
+    gap: 0.2rem;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+
+  .grid-6 .listing-body h3 {
+    font-size: 1.05rem;
+  }
+
+  .grid-6 .listing-stars {
+    margin-block-start: 0.15rem;
+  }
+
+  .grid-6 .listing-stars svg {
+    inline-size: 13px;
+    block-size: 13px;
+  }
+
+  .grid-6 .listing-foot {
+    padding-block-start: 0.6rem;
+  }
+
+  .grid-6 .listing-cta {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .grid-6 .save-btn {
+    inline-size: 2rem;
+    block-size: 2rem;
   }
 }
 

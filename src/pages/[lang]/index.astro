@@ -24,7 +24,7 @@ const rating = shop.reviewAverage !== null
 const readingsShort = shop.salesCount !== null
   ? `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(shop.salesCount / 100) / 10)}K`
   : null;
-const featured = featuredListings(4);
+const featured = featuredListings(6);
 const picked = featuredReviews(6);
 const photo = shopPhoto(500);
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
@@ -78,7 +78,7 @@ const faqLd = {
         <h2>{t("home.featured")}</h2>
         <p class="lead">{t("home.featuredText")}</p>
       </div>
-      <div class="grid grid-4">
+      <div class="grid grid-6">
         {featured.map((l) => <ListingCard listing={l} lang={lang} />)}
       </div>
       <div class="center-row">
