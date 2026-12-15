@@ -2778,8 +2778,8 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   display: none;
 }
 
-/* Search, all of it, in exactly the hero lead's type (.lead): Commissioner 300, clamp(1.075rem, 1.6vw, 1.25rem),
-   line-height 1.65, normal spacing, the same black. */
+/* Search, all of it, in the hero lead's type (.lead) at 16px: Commissioner 300, line-height 1.65, normal spacing,
+   the same black. */
 .search-bar,
 .search-bar input,
 .search-bar .nr-group,
@@ -2792,7 +2792,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 .search-bar .hashtag.nr-rank {
   color: var(--text);
   font-family: var(--font-body);
-  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
+  font-size: 16px;
   font-weight: 300;
   letter-spacing: normal;
   line-height: 1.65;
