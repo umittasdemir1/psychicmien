@@ -10,9 +10,10 @@ import Heart from "@lucide/astro/icons/heart";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl, readingUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
-import { SALE } from "../../../config/site";
+import { SALE, SITE } from "../../../config/site";
+import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
-  categoriesOf, etsyLink, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
+  categoriesOf, etsyLink, etsySized, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
   shortTitle, titleDetail, type Listing,
 } from "../../../lib/etsy";
 
@@ -67,27 +68,39 @@ const related = [
 
 const firstSentence = listing.description.split(/\n/)[0]?.trim() ?? "";
 const description = firstSentence.length > 155 ? `${firstSentence.slice(0, 152).replace(/\s+\S*$/, "")}…` : firstSentence;
+// The reading for search engines. No aggregateRating or Review: the reviews are Etsy's, and Google's rules forbid
+// marking up ratings gathered on another site (they stay visible below). The offer is the price Etsy charges (SALE).
 const productLd = {
-  "@context": "https://schema.org",
   "@type": "Product",
   name,
   description: firstSentence,
-  image: listing.images.map((i) => i.full),
+  sku: String(listing.id),
+  brand: { "@type": "Brand", name: SITE.etsyShopName },
+  image: listing.images.slice(0, 5).map((i) => etsySized(i.full, "1140xN")),
   offers: {
     "@type": "Offer",
     price: now.amount.toFixed(2),
     priceCurrency: now.currency,
     availability: "https://schema.org/InStock",
     url: etsyLink(listing),
+    seller: { "@id": orgId(Astro.site) },
   },
-  ...(own.length && rating != null
-    ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.toFixed(1), reviewCount: own.length } }
-    : {}),
 };
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: t("readings.title"), href: localeUrl(lang, "readings") },
+  { name, href: readingUrl(lang, listing.id) },
+]);
+// Etsy serves each picture in fixed widths (il_570xN, il_794xN, il_1140xN, il_fullxfull ~400 KB): the main photo takes
+// the one that fits the screen.
+const mainImg = listing.images[0];
+const srcsetOf = (full: string) => (["570xN", "794xN", "1140xN"] as const).map((s) => `${etsySized(full, s)} ${s.slice(0, -2)}w`).join(", ");
+const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 ---
 
-<Base lang={lang} title={name} description={description} path={`readings/${listing.id}`} image={listing.images[0]?.full}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
+<Base lang={lang} title={name} description={description} path={`readings/${listing.id}`} image={mainImg ? etsySized(mainImg.full, "1140xN") : null}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(productLd, crumbsLd)} />
+  <link slot="head" rel="preconnect" href="https://i.etsystatic.com" />
 
   <section class="section product" style="padding-block-start: 1rem">
     <div class="container">
@@ -101,14 +114,14 @@ const productLd = {
         <div class="product-gallery">
           <div class="product-main">
             {listing.images[0] && (
-              <img id="product-photo" src={listing.images[0].full} alt={name} width="794" height="794" loading="eager" fetchpriority="high" decoding="async" />
+              <img id="product-photo" src={etsySized(mainImg.full, "794xN")} srcset={mainSrcset} sizes="(max-width: 760px) 100vw, 560px" alt={name} width="794" height="794" loading="eager" fetchpriority="high" />
             )}
           </div>
           {listing.images.length > 1 && (
             <div class="product-thumbs">
               {listing.images.map((img, i) => (
-                <button class="product-thumb" type="button" data-full={img.full} aria-label={t("product.photo", { n: i + 1 })} aria-pressed={i === 0 ? "true" : "false"}>
-                  <img src={img.small} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                <button class="product-thumb" type="button" data-src={etsySized(img.full, "794xN")} data-srcset={srcsetOf(img.full)} aria-label={t("product.photo", { n: i + 1 })} aria-pressed={i === 0 ? "true" : "false"}>
+                  <img src={etsySized(img.full, "300x300")} alt="" width="80" height="80" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
@@ -191,7 +204,8 @@ const productLd = {
       const photo = document.getElementById("product-photo");
       const thumbs = [...document.querySelectorAll(".product-thumb")];
       thumbs.forEach((b) => b.addEventListener("click", () => {
-        photo.src = b.dataset.full;
+        photo.srcset = b.dataset.srcset;
+        photo.src = b.dataset.src;
         thumbs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       }));
     })();

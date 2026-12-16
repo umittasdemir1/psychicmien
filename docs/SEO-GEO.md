@@ -1,0 +1,176 @@
+# SEO and GEO plan (Google, Bing, AI answer engines)
+
+Researched 2026-12-16 against the live build (`dist/`, 212 pages) and current Google / Bing / Cloudflare documentation.
+Sources at the end. Priority: **P0** = fix before pushing traffic, **P1** = next weeks, **P2** = later.
+
+## Main points
+
+1. Google says AI Overviews and AI Mode use the **same ranking systems as normal Search**. No llms.txt or special markup is
+   needed ("still SEO"). For ChatGPT, Copilot and Perplexity, the useful extra steps are **Bing** (Bing Webmaster Tools,
+   IndexNow) and **letting their search crawlers in** (Cloudflare settings).
+2. The site's biggest weakness is not technical. Apart from horoscopes, **most indexable pages are Etsy copy**: the
+   reading pages repeat the Etsy description, in English, on all five languages. Original, useful content per language
+   (tarot card meanings, coffee reading, an About page for Mien, etc.) brings more traffic than any tag.
+3. Three technical problems need fixing (P0 below): star ratings taken from Etsy, sitemap entries, and reading
+   pages that aren't translated.
+
+## P0: fix first
+
+### 1. Remove `aggregateRating` from the reading pages' Product JSON-LD
+`src/pages/[lang]/readings/[id].astro` marks up the Etsy reviews' average. Google's review snippet rules say
+"Don't aggregate reviews or ratings from other websites." The Etsy reviews are exactly that, and breaking this rule can
+bring a manual action. Keep the reviews **visible** on the page (fine for users and AI), and drop only the markup.
+Keep `Product` + `Offer` (name, image, price, availability, url): that is allowed. Also add `sku` (listing id), `brand`
+(PsychicMien) and, while a sale is on, make sure `price` is the price Etsy really charges (`SALE.percent` must match the
+shop).
+
+### 2. Sitemap
+- `https://wizyclub.com/` (the noindex language-picker page) is in `sitemap-0.xml`. A noindex URL in a sitemap is a
+  contradiction Search Console flags. Leave it out with the sitemap integration's `filter`.
+- The sitemap's hreflang lists `en` twice (`/` and `/en/`). The HTML says `/en/` (correct). Once `/` is filtered out,
+  this goes away. Optionally drop hreflang from the sitemap (`i18n` option) and keep only the HTML tags: Google treats
+  both the same, and having both adds nothing.
+- Add `lastmod` (horoscope pages: the daily date; readings: `syncedAt`).
+
+### 3. Reading pages: content is English on /es /tr /ar /ru
+Google: "Localized versions of a page are only considered duplicates if the main content of the page remains
+untranslated." So the 104 non-English reading pages are duplicates of the English ones. Google will pick one, and
+the Turkish/Spanish/... pages will not rank. Two options:
+- **Recommended:** translate the title and description at build time in the Etsy sync job (OpenAI, like the horoscopes).
+  Cache each translation by a hash of the English text in `src/data/etsy/i18n/{lang}.json`, so only changed listings
+  are translated again (Etsy text rarely changes, so the cost is near zero). Keep `lang` correct on that text.
+- **Stopgap until then:** `noindex` on non-English reading pages (or a canonical to `/en/`), so they don't count as
+  thin duplicates.
+
+### 4. Titles, descriptions and H1s with search words, written per language
+- Home `<title>` is just "WizyClub", and the H1 is "Clarity for every chapter". Neither says what the site is. Example:
+  `Psychic & Tarot Readings Online, Same-Day | WizyClub`; the H1 or lead names "psychic reading / tarot reading".
+- `/readings` H1 "Readings" → e.g. "Psychic and tarot readings". `/horoscope` → "Daily horoscope for all 12 signs".
+- Do keyword research **per market** and don't translate word for word. Examples: TR *tarot falı, aşk falı, kahve
+  falı, burç yorumları*; ES *lectura de tarot gratis, tarot del amor, horóscopo de hoy*; RU *гадание на таро,
+  гороскоп на сегодня*; AR *قراءة التاروت, برجك اليوم*. Free tools: Google Search Console queries (after launch),
+  Google Trends, autocomplete, Bing Keyword Research (in Bing Webmaster Tools).
+- Title ≤ ~60 characters, description ~140–155, both in `src/i18n/ui.ts` per language.
+
+### 5. Social preview image on every page
+`og:image` exists only on home and reading pages. Add a default 1200×630 image (logo + tarot art, one per language if
+possible) for all other pages, plus `og:image:width/height/alt`. Pinterest, WhatsApp, Telegram and X show the link
+much better with it. Pinterest is a large traffic source for tarot/astrology. Later: one image per horoscope sign.
+
+### 6. Let the answer engines in (Cloudflare + Search Console)
+- **Cloudflare → wizyclub.com → AI Crawl Control / Bots / "Block AI bots" and "Managed robots.txt":** check these by
+  hand. Since July 2025, Cloudflare blocks AI crawlers by default on new zones, and the defaults changed again on
+  2026-09-15 (search bots allowed, training/agent bots blocked on pages with ads). wizyclub.com was added 2026-12-15,
+  so it got the new defaults. Make sure **OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot / Claude-User,
+  Bingbot, Googlebot** are allowed. For a sales site that wants to be mentioned, the advice is to allow the training
+  bots too (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended): the content is marketing, and being in the models
+  helps the brand. Your decision.
+- If Cloudflare's managed robots.txt is on, it adds lines in front of `public/robots.txt`. Check the live
+  `https://wizyclub.com/robots.txt` after changing it.
+- **Search Console:** add a Domain property (DNS TXT on Cloudflare), submit `sitemap-index.xml`, and check that the site
+  is **included in "Search generative AI features"**: since 2026 this is a setting there, and a site must be in it to
+  appear in AI Overviews / AI Mode.
+- Don't put `nosnippet` / small `max-snippet` on pages: AI features need a page that can show a snippet.
+
+## P1: next weeks
+
+### Bing = ChatGPT/Copilot visibility
+- Bing Webmaster Tools: import the site from Search Console. Its **AI Performance** report (since 2026-02) shows
+  citations in Copilot and Bing AI answers, the only first-party AI citation data there is.
+- **IndexNow:** after each deploy, send the changed URLs (daily the 60 horoscope pages, after each Etsy sync the changed
+  reading pages) to `api.indexnow.org`. That is one `curl` step at the end of `deploy.yml`. The key file goes in
+  `public/` (static, no Worker). Bing, Yandex (important for `/ru/`), Seznam and Naver all share it.
+
+### Structured data (only what earns something)
+| Page | Markup | Why |
+| --- | --- | --- |
+| Home (every language) | `Organization` (name, logo, url, `sameAs`: Etsy shop, social profiles) + `WebSite` | Entity: tells Google/AI that WizyClub = PsychicMien on Etsy. Helps knowledge panel and brand answers. |
+| About / Meet Mien page | `Person` (Mien) linked from Organization | E-E-A-T: a real reader with experience. |
+| Reading, horoscope sign, tarot card pages | `BreadcrumbList` | The visible breadcrumbs already exist; the markup shows them in results. |
+| Horoscope sign | `Article` with `datePublished`/`dateModified` = the daily date, `inLanguage` | Freshness signal. |
+| Home FAQ | `FAQPage` stays harmless, but **Google stopped showing FAQ rich results on 2026-05-07**. Keep the visible FAQ (AI engines quote Q&A text); the markup is optional. |
+
+No special "AI" schema exists, according to Google.
+
+### Trust pages (also needed for affiliates and the email list)
+About (Mien: years of experience, how a reading is made, photo, Etsy record: rating, number of reviews, years on Etsy),
+Contact, Privacy, Terms, **Affiliate/Share & Save disclosure** (FTC, and Google's link guidance → `rel="sponsored"` on
+affiliate links once Kasamba/Keen are added), and a short "for entertainment; not medical, legal or financial advice"
+note in the footer. Google's 2026 core updates hit sites with no real author behind them. Mien is real, which is an
+advantage: show it.
+
+### Content that ranks and gets cited (in order of value)
+1. **78 tarot card meanings** (upright/reversed, love, career, yes/no), × 5 languages, written per language with
+   our own deck pictures. This is the biggest steady search demand in the niche. Each card page links to the free draw and
+   to the matching Etsy reading.
+2. **Turkish coffee reading guide + symbol dictionary**: huge demand in TR, AR and RU, few good sources outside Turkish.
+3. **Free tarot tools**: yes/no tarot, 3-card love spread (the free draw is a start). Tools bring repeat visits and links.
+4. **Sign pages with evergreen content**: under the daily text, a stable section (traits, element, ruling planet,
+   compatibility, dates). Then the page has lasting substance and isn't just commodity text that changes daily.
+5. **Compatibility:** only if each pair page is really good. 144 × 5 template pages would fall under "scaled content
+   abuse" (Google: generating many pages without added value, whatever the method).
+6. **Own data:** e.g. "What 2,700 readings were about: the most asked love questions" (anonymized, from orders).
+   AI engines and journalists cite original numbers.
+
+### Writing rules for GEO (AI citation) that also help SEO
+- Answer first: the first 1–2 sentences under each heading answer the question alone ("The Tower reversed means …").
+- Self-contained passages: each section makes sense if quoted alone, and names the thing ("The Star card", not "it").
+- Concrete, checkable facts: delivery time, price range, number of readings/reviews with their source, dates.
+- One entity name everywhere: "WizyClub, the site of Etsy reader PsychicMien (Mien)".
+- A visible "Updated on" date on content pages, and keep it true.
+- Real headings (H2/H3 per question), lists and tables where they fit. Semantic HTML is already good.
+- Daily AI horoscopes are allowed (Google cares about value, not about whether AI wrote them), but keep them specific and
+  correct, and never multiply URLs for them (one page per sign and language, as now: good).
+
+### Off-site (where AI engines get their sources)
+- **Pinterest:** a business account, a pin per card/sign/reading with the og image. It is a search engine for this
+  niche and a steady link source.
+- Short videos (TikTok/YouTube Shorts/Instagram) with the site in the profile. YouTube is heavily cited in AI answers.
+- Reddit / forums: answer genuinely as Mien (no spam). Perplexity and ChatGPT cite Reddit often.
+- The Etsy shop's About section and the social profiles link to wizyclub.com (`sameAs` both ways).
+
+## P2: performance and polish
+
+Most of this is already good: static pages, self-hosted fonts with `optional`, almost no JS, immutable `_astro`
+caching. Remaining:
+- Reading pages: the first Etsy image is the LCP element. Give it `fetchpriority="high"` (no `loading="lazy"`), add
+  `<link rel="preconnect" href="https://i.etsystatic.com">`, and `srcset` with Etsy's sizes (`il_340x270`,
+  `il_570xN`, `il_794xN`, `il_fullxfull`) so phones don't download large files.
+- Home HTML is 176 KB uncompressed (~40 KB of it inline scripts, plus the menu and 18 cards). It's acceptable
+  compressed, but the per-listing search/saved data (`savedData`) is repeated on every page. A shared static
+  `/{lang}/saved.json` (cached once, fetched when search or the menu opens) would make every page lighter.
+- Check Core Web Vitals (LCP < 2.5 s, INP < 200 ms, CLS < 0.1) with PageSpeed Insights now. Search Console's CWV report
+  works only after real traffic.
+- Measurement without cookies: Cloudflare Web Analytics (free). Watch referrers `chatgpt.com`, `perplexity.ai`,
+  `copilot.microsoft.com`, `gemini.google.com` (ChatGPT adds `utm_source=chatgpt.com`). Etsy shop stats show wizyclub.com
+  as a source thanks to the current `Referrer-Policy` (keep it).
+- `llms.txt`: Google ignores it, and other engines barely use it. Optional (5 minutes, no harm). Not a priority.
+
+## Checklist
+
+- [x] P0.1 Remove `aggregateRating`; add `sku`, `brand` to Product JSON-LD
+- [x] P0.2 Sitemap: filter `/`, `lastmod`, decide sitemap hreflang
+- [ ] P0.3 Translate reading titles/descriptions in the sync job (stopgap: noindex non-en reading pages)
+- [ ] P0.4 Keyword research per language; new titles, descriptions, H1s
+- [x] P0.5 Default og:image (1200×630) on all pages
+- [ ] P0.6 Cloudflare AI crawler settings; Search Console Domain property + sitemap + generative AI inclusion
+- [ ] P1 Bing Webmaster Tools + IndexNow step in `deploy.yml`
+- [x] P1 Organization/WebSite/BreadcrumbList/Article JSON-LD (`src/lib/seo.ts`); Person waits for the About page
+- [ ] P1 About, Contact, Privacy, Terms, disclosure pages; footer disclaimer
+- [ ] P1 Tarot card meanings (78 × 5), coffee reading guide, sign evergreen sections
+- [ ] P1 Pinterest + social profiles, `sameAs`
+- [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect). Open:  shared saved.json, Web Analytics, CWV check
+
+## Sources
+
+- Google, AI optimization guide (AI features in Search): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Google, Review snippet guidelines: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- Google, Search docs changelog (FAQ rich result removed 2026-05-07): https://developers.google.com/search/updates/search_docs_updates
+- Google, Localized versions / hreflang: https://developers.google.com/search/docs/specialty/international/localized-versions
+- Google, Generative AI content guidance: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- Google, March 2024 spam policies (scaled content abuse): https://developers.google.com/search/blog/2024/03/core-update-spam-policies
+- Cloudflare, AI traffic options changelog (2026-07-01): https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/
+- Cloudflare, Block AI bots: https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/
+- Bing, AI Performance in Webmaster Tools: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- Bing, AI visibility insights (2026-06): https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare
+- Third-party GEO overviews (treated as unverified): https://en.wikipedia.org/wiki/Generative_engine_optimization, https://devtoollab.com/blog/generative-engine-optimization-guide

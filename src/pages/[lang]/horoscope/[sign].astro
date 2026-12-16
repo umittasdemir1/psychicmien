@@ -7,6 +7,7 @@ import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { popularListings, readingForSign } from "../../../lib/etsy";
 import { daily, horoscopeFor } from "../../../lib/horoscopes";
+import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../lib/zodiac";
 
 export function getStaticPaths() {
@@ -26,9 +27,29 @@ const dateLabel = daily.date
   ? new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${daily.date}T00:00:00Z`))
   : null;
 const description = text ? `${name} (${range}): ${text.slice(0, 140).replace(/\s+\S*$/, "")}…` : `${name} ${range} · ${t("horoscope.today")}`;
+const pageUrl = new URL(localeUrl(lang, `horoscope/${sign}`), Astro.site).href;
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: t("horoscope.title"), href: localeUrl(lang, "horoscope") },
+  { name, href: localeUrl(lang, `horoscope/${sign}`) },
+]);
+// Today's text as an article, dated with the day it was written for (it changes every day at the same address).
+const articleLd = text && daily.date ? {
+  "@type": "Article",
+  headline: `${name} · ${t("horoscope.today")}${dateLabel ? ` · ${dateLabel}` : ""}`,
+  description,
+  inLanguage: tag,
+  datePublished: daily.generatedAt ?? `${daily.date}T00:00:00Z`,
+  dateModified: daily.generatedAt ?? `${daily.date}T00:00:00Z`,
+  mainEntityOfPage: pageUrl,
+  image: new URL("/images/og.jpg", Astro.site).href,
+  author: { "@id": orgId(Astro.site) },
+  publisher: { "@id": orgId(Astro.site) },
+} : null;
 ---
 
 <Base lang={lang} title={`${name} · ${t("horoscope.today")}`} description={description} path={`horoscope/${sign}`}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
   <section class="page-hero">
     <div class="container">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>

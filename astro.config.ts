@@ -1,6 +1,13 @@
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
+import { readFileSync } from "node:fs";
+
+// The day the current horoscopes were written (sitemap lastmod of the sign pages).
+const horoscopeDay = (() => {
+  try { return JSON.parse(readFileSync(new URL("./src/data/horoscopes/daily.json", import.meta.url), "utf8")).generatedAt ?? undefined; }
+  catch { return undefined; }
+})();
 
 // The dev server is slow to serve fonts (many unbundled files, often through a tunnel), so "optional" would leave it
 // on the fallback font; use "swap" there so what you see locally matches the live site.
@@ -64,6 +71,13 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // The root URL only picks a language in the browser (noindex), so it stays out of the sitemap.
+      filter: (page) => new URL(page).pathname !== "/",
+      // The horoscope pages change every day: tell crawlers when. Other pages get no lastmod rather than a made-up one.
+      serialize(item) {
+        if (/\/horoscope\/[a-z]+\/?$/.test(new URL(item.url).pathname) && horoscopeDay) item.lastmod = horoscopeDay;
+        return item;
+      },
       i18n: {
         defaultLocale: DEFAULT_LOCALE,
         locales: Object.fromEntries(LOCALES.map((l) => [l, l])),

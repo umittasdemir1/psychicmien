@@ -25,6 +25,9 @@ export interface Listing {
   favorites: number | null;
 }
 
+/** The same Etsy picture in another of Etsy's fixed sizes (570xN, 794xN, 1140xN, 300x300, ...), from its fullxfull URL. */
+export const etsySized = (fullUrl: string, size: string) => fullUrl.replace("il_fullxfull.", `il_${size}.`);
+
 export interface Shop {
   id: number | null;
   name: string;

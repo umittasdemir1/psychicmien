@@ -4,6 +4,9 @@ export const SITE = {
   /** The Etsy shop every "get a reading" button leads to. */
   etsyShopName: "PsychicMien",
   etsyShopUrl: "https://www.etsy.com/shop/PsychicMien",
+  /** The brand's own social profiles (Pinterest, Instagram, ...), full URLs: search engines read them as the same
+   * brand (schema.org sameAs). Add each one when it exists. */
+  profiles: [] as string[],
 } as const;
 
 /** Etsy API Terms §2: shown verbatim on every page while the site uses the Etsy API. */

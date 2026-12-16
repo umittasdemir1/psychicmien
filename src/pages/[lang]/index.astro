@@ -14,6 +14,7 @@ import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
 import { SITE } from "../../config/site";
+import { ldGraph, organizationLd, websiteLd } from "../../lib/seo";
 import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
 import fool from "../../assets/tarot/00-fool.png";
 import star from "../../assets/tarot/17-star.png";
@@ -44,15 +45,14 @@ const picked = featuredReviews(6);
 const photo = shopPhoto(500);
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
 const faqLd = {
-  "@context": "https://schema.org",
   "@type": "FAQPage",
   inLanguage: LOCALE_META[lang].tag,
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 ---
 
-<Base lang={lang} title={SITE.name} description={t("home.subtitle")} path="" image={photo}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+<Base lang={lang} title={SITE.name} description={t("home.subtitle")} path="">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(organizationLd(Astro.site), websiteLd(Astro.site, lang, t("home.subtitle")), faqLd)} />
 
   <section class="hero">
     <div class="container hero-grid">
