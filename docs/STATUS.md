@@ -47,4 +47,6 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
    live-psychic page with affiliate links, email signup, privacy/terms pages.
 4. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.
-5. SEO / GEO: work through `docs/SEO-GEO.md` (P0 first).
+5. SEO / GEO: `docs/SEO-GEO.md`. Done 2026-12-16: structured data (`src/lib/seo.ts`, no Etsy ratings marked up),
+   sitemap without the root page, share image, reading texts translated by the sync job, per-language titles,
+   IndexNow. Open: Search Console + Bing sign-up, Cloudflare AI crawler settings, About/legal pages, card meanings.

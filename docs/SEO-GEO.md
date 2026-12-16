@@ -150,11 +150,11 @@ caching. Remaining:
 
 - [x] P0.1 Remove `aggregateRating`; add `sku`, `brand` to Product JSON-LD
 - [x] P0.2 Sitemap: filter `/`, `lastmod`, decide sitemap hreflang
-- [ ] P0.3 Translate reading titles/descriptions in the sync job (stopgap: noindex non-en reading pages)
-- [ ] P0.4 Keyword research per language; new titles, descriptions, H1s
+- [x] P0.3 Reading texts translated in the sync job (`scripts/translate-listings.ts`); untranslated pages noindex, no hreflang, not in sitemap
+- [x] P0.4 Titles and descriptions per language (`seo.*` in ui.ts). Open: visible H1s (home "Clarity for every chapter", "Readings") still say nothing searchable; your call
 - [x] P0.5 Default og:image (1200×630) on all pages
 - [ ] P0.6 Cloudflare AI crawler settings; Search Console Domain property + sitemap + generative AI inclusion
-- [ ] P1 Bing Webmaster Tools + IndexNow step in `deploy.yml`
+- [x] P1 IndexNow step in `deploy.yml` (`scripts/indexnow.mjs`, key file in public/). Open: Bing Webmaster Tools sign-up
 - [x] P1 Organization/WebSite/BreadcrumbList/Article JSON-LD (`src/lib/seo.ts`); Person waits for the About page
 - [ ] P1 About, Contact, Privacy, Terms, disclosure pages; footer disclaimer
 - [ ] P1 Tarot card meanings (78 × 5), coffee reading guide, sign evergreen sections
