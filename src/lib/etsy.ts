@@ -94,13 +94,13 @@ export const salePrice = (p: Listing["price"]): Listing["price"] => ({ ...p, amo
 /** Short display name: the part of the Etsy title before " - " or " | ", without the "Same Hour" marketing prefix. */
 export function shortTitle(listing: Listing): string {
   const head = listing.title.split(/\s+[-|–]\s+/)[0]!.trim();
-  return head.replace(/^same hour\s+/i, "").trim() || head;
+  return head.replace(/\bsame hour\s*/gi, "").trim() || head;
 }
 
 /** The rest of the Etsy title after the short name, if any (e.g. "Soulmate, Twin Flame and Relationship Guidance"). */
 export function titleDetail(listing: Listing): string | null {
   const parts = listing.title.split(/\s+[-|–]\s+/);
-  const rest = parts.slice(1).join(" · ").replace(/^same hour\s*/i, "").trim();
+  const rest = parts.slice(1).join(" · ").replace(/\bsame hour\s*/gi, "").trim();
   return rest || null;
 }
 

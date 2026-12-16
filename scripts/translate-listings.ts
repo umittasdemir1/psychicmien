@@ -32,8 +32,8 @@ type File = { listings: Record<string, Entry> };
 const splitTitle = (title: string) => {
   const parts = title.split(/\s+[-|–]\s+/);
   const head = parts[0]!.trim();
-  const name = head.replace(/^same hour\s+/i, "").trim() || head;
-  const detail = parts.slice(1).join(" · ").replace(/^same hour\s*/i, "").trim() || null;
+  const name = head.replace(/\bsame hour\s*/gi, "").trim() || head;
+  const detail = parts.slice(1).join(" · ").replace(/\bsame hour\s*/gi, "").trim() || null;
   return { name, detail };
 };
 
