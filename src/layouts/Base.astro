@@ -28,7 +28,7 @@ import { Font } from "astro:assets";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl, readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { etsyShopLink, listings, mainCategory, saleAmount, popularListings, readingCategories, shortTitle, titleDetail, categoriesOf, type Category } from "../lib/etsy";
+import { etsyShopLink, listings, mainCategory, saleAmount, popularListings, readingCategories, listingText, categoriesOf, type Category } from "../lib/etsy";
 import { BASE_CURRENCY, flagSrc } from "../lib/currency";
 import fx from "../data/fx/rates.json";
 import { SITE, ETSY_ATTRIBUTION, ANNOUNCEMENT, SALE } from "../config/site";
@@ -41,9 +41,12 @@ interface Props {
   path: string;
   /** Absolute URL of the social preview image, if the page has a better one than the default. */
   image?: string | null;
+  /** The languages this page really exists in, for hreflang (default: all). A reading not yet translated into a
+   * language is left out there, as its page in that language is noindex. */
+  alternates?: readonly Locale[];
 }
 
-const { lang, title, description, path, image } = Astro.props;
+const { lang, title, description, path, image, alternates = LOCALES } = Astro.props;
 const t = useT(lang);
 const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
@@ -70,13 +73,14 @@ const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${
 // the order of the most popular ones.
 const savedData = Object.fromEntries(listings.map((l) => {
   const main = mainCategory(l);
+  const text = listingText(l, lang);
   return [l.id, {
-    t: shortTitle(l), img: l.images[0]?.small ?? "", url: readingUrl(lang, l.id),
+    t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l.id),
     // the price after the sale (SALE), and Etsy's own while a sale is on
     usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
     was: SALE.percent > 0 && l.price.currency === "USD" ? l.price.amount : null,
-    d: titleDetail(l) ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
-    s: [l.title, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
+    d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
+    s: [l.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
   }];
 }));
 const popularIds = popularListings.slice(0, 10).map((l) => l.id);
@@ -117,8 +121,8 @@ const isCurrent = (href: string) => {
       })();
     </script>
     <link rel="canonical" href={canonical} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />
+    {alternates.includes(lang) && alternates.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
+    {alternates.includes(lang) && <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

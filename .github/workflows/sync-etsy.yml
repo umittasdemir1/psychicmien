@@ -28,6 +28,14 @@ jobs:
           ETSY_API_KEYSTRING: ${{ secrets.ETSY_API_KEYSTRING }}
           ETSY_SHARED_SECRET: ${{ secrets.ETSY_SHARED_SECRET }}
           ETSY_SHOP_ID: ${{ vars.ETSY_SHOP_ID }}
+      # Reading texts in the other languages, only for readings whose English text changed. A failure keeps the old
+      # translations and never stops the Etsy sync (pages without one show English and are not indexed in that language).
+      - run: npm run translate:listings
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
       # Exchange rates for the menu's currency choice; a failure keeps yesterday's rates and never stops the Etsy sync.
       - run: npm run sync:fx
         continue-on-error: true

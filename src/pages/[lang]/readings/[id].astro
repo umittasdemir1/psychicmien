@@ -13,8 +13,8 @@ import { useT, type UiKey } from "../../../i18n/ui";
 import { SALE, SITE } from "../../../config/site";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
-  categoriesOf, etsyLink, etsySized, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
-  shortTitle, titleDetail, type Listing,
+  categoriesOf, etsyLink, etsySized, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
+  type Listing,
 } from "../../../lib/etsy";
 
 export function getStaticPaths() {
@@ -31,8 +31,13 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const tag = LOCALE_META[lang].tag;
 
-const name = shortTitle(listing);
-const detail = titleDetail(listing);
+// Name, detail line and description in the page's language (scripts/translate-listings.ts), else Etsy's English.
+// A page still in English outside /en/ is a duplicate of the English page for search engines: noindex until translated.
+const text = listingText(listing, lang);
+const name = text.name;
+const detail = text.detail;
+const textLang = LOCALE_META[text.lang].tag;
+const untranslated = lang !== "en" && text.lang === "en";
 const main = mainCategory(listing);
 const usd = listing.price.currency === "USD";
 const now = salePrice(listing.price);
@@ -42,18 +47,17 @@ const own = reviews.filter((r) => r.listingId === listing.id).sort((a, b) => b.d
 const shown = [...own.filter((r) => r.text.trim().length >= 20)].slice(0, 6);
 const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-// The Etsy description, kept in English (lang="en"), cut into blocks at blank lines: a short line in capitals is a
-// heading, a block whose lines all start with a bullet or a number is a list, anything else a paragraph.
+// The description cut into blocks at blank lines: a short line in capitals is a heading, a block whose lines all start with a bullet or a number is a list, anything else a paragraph.
 type Block = { kind: "h" | "p"; text: string } | { kind: "ul" | "ol"; items: string[] };
-const blocks: Block[] = listing.description
+const blocks: Block[] = text.description
   .split(/\n\s*\n/)
   .map((b) => b.trim())
   .filter(Boolean)
   .map((b): Block => {
     const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
-    if (lines.length === 1 && lines[0].length <= 40 && /[A-Z]/.test(lines[0]) && lines[0] === lines[0].toUpperCase()) {
-      const h = lines[0].toLowerCase();
-      return { kind: "h", text: h.charAt(0).toUpperCase() + h.slice(1) };
+    if (lines.length === 1 && lines[0].length <= 40 && /\p{Lu}/u.test(lines[0]) && lines[0] === lines[0].toLocaleUpperCase(textLang)) {
+      const h = lines[0].toLocaleLowerCase(textLang);
+      return { kind: "h", text: h.charAt(0).toLocaleUpperCase(textLang) + h.slice(1) };
     }
     if (lines.every((l) => /^[•●▪\-–*]\s*/.test(l))) return { kind: "ul", items: lines.map((l) => l.replace(/^[•●▪\-–*]\s*/, "")) };
     if (lines.every((l) => /^\d+[.)]\s+/.test(l))) return { kind: "ol", items: lines.map((l) => l.replace(/^\d+[.)]\s+/, "")) };
@@ -66,7 +70,7 @@ const related = [
   ...popularListings.filter((l) => l.id !== listing.id),
 ].filter((l, i, all) => all.findIndex((x) => x.id === l.id) === i).slice(0, 4);
 
-const firstSentence = listing.description.split(/\n/)[0]?.trim() ?? "";
+const firstSentence = text.description.split(/\n/)[0]?.trim() ?? "";
 const description = firstSentence.length > 155 ? `${firstSentence.slice(0, 152).replace(/\s+\S*$/, "")}…` : firstSentence;
 // The reading for search engines. No aggregateRating or Review: the reviews are Etsy's, and Google's rules forbid
 // marking up ratings gathered on another site (they stay visible below). The offer is the price Etsy charges (SALE).
@@ -98,16 +102,17 @@ const srcsetOf = (full: string) => (["570xN", "794xN", "1140xN"] as const).map((
 const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 ---
 
-<Base lang={lang} title={name} description={description} path={`readings/${listing.id}`} image={mainImg ? etsySized(mainImg.full, "1140xN") : null}>
+<Base lang={lang} title={name} description={description} path={`readings/${listing.id}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? etsySized(mainImg.full, "1140xN") : null}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(productLd, crumbsLd)} />
   <link slot="head" rel="preconnect" href="https://i.etsystatic.com" />
+  {untranslated && <meta slot="head" name="robots" content="noindex" />}
 
   <section class="section product" style="padding-block-start: 1rem">
     <div class="container">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
         <a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span>
         <a href={localeUrl(lang, "readings")}>{t("readings.title")}</a><span aria-hidden="true">/</span>
-        <span lang="en" dir="auto">{name}</span>
+        <span lang={textLang} dir="auto">{name}</span>
       </nav>
 
       <div class="product-grid">
@@ -130,8 +135,8 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 
         <div class="product-info">
           {main && <p class="product-type">{t(`type.${main}` as UiKey)}</p>}
-          <h1 lang="en" dir="auto">{name}</h1>
-          {detail && <p class="product-detail" lang="en" dir="auto">{detail}</p>}
+          <h1 lang={textLang} dir="auto">{name}</h1>
+          {detail && <p class="product-detail" lang={textLang} dir="auto">{detail}</p>}
           {rating != null && (
             <p class="product-rating">
               <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={18} />
@@ -159,7 +164,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 
       <div class="product-about">
         <h2>{t("product.about")}</h2>
-        <div class="product-desc" lang="en" dir="auto">
+        <div class="product-desc" lang={textLang} dir="auto">
           {blocks.map((b) =>
             b.kind === "h" ? <h3>{b.text}</h3>
             : b.kind === "ul" ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>

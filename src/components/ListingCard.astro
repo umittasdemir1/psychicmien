@@ -1,5 +1,5 @@
 ---
-import { formatPrice, listingRating, salePrice, shortTitle, titleDetail, categoriesOf, type Listing } from "../lib/etsy";
+import { formatPrice, listingRating, listingText, salePrice, categoriesOf, type Listing } from "../lib/etsy";
 import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
@@ -20,7 +20,10 @@ const { listing, lang, level = "h3", eager = false } = Astro.props;
 const t = useT(lang);
 const img = listing.images[0];
 const Heading = level;
-const detail = titleDetail(listing);
+// The name and detail line in the page's language when translated (scripts/translate-listings.ts), else English.
+const text = listingText(listing, lang);
+const detail = text.detail;
+const textLang = LOCALE_META[text.lang].tag;
 const categories = categoriesOf(listing);
 // The price: during a sale (SALE), Etsy's price struck through, and the price to pay in the button beside it. Each amount has its own
 // element, which the menu's currency choice converts in the browser.
@@ -30,8 +33,8 @@ const tag = LOCALE_META[lang].tag;
 // The rating on the picture's top corner: the number with one decimal (5.0, 4.8) and a filled yellow star.
 const rating = listingRating(listing);
 const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-// Text the header search matches: the English title plus the category names in the page's language.
-const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as UiKey))].join(" ").toLowerCase();
+// Text the header search matches: the English title, the translated name, and the category names in the page's language.
+const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categories.map((c) => t(`filter.${c}` as UiKey))].join(" ").toLowerCase();
 ---
 
 <article class="listing-card" data-categories={categories.join(" ")} data-search={searchText}>
@@ -46,8 +49,8 @@ const searchText = [listing.title, ...categories.map((c) => t(`filter.${c}` as U
       )}
     </div>
     <div class="listing-body">
-      <Heading lang="en" dir="auto">{shortTitle(listing)}</Heading>
-      {detail && <p class="listing-detail" lang="en" dir="auto">{detail}</p>}
+      <Heading lang={textLang} dir="auto">{text.name}</Heading>
+      {detail && <p class="listing-detail" lang={textLang} dir="auto">{detail}</p>}
       <div class="listing-foot">
         <span class="price">
           {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}

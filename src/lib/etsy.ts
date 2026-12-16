@@ -5,6 +5,8 @@
 import listingsFile from "../data/etsy/listings.json";
 import shopFile from "../data/etsy/shop.json";
 import reviewsFile from "../data/etsy/reviews.json";
+import translationsFile from "../data/etsy/translations.json";
+import type { Locale } from "../i18n/locales";
 import { SALE, SITE } from "../config/site";
 
 export interface ListingImage {
@@ -100,6 +102,23 @@ export function titleDetail(listing: Listing): string | null {
   const parts = listing.title.split(/\s+[-|–]\s+/);
   const rest = parts.slice(1).join(" · ").replace(/^same hour\s*/i, "").trim();
   return rest || null;
+}
+
+/** A reading's texts as a page in `lang` shows them, and the language they are really in. */
+export interface ListingText {
+  name: string;
+  detail: string | null;
+  description: string;
+  /** "en" when no translation exists yet for `lang` (the page then shows the English text). */
+  lang: Locale;
+}
+
+const translations = (translationsFile as { listings: Record<string, { texts: Partial<Record<Locale, Omit<ListingText, "lang">>> }> }).listings;
+
+/** The reading's name, detail line and description in `lang` (scripts/translate-listings.ts), else in English. */
+export function listingText(listing: Listing, lang: Locale): ListingText {
+  const tr = lang === "en" ? undefined : translations[String(listing.id)]?.texts[lang];
+  return tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" };
 }
 
 export const CATEGORIES = ["love", "career", "tarot", "psychic", "yesno", "coffee"] as const;

@@ -3,6 +3,14 @@ import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
 import { readFileSync } from "node:fs";
 
+// Reading pages that have a translation, as "lang:id" (scripts/translate-listings.ts).
+const translated = (() => {
+  try {
+    const file = JSON.parse(readFileSync(new URL("./src/data/etsy/translations.json", import.meta.url), "utf8")) as { listings?: Record<string, { texts?: Record<string, unknown> }> };
+    return new Set(Object.entries(file.listings ?? {}).flatMap(([id, e]) => Object.keys(e.texts ?? {}).map((l) => `${l}:${id}`)));
+  } catch { return new Set<string>(); }
+})();
+
 // The day the current horoscopes were written (sitemap lastmod of the sign pages).
 const horoscopeDay = (() => {
   try { return JSON.parse(readFileSync(new URL("./src/data/horoscopes/daily.json", import.meta.url), "utf8")).generatedAt ?? undefined; }
@@ -72,7 +80,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       // The root URL only picks a language in the browser (noindex), so it stays out of the sitemap.
-      filter: (page) => new URL(page).pathname !== "/",
+      // So do reading pages not yet translated into their language (noindex, see src/pages/[lang]/readings/[id].astro).
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        const m = path.match(/^\/([a-z]{2})\/readings\/(\d+)\/?$/);
+        return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`));
+      },
       // The horoscope pages change every day: tell crawlers when. Other pages get no lastmod rather than a made-up one.
       serialize(item) {
         if (/\/horoscope\/[a-z]+\/?$/.test(new URL(item.url).pathname) && horoscopeDay) item.lastmod = horoscopeDay;
