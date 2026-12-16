@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-15. Full research report (competitors, revenue, design direction):
+Last updated: 2026-12-16. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## Decisions
@@ -15,6 +15,9 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 | Etsy data | GitHub Actions every 6 h, public API-key-only endpoints. Never the panel's OAuth token. |
 | Horoscopes | Fully AI (OpenAI), daily, English then translated. No manual approval. |
 | Revenue | Etsy readings via Share & Save (not the Etsy affiliate program), live-psychic affiliates (Kasamba, Keen, Psychic Source) later, email list later. |
+| Copy rules | No "same day" / "same hour" anywhere in our own copy: orders placed in working hours (12:00–22:00 Türkiye time) are delivered within 1 hour, others at the start of the next working day (FAQ says this; Etsy descriptions already do). The hero invites, it does not sell: keywords go in `<title>`/meta (`seo.*` in ui.ts), not the H1. Lead with the real difference: Mien, a real person, writes every reading. Look at competitors' real copy before proposing headlines. |
+| Home hero (2026-12-16) | H1 "What is your heart asking?" / "Kalbin sana ne soruyor?" (chosen from three options after a competitor check: Keen, Purple Garden, Psychic Source, Biddy Tarot, Trusted Tarot, Kasamba). Lead: "Tell Mien your question. Your cards are read by a real person, not an app, and your reading comes to you in writing, yours to keep." |
+| Reading translations | Etsy name, detail and description translated into es/tr/ar/ru by the sync job (`scripts/translate-listings.ts`, cached by text hash + `PROMPT_VERSION`). Voice as the rest of the site: Turkish "sen", Spanish "tú", Russian "вы". Raising `PROMPT_VERSION` re-translates everything on the next sync. |
 
 ## State
 
@@ -52,4 +55,18 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
    IndexNow. Also done 2026-12-16: Google Search Console (Domain property, verified via Cloudflare, sitemap
    submitted, included in generative AI features), Bing Webmaster Tools (imported from GSC, sitemap submitted),
    Cloudflare AI Crawl Control checked (no crawler blocked, training bots allowed on purpose), Cloudflare Web
-   Analytics (automatic setup, beacon injected at the edge). Open: About/legal pages, card meanings, coffee guide.
+   Analytics (automatic setup, beacon injected at the edge).
+6. Next, in this order (agreed 2026-12-16):
+   1. Tarot card meaning pages for our 22 cards × 5 languages (picture, upright/reversed, love, work, yes/no; links to
+      the free draw and a matching Etsy reading). Before publishing, review the symbols noted earlier (Hermit's lantern
+      star, crescent-and-star card back).
+   2. Horoscope sign pages: a stable section under the daily text (traits, element, ruling planet, compatibility).
+   3. Turkish coffee reading guide + symbol dictionary (tr, ar, ru first).
+   4. About / Meet Mien: to be designed together with the user (not started on purpose).
+   5. Contact, Privacy, Terms, affiliate disclosure, "for entertainment" footer note (drafts by Claude, user approves;
+      needs a contact email).
+   6. Social profiles (Pinterest first) → `SITE.profiles` in `src/config/site.ts` (schema.org sameAs).
+   7. Lighter pages: move the per-listing search/saved data (`savedData` in Base.astro) into one shared static file.
+   8. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
+   Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
+   invitation like the home H1.
