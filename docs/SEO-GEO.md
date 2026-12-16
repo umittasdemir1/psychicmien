@@ -153,13 +153,13 @@ caching. Remaining:
 - [x] P0.3 Reading texts translated in the sync job (`scripts/translate-listings.ts`); untranslated pages noindex, no hreflang, not in sitemap
 - [x] P0.4 Titles and descriptions per language (`seo.*` in ui.ts). Open: visible H1s (home "Clarity for every chapter", "Readings") still say nothing searchable; your call
 - [x] P0.5 Default og:image (1200×630) on all pages
-- [ ] P0.6 Cloudflare AI crawler settings; Search Console Domain property + sitemap + generative AI inclusion
-- [x] P1 IndexNow step in `deploy.yml` (`scripts/indexnow.mjs`, key file in public/). Open: Bing Webmaster Tools sign-up
+- [x] P0.6 Cloudflare AI crawler settings (nothing blocked); Search Console Domain property + sitemap + generative AI inclusion
+- [x] P1 IndexNow step in `deploy.yml` (`scripts/indexnow.mjs`, key file in public/). Bing Webmaster Tools set up, sitemap submitted
 - [x] P1 Organization/WebSite/BreadcrumbList/Article JSON-LD (`src/lib/seo.ts`); Person waits for the About page
 - [ ] P1 About, Contact, Privacy, Terms, disclosure pages; footer disclaimer
 - [ ] P1 Tarot card meanings (78 × 5), coffee reading guide, sign evergreen sections
 - [ ] P1 Pinterest + social profiles, `sameAs`
-- [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect). Open:  shared saved.json, Web Analytics, CWV check
+- [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic). Open: shared saved.json, CWV check
 
 ## Sources
 

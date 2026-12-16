@@ -49,4 +49,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 4. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.
 5. SEO / GEO: `docs/SEO-GEO.md`. Done 2026-12-16: structured data (`src/lib/seo.ts`, no Etsy ratings marked up),
    sitemap without the root page, share image, reading texts translated by the sync job, per-language titles,
-   IndexNow. Open: Search Console + Bing sign-up, Cloudflare AI crawler settings, About/legal pages, card meanings.
+   IndexNow. Also done 2026-12-16: Google Search Console (Domain property, verified via Cloudflare, sitemap
+   submitted, included in generative AI features), Bing Webmaster Tools (imported from GSC, sitemap submitted),
+   Cloudflare AI Crawl Control checked (no crawler blocked, training bots allowed on purpose), Cloudflare Web
+   Analytics (automatic setup, beacon injected at the edge). Open: About/legal pages, card meanings, coffee guide.
