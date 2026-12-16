@@ -8,7 +8,11 @@
  * the text has not changed, otherwise it has none and its pages show the English text (and are not indexed in that
  * language, see src/pages/[lang]/readings/[id].astro). The job fails only if OPENAI_* is missing.
  *
- * Env: OPENAI_API_KEY, OPENAI_MODEL (required), optional OPENAI_EFFORT. Optional --force to translate everything.
+ * Four readings are translated at a time, and the file is saved after each one, so a run cut short keeps its work.
+ * A run stops starting new readings after TRANSLATE_BUDGET_SECONDS (default 600); the next sync carries on.
+ *
+ * Env: OPENAI_API_KEY, OPENAI_MODEL (required), optional OPENAI_EFFORT, TRANSLATE_BUDGET_SECONDS.
+ * Optional --force to translate everything.
  */
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
@@ -104,34 +108,45 @@ async function translate(l: Listing): Promise<Partial<Record<Locale, ListingText
 }
 
 async function main() {
+  if (!process.env.OPENAI_API_KEY?.trim() || !process.env.OPENAI_MODEL?.trim()) throw new Error("OPENAI_API_KEY and OPENAI_MODEL must be set");
   const force = process.argv.includes("--force");
+  const deadline = Date.now() + Number(process.env.TRANSLATE_BUDGET_SECONDS || 600) * 1000;
   const { listings } = JSON.parse(await readFile(LISTINGS, "utf8")) as { listings: Listing[] };
   const old: File = await readFile(OUT, "utf8").then((s) => JSON.parse(s) as File).catch(() => ({ listings: {} }));
 
+  // Start from what is still valid: readings still in the shop whose English text is unchanged.
   const next: File = { listings: {} };
-  let asked = 0, failed = 0;
+  const todo: { l: Listing; hash: string; keep: Partial<Record<Locale, ListingText>> }[] = [];
   for (const l of listings.filter((x) => x.id)) {
     const hash = hashOf(l);
     const prev = old.listings[String(l.id)];
     const same = prev?.hash === hash && !force;
-    const missing = TARGETS.filter((t) => !same || !prev?.texts[t]);
-    if (!missing.length) {
-      next.listings[String(l.id)] = prev!;
-      continue;
-    }
-    asked++;
-    try {
-      const texts = await translate(l);
-      next.listings[String(l.id)] = { hash, texts: { ...(same ? prev!.texts : {}), ...texts } };
-    } catch (e) {
-      failed++;
-      console.error(`${l.id}: ${e instanceof Error ? e.message : e}`);
-      if (same) next.listings[String(l.id)] = prev!;
-    }
+    if (same) next.listings[String(l.id)] = prev!;
+    if (!same || TARGETS.some((t) => !prev?.texts[t])) todo.push({ l, hash, keep: same ? prev!.texts : {} });
   }
 
-  await writeFile(OUT, JSON.stringify(next, null, 1) + "\n");
-  console.log(`Translations: ${listings.length} readings, ${asked} translated now, ${failed} failed`);
+  let saving = Promise.resolve();
+  const save = () => (saving = saving.then(() => writeFile(OUT, JSON.stringify(next, null, 1) + "\n")));
+  await save();
+
+  let done = 0, failed = 0, skipped = 0;
+  const worker = async () => {
+    for (let job = todo.shift(); job; job = todo.shift()) {
+      if (Date.now() > deadline) { skipped++; continue; }
+      try {
+        const texts = await translate(job.l);
+        next.listings[String(job.l.id)] = { hash: job.hash, texts: { ...job.keep, ...texts } };
+        done++;
+        await save();
+      } catch (e) {
+        failed++;
+        console.error(`${job.l.id}: ${e instanceof Error ? e.message : e}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  await saving;
+  console.log(`Translations: ${listings.length} readings, ${done} translated now, ${failed} failed, ${skipped} left for the next run`);
 }
 
 main().catch((e: unknown) => {

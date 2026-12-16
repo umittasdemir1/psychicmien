@@ -15,7 +15,7 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -32,10 +32,12 @@ jobs:
       # translations and never stops the Etsy sync (pages without one show English and are not indexed in that language).
       - run: npm run translate:listings
         continue-on-error: true
+        timeout-minutes: 14
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
+          TRANSLATE_BUDGET_SECONDS: "540"
       # Exchange rates for the menu's currency choice; a failure keeps yesterday's rates and never stops the Etsy sync.
       - run: npm run sync:fx
         continue-on-error: true
