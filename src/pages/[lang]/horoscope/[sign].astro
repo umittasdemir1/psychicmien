@@ -48,7 +48,7 @@ const articleLd = text && daily.date ? {
 } : null;
 ---
 
-<Base lang={lang} title={`${name} · ${t("horoscope.today")}`} description={description} path={`horoscope/${sign}`}>
+<Base lang={lang} title={t("seo.sign.title", { sign: name })} description={description} path={`horoscope/${sign}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
   <section class="page-hero">
     <div class="container">

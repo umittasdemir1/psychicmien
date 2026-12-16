@@ -149,6 +149,16 @@ const en = {
   "footer.explore": "Explore",
   "footer.languages": "Languages",
   "notFound.text": "The page you are looking for may have moved, or never existed.",
+  // Search results only (<title> and meta description), written per language with the words people search for.
+  "seo.home.title": "Psychic & Tarot Readings Online, Same Day",
+  "seo.home.description": "Same-day written psychic, tarot and love readings from PsychicMien, an experienced reader on Etsy. Plus a free tarot draw and daily horoscopes.",
+  "seo.readings.title": "Psychic, Tarot & Love Readings",
+  "seo.readings.description": "Choose a personal written reading: love, career, tarot, yes or no, psychic or Turkish coffee. Ordered securely on Etsy, delivered the same day.",
+  "seo.horoscope.title": "Daily Horoscope for All 12 Zodiac Signs",
+  "seo.horoscope.description": "Today's horoscope for every zodiac sign: love, work and inner life, written fresh every day.",
+  "seo.sign.title": "{sign} Horoscope for Today",
+  "seo.tarot.title": "Free Tarot Reading: Past, Present, Future",
+  "seo.tarot.description": "Draw three cards from our own illustrated tarot deck and see what they say about your past, present and future. Free, no sign-up.",
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -299,6 +309,15 @@ const es: Strings = {
   "footer.explore": "Explorar",
   "footer.languages": "Idiomas",
   "notFound.text": "Puede que la página se haya movido o que nunca haya existido.",
+  "seo.home.title": "Lectura de tarot y videncia online, el mismo día",
+  "seo.home.description": "Lecturas personales por escrito de tarot, amor y videncia de PsychicMien, vidente con experiencia en Etsy, entregadas el mismo día. Tarot gratis y horóscopo diario.",
+  "seo.readings.title": "Lecturas de tarot, amor y videncia",
+  "seo.readings.description": "Elige tu lectura por escrito: amor, trabajo, tarot, sí o no, videncia o lectura del café. Pedido seguro en Etsy y entrega el mismo día.",
+  "seo.horoscope.title": "Horóscopo de hoy para los 12 signos",
+  "seo.horoscope.description": "El horóscopo diario de cada signo del zodiaco: amor, trabajo y vida interior, nuevo cada día.",
+  "seo.sign.title": "Horóscopo de {sign} para hoy",
+  "seo.tarot.title": "Tarot gratis: pasado, presente y futuro",
+  "seo.tarot.description": "Saca tres cartas de nuestra propia baraja de tarot ilustrada y descubre qué dicen de tu pasado, presente y futuro. Gratis y sin registro.",
 };
 
 const tr: Strings = {
@@ -446,6 +465,15 @@ const tr: Strings = {
   "footer.explore": "Keşfet",
   "footer.languages": "Diller",
   "notFound.text": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.",
+  "seo.home.title": "Online Tarot Falı ve Medyum Yorumu, Aynı Gün",
+  "seo.home.description": "Etsy'de deneyimli medyum PsychicMien'den aynı gün teslim edilen kişisel, yazılı tarot, aşk ve medyum yorumları. Ücretsiz tarot falı ve günlük burç yorumları.",
+  "seo.readings.title": "Tarot, Aşk ve Kahve Falı Yorumları",
+  "seo.readings.description": "Yazılı falını seç: aşk, kariyer, tarot, evet-hayır, medyum ya da kahve falı. Siparişini Etsy'de güvenle ver, yorumun aynı gün gelsin.",
+  "seo.horoscope.title": "Günlük Burç Yorumları: 12 Burç",
+  "seo.horoscope.description": "Her burç için bugünün yorumu: aşk, iş ve iç dünya. Her gün yeniden yazılır.",
+  "seo.sign.title": "{sign} Burcu Günlük Yorum",
+  "seo.tarot.title": "Ücretsiz Tarot Falı: Geçmiş, Şimdi, Gelecek",
+  "seo.tarot.description": "Kendi tarot destemizden üç kart seç; geçmişin, şimdin ve geleceğin hakkında ne söylediklerini oku. Ücretsiz, üyelik gerekmez.",
 };
 
 const ar: Strings = {
@@ -593,6 +621,15 @@ const ar: Strings = {
   "footer.explore": "استكشف",
   "footer.languages": "اللغات",
   "notFound.text": "ربما نُقلت الصفحة أو لم تكن موجودة أصلًا.",
+  "seo.home.title": "قراءة التاروت والروحانيات أونلاين في نفس اليوم",
+  "seo.home.description": "قراءات شخصية مكتوبة في التاروت والحب والروحانيات من متجر PsychicMien ذي الخبرة الطويلة على Etsy، تصلك في نفس اليوم. مع سحب تاروت مجاني وأبراج يومية.",
+  "seo.readings.title": "قراءات التاروت والحب والروحانيات",
+  "seo.readings.description": "اختر قراءتك المكتوبة: الحب، العمل، التاروت، نعم أو لا، الروحانيات أو قراءة الفنجان. اطلب بأمان عبر Etsy واستلمها في نفس اليوم.",
+  "seo.horoscope.title": "برجك اليوم: توقعات الأبراج الـ12",
+  "seo.horoscope.description": "توقعات اليوم لكل برج: الحب والعمل والحياة الداخلية، تُكتب من جديد كل يوم.",
+  "seo.sign.title": "برج {sign} اليوم",
+  "seo.tarot.title": "قراءة تاروت مجانية: الماضي والحاضر والمستقبل",
+  "seo.tarot.description": "اسحب ثلاث بطاقات من مجموعة التاروت الخاصة بنا واكتشف ما تقوله عن ماضيك وحاضرك ومستقبلك. مجانًا ودون تسجيل.",
 };
 
 const ru: Strings = {
@@ -740,6 +777,15 @@ const ru: Strings = {
   "footer.explore": "Разделы",
   "footer.languages": "Языки",
   "notFound.text": "Возможно, страница переехала или никогда не существовала.",
+  "seo.home.title": "Гадание на таро и экстрасенс онлайн в тот же день",
+  "seo.home.description": "Личные письменные расклады таро, на любовь и экстрасенсорные чтения от PsychicMien, опытного таролога на Etsy, в тот же день. Бесплатный расклад таро и гороскоп на каждый день.",
+  "seo.readings.title": "Расклады таро, на любовь и на кофейной гуще",
+  "seo.readings.description": "Выберите письменный расклад: любовь, работа, таро, да или нет, экстрасенс или гадание на кофейной гуще. Заказ безопасно на Etsy, ответ в тот же день.",
+  "seo.horoscope.title": "Гороскоп на сегодня для всех 12 знаков",
+  "seo.horoscope.description": "Ежедневный гороскоп для каждого знака зодиака: любовь, работа и внутренний мир, новый каждый день.",
+  "seo.sign.title": "Гороскоп на сегодня: {sign}",
+  "seo.tarot.title": "Бесплатный расклад таро: прошлое, настоящее, будущее",
+  "seo.tarot.description": "Вытяните три карты из нашей собственной колоды таро и узнайте, что они говорят о вашем прошлом, настоящем и будущем. Бесплатно, без регистрации.",
 };
 
 const STRINGS: Record<Locale, Strings> = { en, es, tr, ar, ru };
