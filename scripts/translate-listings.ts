@@ -37,11 +37,15 @@ const splitTitle = (title: string) => {
   return { name, detail };
 };
 
-const hashOf = (l: Listing) => createHash("sha256").update(`${l.title}\n${l.description}`).digest("hex").slice(0, 16);
+// Part of each hash: raise it when the prompt changes, and the next run translates every reading again.
+const PROMPT_VERSION = 2;
+const hashOf = (l: Listing) => createHash("sha256").update(`v${PROMPT_VERSION}\n${l.title}\n${l.description}`).digest("hex").slice(0, 16);
 
 const SYSTEM = `You translate product texts of a psychic and tarot reading shop into ${TARGETS.map((l) => LANGUAGE_NAMES[l]).join(", ")}.
 Write as a native copywriter for each language: natural, warm, clear; use the words people in that language really search for
 (for example Turkish "tarot falı", "aşk falı", "kahve falı"; Spanish "lectura de tarot"; Russian "гадание на таро").
+Address the reader the way the rest of the site does: Turkish "sen" (never "siz"), Spanish "tú", Russian "вы",
+Arabic second person singular; the shop speaks in the first person ("I") as in the English text.
 Keep the meaning exact: never add promises, prices, delivery times or claims that are not in the English text.
 Keep the description's layout: the same blank lines between blocks, one item per line in lists with the same bullet or
 number at the start, short headings on their own line. Keep names (PsychicMien, Mien, Etsy) and emoji as they are.
