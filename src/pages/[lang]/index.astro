@@ -1,4 +1,5 @@
 ---
+import FreeTarot from "../../components/FreeTarot.astro";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Minus from "@lucide/astro/icons/minus";
@@ -58,23 +59,14 @@ const faqLd = {
       <div class="hero-copy">
         <h1>{t("home.title")}</h1>
         <p class="lead">{t("home.subtitle")}</p>
-        <ul class="stats">
-          {rating && (
-            <li>
-              <strong>{rating}/5</strong>
-              <span>{t("stat.rating")}</span>
-            </li>
-          )}
-          {readingsShort && (
-            <li>
-              <strong>{readingsShort}</strong>
-              <span>{t("stat.readings")}</span>
-            </li>
-          )}
-        </ul>
         <div class="hero-actions">
-          <a class="hero-link" href={localeUrl(lang, "free-tarot")}>{t("cta.getReading")}</a>
-          <a class="hero-link" href={localeUrl(lang, "horoscope")}>{t("cta.readHoroscope")}</a>
+          <div class="stats stats-pill free-pill">
+            <strong>{t("badge.free")}</strong>
+            <div class="free-links">
+              <a class="hero-link" href="#tarot">{t("free.tarot")}</a>
+              <a class="hero-link" href={localeUrl(lang, "horoscope")}>{t("free.horoscope")}</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -164,11 +156,36 @@ const faqLd = {
     </script>
   </section>
 
+  <!-- The free tarot reading, between the hero and the readings: the hero's "Tarot reading" link scrolls down to it. -->
+  <section class="home-tarot" id="tarot" aria-labelledby="tarot-title">
+    <div class="container">
+      <div class="section-head center">
+        <h2 id="tarot-title">{t("tarot.title")}</h2>
+        <p class="lead">{t("tarot.subtitle")}</p>
+      </div>
+    </div>
+    <FreeTarot lang={lang} level={3} />
+  </section>
+
   <section class="section" style="padding-block-start: 0">
     <div class="container">
       <div class="section-head center">
         <h2>{t("home.featured")}</h2>
         <p class="lead">{t("home.featuredText")}</p>
+            <ul class="stats stats-pill">
+              {rating && (
+                <li>
+                  <strong>{rating}/5</strong>
+                  <span>{t("stat.rating")}</span>
+                </li>
+              )}
+              {readingsShort && (
+                <li>
+                  <strong>{readingsShort}</strong>
+                  <span>{t("stat.readings")}</span>
+                </li>
+              )}
+            </ul>
       </div>
     </div>
     <!-- Edge to edge, as the reviews below and with cards as wide as theirs: a row that scrolls sideways, six at a time,

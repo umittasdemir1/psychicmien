@@ -2166,9 +2166,11 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   line-height: 1;
 }
 
-/* The hero's numbers on a paper pill like the hero cards: sand at the start fading softly into their red at the end,
+/* The numbers (under the home page's readings heading) on a paper pill like the hero cards: sand at the start fading softly into their red at the end,
    the same grain over both; the first number dark on the sand, the last white on the red. */
-.hero .stats {
+.stats-pill {
+  --paper: #fefaf4;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --stats-gap: 2.75rem;
   gap: 1rem var(--stats-gap);
   inline-size: max-content;
@@ -2184,7 +2186,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   animation: stats-flow 9s ease-in-out infinite;
 }
 
-[dir="rtl"] .hero .stats {
+[dir="rtl"] .stats-pill {
   background: var(--grain), linear-gradient(to left, var(--paper) calc(var(--mix) - 35%), #c23a2c calc(var(--mix) + 35%));
   background-size: 180px 180px, auto;
 }
@@ -2202,11 +2204,11 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 }
 
 /* A thin line between the two numbers, in the middle of the gap. */
-.hero .stats li + li {
+.stats-pill li + li {
   position: relative;
 }
 
-.hero .stats li + li::before {
+.stats-pill li + li::before {
   content: "";
   position: absolute;
   inset-block: 12%;
@@ -2215,25 +2217,72 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   background: rgb(255 255 255 / 70%);
 }
 
-.hero .stats strong {
+.stats-pill strong {
   font-size: clamp(1.35rem, 2.1vw, 1.7rem);
 }
 
-.hero .stats span {
+.stats-pill span {
   font-size: 0.8rem;
   line-height: 1.2;
 }
 
-.hero .stats li {
+.stats-pill li {
   gap: 0.15rem;
 }
 
-.hero .stats li:first-child :is(strong, span) {
+.stats-pill li:first-child :is(strong, span) {
   color: #3a1d14;
 }
 
-.hero .stats li:last-child:not(:first-child) :is(strong, span) {
+.stats-pill li:last-child:not(:first-child) :is(strong, span) {
   color: #ffffff;
+}
+
+/* "Free": the numbers pill again, the word (white) at the top and the links to the free reading and the horoscope
+   under it, a thin line between them, as between the pill's two numbers. */
+.hero .free-pill {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.hero .free-pill strong {
+  color: #ffffff;
+}
+
+/* Two equal halves, so the line between the links (and the word above) sits in the pill's middle. */
+.free-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--stats-gap);
+}
+
+.free-links a:first-child {
+  justify-self: end;
+}
+
+.free-links a:last-child {
+  justify-self: start;
+}
+
+.free-links a + a {
+  position: relative;
+}
+
+.free-links a + a::before {
+  content: "";
+  position: absolute;
+  inset-block: 12%;
+  inset-inline-start: calc(-0.5 * var(--stats-gap));
+  inline-size: 1px;
+  background: rgb(255 255 255 / 70%);
+}
+
+/* Both links plain black, no underline (#111111, not --text: the pill keeps its colours in the dark theme too). */
+.free-links a {
+  color: #111111;
+  text-decoration: none;
 }
 
 /* ---------- Hero cards (as keen.com's) ----------
@@ -2482,18 +2531,18 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
     font-size: 0.95rem;
   }
 
-  .hero .stats {
+  .stats-pill {
     --stats-gap: 2.5rem;
     gap: 0.75rem var(--stats-gap);
     margin-block-start: 0.3rem;
     padding: 0.4rem 1.9rem 0.45rem;
   }
 
-  .hero .stats strong {
+  .stats-pill strong {
     font-size: 1.25rem;
   }
 
-  .hero .stats span {
+  .stats-pill span {
     font-size: 0.75rem;
   }
 
@@ -3655,6 +3704,13 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
    or its icon on a red circle, its number and name. The deck is dealt left to right on a shallow arc (positions --x,
    --y, --r set by the page's script), picks fly to the three slots and turn over. Card text scales with the card
    (cqi). */
+/* The reading on the home page, under the hero, brought into view by the hero's "Tarot reading" link (its top padding
+   keeps the heading clear of the sticky announcement bar). */
+.home-tarot {
+  padding-block-start: var(--section);
+  scroll-margin-block-start: 0;
+}
+
 .tarot-table {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --paper: #fefaf4;
@@ -3694,6 +3750,13 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 }
 
 .gathered .tc {
+  transition: none;
+}
+
+/* In the pile only the top card casts a shadow (22 stacked shadows made a dark, banded blot under it); each card's
+   shadow comes back as it leaves the pile (--deal-delay: its turn in the deal, set by the page). */
+.gathered .tc:not(:last-child) .tc-face {
+  box-shadow: none;
   transition: none;
 }
 
@@ -3738,6 +3801,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   box-shadow: 0 1px 3px rgb(40 20 12 / 14%), 0 10px 22px -10px rgb(40 20 12 / 40%);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transition: box-shadow 0.4s var(--deal-delay, 0ms);
 }
 
 /* The back: our card back picture (src/assets/tarot/back.png, set as --tc-back by the page). */
@@ -3837,6 +3901,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* The three places for the picks, each with its label; the card's meaning comes under it. */
 .tarot-slots {
+  scroll-margin-block-start: 3.5rem; /* scrolled to after the third pick: clear of the sticky announcement bar */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2.5rem);
@@ -3874,6 +3939,13 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   display: grid;
   gap: 0.35rem;
   max-inline-size: 22rem;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+/* Laid out but not shown: the meanings and what comes after the reading keep their room before they appear. */
+.tarot-table .veiled {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .slot-meaning {
@@ -3885,17 +3957,18 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 .tarot-after {
   display: grid;
   justify-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   margin-block-start: clamp(2.5rem, 6vw, 4rem);
   text-align: center;
+  transition: opacity 0.4s, visibility 0.4s;
 }
 
 .tarot-cta {
   display: grid;
   justify-items: center;
-  gap: 0.9rem;
-  inline-size: min(100%, 44rem);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  gap: 0.75rem;
+  inline-size: min(100%, 40rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
   border-radius: 1.5rem;
   background: var(--grain), linear-gradient(160deg, var(--paper) 35%, #f1d9cf 100%);
   background-size: 180px 180px, auto;
@@ -3907,24 +3980,25 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   max-inline-size: 34rem;
 }
 
-/* Phones: each slot a row, the card at the start and its text beside it. */
+/* Phones: the three side by side as on wide screens, closer together, the label and meaning in smaller type. */
 @media (max-width: 640px) {
   .tarot-slots {
-    grid-template-columns: 1fr;
+    gap: 0.6rem;
   }
 
   .tarot-slot {
-    grid-template-columns: 8rem minmax(0, 1fr);
-    grid-template-areas: "card label" "card text";
-    justify-items: start;
-    align-items: start;
-    column-gap: 1rem;
-    text-align: start;
+    gap: 0.5rem;
   }
 
-  .slot-label { grid-area: label; }
-  .slot-card { grid-area: card; inline-size: 100%; }
-  .slot-text { grid-area: text; }
+  .slot-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .slot-meaning {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
 }
 
 /* ---------- FAQ ---------- */
