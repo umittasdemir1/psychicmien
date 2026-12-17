@@ -1,7 +1,7 @@
 ---
 // The free three-card tarot reading. The 22 Major Arcana are shuffled (Fisher–Yates) and dealt face down from left
 // to right in a gentle arc (two rows on phones); three picks fly to Past, Present and Future and turn over one after
-// the other, each with its keywords and meaning; then a link on to the shop's tarot readings. Cards and texts:
+// the other, name and keywords on the card and the meaning beside it; then a link on to the shop's tarot readings. Cards and texts:
 // src/data/tarot.ts; pictures and the card back: src/assets/tarot/.
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
@@ -43,8 +43,9 @@ const ICONS: Record<TarotIcon, typeof Sun> = {
 };
 const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
   "XVII", "XVIII", "XIX", "XX", "XXI"];
-// What the script needs to write under a turned card, in this language.
-const texts = Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], keys: c.keys[lang].join(" · "), meaning: c.meaning[lang] }]));
+// What the script writes beside a turned card, in this language: the meaning, and the name for screen readers (the
+// card's face shows the name and keywords but is hidden from them).
+const texts = Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], meaning: c.meaning[lang] }]));
 const positions = [
   { id: "past", label: t("tarot.past") },
   { id: "present", label: t("tarot.present") },
@@ -80,7 +81,10 @@ const positions = [
                     <span class="tc-emblem"><Icon size={40} stroke-width={1.25} /></span>
                   )}
                   <span class="tc-num">{ROMAN[c.n]}</span>
-                  <span class="tc-name">{c.name[lang]}</span>
+                  <span class="tc-caption">
+                    <span class="tc-name">{c.name[lang]}</span>
+                    <span class="tc-keys">{c.keys[lang].map((k, i) => <>{i > 0 && " "}<span>{i < 2 ? `${k} ·` : k}</span></>)}</span>
+                  </span>
                 </span>
               </span>
             </button>
@@ -96,8 +100,7 @@ const positions = [
             <p class="slot-label">{p.label}</p>
             <div class="slot-card"></div>
             <div class="slot-text" hidden>
-              <h2 class="slot-name"></h2>
-              <p class="slot-keys"></p>
+              <h2 class="slot-name sr-only"></h2>
               <p class="slot-meaning"></p>
             </div>
           </div>
@@ -169,6 +172,15 @@ const positions = [
         busy = false;
       };
 
+      // A picked card's name and keywords take one or two lines each; give every caption the height of the tallest, so
+      // the three names start at the same height.
+      const evenCaptions = () => {
+        const caps = picked.map((c) => c.querySelector(".tc-caption"));
+        caps.forEach((k) => { k.style.minBlockSize = ""; });
+        const most = Math.max(0, ...caps.map((k) => k.offsetHeight));
+        caps.forEach((k) => { k.style.minBlockSize = `${most}px`; });
+      };
+
       // Move a card into a slot, animating from where it was (FLIP).
       const fly = (card, slot) => {
         const from = card.getBoundingClientRect();
@@ -189,7 +201,6 @@ const positions = [
           card.classList.add("open");
           const t = texts[card.dataset.n], box = slots[i].querySelector(".slot-text");
           box.querySelector(".slot-name").textContent = t.name;
-          box.querySelector(".slot-keys").textContent = t.keys;
           box.querySelector(".slot-meaning").textContent = t.meaning;
           await wait(500);
           box.hidden = false;
@@ -203,7 +214,9 @@ const positions = [
         if (!card || busy || picked.length >= 3 || card.parentElement !== spread) return;
         busy = true;
         picked.push(card);
-        await fly(card, slots[picked.length - 1]);
+        const flying = fly(card, slots[picked.length - 1]);
+        evenCaptions();
+        await flying;
         if (picked.length < 3) {
           say(table.dataset.step.replace("{n}", String(picked.length + 1)));
           busy = false;
@@ -218,7 +231,7 @@ const positions = [
         if (busy) return;
         after.hidden = true;
         slots.forEach((s) => { s.querySelector(".slot-text").hidden = true; });
-        picked.forEach((c) => { c.classList.remove("open", "in-slot"); spread.append(c); });
+        picked.forEach((c) => { c.classList.remove("open", "in-slot"); c.querySelector(".tc-caption").style.minBlockSize = ""; spread.append(c); });
         picked = [];
         spread.classList.remove("spent");
         say(table.dataset.step.replace("{n}", "1"));
@@ -227,7 +240,7 @@ const positions = [
       });
 
       let lastW = 0;
-      addEventListener("resize", () => { if (spread.clientWidth !== lastW) { lastW = spread.clientWidth; layout(); } });
+      addEventListener("resize", () => { if (spread.clientWidth !== lastW) { lastW = spread.clientWidth; layout(); evenCaptions(); } });
       lastW = spread.clientWidth;
       deal();
     })();
