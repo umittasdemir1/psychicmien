@@ -412,6 +412,13 @@ b {
 
 /* ---------- Announcement bar ---------- */
 
+/* The page's content is one layer under the announcement bar (z-index 50) and the header (40): no card, whatever
+   z-index it is given (the tarot deck's run past 100, the hero cards' grow on every mouse-over), can come up over them
+   while the page scrolls. Dialogs open in the top layer and are not held by this. */
+main {
+  isolation: isolate;
+}
+
 /* The announcement bar stays at the top while scrolling; the header scrolls away under it. */
 .announcement {
   position: sticky;
@@ -2546,8 +2553,9 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* ---------- Page hero (inner pages) ---------- */
 
+/* Little room above: the header already has its own (as the reading pages, which start 1rem under it). */
 .page-hero {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  padding-block: 1rem clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .page-hero .container {
