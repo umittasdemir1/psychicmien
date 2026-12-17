@@ -135,6 +135,7 @@ const isCurrent = (href: string) => {
     <meta property="og:image:alt" content={image ? title : SITE.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-sans" preload={fontPreload} />
+    <Font cssVariable="--font-question" preload />
     {lang === "ar" && <Font cssVariable="--font-arabic" preload={[{ subset: "arabic" }]} />}
     <Font cssVariable="--font-menu" />
     <slot name="head" />

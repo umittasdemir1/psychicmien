@@ -45,6 +45,27 @@ export default defineConfig({
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
+      // Commissioner's own "?" reads oddly (flat stem, sharp hook), so "?" and "¿" come from Figtree (OFL, licence next
+      // to the file). The file holds only those two characters, with Figtree's weight axis: 1.3 KB, preloaded.
+      // It is first in --font-body and, through unicode-range, the browser uses it for nothing else.
+      provider: fontProviders.local(),
+      name: "Question Mark",
+      cssVariable: "--font-question",
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/figtree-question.woff2"],
+            weight: "300 900",
+            style: "normal",
+            unicodeRange: ["U+003F", "U+00BF"],
+            display: fontDisplay,
+          },
+        ],
+      },
+      fallbacks: [],
+      optimizedFallbacks: false,
+    },
+    {
       // The menu's font (as in solimbic's menu). The menu is closed when the page opens, so nothing is preloaded: the
       // files are fetched once the page has loaded (Base.astro) and "swap" shows them as soon as they arrive.
       provider: fontProviders.google(),
