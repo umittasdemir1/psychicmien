@@ -3718,7 +3718,9 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   padding-block: 0 var(--section);
 }
 
+/* Asks for the past, present and future card in turn, then is left empty: it keeps its line, so nothing below moves. */
 .tarot-step {
+  min-block-size: 1lh;
   margin: 0 0 1.25rem;
   font-size: 1.05rem;
   text-align: center;
@@ -3953,7 +3955,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   line-height: 1.55;
 }
 
-/* After the reading: draw again, and the way on to a personal reading on a sand-to-red paper card. */
+/* After the reading: the way on to a personal reading, as plain text (heading, line, button). */
 .tarot-after {
   display: grid;
   justify-items: center;
@@ -3968,16 +3970,34 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   justify-items: center;
   gap: 0.75rem;
   inline-size: min(100%, 40rem);
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border-radius: 1.5rem;
-  background: var(--grain), linear-gradient(160deg, var(--paper) 35%, #f1d9cf 100%);
-  background-size: 180px 180px, auto;
-  box-shadow: 0 2px 6px rgb(40 20 12 / 10%), 0 22px 40px -14px rgb(40 20 12 / 30%);
 }
 
 .tarot-cta p {
   margin: 0;
   max-inline-size: 34rem;
+}
+
+/* The closing button's chevrons on the home page (the readings follow below): a calm hop down and back, then a rest. */
+.nudge-down {
+  animation: nudge-down 2.8s ease-in-out infinite;
+}
+
+@keyframes nudge-down {
+  0%, 60%, 100% { translate: 0 0; }
+  70% { translate: 0 4px; }
+  80% { translate: 0 -1px; }
+  90% { translate: 0 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge-down {
+    animation: none;
+  }
+}
+
+/* The home page's readings, brought into view by the tarot's closing button: their heading clear of the sticky bar. */
+.home-readings {
+  scroll-margin-block-start: 3.5rem;
 }
 
 /* Phones: the three side by side as on wide screens, closer together, the label and meaning in smaller type. */
