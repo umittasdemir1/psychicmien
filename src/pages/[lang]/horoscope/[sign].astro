@@ -51,6 +51,7 @@ const articleLd = text && daily.date ? {
 
 <Base lang={lang} title={t("seo.sign.title", { sign: name })} description={description} path={`horoscope/${sign}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
+  <div class="screen">
   <section class="page-hero">
     <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
@@ -67,7 +68,7 @@ const articleLd = text && daily.date ? {
   </section>
 
   <section class="section" style="padding-block-start: 0.5rem">
-    <Spot name="calendar-pages" side="start" at="4%" size={200} tilt={-6} />
+    <Spot name="calendar-pages" side="start" at="4%" size={260} vw={17} tilt={-6} />
     <div class="container">
       <article class="reading-text">
         <header>
@@ -78,9 +79,10 @@ const articleLd = text && daily.date ? {
       </article>
     </div>
   </section>
+  </div>
 
   {reading && (
-    <section class="section" style="padding-block-start: 0">
+    <section class="section">
       <div class="container">
         <div class="upsell on-night">
           <div class="upsell-copy">
@@ -95,8 +97,8 @@ const articleLd = text && daily.date ? {
     </section>
   )}
 
-  <section class="section" style="padding-block-start: 0">
-    <Spot name="pendulum" side="end" at="34%" size={130} tilt={10} />
+  <section class="section">
+    <Spot name="pendulum" side="end" at="34%" size={180} vw={14} tilt={10} />
     <div class="container">
       <div class="section-head">
         <h2>{t("horoscope.others")}</h2>

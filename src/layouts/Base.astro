@@ -357,6 +357,32 @@ const isCurrent = (href: string) => {
         </details>
       </div>
     </header>
+    <script is:inline>
+      // Every section is at least one screen tall (global.css, "One screen per section"): the first one the screen less
+      // the announcement bar and the header (--chrome), the others the screen less the bar alone (--bar), which stays
+      // at the top while the header scrolls away.
+      (() => {
+        const head = document.querySelector(".site-header"), bar = document.querySelector(".announcement");
+        const root = document.documentElement.style;
+        const measure = () => {
+          root.setProperty("--chrome", `${head.offsetTop + head.offsetHeight}px`);
+          root.setProperty("--bar", `${bar ? bar.offsetHeight : 0}px`);
+        };
+        measure();
+        addEventListener("resize", measure);
+        // A section's content sits in the middle of its screen, so a question that opens (the FAQ) would grow its section
+        // both ways and lift the question out from under the pointer. The page is scrolled back by as much: the question
+        // stays where it was pressed (+ becomes − under the pointer) and its answer opens downward. The header's menus
+        // (details.dropdown) float over the page and are left alone.
+        document.addEventListener("click", (e) => {
+          const summary = e.target.closest?.("main details:not(.dropdown) > summary");
+          if (!summary) return;
+          const before = summary.getBoundingClientRect().top;
+          // at once ("instant"), not with the page's smooth scrolling, so the question never seems to move
+          requestAnimationFrame(() => scrollBy({ top: summary.getBoundingClientRect().top - before, behavior: "instant" }));
+        });
+      })();
+    </script>
     <main id="main">
       <slot />
     </main>

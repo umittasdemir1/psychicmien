@@ -1,9 +1,13 @@
 ---
-// The free three-card tarot reading, on its own page (/{lang}/free-tarot/) and on the home page under the hero (once
-// per page: the script finds its parts by class). The 22 Major Arcana are shuffled (Fisher–Yates) and dealt face down
-// from left to right in a gentle arc (two rows on phones); three picks fly to Past, Present and Future and turn over
-// one after the other, name and keywords on the card and the meaning beside it; then a link on to the shop's tarot
-// readings. Cards and texts: src/data/tarot.ts; pictures and the card back: src/assets/tarot/.
+// The free tarot reading, on its own page (/{lang}/free-tarot/) and on the home page under the hero (once per page: the
+// script finds its parts by class). First the visitor chooses a kind of reading (past-present-future, yes or no, love,
+// guidance: a picture and a name each); the 22 Major Arcana lie face down in one pile until then. Once a kind is chosen
+// the pile is shuffled and dealt out from left to right in a gentle arc (two rows on phones); the visitor picks three,
+// which rise from the spread. Only then does the room for the reading open: the three fly to their places and turn over
+// one after the other, name and keywords on the card and the meaning beside it (in the yes-or-no reading also each
+// card's answer and the answer of the three); then a link on to the shop's tarot readings. Choosing a kind again
+// gathers the deck and starts a new reading. Cards and texts: src/data/tarot.ts; pictures and the card back:
+// src/assets/tarot/; the kinds' pictures: KategoriBanner/.
 import { Image } from "astro:assets";
 import BookOpen from "@lucide/astro/icons/book-open";
 import Flower2 from "@lucide/astro/icons/flower-2";
@@ -26,10 +30,14 @@ import Bell from "@lucide/astro/icons/bell";
 import ChevronsDown from "@lucide/astro/icons/chevrons-down";
 import { getImage } from "astro:assets";
 import cardBack from "../assets/tarot/back.png";
+import locketArt from "../../KategoriBanner/locket.webp";
+import yesnoArt from "../../KategoriBanner/yesno.webp";
+import loveArt from "../../KategoriBanner/love.webp";
+import coffeeArt from "../../KategoriBanner/coffee.webp";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
-import { MAJOR_ARCANA, tarotPicture, type TarotIcon } from "../data/tarot";
+import { MAJOR_ARCANA, YES_NO, tarotPicture, type TarotIcon } from "../data/tarot";
 
 interface Props {
   lang: Locale;
@@ -44,7 +52,7 @@ const { lang, level = 2, readingsBelow } = Astro.props;
 const NameTag = level === 3 ? "h3" : "h2";
 const t = useT(lang);
 // Our card back, as a small web image the CSS lays on every back.
-const back = await getImage({ src: cardBack, width: 240, format: "webp" });
+const back = await getImage({ src: cardBack, width: 300, format: "webp" });
 const ICONS: Record<TarotIcon, typeof Sun> = {
   "book-open": BookOpen, "flower-2": Flower2, crown: Crown, key: Key, heart: Heart, shield: Shield, infinity: Infinity,
   lamp: Lamp, "ship-wheel": ShipWheel, scale: Scale, hourglass: Hourglass, sprout: Sprout, droplets: Droplets,
@@ -52,28 +60,48 @@ const ICONS: Record<TarotIcon, typeof Sun> = {
 };
 const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
   "XVII", "XVIII", "XIX", "XX", "XXI"];
-// What the script writes beside a turned card, in this language: the meaning, and the name for screen readers (the
-// card's face shows the name and keywords but is hidden from them).
-const texts = Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], meaning: c.meaning[lang] }]));
-// What the line above the deck asks for, one card after the other (then it says nothing).
-const picks = [t("tarot.pickPast"), t("tarot.pickPresent"), t("tarot.pickFuture")];
-const positions = [
-  { id: "past", label: t("tarot.past") },
-  { id: "present", label: t("tarot.present") },
-  { id: "future", label: t("tarot.future") },
+
+// The kinds of reading: each draws three cards, for these three places.
+const spreads = [
+  { id: "time", art: locketArt, name: t("tarot.spread.time"), positions: [t("tarot.past"), t("tarot.present"), t("tarot.future")] },
+  { id: "yesno", art: yesnoArt, name: t("tarot.spread.yesno"), positions: [t("tarot.card1"), t("tarot.card2"), t("tarot.card3")] },
+  { id: "love", art: loveArt, name: t("tarot.spread.love"), positions: [t("tarot.you"), t("tarot.them"), t("tarot.bond")] },
+  { id: "guide", art: coffeeArt, name: t("tarot.spread.guide"), positions: [t("tarot.situation"), t("tarot.obstacle"), t("tarot.advice")] },
 ];
+
+// What the script needs, in this language: each card's name (for screen readers: the face shows it but is hidden from
+// them), meaning and yes-or-no answer; the places of each kind; the lines it writes.
+const data = {
+  cards: Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], meaning: c.meaning[lang], answer: YES_NO[c.n] }])),
+  spreads: Object.fromEntries(spreads.map((s) => [s.id, s.positions])),
+  words: {
+    draw: t("tarot.draw"), again: t("tarot.again"), verdict: t("tarot.verdict"), unclear: t("tarot.verdictUnclear"),
+    yes: t("tarot.yes"), no: t("tarot.no"), maybe: t("tarot.maybe"),
+  },
+};
 ---
 
-<section class="tarot-table" style={`--tc-back: url("${back.src}")`} data-picks={JSON.stringify(picks)}>
-  <p class="tarot-step" aria-live="polite">{picks[0]}</p>
+<section class="tarot-table" style={`--tc-back: url("${back.src}")`}>
+  <div class="container">
+    <div class="tarot-kinds" role="group" aria-label={t("tarot.spreads")}>
+      {spreads.map((s) => (
+        <button class="tarot-kind" type="button" data-spread={s.id} aria-pressed="false">
+          <Image class="tarot-kind-art" src={s.art} alt="" widths={[320, 640]} sizes="(max-width: 640px) 45vw, 260px" loading="lazy" />
+          <span class="tarot-kind-name">{s.name}</span>
+        </button>
+      ))}
+    </div>
+
+    <p class="tarot-step" aria-live="polite">{t("tarot.choose")}</p>
+  </div>
 
   <div class="container-wide">
-    <div class="tarot-spread" role="group" aria-label={t("tarot.deck")}>
+    <div class="tarot-deck" role="group" aria-label={t("tarot.deck")}>
       {MAJOR_ARCANA.map((c) => {
         const Icon = ICONS[c.icon];
         const picture = tarotPicture(c.n);
         return (
-          <button class="tc" type="button" data-n={c.n} aria-label={t("tarot.deck")}>
+          <button class="tc" type="button" data-n={c.n} aria-label={t("tarot.deck")} disabled>
             <span class="tc-inner">
               <span class="tc-face tc-back" aria-hidden="true"></span>
               <span class="tc-face tc-front" aria-hidden="true">
@@ -96,20 +124,25 @@ const positions = [
   </div>
 
   <div class="container">
+    <div class="tarot-open"><div class="tarot-open-inner">
     <div class="tarot-slots">
-      {positions.map((p) => (
-        <div class="tarot-slot" data-pos={p.id}>
-          <p class="slot-label">{p.label}</p>
+      {[0, 1, 2].map(() => (
+        <div class="tarot-slot">
+          <p class="slot-label"></p>
           <div class="slot-card"></div>
           <div class="slot-text veiled">
             <NameTag class="slot-name sr-only"></NameTag>
+            <p class="slot-answer"></p>
             <p class="slot-meaning"></p>
           </div>
         </div>
       ))}
     </div>
+    </div></div>
 
-    <div class="tarot-after veiled">
+    <div class="tarot-open"><div class="tarot-open-inner">
+    <div class="tarot-after">
+      <p class="tarot-verdict"></p>
       <div class="tarot-cta">
         <h2>{t("tarot.ctaTitle")}</h2>
         <p>{t("tarot.ctaText")}</p>
@@ -120,61 +153,87 @@ const positions = [
         )}
       </div>
     </div>
+    </div></div>
   </div>
 </section>
 
-<script type="application/json" id="tarot-texts" set:html={JSON.stringify(texts)} />
+<script type="application/json" id="tarot-data" set:html={JSON.stringify(data)} />
 <script is:inline>
-  // States: dealing → picking (three cards) → revealing → done; clicks wait while cards move.
+  // States: pile → (kind chosen) shuffle and deal → picking three → their room opens, they fly in and turn → done.
+  // Choosing a kind again after a reading gathers the deck and deals anew; before the first pick it only renames the
+  // places. Presses wait while cards move.
   (() => {
     const table = document.querySelector(".tarot-table");
-    const spread = table.querySelector(".tarot-spread");
+    const kinds = [...table.querySelectorAll(".tarot-kind")];
     const step = table.querySelector(".tarot-step");
-    const picks = JSON.parse(table.dataset.picks);
-    const slots = [...table.querySelectorAll(".tarot-slot")];
-    const after = table.querySelector(".tarot-after");
-    const texts = JSON.parse(document.getElementById("tarot-texts").textContent);
+    const deck = table.querySelector(".tarot-deck");
+    const slotsBox = table.querySelector(".tarot-slots");
+    const slots = [...slotsBox.querySelectorAll(".tarot-slot")];
+    const verdict = table.querySelector(".tarot-verdict");
+    const [slotsRoom, afterRoom] = table.querySelectorAll(".tarot-open");
+    const { cards: texts, spreads, words } = JSON.parse(document.getElementById("tarot-data").textContent);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
-    let cards = [...spread.querySelectorAll(".tc")];
-    let picked = [], busy = true;
+    let cards = [...deck.querySelectorAll(".tc")];
+    let positions = null, kind = null, picked = [], busy = false, dealt = false, done = false;
 
     const say = (text) => { step.textContent = text; };
     const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
+    // Card widths, by the screen's width and height (the reading's start fits one screen): larger in the pile, smaller
+    // once spread out (set here, so the layout knows them before they grow).
+    const pileW = () => clamp(72, Math.min(innerWidth * 0.13, innerHeight * 0.2), 140);
+    const spreadW = () => clamp(50, Math.min(innerWidth * 0.07, innerHeight * 0.13), 100);
+    // A room (the places for the cards, the closing text) opens smoothly to its height, and closes the same way.
+    const openRoom = async (room) => { room.classList.add("is-open"); await wait(650); room.classList.add("opened"); };
+    const closeRoom = (room) => room.classList.remove("is-open", "opened");
+    const setW = (w) => { deck.style.setProperty("--tc-w", `${w}px`); return w; };
 
-    // Lay the cards in the spread from left to right on a shallow arc; two rows on narrow screens.
-    const layout = () => {
-      const inSpread = cards.filter((c) => c.parentElement === spread);
-      const W = spread.clientWidth, w = cards[0].offsetWidth, h = w * 1.6;
+    // One pile in the middle: each card a hair above the one under it, a little askew.
+    const pile = () => {
+      const W = deck.clientWidth, w = setW(pileW());
+      deck.style.blockSize = `${w * 1.6 + 28}px`;
+      cards.forEach((c, i) => {
+        c.style.setProperty("--x", `${(W - w) / 2}px`);
+        c.style.setProperty("--y", `${20 - i * 0.6}px`);
+        c.style.setProperty("--r", `${(((i * 37) % 7) - 3) * 0.5}deg`);
+        c.style.zIndex = String(i);
+      });
+    };
+
+    // Lay the cards out from left to right on a shallow arc; two rows on narrow screens.
+    const spread = () => {
+      const W = deck.clientWidth, w = setW(spreadW()), h = w * 1.6;
       const rows = W < 640 ? 2 : 1, per = Math.ceil(cards.length / rows);
-      spread.style.blockSize = `${rows * h * (rows > 1 ? 0.62 : 1) + h * 0.45 + 24}px`;
+      deck.style.blockSize = `${rows * h * (rows > 1 ? 0.62 : 1) + h * 0.45 + 24}px`;
       cards.forEach((c, i) => {
         const row = Math.floor(i / per), col = i % per, count = Math.min(per, cards.length - row * per);
         const mid = (count - 1) / 2, rel = (col - mid) / (mid || 1);
         const stepX = count > 1 ? (W - w) / (count - 1) : 0;
         c.style.setProperty("--x", `${col * stepX}px`);
-        c.style.setProperty("--y", `${row * h * 0.62 + rel * rel * 18}px`);
+        c.style.setProperty("--y", `${row * h * 0.62 + rel * rel * 18 + 22}px`);
         c.style.setProperty("--r", `${rel * 9}deg`);
         c.style.zIndex = String(row * 100 + col);
       });
-      return inSpread;
     };
+    const layout = () => (dealt ? spread() : pile());
 
-    // Shuffle, gather the cards in the middle, then deal them out left to right.
-    const deal = async () => {
-      busy = true;
-      shuffle(cards).forEach((c) => spread.append(c));
-      // all in one pile in the middle, at once (no transition), then out to their places one after another
-      spread.classList.add("gathered");
-      const W = spread.clientWidth, w = cards[0].offsetWidth;
-      cards.forEach((c) => { c.style.setProperty("--x", `${(W - w) / 2}px`); c.style.setProperty("--y", "0px"); c.style.setProperty("--r", "0deg"); });
-      void spread.offsetWidth;
-      spread.classList.remove("gathered");
-      cards.forEach((c, i) => { c.style.transitionDelay = still ? "0ms" : `${i * 35}ms`; c.style.setProperty("--deal-delay", c.style.transitionDelay); });
-      layout();
+    // Shuffle in the pile (the cards slip out to either side and back), then deal them out one after another.
+    const shuffleAndDeal = async () => {
+      shuffle(cards).forEach((c) => deck.append(c));
+      pile();
+      if (!still) {
+        await Promise.all(cards.map((c, i) => c.animate(
+          [{ translate: "0 0" }, { translate: `${i % 2 ? 58 : -58}% -4%` }, { translate: "0 0" }],
+          { duration: 520, delay: i * 18, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
+        ).finished));
+      }
+      cards.forEach((c, i) => { c.style.transitionDelay = still ? "0ms" : `${i * 35}ms`; });
+      dealt = true;
+      deck.classList.add("dealt");
+      spread();
       await wait(cards.length * 35 + 650);
-      cards.forEach((c) => { c.style.transitionDelay = ""; c.style.removeProperty("--deal-delay"); });
-      busy = false;
+      cards.forEach((c) => { c.style.transitionDelay = ""; c.disabled = false; });
     };
 
     // A picked card's name and keywords take one or two lines each; give every caption the height of the tallest, so
@@ -190,7 +249,8 @@ const positions = [
     const fly = (card, slot) => {
       const from = card.getBoundingClientRect();
       slot.querySelector(".slot-card").append(card);
-      card.classList.add("in-slot");
+      card.classList.replace("chosen", "in-slot");
+      slot.classList.add("filled");
       const to = card.getBoundingClientRect();
       if (still) return Promise.resolve();
       return card.animate([
@@ -199,52 +259,114 @@ const positions = [
       ], { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }).finished;
     };
 
-    // The meanings are written in at once, still veiled, so the page takes its final height before anything shows:
-    // nothing moves down when a meaning or the closing text appears (the veil hides, it does not take away the room).
-    const fill = () => picked.forEach((card, i) => {
-      const t = texts[card.dataset.n], box = slots[i].querySelector(".slot-text");
-      box.querySelector(".slot-name").textContent = t.name;
-      box.querySelector(".slot-meaning").textContent = t.meaning;
-    });
+    // The meanings are written in before the room opens, still veiled, so it opens at its full height at once.
+    const fill = () => {
+      const yesno = kind === "yesno";
+      picked.forEach((card, i) => {
+        const c = texts[card.dataset.n], box = slots[i].querySelector(".slot-text");
+        slots[i].querySelector(".slot-label").textContent = positions[i];
+        box.querySelector(".slot-name").textContent = c.name;
+        box.querySelector(".slot-answer").textContent = yesno ? words[c.answer] : "";
+        box.querySelector(".slot-meaning").textContent = c.meaning;
+      });
+      if (!yesno) return;
+      const count = (a) => picked.filter((card) => texts[card.dataset.n].answer === a).length;
+      const yes = count("yes"), no = count("no");
+      verdict.textContent = yes === no ? words.unclear : words.verdict.replace("{answer}", words[yes > no ? "yes" : "no"]);
+    };
 
-    const reveal = async () => {
+    // The three are picked: the room for the reading opens under the deck, they fly in, then turn over in turn.
+    const read = async () => {
+      deck.classList.add("spent");
+      cards.forEach((c) => { c.disabled = true; });
+      say("");
+      fill();
+      await openRoom(slotsRoom);
+      const r = slotsBox.getBoundingClientRect();
+      if (r.bottom > innerHeight || r.top < 0) {
+        slotsBox.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+        await wait(600);
+      }
+      for (const [i, card] of picked.entries()) {
+        const flying = fly(card, slots[i]);
+        evenCaptions();
+        await (i < 2 ? wait(180) : flying);
+      }
       for (const [i, card] of picked.entries()) {
         await wait(i ? 450 : 250);
         card.classList.add("open");
         await wait(500);
         slots[i].querySelector(".slot-text").classList.remove("veiled");
       }
-      after.classList.remove("veiled");
+      openRoom(afterRoom);
     };
 
-    spread.addEventListener("click", async (e) => {
-      const card = e.target.closest(".tc");
-      if (!card || busy || picked.length >= 3 || card.parentElement !== spread) return;
+    // Back to the start: the picked cards return face down, the room for the reading closes, the deck gathers.
+    const reset = async () => {
+      picked.forEach((card) => {
+        card.classList.remove("open", "in-slot", "chosen");
+        card.querySelector(".tc-caption").style.minBlockSize = "";
+        deck.append(card);
+      });
+      picked = [];
+      done = false;
+      dealt = false;
+      slots.forEach((s) => {
+        s.classList.remove("filled");
+        s.querySelector(".slot-text").classList.add("veiled");
+        s.querySelectorAll(".slot-label, .slot-name, .slot-answer, .slot-meaning").forEach((p) => { p.textContent = ""; });
+      });
+      closeRoom(slotsRoom);
+      closeRoom(afterRoom);
+      verdict.textContent = "";
+      deck.classList.remove("spent", "dealt");
+      cards.forEach((c) => { c.disabled = true; });
+      pile();
+      await wait(650);
+    };
+
+    const choose = async (button) => {
+      if (busy || (picked.length && !done)) return;
+      kind = button.dataset.spread;
+      positions = spreads[kind];
+      kinds.forEach((k) => k.setAttribute("aria-pressed", String(k === button)));
+      if (dealt && !done) { say(words.draw.replace("{pos}", positions[0])); return; }
       busy = true;
+      kinds.forEach((k) => { k.disabled = true; });
+      if (done) await reset();
+      say(words.draw.replace("{pos}", positions[0]));
+      await shuffleAndDeal();
+      kinds.forEach((k) => { k.disabled = false; });
+      busy = false;
+    };
+
+    kinds.forEach((k) => k.addEventListener("click", () => choose(k)));
+
+    deck.addEventListener("click", async (e) => {
+      const card = e.target.closest(".tc");
+      if (!card || busy || !dealt || done || picked.length >= 3 || picked.includes(card)) return;
       picked.push(card);
-      if (picked.length === 3) fill();
-      const flying = fly(card, slots[picked.length - 1]);
-      evenCaptions();
-      await flying;
-      if (picked.length < 3) {
-        say(picks[picked.length]);
-        busy = false;
-        return;
-      }
-      spread.classList.add("spent");
-      say(""); // nothing more to ask
-      // On a phone the picks lie below the deck, out of sight: bring them up before they turn over.
-      const box = table.querySelector(".tarot-slots"), r = box.getBoundingClientRect();
-      if (r.bottom > innerHeight || r.top < 0) {
-        box.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
-        await wait(600);
-      }
-      await reveal(); // the reading is shown; the page is reloaded for another
+      card.classList.add("chosen");
+      kinds.forEach((k) => { k.disabled = true; });
+      if (picked.length < 3) { say(words.draw.replace("{pos}", positions[picked.length])); return; }
+      busy = true;
+      await wait(450);
+      await read();
+      done = true;
+      busy = false;
+      kinds.forEach((k) => { k.disabled = false; });
+      say(words.again);
     });
 
     let lastW = 0;
-    addEventListener("resize", () => { if (spread.clientWidth !== lastW) { lastW = spread.clientWidth; layout(); evenCaptions(); } });
-    lastW = spread.clientWidth;
-    deal();
+    addEventListener("resize", () => {
+      if (deck.clientWidth === lastW) return;
+      lastW = deck.clientWidth;
+      layout();
+      if (picked.length) evenCaptions();
+    });
+    lastW = deck.clientWidth;
+    shuffle(cards).forEach((c) => deck.append(c));
+    pile();
   })();
 </script>

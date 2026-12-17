@@ -18,19 +18,19 @@ const dateLabel = daily.date
 ---
 
 <Base lang={lang} title={t("seo.horoscope.title")} description={t("seo.horoscope.description")} path="horoscope">
-  <section class="page-hero">
-    <div class="container-wide crumbs-row">
-      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("horoscope.title")}</span></nav>
-    </div>
+  <div class="screen">
+  <!-- As a reading type's page: the picture, under it the breadcrumb, the title, the text and the day. -->
+  <section class="type-hero">
     <div class="container">
+      <Banner name="horoscope" sizes="(max-width: 640px) 90vw, 42rem" />
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("horoscope.title")}</span></nav>
       <h1>{t("horoscope.title")}</h1>
       <p class="lead">{t("horoscope.subtitle")}</p>
-      {dateLabel && <p class="eyebrow">{dateLabel}</p>}
+      {dateLabel && <p class="eyebrow type-date">{dateLabel}</p>}
     </div>
-    <Banner name="horoscope" />
   </section>
 
-  <section class="section" style="padding-block-start: 1rem">
+  <section class="section type-list">
     <div class="container sign-cards">
       {SIGN_SLUGS.map((s) => {
         const text = horoscopeFor(lang, s);
@@ -46,4 +46,5 @@ const dateLabel = daily.date
       })}
     </div>
   </section>
+  </div>
 </Base>

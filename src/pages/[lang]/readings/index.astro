@@ -1,7 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
+import Banner from "../../../components/Banner.astro";
 import { localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
@@ -15,18 +15,18 @@ const filters = readingCategories;
 ---
 
 <Base lang={lang} title={t("seo.readings.title")} description={t("seo.readings.description")} path="readings">
-  <section class="page-hero">
-    <div class="container-wide crumbs-row">
-      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("readings.title")}</span></nav>
-    </div>
+  <div class="screen">
+  <!-- As a reading type's page: the picture of all the types, under it the breadcrumb, the title and the text. -->
+  <section class="type-hero">
     <div class="container">
+      <Banner name="all" sizes="(max-width: 640px) 90vw, 42rem" />
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("nav.allTypes")}</span></nav>
       <h1>{t("readings.heading")}</h1>
       <p class="lead">{t("readings.subtitle")}</p>
     </div>
   </section>
 
-  <section class="section" style="padding-block-start: 1rem">
-    <Spot name="swallows" side="end" at="30%" size={210} tilt={4} />
+  <section class="section type-list">
     <div class="container">
       {popularListings.length === 0 ? (
         <p class="note">{t("readings.empty")}</p>
@@ -45,6 +45,7 @@ const filters = readingCategories;
       )}
     </div>
   </section>
+  </div>
 
   <script is:inline>
     // Category filter and header search (?q=): progressive enhancement, every reading is visible without JavaScript.

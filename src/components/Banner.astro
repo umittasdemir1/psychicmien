@@ -6,13 +6,16 @@ import { Image } from "astro:assets";
 
 interface Props {
   name: string;
+  /** How wide the picture is shown (the `sizes` attribute), when smaller than the screen. */
+  sizes?: string;
 }
+const { name, sizes = "min(100vw, 86rem)" } = Astro.props;
 const banners = import.meta.glob<{ default: ImageMetadata }>("/KategoriBanner/*.webp", { eager: true });
-const art = banners[`/KategoriBanner/${Astro.props.name}.webp`]?.default;
+const art = banners[`/KategoriBanner/${name}.webp`]?.default;
 ---
 
 {art && (
   <div class="type-art" aria-hidden="true">
-    <Image src={art} alt="" widths={[720, 1100, 1600, 2172]} sizes="min(100vw, 86rem)" loading="eager" fetchpriority="high" />
+    <Image src={art} alt="" widths={[480, 720, 1100, 1600, 2172]} sizes={sizes} loading="eager" fetchpriority="high" />
   </div>
 )}

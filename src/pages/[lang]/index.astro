@@ -101,11 +101,6 @@ const faqLd = {
       // The hero cards. Pressed: the card turns over (and back). Under a mouse it tilts toward the pointer. Phones: the
       // cards are a deck (data-pos 0 in front); a swipe or a dot brings the next one forward.
       (() => {
-        // The hero is one screen tall less what is above it (the announcement bar and the header): --chrome.
-        const top = document.querySelector(".site-header");
-        const chrome = () => document.documentElement.style.setProperty("--chrome", `${top.offsetTop + top.offsetHeight}px`);
-        chrome();
-        addEventListener("resize", chrome);
         const box = document.querySelector(".hero-cards");
         const cards = [...box.querySelectorAll(".aff")];
         const dots = [...box.querySelectorAll(".aff-dot")];
@@ -159,7 +154,6 @@ const faqLd = {
 
   <!-- The free tarot reading, between the hero and the readings: the hero's "Tarot reading" link scrolls down to it. -->
   <section class="home-tarot" id="tarot" aria-labelledby="tarot-title">
-    <Spot name="keyhole-sunrise" side="end" at="48%" size={130} tilt={6} />
     <div class="container">
       <div class="section-head center">
         <h2 id="tarot-title">{t("tarot.title")}</h2>
@@ -169,9 +163,9 @@ const faqLd = {
     <FreeTarot lang={lang} level={3} readingsBelow="#readings" />
   </section>
 
-  <section class="section home-readings" id="readings" style="padding-block-start: 0">
-    <Spot name="coin-flowers" side="start" at="26%" size={150} tilt={-8} />
-    <Spot name="love-letter" side="end" at="82%" size={200} tilt={10} />
+  <section class="section home-readings" id="readings">
+    <Spot name="coin-flowers" side="start" at="26%" size={300} vw={21} tilt={-8} />
+    <Spot name="love-letter" side="end" at="82%" size={380} vw={24} tilt={10} />
     <div class="container">
       <div class="section-head center">
         <h2>{t("home.featured")}</h2>
@@ -235,7 +229,6 @@ const faqLd = {
 
   {picked.length > 0 && (
     <section class="section on-night reviews-section">
-      <Spot name="flying-envelopes" side="start" at="58%" size={210} tilt={-4} />
       <div class="container">
         <div class="section-head center">
           <h2>{t("reviews.title")}</h2>
@@ -254,7 +247,7 @@ const faqLd = {
   )}
 
   <section class="section">
-    <Spot name="lotus" side="end" at="6%" size={130} tilt={8} />
+    <Spot name="lotus" side="end" at="6%" size={280} vw={20} tilt={8} />
     <div class="container about">
       {photo && (
         <div class="about-photo">
@@ -273,21 +266,18 @@ const faqLd = {
     </div>
   </section>
 
-  <section class="section" style="padding-block-start: 0">
-    <Spot name="hourglass" side="start" at="64%" size={120} tilt={-10} />
+  <section class="section">
+    <Spot name="flying-envelopes" side="start" at="2%" size={400} vw={24} tilt={-4} />
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">{t("horoscope.updated")}</span>
         <h2>{t("home.signs")}</h2>
-        <p class="lead">{t("home.signsText")}</p>
       </div>
       <SignGrid lang={lang} />
     </div>
   </section>
 
-  <section class="section" style="padding-block-start: 0">
-    <Spot name="brass-key" side="end" at="14%" size={150} tilt={18} />
-    <Spot name="olive-branch" side="start" at="88%" size={230} tilt={-6} />
+  <section class="section">
+    <Spot name="olive-branch" side="start" at="88%" size={420} vw={26} tilt={-6} />
     <div class="container">
       <div class="section-head center">
         <h2>{t("faq.title")}</h2>

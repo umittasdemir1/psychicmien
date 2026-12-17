@@ -5,6 +5,9 @@
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import Banner from "../../../components/Banner.astro";
+import Settings2 from "@lucide/astro/icons/settings-2";
+import ListFilter from "@lucide/astro/icons/list-filter";
+import Check from "@lucide/astro/icons/check";
 import { LOCALES, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
@@ -21,6 +24,14 @@ const t = useT(lang);
 const title = t(`type.${type}.title` as UiKey);
 const text = t(`type.${type}.text` as UiKey);
 const own = popularListings.filter((l) => categoriesOf(l).includes(type));
+// The topics: the other reading types these readings also are, in the menu's order.
+const topics = readingCategories.filter((c) => c !== type && own.some((l) => categoriesOf(l).includes(c)));
+const sorts = [
+  { id: "recommended", label: t("sort.recommended") },
+  { id: "price-up", label: t("sort.priceUp") },
+  { id: "price-down", label: t("sort.priceDown") },
+  { id: "rating", label: t("sort.rating") },
+];
 const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("nav.allTypes"), href: localeUrl(lang, "readings") },
   { name: title, href: localeUrl(lang, `readings/${type}`) },
@@ -29,26 +40,110 @@ const crumbsLd = breadcrumbLd(Astro.site, [
 
 <Base lang={lang} title={title} description={text} path={`readings/${type}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
-  <section class="page-hero">
-    <div class="container-wide crumbs-row">
-      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang, "readings")}>{t("nav.allTypes")}</a><span aria-hidden="true">/</span><span>{title}</span></nav>
-    </div>
-    <div class="container">
-      <h1>{title}</h1>
-      <p class="lead">{text}</p>
-    </div>
-    <Banner name={type} />
-  </section>
+  <div class="screen">
+    <section class="type-hero">
+      <div class="container">
+        <Banner name={type} sizes="(max-width: 640px) 90vw, 42rem" />
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang, "readings")}>{t("nav.allTypes")}</a><span aria-hidden="true">/</span><span>{title}</span></nav>
+        <h1>{title}</h1>
+        <p class="lead">{text}</p>
+        {own.length > 1 && (
+          <div class="list-tools" data-js-only>
+            {topics.length > 0 && (
+              <details class="list-menu dropdown">
+                <summary class="list-btn">
+                  <Settings2 size={18} stroke-width={1.75} aria-hidden="true" />
+                  <span>{t("list.topics")}</span>
+                  <span class="list-count" hidden></span>
+                </summary>
+                <div class="list-panel">
+                  {topics.map((c) => (
+                    <label class="list-option">
+                      <input type="checkbox" value={c} />
+                      <span>{t(`filter.${c}` as UiKey)}</span>
+                    </label>
+                  ))}
+                  <button class="list-clear" type="button">{t("list.clear")}</button>
+                </div>
+              </details>
+            )}
+            <details class="list-menu list-sort dropdown">
+              <summary class="list-btn" aria-label={t("list.sort")}>
+                <ListFilter size={18} stroke-width={1.75} aria-hidden="true" />
+                <span class="list-sort-now">{sorts[0].label}</span>
+              </summary>
+              <div class="list-panel" role="group" aria-label={t("list.sort")}>
+                {sorts.map((s, i) => (
+                  <button class="list-option" type="button" data-sort={s.id} aria-pressed={i === 0 ? "true" : "false"}>
+                    <span>{s.label}</span>
+                    <Check size={16} stroke-width={2} class="list-check" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </details>
+          </div>
+        )}
+      </div>
+    </section>
 
-  <section class="section" style="padding-block-start: 1rem">
-    <div class="container">
-      {own.length === 0 ? (
-        <p class="note">{t("readings.empty")}</p>
-      ) : (
-        <div class="grid">
-          {own.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
-        </div>
-      )}
-    </div>
-  </section>
+    <section class="section type-list">
+      <div class="container">
+        {own.length === 0 ? (
+          <p class="note">{t("readings.empty")}</p>
+        ) : (
+          <>
+            <div class="grid" id="listings">
+              {own.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
+            </div>
+            <p class="note" id="no-results" hidden>{t("search.none")}</p>
+          </>
+        )}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    // Topics and sort over the readings (without JavaScript every reading shows, in the recommended order). Topics: a
+    // reading shows when it is any of the ticked types; none ticked, all show. Sort: recommended is the page's own order
+    // (most favourited first); price by the price paid; rating highest first, the recommended order breaking ties.
+    (() => {
+      const grid = document.getElementById("listings");
+      const tools = document.querySelector(".list-tools");
+      if (!grid || !tools) return;
+      tools.classList.add("js-ready");
+      const cards = [...grid.querySelectorAll(".listing-card")];
+      cards.forEach((c, i) => { c.dataset.rank = String(i); });
+      const none = document.getElementById("no-results");
+      const boxes = [...tools.querySelectorAll('input[type="checkbox"]')];
+      const count = tools.querySelector(".list-count");
+      const sortNow = tools.querySelector(".list-sort-now");
+      const sortBtns = [...tools.querySelectorAll("[data-sort]")];
+      const num = (c, k) => Number(c.dataset[k]) || 0;
+      const ORDER = {
+        recommended: (a, b) => num(a, "rank") - num(b, "rank"),
+        "price-up": (a, b) => num(a, "price") - num(b, "price") || num(a, "rank") - num(b, "rank"),
+        "price-down": (a, b) => num(b, "price") - num(a, "price") || num(a, "rank") - num(b, "rank"),
+        rating: (a, b) => num(b, "rating") - num(a, "rating") || num(a, "rank") - num(b, "rank"),
+      };
+
+      const filter = () => {
+        const on = boxes.filter((b) => b.checked).map((b) => b.value);
+        cards.forEach((c) => {
+          const types = c.dataset.categories.split(" ");
+          c.hidden = on.length > 0 && !on.some((t) => types.includes(t));
+        });
+        none.hidden = cards.some((c) => !c.hidden);
+        if (count) { count.hidden = on.length === 0; count.textContent = String(on.length); }
+      };
+      boxes.forEach((b) => b.addEventListener("change", filter));
+      tools.querySelector(".list-clear")?.addEventListener("click", () => { boxes.forEach((b) => { b.checked = false; }); filter(); });
+
+      sortBtns.forEach((btn) => btn.addEventListener("click", () => {
+        sortBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        sortNow.textContent = btn.textContent.trim();
+        [...cards].sort(ORDER[btn.dataset.sort]).forEach((c) => grid.append(c));
+        btn.closest("details").open = false;
+      }));
+    })();
+  </script>
 </Base>

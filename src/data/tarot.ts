@@ -25,6 +25,18 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>("../assets/tarot/[
 export const tarotPicture = (n: number): ImageMetadata | undefined =>
   Object.entries(pictures).find(([path]) => path.split("/").pop()!.startsWith(`${String(n).padStart(2, "0")}-`))?.[1].default;
 
+/**
+ * What each card answers in the yes-or-no reading (upright, as the cards are commonly read): the Sun, the Star, the
+ * World and the like say yes; Death, the Devil and the Tower say no; the cards of waiting and hidden things say maybe.
+ * Three cards are drawn: more yes than no is yes, more no than yes is no, otherwise not yet clear.
+ */
+export type TarotAnswer = "yes" | "no" | "maybe";
+export const YES_NO: Record<number, TarotAnswer> = {
+  0: "yes", 1: "yes", 2: "maybe", 3: "yes", 4: "yes", 5: "yes", 6: "yes", 7: "yes", 8: "yes", 9: "maybe", 10: "yes",
+  11: "maybe", 12: "maybe", 13: "no", 14: "yes", 15: "no", 16: "no", 17: "yes", 18: "maybe", 19: "yes", 20: "yes",
+  21: "yes",
+};
+
 export const MAJOR_ARCANA: TarotCard[] = [
   {
     n: 0, icon: "sun",

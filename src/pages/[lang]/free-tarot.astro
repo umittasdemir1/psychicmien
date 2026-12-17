@@ -15,8 +15,9 @@ const t = useT(lang);
 ---
 
 <Base lang={lang} title={t("seo.tarot.title")} description={t("seo.tarot.description")} path="free-tarot">
+  <div class="screen">
   <section class="page-hero">
-    <Spot name="ink-stars" side="start" at="18%" size={200} tilt={-4} />
+    <Spot name="ink-stars" side="start" at="18%" size={260} vw={17} tilt={-4} />
     <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("tarot.title")}</span></nav>
     </div>
@@ -27,4 +28,5 @@ const t = useT(lang);
   </section>
 
   <FreeTarot lang={lang} />
+  </div>
 </Base>

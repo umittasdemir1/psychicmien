@@ -35,6 +35,10 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   `love.webp` on /readings/love/, `horoscope.webp` on /horoscope/) and `KucukResimler/` (small objects, WebP ≤ 900 px,
   scattered at page edges by `Spot.astro`). Pages use them only through `astro:assets` (`Banner.astro`, `Spot.astro`),
   which build the sizes a screen loads; never link the masters directly.
+- **One screen per section:** on every page and device, each top-level section of `<main>` is at least one screen tall,
+  its content centred and sized to the screen (`global.css`, "One screen per section"; `--chrome`/`--bar` measured in
+  `Base.astro`). An inner page's heading and its first content share the first screen in a `<div class="screen">`.
+  Longer content may grow past one screen; scrolling stays free (no scroll snap). Parts that open later open smoothly.
 - **Logo:** `public/images/logo-light.svg` (light backgrounds) and `logo-dark.svg` (dark); the favicon is its swirl.
 
 ## Commands

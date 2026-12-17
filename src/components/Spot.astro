@@ -1,9 +1,10 @@
 ---
 // A small hand-drawn object at the page's edge (keen.com scatters its spot illustrations like this): on the left
 // (side="start") or right ("end") of the section it is put in (as a direct child of the <section>), at a height `at`
-// of it, partly off the screen and behind the section's content. One here and one there, sides and heights varied.
-// Decorative and out of the page's flow; loaded only when it comes near the screen. The masters are in KucukResimler/
-// (WebP, at most 900 px); the build makes the two sizes a screen loads.
+// of it, behind the section's content: partly off the screen (edge="out"), touching the screen's edge ("flush") or a
+// little in from it ("near"). One here and one there, sides and heights varied. Its width follows the screen's
+// (`vw`), between a third of `size` and `size`. Decorative and out of the page's flow; loaded only when it comes near
+// the screen. The masters are in KucukResimler/ (WebP, at most 900 px); the build makes the two sizes a screen loads.
 import { Image } from "astro:assets";
 
 interface Props {
@@ -11,12 +12,16 @@ interface Props {
   side: "start" | "end";
   /** How far down the section its top sits, e.g. "30%". */
   at: string;
-  /** Largest width on screen, in px (phones get less). */
+  /** Largest width on screen, in px (smaller screens get less). */
   size?: number;
+  /** Width as a share of the screen's width, in vw, until it reaches `size`. */
+  vw?: number;
+  /** Where it meets the screen's edge: partly off it, touching it, or a little in from it. */
+  edge?: "out" | "flush" | "near";
   /** Turn, in degrees. */
   tilt?: number;
 }
-const { name, side, at, size = 150, tilt = 0 } = Astro.props;
+const { name, side, at, size = 150, vw = 11, edge = "out", tilt = 0 } = Astro.props;
 const spots = import.meta.glob<{ default: ImageMetadata }>("/KucukResimler/*.webp", { eager: true });
 const art = spots[`/KucukResimler/${name}.webp`]?.default;
 if (!art) throw new Error(`No spot illustration KucukResimler/${name}.webp`);
@@ -26,8 +31,8 @@ if (!art) throw new Error(`No spot illustration KucukResimler/${name}.webp`);
   src={art}
   alt=""
   aria-hidden="true"
-  class={`spot spot-${side}`}
-  style={`--spot-w: ${size}px; --spot-tilt: ${tilt}deg; --spot-at: ${at}`}
+  class={`spot spot-${side} spot-${edge}`}
+  style={`--spot-w: ${size}px; --spot-vw: ${vw}vw; --spot-tilt: ${tilt}deg; --spot-at: ${at}`}
   widths={[size, size * 2]}
   sizes={`${size}px`}
   loading="lazy"
