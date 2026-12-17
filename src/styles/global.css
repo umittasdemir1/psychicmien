@@ -3394,6 +3394,93 @@ section:has(> .spot) {
   color: #fff;
 }
 
+/* All Categories: the choice of type as small round pictures (each type's own, made smaller to sit whole in a soft
+   circle, never cut), the name small under each; the chosen one ringed and its name underlined in the accent, as the
+   free tarot's kinds. Wide screens: rows of equal length (--per a row, set by the page's script from the room and the
+   count; an uneven last row is centred); phones: one row that scrolls sideways. */
+.type-picks {
+  --gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem var(--gap);
+  margin-block-end: 2rem;
+}
+
+.type-pick {
+  flex: 0 0 calc((100% - (var(--per, 6) - 1) * var(--gap)) / var(--per, 6));
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.type-pick-art {
+  box-sizing: border-box;
+  inline-size: clamp(4.5rem, 9vw, 6rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  padding: 0.45rem;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  object-fit: contain;
+  transition: transform 0.3s ease-out;
+}
+
+.type-pick-name {
+  padding-block-end: 0.15rem;
+  border-block-end: 2px solid transparent;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) {
+  .type-pick:hover .type-pick-art {
+    transform: scale(1.06);
+  }
+}
+
+.type-pick[aria-pressed="true"] .type-pick-art {
+  box-shadow: 0 0 0 2px var(--tarot-red, #c23a2c);
+}
+
+.type-pick[aria-pressed="true"] .type-pick-name {
+  border-color: var(--tarot-red, #c23a2c);
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .type-picks {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .type-picks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .type-pick {
+    flex: none;
+    inline-size: 6rem;
+    scroll-snap-align: start;
+  }
+}
+
 .note {
   margin-block-start: 2rem;
   text-align: center;
@@ -4238,7 +4325,7 @@ section:has(> .spot) {
   --tc-w: clamp(96px, 13vw, 140px);
   position: relative;
   block-size: calc(var(--tc-w) * 1.6 + 28px);
-  transition: block-size 0.4s;
+  transition: block-size 0.4s, opacity 0.5s;
 }
 
 .tc {
@@ -4280,8 +4367,9 @@ section:has(> .spot) {
   translate: 0 -26px;
 }
 
-/* Once three are picked the rest of the deck fades back. */
-.tarot-deck.spent .tc:not(.chosen) {
+/* Once the three picks have flown to their places, the rest of the deck fades back as one: faded card by card, the
+   overlapping cards showed through each other. */
+.tarot-deck.spent {
   opacity: 0.3;
 }
 

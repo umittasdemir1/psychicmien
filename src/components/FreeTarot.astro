@@ -277,7 +277,6 @@ const data = {
 
     // The three are picked: the room for the reading opens under the deck, they fly in, then turn over in turn.
     const read = async () => {
-      deck.classList.add("spent");
       cards.forEach((c) => { c.disabled = true; });
       say("");
       fill();
@@ -292,6 +291,8 @@ const data = {
         evenCaptions();
         await (i < 2 ? wait(180) : flying);
       }
+      // The three have left the deck: the rest fades back as one (card by card, each showed the ones under it).
+      deck.classList.add("spent");
       for (const [i, card] of picked.entries()) {
         await wait(i ? 450 : 250);
         card.classList.add("open");

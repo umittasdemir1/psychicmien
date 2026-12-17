@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import Banner from "../../../components/Banner.astro";
+import { Image } from "astro:assets";
 import { localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
@@ -11,7 +12,14 @@ export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
-const filters = readingCategories;
+// The choice of type over the readings: each type's own picture (KategoriBanner/, as on its page) with its name under
+// it; "All" first, with the picture of them all.
+const banners = import.meta.glob<{ default: ImageMetadata }>("/KategoriBanner/*.webp", { eager: true });
+const art = (name: string) => banners[`/KategoriBanner/${name}.webp`]?.default;
+const picks = [
+  { id: "", label: t("filter.all"), art: art("all") },
+  ...readingCategories.map((c) => ({ id: c as string, label: t(`filter.${c}` as UiKey), art: art(c) })),
+];
 ---
 
 <Base lang={lang} title={t("seo.readings.title")} description={t("seo.readings.description")} path="readings">
@@ -32,9 +40,13 @@ const filters = readingCategories;
         <p class="note">{t("readings.empty")}</p>
       ) : (
         <>
-          <div class="chips" role="group" aria-label={t("readings.filter")} data-js-only>
-            <button class="chip" type="button" data-filter="" aria-pressed="true">{t("filter.all")}</button>
-            {filters.map((c) => <button class="chip" type="button" data-filter={c} aria-pressed="false">{t(`filter.${c}` as UiKey)}</button>)}
+          <div class="type-picks" role="group" aria-label={t("readings.filter")} data-js-only>
+            {picks.map((p, i) => (
+              <button class="type-pick" type="button" data-filter={p.id} aria-pressed={i === 0 ? "true" : "false"}>
+                {p.art && <Image class="type-pick-art" src={p.art} alt="" widths={[200, 400]} sizes="6rem" loading="lazy" />}
+                <span class="type-pick-name">{p.label}</span>
+              </button>
+            ))}
           </div>
           <div class="grid" id="listings">
             {popularListings.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
@@ -50,11 +62,20 @@ const filters = readingCategories;
   <script is:inline>
     // Category filter and header search (?q=): progressive enhancement, every reading is visible without JavaScript.
     (() => {
-      const bar = document.querySelector(".chips");
+      const bar = document.querySelector(".type-picks");
       const cards = [...document.querySelectorAll("#listings .listing-card")];
       const none = document.getElementById("no-results");
       if (!bar) return;
       bar.classList.add("js-ready");
+      // The pictures in rows of equal length (measured once the choice shows): as many in a row as the room holds (7rem
+      // each at least), then spread evenly over the rows that takes (12: one row, 6 + 6, 4 + 4 + 4, ...).
+      const even = () => {
+        const n = bar.children.length, gap = 12, least = 112;
+        const fit = Math.max(1, Math.floor((bar.clientWidth + gap) / (least + gap)));
+        bar.style.setProperty("--per", String(Math.ceil(n / Math.ceil(n / fit))));
+      };
+      even();
+      addEventListener("resize", even);
       const fold = (s) => s.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
       const params = new URLSearchParams(location.search);
       let words = fold(params.get("q") || "").split(/\s+/).filter(Boolean);
