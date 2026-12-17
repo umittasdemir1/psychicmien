@@ -31,6 +31,10 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   No emoji or text glyphs (→ ★ ⚡) as icons. No arrow icons on buttons or links (exceptions, asked for: the
   announcement link shows a move-right arrow on mouse hover; on the home page the tarot's closing button shows
   chevrons-down, hopping gently, as it scrolls down to the readings).
+- **Illustrations:** masters in `KategoriBanner/` (wide banners, WebP 2172 px, named after the page that shows them:
+  `love.webp` on /readings/love/, `horoscope.webp` on /horoscope/) and `KucukResimler/` (small objects, WebP ≤ 900 px,
+  scattered at page edges by `Spot.astro`). Pages use them only through `astro:assets` (`Banner.astro`, `Spot.astro`),
+  which build the sizes a screen loads; never link the masters directly.
 - **Logo:** `public/images/logo-light.svg` (light backgrounds) and `logo-dark.svg` (dark); the favicon is its swirl.
 
 ## Commands

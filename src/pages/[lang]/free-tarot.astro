@@ -2,6 +2,7 @@
 // The free tarot reading's own page: its heading, then the reading (src/components/FreeTarot.astro), which the home page
 // also shows under its hero.
 import Base from "../../layouts/Base.astro";
+import Spot from "../../components/Spot.astro";
 import FreeTarot from "../../components/FreeTarot.astro";
 import { localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
@@ -15,8 +16,11 @@ const t = useT(lang);
 
 <Base lang={lang} title={t("seo.tarot.title")} description={t("seo.tarot.description")} path="free-tarot">
   <section class="page-hero">
-    <div class="container">
+    <Spot name="ink-stars" side="start" at="18%" size={200} tilt={-4} />
+    <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("tarot.title")}</span></nav>
+    </div>
+    <div class="container">
       <h1>{t("tarot.title")}</h1>
       <p class="lead">{t("tarot.subtitle")}</p>
     </div>

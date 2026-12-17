@@ -7,6 +7,11 @@ import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Regex from "@lucide/astro/icons/regex";
+import EyeClosed from "@lucide/astro/icons/eye-closed";
+import InfinityIcon from "@lucide/astro/icons/infinity";
+import Hourglass from "@lucide/astro/icons/hourglass";
+import MoonStar from "@lucide/astro/icons/moon-star";
+import BookOpenText from "@lucide/astro/icons/book-open-text";
 import Bubbles from "@lucide/astro/icons/bubbles";
 import Heart from "@lucide/astro/icons/heart";
 import Languages from "@lucide/astro/icons/languages";
@@ -56,7 +61,7 @@ const shareImage = image ?? new URL("/images/og.jpg", Astro.site).href;
 const here = Astro.url.pathname.replace(/\/$/, "");
 // Header: the logo (home), the pages (wide screens), search and the menu button. The menu follows solimbic's: on phones
 // a full-screen sheet (account, pages, reading types, and language and currency at the foot); on wide screens a
-// settings panel (account, language, currency). Reading types open the readings page with that filter on (?c=love).
+// settings panel (account, language, currency). Reading types open their own pages (/readings/love/).
 const readingsHref = localeUrl(lang, "readings");
 const horoscopeHref = localeUrl(lang, "horoscope");
 // (no Home: the logo goes home)
@@ -65,9 +70,10 @@ const nav = [
   { href: horoscopeHref, label: t("nav.horoscope"), icon: ZodiacCancer },
 ];
 const TYPE_ICONS: Record<Category, typeof Heart | typeof Hearts> = {
-  love: Hearts, career: HandCoins, tarot: PlayingCardsFan, psychic: Bubbles, yesno: ChevronsDownUpOffset, coffee: Regex,
+  love: Hearts, soulmate: InfinityIcon, career: HandCoins, tarot: PlayingCardsFan, blind: EyeClosed, psychic: Bubbles, yesno: ChevronsDownUpOffset,
+  timing: Hourglass, dream: MoonStar, akashic: BookOpenText, coffee: Regex,
 };
-const readingTypes = readingCategories.map((c) => ({ href: `${readingsHref}?c=${c}`, label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
+const readingTypes = readingCategories.map((c) => ({ href: localeUrl(lang, `readings/${c}`), label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
 // Favorites, the watchlist and the header search keep only listing ids in the browser; the page carries each
 // reading's name, picture, link, price, detail line, type (in the page's language) and the words search matches, and
 // the order of the most popular ones.
@@ -158,7 +164,19 @@ const isCurrent = (href: string) => {
              search at the end. -->
         <div class="header-end">
           <nav class="header-pages" aria-label={t("nav.main")}>
-            {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>)}
+            <!-- Readings: a chevron after it, and under it (on mouse-over or focus) the reading types, words only, then
+                 "All categories" (the readings page, as the word itself). -->
+            {nav.map((n) => n.href === readingsHref ? (
+              <div class="hp-drop">
+                <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></a>
+                <div class="hp-list">
+                  {readingTypes.map((r) => <a href={r.href}>{r.label}</a>)}
+                  <a href={readingsHref}>{t("nav.allTypes")}</a>
+                </div>
+              </div>
+            ) : (
+              <a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a>
+            ))}
           </nav>
           <details class="search dropdown">
             <summary class="icon-btn" aria-label={t("search.open")}>

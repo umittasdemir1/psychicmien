@@ -1,0 +1,54 @@
+---
+// A reading type's own page (/{lang}/readings/{type}/: love, soulmate, career, tarot, blind, psychic, yesno, timing, dream, akashic, coffee): the breadcrumb
+// "All categories / <type>", the type's title and short text, then its readings. The header's Readings list and the
+// menu's reading types open these. Reading ids are numbers, so these paths never meet [id].astro's.
+import Base from "../../../layouts/Base.astro";
+import ListingCard from "../../../components/ListingCard.astro";
+import Banner from "../../../components/Banner.astro";
+import { LOCALES, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT, type UiKey } from "../../../i18n/ui";
+import { breadcrumbLd, ldGraph } from "../../../lib/seo";
+import { categoriesOf, popularListings, readingCategories, type Category } from "../../../lib/etsy";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => readingCategories.map((type) => ({ params: { lang, type } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const type = Astro.params.type as Category;
+const t = useT(lang);
+const title = t(`type.${type}.title` as UiKey);
+const text = t(`type.${type}.text` as UiKey);
+const own = popularListings.filter((l) => categoriesOf(l).includes(type));
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.allTypes"), href: localeUrl(lang, "readings") },
+  { name: title, href: localeUrl(lang, `readings/${type}`) },
+]);
+---
+
+<Base lang={lang} title={title} description={text} path={`readings/${type}`}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
+  <section class="page-hero">
+    <div class="container-wide crumbs-row">
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang, "readings")}>{t("nav.allTypes")}</a><span aria-hidden="true">/</span><span>{title}</span></nav>
+    </div>
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="lead">{text}</p>
+    </div>
+    <Banner name={type} />
+  </section>
+
+  <section class="section" style="padding-block-start: 1rem">
+    <div class="container">
+      {own.length === 0 ? (
+        <p class="note">{t("readings.empty")}</p>
+      ) : (
+        <div class="grid">
+          {own.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

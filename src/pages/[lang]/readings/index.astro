@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import { localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -15,14 +16,17 @@ const filters = readingCategories;
 
 <Base lang={lang} title={t("seo.readings.title")} description={t("seo.readings.description")} path="readings">
   <section class="page-hero">
-    <div class="container">
+    <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("readings.title")}</span></nav>
+    </div>
+    <div class="container">
       <h1>{t("readings.heading")}</h1>
       <p class="lead">{t("readings.subtitle")}</p>
     </div>
   </section>
 
   <section class="section" style="padding-block-start: 1rem">
+    <Spot name="swallows" side="end" at="30%" size={210} tilt={4} />
     <div class="container">
       {popularListings.length === 0 ? (
         <p class="note">{t("readings.empty")}</p>
@@ -65,7 +69,7 @@ const filters = readingCategories;
         none.hidden = cards.some((c) => !c.hidden);
         return btn;
       };
-      // The header's reading-type menu links here with ?c=<type>, the header search with ?q=<words>.
+      // Old links may still carry ?c=<type> (the types have their own pages now); the header search sends ?q=<words>.
       apply(params.get("c") || "");
       bar.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-filter]");

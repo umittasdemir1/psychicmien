@@ -8,6 +8,7 @@ import Forward from "@lucide/astro/icons/forward";
 import Reply from "@lucide/astro/icons/reply";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import Spot from "../../components/Spot.astro";
 import ListingCard from "../../components/ListingCard.astro";
 import ReviewList from "../../components/ReviewList.astro";
 import SignGrid from "../../components/SignGrid.astro";
@@ -158,6 +159,7 @@ const faqLd = {
 
   <!-- The free tarot reading, between the hero and the readings: the hero's "Tarot reading" link scrolls down to it. -->
   <section class="home-tarot" id="tarot" aria-labelledby="tarot-title">
+    <Spot name="keyhole-sunrise" side="end" at="48%" size={130} tilt={6} />
     <div class="container">
       <div class="section-head center">
         <h2 id="tarot-title">{t("tarot.title")}</h2>
@@ -168,6 +170,8 @@ const faqLd = {
   </section>
 
   <section class="section home-readings" id="readings" style="padding-block-start: 0">
+    <Spot name="coin-flowers" side="start" at="26%" size={150} tilt={-8} />
+    <Spot name="love-letter" side="end" at="82%" size={200} tilt={10} />
     <div class="container">
       <div class="section-head center">
         <h2>{t("home.featured")}</h2>
@@ -231,6 +235,7 @@ const faqLd = {
 
   {picked.length > 0 && (
     <section class="section on-night reviews-section">
+      <Spot name="flying-envelopes" side="start" at="58%" size={210} tilt={-4} />
       <div class="container">
         <div class="section-head center">
           <h2>{t("reviews.title")}</h2>
@@ -249,6 +254,7 @@ const faqLd = {
   )}
 
   <section class="section">
+    <Spot name="lotus" side="end" at="6%" size={130} tilt={8} />
     <div class="container about">
       {photo && (
         <div class="about-photo">
@@ -268,6 +274,7 @@ const faqLd = {
   </section>
 
   <section class="section" style="padding-block-start: 0">
+    <Spot name="hourglass" side="start" at="64%" size={120} tilt={-10} />
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">{t("horoscope.updated")}</span>
@@ -279,6 +286,8 @@ const faqLd = {
   </section>
 
   <section class="section" style="padding-block-start: 0">
+    <Spot name="brass-key" side="end" at="14%" size={150} tilt={18} />
+    <Spot name="olive-branch" side="start" at="88%" size={230} tilt={-6} />
     <div class="container">
       <div class="section-head center">
         <h2>{t("faq.title")}</h2>

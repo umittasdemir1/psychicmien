@@ -121,29 +121,47 @@ export function listingText(listing: Listing, lang: Locale): ListingText {
   return tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" };
 }
 
-export const CATEGORIES = ["love", "career", "tarot", "psychic", "yesno", "coffee"] as const;
+export const CATEGORIES = ["love", "soulmate", "career", "tarot", "blind", "psychic", "yesno", "timing", "dream", "akashic", "coffee"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-const CATEGORY_PATTERNS: Record<Category, RegExp> = {
-  love: /love|soulmate|twin flame|relationship|marr|feel about me/i,
-  career: /career|job|business|money|work/i,
-  tarot: /tarot/i,
-  psychic: /psychic|clairvoyant|medium|akashic|dream|intuitive/i,
-  yesno: /yes or no|pendulum|time frame|timing/i,
-  coffee: /coffee/i,
+/**
+ * How a listing falls into a type. Most types go by the reading's own name (shortTitle: "Love Tarot Reading"), not by
+ * the long list of keywords after it on Etsy ("... Love, Career and Future Predictions"), so a coffee reading is not
+ * also a love and a career reading. The `full` ones look at the whole title: their words only come up there when the
+ * reading really covers them (soulmate and twin flame, "When will I get married?", timing predictions).
+ */
+const CATEGORY_RULES: Record<Category, { re: RegExp; full?: true; wide?: RegExp }> = {
+  love: { re: /love|relationship|soulmate|marr/i },
+  soulmate: { re: /soulmate|twin flame/i, full: true },
+  // Career also takes the general readings whose title offers it ("Tarot Reading for Love and Career"), but never the
+  // coffee reading, which only lists it among its keywords.
+  career: { re: /career|job|business|money/i, wide: /career/i },
+  tarot: { re: /tarot/i },
+  blind: { re: /blind/i, full: true },
+  psychic: { re: /psychic|clairvoyant|medium|intuitive/i },
+  yesno: { re: /yes or no|pendulum/i },
+  timing: { re: /time frame|timing|when will/i, full: true },
+  dream: { re: /dream/i, full: true },
+  akashic: { re: /akashic|past li/i, full: true },
+  coffee: { re: /coffee/i, full: true },
 };
 
-export const categoriesOf = (listing: Listing): Category[] =>
-  CATEGORIES.filter((c) => CATEGORY_PATTERNS[c].test(listing.title));
+const matches = (c: Category, listing: Listing) => {
+  const rule = CATEGORY_RULES[c];
+  if (rule.re.test(rule.full ? listing.title : shortTitle(listing))) return true;
+  return !!rule.wide && rule.wide.test(listing.title) && !CATEGORY_RULES.coffee.re.test(listing.title);
+};
+
+export const categoriesOf = (listing: Listing): Category[] => CATEGORIES.filter((c) => matches(c, listing));
 
 /**
  * The one reading type that best names a listing ("Love reading", "Tarot reading"): matched against its short title
  * first, most specific type first, then against the full title.
  */
-const MAIN_ORDER: Category[] = ["coffee", "yesno", "love", "career", "tarot", "psychic"];
+const MAIN_ORDER: Category[] = ["coffee", "dream", "akashic", "yesno", "timing", "love", "career", "blind", "tarot", "psychic", "soulmate"];
 export const mainCategory = (listing: Listing): Category | undefined => {
   const short = shortTitle(listing);
-  return MAIN_ORDER.find((c) => CATEGORY_PATTERNS[c].test(short)) ?? MAIN_ORDER.find((c) => CATEGORY_PATTERNS[c].test(listing.title));
+  return MAIN_ORDER.find((c) => CATEGORY_RULES[c].re.test(short)) ?? MAIN_ORDER.find((c) => matches(c, listing));
 };
 
 /** The reading types that have at least one listing, in CATEGORIES order (menu and filter chips). */

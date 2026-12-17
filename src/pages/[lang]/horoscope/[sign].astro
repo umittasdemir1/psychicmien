@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import SignGrid from "../../../components/SignGrid.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
@@ -51,12 +52,14 @@ const articleLd = text && daily.date ? {
 <Base lang={lang} title={t("seo.sign.title", { sign: name })} description={description} path={`horoscope/${sign}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
   <section class="page-hero">
-    <div class="container">
+    <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
         <a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span>
         <a href={localeUrl(lang, "horoscope")}>{t("horoscope.title")}</a><span aria-hidden="true">/</span>
         <span>{name}</span>
       </nav>
+    </div>
+    <div class="container">
       <span class="sign-hero-icon"><img src={signIcon(sign)} alt="" width="72" height="72" /></span>
       <h1 class="sign-name">{name}</h1>
       <p class="eyebrow">{range}</p>
@@ -64,6 +67,7 @@ const articleLd = text && daily.date ? {
   </section>
 
   <section class="section" style="padding-block-start: 0.5rem">
+    <Spot name="calendar-pages" side="start" at="4%" size={200} tilt={-6} />
     <div class="container">
       <article class="reading-text">
         <header>
@@ -92,6 +96,7 @@ const articleLd = text && daily.date ? {
   )}
 
   <section class="section" style="padding-block-start: 0">
+    <Spot name="pendulum" side="end" at="34%" size={130} tilt={10} />
     <div class="container">
       <div class="section-head">
         <h2>{t("horoscope.others")}</h2>

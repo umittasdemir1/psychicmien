@@ -2,6 +2,7 @@
 // A reading's own page: its pictures, name, rating, price, the buy button (the only link on to Etsy), its Etsy
 // description, its reviews and similar readings. One page per Etsy listing id and language: /{lang}/readings/{id}/.
 import Base from "../../../layouts/Base.astro";
+import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import ReviewList from "../../../components/ReviewList.astro";
 import Stars from "../../../components/Stars.astro";
@@ -108,13 +109,14 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
   {untranslated && <meta slot="head" name="robots" content="noindex" />}
 
   <section class="section product" style="padding-block-start: 1rem">
-    <div class="container">
+    <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
         <a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span>
         <a href={localeUrl(lang, "readings")}>{t("readings.title")}</a><span aria-hidden="true">/</span>
         <span lang={textLang} dir="auto">{name}</span>
       </nav>
-
+    </div>
+    <div class="container">
       <div class="product-grid">
         <div class="product-gallery">
           <div class="product-main">
@@ -178,6 +180,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 
   {shown.length > 0 && (
     <section class="section on-night reviews-section" id="product-reviews">
+      <Spot name="pearl" side="end" at="12%" size={170} tilt={8} />
       <div class="container">
         <div class="section-head center">
           <h2>{t("product.reviews")}</h2>
@@ -192,6 +195,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 
   {related.length > 0 && (
     <section class="section">
+      <Spot name="sealed-envelope" side="start" at="46%" size={160} tilt={-12} />
       <div class="container">
         <div class="section-head center">
           <h2>{t("product.related")}</h2>

@@ -116,7 +116,7 @@ const positions = [
         {readingsBelow ? (
           <a class="btn btn-primary btn-lg" href={readingsBelow}>{t("tarot.ctaButton")}<ChevronsDown class="nudge-down" size={20} stroke-width={1.75} aria-hidden="true" /></a>
         ) : (
-          <a class="btn btn-primary btn-lg" href={`${localeUrl(lang, "readings")}?c=tarot`}>{t("tarot.ctaButton")}</a>
+          <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings/tarot")}>{t("tarot.ctaButton")}</a>
         )}
       </div>
     </div>

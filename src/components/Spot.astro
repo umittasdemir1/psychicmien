@@ -1,0 +1,35 @@
+---
+// A small hand-drawn object at the page's edge (keen.com scatters its spot illustrations like this): on the left
+// (side="start") or right ("end") of the section it is put in (as a direct child of the <section>), at a height `at`
+// of it, partly off the screen and behind the section's content. One here and one there, sides and heights varied.
+// Decorative and out of the page's flow; loaded only when it comes near the screen. The masters are in KucukResimler/
+// (WebP, at most 900 px); the build makes the two sizes a screen loads.
+import { Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  side: "start" | "end";
+  /** How far down the section its top sits, e.g. "30%". */
+  at: string;
+  /** Largest width on screen, in px (phones get less). */
+  size?: number;
+  /** Turn, in degrees. */
+  tilt?: number;
+}
+const { name, side, at, size = 150, tilt = 0 } = Astro.props;
+const spots = import.meta.glob<{ default: ImageMetadata }>("/KucukResimler/*.webp", { eager: true });
+const art = spots[`/KucukResimler/${name}.webp`]?.default;
+if (!art) throw new Error(`No spot illustration KucukResimler/${name}.webp`);
+---
+
+<Image
+  src={art}
+  alt=""
+  aria-hidden="true"
+  class={`spot spot-${side}`}
+  style={`--spot-w: ${size}px; --spot-tilt: ${tilt}deg; --spot-at: ${at}`}
+  widths={[size, size * 2]}
+  sizes={`${size}px`}
+  loading="lazy"
+  decoding="async"
+/>

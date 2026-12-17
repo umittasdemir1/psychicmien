@@ -215,9 +215,13 @@ b {
 
 /* Red text only in the home page title, the zodiac sign names and sale prices (.listing-cta, the search card's
    .price-now); everything else is black. */
+/* The home page's heading and every inner page's (readings, reading types, horoscope, signs, the free tarot): one red,
+   one weight, so the pages read as one site; inner ones stay a size smaller than the home page's. */
 .hero h1,
+.page-hero h1,
 .sign-name {
   color: var(--ink);
+  font-weight: 400;
 }
 
 .on-night :is(h1, h2, h3, strong, b),
@@ -547,6 +551,100 @@ main {
 .header-pages a:hover,
 .header-pages a[aria-current="page"] {
   background: var(--bg-soft);
+}
+
+/* Readings in the header: a chevron after the word, and the reading types under it on mouse-over or keyboard focus, one
+   under the other, words only, in a white card centred under the word with a small point toward it. */
+.hp-drop {
+  position: relative;
+}
+
+.header-pages a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hp-chev {
+  inline-size: 20px;
+  block-size: 20px;
+  transition: rotate 0.2s;
+}
+
+.hp-drop:is(:hover, :focus-within) .hp-chev {
+  rotate: 180deg;
+}
+
+.hp-list {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + 12px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 15rem;
+  padding: 8px 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 10px rgb(var(--shadow-rgb) / 4.5%), 0 0 48px rgb(var(--shadow-rgb) / 12%);
+  /* Hidden (not focusable) until opened; it fades in at once and closes only after a short wait, so a mouse that
+     leaves the word and the panel for a moment on its way across (a slanted path) does not lose it. */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s 0.25s, visibility 0s 0.4s;
+}
+
+[dir="rtl"] .hp-list {
+  translate: 50% 0;
+}
+
+/* The gap between the word and the card still counts as over it, so the mouse can cross it. */
+.hp-list::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -13px;
+  block-size: 13px;
+}
+
+/* The point at the card's top, toward the word: a small square turned on its corner, its lower half under the card. */
+.hp-list::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: 50%;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-start: -6px;
+  border-block-start: 1px solid var(--glass-edge);
+  border-inline-start: 1px solid var(--glass-edge);
+  background: var(--surface);
+  rotate: 45deg;
+}
+
+[dir="rtl"] .hp-list::after {
+  rotate: -45deg;
+}
+
+.hp-drop:is(:hover, :focus-within) .hp-list {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.15s, visibility 0s;
+}
+
+.header-pages .hp-list a {
+  display: block;
+  padding: 11px 22px;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-chev { transition: none; }
 }
 
 /* The header's buttons and links are never selected as text. */
@@ -2616,6 +2714,60 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   justify-items: center;
 }
 
+/* A reading type's illustration ([type].astro): wide, with no background, centred under the heading and its text. */
+.type-art {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(1rem, 3vw, 2rem);
+}
+
+.type-art img {
+  inline-size: min(100%, 86rem);
+  block-size: auto;
+}
+
+/* Spot illustrations (Spot.astro): small hand-drawn objects scattered at the page's edges, one here and one there,
+   partly off the screen, behind the section's content (above its background), at different heights, never caught by
+   the mouse. Smaller on phones. main clips what leaves the screen, so the page never scrolls sideways. */
+main {
+  overflow-x: clip;
+}
+
+section:has(> .spot) {
+  position: relative;
+  isolation: isolate;
+}
+
+.spot {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: var(--spot-at);
+  inline-size: clamp(64px, 11vw, var(--spot-w));
+  block-size: auto;
+  rotate: var(--spot-tilt);
+  pointer-events: none;
+  user-select: none;
+}
+
+.spot-start {
+  inset-inline-start: calc(clamp(64px, 11vw, var(--spot-w)) * -0.38);
+}
+
+.spot-end {
+  inset-inline-end: calc(clamp(64px, 11vw, var(--spot-w)) * -0.38);
+}
+
+/* Wide screens have room beside the content: the objects come further in. */
+@media (min-width: 1500px) {
+  .spot-start { inset-inline-start: 1vw; }
+  .spot-end { inset-inline-end: 1vw; }
+}
+
+/* The breadcrumb's own row, as wide as the header's: it starts under the menu button, not in the middle. */
+.crumbs-row {
+  margin-block-end: 1rem;
+}
+
 .crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -3503,9 +3655,6 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 /* ---------- Reading page (/readings/{id}) ----------
    The gallery at the start, the name, rating, price and buy button beside it (one above the other on phones); the
    Etsy description under them, then the reading's reviews and similar readings. */
-.product .crumbs {
-  margin-block-end: 1.25rem;
-}
 
 .product-grid {
   display: grid;
