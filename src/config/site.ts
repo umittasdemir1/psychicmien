@@ -7,6 +7,9 @@ export const SITE = {
   /** The brand's own social profiles (Pinterest, Instagram, ...), full URLs: search engines read them as the same
    * brand (schema.org sameAs). Add each one when it exists. */
   profiles: [] as string[],
+  /** The site's email addresses (Cloudflare Email Routing). The legal pages show them: hello for orders and anything
+   * else, legal for privacy requests and the legal pages. */
+  email: { hello: "hello@wizyclub.com", legal: "legal@wizyclub.com" },
 } as const;
 
 /**

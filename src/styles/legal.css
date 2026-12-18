@@ -1,0 +1,83 @@
+/* ---------- Legal pages ----------
+   Privacy, terms, disclaimer, refunds: one plain reading column (after solimbic.com's legal pages), the four pages
+   linked at the top, the current one in ink. Unnumbered sentence-case headings, bold lead-ins in ink. The column starts
+   at the top of the first screen, not centred in it: it is long text, read from the top. */
+main > section.legal {
+  justify-content: flex-start;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 8vw, 5rem);
+}
+
+.legal-column {
+  max-inline-size: 45rem;
+  line-height: 1.7;
+}
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-block-end: clamp(2rem, 5vw, 3rem);
+  font-size: 0.9rem;
+}
+
+.legal-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.legal-nav a:hover {
+  color: var(--ink);
+}
+
+.legal-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal-notice {
+  margin-block-end: 2rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.legal h1 {
+  margin-block-end: 0.4rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+.legal-updated {
+  margin-block-end: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.legal article h2 {
+  margin-block: 2.25rem 0.6rem;
+  font-size: 1.35rem;
+}
+
+.legal article :is(p, ul) {
+  margin-block: 0 0.9rem;
+}
+
+.legal article ul {
+  padding-inline-start: 1.25rem;
+}
+
+.legal article li {
+  margin-block-end: 0.4rem;
+}
+
+.legal article strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal article a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

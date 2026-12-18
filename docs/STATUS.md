@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-16. Full research report (competitors, revenue, design direction):
+Last updated: 2026-12-18. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## Decisions
@@ -63,13 +63,21 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
    2. Horoscope sign pages: a stable section under the daily text (traits, element, ruling planet, compatibility).
    3. Turkish coffee reading guide + symbol dictionary (tr, ar, ru first).
    4. About / Meet Mien: to be designed together with the user (not started on purpose).
-   5. Contact, Privacy, Terms, affiliate disclosure, "for entertainment" footer note (drafts by Claude, user approves;
-      needs a contact email).
+   5. Done 2026-12-18 in English: Privacy, Terms, Disclaimer (with the affiliate disclosure) and Refunds, at
+      `/[lang]/{privacy,terms,disclaimer,refunds}/` (texts in `src/content/legal/{lang}/`, `src/lib/legal.ts`), styled after
+      solimbic.com's legal pages; "for entertainment" note and a Legal column in the footer. Rules agreed with the user:
+      no Whop or Etsy names in the texts (providers by kind), brand only (no personal name), hello@ and legal@wizyclub.com
+      (`SITE.email`, Cloudflare Email Routing still to be set up by the user), full refund until delivery and none after,
+      questions/readings/emails kept 30 days, cup photos 7 days, automated content described as made "with the help of
+      our data providers" (no "AI" wording). Next: translate into es/tr/ar/ru after the user's approval (untranslated
+      pages show English, noindex, out of the sitemap). The FAQ still says orders are on Etsy: the user handles it.
    6. Social profiles (Pinterest first) → `SITE.profiles` in `src/config/site.ts` (schema.org sameAs).
    7. Done 2026-12-18: lighter pages. The readings for favorites, the watchlist and search are one file per language
       (`/data/saved-{lang}.json?v=<hash>`, `src/lib/saved-data.ts`), the site's script is one cached file
       (`src/scripts/site/`), stars are one symbol per page; the home page went from 34 KB to 22 KB (gzip). Also:
       `Base.astro` split into `src/components/site/`, `global.css` into parts under `src/styles/`, `migration/` removed.
-   8. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
+   8. Payments on the site with Whop (Whop is merchant of record; static checkout, webhook later in the panel):
+      plan in `docs/WHOP-PLAN.md` (draft 2026-12-18, waiting for the user's decisions in stage 0). Needs 5 first.
+   9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.

@@ -1,0 +1,102 @@
+# WizyClub ödeme planı (Whop)
+
+Durum: taslak, 2026-12-18. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
+Etiketler: **[Sen]** = senin yapman ya da onaylaman gereken, **[Ben]** = Claude'un yaptığı.
+
+## Özet
+
+```
+wizyclub.com (statik)   → okuma sayfası → /[lang]/checkout/[okuma]/  (soru formu + Whop gömülü ödeme formu)
+                                             └─ ödeme Whop'ta (cdn.whop.com), sonra /[lang]/checkout/thanks/
+Whop                    → satıcı kaydı (Merchant of Record): kartı çeker, vergiyi hesaplar, iade/itiraz, Türkiye'ye ödeme
+sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
+                          4B: payment.succeeded webhook → panel Worker (thedottiefamily), Etsy siparişlerinin yanında
+```
+
+- Müşteri ve vitrin bizim, kasa Whop'un. Statik siteye Worker eklenmez; ödeme sayfası sunucu kodu ve API anahtarı
+  olmadan çalışır (plan kimliği fiyatı belirler).
+- Dönüş adresindeki `status=succeeded` kanıt değildir (herkes yazabilir). Sipariş yalnızca Whop panelinden ya da imzalı
+  webhook'tan kesinleşir.
+- Etsy kuralı: Etsy mesajlarında ya da Etsy siparişlerinde müşteri Whop'a/siteye yönlendirilmez.
+- Her şey `PAYMENTS.enabled` ayarının arkasında başlar (false). Ziyaretçiler yarım bir şey görmez.
+
+### Araştırma notları (Whop belgeleri, 2026-12-18)
+
+- Ücretler: yurt içi kart %2,7 + 0,30 $; yabancı kart +%1,5; döviz çevrimi +%1; itiraz 15 $; aylık ücret yok.
+  Para çekme: ülkeye göre değişir (Türkiye rakamı hesap açılınca görülecek). Kaynak: docs.whop.com/payments-and-billing/fees/fees
+- Vergi: "Whop toplar, sen ödersin" %0,5 (90+ ülke); "Whop toplar ve öder" %2 (yalnız ABD/AB/İngiltere); ya da kendin.
+- Türkiye para çekme ülkeleri arasında, yaptırım listesinde değil. Kimlik + banka doğrulaması (KYC) gerekir.
+- Yasaklılar listesinde tarot/astroloji/fal yok; ama "terapi, ruh sağlığı hizmetleri" ve "dini kuruluşlar" yasak ve Whop
+  her kategoriyi kendi kararıyla kapatabilir → önce yazılı onay.
+- Gömülü form: `<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements>`,
+  `WhopElements().checkout.create({ plan, metadata, returnUrl, locale, appearance })`. `metadata` en çok 40 alan.
+- Webhook: Standard Webhooks imzası (HMAC-SHA256, `webhook-id`/`webhook-timestamp`/`webhook-signature`), 5 sn içinde
+  2xx, en az bir kez teslim (tekrarlar `webhook-id` ile ayıklanır), sıra garanti değil.
+
+---
+
+## Aşama 0: Kararlar
+
+- [ ] 0.1 **[Sen]** Whop'ta ne satılacak: (a) Etsy'deki okumaların aynısı, (b) sadece yeni ürünler (abonelik, paket),
+      (c) ikisi.
+- [ ] 0.2 **[Sen]** Fiyat: Etsy ile aynı mı, daha düşük mü? `SALE.percent` Whop fiyatlarına da uygulanacak mı?
+- [ ] 0.3 **[Sen]** Kartlarda butonlar: öneri "Sitede satın al" ana buton, "Etsy'de gör" ikinci seçenek.
+- [ ] 0.4 **[Sen]** Satıcı kimliği: şahıs mı, şirket mi (Whop hesabı, fatura ve yasal sayfalar buna göre yazılır).
+
+## Aşama 1: Hesap ve onay
+
+- [ ] 1.1 **[Sen]** Whop hesabı aç; KYC (kimlik + Türkiye banka hesabı). **[Ben]** Ekran ekran tarif ederim.
+      Türkiye'ye para çekme yöntemini ve ücretini not ederiz.
+- [ ] 1.2 **[Ben]** Whop Destek'e kategori onayı için taslak mesaj (ne satıldığı, "eğlence amaçlı" çerçevesi, terapi/
+      sağlık/finans tavsiyesi olmadığı). **[Sen]** Gönder; yazılı onay gelmeden Aşama 3 yayına alınmaz.
+- [ ] 1.3 **[Sen]** Vergi ayarı (öneri: "Whop toplar, sen ödersin" %0,5) ve mali müşavirle Türkiye'deki gelir beyanı.
+- [ ] 1.4 **[Sen]** Whop API anahtarlarını (sandbox + canlı) `.env.local` dosyasına koy; sohbete yapıştırma.
+
+## Aşama 2: Ürünler
+
+- [ ] 2.1 **[Ben]** Sandbox'ta her okuma için ürün ve fiyat (plan); `scripts/sync-whop-plans.ts` ile ya da panelden.
+- [ ] 2.2 **[Ben]** Eşleme dosyası `src/config/whop.ts`: Etsy ilan kimliği → `plan_…` (sandbox ve canlı ayrı).
+- [ ] 2.3 **[Ben]** Fiyat Etsy'den gelen fiyat ve `SALE.percent` ile tutarsızsa derleme uyarı verir.
+- [ ] 2.4 **[Ben]** Canlıda aynı ürünler, onaydan sonra.
+
+## Aşama 3: Site (Astro)
+
+- [ ] 3.1 **[Ben]** `src/config/site.ts` içine `PAYMENTS.enabled` (false ile başlar).
+- [ ] 3.2 **[Ben]** Ödeme sayfası `/[lang]/checkout/[okuma]/`: okuma özeti, soru formu (soru, ad, doğum tarihi,
+      isteğe bağlı fotoğraf yok), sonra Whop gömülü formu (`locale` dile göre, `appearance` site temasına göre).
+      Form verisi `metadata` ile siparişe eklenir; uzunluk sınırı sandbox'ta denenir. 5 dil, Arapça sağdan sola,
+      "her bölüm bir ekran" kuralı.
+- [ ] 3.3 **[Ben]** Teşekkür sayfası `/[lang]/checkout/thanks/`: "Siparişin alındı, e-postanı kontrol et" (ödendi
+      demez); teslim süresi FAQ'daki kurala göre (12:00–22:00 TR saati içinde 1 saat, yoksa ertesi çalışma günü).
+- [ ] 3.4 **[Ben]** Whop betiği yalnızca ödeme sayfalarında yüklenir; diğer sayfalar bugünkü kadar hafif kalır.
+- [ ] 3.5 **[Ben]** `public/_headers`: CSP'ye `cdn.whop.com` ve Whop iframe/bağlantı adresleri, sadece gerekenler.
+- [ ] 3.6 **[Ben]** Okuma kartları ve okuma sayfası: ayar açıkken "Sitede satın al" butonu; Etsy bağlantısı ve Etsy
+      atıf notu kalır.
+- [ ] 3.7 **[Ben]** Ödeme sayfaları `noindex`, site haritasında yok.
+
+## Aşama 4: Sipariş takibi
+
+- [ ] 4A.1 **[Sen]** Whop'ta sipariş e-posta bildirimlerini aç. Siparişler Whop panelinde; okuma müşterinin e-postasına
+      gönderilir. Sunucu yok.
+- [ ] 4A.2 **[Ben]** Teslim e-postası için 5 dilde şablon metinler (sen kopyalayıp kullanırsın).
+- [ ] 4B.1 (birkaç gerçek siparişten sonra) **[Ben]** Panel reposunda `POST /webhooks/whop`: imza doğrulama, 5 dakikadan
+      eski bildirimi reddetme, `webhook-id` ile tekrar ayıklama, 5 sn içinde yanıt.
+- [ ] 4B.2 **[Ben]** Panelde Whop siparişleri Etsy siparişlerinin yanında (kaynak: Whop); `payment.succeeded`,
+      `refund` ve `dispute.*` olayları işlenir. D1 bütçe kuralları (D29/D34) geçerli.
+- [ ] 4B.3 **[Ben]** Whop'ta webhook kaydı, gizli anahtar panel Worker'ının gizli değerlerine.
+
+## Aşama 5: Deneme ve açılış
+
+- [ ] 5.1 **[Ben]** Sandbox'ta test kartıyla 5 dilde uçtan uca deneme (başarılı, reddedilen, 3DS isteyen kart).
+- [ ] 5.2 **[Ben]** Canlıda gizli deneme: ayar kapalıyken ödeme sayfası sadece doğrudan adresle açılır.
+      **[Sen]** Küçük bir gerçek ödeme + iade.
+- [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay).
+- [ ] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (STATUS.md yapılacaklar 6.5).
+- [ ] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, STATUS.md güncellemesi.
+- [ ] 5.6 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop ücretlerinin gerçek oranı.
+
+## Aşama 6: Sonra (ayrıca karar verilecek)
+
+- [ ] 6.1 Abonelik ürünleri (aylık okuma) — Whop abonelik fiyatlarını destekliyor.
+- [ ] 6.2 Üyelikle bağlantı (UYELIK-PLAN.md): üye hesabında "Siparişlerim".
+- [ ] 6.3 Whop affiliate kodları (`affiliateCode`) ile ortaklık programı.

@@ -1,0 +1,36 @@
+---
+// The legal pages (privacy, terms, disclaimer, refunds): one plain reading column, after solimbic.com's legal pages.
+// Texts and placeholders: src/lib/legal.ts. A page still in English outside /en/ says so and is noindex until translated.
+import Base from "../../layouts/Base.astro";
+import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+import { LEGAL_PAGES, legalDoc, legalLabel, legalLangs, type LegalPage } from "../../lib/legal";
+
+export const getStaticPaths = () => LOCALES.flatMap((lang) => LEGAL_PAGES.map((legal) => ({ params: { lang, legal } })));
+
+const lang = Astro.params.lang as Locale;
+const page = Astro.params.legal as LegalPage;
+const t = useT(lang);
+const doc = await legalDoc(page, lang);
+const updated = new Intl.DateTimeFormat(LOCALE_META[lang].tag, { day: "numeric", month: "long", year: "numeric" }).format(doc.updated);
+---
+
+<Base lang={lang} title={doc.title} description={doc.description} path={page} alternates={legalLangs(page)}>
+  {!doc.translated && <meta slot="head" name="robots" content="noindex" />}
+  <section class="legal">
+    <div class="container legal-column">
+      <nav class="legal-nav" aria-label={t("footer.legal")}>
+        {LEGAL_PAGES.map((p) => (
+          <a href={localeUrl(lang, p)} aria-current={p === page ? "page" : undefined}>{t(legalLabel(p))}</a>
+        ))}
+      </nav>
+      {!doc.translated && <p class="legal-notice">{t("legal.inEnglish")}</p>}
+      <article lang={doc.translated ? undefined : "en"} dir={doc.translated ? undefined : "ltr"}>
+        <h1>{doc.title}</h1>
+        <p class="legal-updated">{t("legal.updated", { date: updated })}</p>
+        <Fragment set:html={doc.html} />
+      </article>
+    </div>
+  </section>
+</Base>

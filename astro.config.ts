@@ -1,13 +1,22 @@
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 // Reading pages that have a translation, as "lang:id" (scripts/translate-listings.ts).
 const translated = (() => {
   try {
     const file = JSON.parse(readFileSync(new URL("./src/data/etsy/translations.json", import.meta.url), "utf8")) as { listings?: Record<string, { texts?: Record<string, unknown> }> };
     return new Set(Object.entries(file.listings ?? {}).flatMap(([id, e]) => Object.keys(e.texts ?? {}).map((l) => `${l}:${id}`)));
+  } catch { return new Set<string>(); }
+})();
+
+// Legal pages that have their own text, as "lang:page" (src/content/legal/{lang}/{page}.md); the others show the
+// English text, noindex, so they stay out of the sitemap.
+const legalTexts = (() => {
+  try {
+    return new Set(readdirSync(new URL("./src/content/legal/", import.meta.url)).flatMap((l) =>
+      readdirSync(new URL(`./src/content/legal/${l}/`, import.meta.url)).map((f) => `${l}:${f.replace(/\.md$/, "")}`)));
   } catch { return new Set<string>(); }
 })();
 
@@ -105,7 +114,8 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname;
         const m = path.match(/^\/([a-z]{2})\/readings\/(\d+)\/?$/);
-        return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`));
+        const legal = path.match(/^\/([a-z]{2})\/(privacy|terms|disclaimer|refunds)\/?$/);
+        return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`)) && !(legal && !legalTexts.has(`${legal[1]}:${legal[2]}`));
       },
       // The horoscope pages change every day: tell crawlers when. Other pages get no lastmod rather than a made-up one.
       serialize(item) {

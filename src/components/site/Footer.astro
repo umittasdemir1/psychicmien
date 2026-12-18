@@ -1,11 +1,13 @@
 ---
-// Footer: the logo, the pages and the Etsy shop, the languages, and the Etsy attribution notice (required on every page).
+// Footer: the logo, the pages and the Etsy shop, the languages, the legal pages, the "for entertainment" note and the
+// Etsy attribution notice (required on every page).
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { etsyShopLink } from "../../lib/etsy";
 import { siteNav } from "../../lib/nav";
 import { SITE, ETSY_ATTRIBUTION } from "../../config/site";
+import { LEGAL_PAGES, legalLabel } from "../../lib/legal";
 
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
@@ -34,8 +36,15 @@ const { pages } = siteNav(lang);
           {LOCALES.map((l) => <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag}>{LOCALE_META[l].name}</a></li>)}
         </ul>
       </nav>
+      <nav aria-labelledby="footer-legal-pages">
+        <h2 id="footer-legal-pages">{t("footer.legal")}</h2>
+        <ul>
+          {LEGAL_PAGES.map((p) => <li><a href={localeUrl(lang, p)}>{t(legalLabel(p))}</a></li>)}
+        </ul>
+      </nav>
     </div>
     <div class="footer-legal">
+      <p>{t("footer.note")}</p>
       <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
       <p>© {new Date().getFullYear()} {SITE.name}</p>
     </div>
