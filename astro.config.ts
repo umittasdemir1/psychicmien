@@ -115,6 +115,7 @@ export default defineConfig({
         const path = new URL(page).pathname;
         const m = path.match(/^\/([a-z]{2})\/readings\/(\d+)\/?$/);
         const legal = path.match(/^\/([a-z]{2})\/(privacy|terms|disclaimer|refunds)\/?$/);
+        if (/^\/[a-z]{2}\/checkout\//.test(path)) return false; // checkout and thank-you pages: noindex
         return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`)) && !(legal && !legalTexts.has(`${legal[1]}:${legal[2]}`));
       },
       // The horoscope pages change every day: tell crawlers when. Other pages get no lastmod rather than a made-up one.

@@ -1,0 +1,126 @@
+---
+// A reading's checkout page: Whop's embedded payment form (src/lib/whop.ts) beside the order summary (the reading, its
+// price and the buyer's answers from the reading's page, with a link back to change them). The answers are kept in the
+// tab by src/scripts/reading-form.js; opened without them, the page sends the buyer back to the reading's form. They
+// travel with the payment as metadata, so Mien finds them on the order. Never indexed, not in the sitemap; while
+// PAYMENTS.enabled is false nothing links here.
+import Base from "../../../layouts/Base.astro";
+import Plus from "@lucide/astro/icons/plus";
+import Minus from "@lucide/astro/icons/minus";
+import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl, readingUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { SALE } from "../../../config/site";
+import { etsyLink, etsySized, formatPrice, listingText, listings, salePrice, type Listing } from "../../../lib/etsy";
+import { checkoutPath, sitePlan, whopLocale } from "../../../lib/whop";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) =>
+    listings.filter((l) => l.id).map((listing) => ({ params: { lang, id: String(listing.id) }, props: { listing } })),
+  );
+}
+
+interface Props {
+  listing: Listing;
+}
+const { listing } = Astro.props;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const tag = LOCALE_META[lang].tag;
+const text = listingText(listing, lang);
+const textLang = LOCALE_META[text.lang].tag;
+const usd = listing.price.currency === "USD";
+const now = salePrice(listing.price);
+const plan = sitePlan(listing);
+const img = listing.images[0];
+const back = `${readingUrl(lang, listing.id)}#product-form`;
+// The answers shown in the summary, in the form's order (filled in by checkout.js).
+const fields = [
+  ["name", t("form.name")],
+  ["birth", t("form.birth")],
+  ["country", t("form.country")],
+  ["questions", t("form.questions")],
+  ["second", t("form.second")],
+] as const;
+---
+
+<Base lang={lang} title={t("checkout.title", { name: text.name })} description={t("checkout.lead")} path={checkoutPath(listing.id)} alternates={[]} bare>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="checkout">
+    <div class="checkout-split">
+      <div class="checkout-pay-col">
+        <div class="checkout-pay-inner">
+          <h1 class="sr-only">{t("checkout.heading")}</h1>
+          {plan ? (
+            <div
+              id="checkout"
+              data-plan={plan}
+              data-id={listing.id}
+              data-lang={lang}
+              data-locale={whopLocale(lang)}
+              data-thanks={localeUrl(lang, "checkout/thanks")}
+              data-back={back}
+            >
+              <div id="whop-checkout" class="checkout-frame" aria-live="polite"></div>
+              <p id="checkout-error" class="checkout-error" hidden>
+                {t("checkout.error")} <a href={etsyLink(listing)} rel="noopener" target="_blank">{t("checkout.onEtsy")}</a>
+              </p>
+            </div>
+          ) : (
+            <div class="checkout-unavailable">
+              <p class="checkout-lead">{t("checkout.unavailable")}</p>
+              <a class="btn btn-primary btn-lg" href={etsyLink(listing)} rel="noopener" target="_blank">{t("checkout.onEtsy")}</a>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <aside class="checkout-sum-col" aria-label={t("checkout.summary")}>
+        <div class="checkout-sum-inner">
+          <div class="checkout-item">
+            <span class="checkout-thumb">
+              {img && <img src={etsySized(img.full, "300x300")} alt="" width="300" height="300" loading="eager" />}
+              <span class="checkout-qty" aria-hidden="true">1</span>
+            </span>
+            <a class="checkout-item-name" href={readingUrl(lang, listing.id)} lang={textLang} dir="auto">{text.name}</a>
+            <span class="checkout-item-price">
+              {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+              <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
+            </span>
+          </div>
+
+          {plan && (
+            <details class="checkout-answers">
+              <summary>
+                <h2>{t("checkout.details")}</h2>
+                <Plus size={18} stroke-width={1.5} class="faq-icon faq-plus" aria-hidden="true" />
+                <Minus size={18} stroke-width={1.5} class="faq-icon faq-minus" aria-hidden="true" />
+              </summary>
+              <dl id="checkout-answers">
+                {fields.map(([key, label]) => (
+                  <div data-field={key} hidden>
+                    <dt>{label}</dt>
+                    <dd dir="auto"></dd>
+                  </div>
+                ))}
+              </dl>
+              <a class="checkout-answers-edit" href={back}>{t("checkout.edit")}</a>
+            </details>
+          )}
+
+          <div class="checkout-sums">
+            <div><span>{t("checkout.subtotal")}</span><span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span></div>
+            <div class="checkout-total"><span>{t("checkout.total")}</span><span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span></div>
+          </div>
+
+          <div class="checkout-fine">
+            <p>{t("checkout.delivery")}</p>
+            <p class="checkout-terms">{t("checkout.agree")}<br /><a href={localeUrl(lang, "terms")}>{t("legal.terms")}</a> · <a href={localeUrl(lang, "refunds")}>{t("legal.refunds")}</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {plan && <script>import "../../../scripts/checkout.js";</script>}
+</Base>

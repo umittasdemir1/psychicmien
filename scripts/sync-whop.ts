@@ -21,6 +21,8 @@ const ACCOUNT_ID = "biz_CPonu9YThst3zL";
 const LISTINGS = new URL("../src/data/etsy/listings.json", import.meta.url);
 const OUT_DIR = new URL("../src/data/whop/", import.meta.url);
 const OUT = new URL("plans.json", OUT_DIR);
+/** Payment methods: Whop's defaults without crypto (user's choice, 2026-12-18). */
+const PAYMENT_METHODS = { enabled: [], disabled: ["crypto", "coinbase"], include_platform_defaults: true };
 const DRY = process.argv.includes("--dry");
 const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
 
@@ -121,6 +123,7 @@ for (const l of listings) {
         currency: "usd",
         visibility: "hidden",
         release_method: "buy_now",
+        payment_method_configuration: PAYMENT_METHODS,
         metadata: { etsy_listing_id: id },
       },
       `wizyclub-plan-${id}`,

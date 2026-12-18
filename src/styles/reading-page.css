@@ -1,25 +1,32 @@
 /* ---------- Reading page (/readings/{id}) ----------
-   The gallery at the start, the name, rating, price and buy button beside it (one above the other on phones); the
-   Etsy description under them, then the reading's reviews and similar readings. */
+   Laid out as the reading's Etsy page: the thumbnails in a column beside the big picture (arrows on its sides, the
+   heart and bookmark in its corner); beside them the name, price ("Now" price, the Etsy price struck, the sale and its
+   last day), the shop and its stars, the reading form with its buy button, then "About this reading" and "Delivery" as
+   open/close rows. On phones everything is one column and the thumbnails run sideways under the picture. */
 
 .product-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
 }
 
 .product-gallery {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  position: sticky;
+  inset-block-start: calc(var(--chrome, 0px) + 1rem);
 }
 
 .product-main {
+  position: relative;
+  grid-column: 2;
   overflow: hidden;
   aspect-ratio: 1;
   border-radius: var(--radius-card);
   background: var(--bg-soft);
-  box-shadow: var(--shadow-card);
 }
 
 .product-main img {
@@ -29,22 +36,33 @@
 }
 
 .product-thumbs {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
+  flex-direction: column;
   gap: 0.6rem;
-  overflow-x: auto;
+  max-block-size: min(70vh, 36rem);
+  overflow-y: auto;
   scrollbar-width: none;
 }
 
 .product-thumb {
   flex: none;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
+  inline-size: 4.25rem;
+  block-size: 4.25rem;
   padding: 0;
   overflow: hidden;
   border: 2px solid transparent;
   border-radius: 10px;
   background: var(--bg-soft);
+  opacity: 0.55;
   cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.product-thumb:hover,
+.product-thumb[aria-pressed="true"] {
+  opacity: 1;
 }
 
 .product-thumb[aria-pressed="true"] {
@@ -57,82 +75,46 @@
   object-fit: cover;
 }
 
-.product-info {
+/* The arrows on the big picture's sides and the heart and bookmark in its corner: round white buttons. */
+.product-step,
+.product-photo-actions .product-save {
   display: grid;
-  gap: 0.85rem;
-  align-content: start;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+  cursor: pointer;
 }
 
-.product-type {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--muted);
+.product-step {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
 }
 
-.product-info h1 {
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  line-height: 1.05;
+.product-prev {
+  inset-inline-start: 0.85rem;
 }
 
-.product-detail {
-  margin: 0;
-  font-size: 1.05rem;
-  color: var(--muted);
+.product-next {
+  inset-inline-end: 0.85rem;
 }
 
-.product-rating {
+[dir="rtl"] .product-step svg {
+  scale: -1 1;
+}
+
+.product-photo-actions {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 0.85rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.5rem;
-  margin: 0;
-}
-
-.product-rating a {
-  color: var(--text);
-  text-underline-offset: 0.25em;
-}
-
-.product-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin: 0.25rem 0 0;
-}
-
-.product-price .price-now {
-  color: var(--ink);
-  font-size: 2rem;
-  font-weight: 500;
-}
-
-.product-price .price-was {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.product-price .price-off {
-  display: inline-block;
-}
-
-.product-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-block-start: 0.5rem;
-}
-
-.product-buy {
-  flex: 1;
-  max-inline-size: 22rem;
-}
-
-.product-save {
-  flex: none;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  border: 1px solid var(--line);
 }
 
 .product-save[aria-pressed="true"] svg {
@@ -143,19 +125,208 @@
   color: var(--ink);
 }
 
-.product-note {
+.product-info {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.product-type {
   margin: 0;
   font-size: 0.9rem;
   color: var(--muted);
 }
 
-.product-about {
-  max-inline-size: 48rem;
-  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+.product-info h1 {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
 }
 
-.product-about h2 {
-  margin-block-end: 1rem;
+.product-price-block {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.product-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.product-price .price-label:empty {
+  display: none;
+}
+
+.product-price .price-label,
+.product-price .price-now {
+  color: var(--text);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.product-price .price-was {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.product-sale {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.product-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.product-shop {
+  font-weight: 600;
+}
+
+.product-rating a {
+  color: var(--text);
+  text-underline-offset: 0.25em;
+}
+
+.product-buy {
+  inline-size: 100%;
+}
+
+.product-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.product-note a {
+  color: inherit;
+}
+
+/* The reading form: Etsy's personalization fields, each with its hint and a character counter. */
+.reading-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.reading-form-title {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+.reading-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.reading-field-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.reading-field-optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.reading-field-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.reading-field textarea {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.reading-field textarea:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.reading-field textarea[aria-invalid="true"] {
+  border-color: var(--ink);
+}
+
+.reading-field-count {
+  justify-self: end;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.reading-form-submit {
+  inline-size: 100%;
+}
+
+/* "About this reading" and "Delivery": rows that open and close, a line above each. */
+.product-fold {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1rem;
+}
+
+.product-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.product-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-fold summary svg {
+  flex: none;
+  transition: rotate 0.2s ease;
+}
+
+.product-fold[open] summary svg {
+  rotate: 180deg;
+}
+
+.product-fold > p {
+  margin: 0.75rem 0 0;
+  line-height: 1.6;
+}
+
+.product-fold .product-desc {
+  margin-block-start: 0.75rem;
+}
+
+/* The description shows its start; "Learn more" opens the rest. */
+.product-desc-short {
+  max-block-size: 14rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.product-desc-short.product-desc-open {
+  max-block-size: none;
+  mask-image: none;
+}
+
+.product-more {
+  display: block;
+  margin: 0.75rem auto 0;
 }
 
 .product-desc {
@@ -189,7 +360,25 @@
     grid-template-columns: 1fr;
   }
 
-  .product-buy {
-    max-inline-size: none;
+  .product-gallery {
+    position: static;
+    grid-template-columns: 1fr;
+  }
+
+  .product-main {
+    grid-column: 1;
+  }
+
+  .product-thumbs {
+    grid-row: 2;
+    flex-direction: row;
+    max-block-size: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .product-thumb {
+    inline-size: 3.75rem;
+    block-size: 3.75rem;
   }
 }

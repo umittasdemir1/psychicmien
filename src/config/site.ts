@@ -26,10 +26,23 @@ export const ETSY_ATTRIBUTION =
  * The site-wide sale: the one place the discount is set. Every price on the site (reading cards, search, favorites,
  * watchlist) shows the Etsy price struck through and, beside it, the price with this discount taken off; the
  * announcement text says the same percent ("{percent}" in its text). 0 turns the sale off: plain prices, no strike.
- * Keep it the same as the sale running in the Etsy shop: the site cannot read Etsy's sales, and the price a buyer
- * pays is Etsy's.
+ * Keep it the same as the sale running in the Etsy shop: the site cannot read Etsy's sales.
+ * `until` is the sale's last day (Türkiye time), shown as "Sale ends on …"; from the next build after it, the sale is
+ * off by itself (percent 0). The site is rebuilt at least daily (horoscopes) and the Whop prices follow (sync-whop).
+ * null: no end date shown, the sale runs until the percent is set to 0.
  */
-export const SALE = { percent: 20 } as const;
+const SALE_PERCENT = 20;
+const SALE_UNTIL: string | null = "2026-12-31";
+const saleOn = SALE_PERCENT > 0 && (SALE_UNTIL === null || Date.now() <= Date.parse(`${SALE_UNTIL}T23:59:59+03:00`));
+export const SALE: { percent: number; until: string | null } = { percent: saleOn ? SALE_PERCENT : 0, until: saleOn ? SALE_UNTIL : null };
+
+/**
+ * Payments on the site (docs/WHOP-PLAN.md). Whop is the till: a reading's own checkout page (/{lang}/checkout/{id}/)
+ * takes the buyer's question, then shows Whop's embedded payment form for that reading's hidden Whop plan
+ * (src/data/whop/plans.json, kept by scripts/sync-whop.ts). While `enabled` is false the checkout pages exist but
+ * nothing links to them (testing by direct address only), and the buy buttons go to Etsy as before.
+ */
+export const PAYMENTS = { enabled: false } as const;
 
 /**
  * The campaign / announcement bar above the header. Its text is in src/i18n/ui.ts ("announcement.text"),

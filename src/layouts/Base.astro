@@ -24,9 +24,12 @@ interface Props {
   /** The languages this page really exists in, for hreflang (default: all). A reading not yet translated into a
    * language is left out there, as its page in that language is noindex. */
   alternates?: readonly Locale[];
+  /** Checkout pages: the header shows the logo alone (no announcement, pages, search or menu) and there is no footer,
+   * so nothing leads the buyer away from paying. No Etsy notice there either (user's choice, 2026-12-18). */
+  bare?: boolean;
 }
 
-const { lang, title, description, path, image, alternates = LOCALES } = Astro.props;
+const { lang, title, description, path, image, alternates = LOCALES, bare = false } = Astro.props;
 const t = useT(lang);
 const meta = LOCALE_META[lang];
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
@@ -87,7 +90,7 @@ const fontPreload = [
     <link id="saved-data" rel="preload" href={savedDataUrl(lang)} as="fetch" crossorigin="anonymous" />
     <slot name="head" />
   </head>
-  <body>
+  <body class={bare ? "bare" : undefined}>
     <StarSymbol />
     <a class="skip-link" href="#main">{t("a11y.skip")}</a>
     <Announcement lang={lang} />
@@ -121,7 +124,7 @@ const fontPreload = [
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} path={path} />
+    {!bare && <Footer lang={lang} path={path} />}
     <SavedDialog lang={lang} />
     <!-- The day's exchange rates (scripts/sync-fx.ts): small, and needed at once to show prices in the chosen currency. -->
     <script type="application/json" id="fx-rates" set:html={JSON.stringify(fx.rates)} />

@@ -78,18 +78,25 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 
 ## Aşama 3: Site (Astro)
 
-- [ ] 3.1 **[Ben]** `src/config/site.ts` içine `PAYMENTS.enabled` (false ile başlar).
-- [ ] 3.2 **[Ben]** Ödeme sayfası `/[lang]/checkout/[okuma]/`: okuma özeti, soru formu (soru, ad, doğum tarihi,
+- [x] 3.1 **[Ben]** `src/config/site.ts` içine `PAYMENTS.enabled` (false ile başlar).
+- [x] 3.2 **[Ben]** Ödeme sayfası `/[lang]/checkout/[okuma]/`: okuma özeti, soru formu (soru, ad, doğum tarihi,
       isteğe bağlı fotoğraf yok), sonra Whop gömülü formu (`locale` dile göre, `appearance` site temasına göre).
       Form verisi `metadata` ile siparişe eklenir; uzunluk sınırı sandbox'ta denenir. 5 dil, Arapça sağdan sola,
       "her bölüm bir ekran" kuralı.
-- [ ] 3.3 **[Ben]** Teşekkür sayfası `/[lang]/checkout/thanks/`: "Siparişin alındı, e-postanı kontrol et" (ödendi
+- [x] 3.3 **[Ben]** Teşekkür sayfası `/[lang]/checkout/thanks/`: "Siparişin alındı, e-postanı kontrol et" (ödendi
       demez); teslim süresi FAQ'daki kurala göre (12:00–22:00 TR saati içinde 1 saat, yoksa ertesi çalışma günü).
-- [ ] 3.4 **[Ben]** Whop betiği yalnızca ödeme sayfalarında yüklenir; diğer sayfalar bugünkü kadar hafif kalır.
-- [ ] 3.5 **[Ben]** `public/_headers`: CSP'ye `cdn.whop.com` ve Whop iframe/bağlantı adresleri, sadece gerekenler.
-- [ ] 3.6 **[Ben]** Okuma kartları ve okuma sayfası: ayar açıkken "Sitede satın al" butonu; Etsy bağlantısı ve Etsy
+- [x] 3.4 **[Ben]** Whop betiği yalnızca ödeme sayfalarında yüklenir; diğer sayfalar bugünkü kadar hafif kalır.
+- [x] 3.5 **[Ben]** `public/_headers`: CSP'ye `cdn.whop.com` ve Whop iframe/bağlantı adresleri, sadece gerekenler.
+- [x] 3.6 **[Ben]** Okuma kartları ve okuma sayfası: ayar açıkken "Sitede satın al" butonu; Etsy bağlantısı ve Etsy
       atıf notu kalır.
-- [ ] 3.7 **[Ben]** Ödeme sayfaları `noindex`, site haritasında yok.
+- [x] 3.7 **[Ben]** Ödeme sayfaları `noindex`, site haritasında yok.
+      Yapıldı 2026-12-18 (ayar kapalı, `PAYMENTS.enabled = false`): `/[lang]/checkout/[id]/` (soru, ad, isteğe bağlı
+      doğum tarihi → "Ödemeye geç" → Whop formu; soru 450 karakterlik parçalar halinde `question_1..3` metadata'sı,
+      ayrıca `listing_id`, `lang`, `name`, `birth_date`), `/[lang]/checkout/thanks/` (`status`a göre teşekkür /
+      başarısız / kontrol ediliyor). Whop formu yalnız tr/es/en konuşuyor: ar ve ru sayfalarında form İngilizce.
+      Whop betiği yalnız "Ödemeye geç"e basılınca yüklenir. Sitede CSP yok, 3.5'te eklenecek bir şey çıkmadı.
+      Fiyat Whop'takiyle tutmazsa ödeme sayfası Etsy'ye yönlendirir, okuma sayfası düğmesi Etsy'de kalır (`sitePlan()`).
+      Açık: gizli plan gömülü formda satılabiliyor mu, metadata Whop panelinde görünüyor mu (5.2'de gerçek ödemeyle).
 
 ## Aşama 4: Sipariş takibi
 

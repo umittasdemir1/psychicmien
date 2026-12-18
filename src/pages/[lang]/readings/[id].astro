@@ -1,6 +1,9 @@
 ---
-// A reading's own page: its pictures, name, rating, price, the buy button (the only link on to Etsy), its Etsy
-// description, its reviews and similar readings. One page per Etsy listing id and language: /{lang}/readings/{id}/.
+// A reading's own page, laid out as the reading's Etsy page: the pictures (thumbnails in a column, the big one with
+// arrows) beside the name, price, sale, rating, the reading form and the buy button, then "About this reading" and
+// "Delivery" as open/close rows; under them its reviews and similar readings. The buy button goes to Etsy, or, when
+// payments are on (always in the dev server, to try it), the form's answers go on to the site's checkout page.
+// One page per Etsy listing id and language: /{lang}/readings/{id}/.
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
@@ -8,15 +11,20 @@ import ReviewList from "../../../components/ReviewList.astro";
 import Stars from "../../../components/Stars.astro";
 import Bookmark from "@lucide/astro/icons/bookmark";
 import Heart from "@lucide/astro/icons/heart";
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import ReadingForm from "../../../components/ReadingForm.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl, readingUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
-import { SALE, SITE } from "../../../config/site";
+import { PAYMENTS, SALE, SITE } from "../../../config/site";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
   categoriesOf, etsyLink, etsySized, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
   type Listing,
 } from "../../../lib/etsy";
+import { checkoutPath, sitePlan } from "../../../lib/whop";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((lang) =>
@@ -36,7 +44,6 @@ const tag = LOCALE_META[lang].tag;
 // A page still in English outside /en/ is a duplicate of the English page for search engines: noindex until translated.
 const text = listingText(listing, lang);
 const name = text.name;
-const detail = text.detail;
 const textLang = LOCALE_META[text.lang].tag;
 const untranslated = lang !== "en" && text.lang === "en";
 const main = mainCategory(listing);
@@ -46,6 +53,11 @@ const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always"
 const rating = listingRating(listing);
 const own = reviews.filter((r) => r.listingId === listing.id).sort((a, b) => b.date.localeCompare(a.date));
 const shown = [...own.filter((r) => r.text.trim().length >= 20)].slice(0, 6);
+// Sold on the site (Whop) when payments are on and the reading's Whop price is the one shown; else the button goes to Etsy.
+const onSite = (PAYMENTS.enabled || import.meta.env.DEV) && sitePlan(listing) !== null;
+const saleEnds = SALE.until
+  ? new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${SALE.until}T12:00:00Z`))
+  : null;
 const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 // The description cut into blocks at blank lines: a short line in capitals is a heading, a block whose lines all start with a bullet or a number is a list, anything else a paragraph.
@@ -119,11 +131,6 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
     <div class="container">
       <div class="product-grid">
         <div class="product-gallery">
-          <div class="product-main">
-            {listing.images[0] && (
-              <img id="product-photo" src={etsySized(mainImg.full, "794xN")} srcset={mainSrcset} sizes="(max-width: 760px) 100vw, 560px" alt={name} width="794" height="794" loading="eager" fetchpriority="high" />
-            )}
-          </div>
           {listing.images.length > 1 && (
             <div class="product-thumbs">
               {listing.images.map((img, i) => (
@@ -133,46 +140,79 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
               ))}
             </div>
           )}
+          <div class="product-main">
+            {listing.images[0] && (
+              <img id="product-photo" src={etsySized(mainImg.full, "794xN")} srcset={mainSrcset} sizes="(max-width: 760px) 100vw, 560px" alt={name} width="794" height="794" loading="eager" fetchpriority="high" />
+            )}
+            <div class="product-photo-actions">
+              <button class="icon-btn product-save" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
+                <Heart size={20} stroke-width={1.75} aria-hidden="true" />
+              </button>
+              <button class="icon-btn product-save" type="button" data-save="watch" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addWatch")} title={t("saved.addWatch")}>
+                <Bookmark size={20} stroke-width={1.75} aria-hidden="true" />
+              </button>
+            </div>
+            {listing.images.length > 1 && (
+              <>
+                <button class="product-step product-prev" type="button" data-step="-1" aria-label={t("product.prevPhoto")}><ChevronLeft size={22} stroke-width={1.75} aria-hidden="true" /></button>
+                <button class="product-step product-next" type="button" data-step="1" aria-label={t("product.nextPhoto")}><ChevronRight size={22} stroke-width={1.75} aria-hidden="true" /></button>
+              </>
+            )}
+          </div>
         </div>
 
         <div class="product-info">
           {main && <p class="product-type">{t(`type.${main}` as UiKey)}</p>}
           <h1 lang={textLang} dir="auto">{name}</h1>
-          {detail && <p class="product-detail" lang={textLang} dir="auto">{detail}</p>}
-          {rating != null && (
-            <p class="product-rating">
-              <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={18} />
-              <span>{ratingText}</span>
-              {own.length > 0 && <a href="#product-reviews">{t("product.reviewCount", { n: own.length })}</a>}
+          <div class="product-price-block">
+            <p class="product-price">
+              <span class="price-label">{SALE.percent > 0 ? t("product.now") : ""}</span>
+              <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
+              {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
             </p>
-          )}
-          <p class="product-price">
-            <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
-            {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
-            {SALE.percent > 0 && <span class="price-off">{off}</span>}
-          </p>
-          <div class="product-actions">
-            <a class="btn btn-primary btn-lg product-buy" href={etsyLink(listing)} rel="noopener" target="_blank">{t("product.buy")}</a>
-            <button class="icon-btn product-save" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
-              <Heart size={22} stroke-width={1.75} aria-hidden="true" />
-            </button>
-            <button class="icon-btn product-save" type="button" data-save="watch" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addWatch")} title={t("saved.addWatch")}>
-              <Bookmark size={22} stroke-width={1.75} aria-hidden="true" />
-            </button>
+            {SALE.percent > 0 && (
+              <p class="product-sale">
+                {t("product.percentOff", { percent: off.replace(/^[-−+]/, "") })}
+                {saleEnds && <><span aria-hidden="true"> · </span>{t("product.saleEnds", { date: saleEnds })}</>}
+              </p>
+            )}
           </div>
-          <p class="product-note">{t("product.etsyNote")}</p>
-        </div>
-      </div>
+          <p class="product-rating">
+            <span class="product-shop">{SITE.etsyShopName}</span>
+            {rating != null && <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={15} />}
+            {rating != null && own.length > 0 && <a href="#product-reviews">{t("product.reviewCount", { n: own.length })}</a>}
+          </p>
 
-      <div class="product-about">
-        <h2>{t("product.about")}</h2>
-        <div class="product-desc" lang={textLang} dir="auto">
-          {blocks.map((b) =>
-            b.kind === "h" ? <h3>{b.text}</h3>
-            : b.kind === "ul" ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
-            : b.kind === "ol" ? <ol>{b.items.map((i) => <li>{i}</li>)}</ol>
-            : <p>{(b as { text: string }).text}</p>,
+          {onSite ? (
+            <>
+              <ReadingForm lang={lang} id="product-form" submit={t("product.buy")} listingId={listing.id} checkout={localeUrl(lang, checkoutPath(listing.id))} />
+              <p class="product-note">{t("product.siteNote")} <a href={etsyLink(listing)} rel="noopener" target="_blank">{t("product.onEtsy")}</a></p>
+            </>
+          ) : (
+            <>
+              <a class="btn btn-primary btn-lg product-buy" href={etsyLink(listing)} rel="noopener" target="_blank">{t("product.buy")}</a>
+              <p class="product-note">{t("product.etsyNote")}</p>
+            </>
           )}
+
+          <details class="product-fold" open>
+            <summary>{t("product.about")}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></summary>
+            <div class="product-desc product-desc-short" lang={textLang} dir="auto" id="product-desc">
+              {blocks.map((b) =>
+                b.kind === "h" ? <h3>{b.text}</h3>
+                : b.kind === "ul" ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+                : b.kind === "ol" ? <ol>{b.items.map((i) => <li>{i}</li>)}</ol>
+                : <p>{(b as { text: string }).text}</p>,
+              )}
+            </div>
+            <button class="link-btn product-more" type="button" aria-controls="product-desc" aria-expanded="false" data-more={t("product.more")} data-less={t("product.less")}>{t("product.more")}</button>
+          </details>
+
+          <details class="product-fold" open>
+            <summary>{t("product.delivery")}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></summary>
+            <p>{onSite ? t("product.deliverySite") : t("product.deliveryEtsy")}</p>
+            <p>{t("faq.a2")}</p>
+          </details>
         </div>
       </div>
     </div>
@@ -208,4 +248,5 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
   )}
 
   <script>import "../../../scripts/gallery.js";</script>
+  {onSite && <script>import "../../../scripts/reading-form.js";</script>}
 </Base>

@@ -21,7 +21,8 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
 - **Etsy:** only public, API-key-only endpoints. Never use or refresh the OAuth token of the private panel
   (thedottiefamily.com, repo `umittasdemir1/etsy`): only the panel's live Worker may refresh it. The Etsy attribution
-  notice (`src/config/site.ts`) must stay on every page. All outbound Etsy links go through `etsyLink()`.
+  notice (`src/config/site.ts`) must stay on every page, except the checkout pages (`bare` layout, no footer: user's
+  choice, 2026-12-18). All outbound Etsy links go through `etsyLink()`.
 - **Hosting:** Cloudflare Workers, static assets only (`wrangler.jsonc`, `public/_headers`), on wizyclub.com, in the same
   account as the private panel. Deployed only from GitHub Actions (`deploy.yml`, secrets `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and

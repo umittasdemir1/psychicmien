@@ -1,0 +1,51 @@
+---
+// What the buyer tells Mien for a reading, as the Etsy listings ask it: name, date of birth and gender, country, up to
+// three questions, a second person. Shown on a reading's page (then "Buy" carries the answers to the checkout page)
+// and on the checkout page itself when it is opened without them. Counters and storage: src/scripts/reading-form.js.
+import { useT } from "../i18n/ui";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  lang: Locale;
+  /** The form's id: the page's script finds it by this. */
+  id: string;
+  /** The button's text. */
+  submit: string;
+  /** The Etsy listing id of the reading (the answers are kept under it). */
+  listingId: number;
+  /** On a reading's page: the checkout page "Buy" opens. */
+  checkout?: string;
+}
+const { lang, id, submit, listingId, checkout } = Astro.props;
+const t = useT(lang);
+
+// Etsy's own limits for these fields.
+const fields = [
+  { name: "name", label: t("form.name"), hint: t("form.nameHint"), max: 256, rows: 1, required: true, autocomplete: "name" },
+  { name: "birth", label: t("form.birth"), hint: t("form.birthHint"), max: 256, rows: 1, required: true },
+  { name: "country", label: t("form.country"), hint: t("form.countryHint"), max: 256, rows: 1, required: true },
+  { name: "questions", label: t("form.questions"), hint: t("form.questionsHint"), max: 1024, rows: 4, required: true },
+  { name: "second", label: t("form.second"), hint: t("form.secondHint"), max: 1024, rows: 2, required: false },
+] as const;
+---
+
+<form id={id} class="reading-form" data-id={listingId} data-checkout={checkout} novalidate>
+  <p class="reading-form-title">{t("form.title")}</p>
+  {fields.map((f) => (
+    <label class="reading-field">
+      <span class="reading-field-label">{f.label}{!f.required && <span class="reading-field-optional"> {t("form.optional")}</span>}</span>
+      <span class="reading-field-hint" id={`${id}-${f.name}-hint`}>{f.hint}</span>
+      <textarea
+        name={f.name}
+        rows={f.rows}
+        maxlength={f.max}
+        required={f.required}
+        autocomplete={"autocomplete" in f ? f.autocomplete : "off"}
+        aria-describedby={`${id}-${f.name}-hint`}
+        dir="auto"
+      ></textarea>
+      <span class="reading-field-count" aria-hidden="true"><span data-count>0</span>/{f.max}</span>
+    </label>
+  ))}
+  <button class="btn btn-primary btn-lg reading-form-submit" type="submit">{submit}</button>
+</form>
