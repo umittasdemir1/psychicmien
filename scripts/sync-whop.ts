@@ -6,12 +6,16 @@
  * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
  * match. Readings that left the Etsy shop have their plan archived.
  *
- * Writes src/data/whop/plans.json (Etsy listing id → product, plan, price, title) for the site's build.
+ * Writes src/data/whop/plans.json (Etsy listing id → product, plan, price, title) for the site's build, and
+ * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
+ * codes themselves never reach the site: only a SHA-256 hash of each (lowercase), with its discount, so the page can
+ * recognise a code the buyer types and show the new total; Whop itself checks and applies the code at payment.
  * Needs WHOP_API_KEY (an account key with "Sell and manage subscriptions"); the key is never logged.
  *   npm run sync:whop            apply the changes
  *   npm run sync:whop -- --dry   only print what would change
  *   npm run sync:whop -- --only=<Etsy listing id>   create or update that one reading only (a first test)
  */
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { SALE } from "../src/config/site.ts";
 
@@ -21,6 +25,7 @@ const ACCOUNT_ID = "biz_CPonu9YThst3zL";
 const LISTINGS = new URL("../src/data/etsy/listings.json", import.meta.url);
 const OUT_DIR = new URL("../src/data/whop/", import.meta.url);
 const OUT = new URL("plans.json", OUT_DIR);
+const PROMOS_OUT = new URL("promos.json", OUT_DIR);
 /** Payment methods: Whop's defaults without crypto (user's choice, 2026-12-18). */
 const PAYMENT_METHODS = { enabled: [], disabled: ["crypto", "coinbase"], include_platform_defaults: true };
 const DRY = process.argv.includes("--dry");
@@ -169,4 +174,52 @@ if (DRY) {
     await writeFile(OUT, json);
     console.log(`Whop plans written: ${Object.keys(sorted).length} readings, ${changes} change(s)`);
   }
+}
+
+// Promo codes: the active ones that can still be used, as hashes (see the top of this file).
+interface PromoCode {
+  code: string | null;
+  promo_type: "percentage" | "flat_amount";
+  amount_off: number;
+  currency: string;
+  status: string;
+  expires_at: string | null;
+  stock: number;
+  unlimited_stock: boolean;
+  uses: number;
+  new_users_only: boolean;
+  product: { id: string } | null;
+}
+const promos: { hash: string; type: "percent" | "flat"; amount: number; currency: string; product: string | null; expires: string | null; newOnly: boolean }[] = [];
+for (let after: string | null = null; ; ) {
+  const page: { data: PromoCode[]; page_info: { has_next_page: boolean; end_cursor: string | null } } = await whop(
+    "GET",
+    `/promo_codes?account_id=${ACCOUNT_ID}&status=active&first=100${after ? `&after=${encodeURIComponent(after)}` : ""}`,
+  );
+  for (const p of page.data) {
+    if (!p.code || p.status !== "active") continue;
+    if (!p.unlimited_stock && p.uses >= p.stock) continue;
+    if (p.expires_at && Date.parse(p.expires_at) <= Date.now()) continue;
+    promos.push({
+      hash: createHash("sha256").update(p.code.trim().toLowerCase()).digest("hex"),
+      // Whop gives a percentage as a fraction (25 % → 0.25).
+      type: p.promo_type === "percentage" ? "percent" : "flat",
+      amount: p.promo_type === "percentage" ? Math.round(p.amount_off * 10000) / 100 : p.amount_off,
+      currency: p.currency,
+      product: p.product?.id ?? null,
+      expires: p.expires_at,
+      newOnly: p.new_users_only,
+    });
+  }
+  if (!page.page_info.has_next_page || !page.page_info.end_cursor) break;
+  after = page.page_info.end_cursor;
+}
+promos.sort((a, b) => a.hash.localeCompare(b.hash));
+const promosJson = `${JSON.stringify({ promos }, null, 2)}\n`;
+if (DRY) console.log(`${promos.length} active promo code(s); dry run, nothing written`);
+else if ((await readFile(PROMOS_OUT, "utf8").catch(() => "")) === promosJson) console.log("Whop promo codes unchanged");
+else {
+  await mkdir(OUT_DIR, { recursive: true });
+  await writeFile(PROMOS_OUT, promosJson);
+  console.log(`Whop promo codes written: ${promos.length}`);
 }

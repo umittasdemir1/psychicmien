@@ -3,6 +3,7 @@
  * (scripts/sync-whop.ts, run after every Etsy sync). Read at build time only.
  */
 import plansFile from "../data/whop/plans.json";
+import promosFile from "../data/whop/promos.json";
 import type { Locale } from "../i18n/locales";
 import { saleAmount, type Listing } from "./etsy";
 
@@ -33,3 +34,24 @@ export const whopLocale = (lang: Locale): string => (WHOP_LOCALES.has(lang) ? la
 
 /** The checkout page of a reading: /{lang}/checkout/{Etsy listing id}/. */
 export const checkoutPath = (id: number) => `checkout/${id}`;
+
+/** An active Whop promo code, as scripts/sync-whop.ts writes it: the SHA-256 hash of the code (lowercase), never the code. */
+export interface Promo {
+  hash: string;
+  type: "percent" | "flat";
+  /** Percent (25 = 25 %) or an amount in `currency`. */
+  amount: number;
+  currency: string;
+  /** The Whop product it is limited to, or null for all. */
+  product: string | null;
+  expires: string | null;
+  newOnly: boolean;
+}
+
+const promos = (promosFile as { promos: Promo[] }).promos;
+
+/** The promo codes a reading's checkout may accept: those for every product, or for this reading's Whop product. */
+export function promosFor(listing: Listing): Promo[] {
+  const product = plans[String(listing.id)]?.product;
+  return promos.filter((p) => p.product === null || p.product === product);
+}

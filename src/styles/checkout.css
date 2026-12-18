@@ -22,6 +22,11 @@
   border-block-end: 1px solid var(--line);
 }
 
+/* Parts the script shows and hides (code chip, discount row, error lines) stay hidden over their own display rules. */
+.checkout [hidden] {
+  display: none !important;
+}
+
 main > section.checkout {
   justify-content: stretch;
   padding: 0;
@@ -119,7 +124,18 @@ main > section.checkout {
   display: grid;
   grid-template-columns: 4rem minmax(0, 1fr) auto;
   gap: 1rem;
-  align-items: center;
+  align-items: start; /* the name level with the picture's top, the SKU in small letters under it */
+}
+
+.checkout-item-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.checkout-item-sku {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 300;
 }
 
 .checkout-thumb {
@@ -150,12 +166,14 @@ main > section.checkout {
   background: var(--text);
   color: var(--bg);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .checkout-item-name {
   color: var(--text);
-  font-weight: 600;
+  font-size: 1.45rem; /* as the total */
+  font-weight: 500;
+  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -172,6 +190,88 @@ main > section.checkout {
 
 .checkout-item-price .price-now,
 .checkout-sums .price-now {
+  color: var(--text);
+}
+
+/* The discount code: a field and "Apply" side by side (as Bluemint's checkout); once a code is taken, the field goes and
+   the code shows under "Discount" in the totals. */
+.checkout-promo-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.checkout-promo-form input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.checkout-promo-form input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.checkout-promo-form input[aria-invalid="true"] {
+  border-color: var(--ink);
+}
+
+.checkout-promo-form button {
+  flex: none;
+  padding-inline: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.checkout-promo-form button:hover {
+  border-color: var(--text);
+}
+
+.checkout-promo-msg {
+  margin: 0.4rem 0 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+/* Under "Discount": the code as plain text with a small cross to remove it. */
+.checkout-discount {
+  align-items: flex-start !important;
+}
+
+.checkout-discount > span:first-child {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.checkout-promo-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.checkout-promo-code button {
+  display: grid;
+  place-items: center;
+  padding: 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkout-promo-code button:hover {
   color: var(--text);
 }
 
@@ -266,9 +366,9 @@ main > section.checkout {
 }
 
 .checkout-total {
-  margin-block-start: 0.2rem;
-  font-size: 1.15rem;
-  font-weight: 700;
+  margin-block-start: 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 500;
 }
 
 
