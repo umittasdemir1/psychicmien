@@ -33,7 +33,9 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   chevrons-down, hopping gently, as it scrolls down to the readings).
 - **Illustrations:** masters in `KategoriBanner/` (wide banners, WebP 2172 px, named after the page that shows them:
   `love.webp` on /readings/love/, `horoscope.webp` on /horoscope/) and `KucukResimler/` (small objects, WebP ≤ 900 px,
-  scattered at page edges by `Spot.astro`). Pages use them only through `astro:assets` (`Banner.astro`, `Spot.astro`),
+  scattered at page edges by `Spot.astro`) and `KategoriButon/` (round medallions, WebP 600 px, named after the
+  reading type: the type choice on All Categories; the PNG originals stay local, git-ignored). Pages use them only
+  through `astro:assets` (`Banner.astro`, `Spot.astro`, `<Image>`),
   which build the sizes a screen loads; never link the masters directly.
 - **One screen per section:** on every page and device, each top-level section of `<main>` is at least one screen tall,
   its content centred and sized to the screen (`global.css`, "One screen per section"; `--chrome`/`--bar` measured in

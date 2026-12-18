@@ -12,10 +12,10 @@ export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
-// The choice of type over the readings: each type's own picture (KategoriBanner/, as on its page) with its name under
-// it; "All" first, with the picture of them all.
-const banners = import.meta.glob<{ default: ImageMetadata }>("/KategoriBanner/*.webp", { eager: true });
-const art = (name: string) => banners[`/KategoriBanner/${name}.webp`]?.default;
+// The choice of type over the readings: each type's round medallion (KategoriButon/, named after the type) with its
+// name under it; "All" first, with the medallion of them all.
+const medallions = import.meta.glob<{ default: ImageMetadata }>("/KategoriButon/*.webp", { eager: true });
+const art = (name: string) => medallions[`/KategoriButon/${name}.webp`]?.default;
 const picks = [
   { id: "", label: t("filter.all"), art: art("all") },
   ...readingCategories.map((c) => ({ id: c as string, label: t(`filter.${c}` as UiKey), art: art(c) })),

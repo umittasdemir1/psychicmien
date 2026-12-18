@@ -49,3 +49,6 @@ next-env.d.ts
 
 # wrangler
 .wrangler/
+
+# KategoriButon: the PNG originals stay on this machine; the WebP masters are committed
+KategoriButon/*.png

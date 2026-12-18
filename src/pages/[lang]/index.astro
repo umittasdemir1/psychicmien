@@ -246,6 +246,16 @@ const faqLd = {
   )}
 
   <section class="section">
+    <Spot name="flying-envelopes" side="start" at="2%" size={400} vw={24} tilt={-4} />
+    <div class="container">
+      <div class="section-head">
+        <h2>{t("home.signs")}</h2>
+      </div>
+      <SignGrid lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
     <Spot name="lotus" side="end" at="6%" size={280} vw={20} tilt={8} />
     <div class="container about">
       {photo && (
@@ -254,24 +264,9 @@ const faqLd = {
         </div>
       )}
       <div class="about-copy">
-        <span class="eyebrow">{t("about.eyebrow")}</span>
         <h2>{t("about.title")}</h2>
         <p class="lead">{t("about.text")}</p>
-        <ul class="facts">
-          {([1, 2, 3, 4] as const).map((i) => <li>{t(`about.f${i}` as UiKey)}</li>)}
-        </ul>
-        <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("cta.getReading")}</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <Spot name="flying-envelopes" side="start" at="2%" size={400} vw={24} tilt={-4} />
-    <div class="container">
-      <div class="section-head">
-        <h2>{t("home.signs")}</h2>
-      </div>
-      <SignGrid lang={lang} />
     </div>
   </section>
 

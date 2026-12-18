@@ -2969,7 +2969,7 @@ section:has(> .spot) {
   block-size: auto;
   rotate: var(--spot-tilt);
   opacity: var(--spot-fade);
-  filter: saturate(0.8);
+  filter: saturate(0.9);
   pointer-events: none;
   user-select: none;
 }
@@ -2978,7 +2978,7 @@ section:has(> .spot) {
    and fades in to that, and fades out again as it leaves (browsers that cannot tie an animation to scrolling simply
    show it faded). */
 .spot {
-  --spot-fade: 0.5;
+  --spot-fade: 0.75;
 }
 
 @supports (animation-timeline: view()) {
@@ -3388,11 +3388,15 @@ section:has(> .spot) {
   inline-size: clamp(4.5rem, 9vw, 6rem);
   block-size: auto;
   aspect-ratio: 1;
-  padding: 0.45rem;
+  /* the medallions (KategoriButon/) are round already, their corners transparent */
   border-radius: 50%;
-  background: var(--bg-soft);
   object-fit: contain;
-  transition: transform 0.3s ease-out;
+  /* The home page's cards' soft lift, made smaller for the small medallion. A drop shadow, not a box shadow: it follows
+     the painted disc itself, starting inside its edge, so no sliver of page shows between the disc and its shadow. */
+  filter: drop-shadow(0 1px 1.5px rgb(40 20 12 / 14%)) drop-shadow(0 7px 7px rgb(40 20 12 / 24%));
+  /* The ones not chosen are a little faded; the chosen one is clear and a little larger (no ring). */
+  opacity: 0.55;
+  transition: transform 0.3s ease-out, translate 0.3s ease-out, filter 0.3s ease-out, opacity 0.3s ease-out;
 }
 
 .type-pick-name {
@@ -3405,13 +3409,19 @@ section:has(> .spot) {
 }
 
 @media (hover: hover) {
+  /* Lifted, it throws a longer shadow, as the home page's cards do. */
   .type-pick:hover .type-pick-art {
+    filter: drop-shadow(0 2px 2.5px rgb(40 20 12 / 14%)) drop-shadow(0 11px 10px rgb(40 20 12 / 28%));
+    opacity: 1;
     transform: scale(1.06);
+    translate: 0 -3px;
   }
 }
 
-.type-pick[aria-pressed="true"] .type-pick-art {
-  box-shadow: 0 0 0 2px var(--tarot-red, #c23a2c);
+.type-pick[aria-pressed="true"] .type-pick-art,
+.type-pick[aria-pressed="true"]:hover .type-pick-art {
+  opacity: 1;
+  transform: scale(1.14);
 }
 
 .type-pick[aria-pressed="true"] .type-pick-name {
@@ -3424,7 +3434,10 @@ section:has(> .spot) {
     display: flex;
     gap: 0.5rem;
     margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
+    /* room above and below for the chosen medallion, which grows, and for the shadows: the scrolling box would cut
+       them */
+    padding: 0.75rem var(--gutter) 1rem;
+    margin-block-start: -0.75rem;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
@@ -3729,23 +3742,6 @@ section:has(> .spot) {
   justify-items: start;
 }
 
-.facts {
-  display: grid;
-  gap: 0.7rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0.4rem 0 0.6rem;
-  padding: 0;
-  list-style: none;
-}
-
-.facts li {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  font-weight: 400;
-  color: var(--text);
-}
-
 @media (max-width: 820px) {
   .about {
     grid-template-columns: 1fr;
@@ -3753,10 +3749,6 @@ section:has(> .spot) {
 
   .about-photo {
     inline-size: min(100% - 1.25rem, 24rem);
-  }
-
-  .facts {
-    grid-template-columns: 1fr;
   }
 }
 
