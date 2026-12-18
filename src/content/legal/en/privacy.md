@@ -4,7 +4,7 @@ description: "What {site} collects, why, who handles it for us, how long we keep
 updated: 2026-12-18
 ---
 
-{site} ({domain}) offers personal tarot, psychic and coffee cup readings by Mien. This page explains, in plain language, what we collect, why, and what you can do about it. It sits alongside our [Terms of service]({terms}), [Disclaimer]({disclaimer}) and [Refund policy]({refunds}). **We do not sell your data and we do not show ads.**
+{site} ({domain}) offers personal tarot, psychic and coffee cup readings. This page explains, in plain language, what we collect, why, and what you can do about it. It sits alongside our [Terms of service]({terms}), [Disclaimer]({disclaimer}) and [Refund policy]({refunds}). **We do not sell your data and we do not show ads.**
 
 ## In short
 
@@ -31,7 +31,7 @@ To write and deliver your reading we receive:
 - **Photos of your coffee cup**, if you choose to send them for a coffee cup reading. Sending photos is always optional.
 - **Order details:** what you ordered, when, the price, the currency and the country of your payment.
 
-We use these only to prepare and send your reading, to answer your messages about it, to handle refunds and to keep the records the law requires. Mien reads your question personally; it is not shared with anyone else, and **we never give your question, your photos or your reading to data providers or use them to train automated systems.**
+We use these only to prepare and send your reading, to answer your messages about it, to handle refunds and to keep the records the law requires. Your question is read only by the person who writes your reading; it is not shared with anyone else, and **we never give your question, your photos or your reading to data providers or use them to train automated systems.**
 
 Please only share what is needed for your question. If your question is about another person, share only what you are entitled to share.
 

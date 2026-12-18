@@ -9,14 +9,14 @@ Please read this page before you rely on anything you see on {domain}. It sits a
 ## In short
 
 - {site} offers personal written readings in tarot, intuitive psychic insight and Turkish coffee cup reading, and free tools such as daily horoscopes and a tarot draw.
-- Every reading is written by Mien, a real person. Daily horoscopes and some translations on the site are prepared automatically with the help of our data and service providers, and we say so where it matters.
+- Every reading is written by a real person. Daily horoscopes and some translations on the site are prepared automatically with the help of our data and service providers, and we say so where it matters.
 - Readings are for entertainment and personal reflection. They do not predict the future with certainty and they guarantee no outcome.
 - Nothing on {site} is medical, psychological, legal, financial or any other professional advice.
 - Every decision you make after a reading is yours alone.
 
 ## What {site} is
 
-{site} is a place for tarot, psychic and coffee cup readings. You ask a question, and Mien answers it in writing, using the cards, intuition or the patterns in your cup. The reading is Mien's personal interpretation, offered as a different way of looking at your situation.
+{site} is a place for tarot, psychic and coffee cup readings. You ask a question, and we answer it in writing, using the cards, intuition or the patterns in your cup. The reading is a personal interpretation, offered as a different way of looking at your situation.
 
 The site also has free content: daily horoscopes for the twelve signs, a free tarot draw, card meanings and guides. These are general, written for everyone born under a sign or for anyone who draws a card, not for you personally.
 
@@ -56,7 +56,7 @@ Links to other sites are given for convenience. We are not responsible for their
 
 ## Limitation of liability
 
-To the fullest extent the law allows, {site}, its owners and Mien are not liable for any decision you make or any loss you suffer because of a reading, a horoscope or anything else on the site, whether direct, indirect or consequential. Where liability cannot be excluded, it is limited to the amount you paid for the reading concerned.
+To the fullest extent the law allows, {site} and its owners are not liable for any decision you make or any loss you suffer because of a reading, a horoscope or anything else on the site, whether direct, indirect or consequential. Where liability cannot be excluded, it is limited to the amount you paid for the reading concerned.
 
 ## Your responsibility
 

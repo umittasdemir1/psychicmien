@@ -1,0 +1,64 @@
+---
+title: "Condiciones del servicio"
+description: "Las condiciones para usar {site} y pedir una lectura personal: quién puede pedir, cómo se escriben y entregan las lecturas, precios y pago."
+updated: 2026-12-18
+---
+
+Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de acuerdo, no uses el sitio. Lee también nuestro [Aviso legal]({disclaimer}), nuestra [Política de privacidad]({privacy}) y nuestra [Política de reembolso]({refunds}), que forman parte de estas condiciones.
+
+## Qué es {site}
+
+{site} ofrece lecturas personales por escrito de tarot, videncia intuitiva y lectura de la taza de café turco, cada una escrita para tu propia pregunta, y contenido gratuito como el horóscopo diario y una tirada de tarot.
+
+## No es asesoramiento
+
+**Las lecturas son para entretenimiento y reflexión personal. No son asesoramiento médico, psicológico, legal ni financiero y no garantizan ningún resultado.** El [Aviso legal]({disclaimer}) lo explica en detalle.
+
+## Quién puede pedir
+
+- Debes tener **18 años o más** para pedir una lectura.
+- Debes dar un correo electrónico válido para que podamos enviarte tu lectura.
+- Las lecturas no tratan salud, embarazo, asuntos legales, objetos perdidos ni personas desaparecidas. Si tu pregunta trata de alguno de estos temas, te avisaremos y te devolveremos el importe completo antes de escribir ninguna lectura.
+
+## Cómo funciona una lectura
+
+- **Tu pregunta.** Al hacer el pedido, escribes tu pregunta y los datos que necesita la lectura. Las preguntas claras traen lecturas claras.
+- **La escribe una persona real.** Cada pregunta se lee y cada lectura se escribe en persona. Las lecturas nunca se producen de forma automática.
+- **Entrega.** Los pedidos hechos en nuestro horario, de 12:00 a 22:00 hora de Turquía (UTC+3), se entregan en 1 hora. Los pedidos hechos fuera de ese horario se leen en cuanto empieza el siguiente día de trabajo. Tu lectura se envía por escrito a tu correo electrónico.
+- **Fotos de la taza de café.** Para una lectura de la taza puedes enviar fotos de tu taza. Deben ser fotos tuyas y mostrar solo tu taza.
+
+## Precios y pago
+
+- Los precios se fijan en dólares estadounidenses (USD) y pagas en USD. Los precios mostrados en otras monedas son estimaciones según el tipo de cambio diario; tu banco o el emisor de tu tarjeta puede convertir el importe a su propio cambio y cobrar una comisión.
+- Cuando hay una oferta, el precio rebajado aparece junto al precio normal y se aplica a los pedidos hechos mientras dure.
+- El pago lo procesa nuestro proveedor de pagos, que actúa como vendedor registrado y puede añadir impuestos sobre las ventas o IVA cuando la ley lo exija. Ves el precio final antes de pagar.
+
+## Cancelaciones y reembolsos
+
+**Puedes cancelar y recibir el reembolso completo hasta que se entregue tu lectura. Una vez entregada, no se puede reembolsar, porque se escribió solo para ti.** Al hacer el pedido, nos pides que empecemos enseguida y confirmas que lo entiendes. La [Política de reembolso]({refunds}) da los detalles.
+
+## Tu lectura
+
+Tu lectura es tuya: puedes guardarla y compartirla con quien quieras para uso personal. Por favor, no la vendas, no la publiques como propia ni la uses con fines comerciales. Los textos, ilustraciones, diseño y marca de {site} nos pertenecen y no pueden copiarse sin nuestro permiso.
+
+## Uso justo
+
+- Sé respetuoso en tus mensajes. Podemos rechazar un pedido o terminar una conversación ofensiva.
+- No uses el sitio para hacer daño a otros, incumplir la ley ni intentar acceder a datos de otras personas.
+- No copies el contenido del sitio de forma masiva ni lo sobrecargues con solicitudes automáticas.
+
+## Cambios
+
+Podemos cambiar estas condiciones cuando cambien el sitio o la ley. La fecha de arriba indica la versión más reciente. A cada pedido se le aplican las condiciones vigentes cuando se hizo.
+
+## Ley aplicable
+
+Estas condiciones se rigen por las leyes de la República de Turquía. Si eres consumidor, conservas además la protección de las leyes de consumo obligatorias del país donde vives y puedes presentar una reclamación ante sus tribunales.
+
+## Idioma
+
+Estas condiciones están escritas en inglés y traducidas a otros idiomas para tu comodidad. Si una traducción y el texto en inglés no coinciden, se aplica el texto en inglés.
+
+## Contacto
+
+Preguntas sobre tu pedido: [{hello}](mailto:{hello}). Preguntas sobre estas condiciones: [{legal}](mailto:{legal}).

@@ -1,6 +1,6 @@
 /* ---------- Legal pages ----------
    Privacy, terms, disclaimer, refunds: one plain reading column (after solimbic.com's legal pages), the four pages
-   linked at the top, the current one in ink. Unnumbered sentence-case headings, bold lead-ins in ink. The column starts
+   linked at the top, the current one in bold. No brand red: headings, bold text and links in the text colour. The column starts
    at the top of the first screen, not centred in it: it is long text, read from the top. */
 main > section.legal {
   justify-content: flex-start;
@@ -26,11 +26,11 @@ main > section.legal {
 }
 
 .legal-nav a:hover {
-  color: var(--ink);
+  color: var(--text);
 }
 
 .legal-nav a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -71,13 +71,17 @@ main > section.legal {
   margin-block-end: 0.4rem;
 }
 
+.legal :is(h1, h2) {
+  color: var(--text);
+}
+
 .legal article strong {
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 700;
 }
 
 .legal article a {
-  color: var(--ink);
+  color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

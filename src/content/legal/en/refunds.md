@@ -4,7 +4,7 @@ description: "Cancel for a full refund until your reading is delivered. Personal
 updated: 2026-12-18
 ---
 
-Every reading on {site} is written by Mien for your question alone. This page explains when you can get your money back. It is part of our [Terms of service]({terms}).
+Every reading on {site} is written for your question alone. This page explains when you can get your money back. It is part of our [Terms of service]({terms}).
 
 ## In short
 
@@ -33,7 +33,7 @@ If you live in the European Union, the United Kingdom, Türkiye or another count
 
 - **Your reading has not arrived.** Check your spam or junk folder first. If it is not there by the end of the next working day after your order, write to us: we will send it again or, if you prefer, refund you in full.
 - **You gave a wrong email address.** Write to us from the right one and we will send your reading there.
-- **The reading did not answer your question.** If the reading clearly answers a different question from the one you asked, tell us within 14 days of delivery. Mien will explain it or write it again for your question, free of charge.
+- **The reading did not answer your question.** If the reading clearly answers a different question from the one you asked, tell us within 14 days of delivery. We will explain it or write it again for your question, free of charge.
 - **You were charged twice or the wrong amount.** We will refund the difference in full.
 
 ## How refunds are paid

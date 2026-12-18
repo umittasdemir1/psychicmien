@@ -16,6 +16,7 @@ import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
 import { STATS } from "../../config/site";
+import { aboutText } from "../../lib/about";
 import { ldGraph, organizationLd, websiteLd } from "../../lib/seo";
 import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
 import fool from "../../assets/tarot/00-fool.png";
@@ -46,6 +47,7 @@ const heroCards = [
 const featured = featuredListings(18);
 const picked = featuredReviews(6);
 const photo = shopPhoto(500);
+const about = await aboutText(lang);
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
 const faqLd = {
   "@type": "FAQPage",
@@ -196,7 +198,8 @@ const faqLd = {
       )}
       <div class="about-copy">
         <h2>{t("about.title")}</h2>
-        <p class="lead">{t("about.text")}</p>
+        <div class="about-text" set:html={about.html} />
+        <p class="about-sign">{about.closing}<strong>Mien</strong><em>{about.role}</em></p>
       </div>
     </div>
   </section>

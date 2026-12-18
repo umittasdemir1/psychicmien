@@ -47,3 +47,54 @@
     inline-size: min(100% - 1.25rem, 24rem);
   }
 }
+
+/* Mien's own words (src/content/about/): plain paragraphs, one small heading, and the signature under them. The photo
+   stays beside the text's top while the longer text scrolls past it. */
+.about {
+  align-items: start;
+}
+
+.about-photo {
+  position: sticky;
+  inset-block-start: calc(var(--bar, 2rem) + 1.5rem);
+}
+
+.about-text {
+  display: grid;
+  gap: 0.9rem;
+  line-height: 1.7;
+}
+
+.about-text p {
+  margin: 0;
+}
+
+.about-text h3 {
+  margin-block: 0.9rem 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+}
+
+.about-sign {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.5rem 0 0;
+}
+
+.about-sign strong {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-variation-settings: "FLAR" 100;
+}
+
+.about-sign em {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 820px) {
+  .about-photo {
+    position: relative;
+    inset-block-start: auto;
+  }
+}
