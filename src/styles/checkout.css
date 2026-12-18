@@ -22,8 +22,10 @@
   border-block-end: 1px solid var(--line);
 }
 
-/* Parts the script shows and hides (code chip, discount row, error lines) stay hidden over their own display rules. */
-.checkout [hidden] {
+/* Parts the script shows and hides (discount row, error lines, the thank-you page's three messages) stay hidden over
+   their own display rules. */
+.checkout [hidden],
+.thanks [hidden] {
   display: none !important;
 }
 
