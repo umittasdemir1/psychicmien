@@ -76,6 +76,10 @@ async function whop<T>(method: string, path: string, body?: unknown, idempotency
   }
 }
 
+// Check the key on every run, even when no price changed, so a broken key shows up at once and not at the next price change.
+await whop("GET", `/variants?account_id=${ACCOUNT_ID}&first=1`);
+console.log("Whop key works");
+
 const listings = (JSON.parse(await readFile(LISTINGS, "utf8")) as { listings: Listing[] }).listings;
 const old: PlansFile = await readFile(OUT, "utf8")
   .then((s) => JSON.parse(s) as PlansFile)
