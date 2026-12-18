@@ -68,7 +68,9 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
       `/[lang]/{privacy,terms,disclaimer,refunds}/` (texts in `src/content/legal/{lang}/`, `src/lib/legal.ts`), styled after
       solimbic.com's legal pages; "for entertainment" note and a Legal column in the footer. Rules agreed with the user:
       no Whop or Etsy names in the texts (providers by kind), brand only (no personal name), hello@ and legal@wizyclub.com
-      (`SITE.email`, Cloudflare Email Routing still to be set up by the user), full refund until delivery and none after,
+      (`SITE.email`; Cloudflare Email Routing set up 2026-12-18 with the separate token `wizyclub-email-routing`
+      (`CLOUDFLARE_EMAIL_TOKEN` in `.env.local`): both forward to the user's inbox, catch-all off, tested; replies still
+      go from the user's own address), full refund until delivery and none after,
       questions/readings/emails kept 30 days, cup photos 7 days, automated content described as made "with the help of
       our data providers" (no "AI" wording). Translated into es/tr/ar/ru the same day. The name "Mien" appears nowhere in the legal texts (user's
       rule); bold text and links there are black, not brand red. The FAQ still says orders are on Etsy: the user handles it.
