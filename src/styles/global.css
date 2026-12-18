@@ -2347,7 +2347,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 /* ---------- Hero cards (as keen.com's) ----------
    Paper cards with a fine grain: cream ones with a tarot picture and red ones, each a short line; pressed, a card turns
-   over to a sentence about our readings (its corner icon: forward on the front, reply, back, on the back).
+   over to a longer affirmation (its corner icon: forward on the front, reply, back, on the back).
    The cards float on their own. Wide screens: four cards around the text, tilted, lifting and tilting toward the
    mouse, the one it reaches on top. Phones: a deck under the text (data-pos 0 in front), swiped or moved with its
    dots. */

@@ -34,7 +34,7 @@ const rating = shop.reviewAverage !== null
   ? new Intl.NumberFormat(LOCALE_META[lang].tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shop.reviewAverage)
   : null;
 // The hero's four cards (as keen.com's): cream ones with a tarot picture, red ones plain, each a short line that turns
-// over to a sentence about our readings.
+// over to a longer affirmation (affirmation cards, not sales lines: the Fool's card on trusting the path, the Star's on hope).
 // In this order a picture card and a red one take turns in the phones' deck; on wide screens each card keeps its own
 // place (aff-1 … aff-4 in global.css) whatever the order.
 const heroCards = [
