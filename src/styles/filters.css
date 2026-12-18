@@ -1,0 +1,138 @@
+/* ---------- Filter chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-end: 2rem;
+}
+
+.chip {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.925rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--bg-soft);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--btn-gradient);
+  color: #fff;
+}
+
+/* All Categories: the choice of type as small round pictures (each type's own, made smaller to sit whole in a soft
+   circle, never cut), the name small under each; the chosen one ringed and its name underlined in the accent, as the
+   free tarot's kinds. Wide screens: rows of equal length (--per a row, set by the page's script from the room and the
+   count; an uneven last row is centred); phones: one row that scrolls sideways. */
+.type-picks {
+  --gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem var(--gap);
+  margin-block-end: 2rem;
+}
+
+.type-pick {
+  flex: 0 0 calc((100% - (var(--per, 6) - 1) * var(--gap)) / var(--per, 6));
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.type-pick-art {
+  box-sizing: border-box;
+  inline-size: clamp(4.5rem, 9vw, 6rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  /* the medallions (src/assets/medallions/) are round already, their corners transparent */
+  border-radius: 50%;
+  object-fit: contain;
+  /* The home page's cards' soft lift, made smaller for the small medallion. A drop shadow, not a box shadow: it follows
+     the painted disc itself, starting inside its edge, so no sliver of page shows between the disc and its shadow. */
+  filter: drop-shadow(0 1px 1.5px rgb(40 20 12 / 14%)) drop-shadow(0 7px 7px rgb(40 20 12 / 24%));
+  /* The ones not chosen are a little faded; the chosen one is clear and a little larger (no ring). */
+  opacity: 0.55;
+  transition: transform 0.3s ease-out, translate 0.3s ease-out, filter 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.type-pick-name {
+  padding-block-end: 0.15rem;
+  border-block-end: 2px solid transparent;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) {
+  /* Lifted, it throws a longer shadow, as the home page's cards do. */
+  .type-pick:hover .type-pick-art {
+    filter: drop-shadow(0 2px 2.5px rgb(40 20 12 / 14%)) drop-shadow(0 11px 10px rgb(40 20 12 / 28%));
+    opacity: 1;
+    transform: scale(1.06);
+    translate: 0 -3px;
+  }
+}
+
+.type-pick[aria-pressed="true"] .type-pick-art,
+.type-pick[aria-pressed="true"]:hover .type-pick-art {
+  opacity: 1;
+  transform: scale(1.14);
+}
+
+.type-pick[aria-pressed="true"] .type-pick-name {
+  border-color: var(--tarot-red, #c23a2c);
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .type-picks {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(-1 * var(--gutter));
+    /* room above and below for the chosen medallion, which grows, and for the shadows: the scrolling box would cut
+       them */
+    padding: 0.75rem var(--gutter) 1rem;
+    margin-block-start: -0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .type-picks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .type-pick {
+    flex: none;
+    inline-size: 6rem;
+    scroll-snap-align: start;
+  }
+}
+
+.note {
+  margin-block-start: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}

@@ -1,0 +1,10 @@
+---
+// Lucide's star, drawn once per page as a symbol (StarIcon.astro shows it): a page of reading and review cards repeats
+// the star dozens of times, and each copy of the full drawing cost about 700 bytes. Fill and stroke come from the
+// showing <svg> (fill="inherit").
+import Star from "@lucide/astro/icons/star";
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><Star size={24} stroke-width={1.5} fill="inherit" stroke="inherit" /></symbol>
+</svg>

@@ -1,0 +1,528 @@
+/* ---------- Hero ---------- */
+
+/* One screen tall on every device: the screen less the announcement bar and the header (--chrome, measured in
+   index.astro), the text centred in it. */
+.hero {
+  --hero-h: max(30rem, 100svh - var(--chrome, 7.5rem));
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-block-size: var(--hero-h);
+  /* Clipped only at the sides: the cards' shadows fade out past the hero's foot instead of ending in a line. */
+  overflow-x: clip;
+  padding-block: 1rem 1.5rem;
+  background: var(--bg);
+}
+
+/* The text in the middle, the cards (.hero-cards) around it on wide screens and under it on phones. */
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  /* Its box runs the hero's full width over the cards: only the text itself takes the mouse, so a card under the box's
+     empty sides answers at once. */
+  pointer-events: none;
+}
+
+.hero-copy {
+  pointer-events: auto;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 1.35rem;
+  justify-items: center;
+  /* a set width, so the text wraps the same whatever its length */
+  inline-size: min(100%, 44rem);
+  text-align: center;
+}
+
+/* Keen-style display headline: big, tight lines, regular weight. */
+.hero h1 {
+  font-size: clamp(3rem, 6.4vw, 5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+/* Arabic letters reach far above and below the line, and spacing letters apart breaks their joins: Arabic headings get
+   more room between lines and no letter spacing. */
+:lang(ar) :is(h1, h2, h3) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+:lang(ar) .hero h1 {
+  line-height: 1.3;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-block-start: 0.4rem;
+}
+
+/* Under the text, the free ways on as one sentence: the free tarot and the horoscope are red words in it, no buttons. */
+.hero-free {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.hero-free a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.hero-free a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 4rem;
+  margin: 1.5rem 0 0;
+  padding: 1.5rem 0 0;
+  border-block-start: 1px solid var(--line);
+  list-style: none;
+}
+
+.stats li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.stats strong {
+  font-family: var(--font-head);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--text);
+  font-variation-settings: "FLAR" 100;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stats span {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.15rem;
+  color: var(--star);
+  line-height: 1;
+}
+
+/* The hero's numbers (clients, readings, rating) on a paper pill like the hero cards: cream with the same grain, a
+   thin line between the numbers, dark type in both themes. */
+.stats-pill {
+  --paper: #fefaf4;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --stats-gap: 2.75rem;
+  /* Columns of one width (the widest number's), so the lines between them are evenly spaced. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 1rem var(--stats-gap);
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin: 0.4rem 0 0;
+  padding: 0.85rem 2.5rem 0.9rem;
+  border: 0;
+  border-radius: 999px; /* a pill */
+  background: var(--grain), var(--paper);
+  background-size: 180px 180px, auto;
+  box-shadow: 0 2px 6px rgb(40 20 12 / 8%), 0 18px 36px -16px rgb(40 20 12 / 30%);
+  text-align: center;
+}
+
+/* A thin line between the numbers, in the middle of the gap. */
+.stats-pill li + li {
+  position: relative;
+}
+
+.stats-pill li + li::before {
+  content: "";
+  position: absolute;
+  inset-block: 10%;
+  inset-inline-start: calc(-0.5 * var(--stats-gap));
+  inline-size: 1px;
+  background: rgb(58 29 20 / 14%);
+}
+
+.stats-pill li {
+  gap: 0.2rem;
+}
+
+.stats-pill li strong {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  color: #3a1d14;
+}
+
+/* The pill stays cream in the dark theme too, so its numbers stay dark (base.css lightens .stats numbers there). */
+[data-theme="dark"] .stats-pill li strong {
+  color: #3a1d14;
+}
+
+.stats-pill li span {
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: #7a5446;
+}
+
+/* ---------- Hero cards (as keen.com's) ----------
+   Paper cards with a fine grain: cream ones with a tarot picture and red ones, each a short line; pressed, a card turns
+   over to a longer affirmation (its corner icon: forward on the front, reply, back, on the back).
+   The cards float on their own. Wide screens: four cards around the text, tilted, lifting and tilting toward the
+   mouse, the one it reaches on top. Phones: a deck under the text (data-pos 0 in front), swiped or moved with its
+   dots. */
+.hero {
+  --card-w: clamp(9rem, min(15vw, var(--hero-h) * 0.34), 15.5rem);
+  --paper: #fefaf4;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.aff {
+  position: absolute;
+  inline-size: var(--card-w);
+  aspect-ratio: 2 / 3;
+  perspective: 1000px;
+  rotate: var(--r, 0deg);
+  transition: rotate 0.72s cubic-bezier(0.4, 0, 0.2, 1), translate 0.45s ease, opacity 0.45s ease;
+  /* Each card floats on its own, slowly rising and leaning; the four out of step with each other. */
+  animation: aff-float var(--float-t, 7s) ease-in-out var(--float-d, 0s) infinite;
+}
+
+.aff-2 { --float-t: 8.5s; --float-d: -2s; }
+.aff-3 { --float-t: 7.5s; --float-d: -4.5s; }
+.aff-4 { --float-t: 9s; --float-d: -1s; }
+
+@keyframes aff-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+/* A turned card straightens so its sentence reads level. */
+.aff.turned {
+  rotate: 0deg;
+}
+
+.aff-btn {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.3s ease-out, translate 0.3s ease-out, scale 0.3s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .aff-btn:hover {
+    translate: 0 -4px;
+    scale: 1.05;
+  }
+
+  /* Lifted, the card throws a longer shadow. */
+  .aff-btn:hover .aff-face {
+    box-shadow: 0 4px 10px rgb(40 20 12 / 12%), 0 32px 52px -16px rgb(40 20 12 / 45%);
+  }
+}
+
+.aff-flip {
+  position: relative;
+  display: block;
+  block-size: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aff.turned .aff-flip {
+  transform: rotateY(180deg);
+}
+
+.aff-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--grain), var(--paper);
+  background-size: 180px 180px, auto;
+  /* A soft lift off the page: a close shadow at the edge and a long one under the card. */
+  box-shadow: 0 2px 6px rgb(40 20 12 / 10%), 0 22px 40px -14px rgb(40 20 12 / 38%);
+  transition: box-shadow 0.3s ease-out;
+  color: #3a1d14;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* The grain is dark speckle: faint on the cream, stronger on the red. */
+.aff-cream .aff-face,
+.aff-back {
+  background-blend-mode: multiply;
+}
+
+.aff-cream .aff-front {
+  background: linear-gradient(rgb(254 250 244 / 86%), rgb(254 250 244 / 86%)), var(--grain), var(--paper);
+  background-size: auto, 180px 180px, auto;
+}
+
+.aff-red .aff-front {
+  background: var(--grain), #c23a2c;
+  background-size: 180px 180px, auto;
+  color: #fff;
+}
+
+.aff-back {
+  transform: rotateY(180deg);
+}
+
+/* The tarot picture fills the card's upper part and fades into the paper. */
+.aff-art {
+  position: absolute;
+  inset: 0 0 auto;
+  inline-size: 100%;
+  block-size: 68%;
+  object-fit: cover;
+  object-position: top;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+/* The corner icon on a grained circle in the other colour of the card: a sand circle (red icon) on a red card, a red
+   circle (white icon) on a sand one and on every back. */
+.aff-plus {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  box-sizing: content-box;
+  padding: 0.45rem;
+  border-radius: 50%;
+  background: var(--grain), #c23a2c;
+  background-size: 180px 180px, auto;
+  box-shadow: 0 2px 6px rgb(40 20 12 / 18%);
+  color: #ffffff;
+}
+
+.aff-red .aff-front .aff-plus {
+  background: var(--grain), var(--paper);
+  background-size: 180px 180px, auto;
+  color: #c23a2c;
+}
+
+.aff-text,
+.aff-back-text {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 0.9rem 1rem 1.1rem;
+  font-family: var(--font-head);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.aff-text {
+  font-size: calc(var(--card-w) * 0.12);
+  line-height: 1.12;
+}
+
+.aff-back-text {
+  inset-block: 0;
+  display: flex;
+  align-items: flex-end;
+  font-size: calc(var(--card-w) * 0.085);
+  line-height: 1.35;
+}
+
+.aff-dots {
+  display: none;
+}
+
+/* Wide screens: the text high in the screen, two cards on each side of it, close to the text, laid as on keen.com's
+   home page: the two of a side overlapping, the lower one tilted more, the left pair set lower than the right. */
+@media (min-width: 861px) {
+  .hero {
+    --card-w: clamp(8rem, min(11.5vw, var(--hero-h) * 0.25), 14rem);
+    /* The text's width: two lines for the title and for the line under it. The cards sit just outside it. */
+    --copy-w: min(40rem, 100vw - 2 * var(--card-w) - 8rem);
+    align-content: start;
+    padding-block-start: clamp(2rem, 9svh, 6rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 5vw, 6rem);
+    max-inline-size: 8.5em; /* two lines, also where the text box would hold it on one */
+  }
+
+  .hero-copy {
+    gap: clamp(1.6rem, 5svh, 3.5rem);
+    inline-size: min(var(--copy-w), 100%);
+    /* never narrower than its longest word: a word that does not fit would spill out at the end side only and push the
+       text off the middle */
+    min-inline-size: min-content;
+  }
+
+  .hero h1,
+  .hero .lead {
+    text-wrap: balance;
+  }
+
+  /* Title, text, numbers and links spread down the screen (as keen's), each well apart from the next. */
+  .hero .stats-pill {
+    margin-block: clamp(1rem, 5svh, 3.5rem);
+  }
+
+  .hero-cards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* --side: how far a card's outer edge is from the screen's edge, so that its inner edge is just outside the text. */
+  .aff {
+    --side: max(1rem, 50% - var(--copy-w) / 2 - var(--card-w) - 0.5rem);
+    pointer-events: auto;
+  }
+
+  /* Left: the upper card over the lower one; right: the lower card over the upper one. */
+  .aff-1 { --r: -14deg; inset-inline-start: var(--side); inset-block-start: 24%; z-index: 1; }
+  .aff-2 { --r: -32deg; inset-inline-start: max(0.5rem, var(--side) - var(--card-w) * 0.45); inset-block-start: calc(24% + var(--card-w) * 1.2); }
+  .aff-3 { --r: 14deg; inset-inline-end: max(0.5rem, var(--side) - var(--card-w) * 0.1); inset-block-start: 9%; }
+  .aff-4 { --r: 24deg; inset-inline-end: max(0.5rem, var(--side) - var(--card-w) * 0.25); inset-block-start: calc(9% + var(--card-w) * 1.2); z-index: 1; }
+}
+
+/* Phones: one card in front, the next two peeking out at its end side; dots under the deck. */
+@media (max-width: 860px) {
+  /* The hero is exactly one screen: the title, text and numbers at the top, the deck in the room left under them, the
+     two links at the very foot. The text's wrappers step aside (display: contents) so the links can be ordered after
+     the deck. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    block-size: var(--hero-h);
+    padding: 0.75rem var(--gutter) 1rem;
+    text-align: center;
+  }
+
+  .hero-grid,
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-cards {
+    order: 1;
+    align-self: stretch;
+  }
+
+  .hero-free {
+    order: 2;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+
+  .hero .lead {
+    font-size: 1rem;
+  }
+
+  .hero-free {
+    font-size: 0.95rem;
+  }
+
+  .stats-pill {
+    --stats-gap: 1.75rem;
+    gap: 0.75rem var(--stats-gap);
+    margin-block-start: 0.3rem;
+    padding: 0.45rem 1.6rem 0.5rem;
+  }
+
+  .stats-pill li strong {
+    font-size: 1.25rem;
+  }
+
+  .stats-pill li span {
+    font-size: 0.72rem;
+  }
+
+  .hero-cards {
+    /* the card's width from the room's height (2:3, the dots under it), no wider than the screen allows */
+    --card-w: min(68vw, 17rem, (100cqh - 2.25rem) * 2 / 3);
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: center;
+    gap: 1rem;
+    margin-block-start: 0.5rem;
+    container-type: size;
+    touch-action: pan-y;
+  }
+
+  .aff {
+    position: relative;
+    grid-area: 1 / 1;
+  }
+
+  .aff[data-pos="0"] { z-index: 4; }
+  .aff[data-pos="1"] { z-index: 3; translate: 7% 0; --r: 3deg; }
+  .aff[data-pos="2"] { z-index: 2; translate: 13% 0; --r: 6deg; }
+  .aff[data-pos="3"] { z-index: 1; translate: 13% 0; --r: 6deg; opacity: 0; }
+
+  /* Only the front card turns over or answers a tap. */
+  .aff:not([data-pos="0"]) {
+    pointer-events: none;
+  }
+
+  .aff-dots {
+    display: flex;
+    grid-area: 2 / 1;
+    gap: 0.5rem;
+  }
+
+  .aff-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(58 29 20 / 45%);
+    cursor: pointer;
+    transition: inline-size 0.3s, background-color 0.3s;
+  }
+
+  .aff-dot[aria-current] {
+    inline-size: 1.5rem;
+    background: #3a1d14;
+  }
+}

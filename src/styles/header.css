@@ -1,0 +1,593 @@
+/* ---------- Announcement bar ---------- */
+
+/* The page's content is one layer under the announcement bar (z-index 50) and the header (40): no card, whatever
+   z-index it is given (the tarot deck's run past 100, the hero cards' grow on every mouse-over), can come up over them
+   while the page scrolls. Dialogs open in the top layer and are not held by this. */
+main {
+  isolation: isolate;
+}
+
+/* The announcement bar stays at the top while scrolling; the header scrolls away under it. */
+.announcement {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50; /* above the header, which scrolls away under it */
+  background: var(--band-gradient);
+  color: var(--night-ink);
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Always one line: the texts are kept short enough for a small phone; anything longer ends in "…". */
+.announcement p {
+  overflow: hidden;
+  padding-block: 0.5rem;
+  /* (phones: a lower band, below) */
+  padding-inline: var(--gutter);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .announcement {
+    font-size: 0.82rem;
+  }
+
+  .announcement p {
+    padding-block: 0.3rem;
+  }
+}
+
+/* No underline; with a mouse, an arrow slides in after the text (beside it, so the text never moves). */
+.announcement a {
+  position: relative;
+  text-decoration: none;
+}
+
+.announce-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + 6px);
+  opacity: 0;
+  translate: -4px -50%;
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+[dir="rtl"] .announce-arrow {
+  translate: 4px -50%;
+}
+
+@media (hover: hover) {
+  .announcement a:hover .announce-arrow,
+  .announcement a:focus-visible .announce-arrow {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+
+/* ---------- Header ---------- */
+
+/* One layout on every screen: menu at the start, logo in the middle, search at the end. The header is the positioning box for
+   the menu panel and the search bar, which covers the whole header when open. */
+.site-header {
+  position: relative;
+  z-index: 40; /* keeps the menus above the page, below the sticky announcement bar */
+  background: var(--bg);
+}
+
+/* The menu button at the start, the logo in the middle, the pages (wide screens) and search at the end; mirrored in
+   Arabic. The two side columns share the room left by the logo, which stays centred. */
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: 5rem;
+}
+
+.header-row .site-menu {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.header-end {
+  display: flex;
+  grid-area: 1 / 3;
+  align-items: center;
+  justify-self: end;
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.brand img {
+  block-size: 3rem;
+  inline-size: auto;
+}
+
+.site-header .brand {
+  grid-area: 1 / 2;
+}
+
+/* Wide screens: the pages as text links before the icons. Phones: in the menu instead. */
+.header-pages {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-end: 0.5rem;
+}
+
+.header-pages a {
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  color: var(--text);
+  /* Exactly the hero lead's type. */
+  font-family: var(--font-body);
+  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.header-pages a:hover,
+.header-pages a[aria-current="page"] {
+  background: var(--bg-soft);
+}
+
+/* Readings in the header: a chevron after the word, and the reading types under it on mouse-over or keyboard focus, one
+   under the other, words only, in a white card centred under the word with a small point toward it. */
+.hp-drop {
+  position: relative;
+}
+
+.header-pages a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hp-chev {
+  inline-size: 20px;
+  block-size: 20px;
+  transition: rotate 0.2s;
+}
+
+.hp-drop:is(:hover, :focus-within) .hp-chev {
+  rotate: 180deg;
+}
+
+.hp-list {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + 12px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 15rem;
+  padding: 8px 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 10px rgb(var(--shadow-rgb) / 4.5%), 0 0 48px rgb(var(--shadow-rgb) / 12%);
+  /* Hidden (not focusable) until opened; it fades in at once and closes only after a short wait, so a mouse that
+     leaves the word and the panel for a moment on its way across (a slanted path) does not lose it. */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s 0.25s, visibility 0s 0.4s;
+}
+
+[dir="rtl"] .hp-list {
+  translate: 50% 0;
+}
+
+/* The gap between the word and the card still counts as over it, so the mouse can cross it. */
+.hp-list::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -13px;
+  block-size: 13px;
+}
+
+/* The point at the card's top, toward the word: a small square turned on its corner, its lower half under the card. */
+.hp-list::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: 50%;
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-start: -6px;
+  border-block-start: 1px solid var(--glass-edge);
+  border-inline-start: 1px solid var(--glass-edge);
+  background: var(--surface);
+  rotate: 45deg;
+}
+
+[dir="rtl"] .hp-list::after {
+  rotate: -45deg;
+}
+
+.hp-drop:is(:hover, :focus-within) .hp-list {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.15s, visibility 0s;
+}
+
+.header-pages .hp-list a {
+  display: block;
+  padding: 11px 22px;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-chev { transition: none; }
+}
+
+/* The header's buttons and links are never selected as text. */
+.site-header summary,
+.site-header button,
+.site-header .brand,
+.header-pages a,
+.icon-btn {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Round icon buttons: search, account, menu. */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.15s;
+}
+
+/* Grey under a mouse only: on touch screens a tap left the hover on (the menu's X stayed grey after closing). */
+@media (hover: hover) {
+  .icon-btn:hover {
+    background: var(--bg-soft);
+  }
+}
+
+summary.icon-btn::-webkit-details-marker {
+  display: none;
+}
+
+/* Search, as in solimbic: a pill box over the header (dark round button: search, or clear once something is typed)
+   and the results in a card below it. */
+.search-bar {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter-wide);
+  background: var(--bg);
+  color: var(--text);
+  /* The hero's lead line: Commissioner, light. */
+  font-family: var(--font-body);
+  font-weight: 300;
+}
+
+.search-inner {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  /* The pill's border and padding (1px + 6px) reach past the header's edges, so its X sits exactly where the
+     header's search icon is. */
+  margin-inline: -7px;
+}
+
+.probe-wrap {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.probe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.probe input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 48px;
+  padding: 0 12px 0 18px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
+  outline: none;
+}
+
+[dir="rtl"] .probe input {
+  padding: 0 18px 0 12px;
+}
+
+.probe input::placeholder {
+  color: var(--text);
+  opacity: 0.62;
+}
+
+.probe input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The X: the header's own round icon button (.icon-btn), the same size as the search icon it replaces. */
+.probe-go {
+  flex: none;
+}
+
+/* The results card. */
+.name-results {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + 8px);
+  inset-inline: 0;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 0 10px rgb(var(--shadow-rgb) / 4.3%), 0 0 48px rgb(var(--shadow-rgb) / 12%);
+  color: var(--text);
+  scrollbar-width: none;
+}
+
+.name-results::-webkit-scrollbar {
+  display: none;
+}
+
+.name-results[hidden] {
+  display: none;
+}
+
+/* Group heads: plain small capitals, no pill. */
+.nr-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 40px;
+  padding: 12px 12px 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nr-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  block-size: 60px;
+  margin-block-start: 2px;
+  padding: 0 12px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.nr-item.on,
+.nr-item:hover {
+  background: var(--hover);
+}
+
+.name-results .nr-pic {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+.nr-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.nr-name .nr-title {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.nr-val {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.nr-empty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Popular: a row of cards that scrolls sideways, with arrows on the heading's line. */
+.nr-pop {
+  padding: 2px 0 6px;
+}
+
+.nr-pop-nav {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.nr-pop-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-block-start: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nr-pop-arrow svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.nr-pop-arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.nr-pop-wrap {
+  padding: 0 6px;
+}
+
+.nr-pop-row {
+  display: flex;
+  gap: 8px;
+  margin-block-end: -8px;
+  padding: 4px 4px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.nr-pop-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* A popular reading: its picture, square with round corners; under it its name, then its price, in thin small text. */
+.nr-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  inline-size: 150px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.nr-card-img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  margin-block-end: 6px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--bg-soft);
+}
+
+.nr-card-img img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+
+.nr-card:hover .nr-card-img img {
+  transform: scale(1.04);
+}
+
+.nr-card-type,
+.nr-card-price {
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nr-card-type {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.nr-card-price {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .probe {
+    padding: 4px;
+  }
+
+  .probe input {
+    block-size: 44px;
+    padding: 0 10px 0 14px;
+  }
+
+  .search-inner {
+    gap: 4px;
+  }
+
+  .nr-pop-nav {
+    display: none;
+  }
+
+  .nr-pop-wrap {
+    padding: 0;
+  }
+
+  .nr-pop-row {
+    padding: 4px 12px 14px;
+    scroll-padding-inline: 12px;
+  }
+
+  .nr-card {
+    inline-size: 128px;
+  }
+
+  .nr-item {
+    gap: 10px;
+    padding: 0 8px;
+  }
+}
+
+/* Menu: the icon turns into a close icon while open. */
+.site-menu .when-open,
+.site-menu[open] .when-closed {
+  display: none;
+}
+
+.site-menu[open] .when-open {
+  display: block;
+}

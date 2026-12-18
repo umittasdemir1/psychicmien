@@ -1,0 +1,11 @@
+---
+// One Lucide star (the symbol drawn by StarSymbol.astro, in Base.astro), with the attributes the Lucide component gives.
+interface Props {
+  size?: number;
+  fill?: string;
+  style?: string;
+}
+const { size = 24, fill = "none", style } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true" style={style}><use href="#i-star" /></svg>

@@ -1,0 +1,240 @@
+/* ---------- Night sections (reviews, upsell) ---------- */
+
+.on-night {
+  background:
+    radial-gradient(50rem 24rem at 100% 0%, rgb(195 54 46 / 22%), transparent 60%),
+    radial-gradient(40rem 24rem at 0% 100%, rgb(233 162 59 / 14%), transparent 60%),
+    var(--night);
+  color: var(--night-ink);
+}
+
+.on-night .lead,
+.on-night .muted {
+  color: var(--night-muted);
+}
+
+.on-night .eyebrow {
+  color: var(--star);
+}
+
+.reviews-section {
+  background: var(--band-gradient);
+}
+
+.reviews-section .muted,
+.reviews-section .review figcaption {
+  color: var(--night-ink);
+}
+
+
+.reviews-section .btn-ghost {
+  background: var(--night-ink);
+  color: var(--text);
+}
+
+.reviews-section .btn-ghost:hover {
+  background: #fff;
+}
+
+/* Floating cards: no border, a soft shadow under each. The shadow stays narrower than the gap between cards, so the
+   shadows of neighbours never meet and darken into a line. */
+.reviews-section .review {
+  background: rgb(59 21 25 / 28%);
+  border: 0;
+  box-shadow: 0 1px 3px rgb(30 8 10 / 10%), 0 14px 22px -12px rgb(30 8 10 / 40%);
+}
+
+.reviews {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  block-size: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(1.1rem, 1.6vw, 1.5rem);
+  background: var(--night-2);
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: var(--radius-l);
+}
+
+/* The quote is cut after five lines ("…"), so a long review never pushes the reading out of its card; a card cut short
+   opens the whole review in a window (ReviewList.astro). The listing name stays on one line. */
+.review blockquote {
+  margin: 0;
+  font-size: clamp(0.875rem, 1.05vw, 1rem);
+  line-height: 1.5;
+}
+
+.review blockquote p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.review.cut {
+  cursor: pointer;
+}
+
+/* The reviewed reading under its picture: its name, then Etsy's price struck through and the sale price. */
+.review-listing-text {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+.review-listing-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.reviews-section .review .price-was {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+/* Phones: the sale price and a small "-20%" beside it, instead of two prices. */
+.review-off {
+  display: none;
+  margin-inline-start: 0.35em;
+  padding: 0.05em 0.45em;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 18%);
+  font-size: 0.85em;
+}
+
+@media (max-width: 640px) {
+  .reviews .review-price .price-was {
+    display: none;
+  }
+
+  .reviews .review-off {
+    display: inline-block;
+  }
+}
+
+/* The whole review, in a window. */
+.review-dialog {
+  position: fixed;
+  padding: 30px;
+}
+
+.review-dialog-x {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+}
+
+.review-dialog .review {
+  block-size: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.review-dialog .review blockquote {
+  font-size: 1.05rem;
+}
+
+.review-dialog .review blockquote p {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+.review-dialog .review figcaption {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.review .stars svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.review figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-block-start: auto;
+  font-size: 0.8rem;
+  color: var(--night-muted);
+}
+
+/* The reviewed reading: its picture and its category, linking to the listing on Etsy. */
+.review-listing {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-inline-size: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.review-listing img {
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+}
+
+
+
+.review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+  margin-block-start: 2.25rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews {
+    display: flex;
+    gap: 0.9rem;
+    margin-inline: calc(-1 * var(--gutter));
+    /* A scroll box clips at its edges: room below keeps the shadows whole instead of cut flat. */
+    margin-block: -0.5rem -1.5rem;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .reviews > li {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
+
+
+}

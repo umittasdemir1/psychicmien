@@ -1,0 +1,40 @@
+// The readings as the browser needs them for favorites, the watchlist and the header search: one small JSON file per
+// language (src/pages/data/saved-[lang].json.ts), fetched once and then kept by the browser. Its URL carries a hash of
+// its content, so a new sync makes a new URL and the file itself can be cached for good (public/_headers).
+import { createHash } from "node:crypto";
+import type { Locale } from "../i18n/locales";
+import { readingUrl } from "../i18n/url";
+import { useT, type UiKey } from "../i18n/ui";
+import { SALE } from "../config/site";
+import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./etsy";
+
+const cache = new Map<Locale, string>();
+
+/** The file's text: each reading's name, picture, link, price, detail line and type (in the language), the words
+ * search matches, and the ids of the ten most popular, in order. */
+export function savedDataJson(lang: Locale): string {
+  const hit = cache.get(lang);
+  if (hit) return hit;
+  const t = useT(lang);
+  const items = Object.fromEntries(listings.map((l) => {
+    const main = mainCategory(l);
+    const text = listingText(l, lang);
+    return [l.id, {
+      t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l.id),
+      // the price after the sale (SALE), and Etsy's own while a sale is on
+      usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
+      was: SALE.percent > 0 && l.price.currency === "USD" ? l.price.amount : null,
+      d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
+      s: [l.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
+    }];
+  }));
+  const json = JSON.stringify({ items, popular: popularListings.slice(0, 10).map((l) => l.id) });
+  cache.set(lang, json);
+  return json;
+}
+
+/** The file's address, with the hash of its content. */
+export function savedDataUrl(lang: Locale): string {
+  const hash = createHash("sha256").update(savedDataJson(lang)).digest("hex").slice(0, 12);
+  return `/data/saved-${lang}.json?v=${hash}`;
+}

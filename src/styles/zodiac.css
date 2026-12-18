@@ -1,0 +1,232 @@
+/* ---------- Zodiac ---------- */
+
+.signs {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* Square cards (1:1), rounded corners, the icon, name and dates centred in them. */
+.sign {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  aspect-ratio: 1;
+  padding: 0.75rem 0.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sign:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.sign-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background: var(--bg-soft);
+}
+
+.sign-icon img {
+  inline-size: 78%;
+  block-size: 78%;
+}
+
+/* In the square cards: a bigger icon, the name and dates close together under it. */
+.sign .sign-icon {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.sign strong,
+.sign small {
+  line-height: 1.15;
+}
+
+.sign small {
+  margin-block-start: -0.3rem;
+}
+
+.sign strong {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.sign small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sign[aria-current="page"] {
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+.sign[aria-current="page"] strong {
+  color: inherit;
+}
+
+.sign[aria-current="page"] small {
+  color: var(--night-muted);
+}
+
+@media (max-width: 960px) {
+  .signs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .signs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  /* Small squares: a smaller icon and text so all three fit. */
+  .sign {
+    gap: 0.25rem;
+    padding: 0.4rem;
+  }
+
+  .sign .sign-icon {
+    inline-size: 3.2rem;
+    block-size: 3.2rem;
+  }
+
+  .sign strong {
+    font-size: 0.95rem;
+  }
+
+  .sign small {
+    margin-block-start: -0.15rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Horoscope index: larger cards with today's opening line. */
+.sign-cards {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.sign-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  align-items: center;
+  padding: 1.35rem;
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-float);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sign-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.sign-card .sign-icon {
+  grid-row: span 2;
+}
+
+.sign-card h2 {
+  font-size: 1.35rem;
+}
+
+.sign-card p {
+  grid-column: 1 / -1;
+  margin-block-start: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sign-card .link-arrow {
+  grid-column: 1 / -1;
+  margin-block-start: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* Sign page */
+.sign-hero-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 6.5rem;
+  block-size: 6.5rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.sign-hero-icon img {
+  inline-size: 70%;
+  block-size: 70%;
+}
+
+.reading-text {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.6rem, 4vw, 2.75rem);
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-float);
+}
+
+.reading-text header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1.1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.reading-text header h2 {
+  font-size: 1.4rem;
+}
+
+.reading-text p {
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+
+.upsell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding: clamp(1.6rem, 4vw, 2.75rem);
+  border-radius: var(--radius-l);
+}
+
+.upsell-copy {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+
+@media (max-width: 720px) {
+  .upsell {
+    grid-template-columns: 1fr;
+  }
+}

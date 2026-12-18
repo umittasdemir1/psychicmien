@@ -1,0 +1,359 @@
+/* ---------- Page hero (inner pages) ---------- */
+
+/* Little room above: the header already has its own (as the reading pages, which start 1rem under it). */
+.page-hero {
+  padding-block: 1rem clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.page-hero .container {
+  display: grid;
+  gap: 0.9rem;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+/* A reading type's illustration ([type].astro): wide, with no background, centred under the heading and its text. */
+.type-art {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(1rem, 3vw, 2rem);
+}
+
+.type-art img {
+  inline-size: min(100%, 86rem);
+  block-size: auto;
+}
+
+/* A reading type's page ([type].astro): its picture, small, then at the start under it the breadcrumb, the title, the
+   short text and the menus over the readings. The picture's height follows the screen's, so the page's first screen
+   still shows the first readings. */
+.type-hero {
+  padding-block: 1rem clamp(1rem, 3svh, 1.75rem);
+}
+
+.type-hero .container {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
+.type-hero .type-art {
+  justify-self: stretch;
+  margin-block: 0 0.25rem;
+}
+
+.type-hero .type-art img {
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: clamp(6rem, 20svh, 13rem);
+}
+
+.type-hero .crumbs {
+  font-size: 0.85rem;
+}
+
+.type-hero h1 {
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+}
+
+.type-hero .lead {
+  justify-self: center;
+  margin: 0;
+  max-inline-size: 44rem;
+  text-align: center;
+}
+
+/* The horoscope page's day, under its text, in the middle as the title. */
+.type-hero .type-date {
+  justify-self: center;
+  margin: 0;
+}
+
+.type-list.section {
+  padding-block-start: 0;
+}
+
+/* Topics and sort: two buttons side by side in the middle, under the text. */
+.list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  justify-self: stretch;
+  margin-block-start: 0.5rem;
+}
+
+.list-menu {
+  position: relative;
+}
+
+.list-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.925rem;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s;
+}
+
+.list-btn::-webkit-details-marker {
+  display: none;
+}
+
+.list-btn:hover,
+.list-menu[open] > .list-btn {
+  border-color: var(--text);
+}
+
+.list-count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.35rem;
+  block-size: 1.35rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--btn-gradient);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.list-count[hidden] {
+  display: none;
+}
+
+/* The panel opens sideways, beside its button and level with it, outward: the topics' (the first button) toward the
+   start, to the left (to the right in Arabic), the sort's toward the end; both slide out of their button. Its options
+   lie in one row of pills; where the row is longer than the room beside the button (phones) it scrolls sideways. One
+   panel is open at a time, over the other button. */
+.list-panel {
+  --slide: 10px;
+  position: absolute;
+  z-index: 30;
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + 0.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: max-content;
+  max-inline-size: min(36rem, calc(50vw - var(--gutter) - 7.5rem));
+  padding: 0.3rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-50%);
+  scrollbar-width: none;
+  animation: list-panel-in 0.22s ease-out;
+}
+
+.list-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.list-sort .list-panel {
+  --slide: -10px;
+  inset-inline: calc(100% + 0.5rem) auto;
+}
+
+[dir="rtl"] .list-panel {
+  --slide: -10px;
+}
+
+[dir="rtl"] .list-sort .list-panel {
+  --slide: 10px;
+}
+
+@keyframes list-panel-in {
+  from { opacity: 0; translate: var(--slide) 0; }
+}
+
+.list-option {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.list-option:hover {
+  background: var(--bg-soft);
+}
+
+.list-option input {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* A ticked topic and the sort in use: filled, as the readings page's chosen chip. */
+.list-option:has(input:checked),
+.list-option[aria-pressed="true"] {
+  background: var(--btn-gradient);
+  color: #fff;
+}
+
+.list-option:has(input:checked) input {
+  accent-color: #fff;
+}
+
+.list-check {
+  display: none;
+}
+
+.list-option[aria-pressed="true"] .list-check {
+  display: block;
+}
+
+/* Phones: no room beside the two buttons in the middle. The panel takes the whole row instead, over both buttons, still
+   sliding in from its own side; a tap outside or Escape closes it. */
+@media (max-width: 640px) {
+  .list-tools {
+    position: relative;
+  }
+
+  .list-menu {
+    position: static;
+  }
+
+  .list-panel,
+  .list-sort .list-panel {
+    inset-inline: 0;
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}
+
+.list-clear {
+  flex: none;
+  margin-inline-start: 0.25rem;
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-panel {
+    animation: none;
+  }
+}
+
+/* Spot illustrations (Spot.astro): small hand-drawn objects scattered at the page's edges, one here and one there,
+   partly off the screen, behind the section's content (above its background), at different heights, never caught by
+   the mouse. Smaller on phones. main clips what leaves the screen, so the page never scrolls sideways. */
+main {
+  overflow-x: clip;
+}
+
+section:has(> .spot) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Width: a share of the screen's (--spot-vw), never under a third of its largest (--spot-w, at least 64px), never over
+   it. Where it meets the screen's edge (Spot.astro's edge): .spot-out partly off the screen on every screen,
+   .spot-flush touching it, .spot-near a little in from it. */
+.spot {
+  --spot-size: clamp(max(64px, var(--spot-w) / 3), var(--spot-vw, 11vw), var(--spot-w));
+  --spot-in: calc(var(--spot-size) * -0.38);
+  position: absolute;
+  z-index: -1;
+  inset-block-start: var(--spot-at);
+  inline-size: var(--spot-size);
+  block-size: auto;
+  rotate: var(--spot-tilt);
+  opacity: var(--spot-fade);
+  filter: saturate(0.9);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Faded, so they stay behind the page's content; and they come in softly: as one scrolls into view it rises a little
+   and fades in to that, and fades out again as it leaves (browsers that cannot tie an animation to scrolling simply
+   show it faded). */
+.spot {
+  --spot-fade: 0.75;
+}
+
+@supports (animation-timeline: view()) {
+  .spot {
+    animation: spot-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes spot-in {
+    0% { opacity: 0; translate: 0 3rem; }
+    25%, 75% { opacity: var(--spot-fade); translate: 0 0; }
+    100% { opacity: 0; translate: 0 -2rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot {
+    animation: none;
+  }
+}
+
+.spot-flush {
+  --spot-in: 0px;
+}
+
+.spot-near {
+  --spot-in: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+.spot-start {
+  inset-inline-start: var(--spot-in);
+}
+
+.spot-end {
+  inset-inline-end: var(--spot-in);
+}
+
+/* The breadcrumb's own row, as wide as the header's: it starts under the menu button, not in the middle. */
+.crumbs-row {
+  margin-block-end: 1rem;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}

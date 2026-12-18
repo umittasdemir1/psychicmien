@@ -66,7 +66,10 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
    5. Contact, Privacy, Terms, affiliate disclosure, "for entertainment" footer note (drafts by Claude, user approves;
       needs a contact email).
    6. Social profiles (Pinterest first) → `SITE.profiles` in `src/config/site.ts` (schema.org sameAs).
-   7. Lighter pages: move the per-listing search/saved data (`savedData` in Base.astro) into one shared static file.
+   7. Done 2026-12-18: lighter pages. The readings for favorites, the watchlist and search are one file per language
+      (`/data/saved-{lang}.json?v=<hash>`, `src/lib/saved-data.ts`), the site's script is one cached file
+      (`src/scripts/site/`), stars are one symbol per page; the home page went from 34 KB to 22 KB (gzip). Also:
+      `Base.astro` split into `src/components/site/`, `global.css` into parts under `src/styles/`, `migration/` removed.
    8. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.

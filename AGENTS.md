@@ -24,6 +24,12 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and
   unlimited, Worker invocations count against the free-plan limits shared with the panel. Do not add Cloudflare D1
   either, for the same reason. Never touch the account's other Workers (`psychicmien-panel`, `thedottiefamily`, ...).
+- **Where things live:** the page frame is `src/layouts/Base.astro` with its parts in `src/components/site/` (header,
+  menu, search, footer, saved dialog); styles in `src/styles/`, one file per part of the site, imported in order by
+  `global.css`; browser code in `src/scripts/` (`site/` runs on every page), loaded with `<script>import "…";</script>`
+  so it is built once and cached. Keep `is:inline` only for what must run before the page paints (theme, section
+  heights). Data the browser needs on every page goes in a hashed static file (`src/lib/saved-data.ts` →
+  `/data/saved-{lang}.json?v=…`), not inline in each page.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale:** one setting, `SALE.percent` in `src/config/site.ts`. Every price shows the Etsy price struck through and the
   sale price beside it; the announcement text uses `{percent}`. 0 turns it off. Keep it equal to the Etsy shop's sale.
@@ -38,7 +44,7 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   through `astro:assets` (`Banner.astro`, `Spot.astro`, `<Image>`),
   which build the sizes a screen loads; never link the masters directly.
 - **One screen per section:** on every page and device, each top-level section of `<main>` is at least one screen tall,
-  its content centred and sized to the screen (`global.css`, "One screen per section"; `--chrome`/`--bar` measured in
+  its content centred and sized to the screen (`src/styles/sections.css`; `--chrome`/`--bar` measured in
   `Base.astro`). An inner page's heading and its first content share the first screen in a `<div class="screen">`.
   Longer content may grow past one screen; scrolling stays free (no scroll snap). Parts that open later open smoothly.
 - **Logo:** `public/images/logo-light.svg` (light backgrounds) and `logo-dark.svg` (dark); the favicon is its swirl.

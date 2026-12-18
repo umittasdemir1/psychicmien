@@ -12,7 +12,7 @@ interface Props {
 const { size = 24, "stroke-width": strokeWidth = 2, class: className, ...rest } = Astro.props;
 // A big heart at the top start corner and a slightly smaller one at the bottom end corner (bottom right; bottom left in Arabic),
 // over its edge. Their lines are thickened as they shrink, so they look as heavy as other icons.
-// (global.css sets the same shares: the small heart starts halfway across the big one.)
+// (styles/menu.css sets the same shares: the small heart starts halfway across the big one.)
 const big = Math.round(size * 0.72);
 const small = Math.round(size * 0.64);
 const bigLine = strokeWidth / 0.72;

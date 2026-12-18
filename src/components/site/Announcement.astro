@@ -1,0 +1,22 @@
+---
+// The announcement bar over the header (ANNOUNCEMENT and SALE in src/config/site.ts).
+import MoveRight from "@lucide/astro/icons/move-right";
+import type { Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+import { ANNOUNCEMENT, SALE } from "../../config/site";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+{ANNOUNCEMENT.enabled && (
+  <aside class="announcement" aria-label={t("announcement.label")}>
+    <div class="container-wide">
+      <p>
+        {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text", { percent: SALE.percent })}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a> : t("announcement.text", { percent: SALE.percent })}
+      </p>
+    </div>
+  </aside>
+)}

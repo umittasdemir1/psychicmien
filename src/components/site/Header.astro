@@ -1,0 +1,46 @@
+---
+// Header: one layout on every screen: the menu button at the start, the logo in the middle, the pages (wide screens)
+// and search at the end.
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import Menu from "./Menu.astro";
+import Search from "./Search.astro";
+import type { Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+import { SITE } from "../../config/site";
+import { isCurrent, siteNav } from "../../lib/nav";
+
+interface Props { lang: Locale; path: string }
+const { lang, path } = Astro.props;
+const t = useT(lang);
+const { readingsHref, pages, readingTypes } = siteNav(lang);
+const here = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<header class="site-header">
+  <div class="container-wide header-row">
+    <div class="header-end">
+      <nav class="header-pages" aria-label={t("nav.main")}>
+        <!-- Readings: a chevron after it, and under it (on mouse-over or focus) the reading types, words only, then
+             "All categories" (the readings page, as the word itself). -->
+        {pages.map((n) => n.href === readingsHref ? (
+          <div class="hp-drop">
+            <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>{n.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></a>
+            <div class="hp-list">
+              {readingTypes.map((r) => <a href={r.href}>{r.label}</a>)}
+              <a href={readingsHref}>{t("nav.allTypes")}</a>
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>{n.label}</a>
+        ))}
+      </nav>
+      <Search lang={lang} readingsHref={readingsHref} />
+    </div>
+    <a class="brand" href={localeUrl(lang)}>
+      <img class="logo-on-light" src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
+      <img class="logo-on-dark" src="/images/logo-dark.svg" alt={SITE.name} width="192" height="48" />
+    </a>
+    <Menu lang={lang} path={path} pages={pages} readingTypes={readingTypes} />
+  </div>
+</header>

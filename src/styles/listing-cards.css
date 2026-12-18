@@ -1,0 +1,283 @@
+/* ---------- Listing cards ---------- */
+
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+}
+
+/* Home page: the popular readings in a row that scrolls sideways a screenful at a time: six side by side on desktop,
+   three on tablets, two by three on phones (where the cards drop their detail line and get tighter). */
+.feat-row {
+  --feat-gap: 1.25rem; /* as the reviews */
+  --feat-per: 6;
+  display: grid;
+  grid-auto-columns: calc((100% - (var(--feat-per) - 1) * var(--feat-gap)) / var(--feat-per));
+  grid-auto-flow: column;
+  gap: var(--feat-gap);
+  padding-block: 6px 32px; /* room for the cards' shadows, which the scrolling box would cut */
+  margin-block: -6px -32px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.feat-row::-webkit-scrollbar {
+  display: none;
+}
+
+.feat-row > * {
+  scroll-snap-align: start;
+}
+
+
+.feat-row .listing-body {
+  padding: 0.9rem 0.9rem 1rem;
+}
+
+/* Titles take one line; a longer one ends in "…". */
+.feat-row .listing-body h3 {
+  overflow: hidden;
+  font-size: 1.15rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Home: the reading cards show no detail line under the title, on every screen. */
+.feat-row .listing-detail {
+  display: none;
+}
+
+.feat-nav {
+  position: relative; /* above the row's shadow room */
+}
+
+.feat-row .listing-foot {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* The chevrons, where the "view all" button was: round glass buttons as in the search card. */
+.feat-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-block-start: 2rem;
+}
+
+.feat-arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.15s;
+}
+
+.feat-arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .feat-arrow:not([aria-disabled="true"]):hover {
+    background: var(--bg-soft);
+  }
+}
+
+/* The reading cards are always as wide as the review cards below them (.reviews): six to a row, three from 760px
+   down, and on phones a sideways row of cards 62% of the screen wide, the same gap, centred as they snap. */
+@media (max-width: 760px) {
+  .feat-row {
+    --feat-per: 3;
+  }
+}
+
+.feat-all {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* Phones: no chevrons (the row is swiped), "view all" in their place. */
+  .feat-row {
+    --feat-gap: 0.9rem;
+    grid-auto-columns: 62%;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .feat-row > * {
+    scroll-snap-align: center;
+  }
+
+  .feat-nav {
+    display: none;
+  }
+
+  .feat-all {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+
+  .feat-row .listing-body {
+    gap: 0.2rem;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+
+  .feat-row .listing-body h3 {
+    font-size: 1.05rem;
+  }
+
+  .feat-row .listing-foot {
+    padding-block-start: 0.6rem;
+  }
+
+  .feat-row .listing-cta {
+    font-size: 1.15rem;
+  }
+
+  .feat-row .listing-foot .price {
+    font-size: 0.85rem;
+  }
+}
+
+.listing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.listing:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-lift);
+}
+
+.listing-media {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--bg-soft);
+}
+
+.listing-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.listing-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+}
+
+.listing-body h3 {
+  font-size: 1.2rem;
+}
+
+.listing-detail {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The rating on the picture's top start corner (the save buttons are on the other): a plain white pill, as theirs,
+   with the number and a filled yellow star. */
+.listing-rating {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  block-size: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.listing-rating svg {
+  fill: var(--star);
+  color: var(--star);
+}
+
+.listing-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-block-start: auto;
+  padding-block-start: 0.9rem;
+}
+
+.price {
+  font-weight: 400;
+  color: var(--text);
+}
+
+/* On a card Etsy's struck-through price is the smaller one, the sale price beside it (.listing-cta) the bigger. */
+.listing-foot .price {
+  font-size: 0.95rem;
+}
+
+/* During a sale (SALE in src/config/site.ts): Etsy's price in black with one black line through it, then the sale
+   price. Used on the reading cards and in the lists the script draws (search, favorites, watchlist). */
+.price-was {
+  margin-inline-end: 0.4em;
+  color: var(--text);
+  font-weight: 300;
+  /* longhands: some phone browsers drop the whole shorthand when it carries a thickness */
+  text-decoration-line: line-through;
+  text-decoration-color: var(--text);
+  text-decoration-thickness: 1px;
+}
+
+.price-now {
+  white-space: nowrap;
+}
+
+.price small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The sale price: plain text in the brand red, right after Etsy's struck-through price (no button around it). */
+.listing-cta {
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.center-row {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 2.25rem;
+}

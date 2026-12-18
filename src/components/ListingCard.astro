@@ -6,7 +6,7 @@ import { useT, type UiKey } from "../i18n/ui";
 import { readingUrl } from "../i18n/url";
 import Bookmark from "@lucide/astro/icons/bookmark";
 import Heart from "@lucide/astro/icons/heart";
-import Star from "@lucide/astro/icons/star";
+import StarIcon from "./StarIcon.astro";
 
 interface Props {
   listing: Listing;
@@ -44,7 +44,7 @@ const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${tex
       {rating != null && (
         <span class="listing-rating" role="img" aria-label={t("rating.label", { rating: ratingText })}>
           <span aria-hidden="true">{ratingText}</span>
-          <Star size={14} stroke-width={1.5} aria-hidden="true" />
+          <StarIcon size={14} />
         </span>
       )}
     </div>

@@ -1,0 +1,32 @@
+---
+// Header search, as in solimbic's: a pill box over the header, the results in a card below it (src/scripts/site/search.js).
+import SearchIcon from "@lucide/astro/icons/search";
+import X from "@lucide/astro/icons/x";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+
+interface Props { lang: Locale; readingsHref: string }
+const { lang, readingsHref } = Astro.props;
+const t = useT(lang);
+---
+
+<details class="search dropdown">
+  <summary class="icon-btn" aria-label={t("search.open")}>
+    <SearchIcon size={22} stroke-width={1.5} aria-hidden="true" />
+  </summary>
+  <div class="search-bar">
+    <div class="search-inner">
+      <div class="probe-wrap">
+        <form class="probe" role="search" action={readingsHref} method="get">
+          <input type="search" name="q" aria-label={t("search.label")} placeholder={t("search.placeholderShort")} autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" required />
+          <button class="icon-btn probe-go" type="button" aria-label={t("nav.close")}>
+            <X size={22} stroke-width={1.5} aria-hidden="true" />
+          </button>
+        </form>
+        <ul class="name-results" id="search-results" role="listbox" aria-label={t("search.label")} hidden
+          data-popular={t("search.popular")} data-recent={t("search.recent")} data-fav={t("saved.fav")} data-watch={t("saved.watch")}
+          data-results={t("search.results")} data-none={t("search.none")} data-prev={t("search.prev")} data-next={t("search.next")}></ul>
+      </div>
+    </div>
+  </div>
+</details>

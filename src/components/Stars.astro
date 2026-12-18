@@ -1,7 +1,7 @@
 ---
-import Star from "@lucide/astro/icons/star";
+import StarIcon from "./StarIcon.astro";
 
-/** Five rating stars (Lucide), the label carries the value for screen readers. */
+/** Five rating stars (Lucide's, through StarIcon.astro), the label carries the value for screen readers. */
 interface Props {
   rating: number;
   label: string;
@@ -12,5 +12,5 @@ const full = Math.round(rating);
 ---
 
 <span class="stars" role="img" aria-label={label}>
-  {[1, 2, 3, 4, 5].map((i) => <Star size={size} fill="currentColor" stroke-width={1.5} aria-hidden="true" style={i > full ? "opacity:.3" : undefined} />)}
+  {[1, 2, 3, 4, 5].map((i) => <StarIcon size={size} fill="currentColor" style={i > full ? "opacity:.3" : undefined} />)}
 </span>
