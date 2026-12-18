@@ -82,6 +82,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
    8. Live 2026-12-19: payments on the site with Whop (`PAYMENTS.enabled`; reading form on the reading page, split
       checkout /{lang}/checkout/{id}/, discount codes, /checkout/thanks/ as Whop's redirect). Was:
       plan in `docs/WHOP-PLAN.md` (draft 2026-12-18, waiting for the user's decisions in stage 0). Needs 5 first.
+   8b. Next (plan 2026-12-19, `docs/WHOP-NEXT-PLAN.md`): Apple Pay / Google Pay, PayPal, discount codes, subscription.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.
