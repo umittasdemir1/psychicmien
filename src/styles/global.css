@@ -3394,7 +3394,7 @@ section:has(> .spot) {
   inline-size: clamp(4.5rem, 9vw, 6rem);
   block-size: auto;
   aspect-ratio: 1;
-  /* the medallions (KategoriButon/) are round already, their corners transparent */
+  /* the medallions (src/assets/medallions/) are round already, their corners transparent */
   border-radius: 50%;
   object-fit: contain;
   /* The home page's cards' soft lift, made smaller for the small medallion. A drop shadow, not a box shadow: it follows

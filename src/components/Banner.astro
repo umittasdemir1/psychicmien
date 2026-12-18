@@ -1,6 +1,6 @@
 ---
 // A wide illustration with no background, centred under a page's heading and text: the reading types' pages and the
-// horoscope page. The masters are in KategoriBanner/ (WebP, 2172 px wide, named after the page
+// horoscope page. The masters are in src/assets/banners/ (WebP, 2172 px wide, named after the page
 // that uses them); the build makes the smaller sizes each screen loads.
 import { Image } from "astro:assets";
 
@@ -10,8 +10,8 @@ interface Props {
   sizes?: string;
 }
 const { name, sizes = "min(100vw, 86rem)" } = Astro.props;
-const banners = import.meta.glob<{ default: ImageMetadata }>("/KategoriBanner/*.webp", { eager: true });
-const art = banners[`/KategoriBanner/${name}.webp`]?.default;
+const banners = import.meta.glob<{ default: ImageMetadata }>("/src/assets/banners/*.webp", { eager: true });
+const art = banners[`/src/assets/banners/${name}.webp`]?.default;
 ---
 
 {art && (

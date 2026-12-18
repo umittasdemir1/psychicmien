@@ -7,7 +7,7 @@
 // one after the other, name and keywords on the card and the meaning beside it (in the yes-or-no reading also each
 // card's answer and the answer of the three); then a link on to the shop's tarot readings. Choosing a kind again
 // gathers the deck and starts a new reading. Cards and texts: src/data/tarot.ts; pictures and the card back:
-// src/assets/tarot/; the kinds' pictures: KategoriBanner/.
+// src/assets/tarot/; the kinds' pictures: src/assets/banners/.
 import { Image } from "astro:assets";
 import BookOpen from "@lucide/astro/icons/book-open";
 import Flower2 from "@lucide/astro/icons/flower-2";
@@ -30,10 +30,10 @@ import Bell from "@lucide/astro/icons/bell";
 import ChevronsDown from "@lucide/astro/icons/chevrons-down";
 import { getImage } from "astro:assets";
 import cardBack from "../assets/tarot/back.png";
-import locketArt from "../../KategoriBanner/locket.webp";
-import yesnoArt from "../../KategoriBanner/yesno.webp";
-import loveArt from "../../KategoriBanner/love.webp";
-import coffeeArt from "../../KategoriBanner/coffee.webp";
+import locketArt from "../assets/banners/locket.webp";
+import yesnoArt from "../assets/banners/yesno.webp";
+import loveArt from "../assets/banners/love.webp";
+import coffeeArt from "../assets/banners/coffee.webp";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";

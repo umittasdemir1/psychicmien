@@ -4,7 +4,7 @@
 // of it, behind the section's content: partly off the screen (edge="out"), touching the screen's edge ("flush") or a
 // little in from it ("near"). One here and one there, sides and heights varied. Its width follows the screen's
 // (`vw`), between a third of `size` and `size`. Decorative and out of the page's flow; loaded only when it comes near
-// the screen. The masters are in KucukResimler/ (WebP, at most 900 px); the build makes the two sizes a screen loads.
+// the screen. The masters are in src/assets/spots/ (WebP, at most 900 px); the build makes the two sizes a screen loads.
 import { Image } from "astro:assets";
 
 interface Props {
@@ -22,9 +22,9 @@ interface Props {
   tilt?: number;
 }
 const { name, side, at, size = 150, vw = 11, edge = "out", tilt = 0 } = Astro.props;
-const spots = import.meta.glob<{ default: ImageMetadata }>("/KucukResimler/*.webp", { eager: true });
-const art = spots[`/KucukResimler/${name}.webp`]?.default;
-if (!art) throw new Error(`No spot illustration KucukResimler/${name}.webp`);
+const spots = import.meta.glob<{ default: ImageMetadata }>("/src/assets/spots/*.webp", { eager: true });
+const art = spots[`/src/assets/spots/${name}.webp`]?.default;
+if (!art) throw new Error(`No spot illustration src/assets/spots/${name}.webp`);
 ---
 
 <Image
