@@ -37,26 +37,38 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 
 ## Aşama 0: Kararlar
 
-- [ ] 0.1 **[Sen]** Whop'ta ne satılacak: (a) Etsy'deki okumaların aynısı, (b) sadece yeni ürünler (abonelik, paket),
+- [x] 0.1 **[Sen]** Whop'ta ne satılacak: (a) Etsy'deki okumaların aynısı, (b) sadece yeni ürünler (abonelik, paket),
       (c) ikisi.
-- [ ] 0.2 **[Sen]** Fiyat: Etsy ile aynı mı, daha düşük mü? `SALE.percent` Whop fiyatlarına da uygulanacak mı?
-- [ ] 0.3 **[Sen]** Kartlarda butonlar: öneri "Sitede satın al" ana buton, "Etsy'de gör" ikinci seçenek.
-- [ ] 0.4 **[Sen]** Satıcı kimliği: şahıs mı, şirket mi (Whop hesabı, fatura ve yasal sayfalar buna göre yazılır).
+- [x] 0.2 **[Sen]** Fiyat: Etsy ile aynı mı, daha düşük mü? `SALE.percent` Whop fiyatlarına da uygulanacak mı?
+- [x] 0.3 **[Sen]** Kartlarda butonlar: öneri "Sitede satın al" ana buton, "Etsy'de gör" ikinci seçenek.
+      Kararlar (2026-12-18): 0.1 sitedeki okumaların aynısı (Etsy'deki ürünler; Whop'ta vitrin yok, yalnız gizli
+      fiyat kayıtları). 0.2 sitedeki fiyat: Etsy fiyatı, `SALE.percent` düşülmüş (şu an %20, son gün 2026-12-31);
+      fiyat yalnız Etsy'de değişir, Whop otomatik eşitlenir. 0.3 kartlardaki Etsy bağlantısı kalkacak, ama en son
+      aşamada (Whop satışı çalışınca).
+- [x] 0.4 **[Sen]** Satıcı kimliği: şahıs mı, şirket mi (Whop hesabı, fatura ve yasal sayfalar buna göre yazılır).
+      Karar (2026-12-18): şahıs, kendi adına; kendi kimliği ve kendi adına Türkiye banka hesabı.
 
 ## Aşama 1: Hesap ve onay
 
-- [ ] 1.1 **[Sen]** Whop hesabı aç; KYC (kimlik + Türkiye banka hesabı). **[Ben]** Ekran ekran tarif ederim.
+- [x] 1.1 **[Sen]** Whop hesabı aç; KYC (kimlik + Türkiye banka hesabı). **[Ben]** Ekran ekran tarif ederim.
       Türkiye'ye para çekme yöntemini ve ücretini not ederiz.
+      Yapıldı 2026-12-18: hesap ve işletme "Wizy Club" açıldı; şahıs kimlik doğrulaması (vergi no olarak TC) tamam,
+      Payout recipient ve Payouts "Active". Banka hesabı ve Türkiye'ye çekme ücreti ilk para çekmede görülecek.
 - [ ] 1.2 **[Ben]** Whop Destek'e kategori onayı için taslak mesaj (ne satıldığı, "eğlence amaçlı" çerçevesi, terapi/
       sağlık/finans tavsiyesi olmadığı). **[Sen]** Gönder; yazılı onay gelmeden Aşama 3 yayına alınmaz.
-- [ ] 1.3 **[Sen]** Vergi ayarı (öneri: "Whop toplar, sen ödersin" %0,5) ve mali müşavirle Türkiye'deki gelir beyanı.
+- [x] 1.3 **[Sen]** Vergi ayarı ve mali müşavirle Türkiye'deki gelir beyanı.
+      Karar (2026-12-18): "Whop collects and remits" (Whop toplar ve öder, %2) kalır. "Whop toplar, sen ödersin"
+      seçilmedi: ABD/AB/İngiltere'de vergi kaydı ve ödeme bize kalırdı. Gelir beyanı için mali müşavir: açık.
+      Whop işletme adı "WizyClub" yapıldı. Destek cevabı PDF olarak masaüstünde (Whop-destek-tarot-onayi-2026-12-18.pdf).
 - [ ] 1.4 **[Sen]** Whop API anahtarlarını (sandbox + canlı) `.env.local` dosyasına koy; sohbete yapıştırma.
 
 ## Aşama 2: Ürünler
 
 - [ ] 2.1 **[Ben]** Sandbox'ta her okuma için ürün ve fiyat (plan); `scripts/sync-whop-plans.ts` ile ya da panelden.
 - [ ] 2.2 **[Ben]** Eşleme dosyası `src/config/whop.ts`: Etsy ilan kimliği → `plan_…` (sandbox ve canlı ayrı).
-- [ ] 2.3 **[Ben]** Fiyat Etsy'den gelen fiyat ve `SALE.percent` ile tutarsızsa derleme uyarı verir.
+- [ ] 2.3 **[Ben]** Fiyatlar otomatik eşitlenir: 6 saatlik Etsy senkronu (sync job) Whop plan fiyatlarını da günceller
+      (Whop API anahtarı GitHub secret olarak). Kullanıcı fiyatı yalnız Etsy'de değiştirir (karar 2026-12-18).
+      Site ve Whop fiyatı yine de tutmazsa o okumanın satın al düğmesi kapanır (müşteri farklı fiyat ödemez).
 - [ ] 2.4 **[Ben]** Canlıda aynı ürünler, onaydan sonra.
 
 ## Aşama 3: Site (Astro)

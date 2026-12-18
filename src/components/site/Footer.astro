@@ -1,10 +1,9 @@
 ---
-// Footer: the logo, the pages and the Etsy shop, the languages, the legal pages, the "for entertainment" note and the
+// Footer: the logo, the pages, the languages, the legal pages, the "for entertainment" note and the
 // Etsy attribution notice (required on every page).
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
-import { etsyShopLink } from "../../lib/etsy";
 import { siteNav } from "../../lib/nav";
 import { SITE, ETSY_ATTRIBUTION } from "../../config/site";
 import { LEGAL_PAGES, legalLabel } from "../../lib/legal";
@@ -27,7 +26,6 @@ const { pages } = siteNav(lang);
         <h2 id="footer-explore">{t("footer.explore")}</h2>
         <ul>
           {pages.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href={etsyShopLink()} rel="noopener" target="_blank">Etsy · {SITE.etsyShopName}</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-languages">

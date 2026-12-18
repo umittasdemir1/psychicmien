@@ -73,7 +73,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
       go from the user's own address), full refund until delivery and none after,
       questions/readings/emails kept 30 days, cup photos 7 days, automated content described as made "with the help of
       our data providers" (no "AI" wording). Translated into es/tr/ar/ru the same day. The name "Mien" appears nowhere in the legal texts (user's
-      rule); bold text and links there are black, not brand red. The FAQ still says orders are on Etsy: the user handles it.
+      rule); bold text and links there are black, not brand red. FAQ answers name no Etsy (2026-12-18): delivery "comes to you privately", payment "handled by our payment provider". The footer no longer links the Etsy shop.
    6. Social profiles (Pinterest first) → `SITE.profiles` in `src/config/site.ts` (schema.org sameAs).
    7. Done 2026-12-18: lighter pages. The readings for favorites, the watchlist and search are one file per language
       (`/data/saved-{lang}.json?v=<hash>`, `src/lib/saved-data.ts`), the site's script is one cached file
