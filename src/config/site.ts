@@ -9,6 +9,12 @@ export const SITE = {
   profiles: [] as string[],
 } as const;
 
+/**
+ * The numbers on the home page's hero (with the Etsy star rating beside them): the shop's own counts over all its
+ * years, set here by hand (Etsy's API knows only the Etsy shop's sales). Shown rounded to thousands: 3000 → "3K".
+ */
+export const STATS = { clients: 3000, readings: 18000 } as const;
+
 /** Etsy API Terms §2: shown verbatim on every page while the site uses the Etsy API. */
 export const ETSY_ATTRIBUTION =
   "The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.";

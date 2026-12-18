@@ -141,7 +141,7 @@ const data = {
     </div></div>
 
     <div class="tarot-open"><div class="tarot-open-inner">
-    <div class="tarot-after">
+    <div class="tarot-after veiled">
       <p class="tarot-verdict"></p>
       <div class="tarot-cta">
         <h2>{t("tarot.ctaTitle")}</h2>
@@ -280,6 +280,8 @@ const data = {
       cards.forEach((c) => { c.disabled = true; });
       say("");
       fill();
+      // Both rooms open in one growth; the closing text stays veiled until the reading is done.
+      openRoom(afterRoom);
       await openRoom(slotsRoom);
       const r = slotsBox.getBoundingClientRect();
       if (r.bottom > innerHeight || r.top < 0) {
@@ -299,7 +301,8 @@ const data = {
         await wait(500);
         slots[i].querySelector(".slot-text").classList.remove("veiled");
       }
-      openRoom(afterRoom);
+      await wait(300);
+      afterRoom.querySelector(".tarot-after").classList.remove("veiled");
     };
 
     // Back to the start: the picked cards return face down, the room for the reading closes, the deck gathers.
@@ -319,6 +322,7 @@ const data = {
       });
       closeRoom(slotsRoom);
       closeRoom(afterRoom);
+      afterRoom.querySelector(".tarot-after").classList.add("veiled");
       verdict.textContent = "";
       deck.classList.remove("spent", "dealt");
       cards.forEach((c) => { c.disabled = true; });

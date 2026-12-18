@@ -15,6 +15,7 @@ import SignGrid from "../../components/SignGrid.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
+import { STATS } from "../../config/site";
 import { ldGraph, organizationLd, websiteLd } from "../../lib/seo";
 import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
 import fool from "../../assets/tarot/00-fool.png";
@@ -26,12 +27,11 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 // The free ways on, as one sentence: its {tarot} and {horoscope} become red links, wherever the language puts them.
 const freeLine = t("home.free").split(/(\{tarot\}|\{horoscope\})/).filter(Boolean);
-// Hero numbers, short and rounded: rating to one decimal (4.8/5), readings in thousands (2.7K).
+// Hero numbers, short and rounded: clients and readings in thousands (3K, from src/config/site.ts), the Etsy rating to
+// one decimal (4.8/5).
+const thousands = (n: number) => `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(n / 100) / 10)}K`;
 const rating = shop.reviewAverage !== null
   ? new Intl.NumberFormat(LOCALE_META[lang].tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shop.reviewAverage)
-  : null;
-const readingsShort = shop.salesCount !== null
-  ? `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(shop.salesCount / 100) / 10)}K`
   : null;
 // The hero's four cards (as keen.com's): cream ones with a tarot picture, red ones plain, each a short line that turns
 // over to a sentence about our readings.
@@ -62,6 +62,22 @@ const faqLd = {
       <div class="hero-copy">
         <h1>{t("home.title")}</h1>
         <p class="lead">{t("home.subtitle")}</p>
+        <ul class="stats stats-pill">
+          <li>
+            <strong>{thousands(STATS.clients)}</strong>
+            <span>{t("stat.clients")}</span>
+          </li>
+          <li>
+            <strong>{thousands(STATS.readings)}</strong>
+            <span>{t("stat.readings")}</span>
+          </li>
+          {rating && (
+            <li>
+              <strong>{rating}/5</strong>
+              <span>{t("stat.rating")}</span>
+            </li>
+          )}
+        </ul>
         <p class="hero-free">
           {freeLine.map((part) =>
             part === "{tarot}" ? <a href="#tarot">{t("free.tarot")}</a>
@@ -169,20 +185,6 @@ const faqLd = {
       <div class="section-head center">
         <h2>{t("home.featured")}</h2>
         <p class="lead">{t("home.featuredText")}</p>
-            <ul class="stats stats-pill">
-              {rating && (
-                <li>
-                  <strong>{rating}/5</strong>
-                  <span>{t("stat.rating")}</span>
-                </li>
-              )}
-              {readingsShort && (
-                <li>
-                  <strong>{readingsShort}</strong>
-                  <span>{t("stat.readings")}</span>
-                </li>
-              )}
-            </ul>
       </div>
     </div>
     <!-- Edge to edge, as the reviews below and with cards as wide as theirs: a row that scrolls sideways, six at a time,
