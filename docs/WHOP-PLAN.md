@@ -60,16 +60,21 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
       Karar (2026-12-18): "Whop collects and remits" (Whop toplar ve öder, %2) kalır. "Whop toplar, sen ödersin"
       seçilmedi: ABD/AB/İngiltere'de vergi kaydı ve ödeme bize kalırdı. Gelir beyanı için mali müşavir: açık.
       Whop işletme adı "WizyClub" yapıldı. Destek cevabı PDF olarak masaüstünde (Whop-destek-tarot-onayi-2026-12-18.pdf).
-- [ ] 1.4 **[Sen]** Whop API anahtarlarını (sandbox + canlı) `.env.local` dosyasına koy; sohbete yapıştırma.
+- [x] 1.4 **[Sen]** Whop API anahtarlarını (sandbox + canlı) `.env.local` dosyasına koy; sohbete yapıştırma.
 
 ## Aşama 2: Ürünler
 
-- [ ] 2.1 **[Ben]** Sandbox'ta her okuma için ürün ve fiyat (plan); `scripts/sync-whop-plans.ts` ile ya da panelden.
-- [ ] 2.2 **[Ben]** Eşleme dosyası `src/config/whop.ts`: Etsy ilan kimliği → `plan_…` (sandbox ve canlı ayrı).
-- [ ] 2.3 **[Ben]** Fiyatlar otomatik eşitlenir: 6 saatlik Etsy senkronu (sync job) Whop plan fiyatlarını da günceller
+- [x] 2.1 **[Ben]** Sandbox'ta her okuma için ürün ve fiyat (plan); `scripts/sync-whop-plans.ts` ile ya da panelden.
+- [x] 2.2 **[Ben]** Eşleme dosyası `src/config/whop.ts`: Etsy ilan kimliği → `plan_…` (sandbox ve canlı ayrı).
+- [x] 2.3 **[Ben]** Fiyatlar otomatik eşitlenir: 6 saatlik Etsy senkronu (sync job) Whop plan fiyatlarını da günceller
       (Whop API anahtarı GitHub secret olarak). Kullanıcı fiyatı yalnız Etsy'de değiştirir (karar 2026-12-18).
       Site ve Whop fiyatı yine de tutmazsa o okumanın satın al düğmesi kapanır (müşteri farklı fiyat ödemez).
-- [ ] 2.4 **[Ben]** Canlıda aynı ürünler, onaydan sonra.
+      Yapıldı 2026-12-18: sandbox yok, doğrudan canlı hesapta gizli kayıtlar. API anahtarı `wizyclub-sync` ("Sell and
+      manage subscriptions", süresiz) `.env.local` ve GitHub secret `WHOP_API_KEY`. `scripts/sync-whop.ts`
+      (`npm run sync:whop`, `--dry`, `--only=<id>`): her okumaya gizli ürün + gizli tek seferlik plan, eşleme
+      `src/data/whop/plans.json`. Etsy senkronu işinde çalışır; `src/config/site.ts` değişince de hemen çalışır.
+      26 okuma oluşturuldu. Fiyat tutmazsa düğmenin kapanması 3. aşamada (düğme yapılınca).
+- [x] 2.4 **[Ben]** Canlıda aynı ürünler, onaydan sonra. (2.3 ile birlikte doğrudan canlıda yapıldı.)
 
 ## Aşama 3: Site (Astro)
 

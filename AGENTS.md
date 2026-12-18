@@ -12,6 +12,9 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   (`margin-inline-start`, not `margin-left`) so Arabic mirrors correctly.
 - **Data comes from GitHub Actions, never from the browser or at request time:**
   - `scripts/sync-etsy.ts` → `src/data/etsy/*.json`, every 6 h (Etsy API Terms: listing content ≤ 6 h old).
+  - `scripts/sync-whop.ts` → `src/data/whop/plans.json`, in the same job (`WHOP_API_KEY`): one hidden Whop product
+    and one-time plan per reading, priced at the site's sale price. Prices change only on Etsy (or `SALE.percent`);
+    never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
   - `scripts/sync-fx.ts` → `src/data/fx/rates.json` (USD → menu currencies, keyless currency-api), in the same job.
     Prices stay in USD in the HTML (`data-usd`); the menu's currency choice converts them in the browser.
   - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI).

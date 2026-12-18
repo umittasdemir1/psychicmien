@@ -1,10 +1,15 @@
-# Every 6 hours: read the shop's public Etsy data (and the day's exchange rates) and commit it when it changed (then deploys the site).
+# Every 6 hours: read the shop's public Etsy data (and the day's exchange rates), move the Whop prices to match, and commit
+# what changed (then deploys the site).
 # Etsy API Terms: listing content shown no older than 6 hours. Uses only the API key, never the panel's OAuth token.
 name: Sync Etsy data
 on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  # A new sale percent (SALE in src/config/site.ts) reaches the Whop prices at once, not at the next 6-hour run.
+  push:
+    branches: [main]
+    paths: [src/config/site.ts]
 permissions:
   contents: write
 concurrency:
@@ -41,10 +46,17 @@ jobs:
       # Exchange rates for the menu's currency choice; a failure keeps yesterday's rates and never stops the Etsy sync.
       - run: npm run sync:fx
         continue-on-error: true
+      # Whop price records (the site's payment form): one hidden plan per reading at the site's sale price, moved
+      # whenever the Etsy price or SALE.percent changes. A failure keeps the old prices; the site does not sell a reading
+      # whose Whop price differs from the one it shows.
+      - run: npm run sync:whop
+        continue-on-error: true
+        env:
+          WHOP_API_KEY: ${{ secrets.WHOP_API_KEY }}
       - name: Commit changes
         id: commit
         run: |
-          git add src/data/etsy src/data/fx
+          git add src/data/etsy src/data/fx src/data/whop
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,0 +1,165 @@
+/**
+ * Keeps one Whop price record per Etsy reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
+ *
+ * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
+ * API) whose price is the price the site shows (the Etsy price with SALE.percent taken off). Nothing is listed on
+ * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
+ * match. Readings that left the Etsy shop have their plan archived.
+ *
+ * Writes src/data/whop/plans.json (Etsy listing id → product, plan, price, title) for the site's build.
+ * Needs WHOP_API_KEY (an account key with "Sell and manage subscriptions"); the key is never logged.
+ *   npm run sync:whop            apply the changes
+ *   npm run sync:whop -- --dry   only print what would change
+ *   npm run sync:whop -- --only=<Etsy listing id>   create or update that one reading only (a first test)
+ */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { SALE } from "../src/config/site.ts";
+
+const BASE = "https://api.whop.com/api/v1";
+const API_VERSION = "2026-12-16-2";
+const ACCOUNT_ID = "biz_CPonu9YThst3zL";
+const LISTINGS = new URL("../src/data/etsy/listings.json", import.meta.url);
+const OUT_DIR = new URL("../src/data/whop/", import.meta.url);
+const OUT = new URL("plans.json", OUT_DIR);
+const DRY = process.argv.includes("--dry");
+const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
+
+interface Listing {
+  id: number;
+  title: string;
+  price: { amount: number; currency: string };
+}
+interface PlanEntry {
+  product: string;
+  plan: string;
+  /** USD, what the buyer pays: the Etsy price with SALE.percent off. */
+  price: number;
+  title: string;
+}
+interface PlansFile {
+  account: string;
+  /** Etsy listing id → its Whop records. */
+  plans: Record<string, PlanEntry>;
+}
+
+/** Same as saleAmount() in src/lib/etsy.ts: the price with the site-wide sale taken off, to the cent. */
+const saleAmount = (amount: number): number => Math.round(amount * (100 - SALE.percent)) / 100;
+
+/** Same as shortTitle() in src/lib/etsy.ts: the name before " - " / " | ", without "Same Hour"; Whop allows 80 chars. */
+function shortTitle(title: string): string {
+  const head = title.split(/\s+[-|–]\s+/)[0]!.trim();
+  return (head.replace(/\bsame hour\s*/gi, "").trim() || head).slice(0, 80);
+}
+
+function apiKey(): string {
+  const key = process.env.WHOP_API_KEY?.trim();
+  if (!key) throw new Error("WHOP_API_KEY must be set");
+  return key;
+}
+
+async function whop<T>(method: string, path: string, body?: unknown, idempotencyKey?: string): Promise<T> {
+  const headers: Record<string, string> = {
+    authorization: `Bearer ${apiKey()}`,
+    accept: "application/json",
+    "api-version-date": API_VERSION,
+  };
+  if (body !== undefined) headers["content-type"] = "application/json";
+  if (idempotencyKey) headers["idempotency-key"] = idempotencyKey;
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    if (res.ok) return (await res.json()) as T;
+    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+      await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
+      continue;
+    }
+    throw new Error(`Whop ${method} ${path}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+  }
+}
+
+const listings = (JSON.parse(await readFile(LISTINGS, "utf8")) as { listings: Listing[] }).listings;
+const old: PlansFile = await readFile(OUT, "utf8")
+  .then((s) => JSON.parse(s) as PlansFile)
+  .catch(() => ({ account: ACCOUNT_ID, plans: {} }));
+const plans: Record<string, PlanEntry> = {};
+let changes = 0;
+
+for (const l of listings) {
+  if (l.price.currency !== "USD") throw new Error(`Listing ${l.id}: price in ${l.price.currency}, expected USD`);
+  const id = String(l.id);
+  const price = saleAmount(l.price.amount);
+  const title = shortTitle(l.title);
+  const have = old.plans[id];
+  if (ONLY && id !== ONLY) {
+    if (have) plans[id] = have;
+    continue;
+  }
+
+  if (!have) {
+    changes++;
+    console.log(`new      ${id}  ${price.toFixed(2)} USD  ${title}`);
+    if (DRY) continue;
+    // Idempotency keys: a run that died after creating but before saving plans.json gets the same records back.
+    const product = await whop<{ id: string }>(
+      "POST",
+      "/products",
+      { account_id: ACCOUNT_ID, title, visibility: "hidden", metadata: { etsy_listing_id: id } },
+      `wizyclub-product-${id}`,
+    );
+    const plan = await whop<{ id: string }>(
+      "POST",
+      "/variants",
+      {
+        account_id: ACCOUNT_ID,
+        product_id: product.id,
+        title,
+        billing_type: "one_time",
+        initial_price: price,
+        currency: "usd",
+        visibility: "hidden",
+        release_method: "buy_now",
+        metadata: { etsy_listing_id: id },
+      },
+      `wizyclub-plan-${id}`,
+    );
+    plans[id] = { product: product.id, plan: plan.id, price, title };
+    continue;
+  }
+
+  plans[id] = { ...have };
+  if (have.price !== price) {
+    changes++;
+    console.log(`price    ${id}  ${have.price.toFixed(2)} → ${price.toFixed(2)} USD  ${title}`);
+    if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { initial_price: price });
+    plans[id]!.price = price;
+  }
+  if (have.title !== title) {
+    changes++;
+    console.log(`title    ${id}  "${have.title}" → "${title}"`);
+    if (!DRY) {
+      await whop("PATCH", `/products/${have.product}`, { title });
+      await whop("PATCH", `/variants/${have.plan}`, { title });
+    }
+    plans[id]!.title = title;
+  }
+}
+
+// Readings no longer in the Etsy shop: archive their plan, so nobody can pay for them.
+for (const [id, have] of Object.entries(old.plans)) {
+  if (plans[id] || ONLY) continue;
+  changes++;
+  console.log(`archive  ${id}  ${have.title}`);
+  if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { visibility: "archived" });
+}
+
+if (DRY) {
+  console.log(`${changes} change(s); dry run, nothing sent`);
+} else {
+  const sorted = Object.fromEntries(Object.entries(plans).sort(([a], [b]) => a.localeCompare(b)));
+  const json = `${JSON.stringify({ account: ACCOUNT_ID, plans: sorted }, null, 2)}\n`;
+  await mkdir(OUT_DIR, { recursive: true });
+  if ((await readFile(OUT, "utf8").catch(() => "")) === json) console.log("Whop plans unchanged");
+  else {
+    await writeFile(OUT, json);
+    console.log(`Whop plans written: ${Object.keys(sorted).length} readings, ${changes} change(s)`);
+  }
+}
