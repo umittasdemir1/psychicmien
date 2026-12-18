@@ -186,7 +186,6 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
           {onSite ? (
             <>
               <ReadingForm lang={lang} id="product-form" submit={t("product.buy")} listingId={listing.id} checkout={localeUrl(lang, checkoutPath(listing.id))} />
-              <p class="product-note">{t("product.siteNote")} <a href={etsyLink(listing)} rel="noopener" target="_blank">{t("product.onEtsy")}</a></p>
             </>
           ) : (
             <>
