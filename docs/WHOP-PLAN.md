@@ -1,6 +1,7 @@
 # WizyClub ödeme planı (Whop)
 
-Durum: taslak, 2026-12-18. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
+Durum: canlı, 2026-12-19 (`PAYMENTS.enabled = true`). Deneme ödemeleri 2026-12-18/19: kendi kartla 2 red (suspected_fraud,
+satıcı = alıcı), başka kartla 2 başarılı; metadata, telefon, indirim kodu ve teşekkür sayfası doğrulandı. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
 Etiketler: **[Sen]** = senin yapman ya da onaylaman gereken, **[Ben]** = Claude'un yaptığı.
 
 ## Özet
@@ -116,7 +117,7 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
       **[Sen]** Küçük bir gerçek ödeme + iade.
 - [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay).
 - [ ] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (STATUS.md yapılacaklar 6.5).
-- [ ] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, STATUS.md güncellemesi.
+- [x] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, STATUS.md güncellemesi.
 - [ ] 5.6 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop ücretlerinin gerçek oranı.
 
 ## Aşama 6: Sonra (ayrıca karar verilecek)

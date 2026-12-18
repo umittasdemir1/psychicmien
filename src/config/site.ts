@@ -42,7 +42,7 @@ export const SALE: { percent: number; until: string | null } = { percent: saleOn
  * (src/data/whop/plans.json, kept by scripts/sync-whop.ts). While `enabled` is false the checkout pages exist but
  * nothing links to them (testing by direct address only), and the buy buttons go to Etsy as before.
  */
-export const PAYMENTS = { enabled: false } as const;
+export const PAYMENTS = { enabled: true } as const;
 
 /**
  * The campaign / announcement bar above the header. Its text is in src/i18n/ui.ts ("announcement.text"),

@@ -79,7 +79,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
       (`/data/saved-{lang}.json?v=<hash>`, `src/lib/saved-data.ts`), the site's script is one cached file
       (`src/scripts/site/`), stars are one symbol per page; the home page went from 34 KB to 22 KB (gzip). Also:
       `Base.astro` split into `src/components/site/`, `global.css` into parts under `src/styles/`, `migration/` removed.
-   8. Payments on the site with Whop (Whop is merchant of record; static checkout, webhook later in the panel):
+   8. Live 2026-12-19: payments on the site with Whop (`PAYMENTS.enabled`; reading form on the reading page, split
+      checkout /{lang}/checkout/{id}/, discount codes, /checkout/thanks/ as Whop's redirect). Was:
       plan in `docs/WHOP-PLAN.md` (draft 2026-12-18, waiting for the user's decisions in stage 0). Needs 5 first.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
