@@ -24,6 +24,8 @@ export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
+// The free ways on, as one sentence: its {tarot} and {horoscope} become red links, wherever the language puts them.
+const freeLine = t("home.free").split(/(\{tarot\}|\{horoscope\})/).filter(Boolean);
 // Hero numbers, short and rounded: rating to one decimal (4.8/5), readings in thousands (2.7K).
 const rating = shop.reviewAverage !== null
   ? new Intl.NumberFormat(LOCALE_META[lang].tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shop.reviewAverage)
@@ -60,15 +62,12 @@ const faqLd = {
       <div class="hero-copy">
         <h1>{t("home.title")}</h1>
         <p class="lead">{t("home.subtitle")}</p>
-        <div class="hero-actions">
-          <div class="stats stats-pill free-pill">
-            <strong>{t("badge.free")}</strong>
-            <div class="free-links">
-              <a class="hero-link" href="#tarot">{t("free.tarot")}</a>
-              <a class="hero-link" href={localeUrl(lang, "horoscope")}>{t("free.horoscope")}</a>
-            </div>
-          </div>
-        </div>
+        <p class="hero-free">
+          {freeLine.map((part) =>
+            part === "{tarot}" ? <a href="#tarot">{t("free.tarot")}</a>
+            : part === "{horoscope}" ? <a href={localeUrl(lang, "horoscope")}>{t("free.horoscope")}</a>
+            : part)}
+        </p>
       </div>
     </div>
     <!-- Wide screens: the cards around the text, tilted, lifting under the mouse. Phones: a deck under the text, swiped

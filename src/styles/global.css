@@ -2224,7 +2224,6 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   color: var(--accent);
 }
 
-/* Under the numbers, the two ways on as plain text links (no buttons), side by side. */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2233,16 +2232,26 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   margin-block-start: 0.4rem;
 }
 
-.hero-link {
-  color: var(--text);
+/* Under the text, the free ways on as one sentence: the free tarot and the horoscope are red words in it, no buttons. */
+.hero-free {
+  margin: 0;
+  max-inline-size: 34rem;
   font-size: clamp(1rem, 1.3vw, 1.125rem);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+  line-height: 1.6;
+  color: var(--text);
 }
 
-.hero-link:hover {
-  text-decoration-thickness: 2px;
+.hero-free a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.hero-free a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
 }
 
 .stats {
@@ -2354,53 +2363,6 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 .stats-pill li:last-child:not(:first-child) :is(strong, span) {
   color: #ffffff;
-}
-
-/* "Free": the numbers pill again, the word (white) at the top and the links to the free reading and the horoscope
-   under it, a thin line between them, as between the pill's two numbers. */
-.hero .free-pill {
-  display: grid;
-  justify-items: center;
-  gap: 0.3rem;
-  margin: 0;
-}
-
-.hero .free-pill strong {
-  color: #ffffff;
-}
-
-/* Two equal halves, so the line between the links (and the word above) sits in the pill's middle. */
-.free-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--stats-gap);
-}
-
-.free-links a:first-child {
-  justify-self: end;
-}
-
-.free-links a:last-child {
-  justify-self: start;
-}
-
-.free-links a + a {
-  position: relative;
-}
-
-.free-links a + a::before {
-  content: "";
-  position: absolute;
-  inset-block: 12%;
-  inset-inline-start: calc(-0.5 * var(--stats-gap));
-  inline-size: 1px;
-  background: rgb(255 255 255 / 70%);
-}
-
-/* Both links plain black, no underline (#111111, not --text: the pill keeps its colours in the dark theme too). */
-.free-links a {
-  color: #111111;
-  text-decoration: none;
 }
 
 /* ---------- Hero cards (as keen.com's) ----------
@@ -2584,6 +2546,9 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
   /* The text keeps clear of the cards on both sides. */
   .hero-copy {
     inline-size: min(42rem, 100% - 2 * var(--card-w) - 25%);
+    /* never narrower than its longest word: a word that does not fit would spill out at the end side only and push the
+       text off the middle */
+    min-inline-size: min-content;
   }
 
   .hero-cards {
@@ -2628,7 +2593,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
     align-self: stretch;
   }
 
-  .hero .hero-actions {
+  .hero-free {
     order: 2;
   }
 
@@ -2640,12 +2605,7 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
     font-size: 1rem;
   }
 
-  .hero .hero-actions {
-    gap: 0.4rem 1.5rem;
-    margin-block-start: 0;
-  }
-
-  .hero-link {
+  .hero-free {
     font-size: 0.95rem;
   }
 
