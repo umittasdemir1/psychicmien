@@ -191,12 +191,12 @@ const faqLd = {
   <section class="section">
     <Spot name="lotus" side="end" at="6%" size={280} vw={20} tilt={8} />
     <div class="container about">
-      {photo && (
-        <div class="about-photo">
-          <img src={photo} alt={t("about.photoAlt")} width="500" height="500" loading="lazy" decoding="async" />
-        </div>
-      )}
       <div class="about-copy">
+        {photo && (
+          <div class="about-photo">
+            <img src={photo} alt={t("about.photoAlt")} width="500" height="500" loading="lazy" decoding="async" />
+          </div>
+        )}
         <h2>{t("about.title")}</h2>
         <div class="about-text" set:html={about.html} />
         <p class="about-sign">{about.closing}<strong>Mien</strong><em>{about.role}</em></p>
