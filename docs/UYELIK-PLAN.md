@@ -1,0 +1,131 @@
+# WizyClub üyelik planı (giriş, kayıt, üye verisi, panel bağlantısı)
+
+Durum: taslak, 2026-12-18. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
+Etiketler: **[Sen]** = senin yapman ya da onaylaman gereken, **[Ben]** = Claude'un yaptığı.
+
+## Özet
+
+```
+wizyclub.com          → statik site (aynen kalır, Worker kodu yok)
+api.wizyclub.com      → yeni Worker "wizyclub-api": giriş, üyelik, favoriler
+                          └─ D1 "wizyclub" (sadece üye verisi)
+thedottiefamily.com   → panel Worker
+                          ├─ D1 "psychicmien-panel" (bugünkü gibi)
+                          └─ D1 "wizyclub" (ikinci bağlantı: üyeleri görür, Etsy müşterileriyle eşler)
+```
+
+- Giriş: e-postaya gelen 6 haneli kod + Google ile giriş. Şifre yok. Apple girişi sonra eklenir.
+- Hesap özellikleri bitene kadar sitede gizli kalır (`ACCOUNTS.enabled` ayarı). Ziyaretçiler yarım bir şey görmez.
+- Giriş yapmamış ziyaretçi API'ye hiç istek atmaz. Statik sayfalar bugünkü gibi ücretsiz kalır.
+
+---
+
+## Aşama 0: Kararlar
+
+- [ ] 0.1 **[Sen]** Cloudflare hesabını Workers Paid planına geçirmeyi onayla (ayda 5 $). Sebebi: ücretsiz plandaki
+      günlük D1 sınırları tüm hesapta ortak ve iki kere aşıldı (panel D29, D34). Herkese açık bir kayıt formu varken
+      bot saldırısı paneli de durdurabilir.
+- [ ] 0.2 **[Sen]** Giriş yöntemlerini onayla: e-posta kodu + Google (Apple sonra).
+- [ ] 0.3 **[Sen]** Adresleri seç: iletişim adresi (ör. `hello@wizyclub.com`) ve gönderici adresi
+      (ör. `noreply@mail.wizyclub.com`). Gönderim ayrı bir alt alan adından yapılır (panel D36 ile aynı kural).
+- [ ] 0.4 **[Sen]** Kayıtta istenecek bilgileri onayla. Öneri: zorunlu sadece e-posta; ad, doğum tarihi/burç, dil
+      ve para birimi isteğe bağlı.
+
+## Aşama 1: Altyapı
+
+- [ ] 1.1 **[Sen]** Cloudflare panelinden Workers Paid planına geç (ödeme senin hesabından yapılmalı).
+      **[Ben]** Planın değiştiğini doğrularım.
+- [ ] 1.2 **[Ben]** Panel reposunda D1 bütçe korumasının (D34) sınırlarını ücretli plana göre güncellerim. Koruma
+      kalır ama artık günlük 5M/100k sınırına göre değil, aylık havuza göre çalışır.
+- [ ] 1.3 **[Ben]** `wizyclub` D1 veritabanını oluştururum (bölge weur, panel ile aynı).
+- [ ] 1.4 **[Ben]** Bu repoda `api/` klasörü açarım: kendi `wrangler.jsonc` dosyası, `workers_dev: false`, önizleme
+      adresleri kapalı, custom domain `api.wizyclub.com`. Statik sitenin `wrangler.jsonc` dosyasına dokunulmaz.
+- [ ] 1.5 **[Ben]** AGENTS.md'yi güncellerim: "Worker kodu yok, D1 yok" kuralı statik site için aynen kalır;
+      `api/` için kendi kuralları yazılır (sadece kendi D1'i, panel verisine erişim yok).
+- [ ] 1.6 **[Sen]** Google Cloud Console'da OAuth istemcisi oluştur (yönlendirme adresi:
+      `https://api.wizyclub.com/auth/google/callback`). İstemci kimliği ve gizli anahtarı `.env.local` dosyasına koy;
+      sohbete yapıştırma. **[Ben]** Adım adım ekran tarifini veririm.
+- [ ] 1.7 **[Ben]** Turnstile site anahtarı oluştururum (ücretsiz bot koruması, `wizyclub.com` için).
+- [ ] 1.8 **[Ben]** `mail.wizyclub.com` alt alan adını Resend'e eklerim; SPF, DKIM ve DMARC kayıtlarını Cloudflare
+      DNS'e yazarım. Resend anahtarı panelinkinden ayrı olur.
+- [ ] 1.9 **[Ben]** Worker gizli değerlerini girerim: `SESSION_PEPPER`, `TURNSTILE_SECRET`, `RESEND_API_KEY`,
+      `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
+- [ ] 1.10 **[Ben]** GitHub Actions: `deploy-api.yml` (sadece `api/` değişince çalışır, önce veritabanı
+      değişikliklerini uygular, sonra Worker'ı yayına alır).
+
+## Aşama 2: Veritabanı (`api/migrations/`)
+
+- [ ] 2.1 **[Ben]** `members`: id, e-posta (benzersiz, küçük harf), ad, dil, para birimi, doğum tarihi, burç,
+      oluşturma ve son giriş zamanı, silinme zamanı.
+- [ ] 2.2 **[Ben]** `member_identities`: Google hesabı ↔ üye (Google `sub` kimliği). Aynı e-postayla gelen Google
+      girişi mevcut üyeye bağlanır.
+- [ ] 2.3 **[Ben]** `sessions`: çerezdeki rastgele anahtarın sadece SHA-256 özeti (panelle aynı yöntem), süre 30 gün.
+- [ ] 2.4 **[Ben]** `login_codes`: e-posta kodunun özeti, 10 dakika geçerli, en çok 5 deneme, tek kullanımlık.
+- [ ] 2.5 **[Ben]** `login_failures`: IP ve e-posta başına deneme sınırı.
+- [ ] 2.6 **[Ben]** `member_items`: favoriler ve takip listesi (üye, ilan kimliği, tür).
+- [ ] 2.7 **[Ben]** `consents`: e-posta izni; ne zaman, hangi dilde, hangi metinle verildi ya da geri alındı. Hiçbir
+      kayıt silinmez, sadece yenisi eklenir (kanıt için).
+- [ ] 2.8 **[Ben]** Her sorgu bir indeks kullanır, hiçbir sayfa tabloyu baştan sona taramaz (panel D29 dersi).
+
+## Aşama 3: API (`api.wizyclub.com`)
+
+- [ ] 3.1 **[Ben]** E-posta kodu: `POST /auth/email/start` (Turnstile + deneme sınırı, kodu 5 dilde e-postayla
+      gönderir), `POST /auth/email/verify` (oturum açar).
+- [ ] 3.2 **[Ben]** Google: `GET /auth/google/start`, `GET /auth/google/callback` (PKCE + state kontrolü).
+- [ ] 3.3 **[Ben]** `POST /auth/logout`.
+- [ ] 3.4 **[Ben]** Hesap: `GET /me`, `PATCH /me` (profil), `GET/PUT /me/items` (favoriler, takip listesi),
+      `POST /me/consent`.
+- [ ] 3.5 **[Ben]** Kişisel veri hakları: `GET /me/export` (bütün verini indir), `DELETE /me` (hesabı sil;
+      oturumlar hemen kapanır, veri silinir, sadece izin kayıtlarında anonim bir iz kalır).
+- [ ] 3.6 **[Ben]** Güvenlik: oturum çerezi `HttpOnly; Secure; SameSite=Lax; Domain=.wizyclub.com`; menünün
+      okuyabildiği ayrı bir "giriş yaptı" işareti (içinde bilgi yok); CORS ve Origin kontrolü sadece
+      `https://wizyclub.com`; değişiklik yapan her istekte CSRF koruması.
+- [ ] 3.7 **[Ben]** Testler: kod süresi/tekrar kullanımı, deneme sınırı, Google state uyuşmazlığı, başka sitenin
+      isteğini reddetme, silinen hesabın oturumu.
+- [ ] 3.8 **[Ben]** Yayına alırım ama site henüz API'yi çağırmaz. `curl` ile uçtan uca denerim.
+
+## Aşama 4: Site (Astro)
+
+- [ ] 4.1 **[Ben]** `src/config/site.ts` içine `ACCOUNTS.enabled` ayarı (false ile başlar). Kapalıyken menüdeki
+      hesap kartı bugünkü gibi kalır.
+- [ ] 4.2 **[Ben]** Giriş sayfası `/[lang]/account/sign-in/`: e-posta → kod ekranı, "Google ile devam et",
+      Turnstile. 5 dil, Arapça sağdan sola; "her bölüm bir ekran" kuralına uygun.
+- [ ] 4.3 **[Ben]** Hesap sayfası `/[lang]/account/`: profil, doğum tarihi/burç, dil, para birimi, e-posta izni
+      anahtarı, verini indir, hesabı sil.
+- [ ] 4.4 **[Ben]** Menüdeki hesap kartı: "giriş yaptı" işareti varsa `GET /me` çağrılır, yoksa hiç istek gitmez.
+- [ ] 4.5 **[Ben]** Favoriler ve takip listesi: girişte tarayıcıdakiler hesaba eklenir (birleştirilir, silinmez);
+      girişten sonra hesaptan okunur.
+- [ ] 4.6 **[Ben]** `public/_headers` dosyasında CSP: `api.wizyclub.com`, Turnstile ve Google adreslerine izin.
+- [ ] 4.7 **[Ben]** Taslak metinler; **[Sen]** onay: Gizlilik ve Şartlar sayfaları (STATUS.md'deki yapılacaklar 6.5).
+      Bu sayfalar yayınlanmadan üyelik açılmaz.
+
+## Aşama 5: Panel bağlantısı (etsy reposu)
+
+- [ ] 5.1 **[Ben]** Panelin `wrangler.jsonc` dosyasına ikinci D1 bağlantısı: `WIZY_DB` → `wizyclub`.
+- [ ] 5.2 **[Ben]** Müşteri kartında "WizyClub üyesi" rozeti, üyelik tarihi ve e-posta izni durumu. Eşleme e-posta
+      ile, `customer_index` üzerinden.
+- [ ] 5.3 **[Ben]** Panelde "Üyeler" listesi: yeni üyeler, Etsy müşterisi olanlar ve olmayanlar, izin verenler.
+      Okuma maliyeti düşük kalsın diye özetler önbellekte tutulur (D37/D38 yöntemi).
+- [ ] 5.4 **[Ben]** Geri kazanma e-postaları (D36): davet bağlantısı kayıt sayfasına gider (kaynak etiketiyle);
+      sonraki e-postalar sadece sitede izin veren üyelere gider; e-posta listesinden çıkanlar iki projede de ortak
+      bir listede tutulur.
+- [ ] 5.5 **[Ben]** Bütçe ölçümüne (`npm run db:usage`) `wizyclub` veritabanı da eklenir.
+
+## Aşama 6: Deneme ve açılış
+
+- [ ] 6.1 **[Ben]** Yerel deneme: `wrangler dev` + yerel D1, site geliştirme sunucusu yerel API'ye bağlı.
+- [ ] 6.2 **[Ben]** Canlıda gizli deneme: ayar kapalıyken giriş sayfası sadece doğrudan adresle açılır;
+      **[Sen]** kendi e-postanla ve Google ile kayıt olup gir, çık, hesabı sil.
+- [ ] 6.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, 5 dil, Arapça).
+- [ ] 6.4 **[Sen]** Açılış onayı. **[Ben]** `ACCOUNTS.enabled = true`, yayın, STATUS.md güncellemesi.
+- [ ] 6.5 **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler,
+      Turnstile'ın engellediği istekler.
+
+## Aşama 7: Sonra (ayrıca karar verilecek)
+
+- [ ] 7.1 Apple ile giriş (Apple Developer hesabı gerekir, yılda 99 $).
+- [ ] 7.2 "Okumalarım": panelde gönderildi diye işaretlenen okumalar üyenin hesabında da görünür. Panel `WIZY_DB`'ye
+      yazar; okuma metni müşterinin kişisel verisi olduğu için önce ayrı bir karar gerekir.
+- [ ] 7.3 Burca göre günlük ya da haftalık burç e-postası (sadece izin verenlere).
+- [ ] 7.4 Resend'in ücretsiz sınırı dar gelirse Cloudflare Email Service'e geçiş (şu an beta, ücretli plan gerekiyor).
+- [ ] 7.5 "Etsy ile giriş" (Etsy'nin ticari erişim onayı gerekir).
