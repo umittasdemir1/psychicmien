@@ -38,7 +38,7 @@
 
 /* Titles take one line; a longer one ends in "…". */
 .feat-row .listing-body h3 {
-  overflow: hidden;
+  overflow-x: clip;
   font-size: 1.15rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -227,6 +227,11 @@
   color: var(--star);
 }
 
+/* The rating again under the title, for the phones' two-up grid (below); hidden elsewhere. */
+.listing-rating-line {
+  display: none;
+}
+
 .listing-foot {
   display: flex;
   align-items: baseline;
@@ -274,6 +279,87 @@
   font-size: 1.3rem;
   font-weight: 500;
   white-space: nowrap;
+}
+
+/* The reading lists (.grid), on every screen: each card the title on one line, the rating (number, then five stars)
+   under it, then the sale price and Etsy's struck-through price after it; no detail line, the rating off the picture.
+   Phones: two side by side, a little smaller. */
+.grid .listing-body {
+  gap: 0.3rem;
+  padding: 0.85rem 1rem 1rem;
+}
+
+.grid .listing-body :is(h2, h3) {
+  overflow-x: clip;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grid .listing-detail,
+.grid .listing-rating {
+  display: none;
+}
+
+.grid .listing-rating-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.grid .listing-rating-line .stars {
+  gap: 1px;
+}
+
+.grid .listing-foot {
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  padding-block-start: 0.5rem;
+}
+
+.grid .listing-foot .price {
+  order: 1;
+  font-size: 0.9rem;
+}
+
+.grid .listing-foot .price-was {
+  margin-inline-end: 0;
+}
+
+.grid .listing-cta {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .grid .listing-body {
+    gap: 0.2rem;
+    padding: 0.6rem 0.65rem 0.75rem;
+  }
+
+  .grid .listing-body :is(h2, h3) {
+    font-size: 0.95rem;
+  }
+
+  .grid .listing-foot {
+    gap: 0 0.35rem;
+    padding-block-start: 0.4rem;
+  }
+
+  .grid .listing-foot .price {
+    font-size: 0.8rem;
+  }
+
+  .grid .listing-cta {
+    font-size: 1.05rem;
+  }
 }
 
 .center-row {

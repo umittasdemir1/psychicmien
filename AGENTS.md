@@ -54,6 +54,11 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   its content centred and sized to the screen (`src/styles/sections.css`; `--chrome`/`--bar` measured in
   `Base.astro`). An inner page's heading and its first content share the first screen in a `<div class="screen">`.
   Longer content may grow past one screen; scrolling stays free (no scroll snap). Parts that open later open smoothly.
+  Exception (user's choice, 2026-12-19): the home page's free tarot and the popular readings under it are only as tall
+  as their content, so no empty room stands between them.
+- **Never cut letters:** descenders (g, y, p, j) and accents must always show whole. A one-line text that ends in "…" uses
+  `overflow-x: clip` (with `white-space: nowrap; text-overflow: ellipsis`), never `overflow: hidden`, which cuts below the
+  line box; a multi-line clamp keeps a line height that leaves room for them.
 - **Logo:** `public/images/logo-light.svg` (light backgrounds) and `logo-dark.svg` (dark); the favicon is its swirl.
 
 ## Commands

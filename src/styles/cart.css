@@ -160,7 +160,7 @@
 }
 
 .cart-for {
-  overflow: hidden;
+  overflow-x: clip;
   color: var(--muted);
   font-size: 0.85rem;
   text-overflow: ellipsis;

@@ -4,10 +4,27 @@
    --x, --y, --r set by the page's script), each drawn card flies to its slot and the three turn over. Card text scales
    with the card (cqi). */
 /* The reading on the home page, under the hero, brought into view by the hero's "Tarot reading" link (its top padding
-   keeps the heading clear of the sticky announcement bar). */
-.home-tarot {
+   keeps the heading clear of the sticky announcement bar). The one exception to one screen per section (user's
+   choice, 2026-12-19): only as tall as its content, which grows as the deck and the reading open, so no empty room
+   stands between it and the readings under it. */
+main > .home-tarot {
+  min-block-size: 0;
+  justify-content: start;
   padding-block-start: var(--section);
   scroll-margin-block-start: 0;
+}
+
+/* The reading grows as it goes (the deck, the step line, the room for the three cards and the closing text open in
+   turn): it always grows downwards, pushing what is under it down, never what is above it up. So its screen keeps its
+   content at the top rather than centred (which would grow both ways), and the browser's scroll anchoring, which
+   would scroll to keep the content below in place and so lift everything above, is off on its pages. */
+html:has(.tarot-table),
+html:has(.tarot-table) body {
+  overflow-anchor: none; /* Chrome takes it from body */
+}
+
+main > .screen:has(.tarot-table) {
+  justify-content: start;
 }
 
 .tarot-table {
@@ -15,6 +32,9 @@
   --paper: #fefaf4;
   --tarot-red: #c23a2c;
   padding-block: 0 var(--section);
+  /* Cards shuffled out to the sides or tilted at the spread's ends never widen the page (that made it shake while
+     dealing); clipped sideways only, so the cards that rise and their shadows still show. */
+  overflow-x: clip;
 }
 
 /* The kinds of reading, four side by side (two by two on phones): a picture and a name, no frame. The one chosen gets
@@ -78,23 +98,37 @@
   opacity: 0.45;
 }
 
-/* Asks for a kind, then for each card by its place; it keeps its line, so nothing below moves. */
+/* Asks for each card by its place. The heading above already says to choose a kind, so its room (.step-room, a
+   .tarot-open) opens smoothly only once one is chosen; then it keeps its line, so nothing below moves. */
+/* Empty (while the three are read) it keeps its line, so the deck under it never jumps. */
+.tarot-step:empty::before {
+  content: "\200b";
+}
+
 .tarot-step {
   min-block-size: 1lh;
-  margin: 0 0 1rem;
+  margin: 0;
+  padding-block-end: 1rem;
   font-size: 1.05rem;
   text-align: center;
   color: var(--muted);
 }
 
-/* The deck: one pile in the middle until a kind is chosen, then dealt out on an arc (positions --x, --y, --r and the
-   card width --tc-w set by the script; its height follows). Nothing is reserved under it: the room for the reading
-   opens only once three cards are picked. */
+/* The deck: no room and hidden until a kind is chosen (.shown); then it opens smoothly with the pile in it, which is
+   shuffled and dealt out on an arc (positions --x, --y, --r and the card width --tc-w set by the script; its height
+   follows). Nothing is reserved under it: the room for the reading opens only once three cards are picked. */
 .tarot-deck {
   --tc-w: clamp(96px, 13vw, 140px);
   position: relative;
-  block-size: calc(var(--tc-w) * 1.6 + 28px);
-  transition: block-size 0.4s, opacity 0.5s;
+  block-size: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: block-size 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s, visibility 0.5s;
+}
+
+.tarot-deck.shown {
+  opacity: 1;
+  visibility: visible;
 }
 
 .tc {
@@ -440,6 +474,16 @@
 /* The home page's readings, brought into view by the tarot's closing button: their heading clear of the sticky bar. */
 .home-readings {
   scroll-margin-block-start: 3.5rem;
+}
+
+/* On the home page the readings' own top padding is the only room between the two. */
+.home-tarot .tarot-table {
+  padding-block-end: 0;
+}
+
+/* Right under the tarot (above), only as tall as their content too, so no empty room stands above or below them. */
+main > .home-readings {
+  min-block-size: 0;
 }
 
 /* Phones: the three side by side as on wide screens, closer together, the label and meaning in smaller type. */

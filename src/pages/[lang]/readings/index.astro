@@ -42,18 +42,26 @@ const picks = [
       ) : (
         <>
           <div class="type-picks" role="group" aria-label={t("readings.filter")} data-js-only>
-            {picks.map((p, i) => (
-              <button class="type-pick" type="button" data-filter={p.id} aria-pressed={i === 0 ? "true" : "false"}>
+            {/* "All" stands apart from the others, which scroll sideways past it on phones. */}
+            {picks.slice(0, 1).map((p) => (
+              <button class="type-pick" type="button" data-filter={p.id} aria-pressed={p.id === "" ? "true" : "false"}>
                 {p.art && <Image class="type-pick-art" src={p.art} alt="" widths={[200, 400]} sizes="6rem" loading="lazy" />}
                 <span class="type-pick-name">{p.label}</span>
               </button>
             ))}
+            <div class="type-picks-rest">
+              {picks.slice(1).map((p) => (
+                <button class="type-pick" type="button" data-filter={p.id} aria-pressed={p.id === "" ? "true" : "false"}>
+                  {p.art && <Image class="type-pick-art" src={p.art} alt="" widths={[200, 400]} sizes="6rem" loading="lazy" />}
+                  <span class="type-pick-name">{p.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
           <div class="grid" id="listings">
             {popularListings.map((l, i) => <ListingCard listing={l} lang={lang} level="h2" eager={i < 3} />)}
           </div>
           <p class="note" id="no-results" hidden>{t("search.none")}</p>
-          <p class="note">{t("readings.note")}</p>
         </>
       )}
     </div>

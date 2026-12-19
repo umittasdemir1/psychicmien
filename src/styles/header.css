@@ -21,7 +21,7 @@ main {
 
 /* Always one line: the texts are kept short enough for a small phone; anything longer ends in "…". */
 .announcement p {
-  overflow: hidden;
+  overflow-x: clip;
   padding-block: 0.5rem;
   /* (phones: a lower band, below) */
   padding-inline: var(--gutter);
@@ -527,7 +527,7 @@ summary.icon-btn::-webkit-details-marker {
 .nr-card-type,
 .nr-card-price {
   max-inline-size: 100%;
-  overflow: hidden;
+  overflow-x: clip;
   font-size: 12px;
   font-weight: 300;
   line-height: 1.3;

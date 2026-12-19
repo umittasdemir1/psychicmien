@@ -1,4 +1,4 @@
-// States: pile → (kind chosen) shuffle and deal → picking three → their room opens, they fly in and turn → done.
+// States: no deck → (kind chosen) the deck opens, shuffle and deal → picking three → their room opens, they fly in and turn → done.
 // Choosing a kind again after a reading gathers the deck and deals anew; before the first pick it only renames the
 // places. Presses wait while cards move.
 (() => {
@@ -9,14 +9,26 @@
   const slotsBox = table.querySelector(".tarot-slots");
   const slots = [...slotsBox.querySelectorAll(".tarot-slot")];
   const verdict = table.querySelector(".tarot-verdict");
-  const [slotsRoom, afterRoom] = table.querySelectorAll(".tarot-open");
+  const stepRoom = table.querySelector(".step-room");
+  const [slotsRoom, afterRoom] = table.querySelectorAll(".tarot-open:not(.step-room)");
   const { cards: texts, spreads, words } = JSON.parse(document.getElementById("tarot-data").textContent);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
   let cards = [...deck.querySelectorAll(".tc")];
-  let positions = null, kind = null, picked = [], busy = false, dealt = false, done = false;
+  let positions = null, kind = null, picked = [], busy = false, dealt = false, done = false, shown = false;
 
-  const say = (text) => { step.textContent = text; };
+  // The line changes softly: the old words fade out, the new fade in (a newer line cancels one still changing).
+  let saying = 0;
+  const say = (text) => {
+    const n = ++saying;
+    if (still || !step.textContent) { step.textContent = text; return; }
+    step.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }).finished.then((a) => {
+      if (n !== saying) return;
+      step.textContent = text;
+      step.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
+      a.cancel();
+    });
+  };
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clamp = (lo, v, hi) => Math.min(hi, Math.max(lo, v));
   // Card widths, by the screen's width and height (the reading's start fits one screen): larger in the pile, smaller
@@ -28,13 +40,23 @@
   const closeRoom = (room) => room.classList.remove("is-open", "opened");
   const setW = (w) => { deck.style.setProperty("--tc-w", `${w}px`); return w; };
 
+  // The deck's room is the same height in the pile and spread out: it opens once to the taller of the two, so dealing
+  // the cards out never pushes what is under it. Until a kind is chosen it takes no room.
+  const pileH = () => pileW() * 1.6 + 28;
+  const spreadH = () => {
+    const h = spreadW() * 1.6, rows = deck.clientWidth < 640 ? 2 : 1;
+    return rows * h * (rows > 1 ? 0.62 : 1) + h * 0.45 + 24;
+  };
+  const room = () => Math.max(pileH(), spreadH());
+  const fit = () => { deck.style.blockSize = shown ? `${room()}px` : "0px"; };
+
   // One pile in the middle: each card a hair above the one under it, a little askew.
   const pile = () => {
-    const W = deck.clientWidth, w = setW(pileW());
-    deck.style.blockSize = `${w * 1.6 + 28}px`;
+    const W = deck.clientWidth, w = setW(pileW()), top = (room() - pileH()) / 2;
+    fit();
     cards.forEach((c, i) => {
       c.style.setProperty("--x", `${(W - w) / 2}px`);
-      c.style.setProperty("--y", `${20 - i * 0.6}px`);
+      c.style.setProperty("--y", `${top + 20 - i * 0.6}px`);
       c.style.setProperty("--r", `${(((i * 37) % 7) - 3) * 0.5}deg`);
       c.style.zIndex = String(i);
     });
@@ -43,14 +65,14 @@
   // Lay the cards out from left to right on a shallow arc; two rows on narrow screens.
   const spread = () => {
     const W = deck.clientWidth, w = setW(spreadW()), h = w * 1.6;
-    const rows = W < 640 ? 2 : 1, per = Math.ceil(cards.length / rows);
-    deck.style.blockSize = `${rows * h * (rows > 1 ? 0.62 : 1) + h * 0.45 + 24}px`;
+    const rows = W < 640 ? 2 : 1, per = Math.ceil(cards.length / rows), top = (room() - spreadH()) / 2;
+    fit();
     cards.forEach((c, i) => {
       const row = Math.floor(i / per), col = i % per, count = Math.min(per, cards.length - row * per);
       const mid = (count - 1) / 2, rel = (col - mid) / (mid || 1);
       const stepX = count > 1 ? (W - w) / (count - 1) : 0;
       c.style.setProperty("--x", `${col * stepX}px`);
-      c.style.setProperty("--y", `${row * h * 0.62 + rel * rel * 18 + 22}px`);
+      c.style.setProperty("--y", `${top + row * h * 0.62 + rel * rel * 18 + 22}px`);
       c.style.setProperty("--r", `${rel * 9}deg`);
       c.style.zIndex = String(row * 100 + col);
     });
@@ -122,6 +144,8 @@
     // Both rooms open in one growth; the closing text stays veiled until the reading is done.
     openRoom(afterRoom);
     await openRoom(slotsRoom);
+    // The room opens downwards (what is above stays put); then the page glides down to the three places if they are
+    // not in view.
     const r = slotsBox.getBoundingClientRect();
     if (r.bottom > innerHeight || r.top < 0) {
       slotsBox.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
@@ -179,6 +203,14 @@
     kinds.forEach((k) => { k.disabled = true; });
     if (done) await reset();
     say(words.draw.replace("{pos}", positions[0]));
+    if (!shown) {
+      openRoom(stepRoom);
+      // The first choice: the deck's room opens under the kinds and the pile appears in it, then it is shuffled.
+      shown = true;
+      deck.classList.add("shown");
+      pile();
+      await wait(550);
+    }
     await shuffleAndDeal();
     kinds.forEach((k) => { k.disabled = false; });
     busy = false;

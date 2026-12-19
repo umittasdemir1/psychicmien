@@ -31,21 +31,25 @@
 }
 
 /* All Categories: the choice of type as small round pictures (each type's own, made smaller to sit whole in a soft
-   circle, never cut), the name small under each; the chosen one ringed and its name underlined in the accent, as the
-   free tarot's kinds. Wide screens: rows of equal length (--per a row, set by the page's script from the room and the
-   count; an uneven last row is centred); phones: one row that scrolls sideways. */
+   circle, never cut), the name small under each; the chosen one larger and its name underlined in the accent, as the
+   free tarot's kinds. Wide screens: all in one row, each sharing the width (the pictures shrink to fit); phones: "All"
+   stays put at the start, the others scroll sideways in their own strip, fading out at the edge next to "All". */
 .type-picks {
   --gap: 0.75rem;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem var(--gap);
+  gap: var(--gap);
   margin-block-end: 2rem;
 }
 
+.type-picks-rest {
+  display: contents;
+}
+
 .type-pick {
-  flex: 0 0 calc((100% - (var(--per, 6) - 1) * var(--gap)) / var(--per, 6));
+  flex: 1 1 0;
+  min-inline-size: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   gap: 0.4rem;
@@ -61,7 +65,7 @@
 
 .type-pick-art {
   box-sizing: border-box;
-  inline-size: clamp(4.5rem, 9vw, 6rem);
+  inline-size: min(100%, 6rem);
   block-size: auto;
   aspect-ratio: 1;
   /* the medallions (src/assets/medallions/) are round already, their corners transparent */
@@ -78,8 +82,11 @@
 .type-pick-name {
   padding-block-end: 0.15rem;
   border-block-end: 2px solid transparent;
+  max-inline-size: 100%;
   font-size: 0.8rem;
   line-height: 1.3;
+  overflow-wrap: break-word;
+  hyphens: auto;
   color: var(--muted);
   transition: border-color 0.2s, color 0.2s;
 }
@@ -107,26 +114,39 @@
 
 @media (max-width: 640px) {
   .type-picks {
-    display: flex;
-    gap: 0.5rem;
-    margin-inline: calc(-1 * var(--gutter));
-    /* room above and below for the chosen medallion, which grows, and for the shadows: the scrolling box would cut
-       them */
-    padding: 0.75rem var(--gutter) 1rem;
-    margin-block-start: -0.75rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .type-picks::-webkit-scrollbar {
-    display: none;
+    gap: 0.25rem;
+    margin-inline-end: calc(-1 * var(--gutter));
   }
 
   .type-pick {
     flex: none;
-    inline-size: 6rem;
+    inline-size: 5.5rem;
     scroll-snap-align: start;
+  }
+
+  .type-picks-rest {
+    display: flex;
+    flex: 1;
+    min-inline-size: 0;
+    gap: 0.5rem;
+    /* room above and below for the chosen medallion, which grows, and for the shadows: the scrolling strip would cut
+       them */
+    padding: 0.75rem var(--gutter) 1rem 0.75rem;
+    margin-block-start: -0.75rem;
+    overflow-x: auto;
+    scroll-padding-inline-start: 0.75rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 2rem);
+  }
+
+  [dir="rtl"] .type-picks-rest {
+    padding-inline: 0.75rem var(--gutter);
+    mask-image: linear-gradient(to left, transparent, #000 2rem);
+  }
+
+  .type-picks-rest::-webkit-scrollbar {
+    display: none;
   }
 }
 

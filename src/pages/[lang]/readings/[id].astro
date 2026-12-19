@@ -117,7 +117,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
   <link slot="head" rel="preconnect" href="https://i.etsystatic.com" />
   {untranslated && <meta slot="head" name="robots" content="noindex" />}
 
-  <section class="section product" style="padding-block-start: 1rem">
+  <section class="section product">
     <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
         <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
@@ -156,6 +156,23 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
               </>
             )}
           </div>
+
+          <!-- The reviews under the photo, as wide as the photo and its thumbnails: a row of cards that scrolls
+               sideways, with chevrons under it when they do not all fit. -->
+          {shown.length > 0 && (
+            <div class="product-reviews" id="product-reviews" role="region" aria-label={t("product.reviews")}>
+              {lang !== "en" && <p class="muted reviews-original">{t("reviews.original")}</p>}
+              <ReviewList reviews={shown} lang={lang} plain id="product-review-row" />
+              <div class="feat-nav product-reviews-nav" hidden>
+                <button class="feat-arrow" type="button" data-dir="-1" aria-controls="product-review-row" aria-label={t("search.prev")} aria-disabled="true">
+                  <ChevronLeft size={20} stroke-width={1.75} aria-hidden="true" />
+                </button>
+                <button class="feat-arrow" type="button" data-dir="1" aria-controls="product-review-row" aria-label={t("search.next")}>
+                  <ChevronRight size={20} stroke-width={1.75} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         <div class="product-info">
@@ -207,23 +224,8 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
     </div>
   </section>
 
-  {shown.length > 0 && (
-    <section class="section on-night reviews-section" id="product-reviews">
-      <Spot name="pearl" side="end" at="12%" size={220} vw={15} tilt={8} />
-      <div class="container">
-        <div class="section-head center">
-          <h2>{t("product.reviews")}</h2>
-        </div>
-      </div>
-      <div class="container-wide">
-        <ReviewList reviews={shown} lang={lang} />
-      </div>
-      {lang !== "en" && <div class="container"><p class="muted reviews-original">{t("reviews.original")}</p></div>}
-    </section>
-  )}
-
   {related.length > 0 && (
-    <section class="section">
+    <section class="section product-related">
       <Spot name="sealed-envelope" side="start" at="46%" size={210} vw={15} tilt={-12} />
       <div class="container">
         <div class="section-head center">

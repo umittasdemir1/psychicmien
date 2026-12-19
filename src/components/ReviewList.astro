@@ -10,15 +10,19 @@ import { readingUrl } from "../i18n/url";
 interface Props {
   reviews: Review[];
   lang: Locale;
+  /** On a reading's own page: no line naming the reading (it is this one), the date instead; the list gets this id. */
+  plain?: boolean;
+  id?: string;
 }
-const { reviews, lang } = Astro.props;
+const { reviews, lang, plain = false, id } = Astro.props;
+const date = new Intl.DateTimeFormat(LOCALE_META[lang].tag, { month: "long", year: "numeric" });
 const t = useT(lang);
 const tag = LOCALE_META[lang].tag;
 // The sale as a small mark ("-20%"), shown beside Etsy's price on phones, where both prices do not fit.
 const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always" }).format(-SALE.percent / 100);
 ---
 
-<ul class="reviews" data-more={t("reviews.more")}>
+<ul class:list={["reviews", { "reviews-plain": plain }]} id={id} data-more={t("reviews.more")}>
   {reviews.map((r) => {
     const listing = listingById(r.listingId);
     const img = listing?.images[0];
@@ -30,7 +34,9 @@ const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always"
         <figure class="review">
           <Stars rating={r.rating} label={t("a11y.rating", { n: r.rating })} />
           <blockquote lang="en" dir="auto"><p>“{r.text.trim()}”</p></blockquote>
-          {listing && (
+          {plain ? (
+            <figcaption><time datetime={r.date}>{date.format(new Date(r.date))}</time></figcaption>
+          ) : listing && (
             <figcaption>
               <a class="review-listing" href={readingUrl(lang, listing.id)}>
                 {img && <img src={img.small} alt={listingText(listing, lang).name} width="570" height="570" loading="lazy" decoding="async" />}

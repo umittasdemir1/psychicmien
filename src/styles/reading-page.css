@@ -10,6 +10,14 @@
    the row under the pointer. */
 main > .product {
   justify-content: flex-start;
+  /* the breadcrumbs 5px under the header; little room under the reviews' chevrons */
+  padding-block: 5px 1rem;
+}
+
+/* "You may also like" starts right under the reading (its own top padding the only room between), not in the middle of
+   its screen. */
+main > .product-related {
+  justify-content: flex-start;
 }
 
 .product-grid {
@@ -457,5 +465,99 @@ main > .product {
   .product-thumb {
     inline-size: 3.75rem;
     block-size: 3.75rem;
+  }
+}
+
+/* ---------- The reading's reviews, under its photo ----------
+   As wide as the photo and its thumbnails, no heading: small square cards in a row that scrolls sideways, four in
+   view (two and a half on phones); when they do not all fit, the chevrons under it move the row by a view, each greyed
+   out at its end. Outside English, a small note at its top end says the reviews are in their own language. */
+/* The note sits as far from the photo as from the cards under it (10px each): the gallery's 1rem gap, less 6px. */
+.product-reviews {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  margin-block-start: -6px;
+}
+
+.product-reviews .reviews-original {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  text-align: end;
+}
+
+.product-reviews .reviews {
+  --gap: 0.7rem;
+  display: flex;
+  gap: var(--gap);
+  /* A scroll box clips at its edges: room above and below keeps the shadow whole; at the sides the shadow hardly
+     reaches past the card (so no card peeks in from beside the row). */
+  margin-block: -1rem;
+  padding-block: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.product-reviews .reviews::-webkit-scrollbar {
+  display: none;
+}
+
+.product-reviews .reviews > li {
+  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+  aspect-ratio: 1;
+  scroll-snap-align: start;
+}
+
+.product-reviews .review {
+  gap: 0.4rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line); /* a very thin grey edge (dark in the dark theme) */
+  border-radius: 0.6rem;
+  background: var(--surface);
+  /* soft, mostly under the card, no hard edge line */
+  box-shadow: 0 4px 10px -4px rgb(40 20 12 / 22%);
+  color: var(--text);
+}
+
+.product-reviews .review .stars svg {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+
+.product-reviews .review blockquote {
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.product-reviews .review blockquote p {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.product-reviews .review figcaption {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* (also on phones, where the home page's row hides its chevrons) */
+.product-reviews .product-reviews-nav {
+  display: flex;
+  margin-block-start: 1rem;
+}
+
+.product-reviews .product-reviews-nav[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .product-reviews .reviews {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .product-reviews .reviews > li {
+    flex-basis: 36%;
   }
 }

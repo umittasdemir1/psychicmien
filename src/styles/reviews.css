@@ -94,7 +94,7 @@
 }
 
 .review-listing-text > span {
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

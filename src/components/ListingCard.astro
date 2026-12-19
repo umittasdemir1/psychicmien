@@ -7,6 +7,7 @@ import { readingUrl } from "../i18n/url";
 import Bookmark from "@lucide/astro/icons/bookmark";
 import Heart from "@lucide/astro/icons/heart";
 import StarIcon from "./StarIcon.astro";
+import Stars from "./Stars.astro";
 
 interface Props {
   listing: Listing;
@@ -50,6 +51,12 @@ const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${tex
     </div>
     <div class="listing-body">
       <Heading lang={textLang} dir="auto">{text.name}</Heading>
+      {rating != null && (
+        <span class="listing-rating-line">
+          <span aria-hidden="true">{ratingText}</span>
+          <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={16} />
+        </span>
+      )}
       {detail && <p class="listing-detail" lang={textLang} dir="auto">{detail}</p>}
       <div class="listing-foot">
         <span class="price">

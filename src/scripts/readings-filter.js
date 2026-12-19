@@ -5,15 +5,6 @@
   const none = document.getElementById("no-results");
   if (!bar) return;
   bar.classList.add("js-ready");
-  // The pictures in rows of equal length (measured once the choice shows): as many in a row as the room holds (7rem
-  // each at least), then spread evenly over the rows that takes (12: one row, 6 + 6, 4 + 4 + 4, ...).
-  const even = () => {
-    const n = bar.children.length, gap = 12, least = 112;
-    const fit = Math.max(1, Math.floor((bar.clientWidth + gap) / (least + gap)));
-    bar.style.setProperty("--per", String(Math.ceil(n / Math.ceil(n / fit))));
-  };
-  even();
-  addEventListener("resize", even);
   const fold = (s) => s.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const params = new URLSearchParams(location.search);
   let words = fold(params.get("q") || "").split(/\s+/).filter(Boolean);

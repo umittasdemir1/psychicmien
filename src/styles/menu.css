@@ -86,7 +86,7 @@
 }
 
 .mp-text b {
-  overflow: hidden;
+  overflow-x: clip;
   color: var(--text);
   font-size: 16px;
   font-weight: 600;
@@ -95,7 +95,7 @@
 }
 
 .mp-text small {
-  overflow: hidden;
+  overflow-x: clip;
   color: var(--muted);
   font-size: 13px;
   font-weight: 400;
@@ -152,7 +152,7 @@
 }
 
 .pref-cur-name {
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -267,7 +267,7 @@
 
 .menu-pref-value > span:last-child {
   min-inline-size: 0;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
 }
 
@@ -926,7 +926,7 @@
 }
 
 .saved-dialog h2 {
-  overflow: hidden;
+  overflow-x: clip;
   color: var(--text);
   font-family: inherit;
   font-size: 24px;
@@ -1021,7 +1021,7 @@
 }
 
 .nr-title {
-  overflow: hidden;
+  overflow-x: clip;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.3;
@@ -1030,7 +1030,7 @@
 }
 
 .nr-sub {
-  overflow: hidden;
+  overflow-x: clip;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.3;
