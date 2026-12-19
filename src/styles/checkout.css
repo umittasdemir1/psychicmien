@@ -43,7 +43,8 @@ main > section.checkout {
 }
 
 .checkout-pay-col {
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 6vw, 4rem);
+  /* As much room above the first line as under Whop's last one (Whop keeps 1rem of its own under it). */
+  padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 1rem;
   border-inline-end: 1px solid var(--line);
 }
 
@@ -65,6 +66,7 @@ main > section.checkout {
 }
 
 .checkout-sum-inner {
+  position: relative;
   display: grid;
   gap: 1.1rem;
   max-inline-size: 26rem;
@@ -109,11 +111,6 @@ main > section.checkout {
 
 .checkout-fine p {
   margin: 0;
-}
-
-.checkout-terms {
-  margin-block-start: 0.5rem;
-  text-align: center;
 }
 
 .checkout-fine a,
@@ -187,7 +184,6 @@ main > section.checkout {
 
 .checkout-item-price .price-was {
   margin: 0;
-  font-size: 0.8rem;
 }
 
 .checkout-item-price .price-now,
@@ -328,8 +324,9 @@ main > section.checkout {
   gap: 1.1rem;
 }
 
-.checkout-answers-edit {
-  font-weight: 400;
+/* As light as "Total" (500): .link-btn, later in this file, would make it 600. */
+.checkout-answers .checkout-answers-edit {
+  font-weight: 500;
 }
 
 .checkout-answers dl > div:first-child {
@@ -426,6 +423,7 @@ main > section.checkout {
 @media (max-width: 860px) {
   .checkout-split {
     grid-template-columns: 1fr;
+    align-content: start; /* one column: the rows keep their own heights, no stretching while things load */
   }
 
   .checkout-pay-col {
@@ -449,8 +447,13 @@ main > section.checkout {
     margin-inline: auto;
   }
 
-  .checkout-frame {
+  .checkout-frame,
+  .checkout-skel {
     margin-block-start: -1rem;
+  }
+
+  .checkout-pay-line {
+    margin-block-end: 1.25rem;
   }
 }
 
@@ -459,4 +462,464 @@ main > section.checkout {
   content: " (" attr(data-reason) ")";
   color: var(--muted);
   font-size: 0.85em;
+}
+
+/* The underlined words under the totals that open the exchange rate window. */
+.checkout-currency .checkout-fx-open {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The exchange rate window: the readings' prices here and in dollars, the site's rate, then why the form can differ. */
+.fx-dialog {
+  position: fixed;
+  padding: 30px;
+}
+
+.fx-dialog h2 {
+  margin: 0 0 1.25rem;
+  padding-inline-end: 2.5rem;
+  font-size: 1.35rem;
+}
+
+.fx-dialog-x {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+}
+
+.fx-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.fx-table th,
+.fx-table td {
+  padding: 0.5rem 0;
+  border-block-end: 1px solid var(--line);
+  text-align: end;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fx-table :is(th, td):first-child {
+  inline-size: 100%;
+  padding-inline-end: 1rem;
+  text-align: start;
+  white-space: normal;
+}
+
+.fx-table :is(th, td) + :is(th, td) {
+  padding-inline-start: 1rem;
+}
+
+.fx-table thead th {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.fx-table tfoot :is(th, td) {
+  border-block-end: 0;
+  font-weight: 600;
+}
+
+.fx-rate {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.fx-text {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Under the total, as under the price on a reading page. */
+.checkout-tax {
+  margin: -0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: end;
+}
+
+/* The digital-reading confirmation: a box in the discount field's style, with the tick beside its text. */
+.checkout-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-block-start: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.checkout-consent:has(input:checked) {
+  border-color: var(--text);
+}
+
+.checkout-consent input {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+
+/* The payment form until the confirmation is ticked. */
+.checkout-frame {
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.checkout-frame.is-locked {
+  opacity: 0.4;
+  filter: grayscale(1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.checkout-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Above the payment form: the card details go to the payment provider. */
+/* The line above the payment form: the hint (until the confirmation is ticked) and the secure-payment note share one
+   place and cross-fade. Inset by the room Whop keeps beside its fields (20px), so it lines up with them. */
+.checkout-pay-line {
+  display: grid;
+  align-items: center;
+  font-size: 0.8rem;
+  margin: 0 20px 1.5rem;
+}
+
+.checkout-pay-line > * {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+/* The icons a size with the text's line, so the two read as one. */
+.checkout-pay-line svg {
+  flex: none;
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  margin-block-start: 0.08em;
+}
+
+.checkout-lock-hint {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.checkout-lock-hint:hover {
+  text-decoration-color: currentColor;
+}
+
+.checkout-secure {
+  color: var(--muted);
+}
+
+.checkout-pay-line.is-open .checkout-lock-hint,
+.checkout-pay-line:not(.is-open) .checkout-secure {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.checkout-frame-wrap {
+  cursor: pointer;
+}
+
+.checkout-frame-wrap:has(.checkout-frame:not(.is-locked)) {
+  cursor: auto;
+}
+
+/* The tick box, called by the hint above the payment form: its border glows and settles back. */
+.checkout-consent.is-called {
+  animation: consent-call 1.4s ease;
+}
+
+@keyframes consent-call {
+  30% {
+    border-color: var(--text);
+    box-shadow: 0 0 0 4px rgb(var(--shadow-rgb) / 10%);
+  }
+}
+
+/* While Whop's form loads: our skeleton in its place (the two share one grid cell), then a cross-fade to the form.
+   Every piece sits where Whop draws it (measured in its frame: 20px in from the sides, fields 44px tall, 8px corners,
+   the payment-method box with 12px corners), pulled up as the frame is, so nothing moves when the form takes over. */
+.checkout-frame-wrap {
+  display: grid;
+}
+
+.checkout-frame-wrap > * {
+  grid-area: 1 / 1;
+}
+
+.checkout-skel {
+  position: relative;
+  block-size: 769px;
+  margin-block-start: -2.3rem;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.checkout-skel i {
+  position: absolute;
+  display: block;
+}
+
+.checkout-frame-wrap:not(.is-ready) .checkout-frame {
+  opacity: 0;
+}
+
+.checkout-frame-wrap.is-ready .checkout-skel {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* A line of text: a soft bar with a light sweeping over it. */
+.sk-t,
+.sum-skel .sk-t {
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x, 20px);
+  inline-size: var(--w);
+  block-size: 11px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--bg-soft) 30%, var(--bg) 50%, var(--bg-soft) 70%) 0 0 / 300% 100%;
+  animation: sk-shine 1.6s ease-in-out infinite;
+}
+
+.sk-t.sk-small {
+  block-size: 9px;
+}
+
+.sk-t.sk-mid {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+.sk-in,
+.sk-group {
+  inset-block-start: var(--y);
+  inset-inline: 20px;
+  block-size: 44px;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 8px;
+}
+
+.sk-box {
+  inset-block-start: 206px;
+  inset-inline: 20px;
+  block-size: 377px;
+  border: 1px solid rgb(0 0 0 / 15%);
+  border-radius: 12px;
+}
+
+.sk-box .sk-t {
+  --x: 16px;
+}
+
+.sk-box .sk-group {
+  inset-inline: 16px;
+}
+
+/* The card number above, expiry and CVC side by side below. */
+.sk-g2 {
+  block-size: 88px;
+  background:
+    linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%)) 0 43px / 100% 1px no-repeat,
+    linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%)) 50% 43px / 1px 100% no-repeat;
+}
+
+/* Name, country and address, one under another. */
+.sk-g3 {
+  block-size: 134px;
+  background:
+    linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%)) 0 44px / 100% 1px no-repeat,
+    linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%)) 0 88px / 100% 1px no-repeat;
+}
+
+.sk-dot {
+  inset-block-start: 17px;
+  inset-inline-start: 16px;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1px solid rgb(0 0 0 / 25%);
+  border-radius: 50%;
+}
+
+.sk-ico {
+  inset-block-start: 17px;
+  inset-inline-start: 50px;
+  inline-size: 30px;
+  block-size: 18px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+}
+
+.sk-pay {
+  inset-block-start: 599px;
+  inset-inline: 20px;
+  block-size: 55px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+@keyframes sk-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-skel i,
+  .sum-skel i {
+    animation: none;
+  }
+}
+
+
+/* The summary's skeleton: laid over the summary (which keeps its place, unseen) until it is ready, then the two
+   cross-fade. Positions measured from the summary; the reading rows (--n of them, 82px apart, made by checkout.js)
+   push the rest down, and --c is the confirmation box's real height. Every piece is its own rounded shape. */
+.sum-skel {
+  --push: calc((var(--n, 1) - 1) * 82px);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.checkout-sum-inner > :not(.sum-skel) {
+  transition: opacity 0.4s ease;
+}
+
+.checkout-sum-inner.is-loading > :not(.sum-skel) {
+  opacity: 0;
+}
+
+.checkout-sum-inner:not(.is-loading) .sum-skel {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Room for the whole skeleton while the summary is still empty (the column scrolls, it would cut it off). */
+.checkout-sum-inner.is-loading {
+  min-block-size: calc(475px + (var(--n, 1) - 1) * 82px + var(--c, 80px) - 80px);
+}
+
+.sum-skel i {
+  position: absolute;
+  display: block;
+}
+
+.sum-skel > :not(.sk-items) {
+  translate: 0 var(--push);
+}
+
+.sum-skel .sk-t {
+  inset-inline-start: 0;
+  block-size: var(--h, 12px);
+}
+
+.sum-skel .sk-end {
+  inset-inline: auto 0;
+}
+
+/* Each reading: its picture, then its name and SKU, the two prices at the end. */
+.sum-skel .sk-items {
+  inset: 0 0 auto;
+  display: grid;
+  gap: 18px;
+}
+
+.sum-skel .sk-items > i {
+  position: relative;
+  block-size: 64px;
+}
+
+.sum-skel .sk-pic {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 8px;
+  background: var(--bg-soft); /* solid, so its rounded corners show as the picture's do */
+}
+
+/* The discount field and its button. */
+.sum-skel .sk-in {
+  inset-block-start: var(--y);
+  inset-inline: 0 91px;
+  block-size: 49px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.sum-skel .sk-btn {
+  inset-block-start: var(--y);
+  inset-inline-end: 0;
+  inline-size: 83px;
+  block-size: 49px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.sum-skel .sk-rule {
+  inset-block-start: var(--y);
+  inset-inline: 0;
+  block-size: 1px;
+  background: var(--line);
+}
+
+/* The confirmation box: its tick box and three lines of text, each its own rounded bar. */
+.sum-skel .sk-consent {
+  inset-block-start: 318px;
+  inset-inline: 0;
+  block-size: var(--c, 80px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.sum-skel .sk-consent .sk-t {
+  inset-inline-start: 38px;
+}
+
+.sum-skel .sk-consent .sk-tick {
+  inset-block-start: 14px;
+  inset-inline-start: 13px;
+  inline-size: 16px;
+  block-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.sum-skel .sk-after {
+  translate: 0 calc(var(--push) + var(--c, 80px) - 80px);
 }

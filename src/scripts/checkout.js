@@ -3,7 +3,7 @@
 // with the payment as metadata, line by line, so Mien finds them on the order. An empty cart shows the way back to the
 // readings. A change to the cart (in its panel, here or in another tab) draws the page again.
 import { el } from "./site/dom.js";
-import { money } from "./site/currency.js";
+import { currencyCode, money } from "./site/currency.js";
 import { data, ready } from "./site/saved.js";
 import { cartGet } from "./site/cart.js";
 
@@ -27,6 +27,7 @@ const HIDE = {
 
 const root = document.getElementById("checkout");
 const errorBox = document.getElementById("checkout-error");
+const frameWrap = document.getElementById("checkout-frame-wrap");
 const { promos, products } = JSON.parse(document.getElementById("checkout-promos").textContent);
 const fieldNames = JSON.parse(document.getElementById("checkout-answers").dataset.fields);
 const promoForm = document.getElementById("checkout-promo-form");
@@ -82,6 +83,7 @@ const showError = (err) => {
   if (err) console.error("Whop checkout:", err);
   if (err && import.meta.env.DEV) errorBox.dataset.reason = err.message ?? String(err);
   errorBox.hidden = false;
+  frameWrap.classList.add("is-ready");
 };
 
 /** Opens Whop's form for the cart, or opens it again with a promo code (Whop fixes the code when the form is made). */
@@ -91,6 +93,7 @@ async function openPayment() {
   } catch {}
   handle = null;
   errorBox.hidden = true;
+  frameWrap.classList.remove("is-ready");
   document.getElementById("whop-checkout").replaceChildren();
   try {
     await loadWhop();
@@ -114,7 +117,23 @@ async function openPayment() {
         location.assign(to.href);
       },
     });
-    handle.create("checkout").mount("#whop-checkout");
+    // Our skeleton stands in for Whop's own loading face until the whole form is in: Whop says it is ready, then its
+    // card fields, address search and payment buttons load inside it (they tell us nothing, but Whop's frame keeps
+    // talking to the page and resizing while they do). So: once ready, wait for 1.2 s without a word or a resize
+    // from Whop. At worst the form shows after 12 s.
+    const shown = handle;
+    const reveal = () => { if (handle === shown) frameWrap.classList.add("is-ready"); };
+    setTimeout(reveal, 12000);
+    const settle = () => {
+      let timer = setTimeout(done, 1200);
+      const again = () => { clearTimeout(timer); timer = setTimeout(done, 1200); };
+      const onMessage = (e) => { if (/\.whop\.com$/.test(new URL(e.origin || "null", location.href).hostname)) again(); };
+      const watch = new ResizeObserver(again);
+      function done() { watch.disconnect(); removeEventListener("message", onMessage); reveal(); }
+      watch.observe(document.getElementById("whop-checkout"));
+      addEventListener("message", onMessage);
+    };
+    handle.create("checkout", { onReady: settle }).mount("#whop-checkout");
   } catch (err) {
     showError(err);
   }
@@ -171,6 +190,28 @@ function removePromo(reopen = true) {
   if (reopen) openPayment();
 }
 
+// The summary stays a skeleton (one row per reading in the cart) until it is drawn and its pictures are decoded,
+// then appears whole.
+const sumInner = document.getElementById("checkout-sum-inner");
+{
+  const n = Math.max(1, cartGet().length);
+  const skel = sumInner.querySelector(".sum-skel");
+  sumInner.style.setProperty("--n", String(n));
+  sumInner.style.setProperty("--c", `${sumInner.querySelector(".checkout-consent").offsetHeight}px`);
+  const bar = (style) => el("i", { class: "sk-t", style });
+  skel.querySelector(".sk-items").replaceChildren(...Array.from({ length: n }, () => el("i", {},
+    el("i", { class: "sk-pic" }),
+    bar("--y:6px;--w:45%;--h:16px;inset-inline-start:80px"),
+    bar("--y:36px;--w:28%;--h:11px;inset-inline-start:80px"),
+    el("i", { class: "sk-t sk-end", style: "--y:6px;--w:42px;--h:12px" }),
+    el("i", { class: "sk-t sk-end", style: "--y:31px;--w:40px;--h:13px" }))));
+}
+function showSummary() {
+  if (!sumInner.classList.contains("is-loading")) return;
+  const pics = [...sumInner.querySelectorAll(".checkout-items img")].map((img) => img.decode().catch(() => {}));
+  Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, 4000))]).then(() => sumInner.classList.remove("is-loading"));
+}
+
 function draw() {
   lines = cartGet().filter((l) => data[l.id]?.plan);
   const empty = lines.length === 0;
@@ -188,6 +229,7 @@ function draw() {
   drawItems();
   drawAnswers();
   drawTotals();
+  showSummary();
   openPayment();
 }
 
@@ -234,3 +276,58 @@ addEventListener("storage", (e) => {
 });
 
 ready.then(draw, draw);
+
+// The exchange rate window (the underlined words under the totals): each reading's price in the chosen currency and in
+// dollars, the total, the site's rate and its date, then why Whop's form can show a slightly different amount. Drawn
+// when it opens, so it follows the cart, the code and the currency of that moment. In dollars only one price column.
+const fxDialog = document.querySelector(".fx-dialog");
+const usdFmt = new Intl.NumberFormat(document.documentElement.lang, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" });
+function drawFx() {
+  const local = currencyCode() !== "USD";
+  const row = (name, amount, tag = "td") => el("tr", {},
+    el(tag === "th" ? "th" : "td", tag === "th" ? { scope: "row" } : { lang: "en", dir: "auto" }, name),
+    local ? el("td", { class: "fx-local" }, money(amount)) : null,
+    el("td", {}, usdFmt.format(amount)));
+  fxDialog.querySelectorAll(".fx-local").forEach((n) => { n.hidden = !local; });
+  fxDialog.querySelector("tbody").replaceChildren(...lines.map((l) =>
+    row(l.qty > 1 ? `${data[l.id].t} × ${l.qty}` : data[l.id].t, lineSum(l))));
+  const discount = promo ? discountOf(promo.entry) : 0;
+  fxDialog.querySelector("tfoot").replaceChildren(row(fxDialog.dataset.total, Math.max(0, round(subtotal() - discount)), "th"));
+  const date = new Intl.DateTimeFormat(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" })
+    .format(new Date(`${fxDialog.dataset.fxDate}T12:00:00Z`));
+  const rate = fxDialog.querySelector(".fx-rate");
+  rate.hidden = !local;
+  rate.textContent = fxDialog.dataset.rateLabel.replace("{rate}", `1 USD = ${money(1)}`).replace("{date}", date);
+}
+document.querySelector(".checkout-fx-open")?.addEventListener("click", () => { drawFx(); fxDialog.showModal(); });
+fxDialog.querySelector(".fx-dialog-x").addEventListener("click", () => fxDialog.close());
+fxDialog.addEventListener("click", (e) => { if (e.target === fxDialog) fxDialog.close(); });
+
+// The digital-reading confirmation under the totals: the payment form stays dimmed and unusable until it is ticked.
+const consent = document.getElementById("checkout-consent");
+const frame = document.getElementById("whop-checkout");
+const payLine = document.getElementById("checkout-pay-line");
+const hint = document.getElementById("checkout-lock-hint");
+const lock = () => {
+  payLine.classList.toggle("is-open", consent.checked);
+  hint.inert = consent.checked;
+  payLine.querySelector(".checkout-secure").setAttribute("aria-hidden", String(!consent.checked));
+  frame.classList.toggle("is-locked", !consent.checked);
+  frame.inert = !consent.checked;
+  frame.setAttribute("aria-disabled", String(!consent.checked));
+};
+consent.addEventListener("change", lock);
+// The hint, or a click on the dimmed form, shows the tick box and puts the focus on it.
+// The page scrolls only when the box is out of sight; either way the box glows softly for a moment.
+const toConsent = () => {
+  const box = consent.closest("label");
+  const r = box.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  consent.focus({ preventScroll: true });
+  box.classList.remove("is-called");
+  void box.offsetWidth;
+  box.classList.add("is-called");
+};
+hint.addEventListener("click", toConsent);
+document.getElementById("checkout-frame-wrap").addEventListener("click", () => { if (!consent.checked) toConsent(); });
+lock();

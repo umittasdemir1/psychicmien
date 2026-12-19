@@ -161,16 +161,19 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
                sideways, with chevrons under it when they do not all fit. -->
           {shown.length > 0 && (
             <div class="product-reviews" id="product-reviews" role="region" aria-label={t("product.reviews")}>
-              {lang !== "en" && <p class="muted reviews-original">{t("reviews.original")}</p>}
-              <ReviewList reviews={shown} lang={lang} plain id="product-review-row" />
-              <div class="feat-nav product-reviews-nav" hidden>
-                <button class="feat-arrow" type="button" data-dir="-1" aria-controls="product-review-row" aria-label={t("search.prev")} aria-disabled="true">
-                  <ChevronLeft size={20} stroke-width={1.75} aria-hidden="true" />
-                </button>
-                <button class="feat-arrow" type="button" data-dir="1" aria-controls="product-review-row" aria-label={t("search.next")}>
-                  <ChevronRight size={20} stroke-width={1.75} aria-hidden="true" />
-                </button>
+              <!-- One line over the cards: the note on the original language at the start, the chevrons at the end. -->
+              <div class="product-reviews-head">
+                {lang !== "en" && <p class="muted reviews-original">{t("reviews.original")}</p>}
+                <div class="product-reviews-nav off">
+                  <button class="rv-arrow" type="button" data-dir="-1" aria-controls="product-review-row" aria-label={t("search.prev")} aria-disabled="true">
+                    <ChevronLeft size={20} stroke-width={1.75} aria-hidden="true" />
+                  </button>
+                  <button class="rv-arrow" type="button" data-dir="1" aria-controls="product-review-row" aria-label={t("search.next")}>
+                    <ChevronRight size={20} stroke-width={1.75} aria-hidden="true" />
+                  </button>
+                </div>
               </div>
+              <ReviewList reviews={shown} lang={lang} plain id="product-review-row" />
             </div>
           )}
         </div>
@@ -185,6 +188,8 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
               {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
               {SALE.percent > 0 && <span class="product-off">{t("product.percentOff", { percent: off.replace(/^[-−+]/, "") })}</span>}
             </p>
+            {/* Only for readings paid on the site: their Whop plan is tax-inclusive. Etsy adds US sales tax on top. */}
+            {onSite && <p class="product-tax">{t("product.taxNote")}</p>}
           </div>
           <p class="product-rating">
             {rating != null && <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={15} />}

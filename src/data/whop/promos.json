@@ -8,15 +8,6 @@
       "product": null,
       "expires": "2026-12-20T20:59:59.000Z",
       "newOnly": false
-    },
-    {
-      "hash": "f508cfba8a856a0077ec278d170e982bc6eb5be3599fd241187f5e5012d44c62",
-      "type": "percent",
-      "amount": 50,
-      "currency": "usd",
-      "product": null,
-      "expires": "2026-12-21T20:59:59.000Z",
-      "newOnly": false
     }
   ]
 }

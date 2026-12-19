@@ -32,25 +32,33 @@
   mark();
 })();
 
-// On a reading's page the reviews are a row under the photo: chevrons under it, shown only when the cards do not all
-// fit, move it by a view; each greys out at its end.
+// On a reading's page the reviews are a row under the photo: chevrons over its end, shown only when the cards do not
+// all fit, move it by a view; each greys out at its end.
 (() => {
   const row = document.getElementById("product-review-row");
   const nav = document.querySelector(".product-reviews-nav");
   if (!row || !nav) return;
-  const [prev, next] = nav.querySelectorAll(".feat-arrow");
+  const [prev, next] = nav.querySelectorAll(".rv-arrow");
   const rtl = getComputedStyle(row).direction === "rtl";
+  // Also fades the row's edge on the side where more cards wait.
   const update = () => {
     const x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth - 2;
-    nav.hidden = max <= 0;
+    nav.classList.toggle("off", max <= 0);
     prev.setAttribute("aria-disabled", String(x <= 2));
     next.setAttribute("aria-disabled", String(x >= max));
+    row.classList.toggle("more-before", x > 2);
+    row.classList.toggle("more-after", x < max);
   };
   [prev, next].forEach((b) => b.addEventListener("click", () => {
     if (b.getAttribute("aria-disabled") === "true") return;
     row.scrollBy({ left: Number(b.dataset.dir) * (rtl ? -1 : 1) * row.clientWidth, behavior: "smooth" });
   }));
   row.addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
+  // Measured again whenever the row or a card changes size (styles or fonts arriving late, a turned phone), so the
+  // chevrons never stay hidden while a card is cut off.
+  const watch = new ResizeObserver(update);
+  watch.observe(row);
+  [...row.children].forEach((li) => watch.observe(li));
+  document.fonts?.ready.then(update);
   update();
 })();

@@ -1,14 +1,14 @@
 // The legal pages: their texts are Markdown in src/content/legal/{lang}/{page}.md (English is the source; a language
 // without its own file shows the English text, marked as such and kept out of search). In the texts, {site}, {domain},
 // {hello} and {legal} stand for the brand and its addresses (src/config/site.ts), and {privacy}, {terms},
-// {disclaimer} and {refunds} for the other legal pages in the same language, so a rename touches only the config.
+// {disclaimer}, {refunds} and {delivery} for the other legal pages in the same language, so a rename touches only the config.
 import type { MarkdownInstance } from "astro";
 import { DEFAULT_LOCALE, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import type { UiKey } from "../i18n/ui";
 import { SITE } from "../config/site";
 
-export const LEGAL_PAGES = ["privacy", "terms", "disclaimer", "refunds"] as const;
+export const LEGAL_PAGES = ["privacy", "terms", "disclaimer", "refunds", "delivery"] as const;
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
 export const legalLabel = (page: LegalPage) => `legal.${page}` as UiKey;

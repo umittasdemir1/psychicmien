@@ -6,6 +6,8 @@
  * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
  * match. Readings that left the Etsy shop have their plan archived. Every plan allows more than one unit per order
  * (allow_multiple_quantity), for the quantity on the reading's page; plans made before that are switched on once.
+ * Every price is tax-inclusive (override_tax_type "inclusive"; the user's choice, 2026-12-19): where Whop collects tax,
+ * it comes out of the price the site shows, never on top of it; plans made before that are switched once.
  *
  * Writes src/data/whop/plans.json (Etsy listing id → product, plan, price, title) for the site's build, and
  * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
@@ -45,6 +47,8 @@ interface PlanEntry {
   title: string;
   /** The plan allows a quantity above 1 (allow_multiple_quantity). */
   multi?: boolean;
+  /** The price includes tax (override_tax_type "inclusive"). */
+  taxIncluded?: boolean;
 }
 interface PlansFile {
   account: string;
@@ -132,12 +136,13 @@ for (const l of listings) {
         visibility: "hidden",
         release_method: "buy_now",
         allow_multiple_quantity: true,
+        override_tax_type: "inclusive",
         payment_method_configuration: PAYMENT_METHODS,
         metadata: { etsy_listing_id: id },
       },
       `wizyclub-plan-${id}`,
     );
-    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true };
+    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true };
     continue;
   }
 
@@ -162,6 +167,12 @@ for (const l of listings) {
     console.log(`quantity ${id}  more than one per order  ${title}`);
     if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { allow_multiple_quantity: true });
     plans[id]!.multi = true;
+  }
+  if (!have.taxIncluded) {
+    changes++;
+    console.log(`tax      ${id}  price includes tax  ${title}`);
+    if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { override_tax_type: "inclusive" });
+    plans[id]!.taxIncluded = true;
   }
 }
 

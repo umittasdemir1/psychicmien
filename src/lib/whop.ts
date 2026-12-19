@@ -16,6 +16,8 @@ interface PlanEntry {
   title: string;
   /** The plan allows a quantity above 1 (allow_multiple_quantity). */
   multi?: boolean;
+  /** The price includes tax (override_tax_type "inclusive"). */
+  taxIncluded?: boolean;
 }
 
 const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;

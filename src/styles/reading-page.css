@@ -50,6 +50,8 @@ main > .product-related {
   object-fit: cover;
 }
 
+/* The thumbnails: the one on screen in a glass frame (the site's glass: light fill, bright edge, soft shadow) and a
+   little larger; the others a little smaller and faded. Room around the list keeps the frame's shadow whole. */
 .product-thumbs {
   grid-column: 1;
   grid-row: 1;
@@ -57,6 +59,8 @@ main > .product-related {
   flex-direction: column;
   gap: 0.6rem;
   max-block-size: min(70vh, 36rem);
+  margin: -0.5rem;
+  padding: 0.5rem;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -67,27 +71,34 @@ main > .product-related {
   block-size: 4.25rem;
   padding: 0;
   overflow: hidden;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   background: var(--bg-soft);
   opacity: 0.55;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.3s ease, padding 0.3s ease, background-color 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.product-thumb:hover,
+.product-thumb:hover {
+  opacity: 0.85;
+}
+
 .product-thumb[aria-pressed="true"] {
+  padding: 4px;
+  border-color: var(--glass-edge);
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: var(--glass-even), 0 6px 16px -6px rgb(16 28 43 / 28%);
   opacity: 1;
-}
-
-.product-thumb[aria-pressed="true"] {
-  border-color: var(--text);
+  transform: none;
 }
 
 .product-thumb img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  border-radius: 8px;
 }
 
 /* The arrows on the big picture's sides and the heart and bookmark in its corner: round white buttons. */
@@ -160,6 +171,13 @@ main > .product-related {
 .product-price-block {
   display: grid;
   gap: 0.2rem;
+}
+
+/* Under the price: local taxes are in it (every Whop plan is tax-inclusive, scripts/sync-whop.ts). */
+.product-tax {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .product-price {
@@ -462,6 +480,10 @@ main > .product-related {
     overflow-y: hidden;
   }
 
+  .product-thumbs {
+    margin-block-start: -0.5rem;
+  }
+
   .product-thumb {
     inline-size: 3.75rem;
     block-size: 3.75rem;
@@ -469,8 +491,8 @@ main > .product-related {
 }
 
 /* ---------- The reading's reviews, under its photo ----------
-   As wide as the photo and its thumbnails, no heading: small square cards in a row that scrolls sideways, four in
-   view (two and a half on phones); when they do not all fit, the chevrons under it move the row by a view, each greyed
+   As wide as the photo and its thumbnails, no heading: small square cards in a row that scrolls sideways, three and a half in
+   view (two and a bit on phones); when they do not all fit, the chevrons over its end move the row by a view, each greyed
    out at its end. Outside English, a small note at its top end says the reviews are in their own language. */
 /* The note sits as far from the photo as from the cards under it (10px each): the gallery's 1rem gap, less 6px. */
 .product-reviews {
@@ -479,10 +501,25 @@ main > .product-related {
   margin-block-start: -6px;
 }
 
+.product-reviews-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 10px;
+  /* the note starts where the photo starts (past the thumbnails' column and its gap) */
+  padding-inline-start: calc(4.25rem + 1rem);
+}
+
+@media (max-width: 760px) {
+  .product-reviews-head {
+    padding-inline-start: 0;
+  }
+}
+
 .product-reviews .reviews-original {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 0.8rem;
-  text-align: end;
+  text-align: start;
 }
 
 .product-reviews .reviews {
@@ -499,19 +536,52 @@ main > .product-related {
   scrollbar-width: none;
 }
 
+/* The edge where more cards wait fades out softly (no hard white cut); the fade comes and goes smoothly. */
+@property --fade-before {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-after {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.product-reviews .reviews {
+  --fade-dir: to right;
+  mask-image: linear-gradient(var(--fade-dir), transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent);
+  transition: --fade-before 0.3s ease, --fade-after 0.3s ease;
+}
+
+[dir="rtl"] .product-reviews .reviews {
+  --fade-dir: to left;
+}
+
+.product-reviews .reviews.more-before {
+  --fade-before: 3rem;
+}
+
+.product-reviews .reviews.more-after {
+  --fade-after: 3rem;
+}
+
 .product-reviews .reviews::-webkit-scrollbar {
   display: none;
 }
 
 .product-reviews .reviews > li {
-  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+  flex: 0 0 calc((100% - 2.5 * var(--gap)) / 3.5); /* three and a half in view */
   aspect-ratio: 1;
   scroll-snap-align: start;
 }
 
 .product-reviews .review {
   gap: 0.4rem;
-  padding: 0.7rem;
+  /* the same room on all four sides: the stars' top, the date's bottom and both sides sit 0.8rem from the edge; the
+     date always at the bottom start (the quote takes the room between) */
+  padding: 0.8rem;
   border: 1px solid var(--line); /* a very thin grey edge (dark in the dark theme) */
   border-radius: 0.6rem;
   background: var(--surface);
@@ -520,13 +590,19 @@ main > .product-related {
   color: var(--text);
 }
 
+.product-reviews .review .stars {
+  display: flex;
+}
+
 .product-reviews .review .stars svg {
   inline-size: 0.75rem;
   block-size: 0.75rem;
 }
 
 .product-reviews .review blockquote {
-  font-size: 0.78rem;
+  flex: 1;
+  min-block-size: 0;
+  font-size: 0.8rem;
   line-height: 1.45;
 }
 
@@ -537,17 +613,46 @@ main > .product-related {
 
 .product-reviews .review figcaption {
   font-size: 0.7rem;
+  line-height: 1;
   color: var(--muted);
 }
 
-/* (also on phones, where the home page's row hides its chevrons) */
-.product-reviews .product-reviews-nav {
+/* The chevrons: plain icons (no circle), at the end of the line over the cards; greyed out at the row's end; they fade
+   in only when the cards do not all fit (they keep their place, so nothing moves). */
+.product-reviews-nav {
   display: flex;
-  margin-block-start: 1rem;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+  transition: opacity 0.3s, visibility 0.3s;
 }
 
-.product-reviews .product-reviews-nav[hidden] {
-  display: none;
+.product-reviews-nav.off {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.rv-arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.rv-arrow[aria-disabled="true"] {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .rv-arrow:not([aria-disabled="true"]):hover {
+    opacity: 0.6;
+  }
 }
 
 @media (max-width: 640px) {
@@ -558,6 +663,6 @@ main > .product-related {
   }
 
   .product-reviews .reviews > li {
-    flex-basis: 36%;
+    flex-basis: 42%;
   }
 }

@@ -27,7 +27,8 @@ const toggleSaved = (k, id) => ready.then(() => {
   listSet(k, items);
 });
 
-const dialog = document.querySelector(".saved-dialog:not(.review-dialog)");
+// The saved list's own window (other windows borrow its look, .saved-dialog, so it is found by its title).
+const dialog = document.querySelector('dialog[aria-labelledby="saved-title"]');
 const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");
 let kind = "fav";
 
