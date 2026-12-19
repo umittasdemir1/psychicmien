@@ -89,7 +89,7 @@ const productLd = {
   name,
   description: firstSentence,
   sku: String(listing.id),
-  brand: { "@type": "Brand", name: SITE.etsyShopName },
+  brand: { "@type": "Brand", name: SITE.name },
   image: listing.images.slice(0, 5).map((i) => etsySized(i.full, "1140xN")),
   offers: {
     "@type": "Offer",
