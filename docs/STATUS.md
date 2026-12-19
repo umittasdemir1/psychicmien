@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-18. Full research report (competitors, revenue, design direction):
+Last updated: 2026-12-19. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## Decisions
@@ -65,7 +65,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
    4. Done 2026-12-18: Meet Mien on the home page carries Mien's own text (`src/content/about/{lang}.md`; tr.md is
       the original, in "sen"; the others are translations), with a signature. No separate About page (user's choice).
    5. Done 2026-12-18 in English: Privacy, Terms, Disclaimer (with the affiliate disclosure) and Refunds, at
-      `/[lang]/{privacy,terms,disclaimer,refunds}/` (texts in `src/content/legal/{lang}/`, `src/lib/legal.ts`), styled after
+      `/[lang]/{privacy,terms,disclaimer,refunds}/` (Delivery added 2026-12-19, `/[lang]/delivery/`, 5 languages: working
+      hours 12:00–22:00 Türkiye time, within 1 hour, else next working day; replaces the long line on the checkout) (texts in `src/content/legal/{lang}/`, `src/lib/legal.ts`), styled after
       solimbic.com's legal pages; "for entertainment" note and a Legal column in the footer. Rules agreed with the user:
       no Whop or Etsy names in the texts (providers by kind), brand only (no personal name), hello@ and legal@wizyclub.com
       (`SITE.email`; Cloudflare Email Routing set up 2026-12-18 with the separate token `wizyclub-email-routing`
@@ -91,6 +92,24 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
       cart (`docs/WHOP-NEXT-PLAN.md` 0b): Whop charges the cart total (its own summary is hidden), the answers are
       readable on the order, and how a promo code limited to one product applies to a cart with other readings.
    8b. Next (plan 2026-12-19, `docs/WHOP-NEXT-PLAN.md`): Apple Pay / Google Pay, PayPal, discount codes, subscription.
+   8c. Done 2026-12-19, checkout trust and polish:
+      - Prices are tax-inclusive: every Whop plan `override_tax_type: "inclusive"` (kept by sync-whop). "Taxes included"
+        under the price on readings paid on the site (not Etsy ones: Etsy may add US sales tax) and under the total.
+      - Exchange rate: Whop shows the buyer's currency by IP at its own rate (~2 % over ours, no rate API). Not synced
+        (user's choice); a "currency conversion" link under the totals opens a window with each price here and in
+        dollars, our rate and date, and why Whop's amount can differ.
+      - A digital service confirmation box (terms, refund and delivery policies linked in its sentence, new tab) must be
+        ticked before paying: until then Whop's form is dimmed and inert, and the line above it says why (a click
+        shows the box, the page scrolls only if it is out of sight); once ticked the same line says card details go to
+        the payment provider.
+      - Skeletons: Whop's form shows our skeleton in its measured layout (card only) until Whop is ready and has gone
+        quiet for 1.2 s (its card fields load later and send nothing); the summary shows a skeleton until the readings
+        and pictures are in. Each side appears whole.
+      - Reading page: reviews under the photo (as wide as photo + thumbnails), a scrolling row of square cards with
+        faded edges and chevrons beside the "shown in original language" note; glass frame on the active thumbnail;
+        breadcrumbs 5px under the header.
+      - Free tarot on the home page: the deck appears once a reading type is chosen, sizes itself once, no page jumps
+        (scroll anchoring off on html and body); SEO descriptions without the reader's or shop's name.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.

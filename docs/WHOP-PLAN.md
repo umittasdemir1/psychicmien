@@ -75,6 +75,13 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
       (`npm run sync:whop`, `--dry`, `--only=<id>`): her okumaya gizli ürün + gizli tek seferlik plan, eşleme
       `src/data/whop/plans.json`. Etsy senkronu işinde çalışır; `src/config/site.ts` değişince de hemen çalışır.
       26 okuma oluşturuldu. Fiyat tutmazsa düğmenin kapanması 3. aşamada (düğme yapılınca).
+      2026-12-19: fiyatlar vergi dahil (kullanıcının kararı): her planda `override_tax_type: "inclusive"` (`tax_type`
+      salt okunur, onu yazmak sessizce yok sayılır); sync-whop yeni planları böyle açar, eskilerini bir kez düzeltir
+      (`taxIncluded` bayrağı). Whop vergi alırsa fiyatın içinden ayırır, müşteri sitedeki fiyatı öder.
+      Kur: Whop'ta yerel para birimi (adaptive pricing) açık; Whop'un kur API'si yok, kuru yalnızca ödemelerden
+      görülür (`presentment_total / usd_total`, 2026-12-19'da TRY'de site kurundan ~%2 yüksek, çevirme ücretiyle).
+      Karar: senkron değil, ödeme sayfasında açıklama ("döviz dönüşümü" penceresi: fiyatlar burada ve dolarda, bizim
+      kurumuz, neden farklı olabileceği).
 - [x] 2.4 **[Ben]** Canlıda aynı ürünler, onaydan sonra. (2.3 ile birlikte doğrudan canlıda yapıldı.)
 
 ## Aşama 3: Site (Astro)
@@ -124,7 +131,8 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 - [ ] 5.2 **[Ben]** Canlıda gizli deneme: ayar kapalıyken ödeme sayfası sadece doğrudan adresle açılır.
       **[Sen]** Küçük bir gerçek ödeme + iade.
 - [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay).
-- [ ] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (STATUS.md yapılacaklar 6.5).
+- [x] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (STATUS.md yapılacaklar 6.5).
+      2026-12-19: Teslimat politikası da eklendi (`/[lang]/delivery/`, 5 dil); ödeme sayfasında üçü onay cümlesinde.
 - [x] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, STATUS.md güncellemesi.
 - [ ] 5.6 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop ücretlerinin gerçek oranı.
 
