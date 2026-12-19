@@ -34,6 +34,9 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   so it is built once and cached. Keep `is:inline` only for what must run before the page paints (theme, section
   heights). Data the browser needs on every page goes in a hashed static file (`src/lib/saved-data.ts` →
   `/data/saved-{lang}.json?v=…`), not inline in each page.
+- **Cart and checkout:** readings sold on the site (`cartPlan()` in `src/lib/whop.ts`) go in the cart
+  (`src/scripts/site/cart.js`, localStorage, at most 4 lines: Whop takes 40 metadata pairs) and are paid together on
+  `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). The rest go to Etsy.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale:** one setting, `SALE.percent` in `src/config/site.ts`. Every price shows the Etsy price struck through and the
   sale price beside it; the announcement text uses `{percent}`. 0 turns it off. Keep it equal to the Etsy shop's sale.

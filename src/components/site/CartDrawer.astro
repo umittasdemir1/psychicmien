@@ -1,0 +1,34 @@
+---
+// The cart: a panel that slides in from the end side (as shop carts), filled by src/scripts/site/cart.js. Each line is
+// a reading with its quantity and the answers it was added with; under the lines the subtotal and "Checkout".
+import X from "@lucide/astro/icons/x";
+import Minus from "@lucide/astro/icons/minus";
+import Plus from "@lucide/astro/icons/plus";
+import type { Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<dialog class="cart-drawer" aria-labelledby="cart-title" tabindex="-1"
+  data-for={t("cart.for")} data-remove={t("cart.remove")} data-down={t("form.qtyDown")} data-up={t("form.qtyUp")}>
+  <div class="cart-head">
+    <h2 id="cart-title">{t("cart.title")}</h2>
+    <button class="icon-btn cart-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
+  </div>
+  <p class="cart-note" role="status" data-full={t("cart.full")} hidden></p>
+  <ul class="cart-list"></ul>
+  <div class="cart-empty" hidden>
+    <p>{t("cart.empty")}</p>
+    <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("cart.browse")}</a>
+  </div>
+  <div class="cart-foot" hidden>
+    <div class="cart-sub"><span>{t("checkout.subtotal")}</span><span data-cart-sub></span></div>
+    <a class="btn btn-primary btn-lg cart-go" href={localeUrl(lang, "checkout")}>{t("cart.checkout")}</a>
+  </div>
+  <!-- Icons the script copies into each line. -->
+  <template id="cart-icons"><Minus size={16} stroke-width={1.5} aria-hidden="true" /><Plus size={16} stroke-width={1.5} aria-hidden="true" /><X size={16} stroke-width={1.5} aria-hidden="true" /></template>
+</dialog>

@@ -2,6 +2,7 @@
 // A reading type's own page (/{lang}/readings/{type}/: love, soulmate, career, tarot, blind, psychic, yesno, timing, dream, akashic, coffee): the breadcrumb
 // "All categories / <type>", the type's title and short text, then its readings. The header's Readings list and the
 // menu's reading types open these. Reading ids are numbers, so these paths never meet [id].astro's.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import Banner from "../../../components/Banner.astro";
@@ -44,7 +45,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
     <section class="type-hero">
       <div class="container">
         <Banner name={type} sizes="(max-width: 640px) 90vw, 42rem" />
-        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang, "readings")}>{t("nav.allTypes")}</a><span aria-hidden="true">/</span><span>{title}</span></nav>
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang, "readings")}>{t("nav.allTypes")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{title}</span></nav>
         <h1>{title}</h1>
         <p class="lead">{text}</p>
         {own.length > 1 && (

@@ -7,11 +7,12 @@ import { readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { SALE } from "../config/site";
 import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./etsy";
+import { cartPlan, maxQuantity } from "./whop";
 
 const cache = new Map<Locale, string>();
 
-/** The file's text: each reading's name, picture, link, price, detail line and type (in the language), the words
- * search matches, and the ids of the ten most popular, in order. */
+/** The file's text: each reading's name, picture, link, price, detail line and type (in the language), its Whop plan
+ * when it can be bought on the site, the words search matches, and the ids of the ten most popular, in order. */
 export function savedDataJson(lang: Locale): string {
   const hit = cache.get(lang);
   if (hit) return hit;
@@ -25,6 +26,8 @@ export function savedDataJson(lang: Locale): string {
       usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
       was: SALE.percent > 0 && l.price.currency === "USD" ? l.price.amount : null,
       d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
+      // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
+      ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l) } : {}),
       s: [l.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
     }];
   }));

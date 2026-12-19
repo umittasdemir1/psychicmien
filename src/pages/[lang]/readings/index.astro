@@ -1,4 +1,5 @@
 ---
+import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import Banner from "../../../components/Banner.astro";
@@ -28,7 +29,7 @@ const picks = [
   <section class="type-hero">
     <div class="container">
       <Banner name="all" sizes="(max-width: 640px) 90vw, 42rem" />
-      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("nav.allTypes")}</span></nav>
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{t("nav.allTypes")}</span></nav>
       <h1>{t("readings.heading")}</h1>
       <p class="lead">{t("readings.subtitle")}</p>
     </div>

@@ -345,6 +345,7 @@ section:has(> .spot) {
 .crumbs {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.4rem;
   font-size: 0.9rem;
   color: var(--muted);
@@ -352,6 +353,15 @@ section:has(> .spot) {
 
 .crumbs a {
   text-decoration: none;
+}
+
+/* The chevron between the steps points the reading way: to the left in Arabic. */
+.crumb-sep {
+  flex: none;
+}
+
+[dir="rtl"] .crumb-sep {
+  scale: -1 1;
 }
 
 .crumbs a:hover {

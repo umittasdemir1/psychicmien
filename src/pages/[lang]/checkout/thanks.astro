@@ -1,7 +1,8 @@
 ---
-// Where Whop's payment form sends the buyer back: /{lang}/checkout/thanks/?r={Etsy listing id}&payment=pay_…&status=…
-// Whop adds `status` (succeeded, failed or canceled). The page only reads it to pick its words: it proves nothing (anyone
-// can type the address), the order itself is on Whop. Never indexed, not in the sitemap.
+// Where Whop's payment form sends the buyer back: /{lang}/checkout/thanks/?payment=pay_…&status=…
+// Whop adds `status` (succeeded, failed or canceled). The page only reads it to pick its words, and empties the cart
+// once paid: it proves nothing (anyone can type the address), the order itself is on Whop. Never indexed, not in the
+// sitemap.
 import Base from "../../../layouts/Base.astro";
 import { LOCALES, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -16,7 +17,7 @@ const t = useT(lang);
 <Base lang={lang} title={t("thanks.title")} description={t("thanks.lead")} path="checkout/thanks" alternates={[]}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
   <section class="thanks">
-    <div class="container checkout-thanks" id="thanks" data-checkout={localeUrl(lang, "checkout")}>
+    <div class="container checkout-thanks" id="thanks">
       <div data-state="succeeded">
         <h1>{t("thanks.title")}</h1>
         <p class="checkout-lead">{t("thanks.lead")}</p>
@@ -26,7 +27,7 @@ const t = useT(lang);
       <div data-state="failed" hidden>
         <h1>{t("thanks.failedTitle")}</h1>
         <p class="checkout-lead">{t("thanks.failedLead")}</p>
-        <a class="btn btn-primary btn-lg" data-retry href={localeUrl(lang, "readings")}>{t("thanks.retry")}</a>
+        <a class="btn btn-primary btn-lg" href={localeUrl(lang, "checkout")}>{t("thanks.retry")}</a>
       </div>
       <div data-state="pending" hidden>
         <h1>{t("thanks.pendingTitle")}</h1>
@@ -37,14 +38,13 @@ const t = useT(lang);
   </section>
 
   <script>
-    // Pick the words for Whop's status; "failed" and "canceled" offer the same reading's checkout again.
+    // Pick the words for Whop's status; "failed" and "canceled" offer the checkout again (the cart is still there).
+    // Paid: the cart is emptied.
+    import { cartClear } from "../../../scripts/site/cart.js";
     const box = document.getElementById("thanks");
-    const q = new URLSearchParams(location.search);
-    const status = q.get("status");
+    const status = new URLSearchParams(location.search).get("status");
     const state = status === "succeeded" ? "succeeded" : status === "failed" || status === "canceled" ? "failed" : "pending";
     box?.querySelectorAll<HTMLElement>("[data-state]").forEach((el) => (el.hidden = el.dataset.state !== state));
-    const id = q.get("r");
-    const retry = box?.querySelector<HTMLAnchorElement>("[data-retry]");
-    if (retry && id && /^\d+$/.test(id)) retry.href = `${box!.dataset.checkout!.replace(/\/?$/, "/")}${id}/`;
+    if (state === "succeeded") cartClear();
   </script>
 </Base>

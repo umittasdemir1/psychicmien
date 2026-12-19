@@ -1,0 +1,97 @@
+---
+// The checkout page: Whop's embedded payment form (src/lib/whop.ts) beside the order summary. The order is the cart
+// (src/scripts/site/cart.js): its readings with their quantities and prices, the answers each was added with, the
+// discount code, subtotal and total, all drawn in the browser by src/scripts/checkout.js. The whole cart is one Whop
+// payment (one item per reading), with the answers as its metadata, so Mien finds them on the order. An empty cart
+// shows a way back to the readings. Never indexed, not in the sitemap; while PAYMENTS.enabled is false nothing
+// links here.
+import Base from "../../../layouts/Base.astro";
+import Plus from "@lucide/astro/icons/plus";
+import Minus from "@lucide/astro/icons/minus";
+import X from "@lucide/astro/icons/x";
+import { LOCALES, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { allPromos, productIds, whopLocale } from "../../../lib/whop";
+
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+// The answers shown in the summary, in the form's order (src/components/ReadingForm.astro).
+const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.country"), questions: t("form.questions"), second: t("form.second") };
+---
+
+<Base lang={lang} title={t("checkout.title")} description={t("checkout.lead")} path="checkout" alternates={[]} bare>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="checkout">
+    <div class="checkout-split">
+      <div class="checkout-pay-col">
+        <div class="checkout-pay-inner">
+          <h1 class="sr-only">{t("checkout.heading")}</h1>
+          <div
+            id="checkout"
+            data-lang={lang}
+            data-locale={whopLocale(lang)}
+            data-thanks={localeUrl(lang, "checkout/thanks")}
+            data-sku={t("checkout.sku")}
+          >
+            <div id="whop-checkout" class="checkout-frame" aria-live="polite"></div>
+            <p id="checkout-error" class="checkout-error" hidden>{t("checkout.error")}</p>
+          </div>
+          <div id="checkout-empty" class="checkout-unavailable" hidden>
+            <p class="checkout-lead">{t("cart.empty")}</p>
+            <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cart.browse")}</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="checkout-sum-col" aria-label={t("checkout.summary")}>
+        <div class="checkout-sum-inner">
+          <div id="checkout-items" class="checkout-items"></div>
+
+          <div class="checkout-promo">
+            <form id="checkout-promo-form" class="checkout-promo-form" novalidate>
+              <input name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={t("checkout.promoPlaceholder")} aria-label={t("checkout.promoPlaceholder")} />
+              <button type="submit">{t("checkout.promoApply")}</button>
+            </form>
+            <p id="checkout-promo-msg" class="checkout-promo-msg" role="status" hidden>{t("checkout.promoInvalid")}</p>
+            <script type="application/json" id="checkout-promos" set:html={JSON.stringify({ promos: allPromos(), products: productIds() })} />
+          </div>
+
+          <details class="checkout-answers">
+            <summary>
+              <h2>{t("checkout.details")}</h2>
+              <Plus size={18} stroke-width={1.5} class="faq-icon faq-plus" aria-hidden="true" />
+              <Minus size={18} stroke-width={1.5} class="faq-icon faq-minus" aria-hidden="true" />
+            </summary>
+            <div id="checkout-answers" data-fields={JSON.stringify(fields)}></div>
+            <button class="link-btn checkout-answers-edit" type="button" data-cart-open data-label={t("cart.title")}>{t("checkout.edit")}</button>
+          </details>
+
+          <div class="checkout-sums">
+            <div><span>{t("checkout.subtotal")}</span><span class="price-now" id="checkout-subtotal"></span></div>
+            <div id="checkout-discount" class="checkout-discount" hidden>
+              <span>
+                {t("checkout.promoDiscount")}
+                <span id="checkout-promo-chip" class="checkout-promo-code">
+                  <span data-code></span>
+                  <button type="button" aria-label={t("checkout.promoRemove")} title={t("checkout.promoRemove")}><X size={13} stroke-width={2} aria-hidden="true" /></button>
+                </span>
+              </span>
+              <span class="price-now" data-discount></span>
+            </div>
+            <div class="checkout-total"><span>{t("checkout.total")}</span><span class="price-now" id="checkout-total"></span></div>
+          </div>
+
+          <div class="checkout-fine">
+            <p>{t("checkout.delivery")}</p>
+            <p class="checkout-terms">{t("checkout.agree")}<br /><a href={localeUrl(lang, "terms")}>{t("legal.terms")}</a> · <a href={localeUrl(lang, "refunds")}>{t("legal.refunds")}</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>import "../../../scripts/checkout.js";</script>
+</Base>

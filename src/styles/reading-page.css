@@ -1,8 +1,16 @@
 /* ---------- Reading page (/readings/{id}) ----------
    Laid out as the reading's Etsy page: the thumbnails in a column beside the big picture (arrows on its sides, the
-   heart and bookmark in its corner); beside them the name, price ("Now" price, the Etsy price struck, the sale and its
-   last day), the shop and its stars, the reading form with its buy button, then "About this reading" and "Delivery" as
-   open/close rows. On phones everything is one column and the thumbnails run sideways under the picture. */
+   heart and bookmark in its corner); beside them the name, price ("Now" price, the Etsy price struck, the sale percent),
+   the stars, the reading form (folded under "Personalization") with its buy button, then "About this reading" and
+   "Delivery" as open/close rows, closed when the page opens. On phones everything is one column and the thumbnails
+   run sideways under the picture. */
+
+/* The page starts right under the header, as a shop page does, instead of in the middle of the screen: its rows open
+   and close, and centred content would move with every one, so the page (and the header) would be scrolled to keep
+   the row under the pointer. */
+main > .product {
+  justify-content: flex-start;
+}
 
 .product-grid {
   display: grid;
@@ -16,8 +24,7 @@
   grid-template-columns: 4.25rem minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-  position: sticky;
-  inset-block-start: calc(var(--chrome, 0px) + 1rem);
+  /* Scrolls with the page (not sticky): a sticky photo stood still, then jumped away, once the rows beside it were open. */
 }
 
 .product-main {
@@ -163,7 +170,7 @@
 .product-price .price-now {
   color: var(--text);
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .product-price .price-was {
@@ -171,11 +178,10 @@
   font-size: 1rem;
 }
 
-.product-sale {
-  margin: 0;
+.product-price .product-off {
   color: var(--ink);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .product-rating {
@@ -185,10 +191,6 @@
   gap: 0.5rem;
   margin: 0;
   font-size: 0.95rem;
-}
-
-.product-shop {
-  font-weight: 600;
 }
 
 .product-rating a {
@@ -216,9 +218,97 @@
   gap: 1.1rem;
 }
 
+/* Quantity: its name at the start, − n + at the end, on one row as the "Personalization" row below it. */
+.reading-qty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.05rem; /* as "Personalization", "About this reading" and "Delivery" */
+  font-weight: 400;
+}
+
+/* No box around it: "−", the number and "+" stand free, the "+" right above the "+" of "Personalization". */
+.reading-qty-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.reading-qty-step button {
+  display: grid;
+  place-items: center;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.reading-qty-step button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.reading-qty-step input {
+  inline-size: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.reading-qty-step input::-webkit-inner-spin-button,
+.reading-qty-step input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Its title opens and closes the fields (+ / −, as the checkout's order details); the button stays outside the fold. */
+.reading-form-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.reading-form-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.reading-form-fold[open] .faq-plus {
+  display: none;
+}
+
+.reading-form-fold[open] .faq-minus {
+  display: block;
+}
+
 .reading-form-title {
-  margin: 0.25rem 0 0;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+/* "*" sits high in its font; moved down to the middle of the title's letters. */
+.reading-form-required {
+  position: relative;
+  inset-block-start: 0.2em;
+  margin-inline-start: 0.15em;
+  color: var(--text);
+}
+
+.reading-form-fields {
+  display: grid;
+  gap: 1.1rem;
+  padding-block-start: 0.85rem;
 }
 
 .reading-field {
@@ -227,7 +317,7 @@
 }
 
 .reading-field-label {
-  font-weight: 600;
+  font-weight: 400;
   font-size: 0.95rem;
 }
 
@@ -279,12 +369,17 @@
   padding-block-start: 1rem;
 }
 
+/* No line between the buy button and the first row. */
+.product-fold:first-of-type {
+  border-block-start: 0;
+}
+
 .product-fold summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 1.05rem;
   list-style: none;
   cursor: pointer;
@@ -312,23 +407,6 @@
   margin-block-start: 0.75rem;
 }
 
-/* The description shows its start; "Learn more" opens the rest. */
-.product-desc-short {
-  max-block-size: 14rem;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
-}
-
-.product-desc-short.product-desc-open {
-  max-block-size: none;
-  mask-image: none;
-}
-
-.product-more {
-  display: block;
-  margin: 0.75rem auto 0;
-}
-
 .product-desc {
   display: grid;
   gap: 0.9rem;
@@ -343,7 +421,7 @@
 .product-desc h3 {
   margin-block-start: 0.75rem;
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .product-desc :is(ul, ol) {
@@ -361,7 +439,6 @@
   }
 
   .product-gallery {
-    position: static;
     grid-template-columns: 1fr;
   }
 

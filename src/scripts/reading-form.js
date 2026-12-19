@@ -1,10 +1,10 @@
-// The reading form (src/components/ReadingForm.astro): character counters, and the answers kept in this tab while the
-// buyer goes from a reading's page to its checkout page (sessionStorage: nothing leaves the browser until payment).
-
-const KEY = (id) => `wizy-order-${id}`;
+// The reading form on a reading's page (src/components/ReadingForm.astro): character counters, the quantity box, and
+// "Add to cart": it checks the required fields, puts the reading with its answers in the cart (site/cart.js), opens
+// the cart and empties the form for the next one. Nothing leaves the browser until payment.
+import { cartAdd, openCart } from "./site/cart.js";
 
 /** Live "12/256" counters under each field. */
-export function counters(form) {
+function counters(form) {
   form.querySelectorAll("textarea").forEach((ta) => {
     const out = ta.closest("label")?.querySelector("[data-count]");
     const update = () => out && (out.textContent = String(ta.value.length));
@@ -13,55 +13,62 @@ export function counters(form) {
   });
 }
 
-/** The answers as a plain object, trimmed. */
-export const answersOf = (form) =>
-  Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+/** The quantity box (− n +), if the form has one: kept a whole number from 1 to its max. */
+function quantity(form) {
+  const input = form.elements.namedItem("quantity");
+  if (!(input instanceof HTMLInputElement)) return;
+  const max = Number(input.max) || 1;
+  const [down, up] = [...form.querySelectorAll("[data-qty]")];
+  const set = (n) => {
+    const v = Math.min(max, Math.max(1, Math.round(Number(n)) || 1));
+    input.value = String(v);
+    down.disabled = v <= 1;
+    up.disabled = v >= max;
+  };
+  form.querySelectorAll("[data-qty]").forEach((b) => b.addEventListener("click", () => set(Number(input.value) + Number(b.dataset.qty))));
+  input.addEventListener("change", () => set(input.value));
+  form.addEventListener("reset", () => setTimeout(() => set(1)));
+  set(input.value);
+}
+
+/** The answers as a plain object, trimmed, the empty ones left out (the quantity is not an answer). */
+const answersOf = (form) =>
+  Object.fromEntries([...new FormData(form)].filter(([k, v]) => k !== "quantity" && String(v).trim()).map(([k, v]) => [k, String(v).trim()]));
 
 /** Checks the required fields; marks and focuses the first empty one. */
-export function valid(form) {
+function valid(form) {
   let first = null;
   form.querySelectorAll("textarea[required]").forEach((ta) => {
     const empty = !ta.value.trim();
     ta.setAttribute("aria-invalid", String(empty));
     if (empty && !first) first = ta;
   });
+  // A closed fold hides the fields: open it so the empty one can be seen and typed in.
+  const fold = first?.closest("details");
+  if (fold) fold.open = true;
   first?.focus();
   return !first;
 }
 
-export const saveAnswers = (id, answers) => {
-  try {
-    sessionStorage.setItem(KEY(id), JSON.stringify(answers));
-  } catch {}
-};
-
-export const loadAnswers = (id) => {
-  try {
-    return JSON.parse(sessionStorage.getItem(KEY(id)) ?? "null");
-  } catch {
-    return null;
-  }
-};
-
-/** Puts saved answers back into the form's fields. */
-export function fill(form, answers) {
-  for (const [k, v] of Object.entries(answers ?? {})) {
-    const ta = form.elements.namedItem(k);
-    if (ta && "value" in ta) ta.value = v;
-  }
-  form.querySelectorAll("textarea").forEach((ta) => ta.dispatchEvent(new Event("input")));
-}
-
-// On a reading's page: "Buy" checks the form, keeps the answers and opens the checkout page.
-const productForm = document.getElementById("product-form");
-if (productForm) {
-  const id = productForm.dataset.id;
-  counters(productForm);
-  fill(productForm, loadAnswers(id));
-  productForm.addEventListener("submit", (e) => {
+const form = document.getElementById("product-form");
+if (form) {
+  counters(form);
+  quantity(form);
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!valid(productForm)) return;
-    saveAnswers(id, answersOf(productForm));
-    location.href = productForm.dataset.checkout;
+    if (!valid(form)) return;
+    const qty = Number(form.elements.namedItem("quantity")?.value) || 1;
+    const added = await cartAdd(Number(form.dataset.id), qty, answersOf(form));
+    if (added) {
+      // The fields fold away for the next reading; the page is scrolled back by as much, so the button stays where it
+      // was pressed instead of the page jumping down to the reviews.
+      const button = form.querySelector('[type="submit"]');
+      const before = button.getBoundingClientRect().top;
+      form.reset();
+      form.querySelectorAll("textarea").forEach((ta) => ta.dispatchEvent(new Event("input")));
+      form.querySelector("details")?.removeAttribute("open");
+      scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+    }
+    openCart(!added);
   });
 }

@@ -1,14 +1,16 @@
 ---
-// Header: one layout on every screen: the menu button at the start, the logo in the middle, the pages (wide screens)
-// and search at the end.
+// Header: one layout on every screen: the menu button at the start, the logo in the middle, the pages (wide screens),
+// search and the cart (with the number of readings in it on a red dot) at the end.
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import Menu from "./Menu.astro";
 import Search from "./Search.astro";
+import PaperBag from "@lucide/astro/icons/paper-bag";
 import type { Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { SITE } from "../../config/site";
 import { isCurrent, siteNav } from "../../lib/nav";
+import { cartOn } from "../../lib/whop";
 
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
@@ -36,6 +38,12 @@ const here = Astro.url.pathname.replace(/\/$/, "");
         ))}
       </nav>
       <Search lang={lang} readingsHref={readingsHref} />
+      {cartOn && (
+        <button class="icon-btn header-cart" type="button" data-cart-open aria-label={t("cart.title")} title={t("cart.title")} data-label={t("cart.title")}>
+          <PaperBag size={22} stroke-width={1.5} aria-hidden="true" />
+          <span class="cart-count" data-cart-count hidden></span>
+        </button>
+      )}
     </div>
     <a class="brand" href={localeUrl(lang)}>
       <img class="logo-on-light" src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />

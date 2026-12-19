@@ -112,6 +112,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Every open/close row (FAQ, reading page, checkout, header menus): quick clicks open and close it, they must not
+   select its title in blue. */
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* The page's own scrollbar is not drawn (as in solimbic): the page still scrolls, with no bar on its right and no
    sideways jump when the bar would come and go. */
 html {

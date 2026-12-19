@@ -2,7 +2,7 @@
 // Where Whop sends a buyer after paying ("Redirect after payment" in Whop's checkout settings, one address for the
 // whole shop): /checkout/thanks/. It passes the buyer on to the thank-you page in the language they bought in (kept in
 // this tab by src/scripts/checkout.js), else their browser's language, else English, with Whop's query (status,
-// payment) and the reading's id. Static, in the browser, like the root page.
+// payment). Static, in the browser, like the root page.
 import { DEFAULT_LOCALE, LOCALES } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 const fallback = localeUrl(DEFAULT_LOCALE, "checkout/thanks");
@@ -22,7 +22,6 @@ const targets = Object.fromEntries(LOCALES.map((l) => [l, localeUrl(l, "checkout
       const lang = last?.lang in targets ? last.lang : prefs.map((p) => p.slice(0, 2).toLowerCase()).find((p) => p in targets);
       const to = new URL(lang ? targets[lang] : fallback, location.origin);
       new URLSearchParams(location.search).forEach((v, k) => to.searchParams.set(k, v));
-      if (last?.id && !to.searchParams.has("r")) to.searchParams.set("r", last.id);
       // Whop's own return may carry no status: a buyer sent here by Whop after paying has paid.
       if (!to.searchParams.has("status")) to.searchParams.set("status", "succeeded");
       location.replace(to.href);

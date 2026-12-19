@@ -5,6 +5,7 @@
 import plansFile from "../data/whop/plans.json";
 import promosFile from "../data/whop/promos.json";
 import type { Locale } from "../i18n/locales";
+import { PAYMENTS } from "../config/site";
 import { saleAmount, type Listing } from "./etsy";
 
 interface PlanEntry {
@@ -13,6 +14,8 @@ interface PlanEntry {
   /** USD, what the buyer pays. */
   price: number;
   title: string;
+  /** The plan allows a quantity above 1 (allow_multiple_quantity). */
+  multi?: boolean;
 }
 
 const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;
@@ -28,12 +31,21 @@ export function sitePlan(listing: Listing): string | null {
   return Math.abs(entry.price - saleAmount(listing.price.amount)) < 0.005 ? entry.plan : null;
 }
 
+/** Payments on the site, and so the cart, are on (PAYMENTS.enabled; always in `npm run dev`). */
+export const cartOn: boolean = PAYMENTS.enabled || import.meta.env.DEV;
+
+/** The plan to sell `listing` with on this site now: its sitePlan while the cart is on. */
+export const cartPlan = (listing: Listing): string | null => (cartOn ? sitePlan(listing) : null);
+
+/** Most of one reading in one order (the quantity on the reading's page). */
+export const MAX_QUANTITY = 10;
+
+/** How many of `listing` one order may hold: MAX_QUANTITY once its Whop plan allows more than one, else 1. */
+export const maxQuantity = (listing: Listing): number => (plans[String(listing.id)]?.multi ? MAX_QUANTITY : 1);
+
 /** Languages Whop's payment form speaks; the others get it in English. */
 const WHOP_LOCALES = new Set(["en", "es", "tr"]);
 export const whopLocale = (lang: Locale): string => (WHOP_LOCALES.has(lang) ? lang : "en");
-
-/** The checkout page of a reading: /{lang}/checkout/{Etsy listing id}/. */
-export const checkoutPath = (id: number) => `checkout/${id}`;
 
 /** An active Whop promo code, as scripts/sync-whop.ts writes it: the SHA-256 hash of the code (lowercase), never the code. */
 export interface Promo {
@@ -50,8 +62,9 @@ export interface Promo {
 
 const promos = (promosFile as { promos: Promo[] }).promos;
 
-/** The promo codes a reading's checkout may accept: those for every product, or for this reading's Whop product. */
-export function promosFor(listing: Listing): Promo[] {
-  const product = plans[String(listing.id)]?.product;
-  return promos.filter((p) => p.product === null || p.product === product);
-}
+/** Every active promo code, for the checkout page: a code limited to one product counts only for that reading's lines. */
+export const allPromos = (): Promo[] => promos;
+
+/** Etsy listing id → its Whop product, to match the promo codes limited to one product. */
+export const productIds = (): Record<string, string> =>
+  Object.fromEntries(Object.entries(plans).map(([id, e]) => [id, e.product]));

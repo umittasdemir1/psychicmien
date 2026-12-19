@@ -5,157 +5,183 @@
       "product": "prod_YrPrt3IZiHV7M",
       "plan": "plan_KDdiSevcMTO8v",
       "price": 6.4,
-      "title": "Tarot Reading"
+      "title": "Tarot Reading",
+      "multi": true
     },
     "1605397830": {
       "product": "prod_ZdjWKG3CXe375",
       "plan": "plan_urAi36acZkWfG",
       "price": 2.4,
-      "title": "Yes or No Tarot Reading"
+      "title": "Yes or No Tarot Reading",
+      "multi": true
     },
     "1612343034": {
       "product": "prod_uzzb7JzT6G8VR",
       "plan": "plan_vHoe6CwwhATpR",
       "price": 6.4,
-      "title": "Blind Tarot Reading"
+      "title": "Blind Tarot Reading",
+      "multi": true
     },
     "1617656500": {
       "product": "prod_Wj1ctkMAGWm6n",
       "plan": "plan_I0q7whzVMIs9B",
       "price": 4,
-      "title": "Exact Time Frame Tarot Reading"
+      "title": "Exact Time Frame Tarot Reading",
+      "multi": true
     },
     "1626508165": {
       "product": "prod_DWrUdNamo3bEZ",
       "plan": "plan_SxovL5eXI399N",
       "price": 6.4,
-      "title": "Love Psychic Reading"
+      "title": "Love Psychic Reading",
+      "multi": true
     },
     "1626512921": {
       "product": "prod_twxtn8I2izksm",
       "plan": "plan_wyxFdlpUEz5vo",
       "price": 6.4,
-      "title": "Soulmate Psychic Reading"
+      "title": "Soulmate Psychic Reading",
+      "multi": true
     },
     "1626516439": {
       "product": "prod_0I5J155WV2BSF",
       "plan": "plan_OJHO814LTAR3U",
       "price": 6.4,
-      "title": "Career Tarot Reading for Job Decisions, Business & Work Life Guidance"
+      "title": "Career Tarot Reading for Job Decisions, Business & Work Life Guidance",
+      "multi": true
     },
     "1627572572": {
       "product": "prod_1P9jQnmeL1RL2",
       "plan": "plan_gBDJK7QY5Sg6y",
       "price": 6.4,
-      "title": "Tarot Reading"
+      "title": "Tarot Reading",
+      "multi": true
     },
     "1629513340": {
       "product": "prod_wuhKZWUxLkncD",
       "plan": "plan_atjjZc2nbnsTI",
       "price": 6.4,
-      "title": "Turkish Coffee Reading"
+      "title": "Turkish Coffee Reading",
+      "multi": true
     },
     "1631778483": {
       "product": "prod_W5YPzoPHHQb7u",
       "plan": "plan_svf9byWYvfOKT",
       "price": 6.4,
-      "title": "Soulmate Tarot Reading"
+      "title": "Soulmate Tarot Reading",
+      "multi": true
     },
     "1639419143": {
       "product": "prod_s9pCP2d0hSoGC",
       "plan": "plan_UegGMlEAl9qAL",
       "price": 6.4,
-      "title": "Love Psychic Reading"
+      "title": "Love Psychic Reading",
+      "multi": true
     },
     "1643678857": {
       "product": "prod_R5plHZ6jCEKPy",
       "plan": "plan_omWTqsoC1EYZU",
       "price": 6.4,
-      "title": "Relationship Tarot Reading"
+      "title": "Relationship Tarot Reading",
+      "multi": true
     },
     "1646412718": {
       "product": "prod_FraXoD3XLy643",
       "plan": "plan_lUuto5sXjqPhV",
       "price": 6.4,
-      "title": "Love Tarot Reading"
+      "title": "Love Tarot Reading",
+      "multi": true
     },
     "1689911258": {
       "product": "prod_F4WzkCSzMglRY",
       "plan": "plan_ccgbCZZCO4vUK",
       "price": 6.4,
-      "title": "Tarot Reading"
+      "title": "Tarot Reading",
+      "multi": true
     },
     "1708044712": {
       "product": "prod_WCz7PqpEWEGKl",
       "plan": "plan_E354pcw2jyXUO",
       "price": 2.4,
-      "title": "Yes or No Pendulum Reading"
+      "title": "Yes or No Pendulum Reading",
+      "multi": true
     },
     "1708950162": {
       "product": "prod_RgjR0n6L27DEm",
       "plan": "plan_WJf79VOUNAhv1",
       "price": 10,
-      "title": "Love and Relationship Tarot Reading"
+      "title": "Love and Relationship Tarot Reading",
+      "multi": true
     },
     "1714601686": {
       "product": "prod_1zKiTAlOeYDKD",
       "plan": "plan_qFtr3jBEG6HtM",
       "price": 6.4,
-      "title": "Love Psychic Reading"
+      "title": "Love Psychic Reading",
+      "multi": true
     },
     "1721159887": {
       "product": "prod_q7lIbQN62JgSF",
       "plan": "plan_IACohvvd7gBEp",
       "price": 10,
-      "title": "Love and Relationship Tarot Reading"
+      "title": "Love and Relationship Tarot Reading",
+      "multi": true
     },
     "1721177255": {
       "product": "prod_wxl0kOfRsHbue",
       "plan": "plan_1OLCz4pFzMvej",
       "price": 6.4,
-      "title": "No Tools Psychic Reading"
+      "title": "No Tools Psychic Reading",
+      "multi": true
     },
     "1722225875": {
       "product": "prod_Rs8fPt7Bu4djh",
       "plan": "plan_QO757kvzw6mua",
       "price": 6.4,
-      "title": "Intuitive Psychic Reading"
+      "title": "Intuitive Psychic Reading",
+      "multi": true
     },
     "1723159603": {
       "product": "prod_poorwg9xmLASj",
       "plan": "plan_fHUkslPWHQmbU",
       "price": 6.4,
-      "title": "No Tools Psychic Love Reading"
+      "title": "No Tools Psychic Love Reading",
+      "multi": true
     },
     "1728787707": {
       "product": "prod_ZgDl0qenqm2kG",
       "plan": "plan_X5SiXlldujJph",
       "price": 6.4,
-      "title": "Career Psychic Reading"
+      "title": "Career Psychic Reading",
+      "multi": true
     },
     "1845036294": {
       "product": "prod_S4pbaJWGUSRV1",
       "plan": "plan_6oX3byYDDUJRe",
       "price": 6.4,
-      "title": "No Tools Psychic Reading"
+      "title": "No Tools Psychic Reading",
+      "multi": true
     },
     "4630072217": {
       "product": "prod_Hfhz8hBkDQJTE",
       "plan": "plan_x1MJFvwpfDLSB",
       "price": 6.4,
-      "title": "Dream Interpretation Reading"
+      "title": "Dream Interpretation Reading",
+      "multi": true
     },
     "4630088360": {
       "product": "prod_2dAyaFk9gydSL",
       "plan": "plan_YzvSD6SU84K9w",
       "price": 6.4,
-      "title": "Akashic Records Reading"
+      "title": "Akashic Records Reading",
+      "multi": true
     },
     "4639293010": {
       "product": "prod_YIGiaISCmhOBG",
       "plan": "plan_TK05mibE7t3EB",
       "price": 2.4,
-      "title": "Yes or No Pendulum Reading"
+      "title": "Yes or No Pendulum Reading",
+      "multi": true
     }
   }
 }

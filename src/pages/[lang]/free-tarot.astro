@@ -1,6 +1,7 @@
 ---
 // The free tarot reading's own page: its heading, then the reading (src/components/FreeTarot.astro), which the home page
 // also shows under its hero.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../layouts/Base.astro";
 import Spot from "../../components/Spot.astro";
 import FreeTarot from "../../components/FreeTarot.astro";
@@ -19,7 +20,7 @@ const t = useT(lang);
   <section class="page-hero">
     <Spot name="ink-stars" side="start" at="18%" size={260} vw={17} tilt={-4} />
     <div class="container-wide crumbs-row">
-      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span><span>{t("tarot.title")}</span></nav>
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{t("tarot.title")}</span></nav>
     </div>
     <div class="container">
       <h1>{t("tarot.title")}</h1>

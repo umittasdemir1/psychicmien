@@ -1,4 +1,5 @@
 ---
+import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
@@ -55,8 +56,8 @@ const articleLd = text && daily.date ? {
   <section class="page-hero">
     <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
-        <a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span>
-        <a href={localeUrl(lang, "horoscope")}>{t("horoscope.title")}</a><span aria-hidden="true">/</span>
+        <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+        <a href={localeUrl(lang, "horoscope")}>{t("horoscope.title")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
         <span>{name}</span>
       </nav>
     </div>

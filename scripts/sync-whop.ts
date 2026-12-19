@@ -4,7 +4,8 @@
  * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
  * API) whose price is the price the site shows (the Etsy price with SALE.percent taken off). Nothing is listed on
  * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
- * match. Readings that left the Etsy shop have their plan archived.
+ * match. Readings that left the Etsy shop have their plan archived. Every plan allows more than one unit per order
+ * (allow_multiple_quantity), for the quantity on the reading's page; plans made before that are switched on once.
  *
  * Writes src/data/whop/plans.json (Etsy listing id → product, plan, price, title) for the site's build, and
  * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
@@ -42,6 +43,8 @@ interface PlanEntry {
   /** USD, what the buyer pays: the Etsy price with SALE.percent off. */
   price: number;
   title: string;
+  /** The plan allows a quantity above 1 (allow_multiple_quantity). */
+  multi?: boolean;
 }
 interface PlansFile {
   account: string;
@@ -128,12 +131,13 @@ for (const l of listings) {
         currency: "usd",
         visibility: "hidden",
         release_method: "buy_now",
+        allow_multiple_quantity: true,
         payment_method_configuration: PAYMENT_METHODS,
         metadata: { etsy_listing_id: id },
       },
       `wizyclub-plan-${id}`,
     );
-    plans[id] = { product: product.id, plan: plan.id, price, title };
+    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true };
     continue;
   }
 
@@ -152,6 +156,12 @@ for (const l of listings) {
       await whop("PATCH", `/variants/${have.plan}`, { title });
     }
     plans[id]!.title = title;
+  }
+  if (!have.multi) {
+    changes++;
+    console.log(`quantity ${id}  more than one per order  ${title}`);
+    if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { allow_multiple_quantity: true });
+    plans[id]!.multi = true;
   }
 }
 

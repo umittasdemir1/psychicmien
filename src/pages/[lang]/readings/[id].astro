@@ -18,13 +18,13 @@ import ReadingForm from "../../../components/ReadingForm.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl, readingUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
-import { PAYMENTS, SALE, SITE } from "../../../config/site";
+import { SALE, SITE } from "../../../config/site";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
   categoriesOf, etsyLink, etsySized, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
   type Listing,
 } from "../../../lib/etsy";
-import { checkoutPath, sitePlan } from "../../../lib/whop";
+import { cartPlan, maxQuantity } from "../../../lib/whop";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((lang) =>
@@ -54,10 +54,7 @@ const rating = listingRating(listing);
 const own = reviews.filter((r) => r.listingId === listing.id).sort((a, b) => b.date.localeCompare(a.date));
 const shown = [...own.filter((r) => r.text.trim().length >= 20)].slice(0, 6);
 // Sold on the site (Whop) when payments are on and the reading's Whop price is the one shown; else the button goes to Etsy.
-const onSite = (PAYMENTS.enabled || import.meta.env.DEV) && sitePlan(listing) !== null;
-const saleEnds = SALE.until
-  ? new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${SALE.until}T12:00:00Z`))
-  : null;
+const onSite = cartPlan(listing) !== null;
 const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 // The description cut into blocks at blank lines: a short line in capitals is a heading, a block whose lines all start with a bullet or a number is a list, anything else a paragraph.
@@ -123,8 +120,8 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
   <section class="section product" style="padding-block-start: 1rem">
     <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
-        <a href={localeUrl(lang)}>{t("nav.home")}</a><span aria-hidden="true">/</span>
-        <a href={localeUrl(lang, "readings")}>{t("readings.title")}</a><span aria-hidden="true">/</span>
+        <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+        <a href={localeUrl(lang, "readings")}>{t("readings.title")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
         <span lang={textLang} dir="auto">{name}</span>
       </nav>
     </div>
@@ -169,23 +166,17 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
               <span class="price-label">{SALE.percent > 0 ? t("product.now") : ""}</span>
               <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
               {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+              {SALE.percent > 0 && <span class="product-off">{t("product.percentOff", { percent: off.replace(/^[-−+]/, "") })}</span>}
             </p>
-            {SALE.percent > 0 && (
-              <p class="product-sale">
-                {t("product.percentOff", { percent: off.replace(/^[-−+]/, "") })}
-                {saleEnds && <><span aria-hidden="true"> · </span>{t("product.saleEnds", { date: saleEnds })}</>}
-              </p>
-            )}
           </div>
           <p class="product-rating">
-            <span class="product-shop">{SITE.etsyShopName}</span>
             {rating != null && <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={15} />}
             {rating != null && own.length > 0 && <a href="#product-reviews">{t("product.reviewCount", { n: own.length })}</a>}
           </p>
 
           {onSite ? (
             <>
-              <ReadingForm lang={lang} id="product-form" submit={t("product.buy")} listingId={listing.id} checkout={localeUrl(lang, checkoutPath(listing.id))} />
+              <ReadingForm lang={lang} id="product-form" submit={t("product.addToCart")} listingId={listing.id} maxQuantity={maxQuantity(listing)} />
             </>
           ) : (
             <>
@@ -194,9 +185,9 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
             </>
           )}
 
-          <details class="product-fold" open>
+          <details class="product-fold">
             <summary>{t("product.about")}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></summary>
-            <div class="product-desc product-desc-short" lang={textLang} dir="auto" id="product-desc">
+            <div class="product-desc" lang={textLang} dir="auto">
               {blocks.map((b) =>
                 b.kind === "h" ? <h3>{b.text}</h3>
                 : b.kind === "ul" ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
@@ -204,10 +195,9 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
                 : <p>{(b as { text: string }).text}</p>,
               )}
             </div>
-            <button class="link-btn product-more" type="button" aria-controls="product-desc" aria-expanded="false" data-more={t("product.more")} data-less={t("product.less")}>{t("product.more")}</button>
           </details>
 
-          <details class="product-fold" open>
+          <details class="product-fold">
             <summary>{t("product.delivery")}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></summary>
             <p>{onSite ? t("product.deliverySite") : t("product.deliveryEtsy")}</p>
             <p>{t("faq.a2")}</p>

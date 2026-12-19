@@ -3,5 +3,6 @@
 import "./currency.js";
 import "./theme.js";
 import "./saved.js";
+import "./cart.js";
 import "./search.js";
 import "./menu.js";

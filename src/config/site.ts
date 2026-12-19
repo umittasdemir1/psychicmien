@@ -27,9 +27,9 @@ export const ETSY_ATTRIBUTION =
  * watchlist) shows the Etsy price struck through and, beside it, the price with this discount taken off; the
  * announcement text says the same percent ("{percent}" in its text). 0 turns the sale off: plain prices, no strike.
  * Keep it the same as the sale running in the Etsy shop: the site cannot read Etsy's sales.
- * `until` is the sale's last day (Türkiye time), shown as "Sale ends on …"; from the next build after it, the sale is
+ * `until` is the sale's last day (Türkiye time), not shown on the site; from the next build after it, the sale is
  * off by itself (percent 0). The site is rebuilt at least daily (horoscopes) and the Whop prices follow (sync-whop).
- * null: no end date shown, the sale runs until the percent is set to 0.
+ * null: the sale runs until the percent is set to 0.
  */
 const SALE_PERCENT = 20;
 const SALE_UNTIL: string | null = "2026-12-31";
