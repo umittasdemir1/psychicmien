@@ -51,7 +51,7 @@ main > .product-related {
 }
 
 /* The thumbnails: the one on screen in a glass frame (the site's glass: light fill, bright edge, soft shadow) and a
-   little larger; the others a little smaller and faded. Room around the list keeps the frame's shadow whole. */
+   larger (8 %); the others a touch smaller and lighter (not washed out). Room around the list keeps the frame's shadow whole. */
 .product-thumbs {
   grid-column: 1;
   grid-row: 1;
@@ -74,9 +74,9 @@ main > .product-related {
   border: 1px solid transparent;
   border-radius: 12px;
   background: var(--bg-soft);
-  opacity: 0.55;
+  opacity: 0.8;
   cursor: pointer;
-  transform: scale(0.9);
+  transform: scale(0.95);
   transition: opacity 0.25s ease, transform 0.3s ease, padding 0.3s ease, background-color 0.3s ease,
     border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -86,19 +86,19 @@ main > .product-related {
 }
 
 .product-thumb[aria-pressed="true"] {
-  padding: 4px;
+  padding: 1px; /* a hairline glass rim, hardly any white edge */
   border-color: var(--glass-edge);
   background: rgb(var(--glass-rgb) / 88%);
   box-shadow: var(--glass-even), 0 6px 16px -6px rgb(16 28 43 / 28%);
   opacity: 1;
-  transform: none;
+  transform: scale(1.08);
 }
 
 .product-thumb img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 /* The arrows on the big picture's sides and the heart and bookmark in its corner: round white buttons. */
@@ -491,12 +491,12 @@ main > .product-related {
 }
 
 /* ---------- The reading's reviews, under its photo ----------
-   As wide as the photo and its thumbnails, no heading: small square cards in a row that scrolls sideways, three and a half in
+   As wide as the big photo, under it, no heading: small square cards in a row that scrolls sideways, three and a half in
    view (two and a bit on phones); when they do not all fit, the chevrons over its end move the row by a view, each greyed
    out at its end. Outside English, a small note at its top end says the reviews are in their own language. */
 /* The note sits as far from the photo as from the cards under it (10px each): the gallery's 1rem gap, less 6px. */
 .product-reviews {
-  grid-column: 1 / -1;
+  grid-column: 2; /* as wide as the big photo, under it */
   min-inline-size: 0;
   margin-block-start: -6px;
 }
@@ -506,13 +506,11 @@ main > .product-related {
   align-items: center;
   gap: 1rem;
   margin-block-end: 10px;
-  /* the note starts where the photo starts (past the thumbnails' column and its gap) */
-  padding-inline-start: calc(4.25rem + 1rem);
 }
 
 @media (max-width: 760px) {
-  .product-reviews-head {
-    padding-inline-start: 0;
+  .product-reviews {
+    grid-column: 1;
   }
 }
 
