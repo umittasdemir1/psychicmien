@@ -11,6 +11,15 @@ Durum: taslak, 2026-12-19. Öncelik sırası yukarıdan aşağı. **[Sen]** = se
 - [ ] 0.4 **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı.
 - [ ] 0.5 **[Sen]** Deneme kodları WIZYTEST/2/3 kalıcı kapatılsın mı (Whop "Expire", geri alınamaz).
 
+## 0b. Sepet: gerçek ödemeyle kontrol (önce bu)
+
+- [ ] 0b.1 **[Sen]** 2 farklı okuma (birinden 2 adet) ile küçük bir gerçek ödeme, sonra iade.
+      **[Ben]** Whop panelinde bak: çekilen tutar sepet toplamı mı, satırlar ve adetler doğru mu, metadata
+      (`1_reading`, `1_name`, ...) siparişte okunaklı mı. Okunaksızsa yanıtlar için başka yol (e-posta formu) konuşulur.
+- [ ] 0b.2 **[Ben]** Tek ürüne bağlı bir indirim kodu karışık sepette nasıl uygulanıyor (Whop belgeleri yazmıyor);
+      sitenin gösterdiği indirimle Whop'un uyguladığı aynı mı.
+- [ ] 0b.3 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome).
+
 ## 1. Apple Pay ve Google Pay
 
 - [ ] 1.1 **[Ben]** iPhone Safari ve Android Chrome'da ödeme sayfasında düğmeler çıkıyor mu, kontrol listesi.
@@ -30,8 +39,8 @@ Durum: taslak, 2026-12-19. Öncelik sırası yukarıdan aşağı. **[Sen]** = se
 
 - [ ] 3.1 **[Ben]** Kupon oluşturma yolu: Whop panelinde Promo codes (sen) ya da istersen `scripts/` ile toplu oluşturma.
 - [ ] 3.2 **[Ben]** Site yeni kodu 6 saat beklemeden tanısın: kod eklenince senkronu elle başlatma komutu / düğmesi.
-- [ ] 3.3 **[Ben]** Bağlantıyla kupon: `?code=YILBASI` ile gelen müşteride kod sağdaki kutuya kendiliğinden uygulanır
-      (e-posta ve sosyal medya kampanyaları için).
+- [ ] 3.3 **[Ben]** Bağlantıyla kupon: `?code=YILBASI` ile gelen müşteride kod saklanır ve ödeme sayfasında
+      (`/[lang]/checkout/`, sepetin tamamı) kendiliğinden uygulanır (e-posta ve sosyal medya kampanyaları için).
 - [ ] 3.4 **[Ben]** Sitedeki %20 indirimle birlikte kullanım kuralı (üst üste mi, en fazla ne kadar) netleşsin.
 - [ ] 3.5 Not: başarısız ödeme de kodun bir kullanımını harcıyor → gerçek kodlarda kullanım sınırı geniş tutulur.
 - [ ] 3.6 **[Ben]** Kupon girilince toplam doğru mu, kod geçersizse uyarı, 5 dilde kontrol.
@@ -40,6 +49,8 @@ Durum: taslak, 2026-12-19. Öncelik sırası yukarıdan aşağı. **[Sen]** = se
 
 - [ ] 4.1 **[Ben]** Whop'ta abonelik ürünü ve planı (`billing_type: renewal`, aylık fiyat, kripto kapalı), kod ile.
       Etsy'de karşılığı yok: fiyat Whop'tan yönetilir, `sync-whop.ts` buna dokunmaz.
+      Not: Whop'ta yenilenen (abonelik) planlar sepete giremez ve birden fazla adet alamaz; abonelik sepetten
+      ayrı, kendi ödeme sayfasıyla satılır.
 - [ ] 4.2 **[Ben]** Sitede abonelik sayfası (5 dil): ne alınır, nasıl iptal edilir; aynı ödeme sayfası düzeni.
 - [ ] 4.3 **[Ben]** Haftalık soru akışı, 0.2'deki karara göre: (a) her hafta e-posta şablonu, (b) üye formu.
 - [ ] 4.4 **[Ben]** Abonelikte Whop hesabı adımı gerekli (müşteri iptali Whop'tan yapar): teşekkür sayfasında açıklama,

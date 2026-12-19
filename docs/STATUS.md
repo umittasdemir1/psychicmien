@@ -80,15 +80,16 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
       (`src/scripts/site/`), stars are one symbol per page; the home page went from 34 KB to 22 KB (gzip). Also:
       `Base.astro` split into `src/components/site/`, `global.css` into parts under `src/styles/`, `migration/` removed.
    8. Live 2026-12-19: payments on the site with Whop (`PAYMENTS.enabled`; reading form on the reading page, split
-      checkout /{lang}/checkout/{id}/, discount codes, /checkout/thanks/ as Whop's redirect). Was:
+      checkout (per reading until 8a), discount codes, /checkout/thanks/ as Whop's redirect). Was:
       plan in `docs/WHOP-PLAN.md` (draft 2026-12-18, waiting for the user's decisions in stage 0). Needs 5 first.
    8a. 2026-12-19: a cart. "Add to cart" on the reading page (with a quantity, 1-10: every Whop plan now has
       allow_multiple_quantity, set by sync-whop), a cart panel from the header's bag (Lucide paper-bag, red dot with
       the count; `src/scripts/site/cart.js`, kept in localStorage), one checkout for the whole cart at /{lang}/checkout/
       (Whop Elements `items`, one payment; answers as metadata per line, so at most 4 different readings: Whop takes
       40 metadata pairs). The per-reading /{lang}/checkout/{id}/ pages are gone. The cart empties on the thank-you
-      page once paid. To check with a real payment: Whop charges the cart total (its own summary is hidden), and how a
-      promo code limited to one product applies to a cart with other readings.
+      page once paid. Whop's limits were measured (40 pairs, 512 characters a value). Next: a real payment with the
+      cart (`docs/WHOP-NEXT-PLAN.md` 0b): Whop charges the cart total (its own summary is hidden), the answers are
+      readable on the order, and how a promo code limited to one product applies to a cart with other readings.
    8b. Next (plan 2026-12-19, `docs/WHOP-NEXT-PLAN.md`): Apple Pay / Google Pay, PayPal, discount codes, subscription.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an

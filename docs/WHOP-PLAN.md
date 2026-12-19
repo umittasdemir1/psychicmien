@@ -98,6 +98,14 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
       Whop betiği yalnız "Ödemeye geç"e basılınca yüklenir. Sitede CSP yok, 3.5'te eklenecek bir şey çıkmadı.
       Fiyat Whop'takiyle tutmazsa ödeme sayfası Etsy'ye yönlendirir, okuma sayfası düğmesi Etsy'de kalır (`sitePlan()`).
       Açık: gizli plan gömülü formda satılabiliyor mu, metadata Whop panelinde görünüyor mu (5.2'de gerçek ödemeyle).
+- [x] 3.8 **[Ben]** Sepet, 2026-12-19: okuma sayfasında adet (1-10) ve "Sepete ekle", başlıkta sepet (Lucide paper-bag,
+      kırmızı noktada adet), sağdan açılan sepet paneli; tek ödeme sayfası `/[lang]/checkout/` (Whop Elements `items`,
+      sepetin tamamı tek ödeme). `/[lang]/checkout/[id]/` kaldırıldı. 26 planda `allow_multiple_quantity` açık
+      (`sync-whop.ts`, `plans.json` içinde `multi: true`). Metadata artık satır satır: `lang`, `1_reading`
+      ("<Etsy id> x<adet>"), `1_name`, `1_birth`, `1_country`, `1_questions` (uzunsa `1_questions_1`, `_2`),
+      `1_second`, sonra `2_...`. Whop sınırları denenerek ölçüldü: en çok 40 alan, değer başına en çok 512 karakter;
+      bu yüzden sepette en çok 4 farklı okuma (en uzun yanıtlarla 33 alan). Ödeme başarılıysa teşekkür sayfası
+      sepeti boşaltır.
 
 ## Aşama 4: Sipariş takibi
 
