@@ -64,5 +64,6 @@ export const ANNOUNCEMENT: { enabled: boolean; path: string | null } = {
 export const ACCOUNTS = {
   enabled: false,
   api: import.meta.env.DEV ? "http://localhost:8787" : "https://api.wizyclub.com",
-  turnstileKey: "0x4AAAAAAG4zAzE5Oc-Hmas-",
+  // in dev, Cloudflare's test key that always passes (api/.dev.vars holds its test secret)
+  turnstileKey: import.meta.env.DEV ? "1x00000000000000000000AA" : "0x4AAAAAAG4zAzE5Oc-Hmas-",
 } as const;

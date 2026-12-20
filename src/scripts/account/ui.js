@@ -32,12 +32,14 @@ addEventListener("pointerdown", () => { tabbing = false; });
  * `size: "acct"`: the account steps' one fixed size, so moving between them changes nothing.
  */
 export function modal(titleText, id, { sticky = false, over = false, back = null, size = "" } = {}) {
-  if (!over) document.querySelector("dialog.acct-dialog[open]")?.close();
+  // moving from one step to the next (or back) swaps the windows in place: the new one opens over the old one at once,
+  // without the opening rise, and only then the old one closes, so the dimmed page behind never flickers
+  const prev = over ? null : document.querySelector("dialog.acct-dialog[open]");
   const title = h("h2", { id }, titleText);
   const body = h("div", { class: "ta-body" });
   const close = h("button", { class: "ta-close ta-x", type: "button", "aria-label": t("close"), title: t("close"), onclick: () => dialog.close() }, icon("x"));
   const backBtn = back ? h("button", { class: "ta-close ta-back", type: "button", "aria-label": t("back"), title: t("back"), onclick: () => back(dialog) }, icon("chevron-left")) : null;
-  const dialog = h("dialog", { class: `glass-dialog acct-dialog${size ? ` ${size}` : ""}`, "aria-labelledby": id, tabindex: "-1" },
+  const dialog = h("dialog", { class: `glass-dialog acct-dialog${size ? ` ${size}` : ""}${prev ? " swap" : ""}`, "aria-labelledby": id, tabindex: "-1" },
     h("div", { class: back ? "ta-head with-back" : "ta-head" }, backBtn, title, close), body);
   dialog.addEventListener("close", () => {
     dialog.remove();
@@ -50,6 +52,7 @@ export function modal(titleText, id, { sticky = false, over = false, back = null
   });
   document.body.append(dialog);
   dialog.showModal();
+  prev?.close();
   // the window takes the focus itself, not its first button (phones drew a ring round the back mark)
   dialog.focus({ focusVisible: false });
   return { dialog, title, body, close };

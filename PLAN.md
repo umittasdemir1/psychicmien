@@ -60,6 +60,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       yüklenir (`src/scripts/account/`, `src/styles/account.css`, sözcükler `src/i18n/account.ts`). Favoriler ve takip
       listesi hesaba aktarılır. Turnstile anahtarı ("wizyclub check"), `api.wizyclub.com` yayında, gizli değerler
       girildi, `deploy-api.yml` kuruldu.
+- [x] **[Ben]** Deneme düzeltmeleri (2026-12-20): geri anında (pencere yerinde değişir); şifre değiştir/ekle ve hesabı
+      sil önce "Kod gönder" sorar (yanlış dokunuşta e-posta gitmez), şifre ekranında Vazgeç; doğum tarihi seçilince
+      kart kendi kapanır; favoriler ve takip listesi hesaptan gelir, oturum bitince tarayıcıdan silinir; dil seçimi
+      hatırlanır ve hesaba yazılır (wizyclub.com son seçilen dilde açılır), para birimi zaten hesapta.
 - [ ] **[Sen]** Gizli deneme: sitede adresin sonuna `?accounts=1` ekle (kapatmak için `?accounts=0`); hesap aç, Google
       ile gir, profil, avatar, sil. Gördüğün her şeyi bana yaz.
 - [ ] **[Ben]** Gizlilik ve Şartlar sayfaları (taslak; **[Sen]** onay). Bunlar yayınlanmadan üyelik açılmaz; sonra

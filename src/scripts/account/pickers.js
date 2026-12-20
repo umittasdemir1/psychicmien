@@ -27,7 +27,7 @@ export function datePicker(value) {
     face.classList.toggle("empty", !full);
   };
   const col = (items, pick, isOn) => h("ul", { class: "dp-col", role: "listbox" }, items.map(([v, label]) =>
-    h("li", { role: "option", class: `nr-item${isOn(v) ? " on" : ""}`, "aria-selected": String(isOn(v)), onmousedown: (e) => { e.preventDefault(); pick(v); fill(); } }, h("span", { class: "nr-title" }, label))));
+    h("li", { role: "option", class: `nr-item${isOn(v) ? " on" : ""}`, "aria-selected": String(isOn(v)), onmousedown: (e) => { e.preventDefault(); pick(v); fill(); if (y && m && dd) setTimeout(close, 180); } }, h("span", { class: "nr-title" }, label))));
   const fill = () => {
     const days = new Date(y || 2000, m || 1, 0).getDate();
     if (dd > days) dd = days;
@@ -40,7 +40,13 @@ export function datePicker(value) {
     // no year yet: start near a likely one
     if (!y) panel.querySelector(".dp-col:nth-child(3) li:nth-child(13)")?.scrollIntoView({ block: "center" });
   };
-  const close = () => { wrap.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  // the card closes by itself once the date is whole (the last tap shows for a moment first), and fades out
+  const close = () => {
+    if (wrap.hidden || wrap.classList.contains("out")) return;
+    btn.setAttribute("aria-expanded", "false");
+    wrap.classList.add("out");
+    setTimeout(() => { wrap.hidden = true; wrap.classList.remove("out"); }, 160);
+  };
   btn.addEventListener("click", () => { if (!wrap.hidden) return close(); wrap.hidden = false; btn.setAttribute("aria-expanded", "true"); fill(); });
   // the press is judged where it starts: a row redrawn by its own press still counts as inside
   document.addEventListener("mousedown", (e) => { if (!wrap.hidden && !e.composedPath().includes(d.el)) close(); });

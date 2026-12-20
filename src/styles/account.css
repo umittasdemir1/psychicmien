@@ -152,6 +152,10 @@
   font-weight: 500;
 }
 
+.ta-field[hidden] {
+  display: none;
+}
+
 .ta-label {
   display: flex;
   align-items: baseline;
@@ -393,6 +397,15 @@
 .tag-btn:disabled {
   opacity: 0.5;
   cursor: progress;
+}
+
+/* a part that opens later (the code boxes after "Send code") fades in */
+.ta-reveal {
+  animation: reveal-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(-4px); }
 }
 
 /* ---------- the "done" note: at the top of the screen, over everything ---------- */
@@ -802,6 +815,15 @@
 
 .dp-wrap[hidden] {
   display: none;
+}
+
+.dp-wrap:not([hidden]) {
+  animation: reveal-in 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.dp-wrap.out {
+  opacity: 0;
+  transition: opacity 0.16s ease;
 }
 
 .dp-panel {
@@ -1694,6 +1716,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dp-wrap:not([hidden]),
+  .ta-reveal,
   .toast,
   .person-card,
   .person-gate.closing .person-card,

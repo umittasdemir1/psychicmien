@@ -2,9 +2,10 @@
 // (`pending`). showMe() applies a new answer everywhere: the menu's account cards, the favourites and the watchlist
 // (kept with the account), and the site language and currency the member uses.
 import { chooseCurrency, currencyCode } from "../site/currency.js";
-import { listGet, ready as savedReady, replaceList, savedHooks } from "../site/saved.js";
+import { rememberLang, savedLang } from "../site/lang.js";
+import { ACCOUNT_LISTS, accountListsOf, forgetAccountLists, listGet, ready as savedReady, replaceList, savedHooks } from "../site/saved.js";
 import { api } from "./api.js";
-import { API, LANG, t } from "./words.js";
+import { API, t } from "./words.js";
 
 export const state = { me: null, pending: null };
 export const signedIn = () => !!state.me;
@@ -31,24 +32,18 @@ function drawCards() {
 
 // Favourites and the watchlist go with the account. The first sign-in on a browser adds what it had saved to the account
 // (nothing is lost); after that the account's lists are the ones shown, on every device. Signing out takes them off.
-const MERGED = "wizy.saved.merged";
 async function syncSaved(u) {
   await savedReady;
-  let merged = "";
-  try { merged = localStorage.getItem(MERGED) || ""; } catch { /* private window */ }
+  const owner = accountListsOf();
+  if (owner && owner !== u.email) forgetAccountLists(); // another member's copy: never merged into this account
   try {
-    const lists = merged === u.email
+    const lists = accountListsOf() === u.email
       ? await api("items")
       : await api("items/merge", { fav: listGet("fav").map((it) => it.id), watch: listGet("watch").map((it) => it.id) });
     replaceList("fav", lists.fav);
     replaceList("watch", lists.watch);
-    try { localStorage.setItem(MERGED, u.email); } catch { /* private window */ }
+    try { localStorage.setItem(ACCOUNT_LISTS, u.email); } catch { /* private window */ }
   } catch { /* offline: this browser's lists stay as they are */ }
-}
-function forgetSaved() {
-  replaceList("fav", []);
-  replaceList("watch", []);
-  try { localStorage.removeItem(MERGED); } catch { /* private window */ }
 }
 
 /** Applies who is signed in (a user, or null after signing out or deleting the account). */
@@ -62,13 +57,17 @@ export function showMe(user) {
   savedHooks.change = user ? (kind, listingId, on) => api("items", { kind, listingId, on }).catch(() => {}) : null;
   if (user && user.email !== was) {
     syncSaved(user);
-    // the language and currency go with the account: our emails speak the site's language; a new browser takes the
-    // member's currency, and a member without one keeps this browser's
-    if (user.lang !== LANG) api("account/lang", { lang: LANG }).then(() => { user.lang = LANG; }).catch(() => {});
+    // the language and currency the member chose go with the account: a new browser takes them (the language for the
+    // next visit to wizyclub.com, the currency at once); a choice made on this browser is saved to the account
+    const chosen = savedLang();
+    if (!chosen && user.lang) rememberLang(user.lang);
+    else if (chosen && chosen !== user.lang) api("account/lang", { lang: chosen }).then(() => { user.lang = chosen; }).catch(() => {});
     if (user.currency && user.currency !== currencyCode()) chooseCurrency(user.currency);
     else if (!user.currency && currencyCode() !== "USD") api("account/currency", { currency: currencyCode() }).catch(() => {});
   }
-  if (!user && was) forgetSaved();
+  // signed out here, or the session ended elsewhere (expired, signed out on another device): the account's lists leave
+  // this browser either way
+  if (!user && (was || accountListsOf())) forgetAccountLists();
 }
 
 document.addEventListener("wizy:currency", () => {

@@ -17,7 +17,7 @@ export const cookieOf = (req: Request, name: string) =>
   (req.headers.get("cookie") ?? "").split(/;\s*/).find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1) || null;
 
 /**
- * Running under `wrangler dev` (DEV=1 comes only from the git-ignored api/.dev.vars, never on the live Worker): codes
+ * Running under `npm run api:dev` (DEV=1 comes only from its --var, never on the live Worker): codes
  * go to the terminal, never by email, and cookies are not Secure (plain http). wrangler dev shows the live host in
  * request.url, so the host cannot tell.
  */

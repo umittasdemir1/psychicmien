@@ -39,6 +39,12 @@
   from { opacity: 0; }
 }
 
+/* one step of a flow handing over to the next (account windows): no new rise, the backdrop already there */
+.glass-dialog.swap[open],
+.glass-dialog.swap[open]::backdrop {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-dialog[open],
   .glass-dialog[open]::backdrop {

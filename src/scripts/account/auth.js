@@ -48,7 +48,7 @@ export function authDialog(tab = "login", { email = "", notice = "" } = {}) {
     const news = kind === "signup" ? h("input", { type: "checkbox", name: "news" }) : null;
     const err = alertSlot(kind === tab ? notice : "");
     const go = h("button", { type: "submit", class: "ta-submit wide" }, t("continue"));
-    const forgot = pw ? h("button", { type: "button", class: "ta-link plain", onclick: () => { dialog.close(); forgotDialog(mail.value.trim()); } }, t("forgot")) : null;
+    const forgot = pw ? h("button", { type: "button", class: "ta-link plain", onclick: () => { forgotDialog(mail.value.trim()); } }, t("forgot")) : null;
     const form = h("form", { class: "ta-form auth-pane", novalidate: true },
       providerRow(news),
       h("p", { class: "ta-or" }, t("orEmail")),
@@ -67,10 +67,9 @@ export function authDialog(tab = "login", { email = "", notice = "" } = {}) {
         if (pw?.input.value) {
           const r = await asPerson(() => api("auth/login", { email: address, password: pw.input.value, lang: LANG }));
           if (r.user) { showMe(r.user); dialog.close(); toast(t("signedIn")); }
-          else { dialog.close(); codeDialog("login", r.email); }
+          else { codeDialog("login", r.email); }
         } else {
           const r = await asPerson(() => api("auth/start", { email: address, news: !!news?.checked, lang: LANG }));
-          dialog.close();
           codeDialog(r.kind, r.email);
         }
       } catch (e2) {
@@ -100,13 +99,12 @@ export function codeDialog(kind, email) {
     go.disabled = true;
     try {
       const r = await api("auth/verify", { code: v });
-      dialog.close();
-      if (r.user) { showMe(r.user); toast(t("signedIn")); }
+      if (r.user) { dialog.close(); showMe(r.user); toast(t("signedIn")); }
       else { state.pending = { kind: "signup", email, via: "email" }; detailsDialog(); }
     } catch (e) {
       setErr(err, friendly(e));
       code.clear();
-      if (e.code === "NO_STEP") { dialog.close(); authDialog(login ? "login" : "signup", { notice: friendly(e) }); }
+      if (e.code === "NO_STEP") { authDialog(login ? "login" : "signup", { notice: friendly(e) }); }
     } finally { go.disabled = false; }
   };
   const code = codeBoxes(() => !go.disabled && submit());
@@ -115,7 +113,7 @@ export function codeDialog(kind, email) {
     try { await asPerson(() => api("auth/resend", {})); code.clear(); return true; }
     catch (e) { setErr(err, friendly(e)); return e.code === "CODE_WAIT"; }
   });
-  const back = h("button", { type: "button", class: "ta-link", onclick: () => { dialog.close(); authDialog(login ? "login" : "signup"); } }, t(login ? "backToSignIn" : "otherEmail"));
+  const back = h("button", { type: "button", class: "ta-link", onclick: () => { authDialog(login ? "login" : "signup"); } }, t(login ? "backToSignIn" : "otherEmail"));
   const form = h("form", { class: "ta-form", novalidate: true },
     h("p", { class: "ta-lead" }, t(login ? "codeLeadLogin" : "codeLeadSignup", { email })),
     code.el,
@@ -161,7 +159,7 @@ export function detailsDialog() {
       toast(t("accountReady"));
     } catch (e2) {
       setErr(err, friendly(e2));
-      if (e2.code === "NO_STEP" || e2.code === "EMAIL_TAKEN") { dialog.close(); authDialog(e2.code === "EMAIL_TAKEN" ? "login" : "signup", { notice: friendly(e2) }); }
+      if (e2.code === "NO_STEP" || e2.code === "EMAIL_TAKEN") { authDialog(e2.code === "EMAIL_TAKEN" ? "login" : "signup", { notice: friendly(e2) }); }
     } finally { save.disabled = false; }
   });
   body.append(form);
@@ -177,15 +175,15 @@ export function forgotDialog(email = "") {
   const form = h("form", { class: "ta-form", novalidate: true },
     h("p", { class: "ta-lead" }, t("forgotLead")),
     field(t("email"), mail), err, go,
-    h("div", { class: "ta-links" }, h("button", { type: "button", class: "ta-link", onclick: () => { dialog.close(); authDialog("login", { email: mail.value.trim() }); } }, t("backToSignIn"))));
+    h("div", { class: "ta-links" }, h("button", { type: "button", class: "ta-link", onclick: () => { authDialog("login", { email: mail.value.trim() }); } }, t("backToSignIn"))));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     setErr(err, "");
     const v = mail.value.trim();
     if (!emailOk(v)) { setErr(err, t("err.BAD_EMAIL")); return; }
     go.disabled = true;
-    try { await asPerson(() => api("auth/reset/code", { email: v })); dialog.close(); resetDialog(v); }
-    catch (e2) { if (e2.code === "CODE_WAIT") { dialog.close(); resetDialog(v); } else setErr(err, friendly(e2)); }
+    try { await asPerson(() => api("auth/reset/code", { email: v })); resetDialog(v); }
+    catch (e2) { if (e2.code === "CODE_WAIT") { resetDialog(v); } else setErr(err, friendly(e2)); }
     finally { go.disabled = false; }
   });
   body.append(form);
@@ -195,8 +193,10 @@ export function forgotDialog(email = "") {
  * The code and the new password. `known`: the member is signed in (Edit profile's "Change / Add a password"), so the
  * words say plainly where the code went. Every other browser of the account is signed out; this one stays signed in.
  */
-export function resetDialog(email, { known = false, adding = false } = {}) {
-  const { dialog, body } = modal(t(adding ? "addPasswordTitle" : "newPasswordTitle"), "reset-title", { sticky: true });
+export function resetDialog(email, { known = false, adding = false, onCancel = null } = {}) {
+  // from Edit profile (`onCancel`): the account steps' size, a back mark and Cancel, both back to the profile
+  const { dialog, body } = modal(t(adding ? "addPasswordTitle" : "newPasswordTitle"), "reset-title",
+    { sticky: true, ...(onCancel ? { size: "acct", back: onCancel } : {}) });
   const pw = passwordField("new-password", t("passwordRule"));
   const code = codeBoxes(() => pw.input.focus());
   const err = alertSlot();
@@ -207,7 +207,8 @@ export function resetDialog(email, { known = false, adding = false } = {}) {
   });
   const form = h("form", { class: "ta-form", novalidate: true },
     h("p", { class: "ta-lead" }, t(known ? "resetLeadKnown" : "resetLead", { email })),
-    code.el, field(t("newPassword"), pw.el), err, go, h("div", { class: "ta-links" }, h("span", {}), again));
+    code.el, field(t("newPassword"), pw.el), err, go,
+    h("div", { class: "ta-links" }, onCancel ? h("button", { type: "button", class: "ta-link plain", onclick: onCancel }, t("cancel")) : h("span", {}), again));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     setErr(err, "");

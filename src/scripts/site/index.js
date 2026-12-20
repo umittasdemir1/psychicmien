@@ -1,6 +1,7 @@
 // What every page runs once it has loaded (Base.astro): one file, built once and kept by the browser.
 // The theme is set earlier, before the page paints (Base.astro's head), and so is the size of each screen-tall section.
 import "./currency.js";
+import "./lang.js";
 import "./theme.js";
 import "./saved.js";
 import "./cart.js";

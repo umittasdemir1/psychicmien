@@ -19,7 +19,8 @@
     "MAIL_FROM": "noreply@mail.wizyclub.com",
     "MAIL_NAME": "WizyClub"
   },
-  // Set in Cloudflare (local copies in .env.local; for wrangler dev in the git-ignored .dev.vars). Named here so the
+  // Set in Cloudflare (local copies in .env.local; for `npm run api:dev` in the git-ignored .dev.vars, with Turnstile's
+  // always-passing test secret). Named here so the
   // types are the same everywhere, also in CI where there is no .dev.vars.
   "secrets": { "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"] }
 }

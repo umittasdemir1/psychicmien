@@ -35,6 +35,16 @@ export const replaceList = (k, ids) => {
   listSet(k, ids.map((id) => known.get(id) ?? { id, usd: data[id]?.usd ?? null }));
 };
 
+// A member's lists come from their account (account/state.js), and this browser holds only a copy. `ACCOUNT_LISTS`
+// names whose they are; when the member is signed out, here or because the session ended, the copy goes.
+export const ACCOUNT_LISTS = "wizy.saved.merged";
+export const accountListsOf = () => { try { return localStorage.getItem(ACCOUNT_LISTS) || ""; } catch { return ""; } };
+export const forgetAccountLists = () => {
+  replaceList("fav", []);
+  replaceList("watch", []);
+  try { localStorage.removeItem(ACCOUNT_LISTS); } catch { /* private window */ }
+};
+
 // The saved list's own window (found by its title: other windows share its frame, .glass-dialog).
 const dialog = document.querySelector('dialog[aria-labelledby="saved-title"]');
 const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");

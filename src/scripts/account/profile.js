@@ -35,9 +35,9 @@ export function accountDialog() {
   body.append(h("div", { class: "ta-content acc" },
     h("div", { class: "ta-who" }, h("img", { class: "who-avatar", src: avatarSrc(u), width: "56", height: "56", alt: "" }),
       h("span", { class: "who-text" }, h("b", { translate: "no" }, name || u.email), name ? h("small", { translate: "no" }, u.email) : null)),
-    h("div", { class: "acc-list" }, row(t("editProfile"), () => { dialog.close(); editDialog(); })),
-    h("div", { class: "acc-list" }, row(t("linkedAccounts"), () => { dialog.close(); linksDialog(); }, linksPill())),
-    h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { dialog.close(); deleteDialog(); } }, t("deleteAccount")), out)));
+    h("div", { class: "acc-list" }, row(t("editProfile"), () => { editDialog(); })),
+    h("div", { class: "acc-list" }, row(t("linkedAccounts"), () => { linksDialog(); }, linksPill())),
+    h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));
 }
 
 /** The linked accounts' marks in a glass pill: coloured when linked, faint when not; checked again as it opens. */
@@ -53,7 +53,7 @@ function linksPill() {
  */
 export function editDialog() {
   const u = me();
-  const { dialog, body } = modal(u.username ? `@${u.username}` : t("yourDetails"), "details-title", { sticky: true, size: "acct", back: (d) => { d.close(); accountDialog(); } });
+  const { dialog, body } = modal(u.username ? `@${u.username}` : t("yourDetails"), "details-title", { sticky: true, size: "acct", back: (d) => { accountDialog(); } });
   const fn = h("input", { name: "given-name", autocomplete: "given-name", value: u.firstName || "", placeholder: t("firstName"), "aria-label": t("firstName") });
   const ln = h("input", { name: "family-name", autocomplete: "family-name", value: u.lastName || "", placeholder: t("lastName"), "aria-label": t("lastName") });
   const uname = h("input", { name: "username", value: u.username || "", autocomplete: "off", spellcheck: "false", autocapitalize: "off", maxlength: "30", dir: "ltr", "aria-label": t("username") });
@@ -93,21 +93,15 @@ export function editDialog() {
     inline(() => [fn.value.trim(), ln.value.trim()].filter(Boolean).join(" ") || t("yourName"), "det-name", [fn, ln], fn),
     inline(() => `@${uname.value.trim().replace(/^@/, "") || "…"}`, "det-user", [h("span", { class: "un-at" }, "@"), uname, dice], uname));
 
-  // a new password, as Forgot password: a code to the account's email, then the new one; the page stays signed in
-  const passwordRow = async (e) => {
-    const b = e.currentTarget, adding = !me().hasPassword;
-    b.disabled = true;
-    try { await asPerson(() => api("auth/reset/code", { email: me().email })); dialog.close(); resetDialog(me().email, { known: true, adding }); }
-    catch (e2) { if (e2.code === "CODE_WAIT") { dialog.close(); resetDialog(me().email, { known: true, adding }); } else setErr(err, friendly(e2)); }
-    finally { b.disabled = false; }
-  };
+  // a new password: first a window that says a code will be sent (nothing goes out on a stray tap), then the code
+  const passwordRow = () => passwordDialog(!me().hasPassword);
   const form = h("form", { class: "ta-form det-form", novalidate: true },
     face,
     h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("birthDate"))), bd.el),
     h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("country"))), country.el),
     h("div", { class: "acc-list det-password" },
       row(t(u.hasPassword ? "changePassword" : "addPassword"), passwordRow),
-      row(t("contactPrefs"), () => { dialog.close(); contactDialog(); })),
+      row(t("contactPrefs"), () => { contactDialog(); })),
     err,
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag tag-btn", onclick: () => dialog.close() }, t("cancel")), save));
   form.addEventListener("submit", async (e) => {
@@ -170,7 +164,7 @@ function avatarDialog(onDone) {
  */
 function contactDialog() {
   const u = me();
-  const { body } = modal(t("contactPrefs"), "contact-title", { size: "acct", back: (d) => { d.close(); editDialog(); } });
+  const { body } = modal(t("contactPrefs"), "contact-title", { size: "acct", back: (d) => { editDialog(); } });
   const twofaNote = h("p", { class: "ta-why acc-note" });
   const drawTwofa = () => { twofaNote.textContent = t(!me().hasPassword ? "twofaNoPassword" : me().twofa ? "twofaEvery" : "twofaNeeded"); };
   const twofa = segmented([["0", t("whenNeeded"), "shield"], ["1", t("everyTime"), "shield-check"]], u.twofa || !u.hasPassword ? "1" : "0", async (v, undo) => {
@@ -211,7 +205,7 @@ function contactDialog() {
 
 /** Linked accounts: Google, linked (its email under it, "Unlink") or not ("Link", which goes to Google and back here). */
 export function linksDialog(back = {}) {
-  const { body } = modal(t("linkedAccounts"), "links-title", { size: "acct", back: (d) => { d.close(); accountDialog(); } });
+  const { body } = modal(t("linkedAccounts"), "links-title", { size: "acct", back: (d) => { accountDialog(); } });
   const err = alertSlot(back.error || "");
   const list = h("div", { class: "acc-list links-list" });
   const link = (p) => { location.href = `${API}/auth/${p}?${new URLSearchParams({ link: "1", back: location.pathname + location.search, lang: LANG })}`; };
@@ -238,31 +232,74 @@ export function linksDialog(back = {}) {
   if (back.linked && PROVIDERS[back.linked]) toast(t("linkedToast", { p: PROVIDERS[back.linked][0] }));
 }
 
-/** Deleting the account: what goes, then the password (members who have one) or a code from the email to confirm. */
-function deleteDialog() {
-  const u = me();
-  const { dialog, body } = modal(t("deleteTitle"), "delete-title", { sticky: true, size: "acct", back: (d) => { d.close(); accountDialog(); } });
-  const pw = u.hasPassword ? passwordField("current-password", t("yourPassword")) : null;
-  const code = u.hasPassword ? null : codeBoxes();
+/**
+ * Change (or add) a password, from Edit profile: the code is sent only when the member asks for it, then the code and
+ * the new password (resetDialog, as Forgot password). Cancel and the back mark return to the profile.
+ */
+function passwordDialog(adding) {
+  const email = me().email;
+  const { body } = modal(t(adding ? "addPasswordTitle" : "newPasswordTitle"), "password-title", { sticky: true, size: "acct", back: () => editDialog() });
   const err = alertSlot();
-  const go = h("button", { type: "submit", class: "ta-submit wide danger" }, t("deleteForGood"));
-  let sent = false;
-  const sendCode = async () => {
-    try { await api("account/delete/code", {}); sent = true; return true; }
-    catch (e) { if (e.code === "CODE_WAIT") { sent = true; return true; } setErr(err, friendly(e)); return false; }
-  };
-  const confirm = pw
-    ? field(t("confirmWithPassword"), pw.el)
-    : h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("confirmWithCode", { email: u.email }))), code.el);
+  const send = h("button", { type: "submit", class: "hashtag tag-btn strong" }, t("sendCode"));
+  const next = () => resetDialog(email, { known: true, adding, onCancel: () => editDialog() });
   const form = h("form", { class: "ta-form", novalidate: true },
-    h("p", { class: "ta-lead" }, t("deleteLead")),
-    h("p", { class: "ta-why" }, t("deleteWhy")),
-    confirm, err, go,
-    h("div", { class: "ta-links" }, h("button", { type: "button", class: "ta-link plain", onclick: () => { dialog.close(); accountDialog(); } }, t("keepAccount")),
-      code ? resendLink(dialog, sendCode) : h("span", {})));
+    h("p", { class: "ta-lead" }, t("pwSendLead", { email })),
+    err,
+    h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag tag-btn", onclick: () => editDialog() }, t("cancel")), send));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     setErr(err, "");
+    send.disabled = true;
+    try { await asPerson(() => api("auth/reset/code", { email })); next(); }
+    catch (e2) { if (e2.code === "CODE_WAIT") next(); else setErr(err, friendly(e2)); }
+    finally { send.disabled = false; }
+  });
+  body.append(form);
+}
+
+/** Deleting the account: what goes, then the password (members who have one) or a code from the email to confirm. */
+function deleteDialog() {
+  const u = me();
+  const { dialog, body } = modal(t("deleteTitle"), "delete-title", { sticky: true, size: "acct", back: () => accountDialog() });
+  const pw = u.hasPassword ? passwordField("current-password", t("yourPassword")) : null;
+  const code = u.hasPassword ? null : codeBoxes();
+  const err = alertSlot();
+  // without a password the code is sent only when asked (a stray tap sends no email): the button first sends it, then
+  // the code boxes open and it becomes the red "delete for good"
+  let sent = !!pw;
+  const go = h("button", { type: "submit", class: `ta-submit wide${sent ? " danger" : ""}` }, t(sent ? "deleteForGood" : "sendCode"));
+  const sendCode = async () => {
+    try { await api("account/delete/code", {}); return true; }
+    catch (e) { if (e.code === "CODE_WAIT") return true; setErr(err, friendly(e)); return false; }
+  };
+  const confirm = pw
+    ? field(t("confirmWithPassword"), pw.el)
+    : h("div", { class: "ta-field", hidden: true }, h("span", { class: "ta-label" }, h("span", {}, t("confirmWithCode", { email: u.email }))), code.el);
+  const ask = pw ? null : h("p", { class: "ta-why" }, t("deleteSendLead", { email: u.email }));
+  const again = h("span", {}); // "send a new code" takes its place once the first code is out
+  const form = h("form", { class: "ta-form", novalidate: true },
+    h("p", { class: "ta-lead" }, t("deleteLead")),
+    h("p", { class: "ta-why" }, t("deleteWhy")),
+    ask, confirm, err, go,
+    h("div", { class: "ta-links" }, h("button", { type: "button", class: "ta-link plain", onclick: () => accountDialog() }, t("keepAccount")), again));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setErr(err, "");
+    if (!sent) {
+      go.disabled = true;
+      if (await sendCode()) {
+        sent = true;
+        ask.remove();
+        confirm.hidden = false;
+        confirm.classList.add("ta-reveal");
+        again.replaceWith(resendLink(dialog, sendCode));
+        go.textContent = t("deleteForGood");
+        go.classList.add("danger");
+        code.input.focus();
+      }
+      go.disabled = false;
+      return;
+    }
     if (pw && !pw.input.value) { setErr(err, t("typePassword")); pw.input.focus(); return; }
     if (code && code.input.value.length !== 6) { setErr(err, t("typeCode")); code.input.focus(); return; }
     go.disabled = true;
@@ -274,7 +311,5 @@ function deleteDialog() {
     } catch (e2) { setErr(err, friendly(e2)); } finally { go.disabled = false; }
   });
   body.append(form);
-  // without a password, the code goes as the window opens
-  if (code) sendCode().then((ok) => ok && sent && code.input.focus());
-  else setTimeout(() => pw.input.focus(), 50);
+  if (pw) setTimeout(() => pw.input.focus(), 50);
 }

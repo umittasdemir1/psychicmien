@@ -1,5 +1,6 @@
 ---
-// Root URL: sends the visitor to their browser's language when we have it, otherwise to English. Cloudflare
+// Root URL: sends the visitor to the language they chose last (wizy.lang, src/scripts/site/lang.js), else to their
+// browser's language when we have it, otherwise to English. Cloudflare
 // serves it as a plain static file (no Worker code runs), so the redirect happens here, in the browser.
 import { DEFAULT_LOCALE, LOCALES } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
@@ -15,7 +16,9 @@ const targets = Object.fromEntries(LOCALES.map((l) => [l, localeUrl(l)]));
     <link rel="canonical" href={new URL(fallback, Astro.site)} />
     <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
     <script is:inline define:vars={{ targets, fallback }}>
-      const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+      let chosen = "";
+      try { chosen = localStorage.getItem("wizy.lang") || ""; } catch {}
+      const prefs = [chosen, ...(navigator.languages?.length ? navigator.languages : [navigator.language || ""])];
       const hit = prefs.map((p) => p.slice(0, 2).toLowerCase()).find((p) => p in targets);
       location.replace(hit ? targets[hit] : fallback);
     </script>

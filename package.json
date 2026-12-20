@@ -18,7 +18,7 @@
     "sync:whop": "node --experimental-strip-types scripts/sync-whop.ts",
     "api:types": "wrangler types -c api/wrangler.jsonc api/worker-configuration.d.ts",
     "api:check": "npm run api:types && tsc -p api",
-    "api:dev": "wrangler dev -c api/wrangler.jsonc"
+    "api:dev": "wrangler dev -c api/wrangler.jsonc --var DEV:1"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
