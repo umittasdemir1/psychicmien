@@ -112,32 +112,68 @@
   block-size: 32px;
 }
 
+/* Phones: one clean row across the bottom: picture, the title over the price, the button, the close. */
 @media (max-width: 640px) {
   .cart-remind {
     inset-block-end: calc(8px + env(safe-area-inset-bottom));
     inset-inline: 8px;
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
     inline-size: auto;
-    padding: 10px;
-    padding-inline-end: 36px;
-    border-radius: 16px;
+    padding: 8px;
+    padding-inline-end: 40px;
+    border-radius: 14px;
   }
 
   .cr-pic {
-    inline-size: 64px;
-    block-size: 64px;
-    border-radius: 10px;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 8px;
+  }
+
+  .cr-main {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title go" "price go";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 0;
   }
 
   .cr-title {
-    font-size: 14px;
+    grid-area: title;
+    overflow-x: clip;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cr-name {
+    display: none;
+  }
+
+  .cr-price {
+    grid-area: price;
+    overflow-x: clip;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .cr-go {
-    justify-self: stretch;
-    min-block-size: 2.1rem;
-    margin-block-start: 4px;
+    grid-area: go;
+    min-block-size: 2rem;
+    margin: 0;
+    padding: 0.35rem 0.9rem;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .cr-x {
+    inset-block-start: 50%;
+    inline-size: 30px;
+    block-size: 30px;
+    transform: translateY(-50%);
   }
 }
 
