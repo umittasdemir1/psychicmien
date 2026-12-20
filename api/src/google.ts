@@ -8,9 +8,8 @@
  * "Link" from the account window ties a Google account to the member signed in.
  * Redirect URI registered at Google: https://api.wizyclub.com/auth/google/callback
  */
-import { cleanEmail, currentUser, issueCode, langIn, rememberDevice, setPending, startSession, USER_COLS, userByEmail, type User } from "./auth.ts";
+import { cleanEmail, currentUser, issueCode, langIn, rememberDevice, setPending, signedIn, startSession, USER_COLS, userByEmail, type User } from "./auth.ts";
 import { cookieOf, fail, json, limited, secure, withCookie, type Ctx } from "./http.ts";
-import { signedIn } from "./profile.ts";
 
 export const PROVIDERS = ["google"] as const;
 export type Provider = (typeof PROVIDERS)[number];

@@ -1,9 +1,11 @@
 // Who is signed in on this browser (`me`, as the API's publicUser gives it) and which step of signing up or in it is at
-// (`pending`). showMe() applies a new answer everywhere: the menu's account cards, the favourites and the watchlist
-// (kept with the account), and the site language and currency the member uses.
+// (`pending`). showMe() applies a new answer everywhere: the menu's account cards, the member's own things (lists, cart,
+// orders, coupons: only in the account, site/member.js), and the site language and currency the member uses.
 import { chooseCurrency, currencyCode } from "../site/currency.js";
 import { rememberLang, savedLang } from "../site/lang.js";
-import { ACCOUNT_LISTS, accountListsOf, forgetAccountLists, listGet, ready as savedReady, replaceList, savedHooks } from "../site/saved.js";
+import { forgetGuestCart, guestCart } from "../site/cart.js";
+import { connect, fill, leave, member, memberSettled } from "../site/member.js";
+import { forgetGuestLists, guestLists, oldCopyOf, ready as savedReady } from "../site/saved.js";
 import { api } from "./api.js";
 import { API, t } from "./words.js";
 
@@ -30,20 +32,21 @@ function drawCards() {
   }
 }
 
-// Favourites and the watchlist go with the account. The first sign-in on a browser adds what it had saved to the account
-// (nothing is lost); after that the account's lists are the ones shown, on every device. Signing out takes them off.
-async function syncSaved(u) {
+// A member's lists, cart, orders and coupons come from the account. At sign-in, what this browser held as a guest
+// (lists, cart) is added to the account (nothing is lost) and leaves the browser. A copy of the lists an older version
+// of the site kept for a member is added too when it is theirs, and dropped when it is another member's.
+async function syncStore(u) {
   await savedReady;
-  const owner = accountListsOf();
-  if (owner && owner !== u.email) forgetAccountLists(); // another member's copy: never merged into this account
+  const owner = oldCopyOf();
+  if (owner && owner !== u.email) forgetGuestLists();
+  const lists = guestLists(), cart = guestCart();
+  const moving = lists.fav.length + lists.watch.length + cart.length > 0;
   try {
-    const lists = accountListsOf() === u.email
-      ? await api("items")
-      : await api("items/merge", { fav: listGet("fav").map((it) => it.id), watch: listGet("watch").map((it) => it.id) });
-    replaceList("fav", lists.fav);
-    replaceList("watch", lists.watch);
-    try { localStorage.setItem(ACCOUNT_LISTS, u.email); } catch { /* private window */ }
-  } catch { /* offline: this browser's lists stay as they are */ }
+    fill(moving ? await api("store/merge", { ...lists, cart }) : await api("store"));
+    if (moving || owner) { forgetGuestLists(); forgetGuestCart(); }
+  } catch {
+    memberSettled(); // offline: the page carries on, empty, until the next visit
+  }
 }
 
 /** Applies who is signed in (a user, or null after signing out or deleting the account). */
@@ -54,9 +57,9 @@ export function showMe(user) {
   state.me = user;
   if (user) state.pending = null;
   drawCards();
-  savedHooks.change = user ? (kind, listingId, on) => api("items", { kind, listingId, on }).catch(() => {}) : null;
+  connect(user ? api : null);
   if (user && user.email !== was) {
-    syncSaved(user);
+    syncStore(user);
     // the language and currency the member chose go with the account: a new browser takes them (the language for the
     // next visit to wizyclub.com, the currency at once); a choice made on this browser is saved to the account
     const chosen = savedLang();
@@ -65,9 +68,9 @@ export function showMe(user) {
     if (user.currency && user.currency !== currencyCode()) chooseCurrency(user.currency);
     else if (!user.currency && currencyCode() !== "USD") api("account/currency", { currency: currencyCode() }).catch(() => {});
   }
-  // signed out here, or the session ended elsewhere (expired, signed out on another device): the account's lists leave
-  // this browser either way
-  if (!user && (was || accountListsOf())) forgetAccountLists();
+  // signed out here, or the session ended elsewhere (expired, signed out on another device): the member's things leave
+  // the page
+  if (!user && (was || member.on)) leave();
 }
 
 document.addEventListener("wizy:currency", () => {

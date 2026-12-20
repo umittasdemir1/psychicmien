@@ -1,11 +1,13 @@
-// The cart (src/components/site/CartDrawer.astro and the bag in the header): readings to pay for on the site, kept in
-// this browser. Each line is a reading, its quantity and the answers it was added with; the same reading added again
+// The cart (src/components/site/CartDrawer.astro, the bag in the header and the menu's Cart row): readings to pay for
+// on the site, kept in this browser for a guest and only in the account for a member (member.js; a guest's cart moves
+// into the account at sign-in). Each line is a reading, its quantity and the answers it was added with; the same reading added again
 // with the same answers adds to its line. Names, pictures, prices and Whop plans come from /data/saved-{lang}.json
 // (saved.js): a reading that can no longer be bought on the site (no plan) drops out of the cart.
 // At most MAX_LINES lines: the whole order travels to Whop as one payment, whose metadata holds up to 40 pairs, and each
 // line's answers take up to 8 of them (src/scripts/checkout.js).
-import { el } from "./dom.js";
+import { el, menu } from "./dom.js";
 import { money } from "./currency.js";
+import { member, memberReady, send } from "./member.js";
 import { data, ready, isLoaded } from "./saved.js";
 
 const KEY = "wizy.cart";
@@ -15,31 +17,58 @@ const drawer = document.querySelector(".cart-drawer");
 
 /** The lines: { k, id, qty, a } (k a key of the line, a the answers). Until the readings have arrived every kept line
  * counts; after that only those still sold on the site. */
-export function cartGet() {
+function localGet() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "[]");
-    return Array.isArray(v) ? v.filter((l) => l && l.id && (!isLoaded() || data[l.id]?.plan)) : [];
+    return Array.isArray(v) ? v.filter((l) => l && l.id) : [];
   } catch {
     return [];
   }
 }
 
-function cartSet(lines) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(lines));
-  } catch {}
+export function cartGet() {
+  return (member.on ? member.cart : localGet()).filter((l) => !isLoaded() || data[l.id]?.plan);
+}
+
+/** A guest's cart, to move into the account at sign-in; then it leaves this browser. */
+export const guestCart = localGet;
+export const forgetGuestCart = () => {
+  try { localStorage.removeItem(KEY); } catch {}
+};
+
+/** Settled once the readings and (for a member) the account's cart are here. */
+export const cartReady = Promise.all([ready, memberReady]);
+
+// "wizy:cart" tells the page (checkout) the cart changed: only when it really did, not at every answer of the account.
+let shownCart = "";
+function changed() {
   draw();
+  const now = JSON.stringify(cartGet());
+  if (now === shownCart) return;
+  shownCart = now;
   document.dispatchEvent(new Event("wizy:cart"));
 }
 
-export const cartClear = () => cartSet([]);
+function cartSet(lines) {
+  if (member.on) {
+    member.cart = lines;
+    send("cart", { lines });
+  } else {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(lines));
+    } catch {}
+  }
+  changed();
+}
+
+export const cartClear = () => memberReady.then(() => cartSet([]));
 
 const sameAnswers = (a, b) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
 const maxOf = (id) => data[id]?.max || 1;
 
 /** Adds `qty` of reading `id` with its answers. False when the cart already holds MAX_LINES other lines. */
 export const cartAdd = (id, qty, answers) =>
-  ready.then(() => {
+  cartReady.then(() => {
     if (!data[id]?.plan) return false;
     const lines = cartGet();
     const hit = lines.find((l) => l.id === id && sameAnswers(l.a, answers));
@@ -53,9 +82,18 @@ export const cartAdd = (id, qty, answers) =>
 const setQty = (k, qty) => cartSet(cartGet().map((l) => (l.k === k ? { ...l, qty: Math.min(maxOf(l.id), Math.max(1, qty)) } : l)));
 const removeLine = (k) => cartSet(cartGet().filter((l) => l.k !== k));
 
-/** The number of readings in the cart, on the header's red dot. */
+/** The number of readings in the cart, on the header's red dot and the menu's Cart row (with their pictures). */
 function drawCount() {
-  const n = cartGet().reduce((sum, l) => sum + l.qty, 0);
+  const lines = cartGet();
+  const n = lines.reduce((sum, l) => sum + l.qty, 0);
+  document.querySelectorAll("[data-cart-row]").forEach((row) => {
+    row.querySelector(".sv-pics").replaceChildren(...lines.filter((l) => data[l.id]).slice(0, 3)
+      .map((l) => el("span", { class: "sv-pic" }, el("img", { src: data[l.id].img, alt: "", width: "18", height: "18" }))));
+    const count = row.querySelector(".sv-count");
+    count.textContent = String(n);
+    count.classList.toggle("none", !n);
+    row.setAttribute("aria-label", `${row.dataset.label}: ${n}`);
+  });
   document.querySelectorAll("[data-cart-count]").forEach((c) => {
     c.textContent = n > 9 ? "9+" : String(n);
     c.hidden = n === 0;
@@ -105,7 +143,7 @@ function draw() {
 
 /** Opens the cart; `full`: say the cart has no room for another reading. */
 export const openCart = (full = false) =>
-  ready.then(() => {
+  cartReady.then(() => {
     if (!drawer) return;
     const note = drawer.querySelector(".cart-note");
     note.textContent = note.dataset.full.replace("{n}", String(MAX_LINES));
@@ -116,7 +154,11 @@ export const openCart = (full = false) =>
   });
 
 if (drawer) {
-  document.querySelectorAll("[data-cart-open]").forEach((b) => b.addEventListener("click", () => openCart()));
+  document.querySelectorAll("[data-cart-open]").forEach((b) => b.addEventListener("click", () => {
+    // from the menu: the menu closes, the cart opens in its place
+    if (menu?.contains(b)) menu.open = false;
+    openCart();
+  }));
   drawer.querySelector(".cart-x").addEventListener("click", () => drawer.close());
   // A click on the dimmed page beside the panel closes it.
   drawer.addEventListener("click", (e) => {
@@ -125,8 +167,10 @@ if (drawer) {
   });
   document.addEventListener("wizy:currency", draw);
   addEventListener("storage", (e) => {
-    if (e.key === KEY) draw();
+    if (e.key === KEY && !member.on) changed();
   });
+  document.addEventListener("wizy:member", changed);
   drawCount();
   ready.then(drawCount);
+  cartReady.then(() => { shownCart = JSON.stringify(cartGet()); });
 }

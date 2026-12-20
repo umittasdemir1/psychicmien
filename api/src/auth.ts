@@ -12,7 +12,7 @@
  * member may add a password later.
  */
 import { codeEmail, LANGS, LOGO_ATTACHMENTS, type Purpose } from "./email.ts";
-import { cookieOf, fail, istanbulDay, isLocal, secure, sha256, type Ctx } from "./http.ts";
+import { body, cookieOf, fail, istanbulDay, isLocal, secure, sha256, type Ctx } from "./http.ts";
 
 export { LANGS, type Purpose };
 export const CODE_SECONDS = 10 * 60;
@@ -328,3 +328,10 @@ export function details(b: Record<string, unknown>): { first: string | null; las
   const country = typeof b.country === "string" && /^[A-Z]{2}$/.test(b.country) ? b.country : null;
   return { first, last, birth, country };
 }
+
+/** Runs a handler for the signed-in member only (GET without a body, POST with its JSON). */
+export const signedIn = (fn: (c: Ctx, u: User, b: Record<string, unknown>) => Promise<Response>) => async (c: Ctx) => {
+  const u = await currentUser(c);
+  if (!u) return fail("SIGNED_OUT", "Sign in first.", 401);
+  return fn(c, u, c.req.method === "GET" ? {} : await body(c));
+};

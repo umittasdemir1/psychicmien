@@ -136,8 +136,12 @@ değil, süreli KV kayıtlarında.
       Geri ve ileri adımlar pencereyi yerinde değiştirir; şifre ve hesap silme kodu yalnızca "Kod gönder"le gider.
 - [x] 4.4 **[Ben]** Menüdeki hesap kartı: "giriş yaptı" işareti varsa `GET /me` çağrılır, yoksa hiç istek gitmez.
 - [x] 4.5 **[Ben]** Favoriler ve takip listesi: girişte tarayıcıdakiler hesaba eklenir (birleştirilir, silinmez);
-      girişten sonra hesaptan okunur; oturum bitince (çıkış, başka cihaz, süre) tarayıcıdaki kopya silinir. Dil
+      girişten sonra hesaptan okunur. 2026-12-20'den beri tarayıcıda hiç kopya tutulmaz (4.7). Dil
       (`wizy.lang`, wizyclub.com son seçilen dilde açılır) ve para birimi de hesapla gider.
+- [x] 4.7 **[Ben]** (2026-12-20) Menüde Siparişler, Sepet, Kuponlarım. Üyenin favorileri, takip listesi, sepeti,
+      siparişleri ve kuponları yalnız D1'de (`GET /store`, `POST /store/merge`, `POST /items`, `POST /cart`); misafirin
+      listeleri ve sepeti tarayıcıda, girişte hesaba taşınır ve tarayıcıdan silinir. Siparişler Whop webhook'undan
+      (`POST /webhooks/whop`), kuponlar `npm run coupon` ile.
 - [x] 4.6 **[Ben]** `public/_headers` dosyasında CSP: `api.wizyclub.com`, Turnstile ve Google adreslerine izin.
       (2026-12-20: sitede CSP yok, engelleyen bir şey yok; CSP eklenirse bu üç adres eklenmeli.)
 - [x] 4.7 **[Ben]** Gizlilik politikası 5 dilde hesaplara göre güncellendi (2026-12-20): hesapta tutulanlar, Google

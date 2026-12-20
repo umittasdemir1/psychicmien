@@ -4,6 +4,7 @@
 import { api, friendly } from "./api.js";
 import { authDialog, resume } from "./auth.js";
 import { accountDialog, linksDialog } from "./profile.js";
+import { memberSettled } from "../site/member.js";
 import { showMe, state } from "./state.js";
 import { toast } from "./ui.js";
 import { ready, t } from "./words.js";
@@ -22,7 +23,9 @@ export async function start() {
     const r = await api("me");
     state.pending = r.pending || null;
     showMe(r.user);
-  } catch { /* offline: the card keeps "Sign in" */ }
+  } catch {
+    memberSettled(); // offline: the card keeps "Sign in"
+  }
   if (linked || error === "LINK_TAKEN") { if (state.me) linksDialog({ linked, error: error ? friendly({ code: error }) : "" }); }
   else if (error) authDialog("login", { notice: friendly({ code: error }) });
   else if (step && state.pending) resume();

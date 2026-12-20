@@ -1,9 +1,12 @@
-// Favorites (heart) and watchlist (bookmark): reading ids kept in this browser, newest first. The watchlist also keeps
-// the price when added, to show the change since. Cards, the menu rows and the dialog all follow.
+// The menu's own lists and their window: favorites (heart) and the watchlist (bookmark), and for a member also their
+// orders and coupons. The watchlist also keeps the price when added, to show the change since. Cards, the menu rows and
+// the window all follow.
+// A guest's lists are kept in this browser; a member's live only in their account (member.js), changes go there.
 // The readings' names, pictures and prices come from /data/saved-{lang}.json (src/lib/saved-data.ts), named by the
 // page's <link id="saved-data"> and fetched once; the browser keeps it, so other pages read it from its cache.
 import { el, menu } from "./dom.js";
 import { money, priceNodes } from "./currency.js";
+import { member, memberReady, send } from "./member.js";
 
 export let data = {};
 export let popular = [];
@@ -14,79 +17,162 @@ export const ready = fetch(document.getElementById("saved-data").href)
   .then((j) => { data = j.items; popular = j.popular.filter((id) => data[id]); loaded = true; drawSaved(); })
   .catch(() => {});
 
+// ---------- the lists: a guest's in this browser, a member's in the account ----------
 const STORE = { fav: "wizy.saved.fav", watch: "wizy.saved.watch" };
-// Until the readings have arrived every kept id counts; after that only the readings still on sale.
-export const listGet = (k) => {
-  try { const v = JSON.parse(localStorage.getItem(STORE[k]) || "[]"); return Array.isArray(v) ? v.filter((it) => !loaded || data[it.id]) : []; } catch { return []; }
+const localGet = (k) => {
+  try { const v = JSON.parse(localStorage.getItem(STORE[k]) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
 };
-const listSet = (k, items) => { try { localStorage.setItem(STORE[k], JSON.stringify(items)); } catch {} drawSaved(); };
-/** Signed in, every change also goes to the account (src/scripts/account/state.js sets `change`). */
-export const savedHooks = { change: null };
-const toggleSaved = (k, id) => ready.then(() => {
-  if (!loaded) return;
-  const items = listGet(k), i = items.findIndex((it) => it.id === id);
-  if (i >= 0) items.splice(i, 1); else items.unshift({ id, usd: data[id].usd });
-  listSet(k, items);
-  savedHooks.change?.(k, id, i < 0);
+const localSet = (k, items) => { try { localStorage.setItem(STORE[k], JSON.stringify(items)); } catch {} drawSaved(); };
+
+/** A list, newest first: { id, usd }. Until the readings have arrived every kept id counts; after that only the
+ * readings still on sale. */
+export const listGet = (k) => (member.on ? member[k] : localGet(k)).filter((it) => !loaded || data[it.id]);
+
+/** A guest's lists, to move into the account at sign-in; then they leave this browser. */
+export const guestLists = () => ({ fav: localGet("fav"), watch: localGet("watch") });
+export const forgetGuestLists = () => {
+  for (const key of [...Object.values(STORE), OLD_COPY]) try { localStorage.removeItem(key); } catch { /* private window */ }
+  drawSaved();
+};
+// Until 2026-12-20 this browser also held a copy of a member's lists, named by this key (the member's email).
+export const OLD_COPY = "wizy.saved.merged";
+export const oldCopyOf = () => { try { return localStorage.getItem(OLD_COPY) || ""; } catch { return ""; } };
+
+const setSaved = (k, id, on) => Promise.all([ready, memberReady]).then(() => {
+  if (!loaded || !data[id]) return;
+  const usd = data[id].usd;
+  const next = (items) => (on ? [{ id, usd }, ...items.filter((it) => it.id !== id)] : items.filter((it) => it.id !== id));
+  if (!member.on) return localSet(k, next(localGet(k)));
+  member[k] = next(member[k]);
+  drawSaved();
+  send("items", { kind: k, listingId: id, on, usd });
 });
-/** The account's list in its order (reading ids): the watchlist keeps the price it was added at when this browser has it. */
-export const replaceList = (k, ids) => {
-  const known = new Map(listGet(k).map((it) => [it.id, it]));
-  listSet(k, ids.map((id) => known.get(id) ?? { id, usd: data[id]?.usd ?? null }));
-};
+const toggleSaved = (k, id) => setSaved(k, id, !listGet(k).some((it) => it.id === id));
 
-// A member's lists come from their account (account/state.js), and this browser holds only a copy. `ACCOUNT_LISTS`
-// names whose they are; when the member is signed out, here or because the session ended, the copy goes.
-export const ACCOUNT_LISTS = "wizy.saved.merged";
-export const accountListsOf = () => { try { return localStorage.getItem(ACCOUNT_LISTS) || ""; } catch { return ""; } };
-export const forgetAccountLists = () => {
-  replaceList("fav", []);
-  replaceList("watch", []);
-  try { localStorage.removeItem(ACCOUNT_LISTS); } catch { /* private window */ }
+// ---------- orders and coupons (members only) ----------
+const lang = document.documentElement.lang;
+const day = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" });
+const inCurrency = (amount, currency) => {
+  try { return new Intl.NumberFormat(lang, { style: "currency", currency: currency.toUpperCase() }).format(amount); } catch { return `${amount} ${currency.toUpperCase()}`; }
 };
+const spent = (c) => !!c.used || (c.expires && c.expires * 1000 < Date.now());
+const ordersGet = () => member.orders;
+/** Active coupons first, used and expired ones under them. */
+const couponsGet = () => [...member.coupons].sort((a, b) => Number(spent(a)) - Number(spent(b)));
 
-// The saved list's own window (found by its title: other windows share its frame, .glass-dialog).
+// ---------- the window (found by its title: other windows share its frame, .glass-dialog) ----------
 const dialog = document.querySelector('dialog[aria-labelledby="saved-title"]');
 const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");
+const icons = dialog.querySelector("#saved-icons").content;
+const icon = (name) => icons.querySelector(`[data-icon="${name}"]`).cloneNode(true);
 let kind = "fav";
+
+const countOf = (k) => (k === "orders" ? ordersGet().length : k === "coupons" ? member.coupons.filter((c) => !spent(c)).length : listGet(k).length);
+const picsOf = (k) => (k === "orders" ? ordersGet().map((o) => o.lines.find((l) => data[l.id])?.id) : k === "coupons" ? [] : listGet(k).map((it) => it.id))
+  .filter((id) => data[id]).slice(0, 3);
 
 export function drawSaved() {
   for (const k of ["fav", "watch"]) {
-    const items = listGet(k), ids = new Set(items.map((it) => it.id));
+    const ids = new Set(listGet(k).map((it) => it.id));
     document.querySelectorAll(`[data-save="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", String(ids.has(Number(b.dataset.id)))));
+  }
+  for (const k of ["fav", "watch", "orders", "coupons"]) {
+    const n = countOf(k);
     document.querySelectorAll(`[data-saved="${k}"]`).forEach((row) => {
-      row.querySelector(".sv-pics").replaceChildren(...items.filter((it) => data[it.id]).slice(0, 3).map((it) => el("span", { class: "sv-pic" }, el("img", { src: data[it.id].img, alt: "", width: "18", height: "18" }))));
+      row.querySelector(".sv-pics").replaceChildren(...picsOf(k).map((id) => el("span", { class: "sv-pic" }, el("img", { src: data[id].img, alt: "", width: "18", height: "18" }))));
       const count = row.querySelector(".sv-count");
-      count.textContent = String(items.length);
-      count.classList.toggle("none", !items.length);
-      row.setAttribute("aria-label", `${row.querySelector(":scope > span").textContent}: ${items.length}`);
+      count.textContent = String(n);
+      count.classList.toggle("none", !n);
+      row.setAttribute("aria-label", `${row.querySelector(":scope > span").textContent}: ${n}`);
     });
   }
-  if (dialog.open) drawDialog();
+  // Orders and coupons are a member's: their rows open softly once the account's things are here, and close at sign-out.
+  const shown = member.on && !!member.tag;
+  document.querySelectorAll(".member-only").forEach((w) => { w.classList.toggle("is-on", shown); w.inert = !shown; });
+  if (dialog.open) {
+    if (!shown && (kind === "orders" || kind === "coupons")) dialog.close();
+    else drawDialog();
+  }
+}
+
+const empty = (text) => el("li", { class: "saved-empty" }, text);
+
+function savedRow(it) {
+  const d = data[it.id];
+  const pct = kind === "watch" && it.usd && d.usd ? (d.usd / it.usd - 1) * 100 : null;
+  const change = kind !== "watch" ? null : el("span", { class: `saved-ch ${pct == null || Math.abs(pct) < 0.05 ? "none" : pct > 0 ? "up" : "down"}` },
+    pct == null || Math.abs(pct) < 0.05 ? "0%" : `${pct > 0 ? "+" : ""}${pct.toFixed(Math.abs(pct) < 10 ? 1 : 0)}%`);
+  const remove = el("button", { type: "button", class: "f-clear", "aria-label": list.dataset.remove, title: list.dataset.remove }, icon("x"));
+  const k = kind;
+  remove.addEventListener("click", () => setSaved(k, it.id, false));
+  return el("li", { class: "saved-row" },
+    el("a", { class: "saved-open", href: d.url },
+      el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
+      el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t),
+        kind === "watch" && it.usd ? el("span", { class: "nr-sub" }, list.dataset.since.replace("{price}", money(it.usd))) : null),
+      el("span", { class: "saved-nums" }, el("b", {}, ...priceNodes(d)), change)),
+    remove);
+}
+
+/** An order: its first reading's picture, the readings, the day and its number, what was paid and where it stands. */
+function orderRow(o) {
+  const first = o.lines.find((l) => data[l.id]);
+  const names = o.lines.filter((l) => data[l.id]).map((l) => (l.qty > 1 ? `${data[l.id].t} × ${l.qty}` : data[l.id].t));
+  const state = { paid: ["up", list.dataset.paid], partly_refunded: ["none", list.dataset.partly], refunded: ["none", list.dataset.refunded] }[o.status] ?? ["none", o.status];
+  const main = el("span", { class: "nr-main" },
+    el("span", { class: "nr-title", lang: "en", dir: "auto" }, names.join(", ") || list.dataset.order),
+    el("span", { class: "nr-sub" }, `${day.format(new Date(o.at * 1000))} · #${o.id.replace(/^pay_/, "").slice(0, 8).toUpperCase()}`));
+  const body = [
+    el("span", { class: "nr-pic" }, first ? el("img", { src: data[first.id].img, alt: "", width: "36", height: "36", loading: "lazy" }) : icon("order")),
+    main,
+    el("span", { class: "saved-nums" }, el("b", { translate: "no" }, inCurrency(o.total, o.currency)), el("span", { class: `saved-ch ${state[0]}` }, state[1])),
+  ];
+  return el("li", { class: "saved-row no-x" }, first ? el("a", { class: "saved-open", href: data[first.id].url }, ...body) : el("div", { class: "saved-open" }, ...body));
+}
+
+/** A coupon: its code, what it takes off (and on which reading), until when; a button copies the code. */
+function couponRow(c) {
+  const off = c.type === "percent" ? list.dataset.cpPercent.replace("{n}", String(c.amount)) : list.dataset.cpFlat.replace("{amount}", inCurrency(c.amount, c.currency || "usd"));
+  const parts = [off];
+  if (c.listing && data[c.listing]) parts.push(list.dataset.cpOnly.replace("{reading}", data[c.listing].t));
+  if (c.used) parts.push(list.dataset.cpUsed);
+  else if (c.expires && c.expires * 1000 < Date.now()) parts.push(list.dataset.cpExpired);
+  else if (c.expires) parts.push(list.dataset.cpUntil.replace("{date}", day.format(new Date(c.expires * 1000))));
+  const row = el("li", { class: `saved-row coupon-row${spent(c) ? " is-spent no-x" : ""}` },
+    el("div", { class: "saved-open" },
+      el("span", { class: "nr-pic coupon-pic" }, icon("coupon")),
+      el("span", { class: "nr-main" },
+        el("span", { class: "nr-title coupon-code", translate: "no" }, c.code),
+        el("span", { class: "nr-sub", dir: "auto" }, parts.join(" · ")))));
+  if (!spent(c)) {
+    const copy = el("button", { type: "button", class: "f-clear coupon-copy", "aria-label": list.dataset.cpCopy, title: list.dataset.cpCopy }, icon("copy"), icon("copied"));
+    copy.addEventListener("click", () => {
+      navigator.clipboard?.writeText(c.code).then(() => {
+        copy.classList.add("is-done");
+        copy.setAttribute("aria-label", list.dataset.cpCopied);
+        setTimeout(() => { copy.classList.remove("is-done"); copy.setAttribute("aria-label", list.dataset.cpCopy); }, 1600);
+      }, () => {});
+    });
+    row.append(copy);
+  }
+  return row;
 }
 
 function drawDialog() {
-  const items = listGet(kind);
   title.textContent = title.dataset[kind];
-  if (!items.length) { list.replaceChildren(el("li", { class: "saved-empty" }, list.dataset[kind === "fav" ? "favEmpty" : "watchEmpty"])); return; }
-  list.replaceChildren(...items.filter((it) => data[it.id]).map((it) => {
-    const d = data[it.id];
-    const pct = kind === "watch" && it.usd && d.usd ? (d.usd / it.usd - 1) * 100 : null;
-    const change = kind !== "watch" ? null : el("span", { class: `saved-ch ${pct == null || Math.abs(pct) < 0.05 ? "none" : pct > 0 ? "up" : "down"}` },
-      pct == null || Math.abs(pct) < 0.05 ? "0%" : `${pct > 0 ? "+" : ""}${pct.toFixed(Math.abs(pct) < 10 ? 1 : 0)}%`);
-    const remove = el("button", { type: "button", class: "f-clear", "aria-label": list.dataset.remove, title: list.dataset.remove }, dialog.querySelector(".ta-x svg").cloneNode(true));
-    remove.addEventListener("click", () => listSet(kind, listGet(kind).filter((x) => x.id !== it.id)));
-    return el("li", { class: "saved-row" },
-      el("a", { class: "saved-open", href: d.url },
-        el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
-        el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t),
-          kind === "watch" ? el("span", { class: "nr-sub" }, list.dataset.since.replace("{price}", money(it.usd))) : null),
-        el("span", { class: "saved-nums" }, el("b", {}, ...priceNodes(d)), change)),
-      remove);
-  }));
+  if (kind === "orders") {
+    const orders = ordersGet();
+    list.replaceChildren(...(orders.length ? orders.map(orderRow) : [empty(list.dataset.ordersEmpty)]));
+  } else if (kind === "coupons") {
+    const coupons = couponsGet();
+    list.replaceChildren(...(coupons.length ? coupons.map(couponRow) : [empty(list.dataset.couponsEmpty)]));
+  } else {
+    const items = listGet(kind).filter((it) => data[it.id]);
+    list.replaceChildren(...(items.length ? items.map(savedRow) : [empty(list.dataset[kind === "fav" ? "favEmpty" : "watchEmpty"])]));
+  }
 }
 
-const openSaved = (k) => ready.then(() => { kind = k; drawDialog(); dialog.showModal(); dialog.focus({ focusVisible: false }); });
+const openSaved = (k) => Promise.all([ready, memberReady]).then(() => { kind = k; drawDialog(); dialog.showModal(); dialog.focus({ focusVisible: false }); });
 
 document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => toggleSaved(b.dataset.save, Number(b.dataset.id))));
 document.querySelectorAll("[data-saved]").forEach((b) => b.addEventListener("click", () => openSaved(b.dataset.saved)));
@@ -97,5 +183,6 @@ dialog.addEventListener("click", (e) => {
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 });
 document.addEventListener("wizy:currency", () => { if (dialog.open) drawDialog(); });
-addEventListener("storage", (e) => { if (Object.values(STORE).includes(e.key)) drawSaved(); });
+document.addEventListener("wizy:member", drawSaved);
+addEventListener("storage", (e) => { if (!member.on && Object.values(STORE).includes(e.key)) drawSaved(); });
 drawSaved();

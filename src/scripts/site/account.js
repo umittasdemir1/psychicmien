@@ -2,7 +2,8 @@
 // who is signed in (the API's "wz_in" cookie says so), for one coming back from Google, or at a tap on the account card
 // in the menu. While accounts are not open to all (ACCOUNTS.enabled), the card shows only in a browser that opened a
 // page with ?accounts=1 (private testing; ?accounts=0 hides it again).
-import { accountListsOf, forgetAccountLists } from "./saved.js";
+import { leave, member, memberSettled } from "./member.js";
+import { forgetGuestLists, oldCopyOf } from "./saved.js";
 
 const kit = document.getElementById("account-kit");
 const KEY = "wizy.accounts";
@@ -20,11 +21,11 @@ if (kit) {
   if (kit.dataset.enabled === "1" || testing) {
     document.querySelectorAll("[data-account]").forEach((n) => { n.hidden = false; });
     let screens = null;
-    const load = () => (screens ??= import("../account/index.js").then((m) => m.start()));
+    const load = () => (screens ??= import("../account/index.js").then((m) => m.start()).catch((e) => { memberSettled(); throw e; }));
     document.querySelectorAll(".menu-profile").forEach((card) => card.addEventListener("click", () => load().then((s) => s.open())));
     const back = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"].some((k) => url.searchParams.has(k));
-    if (back || /(?:^|;\s*)wz_in=1/.test(document.cookie)) load();
-    // the session ended while away (its marker cookie is gone): the account's lists leave this browser
-    else if (accountListsOf()) forgetAccountLists();
-  }
-}
+    if (back || member.on) load();
+    // signed out while away, with a copy of a member's lists from an older version of the site: it leaves this browser
+    else if (oldCopyOf()) forgetGuestLists();
+  } else leave(false);
+} else leave(false);

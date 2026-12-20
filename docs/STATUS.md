@@ -32,8 +32,16 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   windows (sign in by emailed code, optional password, Google; birth date required, 18+; profile, avatar, contact
   preferences, linked accounts, delete account), 5 languages. API `wizyclub-api` on api.wizyclub.com (own D1 and KV,
   Cloudflare Email Sending from noreply@mail.wizyclub.com, Turnstile), deployed by `deploy-api.yml`. Members'
-  favorites, watchlist, language and currency go with the account. Privacy policy updated for accounts (5 languages).
-- Menu after solimbic's (Inter): account card, favorites and watchlist (in the browser, or with the account),
+  language and currency go with the account. Privacy policy updated for accounts (5 languages).
+- A member's own things live only in D1, never in the browser (user's rule, 2026-12-20): favorites, watchlist (with
+  the price when added), cart, orders and coupons (`api/src/store.ts`, migration 0002; the page holds them in memory,
+  `src/scripts/site/member.js`; open tabs follow each other by BroadcastChannel). A guest's lists and cart stay in
+  localStorage and move into the account at sign-in. Orders come from Whop's webhook (`POST /webhooks/whop` on
+  wizyclub-api, `api/src/webhook.ts`: signature checked, payment read back from Whop, the member found by a signed
+  tag in the payment's metadata or by email; a member's paid cart empties in D1). Coupons: Whop promo codes given
+  to members with `npm run coupon` (`scripts/coupon.ts`). Privacy policy updated (5 languages).
+- Menu after solimbic's (Inter): account card, favorites, watchlist, orders, cart and my coupons (orders and coupons
+  only for members),
   light/dark theme (follows the device until chosen), pages, and language and currency (daily rates, `scripts/sync-fx.ts`).
 - Header search after solimbic: pill box over the header, results card with popular readings (sideways), recent
   searches, favorites, watchlist and live matches; type as the hero lead line at 16px.

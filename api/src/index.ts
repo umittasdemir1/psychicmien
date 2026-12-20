@@ -2,16 +2,17 @@
  * WizyClub members API on api.wizyclub.com (docs/UYELIK-PLAN.md). Ported from Solimbic's accounts
  * (repo umittasdemir1/solimbic, handoff/psychicmien/README.md).
  *
- * Only the site may call it with cookies: CORS answers only https://wizyclub.com (and the local dev site under
+ * Only the site may call it with cookies (and Whop its webhook, signed): CORS answers only https://wizyclub.com (and the local dev site under
  * `wrangler dev`), and every request that changes something must come from that origin (no cross-site forms).
  */
 import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
 import { getLinks, googleBack, googleStart, unlink } from "./google.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
-  avatarPhoto, deleteAccount, deleteCode, getItems, mergeItems, saveProfile, setAvatar, setContact, setCurrency, setItem, setLang, setNews,
-  setTwofa,
+  avatarPhoto, deleteAccount, deleteCode, saveProfile, setAvatar, setContact, setCurrency, setLang, setNews, setTwofa,
 } from "./profile.ts";
+import { getStore, mergeStore, setCart, setItem } from "./store.ts";
+import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
@@ -40,9 +41,10 @@ const ROUTES: Record<string, Handler> = {
   "GET /auth/google/callback": googleBack,
   "GET /account/links": getLinks,
   "POST /account/unlink": unlink,
-  "GET /items": getItems,
+  "GET /store": getStore,
+  "POST /store/merge": mergeStore,
   "POST /items": setItem,
-  "POST /items/merge": mergeItems,
+  "POST /cart": setCart,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];
@@ -64,6 +66,8 @@ function cors(c: Ctx): Record<string, string> {
 async function route(c: Ctx): Promise<Response> {
   if (c.url.pathname === "/health") return json({ ok: true });
   if (c.req.method === "GET" && c.url.pathname.startsWith("/avatar/")) return avatarPhoto(c);
+  // Whop's server, not a browser: no origin; it proves itself with its signature (webhook.ts)
+  if (c.req.method === "POST" && c.url.pathname === "/webhooks/whop") return whopWebhook(c);
   const fn = ROUTES[`${c.req.method} ${c.url.pathname.replace(/\/+$/, "")}`];
   if (!fn) return fail("NOT_FOUND", "Unknown endpoint.", 404);
   // a change from anywhere but the site is refused (cross-site requests, forms posted from other pages)

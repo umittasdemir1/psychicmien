@@ -14,7 +14,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
-- [ ] **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı. [Ödeme-sonraki 0.4]
+- [ ] **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı; hangi üyelere (Kuponlarım:
+      `npm run coupon -- give KOD e-posta… | --all`). [Ödeme-sonraki 0.4]
 - [ ] **[Sen]** Deneme kodları WIZYTEST/2/3 kalıcı kapatılsın mı (geri alınamaz). [Ödeme-sonraki 0.5]
 - [ ] **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
 
@@ -38,7 +39,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
 - [ ] **[Ben]** **The Dottie paneliyle birleştirme:** panel `wizyclub` D1'ini de okur; müşteri kartında "WizyClub üyesi",
       üyeler listesi, Etsy müşterileriyle e-postadan eşleme, ortak e-posta çıkış listesi. [Üyelik 5]
-- [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında (webhook → panel Worker). [Ödeme 4B, sonraki 5.1]
+- [ ] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında: **[Sen]** onay; **[Ben]** Whop'ta webhook
+      kaydı (`https://api.wizyclub.com/webhooks/whop`), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'a, yayın,
+      eski test ödemelerinin siparişlere yazılması. **[Sen]** Canlıda üye olarak bir ödeme ve iade.
+- [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında: panel `wizyclub` D1'indeki `orders` tablosunu
+      okur (webhook artık wizyclub-api'de). [Ödeme 4B, sonraki 5.1]
 - [ ] **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)

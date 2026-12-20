@@ -897,6 +897,7 @@
 
 .saved-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: 60px;
   align-content: start;
   gap: 2px;
@@ -1036,6 +1037,95 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
+}
+
+/* A member's rows (Orders, My coupons): closed for a guest; they open softly once the account's things are here, and
+   close the same way at sign-out (saved.js toggles .is-on). */
+.member-only {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s ease, opacity 0.32s ease, margin 0.32s ease;
+}
+
+.member-only.is-on {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.member-only > div {
+  min-block-size: 0;
+}
+
+.member-only:not(.is-on) > div {
+  overflow: hidden;
+}
+
+/* The panel's rows keep their gap on the wrapper, so a closed row leaves none. */
+.prefs-pop .member-only > div > .pref-fold {
+  margin: 0;
+}
+
+.prefs-pop .member-only.is-on {
+  margin-block-end: 4px;
+}
+
+/* Orders and spent coupons have no button at the end. */
+.saved-row.no-x {
+  padding-inline-end: 0;
+}
+
+.saved-row.no-x .saved-nums {
+  margin-inline-end: 0;
+}
+
+.saved-open:is(div) {
+  cursor: default;
+}
+
+.nr-pic:has(> svg) {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.coupon-pic {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.coupon-code {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.coupon-row.is-spent .saved-open {
+  opacity: 0.55;
+}
+
+/* The copy button: the copy icon gives way softly to a tick for a moment. */
+.coupon-copy {
+  inline-size: 30px;
+  block-size: 30px;
+}
+
+.coupon-copy .coupon-icon {
+  grid-area: 1 / 1;
+  inline-size: 15px;
+  block-size: 15px;
+  transition: opacity 0.2s ease, scale 0.2s ease;
+}
+
+.coupon-copy .coupon-done,
+.coupon-copy.is-done .coupon-icon:not(.coupon-done) {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.coupon-copy.is-done .coupon-done {
+  color: var(--ok);
+  opacity: 1;
+  scale: 1;
 }
 
 

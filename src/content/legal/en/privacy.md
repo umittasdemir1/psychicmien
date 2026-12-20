@@ -17,7 +17,7 @@ updated: 2026-12-20
 ## Using the site without ordering
 
 - **No cookies without an account.** {site} sets no advertising or tracking cookies. Only members get the few cookies needed to stay signed in (see *Your account* below).
-- **Settings in your browser.** Your theme (light or dark), your currency, your favorites, your watchlist and your recent searches are kept in your browser's local storage on your device. They are never sent to us. Clearing your browser's site data removes them.
+- **Settings in your browser.** Your theme (light or dark), your currency and your recent searches are kept in your browser's local storage on your device, and so are your favorites, your watchlist and your cart while you are not signed in. They are never sent to us. Clearing your browser's site data removes them.
 - **Visit statistics.** We count visits with a privacy-friendly analytics tool that uses no cookies and does not follow you across sites. It tells us which pages are read and roughly from which countries, not who you are.
 - **Technical logs.** Like every website, our hosting provider processes your IP address and browser details to deliver pages and protect the site against attacks. We do not use them to identify you.
 - **Fonts and images** are served from our own site, so loading a page does not send your data to font or image services.
@@ -31,7 +31,7 @@ An account is optional: everything on the site works without one. If you create 
 - **Your username and picture**: a picture you choose from ours, or a photo you upload (we keep a small square copy).
 - **Your password**, only if you add one. We store only a one-way scrambled form of it, never the password itself.
 - **Your choices**: site language, currency, contact language, how often we ask for a sign-in code, and whether you want our newsletter.
-- **Your favorites and watchlist**, so they are the same on every device. When you sign in for the first time on a browser, what it had saved is added to your account; when you sign out, it is removed from that browser.
+- **Your favorites, watchlist, cart, orders and coupons**, so they are the same on every device. They are kept only in your account, not in your browser. When you sign in, the favorites, watchlist and cart your browser held are moved into your account and removed from the browser. When you pay on the site, the payment provider tells us the order (what you bought, when, the amount and its status); it appears under *Orders* if you were signed in, or if your account uses the email you paid with. Coupons are the discount codes we give you.
 
 **Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
 
@@ -39,7 +39,7 @@ An account is optional: everything on the site works without one. If you create 
 
 **Person check.** When you sign in or create an account, Cloudflare Turnstile checks that you are a person and not an automated program. It processes technical details about your browser and device for this purpose only.
 
-**Deleting your account.** You can delete your account yourself at any time, under *Your account*. Your account, profile, picture, lists, linked accounts and sessions are deleted at once. We keep only the record of your newsletter choices, with your email address replaced by a one-way code, so that an unsubscribe is still respected.
+**Deleting your account.** You can delete your account yourself at any time, under *Your account*. Your account, profile, picture, lists, cart, coupons, linked accounts and sessions are deleted at once. Your orders stay as sales records, no longer linked to an account. We keep only the record of your newsletter choices, with your email address replaced by a one-way code, so that an unsubscribe is still respected.
 
 ## When you order a reading
 

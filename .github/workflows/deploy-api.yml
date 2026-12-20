@@ -1,6 +1,7 @@
 # Deploy the members API (api/, Worker wizyclub-api on api.wizyclub.com) when it changes. The static site has its own
 # workflow (deploy.yml). New D1 migrations are applied first, then the Worker is deployed. Its secrets
-# (SESSION_SECRET, TURNSTILE_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET) live in Cloudflare and carry over.
+# (SESSION_SECRET, TURNSTILE_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, WHOP_API_KEY, WHOP_WEBHOOK_SECRET) live
+# in Cloudflare and carry over.
 name: Deploy API
 on:
   push:

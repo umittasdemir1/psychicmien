@@ -1,4 +1,5 @@
-// WizyClub members API (docs/UYELIK-PLAN.md): sign-in, accounts, favourites, on api.wizyclub.com. A separate Worker
+// WizyClub members API (docs/UYELIK-PLAN.md): sign-in, accounts, a member's lists, cart, orders
+// (Whop's webhook) and coupons, on api.wizyclub.com. A separate Worker
 // from the static site (../wrangler.jsonc), which keeps no Worker code. Only signed-in visitors call it.
 // Deployed by .github/workflows/deploy-api.yml when api/ changes. Its own D1 and KV only: never the panel's.
 {
@@ -22,5 +23,5 @@
   // Set in Cloudflare (local copies in .env.local; for `npm run api:dev` in the git-ignored .dev.vars, with Turnstile's
   // always-passing test secret). Named here so the
   // types are the same everywhere, also in CI where there is no .dev.vars.
-  "secrets": { "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"] }
+  "secrets": { "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "WHOP_API_KEY", "WHOP_WEBHOOK_SECRET"] }
 }

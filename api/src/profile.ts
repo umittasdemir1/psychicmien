@@ -1,22 +1,15 @@
 /**
  * The signed-in member's account (UYELIK-PLAN 0.4–0.6), after Solimbic's handlers: the profile (birth date stays
  * required, 18+), username, avatar, contact preferences (when the code is asked, the language we write in, the
- * newsletter), the site language and currency kept with the account, favourites and the watchlist, and deleting the
- * account for good.
+ * newsletter), the site language and currency kept with the account, and deleting the account for good. The member's
+ * lists, cart, orders and coupons: store.ts.
  */
-import { CODE_SECONDS, checkPassword, currentUser, details, endCookies, issueCode, LANGS, publicUser, useCode, type User } from "./auth.ts";
+import { CODE_SECONDS, checkPassword, details, endCookies, issueCode, LANGS, publicUser, signedIn, useCode } from "./auth.ts";
 import { consentRow } from "./account.ts";
-import { body, fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
+import { fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
+import { forgetStatements } from "./store.ts";
 import { cleanUsername } from "./username.ts";
 
-const SIGNED_OUT = () => fail("SIGNED_OUT", "Sign in first.", 401);
-type Signed = (c: Ctx, u: User, b: Record<string, unknown>) => Promise<Response>;
-/** Runs a handler for the signed-in member only. */
-export const signedIn = (fn: Signed) => async (c: Ctx) => {
-  const u = await currentUser(c);
-  if (!u) return SIGNED_OUT();
-  return fn(c, u, c.req.method === "GET" ? {} : await body(c));
-};
 
 // ---------- profile ----------
 /** Name, birth date, country and username (Edit profile). */
@@ -121,42 +114,6 @@ export const setCurrency = signedIn(async (c, u, b) => {
   return json({ ok: true, currency: b.currency });
 });
 
-// ---------- favourites and the watchlist ----------
-const KINDS = ["fav", "watch"] as const;
-const MAX_ITEMS = 200;
-const listingId = (v: unknown) => (typeof v === "number" && Number.isSafeInteger(v) && v > 0 ? v : null);
-
-async function itemsOf(c: Ctx, userId: string) {
-  const rows = (await c.env.DB.prepare("SELECT kind, listing_id FROM member_items WHERE user_id = ? ORDER BY added_at DESC").bind(userId).all<{ kind: string; listing_id: number }>()).results;
-  return { fav: rows.filter((r) => r.kind === "fav").map((r) => r.listing_id), watch: rows.filter((r) => r.kind === "watch").map((r) => r.listing_id) };
-}
-export const getItems = signedIn(async (c, u) => json(await itemsOf(c, u.id)));
-
-/** One reading on or off a list. */
-export const setItem = signedIn(async (c, u, b) => {
-  const kind = KINDS.find((k) => k === b.kind), id = listingId(b.listingId);
-  if (!kind || !id) return fail("BAD_REQUEST", "Request refused.", 400);
-  if (b.on === false) await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = ? AND listing_id = ?").bind(u.id, kind, id).run();
-  else {
-    const n = await c.env.DB.prepare("SELECT count(*) AS n FROM member_items WHERE user_id = ? AND kind = ?").bind(u.id, kind).first<{ n: number }>();
-    if ((n?.n ?? 0) >= MAX_ITEMS) return fail("TOO_MANY", "This list is full.", 400);
-    await c.env.DB.prepare("INSERT OR IGNORE INTO member_items (user_id, kind, listing_id, added_at) VALUES (?, ?, ?, ?)").bind(u.id, kind, id, Math.floor(Date.now() / 1000)).run();
-  }
-  return json(await itemsOf(c, u.id));
-});
-
-/** At sign-in: what this browser saved before is added to the account (merged, nothing removed). */
-export const mergeItems = signedIn(async (c, u, b) => {
-  const now = Math.floor(Date.now() / 1000);
-  const stmts: D1PreparedStatement[] = [];
-  for (const kind of KINDS) {
-    const ids = Array.isArray(b[kind]) ? (b[kind] as unknown[]).map(listingId).filter((x): x is number => x !== null).slice(0, MAX_ITEMS) : [];
-    for (const id of ids) stmts.push(c.env.DB.prepare("INSERT OR IGNORE INTO member_items (user_id, kind, listing_id, added_at) VALUES (?, ?, ?, ?)").bind(u.id, kind, id, now));
-  }
-  if (stmts.length) await c.env.DB.batch(stmts);
-  return json(await itemsOf(c, u.id));
-});
-
 // ---------- delete the account ----------
 /** Without a password, deleting is confirmed with a code sent to the account's email. */
 export const deleteCode = signedIn(async (c, u) => {
@@ -165,7 +122,8 @@ export const deleteCode = signedIn(async (c, u) => {
 });
 
 /**
- * Deletes the account for good: the member, every signed-in browser, linked accounts, favourites and the photo.
+ * Deletes the account for good: the member, every signed-in browser, linked accounts, lists, cart, coupons and the
+ * photo; orders stay as sales records, without the member.
  * Confirmed with the password (members who have one) or the emailed code. The consent rows stay without the member
  * (only the email's hash), so an earlier "no more emails" is still honoured.
  */
@@ -181,7 +139,7 @@ export const deleteAccount = signedIn(async (c, u, b) => {
     c.env.DB.prepare("UPDATE consents SET user_id = NULL WHERE user_id = ?").bind(u.id),
     c.env.DB.prepare("DELETE FROM auth_sessions WHERE user_id = ?").bind(u.id),
     c.env.DB.prepare("DELETE FROM oauth_links WHERE user_id = ?").bind(u.id),
-    c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ?").bind(u.id),
+    ...forgetStatements(c, u.id),
     c.env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id),
   ]);
   await c.env.KV.delete(`avatar:${u.id}`);
