@@ -1,6 +1,6 @@
 # WizyClub — plan (tek sayfa)
 
-Son güncelleme: 2026-12-20. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
+Son güncelleme: 2026-12-21. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
 en alttaki "Bitenler" bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/STATUS.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 
@@ -48,6 +48,19 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
       eski test ödemesi siparişlere yazıldı.
 - [ ] **[Sen]** Canlıda üye olarak bir ödeme ve iade; Siparişler'de görünüyor ve "İade edildi" oluyor mu.
+- [ ] **[Ben]** **Siparişlerim bir sayfa olur** (yan pencere yerine; 2026-12-21 kararı), bu repoda:
+      - `/[lang]/orders/`: sipariş kartları (tarih, no, okuma resimleri, toplam, durum: Ödendi / Kısmen iade / İade
+        edildi / İade talep edildi); karta basınca detay. Menüdeki satır bu sayfaya gider. Statik iskelet, veri
+        hesaptan sonra; giriş yoksa giriş penceresi.
+      - Sipariş detayı: okumalar (resim, ad, adet, fiyat), ödenen tutar ve para birimi, tarih, ödeme yöntemi,
+        gönderilen bilgiler (ad, doğum, ülke, sorular), "İade talep et" ve "Destekle iletişim".
+      - Webhook gönderilen bilgileri de D1'e yazar; sorular 30 gün sonra kendiliğinden silinir (gizlilik politikası).
+      - "İade talep et": kısa form (neden, isteğe bağlı not) → D1'de iade talebi + `orders@wizyclub.com`'a e-posta;
+        düğme her ödenmiş siparişte (teslim edildi mi, site bilmiyor).
+- [ ] **[Ben]** **Panelden tek tuşla iade** (panel reposu `umittasdemir1/etsy`): panel `wizyclub` D1'indeki iade
+      taleplerini gösterir, "İade et" Whop API'siyle iadeyi yapar; Whop'un webhook'u siparişi "İade edildi" yapar.
+      Whop'u elle açmak gerekmez.
+- [ ] **[Ben]** Sonra: teslim durumu (Hazırlanıyor / Teslim edildi) panelden sipariş sayfasına.
 - [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında: panel `wizyclub` D1'indeki `orders` tablosunu
       okur (webhook artık wizyclub-api'de). [Ödeme 4B, sonraki 5.1]
 - [ ] **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
