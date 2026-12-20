@@ -1,0 +1,234 @@
+// Signing up and in, in solimbic's screens, passwordless first (docs/UYELIK-PLAN.md 0.2):
+//   authDialog    "Sign in" / "Create account" as tabs: Google, or the email (and, to sign in, a password if the member
+//                 added one). The email alone sends a 6-digit code.
+//   codeDialog    the code: signs in, or (new address) proves it is theirs.
+//   detailsDialog the last step of a new account: name, date of birth (18+, required), country.
+//   forgotDialog / resetDialog   a code, then a new password; also "Add a password" for members without one.
+// The API keeps the step in between (a cookie), so a reload or the way back from Google carries on where it was.
+import { menu } from "../site/dom.js";
+import { api, friendly } from "./api.js";
+import { asPerson } from "./person.js";
+import { countryPicker, datePicker } from "./pickers.js";
+import { showMe, state } from "./state.js";
+import { alertSlot, codeBoxes, emailInput, emailOk, field, h, modal, passwordField, passwordOk, resendLink, setErr, toast } from "./ui.js";
+import { API, LANG, t } from "./words.js";
+
+/** Opened from the menu (it stays open under the window): back shows the menu again. */
+const backToMenu = () => (menu.open ? (d) => d.close() : null);
+
+/** "Continue with Google" (more providers join this row later), back to this very page afterwards. */
+function providerRow(news) {
+  const via = (p) => {
+    location.href = `${API}/auth/${p}?${new URLSearchParams({ back: location.pathname + location.search, news: news?.checked ? "1" : "0", lang: LANG })}`;
+  };
+  return h("div", { class: "oauth-row" },
+    h("button", { type: "button", class: "oauth-btn", "aria-label": t("withGoogle"), title: t("withGoogle"), onclick: () => via("google") },
+      h("img", { class: "brand-mark", src: "/images/brand/google-g.svg", alt: "", width: "28", height: "28" })));
+}
+
+/** Sign in / Create account. Both forms are built at once in one place, so switching tabs moves nothing. */
+export function authDialog(tab = "login", { email = "", notice = "" } = {}) {
+  const { dialog, title, body } = modal("", "auth-title", { sticky: true, back: backToMenu() });
+  const tabs = {}, panes = {}, mails = {};
+  const show = (k) => {
+    for (const key of ["login", "signup"]) {
+      tabs[key].setAttribute("aria-selected", String(key === k));
+      panes[key].classList.toggle("on", key === k);
+      panes[key].inert = key !== k;
+    }
+    const other = k === "login" ? "signup" : "login";
+    if (mails[other].value && !mails[k].value) mails[k].value = mails[other].value;
+  };
+  for (const key of ["login", "signup"]) tabs[key] = h("button", { type: "button", role: "tab", class: "auth-tab", onclick: () => show(key) }, t(key === "login" ? "signIn" : "createAccount"));
+  title.replaceWith(h("div", { class: "auth-tabs", role: "tablist", id: "auth-title" }, tabs.login, tabs.signup));
+
+  for (const kind of ["login", "signup"]) {
+    const mail = (mails[kind] = emailInput(email));
+    const pw = kind === "login" ? passwordField("current-password", t("passwordIfAny")) : null;
+    const news = kind === "signup" ? h("input", { type: "checkbox", name: "news" }) : null;
+    const err = alertSlot(kind === tab ? notice : "");
+    const go = h("button", { type: "submit", class: "ta-submit wide" }, t("continue"));
+    const forgot = pw ? h("button", { type: "button", class: "ta-link plain", onclick: () => { dialog.close(); forgotDialog(mail.value.trim()); } }, t("forgot")) : null;
+    const form = h("form", { class: "ta-form auth-pane", novalidate: true },
+      providerRow(news),
+      h("p", { class: "ta-or" }, t("orEmail")),
+      field(t("email"), mail),
+      pw ? field(t("password"), pw.el, forgot) : null,
+      h("p", { class: "ta-why" }, t(kind === "login" ? "loginWhy" : "signupWhy")),
+      news ? h("label", { class: "ta-check" }, news, h("span", { class: "news-text" }, t("newsText"))) : null,
+      err, h("div", { class: "auth-push" }), go);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setErr(err, "");
+      const address = mail.value.trim();
+      if (!emailOk(address)) { setErr(err, t("err.BAD_EMAIL")); mail.focus(); return; }
+      go.disabled = true;
+      try {
+        if (pw?.input.value) {
+          const r = await asPerson(() => api("auth/login", { email: address, password: pw.input.value, lang: LANG }));
+          if (r.user) { showMe(r.user); dialog.close(); toast(t("signedIn")); }
+          else { dialog.close(); codeDialog("login", r.email); }
+        } else {
+          const r = await asPerson(() => api("auth/start", { email: address, news: !!news?.checked, lang: LANG }));
+          dialog.close();
+          codeDialog(r.kind, r.email);
+        }
+      } catch (e2) {
+        if (e2.code === "BAD_LOGIN" && e2.info?.left) {
+          const left = e2.info.left;
+          setErr(err, left === 1 ? t("wrongLast") : t("wrongLeft", { n: left }), { note: t("lockNote") });
+        } else if (e2.code === "LOCKED") setErr(err, t("locked", { n: e2.info?.minutes || 60 }), { note: t("lockedNote") });
+        else setErr(err, friendly(e2));
+      } finally { go.disabled = false; }
+    });
+    panes[kind] = form;
+  }
+  body.append(h("div", { class: "auth-panes" }, panes.login, panes.signup));
+  show(tab);
+}
+
+/** The code from the email: the last step of signing in, or proof that a new address is theirs. */
+export function codeDialog(kind, email) {
+  const login = kind === "login";
+  const { dialog, body } = modal(t(login ? "codeTitleLogin" : "codeTitleSignup"), "code-title", { sticky: true });
+  const err = alertSlot();
+  const go = h("button", { type: "submit", class: "ta-submit wide" }, t(login ? "signIn" : "continue"));
+  const submit = async () => {
+    const v = code.input.value;
+    if (v.length !== 6) { setErr(err, t("typeCode")); code.input.focus(); return; }
+    setErr(err, "");
+    go.disabled = true;
+    try {
+      const r = await api("auth/verify", { code: v });
+      dialog.close();
+      if (r.user) { showMe(r.user); toast(t("signedIn")); }
+      else { state.pending = { kind: "signup", email, via: "email" }; detailsDialog(); }
+    } catch (e) {
+      setErr(err, friendly(e));
+      code.clear();
+      if (e.code === "NO_STEP") { dialog.close(); authDialog(login ? "login" : "signup", { notice: friendly(e) }); }
+    } finally { go.disabled = false; }
+  };
+  const code = codeBoxes(() => !go.disabled && submit());
+  const again = resendLink(dialog, async () => {
+    setErr(err, "");
+    try { await asPerson(() => api("auth/resend", {})); code.clear(); return true; }
+    catch (e) { setErr(err, friendly(e)); return e.code === "CODE_WAIT"; }
+  });
+  const back = h("button", { type: "button", class: "ta-link", onclick: () => { dialog.close(); authDialog(login ? "login" : "signup"); } }, t(login ? "backToSignIn" : "otherEmail"));
+  const form = h("form", { class: "ta-form", novalidate: true },
+    h("p", { class: "ta-lead" }, t(login ? "codeLeadLogin" : "codeLeadSignup", { email })),
+    code.el,
+    h("p", { class: "ta-why" }, t("codeWhy")),
+    err, go, h("div", { class: "ta-links" }, back, again));
+  form.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+  body.append(form);
+  setTimeout(() => code.input.focus(), 50);
+}
+
+/** The last step of a new account: a few details. The date of birth is required: WizyClub is for people 18 and older. */
+export function detailsDialog() {
+  const p = state.pending || {};
+  const { dialog, body } = modal(t("almostDone"), "details-title", { sticky: true });
+  const fn = h("input", { name: "given-name", autocomplete: "given-name", value: p.firstName || "" });
+  const ln = h("input", { name: "family-name", autocomplete: "family-name", value: p.lastName || "" });
+  const bd = datePicker("");
+  const country = countryPicker("");
+  const news = h("input", { type: "checkbox", name: "news", checked: !!p.news });
+  const err = alertSlot();
+  const save = h("button", { type: "submit", class: "ta-submit wide" }, t("createAccount"));
+  const form = h("form", { class: "ta-form", novalidate: true },
+    h("p", { class: "ta-lead" }, t(p.via === "google" ? "detailsLeadGoogle" : "detailsLead", { email: p.email || "" })),
+    h("div", { class: "ta-two" }, field(t("firstName"), fn), field(t("lastName"), ln)),
+    h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("birthDate"))), bd.el),
+    h("p", { class: "ta-why" }, t("birthWhy")),
+    h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("country"))), country.el),
+    p.via === "google" ? h("label", { class: "ta-check" }, news, h("span", { class: "news-text" }, t("newsText"))) : null,
+    err, save);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setErr(err, "");
+    if (!fn.value.trim() || !ln.value.trim()) { setErr(err, t("typeName")); (fn.value.trim() ? ln : fn).focus(); return; }
+    if (!bd.value) { setErr(err, t("err.NO_BIRTH_DATE")); return; }
+    save.disabled = true;
+    try {
+      const r = await api("auth/finish", {
+        firstName: fn.value, lastName: ln.value, birthDate: bd.value, country: country.value, lang: LANG,
+        ...(p.via === "google" ? { news: news.checked } : {}),
+      });
+      showMe(r.user);
+      dialog.close();
+      toast(t("accountReady"));
+    } catch (e2) {
+      setErr(err, friendly(e2));
+      if (e2.code === "NO_STEP" || e2.code === "EMAIL_TAKEN") { dialog.close(); authDialog(e2.code === "EMAIL_TAKEN" ? "login" : "signup", { notice: friendly(e2) }); }
+    } finally { save.disabled = false; }
+  });
+  body.append(form);
+  if (!fn.value) setTimeout(() => fn.focus(), 50);
+}
+
+/** Forgot password: the email, then a code and a new password. */
+export function forgotDialog(email = "") {
+  const { dialog, body } = modal(t("resetTitle"), "forgot-title", { sticky: true });
+  const mail = emailInput(email);
+  const err = alertSlot();
+  const go = h("button", { type: "submit", class: "ta-submit wide" }, t("sendCode"));
+  const form = h("form", { class: "ta-form", novalidate: true },
+    h("p", { class: "ta-lead" }, t("forgotLead")),
+    field(t("email"), mail), err, go,
+    h("div", { class: "ta-links" }, h("button", { type: "button", class: "ta-link", onclick: () => { dialog.close(); authDialog("login", { email: mail.value.trim() }); } }, t("backToSignIn"))));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setErr(err, "");
+    const v = mail.value.trim();
+    if (!emailOk(v)) { setErr(err, t("err.BAD_EMAIL")); return; }
+    go.disabled = true;
+    try { await asPerson(() => api("auth/reset/code", { email: v })); dialog.close(); resetDialog(v); }
+    catch (e2) { if (e2.code === "CODE_WAIT") { dialog.close(); resetDialog(v); } else setErr(err, friendly(e2)); }
+    finally { go.disabled = false; }
+  });
+  body.append(form);
+}
+
+/**
+ * The code and the new password. `known`: the member is signed in (Edit profile's "Change / Add a password"), so the
+ * words say plainly where the code went. Every other browser of the account is signed out; this one stays signed in.
+ */
+export function resetDialog(email, { known = false, adding = false } = {}) {
+  const { dialog, body } = modal(t(adding ? "addPasswordTitle" : "newPasswordTitle"), "reset-title", { sticky: true });
+  const pw = passwordField("new-password", t("passwordRule"));
+  const code = codeBoxes(() => pw.input.focus());
+  const err = alertSlot();
+  const go = h("button", { type: "submit", class: "ta-submit wide" }, t("savePassword"));
+  const again = resendLink(dialog, async () => {
+    try { await asPerson(() => api("auth/reset/code", { email })); code.clear(); return true; }
+    catch (e) { setErr(err, friendly(e)); return false; }
+  });
+  const form = h("form", { class: "ta-form", novalidate: true },
+    h("p", { class: "ta-lead" }, t(known ? "resetLeadKnown" : "resetLead", { email })),
+    code.el, field(t("newPassword"), pw.el), err, go, h("div", { class: "ta-links" }, h("span", {}), again));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setErr(err, "");
+    if (code.input.value.length !== 6) { setErr(err, t("typeCode")); code.input.focus(); return; }
+    if (!passwordOk(pw.input.value)) { setErr(err, t("err.WEAK_PASSWORD")); pw.input.focus(); return; }
+    go.disabled = true;
+    try {
+      const r = await api("auth/reset/finish", { email, code: code.input.value, password: pw.input.value });
+      dialog.close();
+      showMe(r.user); // signed in at once with the new password
+      toast(t(adding ? "passwordAdded" : "passwordChanged"));
+    } catch (e2) { setErr(err, friendly(e2)); } finally { go.disabled = false; }
+  });
+  body.append(form);
+  setTimeout(() => code.input.focus(), 50);
+}
+
+/** Opens the step this browser is at: a code on its way, the details of a new account, or the start. */
+export function resume() {
+  const p = state.pending;
+  if (!p) return authDialog("login");
+  if (p.via === "code-sent" || p.via === "password" || (p.kind === "login" && p.via === "google")) return codeDialog(p.kind, p.email);
+  return detailsDialog();
+}

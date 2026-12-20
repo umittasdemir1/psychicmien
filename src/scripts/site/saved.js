@@ -20,14 +20,22 @@ export const listGet = (k) => {
   try { const v = JSON.parse(localStorage.getItem(STORE[k]) || "[]"); return Array.isArray(v) ? v.filter((it) => !loaded || data[it.id]) : []; } catch { return []; }
 };
 const listSet = (k, items) => { try { localStorage.setItem(STORE[k], JSON.stringify(items)); } catch {} drawSaved(); };
+/** Signed in, every change also goes to the account (src/scripts/account/state.js sets `change`). */
+export const savedHooks = { change: null };
 const toggleSaved = (k, id) => ready.then(() => {
   if (!loaded) return;
   const items = listGet(k), i = items.findIndex((it) => it.id === id);
   if (i >= 0) items.splice(i, 1); else items.unshift({ id, usd: data[id].usd });
   listSet(k, items);
+  savedHooks.change?.(k, id, i < 0);
 });
+/** The account's list in its order (reading ids): the watchlist keeps the price it was added at when this browser has it. */
+export const replaceList = (k, ids) => {
+  const known = new Map(listGet(k).map((it) => [it.id, it]));
+  listSet(k, ids.map((id) => known.get(id) ?? { id, usd: data[id]?.usd ?? null }));
+};
 
-// The saved list's own window (other windows borrow its look, .saved-dialog, so it is found by its title).
+// The saved list's own window (found by its title: other windows share its frame, .glass-dialog).
 const dialog = document.querySelector('dialog[aria-labelledby="saved-title"]');
 const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");
 let kind = "fav";

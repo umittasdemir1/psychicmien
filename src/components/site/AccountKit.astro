@@ -1,0 +1,68 @@
+---
+// What the account screens (src/scripts/account/) need from the page, inert until they load: where their words are
+// (a hashed file per language), the members API, Turnstile's key, the languages for "Contact language", whether
+// accounts are open to all, and their icons (Lucide, drawn here at build) and the newsletter switch, to be cloned.
+import Check from "@lucide/astro/icons/check";
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import CircleExclamationPoint from "@lucide/astro/icons/circle-exclamation-point";
+import Dices from "@lucide/astro/icons/dices";
+import Eye from "@lucide/astro/icons/eye";
+import EyeOff from "@lucide/astro/icons/eye-off";
+import Globe from "@lucide/astro/icons/globe";
+import Pencil from "@lucide/astro/icons/pencil";
+import Shield from "@lucide/astro/icons/shield";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import Trash from "@lucide/astro/icons/trash";
+import Upload from "@lucide/astro/icons/upload";
+import X from "@lucide/astro/icons/x";
+import { ACCOUNTS } from "../../config/site";
+import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
+import { accountDataUrl } from "../../lib/account-data";
+import { flagSrc } from "../../lib/currency";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const icons = { check: Check, "chevron-left": ChevronLeft, "chevron-right": ChevronRight, alert: CircleExclamationPoint, dices: Dices, eye: Eye,
+  "eye-off": EyeOff, globe: Globe, pencil: Pencil, shield: Shield, "shield-check": ShieldCheck, trash: Trash, upload: Upload, x: X };
+const langs = LOCALES.map((l) => [l, LOCALE_META[l].name, flagSrc(LOCALE_META[l].flag)]);
+---
+
+<template id="account-kit" data-words={accountDataUrl(lang)} data-api={ACCOUNTS.api} data-turnstile={ACCOUNTS.turnstileKey} data-lang={lang}
+  data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)}>
+  {Object.entries(icons).map(([name, Icon]) => <Icon data-icon={name} size={18} stroke-width={2} aria-hidden="true" />)}
+  <!-- The newsletter switch (solimbic's), made like the theme switch: off an overcast, rainy sky; on sun, sea and sand. -->
+  <button data-icon="mail-toggle" class="mail-toggle" type="button" role="switch" aria-checked="false" dir="ltr">
+    <span class="mt-track">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="mt-sky">
+        <defs>
+          <linearGradient id="mt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8c99" /><stop offset="1" stop-color="#a9b5bf" /></linearGradient>
+          <linearGradient id="mt-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcdf0" /><stop offset="1" stop-color="#c9eef9" /></linearGradient>
+          <linearGradient id="mt-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f9bc4" /><stop offset="1" stop-color="#3cb6d6" /></linearGradient>
+        </defs>
+        <g class="mt-gloom">
+          <rect width="72" height="28" fill="url(#mt-g)" />
+          <g stroke="#e3e9ee" stroke-width=".9" stroke-linecap="round" opacity=".85">
+            <path d="M37 15l-1.2 3.4M43 16l-1.2 3.4M49 15l-1.2 3.4M55 16.5l-1.2 3.4M61 15l-1.2 3.4M67 16l-1.2 3.4M40 21l-1.2 3.4M46 22l-1.2 3.4M52 21l-1.2 3.4M58 22l-1.2 3.4M64 21l-1.2 3.4" />
+          </g>
+          <g fill="#66737f"><ellipse cx="45" cy="9" rx="9" ry="4.6" /><ellipse cx="53" cy="6.6" rx="7" ry="5" /><ellipse cx="62" cy="9.2" rx="8" ry="4.4" /></g>
+          <g fill="#8794a0"><ellipse cx="47" cy="11" rx="8" ry="3" /><ellipse cx="59" cy="11.4" rx="9" ry="2.8" /></g>
+        </g>
+        <g class="mt-day">
+          <rect width="72" height="28" fill="url(#mt-d)" />
+          <circle cx="11" cy="8" r="6.4" fill="#fff3b0" opacity=".55" /><circle cx="11" cy="8" r="4.3" fill="#ffd23f" />
+          <path d="M26 6.2q1.2-1.2 2.4 0q1.2-1.2 2.4 0" fill="none" stroke="#3e5566" stroke-width=".8" stroke-linecap="round" />
+          <path d="M0 15.5q4.5-1.6 9 0t9 0t9 0t9 0t9 0t9 0t9 0t9 0V22H0z" fill="url(#mt-s)" />
+          <path d="M4 18q2-.8 4 0M17 19.5q2-.8 4 0M30 18q2-.8 4 0" fill="none" stroke="#a6e3f2" stroke-width=".8" stroke-linecap="round" />
+          <path d="M0 21.6q9-2.2 18-.4t18 .2t18-.6t18 .4V28H0z" fill="#f3d79f" />
+          <circle cx="9" cy="25" r=".5" fill="#d9b779" /><circle cx="22" cy="24.4" r=".5" fill="#d9b779" /><circle cx="33" cy="25.6" r=".5" fill="#d9b779" />
+        </g>
+      </svg>
+    </span>
+    <span class="mt-knob">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" class="mt-glyph">
+        <rect class="mt-k-env" x="5" y="7.5" width="14" height="10" rx="1.8" /><path class="mt-k-flap" d="M5.8 8.6 12 13.2l6.2-4.6" /><circle class="mt-k-dot" cx="18.2" cy="7.6" r="2.6" />
+      </svg>
+    </span>
+  </button>
+</template>

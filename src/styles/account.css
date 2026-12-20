@@ -1,0 +1,1720 @@
+/* ---------- Account screens (src/scripts/account/), as solimbic's ----------
+   Solimbic's sizes, glass and behaviour, in one pass (its file grew by revisions; this is where they ended); our font
+   and colours. The windows use the shared frame (dialogs.css); .acct-dialog gives them solimbic's final head: back and
+   close as bare marks in the top corners, the title on their line. Layout in logical properties, so Arabic mirrors. */
+
+.acct-dialog {
+  --dp: 30px;
+  padding: var(--dp);
+  scrollbar-width: none;
+}
+
+.acct-dialog::-webkit-scrollbar {
+  display: none;
+}
+
+.acct-dialog svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.acct-dialog .ta-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  block-size: 40px;
+  margin: calc(10px - var(--dp)) calc(10px - var(--dp)) 14px;
+}
+
+.acct-dialog .ta-head > h2,
+.acct-dialog .ta-head > .auth-tabs {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  line-height: 40px;
+}
+
+.acct-dialog .ta-head:not(.with-back) > h2 {
+  padding-inline-start: calc(var(--dp) - 10px);
+}
+
+.acct-dialog .ta-close {
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  box-shadow: none;
+}
+
+.acct-dialog .ta-close:hover {
+  color: var(--text-soft);
+}
+
+.acct-dialog .ta-close svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+/* the account steps: one size, so moving between them changes nothing; the content from the top, the buttons at the
+   foot; the scrolling part reaches the window's edges */
+.acct-dialog.acct {
+  block-size: min(720px, calc(100svh - 40px));
+}
+
+.acct-dialog.acct[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.acct-dialog.acct .ta-head {
+  margin-block-start: calc(22px - var(--dp));
+}
+
+.acct-dialog.acct > .ta-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  margin-inline: calc(-1 * var(--dp));
+  padding-inline: var(--dp);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.acct-dialog.acct > .ta-body > * {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.acct-dialog.acct > .ta-body > * > .ta-footer:last-child {
+  margin-block-start: auto;
+}
+
+@media (max-width: 760px) {
+  .acct-dialog {
+    --dp: 22px;
+  }
+}
+
+@media (max-height: 720px) {
+  .acct-dialog {
+    --dp: 18px;
+  }
+}
+
+/* ---------- words, fields, buttons ---------- */
+.ta-content,
+.ta-form {
+  display: grid;
+  gap: 12px;
+}
+
+.ta-lead {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ta-why {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ta-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.ta-or::before,
+.ta-or::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background: var(--line);
+}
+
+.ta-field {
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ta-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ta-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 420px) {
+  .ta-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* every field one types into: the glass pill of the tags (.hashtag) */
+.ta-field input:not(.code-input, .cp-input),
+.cp .cp-input,
+.pp-btn {
+  inline-size: 100%;
+  block-size: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background-color: rgb(var(--glass-rgb) / 88%);
+  box-shadow: 0 0 16px rgb(var(--shadow-rgb) / 7%);
+  color: var(--text);
+  font: 400 14px/1.5 var(--font-menu), var(--font-body);
+}
+
+.ta-field input:not(.code-input, .cp-input):focus,
+.cp .cp-input:focus,
+.pp-btn[aria-expanded="true"],
+.pp-btn:focus-visible {
+  border-color: var(--text);
+  outline: none;
+}
+
+.ta-field input::placeholder,
+.cp .cp-input::placeholder {
+  color: var(--text-soft);
+}
+
+.pw-wrap {
+  position: relative;
+}
+
+.ta-field .pw-wrap input {
+  padding-inline-end: 52px;
+}
+
+.pw-eye {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-soft);
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pw-eye:hover {
+  color: var(--text);
+}
+
+.acct-dialog .pw-eye svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.ta-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ta-check input {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+
+.news-text {
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* a problem: a slot of fixed height, always there, so the window never grows; the mark in red, then the words */
+.ta-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-block-size: 40px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.acct-dialog .ta-error > svg {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  margin-block-start: 2px;
+  color: var(--problem);
+}
+
+.ta-error-text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.ta-error-text b {
+  color: var(--problem);
+  font-weight: 600;
+}
+
+.ta-error-text span {
+  color: var(--text-soft);
+}
+
+.ta-submit {
+  block-size: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-gradient);
+  color: #fff;
+  font: 500 14px var(--font-menu), var(--font-body);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.ta-submit:hover {
+  background: var(--btn-gradient-hover);
+}
+
+.ta-submit:disabled {
+  opacity: 0.45;
+  cursor: progress;
+}
+
+.ta-submit.wide {
+  inline-size: 100%;
+  block-size: 48px;
+  font-size: 15px;
+}
+
+.ta-submit.danger {
+  background: var(--problem);
+}
+
+.ta-submit:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.ta-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ta-link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: 400 13.5px var(--font-menu), var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ta-link:disabled {
+  opacity: 0.8;
+  text-decoration: none;
+  cursor: default;
+}
+
+.ta-link.plain {
+  text-decoration: none;
+}
+
+.ta-link.plain:hover {
+  color: var(--text);
+}
+
+.ta-label .ta-link {
+  font-size: 13px;
+}
+
+/* the actions of Edit profile: glass pills of one height, Cancel at the start, Save at the end */
+.ta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 6px;
+}
+
+.tag-btn {
+  block-size: 40px;
+  padding: 0 20px;
+  color: var(--text);
+  font: 500 14px var(--font-menu), var(--font-body);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.tag-btn:hover {
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 14%);
+}
+
+.tag-btn.strong {
+  font-weight: 600;
+}
+
+.tag-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* ---------- the "done" note: at the top of the screen, over everything ---------- */
+.toast {
+  position: fixed;
+  inset-block-start: calc(10px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  block-size: 36px;
+  padding: 0 16px 0 8px;
+  border-radius: 999px;
+  background: var(--ok);
+  box-shadow: 0 8px 24px rgb(var(--shadow-rgb) / 18%);
+  color: #fff;
+  font: 500 14px var(--font-menu), var(--font-body);
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: toast-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.toast.plain {
+  background: var(--text);
+  color: var(--on-text);
+}
+
+.toast.out {
+  opacity: 0;
+  translate: -50% -10px;
+  transition: opacity 0.3s, translate 0.3s;
+}
+
+.toast-text {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast-check {
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 24%);
+}
+
+.toast-check svg {
+  inline-size: 12px;
+  block-size: 12px;
+  stroke-width: 2.6;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; translate: -50% -12px; }
+}
+
+/* ---------- sign in / create account ---------- */
+.auth-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  block-size: 40px;
+}
+
+/* without a back mark, the room of the ✕ is kept on the other side too, so the tabs sit in the middle */
+.ta-head:not(.with-back) > .auth-tabs {
+  padding-inline-start: 42px;
+}
+
+.auth-tab {
+  position: relative;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: 600 22px/40px var(--font-menu), var(--font-body);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.auth-tab[aria-selected="true"] {
+  color: var(--text);
+}
+
+.auth-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 2px;
+  block-size: 3px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.auth-tab:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* both forms in one place: the window takes the taller one's height, so switching tabs moves nothing */
+.auth-panes {
+  display: grid;
+}
+
+.auth-pane {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: 12px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.auth-pane.on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.auth-push {
+  flex: 1;
+}
+
+.oauth-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-block-start: 8px;
+}
+
+.oauth-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 92%);
+  box-shadow: var(--glass-even);
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+}
+
+.oauth-btn:hover {
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgb(var(--shadow-rgb) / 16%);
+  transform: translateY(-1px);
+}
+
+.oauth-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.brand-mark {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+@media (max-width: 760px) {
+  .auth-tabs {
+    gap: 14px;
+  }
+
+  .auth-tab {
+    font-size: 18px;
+  }
+}
+
+/* ---------- the code: six glass boxes, one real input over them ---------- */
+.code-boxes {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.code-boxes span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  max-inline-size: 60px;
+  block-size: 64px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: rgb(var(--glass-rgb) / 88%);
+  box-shadow: 0 0 16px rgb(var(--shadow-rgb) / 7%);
+  color: var(--text);
+  font: 500 28px/1 var(--font-menu), var(--font-body);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s;
+}
+
+.code-boxes span.on {
+  border-color: var(--text);
+}
+
+.code-boxes input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 760px) {
+  .code-boxes {
+    gap: 6px;
+  }
+
+  .code-boxes span {
+    block-size: 56px;
+    border-radius: 12px;
+    font-size: 24px;
+  }
+}
+
+/* ---------- the choosers: date of birth and country, the search card's result rows ---------- */
+.name-results {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 8px);
+  z-index: 40;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 0 4px rgb(var(--shadow-rgb) / 5%), 0 6px 16px rgb(var(--shadow-rgb) / 10%);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.name-results.up {
+  inset-block: auto calc(100% + 8px);
+}
+
+.name-results > li + li {
+  margin-block-start: 2px;
+}
+
+.nr-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  block-size: 60px;
+  padding: 0 12px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.nr-item.on,
+.nr-item:hover {
+  background: var(--hover);
+}
+
+.nr-empty {
+  padding: 12px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.cp {
+  position: relative;
+}
+
+.cp .cp-input {
+  padding-inline: 50px 44px;
+}
+
+.cp-lead {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 16px;
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--text-soft);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.acct-dialog .cp-lead svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.cp-flag {
+  display: block;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+}
+
+.cp-pic {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  background: none;
+}
+
+.cp-pic .cp-flag {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.cp-results {
+  block-size: min(316px, 46svh);
+}
+
+/* a field's ✕: at its end, quiet; a filled list field keeps its chevron just before it */
+.cp > .f-clear,
+.pp-field > .f-clear {
+  inset-inline-end: 10px;
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.f-clear[hidden] {
+  display: none;
+}
+
+.f-clear:hover {
+  color: var(--text);
+}
+
+.pp {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.pp-field {
+  position: relative;
+  display: block;
+}
+
+/* the date: a pill with a quiet chevron at its end */
+.pp-btn {
+  display: flex;
+  align-items: center;
+  padding-inline: 14px 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6566' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+
+[dir="rtl"] .pp-btn {
+  background-position: left 12px center;
+}
+
+.pp.filled .pp-btn {
+  padding-inline-end: 56px;
+  background-position: right 34px center;
+}
+
+[dir="rtl"] .pp.filled .pp-btn {
+  background-position: left 34px center;
+}
+
+.pp-face {
+  min-inline-size: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp-face.empty {
+  color: var(--text-soft);
+}
+
+/* the date card: day, month and year in three columns */
+.dp-wrap {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 8px);
+  z-index: 40;
+  padding: 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 0 4px rgb(var(--shadow-rgb) / 5%), 0 6px 16px rgb(var(--shadow-rgb) / 10%);
+}
+
+.dp-wrap[hidden] {
+  display: none;
+}
+
+.dp-panel {
+  display: grid;
+  grid-template-columns: 0.7fr 1.5fr 1fr;
+  gap: 4px;
+  block-size: min(232px, 34svh);
+}
+
+.dp-col {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.dp-col::-webkit-scrollbar {
+  display: none;
+}
+
+.dp-col > li + li {
+  margin-block-start: 2px;
+}
+
+.dp-col .nr-item {
+  justify-content: center;
+  block-size: 44px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dp-col .nr-item.on {
+  background: var(--text);
+  color: var(--on-text);
+}
+
+/* ---------- your account: the avatar and name, rows on one line, "Delete account" and "Sign out" at the foot ---------- */
+.ta-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+.who-avatar {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.who-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.who-text b {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.who-text small {
+  color: var(--text-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.acc-list {
+  display: grid;
+  margin-block-start: 4px;
+}
+
+.acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 500 15px var(--font-menu), var(--font-body);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.acc-row.link {
+  inline-size: 100%;
+  cursor: pointer;
+}
+
+.acc-row.link > svg {
+  color: var(--text-soft);
+}
+
+.acc-row.link:hover > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.acc-row.tall {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.acc-note {
+  min-block-size: 3em;
+  margin: -2px 0 4px;
+}
+
+[dir="rtl"] .acc-row.link > svg,
+[dir="rtl"] .who-links > svg,
+[dir="rtl"] .acct-dialog .ta-back svg {
+  scale: -1 1;
+}
+
+/* "Delete account" in red, "Sign out", Link and Unlink: the tags' glass pill */
+.hashtag.acc-delete {
+  block-size: 32px;
+  padding: 0 14px;
+  color: var(--problem);
+  font: 500 13.5px var(--font-menu), var(--font-body);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.hashtag.acc-delete:hover {
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 14%);
+}
+
+.hashtag.acc-delete.acc-out {
+  color: var(--text);
+}
+
+.hashtag.acc-delete:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* the linked accounts' marks in a glass pill, with a chevron */
+.hashtag.who-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  block-size: 36px;
+  margin-inline-start: auto;
+  padding-inline: 8px 6px;
+}
+
+.wl-logo {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.wl-logo .brand-mark {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.wl-logo.off {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.acct-dialog .who-links > svg {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--text-soft);
+}
+
+/* ---------- edit profile: the avatar in the middle with its mark, the name large under it, the @username small ---------- */
+.det-face {
+  display: grid;
+  justify-items: center;
+  margin: 0 0 2px;
+  text-align: center;
+}
+
+.det-pic {
+  position: relative;
+  inline-size: 76px;
+  block-size: 76px;
+  margin-block-end: 4px;
+}
+
+.det-avatar {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* the mark sits on the circle's edge at the lower end (45°: 14.64% in from the box corner), frosted glass */
+.det-upload {
+  --s: 22px;
+  position: absolute;
+  inset-inline-end: calc(14.64% - var(--s) / 2);
+  inset-block-end: calc(14.64% - var(--s) / 2);
+  display: grid;
+  place-items: center;
+  inline-size: var(--s);
+  block-size: var(--s);
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 62%);
+  backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / 18%);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.acct-dialog .det-upload svg {
+  inline-size: 11px;
+  block-size: 11px;
+  stroke-width: 2.2;
+}
+
+.det-row {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 340px;
+}
+
+.det-row.det-name {
+  block-size: 34px;
+}
+
+.det-row.det-user {
+  block-size: 26px;
+}
+
+.det-line,
+.det-edit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.det-line[hidden],
+.det-edit[hidden] {
+  display: none;
+}
+
+.det-text {
+  min-inline-size: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-block-end: 1.5px solid transparent;
+  cursor: text;
+  transition: border-color 0.2s;
+}
+
+.det-text:hover,
+.det-text:focus-visible {
+  border-block-end-color: var(--line-strong);
+  outline: none;
+}
+
+.det-name .det-text,
+.det-name input {
+  color: var(--text);
+  font: 600 21px/30px var(--font-menu), var(--font-body);
+  letter-spacing: -0.02em;
+}
+
+.det-user .det-text,
+.det-user input,
+.det-user .un-at {
+  color: var(--text-soft);
+  font: 400 14px/24px var(--font-menu), var(--font-body);
+}
+
+/* the fields in place of the words: no box, the same size, a thin line under them */
+.det-edit input {
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-block-end: 1.5px solid var(--text);
+  border-radius: 0;
+  outline: none;
+  background: none;
+  text-align: center;
+}
+
+.det-name .det-edit {
+  gap: 10px;
+}
+
+.det-name .det-edit input {
+  inline-size: 46%;
+}
+
+.det-user .det-edit {
+  gap: 0;
+}
+
+.det-user .det-edit .un-at {
+  block-size: 100%;
+  border-block-end: 1.5px solid var(--text);
+}
+
+.det-user .det-edit input {
+  inline-size: 170px;
+  color: var(--text);
+  text-align: start;
+}
+
+.un-dice {
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-start: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.un-dice:hover {
+  color: var(--text);
+}
+
+.acct-dialog .un-dice svg {
+  inline-size: 15px;
+  block-size: 15px;
+  transition: rotate 0.35s;
+}
+
+.un-dice:active svg {
+  rotate: 90deg;
+}
+
+.det-form .pp-btn,
+.det-form .cp .cp-input {
+  block-size: 42px;
+}
+
+.det-form .ta-error {
+  min-block-size: 20px;
+}
+
+.det-password {
+  margin-block-start: 0;
+}
+
+@media (max-width: 520px) {
+  .det-pic {
+    inline-size: 68px;
+    block-size: 68px;
+  }
+
+  .det-upload {
+    --s: 20px;
+  }
+
+  .det-form .ta-why {
+    line-height: 1.4;
+  }
+}
+
+@media (max-height: 720px) {
+  .det-form .pp-btn,
+  .det-form .cp .cp-input {
+    block-size: 38px;
+  }
+
+  .det-pic {
+    inline-size: 60px;
+    block-size: 60px;
+  }
+}
+
+/* ---------- the avatars ---------- */
+.av-upload {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  background: rgb(var(--glass-rgb) / 92%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.av-upload:hover {
+  box-shadow: 0 10px 28px rgb(var(--shadow-rgb) / 16%);
+}
+
+.acct-dialog .av-upload svg {
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.av-upload b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.av-upload small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.av-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--problem);
+  font: 500 14px var(--font-menu), var(--font-body);
+  cursor: pointer;
+}
+
+.av-remove:hover {
+  background: var(--hover);
+}
+
+.av-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, 1fr);
+  align-content: start;
+  gap: 10px;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.av-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.av-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+}
+
+.av-tile:hover {
+  transform: scale(1.08);
+}
+
+.av-tile[aria-pressed="true"] {
+  border-color: var(--text);
+}
+
+@media (max-width: 420px) {
+  .av-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- contact preferences ---------- */
+/* a choice of two: the glass pill, a dark pill sliding under the chosen part (placed from the left, ui.js) */
+.seg.hashtag {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0;
+  block-size: 44px;
+  padding: 3px;
+}
+
+.seg-knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  border-radius: 999px;
+  background: var(--text);
+  box-shadow: 0 2px 8px rgb(var(--shadow-rgb) / 18%);
+  transition: translate 0.35s cubic-bezier(0.4, 0, 0.2, 1), inline-size 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.seg.still .seg-knob {
+  transition: none;
+}
+
+.seg-opt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-inline-size: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-soft);
+  font: 500 14px var(--font-menu), var(--font-body);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.seg-opt[aria-checked="true"] {
+  color: var(--on-text);
+}
+
+.seg-opt span {
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acct-dialog .seg-opt svg {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.seg-opt:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* the contact language: the menu's language pills, on the rows' line */
+.contact-langs.pref-langs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+.contact-langs .hashtag.pref-lang {
+  justify-content: center;
+  padding-inline: 4px 10px;
+  cursor: pointer;
+}
+
+/* the newsletter switch: the theme switch's frame (menu.css), a rainy sky when off, sun and sea when on */
+.mt-track {
+  position: absolute;
+  inset: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  isolation: isolate;
+}
+
+.acct-dialog .mail-toggle .mt-sky {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mt-gloom,
+.mt-day {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.mt-day {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.mt-knob {
+  position: absolute;
+  inset-block-start: 5px;
+  left: 5px;
+  z-index: 2;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.acct-dialog .mail-toggle .mt-glyph {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.mt-k-env {
+  fill: #eef1f4;
+  stroke: #7d8c99;
+  stroke-width: 1.2;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.mt-k-flap {
+  fill: none;
+  stroke: #7d8c99;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+
+.mt-k-dot {
+  fill: #e5484d;
+  opacity: 0;
+  transform: scale(0.4);
+  transform-origin: 18.2px 7.6px;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.mail-toggle[aria-checked="true"] .mt-gloom {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.mail-toggle[aria-checked="true"] .mt-day {
+  opacity: 1;
+  transform: none;
+}
+
+.mail-toggle[aria-checked="true"] .mt-knob {
+  transform: translateX(44px);
+}
+
+.mail-toggle[aria-checked="true"] .mt-k-env {
+  fill: #fff;
+  stroke: #101c2b;
+}
+
+.mail-toggle[aria-checked="true"] .mt-k-flap {
+  stroke: #101c2b;
+}
+
+.mail-toggle[aria-checked="true"] .mt-k-dot {
+  opacity: 1;
+  transform: none;
+}
+
+.mail-toggle:disabled {
+  cursor: progress;
+}
+
+/* ---------- linked accounts ---------- */
+.link-row {
+  min-block-size: 64px;
+}
+
+.link-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.link-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.link-text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.link-text b {
+  font: 600 15px/1.25 var(--font-menu), var(--font-body);
+}
+
+.link-text small {
+  min-block-size: 1.3em;
+  overflow-x: clip;
+  color: var(--text-soft);
+  font: 400 13px/1.3 var(--font-menu), var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-row .hashtag.acc-delete {
+  flex: none;
+  justify-content: center;
+  min-inline-size: 72px;
+}
+
+/* things on their way: a grey bar in their final size, gently shimmering */
+.skel {
+  background: linear-gradient(90deg, var(--hover) 0%, var(--bg-soft) 40%, var(--hover) 80%) 0 0 / 200% 100%;
+  color: transparent !important;
+  animation: skel-shine 1.4s linear infinite;
+}
+
+@keyframes skel-shine {
+  to { background-position: -200% 0; }
+}
+
+.link-sk {
+  display: inline-block;
+  inline-size: 140px;
+  block-size: 0.8em;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.hashtag.link-btn-sk {
+  inline-size: 72px;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- the person check: our card, Cloudflare's box only when it asks for a tap ---------- */
+.person-gate {
+  inline-size: min(360px, calc(100% - 32px));
+  max-inline-size: none;
+  max-block-size: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.person-gate::backdrop {
+  background: rgb(var(--shadow-rgb) / 25%);
+  backdrop-filter: blur(12px);
+}
+
+.person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: 0 24px 70px rgb(var(--shadow-rgb) / 28%);
+  color: var(--text);
+  font-family: var(--font-menu), var(--font-body);
+  text-align: center;
+  animation: person-in 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.person-gate.closing .person-card {
+  animation: person-out 0.22s ease both;
+}
+
+@keyframes person-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+@keyframes person-out {
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+.person-logo {
+  block-size: 30px;
+  inline-size: auto;
+  margin: 0 auto 22px;
+}
+
+.person-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  margin: 0 0 16px;
+  border-radius: 50%;
+  transition: background-color 0.25s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.person-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid var(--line);
+  border-block-start-color: var(--text);
+  border-radius: 50%;
+  animation: person-spin 0.8s linear infinite;
+  transition: opacity 0.2s;
+}
+
+.person-mark svg {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--on-text);
+  stroke-width: 2.6;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.35s 0.1s ease;
+}
+
+@keyframes person-spin {
+  to { transform: rotate(360deg); }
+}
+
+.person-card.is-done .person-mark {
+  background: var(--text);
+  transform: scale(1.06);
+}
+
+.person-card.is-done .person-mark::before {
+  opacity: 0;
+  animation: none;
+}
+
+.person-card.is-done .person-mark svg {
+  stroke-dashoffset: 0;
+}
+
+.person-card.is-ask .person-mark,
+.person-card.is-error .person-mark {
+  display: none;
+}
+
+.person-note {
+  max-inline-size: 280px;
+  min-block-size: 3em;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.person-card.is-error .person-note {
+  color: var(--text);
+}
+
+.person-reload {
+  display: none;
+  min-inline-size: 140px;
+  margin-block-start: 20px;
+}
+
+.person-card.is-error .person-reload {
+  display: block;
+}
+
+/* Cloudflare's box in a rounded well that cuts its own square edge; closed until it asks for a tap */
+.person-well {
+  inline-size: 100%;
+  block-size: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: block-size 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), margin 0.3s;
+}
+
+.person-card.is-ask .person-well {
+  block-size: 59px;
+  margin-block-start: 18px;
+}
+
+.person-box {
+  inline-size: calc(100% + 6px);
+  margin: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .person-card,
+  .person-gate.closing .person-card,
+  .skel {
+    animation: none;
+  }
+
+  .seg-knob,
+  .seg-opt,
+  .mt-gloom,
+  .mt-day,
+  .mt-knob,
+  .mt-k-dot,
+  .person-well,
+  .person-mark,
+  .person-mark svg,
+  .auth-pane {
+    transition: none;
+  }
+
+  .person-mark::before {
+    animation-duration: 2.4s;
+  }
+}

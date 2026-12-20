@@ -10,6 +10,7 @@
 @import "./sections.css"; /* one screen per section */
 @import "./buttons.css"; /* buttons */
 @import "./header.css"; /* announcement bar, header, search */
+@import "./dialogs.css"; /* the frame every window shares */
 @import "./menu.css"; /* menu, theme switch, favorites and watchlist */
 @import "./cart.css"; /* the cart: header bag with its count, the cart panel */
 @import "./hero.css"; /* home hero and its cards */
@@ -23,3 +24,4 @@
 @import "./free-tarot.css"; /* the free tarot reading */
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
 @import "./checkout.css"; /* checkout and thank-you pages */
+@import "./account.css"; /* the account screens: sign in, profile, avatar, contact preferences, linked accounts */

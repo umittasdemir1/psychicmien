@@ -40,10 +40,13 @@ const apply = (code) => {
   document.dispatchEvent(new Event("wizy:currency"));
 };
 
+/** Choose a currency (the menu's rows, and a signed-in member's own on a new browser): kept here, shown at once. */
+export const chooseCurrency = (code) => {
+  try { localStorage.setItem(KEY, code); } catch {}
+  apply(code);
+};
+
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch {}
 if (saved && saved !== "USD") apply(saved);
-rows.forEach((r) => r.addEventListener("click", () => {
-  try { localStorage.setItem(KEY, r.dataset.currency); } catch {}
-  apply(r.dataset.currency);
-}));
+rows.forEach((r) => r.addEventListener("click", () => chooseCurrency(r.dataset.currency)));

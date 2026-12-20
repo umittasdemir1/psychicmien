@@ -55,13 +55,15 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Ben]** Adım 3, Google ile giriş (`api/src/google.ts`, PKCE): hesap varsa doğrudan giriş, yoksa doğum tarihi
       sorulup hesap açılır ve Google bağlanır; bağlama/kaldırma. **[Sen]** Google Cloud projesi `wizyclub`, istemci
       "WizyClub web", uygulama yayında (Publish); anahtarlar `.env.local`'da (Google'a karşı doğrulandı). (2026-12-20)
-- [ ] **[Ben]** Adım 4: sitedeki ekranlar (Solimbic'le birebir), Turnstile anahtarı, `api.wizyclub.com`'a yayın ve
-      GitHub Actions; sonra **[Sen]** gizli deneme.
-- [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
-      `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
-- [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.
-- [ ] **[Ben]** Sitede giriş ve hesap sayfaları (5 dil), menüdeki hesap kartı; favoriler hesaba aktarılır.
-      `ACCOUNTS.enabled` açılana kadar gizli.
+- [x] **[Ben]** Adım 4 (2026-12-20): sitedeki ekranlar Solimbic'le birebir (giriş/kayıt, kod, son bilgiler, hesabın,
+      profil, avatar, iletişim tercihleri, bağlı hesaplar, hesabı sil), 5 dil, Arapça sağdan sola; yalnızca gerekince
+      yüklenir (`src/scripts/account/`, `src/styles/account.css`, sözcükler `src/i18n/account.ts`). Favoriler ve takip
+      listesi hesaba aktarılır. Turnstile anahtarı ("wizyclub check"), `api.wizyclub.com` yayında, gizli değerler
+      girildi, `deploy-api.yml` kuruldu.
+- [ ] **[Sen]** Gizli deneme: sitede adresin sonuna `?accounts=1` ekle (kapatmak için `?accounts=0`); hesap aç, Google
+      ile gir, profil, avatar, sil. Gördüğün her şeyi bana yaz.
+- [ ] **[Ben]** Gizlilik ve Şartlar sayfaları (taslak; **[Sen]** onay). Bunlar yayınlanmadan üyelik açılmaz; sonra
+      `ACCOUNTS.enabled = true`.
 - [ ] **[Ben]** **The Dottie paneliyle birleştirme:** panel `wizyclub` D1'ini de okur; müşteri kartında "WizyClub üyesi",
       üyeler listesi, Etsy müşterileriyle e-postadan eşleme, ortak e-posta çıkış listesi. [Üyelik 5]
 - [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında (webhook → panel Worker). [Ödeme 4B, sonraki 5.1]

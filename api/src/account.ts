@@ -14,7 +14,8 @@ import {
   userByEmail, cleanEmail, currentUser,
 } from "./auth.ts";
 import { linkStatements } from "./google.ts";
-import { body, fail, json, limited, RATE_LIMITED, sha256, withCookie, type Ctx } from "./http.ts";
+import { freeUsername } from "./username.ts";
+import { body, cookieOf, fail, json, limited, RATE_LIMITED, sha256, withCookie, type Ctx } from "./http.ts";
 
 const HUMAN_CHECK = () => fail("HUMAN_CHECK", "The security check did not pass. Reload the page and try again.", 403);
 const NO_STEP = () => fail("NO_STEP", "Start again: type your email.", 400);
@@ -31,9 +32,14 @@ export async function human(c: Ctx) {
 /** Who is signed in on this browser, or which step of signing up / in it is at. */
 export async function me(c: Ctx) {
   const u = await currentUser(c);
-  if (u) return json({ user: publicUser(u) });
+  if (u) {
+    const links = await c.env.DB.prepare("SELECT provider, email FROM oauth_links WHERE user_id = ?").bind(u.id).all<{ provider: string; email: string | null }>();
+    return json({ user: { ...publicUser(u), links: links.results } });
+  }
   const p = await pendingOf(c);
-  return json({ user: null, pending: p ? { kind: p.kind, email: p.kind === "signup" ? p.email : masked(p.email), via: p.via, firstName: p.first ?? null, lastName: p.last ?? null } : null });
+  const res = json({ user: null, pending: p ? { kind: p.kind, email: p.kind === "signup" ? p.email : masked(p.email), via: p.via, news: !!p.news, firstName: p.first ?? null, lastName: p.last ?? null } : null });
+  // signed out elsewhere, or the session ran out: the "signed in" marker goes too, so the site stops asking
+  return cookieOf(c.req, "wz_in") ? withCookie(res, ...endCookies(c)) : res;
 }
 
 /** Step 1: the email. A code goes to it, for signing in (an account exists) or for making one (none yet). */
@@ -82,8 +88,8 @@ export async function finish(c: Ctx) {
   const id = crypto.randomUUID();
   const lang = langIn(b.lang ?? p.lang);
   const stmts = [
-    c.env.DB.prepare(`INSERT INTO users (id, email, created_at, last_login, lang, first_name, last_name, birth_date, country, news)
-      VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0),
+    c.env.DB.prepare(`INSERT INTO users (id, email, created_at, last_login, lang, first_name, last_name, birth_date, country, news, username)
+      VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0, await freeUsername(c)),
   ];
   if (news) stmts.push(await consentRow(c, id, p.email, true, lang, now));
   // made after "Continue with Google": the Google account is linked from the start

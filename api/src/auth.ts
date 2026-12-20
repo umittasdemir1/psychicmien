@@ -222,6 +222,7 @@ export const userByEmail = (c: Ctx, email: string) => c.env.DB.prepare(`SELECT $
 
 /** What the page gets about the member: never the password hash, only whether there is one. */
 export const publicUser = (u: User) => ({
+  id: u.id, // the address of the member's own photo (/avatar/<id>)
   email: u.email,
   firstName: u.first_name,
   lastName: u.last_name,

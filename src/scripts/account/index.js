@@ -1,0 +1,31 @@
+// The account screens, loaded only when needed (src/scripts/site/account.js): when the member is signed in, comes back
+// from Google, or taps the account card in the menu. start() asks the API who this is and carries on with whatever the
+// address says happened (back from Google: signed in, a step to finish, a link made, a problem).
+import { api, friendly } from "./api.js";
+import { authDialog, resume } from "./auth.js";
+import { accountDialog, linksDialog } from "./profile.js";
+import { showMe, state } from "./state.js";
+import { toast } from "./ui.js";
+import { ready, t } from "./words.js";
+
+const RETURN = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"];
+
+export async function start() {
+  await ready;
+  const url = new URL(location.href);
+  const [error, linked, step, signed] = RETURN.map((k) => url.searchParams.get(k));
+  if (RETURN.some((k) => url.searchParams.has(k))) {
+    RETURN.forEach((k) => url.searchParams.delete(k));
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  }
+  try {
+    const r = await api("me");
+    state.pending = r.pending || null;
+    showMe(r.user);
+  } catch { /* offline: the card keeps "Sign in" */ }
+  if (linked || error === "LINK_TAKEN") { if (state.me) linksDialog({ linked, error: error ? friendly({ code: error }) : "" }); }
+  else if (error) authDialog("login", { notice: friendly({ code: error }) });
+  else if (step && state.pending) resume();
+  else if (signed && state.me) toast(t("signedIn"));
+  return { open: () => (state.me ? accountDialog() : resume()) };
+}

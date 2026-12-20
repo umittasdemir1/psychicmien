@@ -1,13 +1,13 @@
 // The readings as the browser needs them for favorites, the watchlist and the header search: one small JSON file per
 // language (src/pages/data/saved-[lang].json.ts), fetched once and then kept by the browser. Its URL carries a hash of
 // its content, so a new sync makes a new URL and the file itself can be cached for good (public/_headers).
-import { createHash } from "node:crypto";
 import type { Locale } from "../i18n/locales";
 import { readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { SALE } from "../config/site";
 import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./etsy";
 import { cartPlan, maxQuantity } from "./whop";
+import { hashedUrl } from "./hashed";
 
 const cache = new Map<Locale, string>();
 
@@ -37,7 +37,4 @@ export function savedDataJson(lang: Locale): string {
 }
 
 /** The file's address, with the hash of its content. */
-export function savedDataUrl(lang: Locale): string {
-  const hash = createHash("sha256").update(savedDataJson(lang)).digest("hex").slice(0, 12);
-  return `/data/saved-${lang}.json?v=${hash}`;
-}
+export const savedDataUrl = (lang: Locale) => hashedUrl(`/data/saved-${lang}.json`, savedDataJson(lang));

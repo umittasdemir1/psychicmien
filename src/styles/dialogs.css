@@ -1,0 +1,97 @@
+/* ---------- Windows (<dialog>) ---------- */
+/* The frame every window shares (solimbic's dialog): a glass ground, a blurred page behind it, a head with the title
+   between round glass back and close buttons. The saved lists, the reviews, the checkout's rates and the account
+   screens all use it. */
+.glass-dialog {
+  inline-size: min(520px, calc(100% - 32px));
+  max-block-size: calc(100svh - 40px);
+  margin: auto;
+  padding: 30px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--dialog-edge);
+  border-radius: 28px;
+  background: var(--dialog-bg);
+  box-shadow: 0 0 80px rgb(var(--shadow-rgb) / 18%);
+  color: var(--text);
+  font-family: var(--font-menu), var(--font-body);
+}
+
+.glass-dialog::backdrop {
+  background: rgb(var(--shadow-rgb) / 25%);
+  backdrop-filter: blur(12px);
+}
+
+/* opening: a soft rise and fade, the page behind blurring in */
+.glass-dialog[open] {
+  animation: dialog-in 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.glass-dialog[open]::backdrop {
+  animation: backdrop-in 0.24s ease;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-dialog[open],
+  .glass-dialog[open]::backdrop {
+    animation: none;
+  }
+}
+
+.glass-dialog:focus {
+  outline: none;
+}
+
+.ta-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.glass-dialog h2 {
+  overflow-x: clip;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 24px;
+  font-variation-settings: normal;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ta-close {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 92%);
+  box-shadow: var(--glass-even);
+  color: var(--text);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .glass-dialog {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .glass-dialog h2 {
+    font-size: 21px;
+  }
+}

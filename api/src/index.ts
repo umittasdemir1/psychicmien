@@ -10,8 +10,9 @@ import { getLinks, googleBack, googleStart, unlink } from "./google.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
   avatarPhoto, deleteAccount, deleteCode, getItems, mergeItems, saveProfile, setAvatar, setContact, setCurrency, setItem, setLang, setNews,
-  setTwofa, suggestUsername,
+  setTwofa,
 } from "./profile.ts";
+import { suggestUsername } from "./username.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
 const ROUTES: Record<string, Handler> = {

@@ -580,7 +580,9 @@
 }
 
 /* The switch sits in the tags' glass, with a glass sheen over all. */
-.theme-toggle {
+/* the theme switch's frame; the newsletter switch of the account screens (account.css) shares it */
+.theme-toggle,
+.mail-toggle {
   position: relative;
   flex: none;
   inline-size: 80px;
@@ -593,7 +595,8 @@
   cursor: pointer;
 }
 
-.theme-toggle::after {
+.theme-toggle::after,
+.mail-toggle::after {
   content: "";
   position: absolute;
   inset: 3px;
@@ -892,66 +895,6 @@
   color: var(--ink);
 }
 
-/* The saved dialog (solimbic's dialog: glass ground, back and close in round glass buttons). */
-.saved-dialog {
-  inline-size: min(520px, calc(100% - 32px));
-  max-block-size: calc(100svh - 40px);
-  margin: auto;
-  padding: 30px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  border: 1px solid var(--dialog-edge);
-  border-radius: 28px;
-  background: var(--dialog-bg);
-  box-shadow: 0 0 80px rgb(var(--shadow-rgb) / 18%);
-  color: var(--text);
-  font-family: var(--font-menu), var(--font-body);
-}
-
-.saved-dialog::backdrop {
-  background: rgb(var(--shadow-rgb) / 25%);
-  backdrop-filter: blur(12px);
-}
-
-.saved-dialog:focus {
-  outline: none;
-}
-
-.ta-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 14px;
-}
-
-.saved-dialog h2 {
-  overflow-x: clip;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 24px;
-  font-variation-settings: normal;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ta-close {
-  display: grid;
-  place-items: center;
-  inline-size: 36px;
-  block-size: 36px;
-  padding: 0;
-  border: 1px solid var(--glass-edge);
-  border-radius: 50%;
-  background: rgb(var(--glass-rgb) / 92%);
-  box-shadow: var(--glass-even);
-  color: var(--text);
-  cursor: pointer;
-}
-
 .saved-list {
   display: grid;
   grid-auto-rows: 60px;
@@ -1062,8 +1005,8 @@
   font-weight: 600;
 }
 
-.saved-ch.up { color: #1d8a55; background: rgb(29 138 85 / 12%); }
-.saved-ch.down { color: #c0392b; background: rgb(192 57 43 / 12%); }
+.saved-ch.up { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.saved-ch.down { color: var(--problem); background: color-mix(in srgb, var(--problem) 12%, transparent); }
 .saved-ch.none { color: var(--muted); background: var(--hover); }
 
 .f-clear {
@@ -1095,16 +1038,6 @@
   line-height: 1.5;
 }
 
-@media (max-width: 760px) {
-  .saved-dialog {
-    padding: 22px;
-    border-radius: 24px;
-  }
-
-  .saved-dialog h2 {
-    font-size: 21px;
-  }
-}
 
 /* Theme change: the new theme opens over a still picture of the old; meanwhile nothing else fades. */
 ::view-transition-old(root),

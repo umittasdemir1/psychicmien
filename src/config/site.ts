@@ -53,3 +53,16 @@ export const ANNOUNCEMENT: { enabled: boolean; path: string | null } = {
   enabled: true,
   path: "readings",
 };
+
+/**
+ * Member accounts (docs/UYELIK-PLAN.md): sign-in, profile, favourites kept with the account. The screens talk to the
+ * members API (api/, a Worker on api.wizyclub.com). While `enabled` is false the account card in the menu is hidden;
+ * a browser that opened any page with `?accounts=1` sees it anyway (private testing; `?accounts=0` hides it again).
+ * `turnstileKey` is Cloudflare Turnstile's public site key for the person check (empty: the check is skipped, and the
+ * API skips it too while it has no secret).
+ */
+export const ACCOUNTS = {
+  enabled: false,
+  api: import.meta.env.DEV ? "http://localhost:8787" : "https://api.wizyclub.com",
+  turnstileKey: "0x4AAAAAAG4zAzE5Oc-Hmas-",
+} as const;

@@ -70,13 +70,13 @@ thedottiefamily.com   → panel Worker
 - [ ] 1.6 **[Sen]** Google Cloud Console'da OAuth istemcisi oluştur (yönlendirme adresi:
       `https://api.wizyclub.com/auth/google/callback`). İstemci kimliği ve gizli anahtarı `.env.local` dosyasına koy;
       sohbete yapıştırma. **[Ben]** Adım adım ekran tarifini veririm.
-- [ ] 1.7 **[Ben]** Turnstile site anahtarı oluştururum (ücretsiz bot koruması, `wizyclub.com` için).
+- [x] 1.7 **[Ben]** (2026-12-20, widget "wizyclub check": wizyclub.com, www, localhost) Turnstile site anahtarı oluştururum (ücretsiz bot koruması, `wizyclub.com` için).
 - [x] 1.8 **[Ben]** (2026-12-20, alt alan adı destekleniyor; panelden eklendi, API yok) `mail.wizyclub.com` Cloudflare Email Sending'e eklenir (Resend yok; alt alan adı desteklenmezse
       `wizyclub.com`). Eski metin: alt alan adını Resend'e eklerim; SPF, DKIM ve DMARC kayıtlarını Cloudflare
       DNS'e yazarım. Resend anahtarı panelinkinden ayrı olur.
-- [ ] 1.9 **[Ben]** Worker gizli değerlerini girerim: `SESSION_PEPPER`, `TURNSTILE_SECRET`, `RESEND_API_KEY`,
-      `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
-- [ ] 1.10 **[Ben]** GitHub Actions: `deploy-api.yml` (sadece `api/` değişince çalışır, önce veritabanı
+- [x] 1.9 **[Ben]** (2026-12-20) Worker gizli değerlerini girerim: `SESSION_SECRET` (yerelde `.env.local`
+      `API_SESSION_SECRET`), `TURNSTILE_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (Resend yok).
+- [x] 1.10 **[Ben]** (2026-12-20) GitHub Actions: `deploy-api.yml` (sadece `api/` değişince çalışır, önce veritabanı
       değişikliklerini uygular, sonra Worker'ı yayına alır).
 
 ## Aşama 2: Veritabanı (`api/migrations/`)
@@ -112,16 +112,19 @@ thedottiefamily.com   → panel Worker
 
 ## Aşama 4: Site (Astro)
 
-- [ ] 4.1 **[Ben]** `src/config/site.ts` içine `ACCOUNTS.enabled` ayarı (false ile başlar). Kapalıyken menüdeki
+- [x] 4.1 **[Ben]** `src/config/site.ts` içine `ACCOUNTS.enabled` ayarı (false ile başlar). Kapalıyken menüdeki
       hesap kartı bugünkü gibi kalır.
-- [ ] 4.2 **[Ben]** Giriş sayfası `/[lang]/account/sign-in/`: e-posta → kod ekranı, "Google ile devam et",
-      Turnstile. 5 dil, Arapça sağdan sola; "her bölüm bir ekran" kuralına uygun.
-- [ ] 4.3 **[Ben]** Hesap sayfası `/[lang]/account/`: profil, doğum tarihi/burç, dil, para birimi, e-posta izni
-      anahtarı, verini indir, hesabı sil.
-- [ ] 4.4 **[Ben]** Menüdeki hesap kartı: "giriş yaptı" işareti varsa `GET /me` çağrılır, yoksa hiç istek gitmez.
-- [ ] 4.5 **[Ben]** Favoriler ve takip listesi: girişte tarayıcıdakiler hesaba eklenir (birleştirilir, silinmez);
+- [x] 4.2–4.3 **[Ben]** (2026-12-20) Sayfa değil, Solimbic'teki gibi pencereler: giriş/kayıt (e-posta kodu, isteğe
+      bağlı şifre, Google, Turnstile), kod, son bilgiler (ad, doğum tarihi, ülke), hesabın, profil (kullanıcı adı ve
+      zar, avatar), iletişim tercihleri (giriş kodu, iletişim dili, bülten), bağlı hesaplar, hesabı sil. 5 dil, Arapça
+      sağdan sola. Kod `src/scripts/account/` (yalnızca giriş yapmış ya da hesap kartına dokunan ziyaretçide
+      yüklenir), stiller `src/styles/account.css`, sözcükler `src/i18n/account.ts` → `/data/account-{lang}.json`.
+      Gizli deneme: `?accounts=1` (tarayıcıda kalır), `?accounts=0` kapatır.
+- [x] 4.4 **[Ben]** Menüdeki hesap kartı: "giriş yaptı" işareti varsa `GET /me` çağrılır, yoksa hiç istek gitmez.
+- [x] 4.5 **[Ben]** Favoriler ve takip listesi: girişte tarayıcıdakiler hesaba eklenir (birleştirilir, silinmez);
       girişten sonra hesaptan okunur.
-- [ ] 4.6 **[Ben]** `public/_headers` dosyasında CSP: `api.wizyclub.com`, Turnstile ve Google adreslerine izin.
+- [x] 4.6 **[Ben]** `public/_headers` dosyasında CSP: `api.wizyclub.com`, Turnstile ve Google adreslerine izin.
+      (2026-12-20: sitede CSP yok, engelleyen bir şey yok; CSP eklenirse bu üç adres eklenmeli.)
 - [ ] 4.7 **[Ben]** Taslak metinler; **[Sen]** onay: Gizlilik ve Şartlar sayfaları (STATUS.md'deki yapılacaklar 6.5).
       Bu sayfalar yayınlanmadan üyelik açılmaz.
 

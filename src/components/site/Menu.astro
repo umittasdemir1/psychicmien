@@ -1,7 +1,7 @@
 ---
 // The menu, as in solimbic's. Phones: a full-screen sheet (account, favorites and watchlist, theme, pages, reading types,
 // and language and currency at the foot, each opening its own page). Wide screens: a settings panel (account, favorites
-// and watchlist, theme, language, currency). Behaviour: src/scripts/site/.
+// and watchlist, theme, language, currency). Behaviour: src/scripts/site/; the account card opens src/scripts/account/.
 import Bookmark from "@lucide/astro/icons/bookmark";
 import Check from "@lucide/astro/icons/check";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
@@ -21,12 +21,15 @@ import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { BASE_CURRENCY, flagSrc } from "../../lib/currency";
 import { isCurrent, type NavLink } from "../../lib/nav";
+import { ACCOUNTS } from "../../config/site";
 
 interface Props { lang: Locale; path: string; pages: NavLink[]; readingTypes: NavLink[] }
 const { lang, path, pages, readingTypes } = Astro.props;
 const t = useT(lang);
 const meta = LOCALE_META[lang];
 const here = Astro.url.pathname.replace(/\/$/, "");
+// The account card shows once accounts are open to all (src/scripts/site/account.js shows it to testers before).
+const off = !ACCOUNTS.enabled;
 ---
 
 <details class="site-menu dropdown">
@@ -37,8 +40,8 @@ const here = Astro.url.pathname.replace(/\/$/, "");
   <!-- Phones: the full-screen sheet. -->
   <div class="menu-sheet">
     <div class="menu-home">
-      <p class="menu-head">{t("account.label")}</p>
-      <button class="menu-profile" type="button">
+      <p class="menu-head" data-account hidden={off}>{t("account.label")}</p>
+      <button class="menu-profile" type="button" data-account hidden={off}>
         <img class="mp-avatar" src="/images/avatar.png" alt="" width="44" height="44" />
         <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
         <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
@@ -122,11 +125,11 @@ const here = Astro.url.pathname.replace(/\/$/, "");
 
   <!-- Wide screens: the settings panel. -->
   <div class="prefs-pop" role="dialog" aria-label={t("nav.menu")}>
-    <div class="pref-head">
+    <div class="pref-head" data-account hidden={off}>
       <UserRound size={18} stroke-width={1.9} aria-hidden="true" />
       <span>{t("account.label")}</span>
     </div>
-    <button class="menu-profile prefs-profile" type="button">
+    <button class="menu-profile prefs-profile" type="button" data-account hidden={off}>
       <img class="mp-avatar" src="/images/avatar.png" alt="" width="44" height="44" />
       <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
       <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />

@@ -7,3 +7,4 @@ import "./cart.js";
 import "./search.js";
 import "./menu.js";
 import "./anchors.js";
+import "./account.js";
