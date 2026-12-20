@@ -23,13 +23,14 @@ const mark = () => {
   const on = results.querySelector(".nr-item.on");
   if (on) { on.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", on.id); } else input.removeAttribute("aria-activedescendant");
 };
-const row = (id, i) => {
+/** A reading in the list; `short`: only its name (recent searches, favorites, watchlist), the detail line only in results. */
+const row = (id, i, short = false) => {
   const d = data[id];
   const li = el("li", { role: "option", class: "nr-item", id: `sr-${i}` },
     el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
     el("span", { class: "nr-main" },
       el("span", { class: "nr-name" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t)),
-      d.d ? el("span", { class: "nr-sub", lang: "en", dir: "auto" }, d.d) : null),
+      d.d && !short ? el("span", { class: "nr-sub", lang: "en", dir: "auto" }, d.d) : null),
     el("span", { class: "nr-val" }, ...priceNodes(d)));
   li.addEventListener("click", () => openItem(id));
   li.addEventListener("mouseenter", () => { active = i; mark(); });
@@ -78,7 +79,7 @@ const start = () => {
   for (const [g, ids] of [["recent", recentGet()], ["fav", listGet("fav").map((it) => it.id)], ["watch", listGet("watch").map((it) => it.id)]]) {
     if (!ids.length) continue;
     rows.push(groupHead(g));
-    for (const id of ids) { rows.push(row(id, items.length)); items.push(id); }
+    for (const id of ids) { rows.push(row(id, items.length, true)); items.push(id); }
   }
   results.replaceChildren(...popRow(), ...rows);
   reveal();

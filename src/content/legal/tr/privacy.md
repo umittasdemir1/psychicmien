@@ -35,7 +35,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 
 **Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 
-**Üyeler için çerezler.** Giriş yaptığında yalnızca hesabın gerektirdiği çerezler kullanılır; reklam ya da izleme çerezi yoktur: bir oturum çerezi ve bir "giriş yapıldı" işareti (30 gün ya da çıkış yapana kadar), hesap açarken kısa süreli bir çerez (30 dakika), daha seyrek kod isteyebilmemiz için giriş yaptığın tarayıcıyı hatırlayan bir çerez (1 yıl) ve kişi doğrulamasını geçtiğini hatırlayan bir çerez (1 gün).
+**Üyeler için çerezler.** Giriş yaptığında yalnızca hesabın gerektirdiği çerezler kullanılır; reklam ya da izleme çerezi yoktur: bir oturum çerezi ve bir "giriş yapıldı" işareti ve menünün senden gösterdiklerini (kullanıcı adın, adın ve resmin) her sayfada hemen gösterebilmek için bunları tutan bir çerez (30 gün ya da çıkış yapana kadar), hesap açarken kısa süreli bir çerez (30 dakika), daha seyrek kod isteyebilmemiz için giriş yaptığın tarayıcıyı hatırlayan bir çerez (1 yıl) ve kişi doğrulamasını geçtiğini hatırlayan bir çerez (1 gün).
 
 **Kişi doğrulaması.** Giriş yaptığında ya da hesap açtığında Cloudflare Turnstile, otomatik bir program değil bir insan olduğunu kontrol eder. Bunun için, yalnızca bu amaçla, tarayıcın ve cihazınla ilgili teknik bilgileri işler.
 

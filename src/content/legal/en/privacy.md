@@ -35,7 +35,7 @@ An account is optional: everything on the site works without one. If you create 
 
 **Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
 
-**Cookies for members.** Signing in sets only the cookies the account needs, none for advertising or tracking: a session cookie and a "signed in" marker (for 30 days, or until you sign out), a short one while you create an account (30 minutes), one that remembers a browser you have signed in on, so we can ask for codes less often (1 year), and one that remembers you passed the person check (1 day).
+**Cookies for members.** Signing in sets only the cookies the account needs, none for advertising or tracking: a session cookie and a "signed in" marker and one with what the menu shows of you (your username, name and picture), so it appears at once on every page (for 30 days, or until you sign out), a short one while you create an account (30 minutes), one that remembers a browser you have signed in on, so we can ask for codes less often (1 year), and one that remembers you passed the person check (1 day).
 
 **Person check.** When you sign in or create an account, Cloudflare Turnstile checks that you are a person and not an automated program. It processes technical details about your browser and device for this purpose only.
 

@@ -1,6 +1,6 @@
 /* ---------- Cart ----------
-   The bag in the header (its red dot shows how many readings are in the cart) and the cart itself: a panel that
-   slides in from the end side over a dimmed page (src/components/site/CartDrawer.astro, src/scripts/site/cart.js). */
+   The bag in the header (its red dot shows how many readings are in the cart) and the cart itself, in a side panel
+   (.side-drawer, dialogs.css; src/components/site/CartDrawer.astro, src/scripts/site/cart.js). */
 
 .header-cart {
   position: relative;
@@ -25,83 +25,6 @@
 
 .cart-count[hidden] {
   display: none;
-}
-
-/* The panel: full height at the end side, sliding in and out. */
-.cart-drawer {
-  position: fixed;
-  inset-block: 0;
-  inset-inline: auto 0;
-  inline-size: min(26rem, 100%);
-  max-inline-size: 100%;
-  block-size: 100dvh;
-  max-block-size: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 0 0 60px rgb(var(--shadow-rgb) / 18%);
-  translate: 100% 0;
-  transition: translate 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
-}
-
-[dir="rtl"] .cart-drawer {
-  translate: -100% 0;
-}
-
-.cart-drawer[open] {
-  display: flex;
-  flex-direction: column;
-  translate: 0 0;
-}
-
-@starting-style {
-  .cart-drawer[open] {
-    translate: 100% 0;
-  }
-
-  [dir="rtl"] .cart-drawer[open] {
-    translate: -100% 0;
-  }
-}
-
-.cart-drawer::backdrop {
-  background: rgb(var(--shadow-rgb) / 0%);
-  transition: background-color 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
-}
-
-.cart-drawer[open]::backdrop {
-  background: rgb(var(--shadow-rgb) / 25%);
-}
-
-@starting-style {
-  .cart-drawer[open]::backdrop {
-    background: rgb(var(--shadow-rgb) / 0%);
-  }
-}
-
-.cart-drawer:focus {
-  outline: none;
-}
-
-.cart-drawer [hidden] {
-  display: none !important;
-}
-
-.cart-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1rem 1rem 1.5rem;
-  border-block-end: 1px solid var(--line);
-}
-
-.cart-head h2 {
-  margin: 0;
-  font-size: 1.4rem;
-  font-weight: 400;
 }
 
 .cart-note {

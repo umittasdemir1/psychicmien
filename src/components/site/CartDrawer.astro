@@ -1,5 +1,5 @@
 ---
-// The cart: a panel that slides in from the end side (as shop carts), filled by src/scripts/site/cart.js. Each line is
+// The cart: a side panel (.side-drawer, as shop carts), filled by src/scripts/site/cart.js. Each line is
 // a reading with its quantity and the answers it was added with; under the lines the subtotal and "Checkout".
 import X from "@lucide/astro/icons/x";
 import Minus from "@lucide/astro/icons/minus";
@@ -13,11 +13,11 @@ const { lang } = Astro.props;
 const t = useT(lang);
 ---
 
-<dialog class="cart-drawer" aria-labelledby="cart-title" tabindex="-1"
+<dialog class="side-drawer cart-drawer" aria-labelledby="cart-title" tabindex="-1"
   data-for={t("cart.for")} data-remove={t("cart.remove")} data-down={t("form.qtyDown")} data-up={t("form.qtyUp")}>
-  <div class="cart-head">
+  <div class="drawer-head">
     <h2 id="cart-title">{t("cart.title")}</h2>
-    <button class="icon-btn cart-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
+    <button class="icon-btn drawer-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
   </div>
   <p class="cart-note" role="status" data-full={t("cart.full")} hidden></p>
   <ul class="cart-list"></ul>

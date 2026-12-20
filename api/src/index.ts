@@ -11,7 +11,7 @@ import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
   avatarPhoto, deleteAccount, deleteCode, saveProfile, setAvatar, setContact, setCurrency, setLang, setNews, setTwofa,
 } from "./profile.ts";
-import { getStore, mergeStore, setCart, setItem } from "./store.ts";
+import { deleteItem, getStore, mergeStore, putItem, setCart } from "./store.ts";
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 
@@ -43,8 +43,7 @@ const ROUTES: Record<string, Handler> = {
   "POST /account/unlink": unlink,
   "GET /store": getStore,
   "POST /store/merge": mergeStore,
-  "POST /items": setItem,
-  "POST /cart": setCart,
+  "PUT /cart": setCart,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];
@@ -57,8 +56,9 @@ function cors(c: Ctx): Record<string, string> {
     "access-control-allow-origin": origin!,
     "access-control-allow-credentials": "true",
     "access-control-allow-headers": "content-type",
-    "access-control-allow-methods": "GET, POST",
-    "access-control-max-age": "600",
+    "access-control-allow-methods": "GET, POST, PUT, DELETE",
+    // the browser keeps the answer to its check (preflight) for 2 hours (Chrome's most), so changes cost one request
+    "access-control-max-age": "7200",
     vary: "origin",
   };
 }
@@ -68,11 +68,14 @@ async function route(c: Ctx): Promise<Response> {
   if (c.req.method === "GET" && c.url.pathname.startsWith("/avatar/")) return avatarPhoto(c);
   // Whop's server, not a browser: no origin; it proves itself with its signature (webhook.ts)
   if (c.req.method === "POST" && c.url.pathname === "/webhooks/whop") return whopWebhook(c);
-  const fn = ROUTES[`${c.req.method} ${c.url.pathname.replace(/\/+$/, "")}`];
+  const path = c.url.pathname.replace(/\/+$/, "");
+  // one reading on a list: /items/{fav|watch}/{listing id}
+  const fn = ROUTES[`${c.req.method} ${path}`]
+    ?? (/^\/items\/(fav|watch)\/\d+$/.test(path) ? { PUT: putItem, DELETE: deleteItem }[c.req.method] : undefined);
   if (!fn) return fail("NOT_FOUND", "Unknown endpoint.", 404);
   // a change from anywhere but the site is refused (cross-site requests, forms posted from other pages)
   if (c.req.method !== "GET" && !allowedOrigin(c, c.req.headers.get("origin"))) return fail("BAD_ORIGIN", "Not allowed.", 403);
-  if (c.req.method === "POST" && !(c.req.headers.get("content-type") ?? "").startsWith("application/json")) return fail("BAD_REQUEST", "Send JSON.", 415);
+  if ((c.req.method === "POST" || c.req.method === "PUT") && !(c.req.headers.get("content-type") ?? "").startsWith("application/json")) return fail("BAD_REQUEST", "Send JSON.", 415);
   return fn(c);
 }
 

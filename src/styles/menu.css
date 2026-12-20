@@ -960,6 +960,7 @@
 .nr-main {
   display: grid;
   flex: 1;
+  grid-template-columns: minmax(0, 1fr); /* a long name ends in "…" instead of running under the price */
   gap: 2px;
   min-inline-size: 0;
 }

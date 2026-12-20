@@ -14,6 +14,7 @@ import {
   userByEmail, cleanEmail, currentUser,
 } from "./auth.ts";
 import { linkStatements } from "./google.ts";
+import { storeOf } from "./store.ts";
 import { freeUsername } from "./username.ts";
 import { body, cookieOf, fail, json, limited, RATE_LIMITED, sha256, withCookie, type Ctx } from "./http.ts";
 
@@ -29,12 +30,14 @@ export async function human(c: Ctx) {
   return cookie ? withCookie(json({ ok: true }), cookie) : HUMAN_CHECK();
 }
 
-/** Who is signed in on this browser, or which step of signing up / in it is at. */
+/** Who is signed in on this browser (with their lists, cart, orders and coupons), or which step of signing up / in it
+ * is at. */
 export async function me(c: Ctx) {
   const u = await currentUser(c);
   if (u) {
-    const links = await c.env.DB.prepare("SELECT provider, email FROM oauth_links WHERE user_id = ?").bind(u.id).all<{ provider: string; email: string | null }>();
-    return json({ user: { ...publicUser(u), links: links.results } });
+    // the linked accounts and the member's things (lists, cart, orders, coupons) in one batch
+    const { store, more } = await storeOf(c, u.id, [c.env.DB.prepare("SELECT provider, email FROM oauth_links WHERE user_id = ?").bind(u.id)]);
+    return json({ user: { ...publicUser(u), links: more[0].results }, store });
   }
   const p = await pendingOf(c);
   const res = json({ user: null, pending: p ? { kind: p.kind, email: p.kind === "signup" ? p.email : masked(p.email), via: p.via, news: !!p.news, firstName: p.first ?? null, lastName: p.last ?? null } : null });

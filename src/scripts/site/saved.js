@@ -45,7 +45,7 @@ const setSaved = (k, id, on) => Promise.all([ready, memberReady]).then(() => {
   if (!member.on) return localSet(k, next(localGet(k)));
   member[k] = next(member[k]);
   drawSaved();
-  send("items", { kind: k, listingId: id, on, usd });
+  send(`items/${k}/${id}`, on ? { usd } : undefined, on ? "PUT" : "DELETE");
 });
 const toggleSaved = (k, id) => setSaved(k, id, !listGet(k).some((it) => it.id === id));
 
@@ -60,7 +60,7 @@ const ordersGet = () => member.orders;
 /** Active coupons first, used and expired ones under them. */
 const couponsGet = () => [...member.coupons].sort((a, b) => Number(spent(a)) - Number(spent(b)));
 
-// ---------- the window (found by its title: other windows share its frame, .glass-dialog) ----------
+// ---------- the side panel (found by its title; the cart shares its frame, .side-drawer) ----------
 const dialog = document.querySelector('dialog[aria-labelledby="saved-title"]');
 const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("h2");
 const icons = dialog.querySelector("#saved-icons").content;
@@ -172,12 +172,17 @@ function drawDialog() {
   }
 }
 
-const openSaved = (k) => Promise.all([ready, memberReady]).then(() => { kind = k; drawDialog(); dialog.showModal(); dialog.focus({ focusVisible: false }); });
+const openSaved = (k) => Promise.all([ready, memberReady]).then(() => {
+  kind = k;
+  drawDialog();
+  if (!dialog.open) dialog.showModal();
+  dialog.focus({ focusVisible: false });
+});
 
 document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => toggleSaved(b.dataset.save, Number(b.dataset.id))));
-document.querySelectorAll("[data-saved]").forEach((b) => b.addEventListener("click", () => openSaved(b.dataset.saved)));
-dialog.querySelector(".ta-back").addEventListener("click", () => dialog.close());
-dialog.querySelector(".ta-x").addEventListener("click", () => { dialog.close(); menu.open = false; });
+// from the menu: the menu closes, the list opens in its place (as the cart)
+document.querySelectorAll("[data-saved]").forEach((b) => b.addEventListener("click", () => { if (menu?.contains(b)) menu.open = false; openSaved(b.dataset.saved); }));
+dialog.querySelector(".drawer-x").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (e) => {
   const r = dialog.getBoundingClientRect();
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();

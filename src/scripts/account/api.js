@@ -2,11 +2,12 @@
 // problem it answers as a plain sentence in the page's language.
 import { API, has, t } from "./words.js";
 
-/** GET without a body; POST with a JSON body (the API takes only JSON). A problem throws { code, info }. */
-export async function api(path, body) {
-  const r = await fetch(`${API}/${path}`, body === undefined
+/** GET without a body, POST with a JSON body (the API takes only JSON), or the method given (PUT, DELETE). Changes
+ * use keepalive, so one sent as the page closes still arrives. A problem throws { code, info }. */
+export async function api(path, body, method = body === undefined ? "GET" : "POST") {
+  const r = await fetch(`${API}/${path}`, method === "GET"
     ? { credentials: "include" }
-    : { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    : { method, credentials: "include", keepalive: true, ...(body === undefined ? {} : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }) });
   let data = null;
   try { data = await r.json(); } catch { /* empty */ }
   if (!r.ok) throw Object.assign(new Error(data?.error?.message || ""), { code: data?.error?.code || `HTTP_${r.status}`, info: data?.error });

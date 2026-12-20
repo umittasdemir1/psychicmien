@@ -2,10 +2,11 @@
  * A member's own things, kept only here (the browser holds no copy): favourites and the watchlist, the cart, the orders
  * paid on the site (written by webhook.ts) and the coupons given to them (scripts/coupon.ts).
  *
- *   GET  /store        everything at once, when a signed-in page opens (one call, not five)
+ *   GET  /me           (account.ts) who is signed in, with everything below: one request when a page opens
+ *   GET  /store        everything at once again (after a change that failed)
  *   POST /store/merge  at sign-in: what this browser held as a guest (lists, cart) is added to the account
- *   POST /items        one reading on or off a list
- *   POST /cart         the cart as it is now (the page sends all of it, at most 4 lines)
+ *   PUT|DELETE /items/{fav|watch}/{listing id}   one reading on or off a list
+ *   PUT  /cart         the cart as it is now (the page sends all of it, at most 4 lines)
  */
 import { signedIn } from "./auth.ts";
 import { fail, json, sha256, type Ctx } from "./http.ts";
@@ -20,28 +21,41 @@ const listingId = (v: unknown) => (typeof v === "number" && Number.isSafeInteger
 const price = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v < 100000 ? Math.round(v * 100) / 100 : null);
 
 type Item = { id: number; usd: number | null };
-async function itemsOf(c: Ctx, userId: string) {
-  const rows = (await c.env.DB.prepare("SELECT kind, listing_id, usd FROM member_items WHERE user_id = ? ORDER BY added_at DESC, rowid DESC").bind(userId)
-    .all<{ kind: Kind; listing_id: number; usd: number | null }>()).results;
+type ItemRow = { kind: Kind; listing_id: number; usd: number | null };
+const itemsQuery = (c: Ctx, userId: string) =>
+  c.env.DB.prepare("SELECT kind, listing_id, usd FROM member_items WHERE user_id = ? ORDER BY added_at DESC, rowid DESC").bind(userId);
+function itemsFrom(rows: ItemRow[]) {
   const out: Record<Kind, Item[]> = { fav: [], watch: [] };
   for (const r of rows) out[r.kind]?.push({ id: r.listing_id, usd: r.usd });
   return out;
 }
+const itemsOf = async (c: Ctx, userId: string) => itemsFrom((await itemsQuery(c, userId).all<ItemRow>()).results);
 
 const addItem = (c: Ctx, userId: string, kind: Kind, id: number, usd: number | null, at: number) =>
   c.env.DB.prepare(`INSERT INTO member_items (user_id, kind, listing_id, added_at, usd) VALUES (?, ?, ?, ?, ?)
     ON CONFLICT (user_id, kind, listing_id) DO UPDATE SET usd = COALESCE(member_items.usd, excluded.usd)`).bind(userId, kind, id, at, usd);
 
-/** One reading on or off a list: { kind, listingId, on, usd }. Answers with both lists. */
-export const setItem = signedIn(async (c, u, b) => {
-  const kind = KINDS.find((k) => k === b.kind), id = listingId(b.listingId);
-  if (!kind || !id) return fail("BAD_REQUEST", "Request refused.", 400);
-  if (b.on === false) await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = ? AND listing_id = ?").bind(u.id, kind, id).run();
-  else {
-    const n = await c.env.DB.prepare("SELECT count(*) AS n FROM member_items WHERE user_id = ? AND kind = ?").bind(u.id, kind).first<{ n: number }>();
-    if ((n?.n ?? 0) >= MAX_ITEMS) return fail("TOO_MANY", "This list is full.", 400);
-    await addItem(c, u.id, kind, id, price(b.usd), now()).run();
-  }
+/** The list and reading of `/items/{kind}/{listing id}`, or null. */
+function itemPath(c: Ctx) {
+  const m = c.url.pathname.match(/^\/items\/(fav|watch)\/(\d{1,15})\/?$/);
+  const id = m ? listingId(Number(m[2])) : null;
+  return m && id ? { kind: m[1] as Kind, id } : null;
+}
+
+/** PUT /items/{kind}/{listing id} { usd }: the reading on the list. DELETE: off it. Both answer with the two lists. */
+export const putItem = signedIn(async (c, u, b) => {
+  const at = itemPath(c);
+  if (!at) return fail("BAD_REQUEST", "Request refused.", 400);
+  const { kind, id } = at;
+  const n = await c.env.DB.prepare("SELECT count(*) AS n FROM member_items WHERE user_id = ? AND kind = ?").bind(u.id, kind).first<{ n: number }>();
+  if ((n?.n ?? 0) >= MAX_ITEMS) return fail("TOO_MANY", "This list is full.", 400);
+  await addItem(c, u.id, kind, id, price(b.usd), now()).run();
+  return json(await itemsOf(c, u.id));
+});
+export const deleteItem = signedIn(async (c, u) => {
+  const at = itemPath(c);
+  if (!at) return fail("BAD_REQUEST", "Request refused.", 400);
+  await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = ? AND listing_id = ?").bind(u.id, at.kind, at.id).run();
   return json(await itemsOf(c, u.id));
 });
 
@@ -70,11 +84,11 @@ const cleanLines = (v: unknown) => {
   return (Array.isArray(v) ? v : []).map(cleanLine).filter((l): l is Line => !!l && !seen.has(l.k) && !!seen.add(l.k));
 };
 
-async function cartOf(c: Ctx, userId: string): Promise<Line[]> {
-  const rows = (await c.env.DB.prepare("SELECT line_key, listing_id, qty, answers FROM cart_lines WHERE user_id = ? ORDER BY pos").bind(userId)
-    .all<{ line_key: string; listing_id: number; qty: number; answers: string }>()).results;
-  return rows.map((r) => ({ k: r.line_key, id: r.listing_id, qty: r.qty, a: JSON.parse(r.answers || "{}") }));
-}
+type CartRow = { line_key: string; listing_id: number; qty: number; answers: string };
+const cartQuery = (c: Ctx, userId: string) =>
+  c.env.DB.prepare("SELECT line_key, listing_id, qty, answers FROM cart_lines WHERE user_id = ? ORDER BY pos").bind(userId);
+const cartFrom = (rows: CartRow[]): Line[] => rows.map((r) => ({ k: r.line_key, id: r.listing_id, qty: r.qty, a: JSON.parse(r.answers || "{}") }));
+const cartOf = async (c: Ctx, userId: string) => cartFrom((await cartQuery(c, userId).all<CartRow>()).results);
 
 const writeCart = (c: Ctx, userId: string, lines: Line[]) => [
   c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(userId),
@@ -94,21 +108,21 @@ const sameAnswers = (a: Line["a"], b: Line["a"]) => JSON.stringify(Object.entrie
 
 // ---------- orders ----------
 type Order = { id: string; status: string; currency: string; total: number; refunded: number; lines: { id: number; qty: number }[]; at: number };
-async function ordersOf(c: Ctx, userId: string): Promise<Order[]> {
-  const rows = (await c.env.DB.prepare("SELECT id, status, currency, total, refunded, lines, paid_at FROM orders WHERE user_id = ? ORDER BY paid_at DESC LIMIT 100").bind(userId)
-    .all<{ id: string; status: string; currency: string; total: number; refunded: number; lines: string; paid_at: number }>()).results;
-  return rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, lines: JSON.parse(r.lines), at: r.paid_at }));
-}
+type OrderRow = { id: string; status: string; currency: string; total: number; refunded: number; lines: string; paid_at: number };
+const ordersQuery = (c: Ctx, userId: string) =>
+  c.env.DB.prepare("SELECT id, status, currency, total, refunded, lines, paid_at FROM orders WHERE user_id = ? ORDER BY paid_at DESC LIMIT 100").bind(userId);
+const ordersFrom = (rows: OrderRow[]): Order[] =>
+  rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, lines: JSON.parse(r.lines), at: r.paid_at }));
 
 // ---------- coupons ----------
 type Coupon = { code: string; type: string; amount: number; currency: string | null; listing: number | null; expires: number | null; used: number | null };
-async function couponsOf(c: Ctx, userId: string): Promise<Coupon[]> {
-  const rows = (await c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.listing_id, c.expires_at, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
+type CouponRow = { code: string; type: string; amount: number; currency: string | null; listing_id: number | null; expires_at: number | null; used_at: number | null };
+const couponsQuery = (c: Ctx, userId: string) =>
+  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.listing_id, c.expires_at, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
     FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
-    WHERE c.everyone = 1 OR mc.user_id IS NOT NULL ORDER BY given DESC`).bind(userId)
-    .all<{ code: string; type: string; amount: number; currency: string | null; listing_id: number | null; expires_at: number | null; used_at: number | null }>()).results;
-  return rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, listing: r.listing_id, expires: r.expires_at, used: r.used_at }));
-}
+    WHERE c.everyone = 1 OR mc.user_id IS NOT NULL ORDER BY given DESC`).bind(userId);
+const couponsFrom = (rows: CouponRow[]): Coupon[] =>
+  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, listing: r.listing_id, expires: r.expires_at, used: r.used_at }));
 
 // ---------- the member's tag on a payment ----------
 /** Sent by the checkout page in the payment's metadata, so the webhook knows whose order it is. Signed, so nobody can
@@ -121,12 +135,27 @@ export async function tagUser(c: Ctx, tag: unknown) {
 }
 
 // ---------- all at once ----------
-async function storeOf(c: Ctx, userId: string) {
-  const [items, cart, orders, coupons, tag] = await Promise.all([itemsOf(c, userId), cartOf(c, userId), ordersOf(c, userId), couponsOf(c, userId), orderTag(c, userId)]);
-  return { ...items, cart, orders, coupons, tag };
+/**
+ * Everything of the member's, read in one round trip to D1 (a batch). `extra` statements ride along in the same batch
+ * (GET /me adds the linked accounts); their results come back as `more`.
+ */
+export async function storeOf(c: Ctx, userId: string, extra: D1PreparedStatement[] = []) {
+  const [res, tag] = await Promise.all([
+    c.env.DB.batch([itemsQuery(c, userId), cartQuery(c, userId), ordersQuery(c, userId), couponsQuery(c, userId), ...extra]),
+    orderTag(c, userId),
+  ]);
+  const [items, cart, orders, coupons, ...more] = res;
+  const store = {
+    ...itemsFrom(items.results as ItemRow[]),
+    cart: cartFrom(cart.results as CartRow[]),
+    orders: ordersFrom(orders.results as OrderRow[]),
+    coupons: couponsFrom(coupons.results as CouponRow[]),
+    tag,
+  };
+  return { store, more };
 }
 
-export const getStore = signedIn(async (c, u) => json(await storeOf(c, u.id)));
+export const getStore = signedIn(async (c, u) => json((await storeOf(c, u.id)).store));
 
 /**
  * At sign-in: the guest's lists and cart from this browser are added to the account (nothing the account had is lost).
@@ -155,7 +184,7 @@ export const mergeStore = signedIn(async (c, u, b) => {
     stmts.push(...writeCart(c, u.id, cart));
   }
   if (stmts.length) await c.env.DB.batch(stmts);
-  return json(await storeOf(c, u.id));
+  return json((await storeOf(c, u.id)).store);
 });
 
 /** Wipes the member's own things when the account is deleted; orders stay as sales records, without the member. */

@@ -21,7 +21,7 @@ Süre, ödemenin tamamlandığı andan itibaren başlar.
 ## Okuman nasıl teslim edilir
 
 - **{domain} üzerinden ödenen okumalar**, ödeme yaptığın e-posta adresine gönderilir. Ödemeden önce adresin doğru olduğundan emin ol.
-- **Etsy'de verilen siparişler** Etsy Mesajlar'dan özel olarak gönderilir; bu siparişlerde Etsy'nin kendi kuralları geçerlidir.
+- **Pazar yerindeki mağazamızdan verilen siparişler** o pazar yerinin mesajlarıyla özel olarak gönderilir; bu siparişlerde pazar yerinin kendi kuralları geçerlidir.
 
 ## Okuman gelmediyse
 

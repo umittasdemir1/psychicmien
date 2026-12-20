@@ -115,10 +115,26 @@ export interface ListingText {
 
 const translations = (translationsFile as { listings: Record<string, { texts: Partial<Record<Locale, Omit<ListingText, "lang">>> }> }).listings;
 
+/**
+ * The site names no marketplace in its words (user's rule, 2026-12-20; only the trademark notice does): the shop's
+ * texts say a reading comes "through Etsy Messages", the page says "by message". Each language's phrasings, as the
+ * listings and their translations write them; the data itself stays as Etsy has it.
+ */
+const UNBRAND: [RegExp, string][] = [
+  [/Etsy [Mm]esajları üzerinden/g, "mesajla"], // tr
+  [/Etsy [Mm]esajları/g, "mesajlar"],
+  [/(?:los )?[Mm]ensajes de Etsy/g, "mensajes"], // es
+  [/رسائل Etsy/g, "الرسائل"], // ar
+  [/(сообщени[а-я]*) (?:на )?Etsy/g, "$1"], // ru
+  [/Etsy [Mm]essages/g, "messages"], // en
+];
+const unbrand = (text: string) => UNBRAND.reduce((t, [re, to]) => t.replace(re, to), text);
+
 /** The reading's name, detail line and description in `lang` (scripts/translate-listings.ts), else in English. */
 export function listingText(listing: Listing, lang: Locale): ListingText {
   const tr = lang === "en" ? undefined : translations[String(listing.id)]?.texts[lang];
-  return tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" };
+  const text = tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" as const };
+  return { ...text, description: unbrand(text.description), detail: text.detail && unbrand(text.detail) };
 }
 
 export const CATEGORIES = ["love", "soulmate", "career", "tarot", "blind", "psychic", "yesno", "timing", "dream", "akashic", "coffee"] as const;

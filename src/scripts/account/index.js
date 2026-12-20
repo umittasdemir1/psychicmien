@@ -1,5 +1,6 @@
 // The account screens, loaded only when needed (src/scripts/site/account.js): when the member is signed in, comes back
-// from Google, or taps the account card in the menu. start() asks the API who this is and carries on with whatever the
+// from Google, or taps the account card in the menu. start() asks the API who this is (one request, GET /me, which
+// also brings a member's lists, cart, orders and coupons) and carries on with whatever the
 // address says happened (back from Google: signed in, a step to finish, a link made, a problem).
 import { api, friendly } from "./api.js";
 import { authDialog, resume } from "./auth.js";
@@ -11,7 +12,10 @@ import { ready, t } from "./words.js";
 
 const RETURN = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"];
 
-export async function start() {
+/** `early`: the answer of GET /me, asked for by site/account.js while this file was still loading (or null). */
+export async function start(early = null) {
+  const me = early ?? api("me");
+  me.catch(() => {}); // read below, after the words
   await ready;
   const url = new URL(location.href);
   const [error, linked, step, signed] = RETURN.map((k) => url.searchParams.get(k));
@@ -20,9 +24,9 @@ export async function start() {
     history.replaceState(history.state, "", url.pathname + url.search + url.hash);
   }
   try {
-    const r = await api("me");
+    const r = await me;
     state.pending = r.pending || null;
-    showMe(r.user);
+    showMe(r.user, r.store);
   } catch {
     memberSettled(); // offline: the card keeps "Sign in"
   }

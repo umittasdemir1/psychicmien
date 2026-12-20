@@ -1,7 +1,6 @@
 ---
-// Favorites, watchlist, orders and coupons, as in solimbic's saved dialog: filled by src/scripts/site/saved.js.
+// Favorites, watchlist, orders and coupons in a side panel, as the cart (.side-drawer): filled by src/scripts/site/saved.js.
 import Check from "@lucide/astro/icons/check";
-import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import Copy from "@lucide/astro/icons/copy";
 import ReceiptText from "@lucide/astro/icons/receipt-text";
 import TicketCheck from "@lucide/astro/icons/ticket-check";
@@ -14,11 +13,10 @@ const { lang } = Astro.props;
 const t = useT(lang);
 ---
 
-<dialog class="glass-dialog" aria-labelledby="saved-title" tabindex="-1">
-  <div class="ta-head with-back">
-    <button class="ta-close ta-back" type="button" aria-label={t("menu.back")} title={t("menu.back")}><ChevronLeft size={18} stroke-width={2} class="flip" aria-hidden="true" /></button>
+<dialog class="side-drawer saved-drawer" aria-labelledby="saved-title" tabindex="-1">
+  <div class="drawer-head">
     <h2 id="saved-title" data-fav={t("saved.fav")} data-watch={t("saved.watch")} data-orders={t("saved.orders")} data-coupons={t("saved.coupons")}></h2>
-    <button class="ta-close ta-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={16} stroke-width={2} aria-hidden="true" /></button>
+    <button class="icon-btn drawer-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
   </div>
   <ul class="saved-list" data-fav-empty={t("saved.favEmpty")} data-watch-empty={t("saved.watchEmpty")} data-remove={t("saved.remove")} data-since={t("saved.since")}
     data-orders-empty={t("orders.empty")} data-order={t("orders.order")} data-paid={t("orders.paid")} data-partly={t("orders.partly")} data-refunded={t("orders.refunded")}

@@ -7,7 +7,7 @@ Hola, soy Mien. Soy la fundadora de {site} y la persona detrás de la marca Psyc
 
 Nací en 1991, soy Aries y me gradué en Restauración Arquitectónica. Desde hace más de 16 años estudio las enseñanzas espirituales, las tradiciones esotéricas, la astrología y el tarot. Lo que empezó como una curiosidad personal se convirtió con el tiempo en la gran pasión de mi vida y en mi profesión.
 
-A lo largo de mi trayectoria he acompañado a más de 3.000 clientes y he hecho más de 18.000 lecturas. Después de muchos años trabajando de forma individual, hace cuatro años llevé mi trabajo a Etsy con el nombre de PsychicMien. Allí he conocido a personas de 60 países y he alcanzado una valoración de 4,8 sobre 5.
+A lo largo de mi trayectoria he acompañado a más de 3.000 clientes y he hecho más de 18.000 lecturas. Después de muchos años trabajando de forma individual, hace cuatro años llevé mi trabajo a internet con el nombre de PsychicMien. Desde entonces he conocido a personas de 60 países y he alcanzado una valoración de 4,8 sobre 5.
 
 ### Cómo nació {site}
 

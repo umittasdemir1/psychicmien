@@ -16,6 +16,11 @@ if (!member.on) settle();
 export const memberSettled = () => settle();
 
 let sender = null;
+// Each local change counts; an answer is shown only if no newer change was made meanwhile (its own answer will follow),
+// so quick taps never flicker back.
+let changes = 0;
+/** A change made on the page that will be sent later (the cart waits a moment for more taps). */
+export const touch = () => ++changes;
 /** account/state.js hands over its API call when a member is signed in (null when signed out). */
 export const connect = (fn) => { sender = fn; };
 
@@ -39,14 +44,18 @@ export function leave(share = true) {
   if (share) channel?.postMessage({ out: true });
 }
 
-/** A change goes to the account; its answer is what the page shows next. When it fails, the account's state is read
- * again, so the page never shows what the account does not hold. */
-export async function send(path, body) {
+/** A change goes to the account (`method`: PUT, DELETE, POST); its answer is what the page shows next. When it
+ * fails, the account's state is read again, so the page never shows what the account does not hold. */
+export async function send(path, body, method) {
+  const mine = ++changes;
   await memberReady;
   if (!member.on || !sender) return;
   try {
-    fill(await sender(path, body));
+    const answer = await sender(path, body, method);
+    if (mine === changes) fill(answer);
+    else channel?.postMessage(answer); // other tabs still follow
   } catch {
+    if (mine !== changes) return;
     try { fill(await sender("store")); } catch { /* offline: kept as shown until the next answer */ }
   }
 }

@@ -21,7 +21,7 @@ The time counts from the moment your payment goes through.
 ## How your reading is delivered
 
 - **Readings paid on {domain}** are sent by email to the address you pay with. Please check that it is correct before you pay.
-- **Readings ordered on Etsy** are sent privately in Etsy Messages, and Etsy's own rules apply to that order.
+- **Readings ordered through our marketplace shop** are sent privately in that marketplace's messages, and its own rules apply to that order.
 
 ## If your reading has not arrived
 

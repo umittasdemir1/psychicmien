@@ -101,3 +101,98 @@
     font-size: 21px;
   }
 }
+
+/* ---------- Side panels ----------
+   A panel at the end side, full height, sliding in and out over a dimmed page: the cart and the menu's lists
+   (favorites, watchlist, orders, coupons). The head holds the title and a close button. */
+.side-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  inline-size: min(26rem, 100%);
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 0 60px rgb(var(--shadow-rgb) / 18%);
+  translate: 100% 0;
+  transition: translate 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+[dir="rtl"] .side-drawer {
+  translate: -100% 0;
+}
+
+.side-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  translate: 0 0;
+}
+
+@starting-style {
+  .side-drawer[open] {
+    translate: 100% 0;
+  }
+
+  [dir="rtl"] .side-drawer[open] {
+    translate: -100% 0;
+  }
+}
+
+.side-drawer::backdrop {
+  background: rgb(var(--shadow-rgb) / 0%);
+  transition: background-color 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+.side-drawer[open]::backdrop {
+  background: rgb(var(--shadow-rgb) / 25%);
+}
+
+@starting-style {
+  .side-drawer[open]::backdrop {
+    background: rgb(var(--shadow-rgb) / 0%);
+  }
+}
+
+.side-drawer:focus {
+  outline: none;
+}
+
+.side-drawer [hidden] {
+  display: none !important;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  padding-inline: 1.5rem 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.drawer-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+/* The menu's lists in a side panel: the rows of menu.css (.saved-row), the whole height to scroll. */
+.saved-drawer {
+  font-family: var(--font-menu), var(--font-body);
+}
+
+.saved-drawer .saved-list {
+  flex: 1;
+  max-block-size: none;
+  padding: 0.75rem 1rem 1.5rem;
+}
+
+.saved-drawer .saved-empty {
+  padding: 0.75rem 0.5rem;
+}

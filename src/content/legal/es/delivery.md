@@ -21,7 +21,7 @@ El plazo cuenta desde el momento en que se completa tu pago.
 ## Cómo se entrega tu lectura
 
 - **Las lecturas pagadas en {domain}** se envían por correo a la dirección con la que pagas. Comprueba que es correcta antes de pagar.
-- **Las lecturas pedidas en Etsy** se envían en privado por los Mensajes de Etsy, y a ese pedido se aplican las normas de Etsy.
+- **Las lecturas pedidas en nuestra tienda del marketplace** se envían en privado por los mensajes de ese marketplace, y a ese pedido se aplican sus propias normas.
 
 ## Si tu lectura no ha llegado
 

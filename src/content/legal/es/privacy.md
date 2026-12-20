@@ -35,7 +35,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 
 **Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
 
-**Cookies para miembros.** Al iniciar sesión solo se usan las cookies que la cuenta necesita, ninguna de publicidad ni de seguimiento: una cookie de sesión y una marca de "sesión iniciada" (30 días, o hasta que cierres sesión), una breve mientras creas la cuenta (30 minutos), una que recuerda un navegador donde ya iniciaste sesión, para pedirte códigos con menos frecuencia (1 año), y una que recuerda que pasaste la verificación de persona (1 día).
+**Cookies para miembros.** Al iniciar sesión solo se usan las cookies que la cuenta necesita, ninguna de publicidad ni de seguimiento: una cookie de sesión y una marca de "sesión iniciada" y una con lo que el menú muestra de ti (tu nombre de usuario, nombre e imagen), para que aparezca al instante en cada página (30 días, o hasta que cierres sesión), una breve mientras creas la cuenta (30 minutos), una que recuerda un navegador donde ya iniciaste sesión, para pedirte códigos con menos frecuencia (1 año), y una que recuerda que pasaste la verificación de persona (1 día).
 
 **Verificación de persona.** Cuando inicias sesión o creas una cuenta, Cloudflare Turnstile comprueba que eres una persona y no un programa automático. Para ello trata datos técnicos de tu navegador y dispositivo, solo con este fin.
 

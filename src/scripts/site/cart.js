@@ -7,7 +7,7 @@
 // line's answers take up to 8 of them (src/scripts/checkout.js).
 import { el, menu } from "./dom.js";
 import { money } from "./currency.js";
-import { member, memberReady, send } from "./member.js";
+import { member, memberReady, send, touch } from "./member.js";
 import { data, ready, isLoaded } from "./saved.js";
 
 const KEY = "wizy.cart";
@@ -49,10 +49,22 @@ function changed() {
   document.dispatchEvent(new Event("wizy:cart"));
 }
 
+// A member's cart goes to the account a moment after the last change (quick taps on +/− make one request), and at
+// once when the page closes.
+let saving = null;
+const saveCart = () => {
+  clearTimeout(saving);
+  saving = null;
+  send("cart", { lines: member.cart }, "PUT");
+};
+addEventListener("pagehide", () => { if (saving) saveCart(); });
+
 function cartSet(lines) {
   if (member.on) {
     member.cart = lines;
-    send("cart", { lines });
+    touch();
+    clearTimeout(saving);
+    saving = setTimeout(saveCart, 400);
   } else {
     try {
       localStorage.setItem(KEY, JSON.stringify(lines));
@@ -159,7 +171,7 @@ if (drawer) {
     if (menu?.contains(b)) menu.open = false;
     openCart();
   }));
-  drawer.querySelector(".cart-x").addEventListener("click", () => drawer.close());
+  drawer.querySelector(".drawer-x").addEventListener("click", () => drawer.close());
   // A click on the dimmed page beside the panel closes it.
   drawer.addEventListener("click", (e) => {
     const r = drawer.getBoundingClientRect();

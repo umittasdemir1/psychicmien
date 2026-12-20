@@ -2,6 +2,7 @@
 // who is signed in (the API's "wz_in" cookie says so), for one coming back from Google, or at a tap on the account card
 // in the menu. While accounts are not open to all (ACCOUNTS.enabled), the card shows only in a browser that opened a
 // page with ?accounts=1 (private testing; ?accounts=0 hides it again).
+import { drawCards, keptCard, rememberCard } from "./account-card.js";
 import { leave, member, memberSettled } from "./member.js";
 import { forgetGuestLists, oldCopyOf } from "./saved.js";
 
@@ -20,8 +21,17 @@ if (kit) {
   try { testing = localStorage.getItem(KEY) === "1"; } catch {}
   if (kit.dataset.enabled === "1" || testing) {
     document.querySelectorAll("[data-account]").forEach((n) => { n.hidden = false; });
+    // A member's page: the card shows them at once (wz_me), and "who is this" is asked now, while the account screens
+    // are still loading, in one request that also brings their lists, cart, orders and coupons.
+    let early = null;
+    if (member.on) {
+      const kept = keptCard();
+      if (kept) drawCards(kept);
+      early = fetch(`${kit.dataset.api}/me`, { credentials: "include" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
+      early.catch(() => {});
+    } else if (keptCard()) rememberCard(null);
     let screens = null;
-    const load = () => (screens ??= import("../account/index.js").then((m) => m.start()).catch((e) => { memberSettled(); throw e; }));
+    const load = () => (screens ??= import("../account/index.js").then((m) => m.start(early)).catch((e) => { memberSettled(); throw e; }));
     document.querySelectorAll(".menu-profile").forEach((card) => card.addEventListener("click", () => load().then((s) => s.open())));
     const back = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"].some((k) => url.searchParams.has(k));
     if (back || member.on) load();
