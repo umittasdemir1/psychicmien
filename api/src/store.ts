@@ -1,11 +1,11 @@
 /**
- * A member's own things, kept only here (the browser holds no copy): favourites and the watchlist, the cart, the orders
+ * A member's own things, kept only here (the browser holds no copy): favourites, the cart, the orders
  * paid on the site (written by webhook.ts) and the coupons given to them (scripts/coupon.ts).
  *
  *   GET  /me           (account.ts) who is signed in, with everything below: one request when a page opens
  *   GET  /store        everything at once again (after a change that failed)
- *   POST /store/merge  at sign-in: what this browser held as a guest (lists, cart) is added to the account
- *   PUT|DELETE /items/{fav|watch}/{listing id}   one reading on or off a list
+ *   POST /store/merge  at sign-in: what this browser held as a guest (favourites, cart) is added to the account
+ *   PUT|DELETE /favorites/{listing id}   one reading on or off the favourites
  *   PUT  /cart         the cart as it is now (the page sends all of it, at most 4 lines)
  */
 import { signedIn } from "./auth.ts";
@@ -13,50 +13,39 @@ import { fail, json, sha256, type Ctx } from "./http.ts";
 
 const now = () => Math.floor(Date.now() / 1000);
 
-// ---------- favourites and the watchlist ----------
-const KINDS = ["fav", "watch"] as const;
-type Kind = (typeof KINDS)[number];
-const MAX_ITEMS = 200;
+// ---------- favourites (member_items, kind 'fav') ----------
+const MAX_FAV = 200;
 const listingId = (v: unknown) => (typeof v === "number" && Number.isSafeInteger(v) && v > 0 ? v : null);
-const price = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v < 100000 ? Math.round(v * 100) / 100 : null);
 
-type Item = { id: number; usd: number | null };
-type ItemRow = { kind: Kind; listing_id: number; usd: number | null };
-const itemsQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare("SELECT kind, listing_id, usd FROM member_items WHERE user_id = ? ORDER BY added_at DESC, rowid DESC").bind(userId);
-function itemsFrom(rows: ItemRow[]) {
-  const out: Record<Kind, Item[]> = { fav: [], watch: [] };
-  for (const r of rows) out[r.kind]?.push({ id: r.listing_id, usd: r.usd });
-  return out;
-}
-const itemsOf = async (c: Ctx, userId: string) => itemsFrom((await itemsQuery(c, userId).all<ItemRow>()).results);
+type Fav = { id: number };
+const favQuery = (c: Ctx, userId: string) =>
+  c.env.DB.prepare("SELECT listing_id FROM member_items WHERE user_id = ? AND kind = 'fav' ORDER BY added_at DESC, rowid DESC").bind(userId);
+const favFrom = (rows: { listing_id: number }[]): Fav[] => rows.map((r) => ({ id: r.listing_id }));
+const favOf = async (c: Ctx, userId: string) => ({ fav: favFrom((await favQuery(c, userId).all<{ listing_id: number }>()).results) });
 
-const addItem = (c: Ctx, userId: string, kind: Kind, id: number, usd: number | null, at: number) =>
-  c.env.DB.prepare(`INSERT INTO member_items (user_id, kind, listing_id, added_at, usd) VALUES (?, ?, ?, ?, ?)
-    ON CONFLICT (user_id, kind, listing_id) DO UPDATE SET usd = COALESCE(member_items.usd, excluded.usd)`).bind(userId, kind, id, at, usd);
+const addFav = (c: Ctx, userId: string, id: number, at: number) =>
+  c.env.DB.prepare("INSERT OR IGNORE INTO member_items (user_id, kind, listing_id, added_at) VALUES (?, 'fav', ?, ?)").bind(userId, id, at);
 
-/** The list and reading of `/items/{kind}/{listing id}`, or null. */
-function itemPath(c: Ctx) {
-  const m = c.url.pathname.match(/^\/items\/(fav|watch)\/(\d{1,15})\/?$/);
-  const id = m ? listingId(Number(m[2])) : null;
-  return m && id ? { kind: m[1] as Kind, id } : null;
-}
+/** The reading of `/favorites/{listing id}`, or null. */
+export const favPath = (path: string) => {
+  const m = path.match(/^\/favorites\/(\d{1,15})$/);
+  return m ? listingId(Number(m[1])) : null;
+};
 
-/** PUT /items/{kind}/{listing id} { usd }: the reading on the list. DELETE: off it. Both answer with the two lists. */
-export const putItem = signedIn(async (c, u, b) => {
-  const at = itemPath(c);
-  if (!at) return fail("BAD_REQUEST", "Request refused.", 400);
-  const { kind, id } = at;
-  const n = await c.env.DB.prepare("SELECT count(*) AS n FROM member_items WHERE user_id = ? AND kind = ?").bind(u.id, kind).first<{ n: number }>();
-  if ((n?.n ?? 0) >= MAX_ITEMS) return fail("TOO_MANY", "This list is full.", 400);
-  await addItem(c, u.id, kind, id, price(b.usd), now()).run();
-  return json(await itemsOf(c, u.id));
+/** PUT /favorites/{listing id}: the reading among the favourites. DELETE: out of them. Both answer with the favourites. */
+export const putFav = signedIn(async (c, u) => {
+  const id = favPath(c.url.pathname.replace(/\/+$/, ""));
+  if (!id) return fail("BAD_REQUEST", "Request refused.", 400);
+  const n = await c.env.DB.prepare("SELECT count(*) AS n FROM member_items WHERE user_id = ? AND kind = 'fav'").bind(u.id).first<{ n: number }>();
+  if ((n?.n ?? 0) >= MAX_FAV) return fail("TOO_MANY", "This list is full.", 400);
+  await addFav(c, u.id, id, now()).run();
+  return json(await favOf(c, u.id));
 });
-export const deleteItem = signedIn(async (c, u) => {
-  const at = itemPath(c);
-  if (!at) return fail("BAD_REQUEST", "Request refused.", 400);
-  await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = ? AND listing_id = ?").bind(u.id, at.kind, at.id).run();
-  return json(await itemsOf(c, u.id));
+export const deleteFav = signedIn(async (c, u) => {
+  const id = favPath(c.url.pathname.replace(/\/+$/, ""));
+  if (!id) return fail("BAD_REQUEST", "Request refused.", 400);
+  await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = 'fav' AND listing_id = ?").bind(u.id, id).run();
+  return json(await favOf(c, u.id));
 });
 
 // ---------- the cart ----------
@@ -141,12 +130,12 @@ export async function tagUser(c: Ctx, tag: unknown) {
  */
 export async function storeOf(c: Ctx, userId: string, extra: D1PreparedStatement[] = []) {
   const [res, tag] = await Promise.all([
-    c.env.DB.batch([itemsQuery(c, userId), cartQuery(c, userId), ordersQuery(c, userId), couponsQuery(c, userId), ...extra]),
+    c.env.DB.batch([favQuery(c, userId), cartQuery(c, userId), ordersQuery(c, userId), couponsQuery(c, userId), ...extra]),
     orderTag(c, userId),
   ]);
-  const [items, cart, orders, coupons, ...more] = res;
+  const [fav, cart, orders, coupons, ...more] = res;
   const store = {
-    ...itemsFrom(items.results as ItemRow[]),
+    fav: favFrom(fav.results as { listing_id: number }[]),
     cart: cartFrom(cart.results as CartRow[]),
     orders: ordersFrom(orders.results as OrderRow[]),
     coupons: couponsFrom(coupons.results as CouponRow[]),
@@ -158,21 +147,18 @@ export async function storeOf(c: Ctx, userId: string, extra: D1PreparedStatement
 export const getStore = signedIn(async (c, u) => json((await storeOf(c, u.id)).store));
 
 /**
- * At sign-in: the guest's lists and cart from this browser are added to the account (nothing the account had is lost).
+ * At sign-in: the guest's favourites and cart from this browser are added to the account (nothing the account had is lost).
  * A cart line with the same reading and answers adds its quantity; new lines are added while there is room.
  */
 export const mergeStore = signedIn(async (c, u, b) => {
   const at = now();
   const stmts: D1PreparedStatement[] = [];
-  for (const kind of KINDS) {
-    const list = Array.isArray(b[kind]) ? (b[kind] as unknown[]).slice(0, MAX_ITEMS) : [];
-    // oldest first, so the newest keeps the newest time
-    list.reverse().forEach((v, i) => {
-      const it = v && typeof v === "object" ? (v as Record<string, unknown>) : { id: v };
-      const id = listingId(it.id);
-      if (id) stmts.push(addItem(c, u.id, kind, id, price(it.usd), at - list.length + i));
-    });
-  }
+  const list = Array.isArray(b.fav) ? (b.fav as unknown[]).slice(0, MAX_FAV) : [];
+  // oldest first, so the newest keeps the newest time
+  list.reverse().forEach((v, i) => {
+    const id = listingId(v && typeof v === "object" ? (v as Record<string, unknown>).id : v);
+    if (id) stmts.push(addFav(c, u.id, id, at - list.length + i));
+  });
   const guest = cleanLines(b.cart);
   if (guest.length) {
     const cart = await cartOf(c, u.id);

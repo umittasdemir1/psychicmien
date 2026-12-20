@@ -143,7 +143,7 @@ değil, süreli KV kayıtlarında.
       (`wizy.lang`, wizyclub.com son seçilen dilde açılır) ve para birimi de hesapla gider.
 - [x] 4.7 **[Ben]** (2026-12-20) Menüde Siparişler, Sepet, Kuponlarım. Üyenin favorileri, takip listesi, sepeti,
       siparişleri ve kuponları yalnız D1'de (`GET /me` hepsini tek istekte, tek D1 batch'inde getirir; `POST /store/merge`,
-      `PUT|DELETE /items/{fav|watch}/{id}`, `PUT /cart` (hızlı dokunuşlar 0,4 sn'de tek istek); `GET /store` yalnız hata
+      `PUT|DELETE /favorites/{id}`, `PUT /cart` (hızlı dokunuşlar 0,4 sn'de tek istek); `GET /store` yalnız hata
       sonrası). Menüdeki hesap kartı `wz_me` çerezinden (kullanıcı adı, ad, resim) her sayfada anında çizilir; misafirin
       listeleri ve sepeti tarayıcıda, girişte hesaba taşınır ve tarayıcıdan silinir. Siparişler Whop webhook'undan
       (`POST /webhooks/whop`), kuponlar `npm run coupon` ile.

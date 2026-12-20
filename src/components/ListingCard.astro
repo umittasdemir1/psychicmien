@@ -4,7 +4,6 @@ import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
 import { readingUrl } from "../i18n/url";
-import Bookmark from "@lucide/astro/icons/bookmark";
 import Heart from "@lucide/astro/icons/heart";
 import StarIcon from "./StarIcon.astro";
 import Stars from "./Stars.astro";
@@ -69,9 +68,6 @@ const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${tex
   <div class="card-save">
     <button class="save-btn" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
       <Heart size={14} stroke-width={1.75} aria-hidden="true" />
-    </button>
-    <button class="save-btn" type="button" data-save="watch" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addWatch")} title={t("saved.addWatch")}>
-      <Bookmark size={14} stroke-width={1.75} aria-hidden="true" />
     </button>
   </div>
 </article>

@@ -88,7 +88,7 @@ const fontPreload = [
     <Font cssVariable="--font-question" preload />
     {lang === "ar" && <Font cssVariable="--font-arabic" preload={[{ subset: "arabic" }]} />}
     <Font cssVariable="--font-menu" />
-    <!-- The readings for favorites, the watchlist and search: one file per language, kept by the browser
+    <!-- The readings for favorites and search: one file per language, kept by the browser
          (src/lib/saved-data.ts); fetched early, as it is small. -->
     <link id="saved-data" rel="preload" href={savedDataUrl(lang)} as="fetch" crossorigin="anonymous" />
     <slot name="head" />

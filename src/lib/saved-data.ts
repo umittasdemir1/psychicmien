@@ -1,4 +1,4 @@
-// The readings as the browser needs them for favorites, the watchlist and the header search: one small JSON file per
+// The readings as the browser needs them for favorites and the header search: one small JSON file per
 // language (src/pages/data/saved-[lang].json.ts), fetched once and then kept by the browser. Its URL carries a hash of
 // its content, so a new sync makes a new URL and the file itself can be cached for good (public/_headers).
 import type { Locale } from "../i18n/locales";

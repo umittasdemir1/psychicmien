@@ -17,7 +17,7 @@ updated: 2026-12-20
 ## Using the site without ordering
 
 - **No cookies without an account.** {site} sets no advertising or tracking cookies. Only members get the few cookies needed to stay signed in (see *Your account* below).
-- **Settings in your browser.** Your theme (light or dark), your currency and your recent searches are kept in your browser's local storage on your device, and so are your favorites, your watchlist and your cart while you are not signed in. They are never sent to us. Clearing your browser's site data removes them.
+- **Settings in your browser.** Your theme (light or dark), your currency and your recent searches are kept in your browser's local storage on your device, and so are your favorites and your cart while you are not signed in. They are never sent to us. Clearing your browser's site data removes them.
 - **Visit statistics.** We count visits with a privacy-friendly analytics tool that uses no cookies and does not follow you across sites. It tells us which pages are read and roughly from which countries, not who you are.
 - **Technical logs.** Like every website, our hosting provider processes your IP address and browser details to deliver pages and protect the site against attacks. We do not use them to identify you.
 - **Fonts and images** are served from our own site, so loading a page does not send your data to font or image services.
@@ -31,7 +31,7 @@ An account is optional: everything on the site works without one. If you create 
 - **Your username and picture**: a picture you choose from ours, or a photo you upload (we keep a small square copy).
 - **Your password**, only if you add one. We store only a one-way scrambled form of it, never the password itself.
 - **Your choices**: site language, currency, contact language, how often we ask for a sign-in code, and whether you want our newsletter.
-- **Your favorites, watchlist, cart, orders and coupons**, so they are the same on every device. They are kept only in your account, not in your browser. When you sign in, the favorites, watchlist and cart your browser held are moved into your account and removed from the browser. When you pay on the site, the payment provider tells us the order (what you bought, when, the amount and its status); it appears under *Orders* if you were signed in, or if your account uses the email you paid with. Coupons are the discount codes we give you.
+- **Your favorites, cart, orders and coupons**, so they are the same on every device. They are kept only in your account, not in your browser. When you sign in, the favorites and cart your browser held are moved into your account and removed from the browser. When you pay on the site, the payment provider tells us the order (what you bought, when, the amount and its status); it appears under *Orders* if you were signed in, or if your account uses the email you paid with. Coupons are the discount codes we give you.
 
 **Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
 

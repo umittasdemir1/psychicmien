@@ -1,11 +1,10 @@
-// The menu's own lists and their window: favorites (heart) and the watchlist (bookmark), and for a member also their
-// orders and coupons. The watchlist also keeps the price when added, to show the change since. Cards, the menu rows and
-// the window all follow.
-// A guest's lists are kept in this browser; a member's live only in their account (member.js), changes go there.
+// The menu's own lists and their side panel: favorites (heart), and for a member also their orders and coupons. Cards,
+// the menu rows and the panel all follow.
+// A guest's favorites are kept in this browser; a member's live only in their account (member.js), changes go there.
 // The readings' names, pictures and prices come from /data/saved-{lang}.json (src/lib/saved-data.ts), named by the
 // page's <link id="saved-data"> and fetched once; the browser keeps it, so other pages read it from its cache.
 import { el, menu } from "./dom.js";
-import { money, priceNodes } from "./currency.js";
+import { priceNodes } from "./currency.js";
 import { member, memberReady, send } from "./member.js";
 
 export let data = {};
@@ -18,18 +17,29 @@ export const ready = fetch(document.getElementById("saved-data").href)
   .catch(() => {});
 
 // ---------- the lists: a guest's in this browser, a member's in the account ----------
-const STORE = { fav: "wizy.saved.fav", watch: "wizy.saved.watch" };
+const STORE = { fav: "wizy.saved.fav" };
+// Until 2026-12-20 a guest also had a watchlist: its readings join the favorites, once.
+const OLD_WATCH = "wizy.saved.watch";
+try {
+  const old = JSON.parse(localStorage.getItem(OLD_WATCH) || "null");
+  if (Array.isArray(old)) {
+    const fav = JSON.parse(localStorage.getItem(STORE.fav) || "[]");
+    const ids = new Set(fav.map((it) => it.id));
+    localStorage.setItem(STORE.fav, JSON.stringify([...fav, ...old.filter((it) => it && !ids.has(it.id)).map((it) => ({ id: it.id }))]));
+  }
+  localStorage.removeItem(OLD_WATCH);
+} catch { /* private window */ }
 const localGet = (k) => {
   try { const v = JSON.parse(localStorage.getItem(STORE[k]) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
 };
 const localSet = (k, items) => { try { localStorage.setItem(STORE[k], JSON.stringify(items)); } catch {} drawSaved(); };
 
-/** A list, newest first: { id, usd }. Until the readings have arrived every kept id counts; after that only the
+/** A list, newest first: { id }. Until the readings have arrived every kept id counts; after that only the
  * readings still on sale. */
 export const listGet = (k) => (member.on ? member[k] : localGet(k)).filter((it) => !loaded || data[it.id]);
 
 /** A guest's lists, to move into the account at sign-in; then they leave this browser. */
-export const guestLists = () => ({ fav: localGet("fav"), watch: localGet("watch") });
+export const guestLists = () => ({ fav: localGet("fav") });
 export const forgetGuestLists = () => {
   for (const key of [...Object.values(STORE), OLD_COPY]) try { localStorage.removeItem(key); } catch { /* private window */ }
   drawSaved();
@@ -40,12 +50,11 @@ export const oldCopyOf = () => { try { return localStorage.getItem(OLD_COPY) || 
 
 const setSaved = (k, id, on) => Promise.all([ready, memberReady]).then(() => {
   if (!loaded || !data[id]) return;
-  const usd = data[id].usd;
-  const next = (items) => (on ? [{ id, usd }, ...items.filter((it) => it.id !== id)] : items.filter((it) => it.id !== id));
+  const next = (items) => (on ? [{ id }, ...items.filter((it) => it.id !== id)] : items.filter((it) => it.id !== id));
   if (!member.on) return localSet(k, next(localGet(k)));
   member[k] = next(member[k]);
   drawSaved();
-  send(`items/${k}/${id}`, on ? { usd } : undefined, on ? "PUT" : "DELETE");
+  send(`favorites/${id}`, undefined, on ? "PUT" : "DELETE");
 });
 const toggleSaved = (k, id) => setSaved(k, id, !listGet(k).some((it) => it.id === id));
 
@@ -72,11 +81,9 @@ const picsOf = (k) => (k === "orders" ? ordersGet().map((o) => o.lines.find((l) 
   .filter((id) => data[id]).slice(0, 3);
 
 export function drawSaved() {
-  for (const k of ["fav", "watch"]) {
-    const ids = new Set(listGet(k).map((it) => it.id));
-    document.querySelectorAll(`[data-save="${k}"]`).forEach((b) => b.setAttribute("aria-pressed", String(ids.has(Number(b.dataset.id)))));
-  }
-  for (const k of ["fav", "watch", "orders", "coupons"]) {
+  const favs = new Set(listGet("fav").map((it) => it.id));
+  document.querySelectorAll('[data-save="fav"]').forEach((b) => b.setAttribute("aria-pressed", String(favs.has(Number(b.dataset.id)))));
+  for (const k of ["fav", "orders", "coupons"]) {
     const n = countOf(k);
     document.querySelectorAll(`[data-saved="${k}"]`).forEach((row) => {
       row.querySelector(".sv-pics").replaceChildren(...picsOf(k).map((id) => el("span", { class: "sv-pic" }, el("img", { src: data[id].img, alt: "", width: "18", height: "18" }))));
@@ -99,18 +106,14 @@ const empty = (text) => el("li", { class: "saved-empty" }, text);
 
 function savedRow(it) {
   const d = data[it.id];
-  const pct = kind === "watch" && it.usd && d.usd ? (d.usd / it.usd - 1) * 100 : null;
-  const change = kind !== "watch" ? null : el("span", { class: `saved-ch ${pct == null || Math.abs(pct) < 0.05 ? "none" : pct > 0 ? "up" : "down"}` },
-    pct == null || Math.abs(pct) < 0.05 ? "0%" : `${pct > 0 ? "+" : ""}${pct.toFixed(Math.abs(pct) < 10 ? 1 : 0)}%`);
   const remove = el("button", { type: "button", class: "f-clear", "aria-label": list.dataset.remove, title: list.dataset.remove }, icon("x"));
   const k = kind;
   remove.addEventListener("click", () => setSaved(k, it.id, false));
   return el("li", { class: "saved-row" },
     el("a", { class: "saved-open", href: d.url },
       el("span", { class: "nr-pic" }, el("img", { src: d.img, alt: "", width: "36", height: "36", loading: "lazy" })),
-      el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t),
-        kind === "watch" && it.usd ? el("span", { class: "nr-sub" }, list.dataset.since.replace("{price}", money(it.usd))) : null),
-      el("span", { class: "saved-nums" }, el("b", {}, ...priceNodes(d)), change)),
+      el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t)),
+      el("span", { class: "saved-nums" }, el("b", {}, ...priceNodes(d)))),
     remove);
 }
 
@@ -168,7 +171,7 @@ function drawDialog() {
     list.replaceChildren(...(coupons.length ? coupons.map(couponRow) : [empty(list.dataset.couponsEmpty)]));
   } else {
     const items = listGet(kind).filter((it) => data[it.id]);
-    list.replaceChildren(...(items.length ? items.map(savedRow) : [empty(list.dataset[kind === "fav" ? "favEmpty" : "watchEmpty"])]));
+    list.replaceChildren(...(items.length ? items.map(savedRow) : [empty(list.dataset.favEmpty)]));
   }
 }
 

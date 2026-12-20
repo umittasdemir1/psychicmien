@@ -17,7 +17,7 @@ updated: 2026-12-20
 ## Siteyi sipariş vermeden kullanmak
 
 - **Hesapsız çerez yok.** {site} reklam ya da izleme çerezi kullanmaz. Yalnızca üyelere, oturumlarının açık kalması için gereken birkaç çerez verilir (aşağıda *Hesabın* bölümüne bak).
-- **Ayarlar tarayıcında.** Temanı (açık ya da koyu), para birimini ve son aramalarını cihazındaki tarayıcının yerel depolamasında tutarız; giriş yapmadığın sürece favorilerin, takip listen ve sepetin de orada durur. Bunlar bize asla gönderilmez. Tarayıcının site verilerini temizlediğinde silinirler.
+- **Ayarlar tarayıcında.** Temanı (açık ya da koyu), para birimini ve son aramalarını cihazındaki tarayıcının yerel depolamasında tutarız; giriş yapmadığın sürece favorilerin ve sepetin de orada durur. Bunlar bize asla gönderilmez. Tarayıcının site verilerini temizlediğinde silinirler.
 - **Ziyaret istatistikleri.** Ziyaretleri, çerez kullanmayan ve seni siteler arasında izlemeyen, gizliliğe saygılı bir ölçüm aracıyla sayarız. Bu araç bize hangi sayfaların okunduğunu ve kabaca hangi ülkelerden gelindiğini söyler; kim olduğunu söylemez.
 - **Teknik kayıtlar.** Her web sitesinde olduğu gibi barındırma sağlayıcımız, sayfaları sana ulaştırmak ve siteyi saldırılara karşı korumak için IP adresini ve tarayıcı bilgilerini işler. Bunları seni tanımak için kullanmayız.
 - **Yazı tipleri ve görseller** kendi sitemizden sunulur; bu yüzden bir sayfayı açmak verilerini yazı tipi ya da görsel hizmetlerine göndermez.
@@ -31,7 +31,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 - **Kullanıcı adın ve resmin:** bizim resimlerimizden seçtiğin bir resim ya da yüklediğin bir fotoğraf (küçük, kare bir kopyasını saklarız).
 - **Şifren**, yalnızca eklersen. Şifrenin kendisini değil, yalnızca geri çevrilemeyen şifrelenmiş bir biçimini saklarız.
 - **Tercihlerin:** site dili, para birimi, iletişim dili, giriş kodunun ne sıklıkla istendiği ve bültenimizi isteyip istemediğin.
-- **Favorilerin, takip listen, sepetin, siparişlerin ve kuponların**, her cihazda aynı olsun diye. Bunlar tarayıcında değil, yalnızca hesabında tutulur. Giriş yaptığında tarayıcındaki favoriler, takip listesi ve sepet hesabına taşınır ve tarayıcıdan silinir. Sitede ödeme yaptığında ödeme sağlayıcısı siparişi bize bildirir (ne aldığın, ne zaman, tutar ve durumu); giriş yapmışsan ya da hesabın ödemedeki e-posta adresini kullanıyorsa *Siparişler* bölümünde görünür. Kuponlar sana verdiğimiz indirim kodlarıdır.
+- **Favorilerin, sepetin, siparişlerin ve kuponların**, her cihazda aynı olsun diye. Bunlar tarayıcında değil, yalnızca hesabında tutulur. Giriş yaptığında tarayıcındaki favoriler ve sepet hesabına taşınır ve tarayıcıdan silinir. Sitede ödeme yaptığında ödeme sağlayıcısı siparişi bize bildirir (ne aldığın, ne zaman, tutar ve durumu); giriş yapmışsan ya da hesabın ödemedeki e-posta adresini kullanıyorsa *Siparişler* bölümünde görünür. Kuponlar sana verdiğimiz indirim kodlarıdır.
 
 **Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 

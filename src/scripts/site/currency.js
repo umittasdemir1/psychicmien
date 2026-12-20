@@ -12,7 +12,7 @@ export const money = (usd) => (usd == null ? "—" : fmt.format(usd * rates[cur]
 /** The chosen currency's code ("USD", "TRY", …). */
 export const currencyCode = () => cur;
 
-// A reading's price in the lists the scripts draw (search, favorites, watchlist): during a sale, Etsy's price struck
+// A reading's price in the lists the scripts draw (search, favorites): during a sale, Etsy's price struck
 // through, then the sale price, then the discount ("-20%"), which only phones show, in the search card, in place of
 // Etsy's price (as the review cards).
 const pct = new Intl.NumberFormat(locale, { style: "percent", signDisplay: "always" });

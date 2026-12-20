@@ -23,8 +23,8 @@ export const ETSY_ATTRIBUTION =
   "The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.";
 
 /**
- * The site-wide sale: the one place the discount is set. Every price on the site (reading cards, search, favorites,
- * watchlist) shows the Etsy price struck through and, beside it, the price with this discount taken off; the
+ * The site-wide sale: the one place the discount is set. Every price on the site (reading cards, search,
+ * favorites) shows the Etsy price struck through and, beside it, the price with this discount taken off; the
  * announcement text says the same percent ("{percent}" in its text). 0 turns the sale off: plain prices, no strike.
  * Keep it the same as the sale running in the Etsy shop: the site cannot read Etsy's sales.
  * `until` is the sale's last day (Türkiye time), not shown on the site; from the next build after it, the sale is

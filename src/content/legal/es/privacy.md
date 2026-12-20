@@ -17,7 +17,7 @@ updated: 2026-12-20
 ## Usar el sitio sin hacer un pedido
 
 - **Sin cookies si no tienes cuenta.** {site} no usa cookies de publicidad ni de seguimiento. Solo los miembros reciben las pocas cookies necesarias para mantener la sesión (consulta *Tu cuenta* más abajo).
-- **Ajustes en tu navegador.** Tu tema (claro u oscuro), tu moneda y tus búsquedas recientes se guardan en el almacenamiento local del navegador de tu dispositivo, y también tus favoritos, tu lista de seguimiento y tu carrito mientras no hayas iniciado sesión. Nunca se nos envían. Si borras los datos del sitio en tu navegador, desaparecen.
+- **Ajustes en tu navegador.** Tu tema (claro u oscuro), tu moneda y tus búsquedas recientes se guardan en el almacenamiento local del navegador de tu dispositivo, y también tus favoritos y tu carrito mientras no hayas iniciado sesión. Nunca se nos envían. Si borras los datos del sitio en tu navegador, desaparecen.
 - **Estadísticas de visitas.** Contamos las visitas con una herramienta de medición respetuosa con la privacidad, que no usa cookies y no te sigue de un sitio a otro. Nos dice qué páginas se leen y, de forma aproximada, desde qué países; no quién eres.
 - **Registros técnicos.** Como en cualquier sitio web, nuestro proveedor de alojamiento trata tu dirección IP y los datos de tu navegador para entregarte las páginas y proteger el sitio de ataques. No los usamos para identificarte.
 - **Las fuentes y las imágenes** se sirven desde nuestro propio sitio, así que cargar una página no envía tus datos a servicios de fuentes ni de imágenes.
@@ -31,7 +31,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 - **Tu nombre de usuario y tu imagen**: una que eliges de las nuestras o una foto que subes (guardamos una copia pequeña y cuadrada).
 - **Tu contraseña**, solo si la añades. Guardamos únicamente una forma cifrada que no se puede revertir, nunca la contraseña misma.
 - **Tus preferencias**: idioma del sitio, moneda, idioma de contacto, cada cuánto pedimos un código de acceso y si quieres nuestro boletín.
-- **Tus favoritos, tu lista de seguimiento, tu carrito, tus pedidos y tus cupones**, para que sean los mismos en todos tus dispositivos. Se guardan solo en tu cuenta, no en tu navegador. Al iniciar sesión, los favoritos, la lista de seguimiento y el carrito que tenía tu navegador pasan a tu cuenta y se borran del navegador. Cuando pagas en el sitio, el proveedor de pagos nos comunica el pedido (qué compraste, cuándo, el importe y su estado); aparece en *Pedidos* si habías iniciado sesión o si tu cuenta usa el correo con el que pagaste. Los cupones son los códigos de descuento que te damos.
+- **Tus favoritos, tu carrito, tus pedidos y tus cupones**, para que sean los mismos en todos tus dispositivos. Se guardan solo en tu cuenta, no en tu navegador. Al iniciar sesión, los favoritos y el carrito que tenía tu navegador pasan a tu cuenta y se borran del navegador. Cuando pagas en el sitio, el proveedor de pagos nos comunica el pedido (qué compraste, cuándo, el importe y su estado); aparece en *Pedidos* si habías iniciado sesión o si tu cuenta usa el correo con el que pagaste. Los cupones son los códigos de descuento que te damos.
 
 **Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
 

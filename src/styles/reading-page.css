@@ -1,6 +1,6 @@
 /* ---------- Reading page (/readings/{id}) ----------
    Laid out as the reading's Etsy page: the thumbnails in a column beside the big picture (arrows on its sides, the
-   heart and bookmark in its corner); beside them the name, price ("Now" price, the Etsy price struck, the sale percent),
+   heart in its corner); beside them the name, price ("Now" price, the Etsy price struck, the sale percent),
    the stars, the reading form (folded under "Personalization") with its buy button, then "About this reading" and
    "Delivery" as open/close rows, closed when the page opens. On phones everything is one column and the thumbnails
    run sideways under the picture. */
@@ -102,7 +102,7 @@ main > .product-related {
   border-radius: 10px;
 }
 
-/* The arrows on the big picture's sides and the heart and bookmark in its corner: round white buttons. */
+/* The arrows on the big picture's sides and the heart in its corner: round white buttons. */
 .product-step,
 .product-photo-actions .product-save {
   display: grid;

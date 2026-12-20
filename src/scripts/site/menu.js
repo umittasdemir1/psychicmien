@@ -34,7 +34,7 @@ const show = (name, focus = true) => {
   pages.forEach((p) => { p.hidden = p.dataset.page !== name; });
   if (focus) (name ? menu.querySelector(`[data-page="${name}"] .menu-back`) : menu.querySelector(`[data-open="${focus}"]`))?.focus({ focusVisible: false });
 };
-// Only the heads that fold something open (Theme, Language, Currency): the Favorites and Watchlist rows share their
+// Only the heads that fold something open (Theme, Language, Currency): the Favorites, Orders and Coupons rows share their
 // look but open a dialog, and folding them hid the row after each one (the Watchlist and Theme vanished after the menu
 // was closed).
 const folds = [...menu.querySelectorAll(".pref-fold:not(.pref-saved)")];

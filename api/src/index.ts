@@ -11,7 +11,7 @@ import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
   avatarPhoto, deleteAccount, deleteCode, saveProfile, setAvatar, setContact, setCurrency, setLang, setNews, setTwofa,
 } from "./profile.ts";
-import { deleteItem, getStore, mergeStore, putItem, setCart } from "./store.ts";
+import { deleteFav, favPath, getStore, mergeStore, putFav, setCart } from "./store.ts";
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 
@@ -69,13 +69,14 @@ async function route(c: Ctx): Promise<Response> {
   // Whop's server, not a browser: no origin; it proves itself with its signature (webhook.ts)
   if (c.req.method === "POST" && c.url.pathname === "/webhooks/whop") return whopWebhook(c);
   const path = c.url.pathname.replace(/\/+$/, "");
-  // one reading on a list: /items/{fav|watch}/{listing id}
-  const fn = ROUTES[`${c.req.method} ${path}`]
-    ?? (/^\/items\/(fav|watch)\/\d+$/.test(path) ? { PUT: putItem, DELETE: deleteItem }[c.req.method] : undefined);
+  // one reading on or off the favourites: /favorites/{listing id}
+  const fn = ROUTES[`${c.req.method} ${path}`] ?? (favPath(path) ? { PUT: putFav, DELETE: deleteFav }[c.req.method] : undefined);
   if (!fn) return fail("NOT_FOUND", "Unknown endpoint.", 404);
   // a change from anywhere but the site is refused (cross-site requests, forms posted from other pages)
   if (c.req.method !== "GET" && !allowedOrigin(c, c.req.headers.get("origin"))) return fail("BAD_ORIGIN", "Not allowed.", 403);
-  if ((c.req.method === "POST" || c.req.method === "PUT") && !(c.req.headers.get("content-type") ?? "").startsWith("application/json")) return fail("BAD_REQUEST", "Send JSON.", 415);
+  // a body, when there is one, is JSON (PUT /favorites/{id} has none)
+  const hasBody = c.req.method === "POST" || Number(c.req.headers.get("content-length") || 0) > 0 || c.req.headers.has("transfer-encoding");
+  if (hasBody && !(c.req.headers.get("content-type") ?? "").startsWith("application/json")) return fail("BAD_REQUEST", "Send JSON.", 415);
   return fn(c);
 }
 

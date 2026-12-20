@@ -754,7 +754,7 @@
   display: none;
 }
 
-/* Favorites and watchlist rows. */
+/* Favorites, orders and coupons rows. */
 .menu-saved {
   display: flex;
   flex-direction: column;
@@ -840,7 +840,7 @@
   color: var(--muted);
 }
 
-/* Reading cards: star and bookmark over the picture. */
+/* Reading cards: the heart over the picture. */
 .listing-card {
   position: relative;
   display: flex;

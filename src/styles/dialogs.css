@@ -104,7 +104,7 @@
 
 /* ---------- Side panels ----------
    A panel at the end side, full height, sliding in and out over a dimmed page: the cart and the menu's lists
-   (favorites, watchlist, orders, coupons). The head holds the title and a close button. */
+   (favorites, orders, coupons). The head holds the title and a close button. */
 .side-drawer {
   position: fixed;
   inset-block: 0;

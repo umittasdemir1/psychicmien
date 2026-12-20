@@ -91,10 +91,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 ## Bitenler (son)
 
 - 2026-12-20: Sitede Etsy adı yalnız marka bildiriminde (hakkında, teslimat, ürün notları, alt bilgi, hesap silme; ürün
-  açıklamalarındaki "Etsy Mesajları" sayfada "mesajla" olur: `src/lib/etsy.ts`). Aramada favoriler/takip/son aramalar
-  yalnız kısa adla. Favoriler, takip, siparişler, kuponlar sepet gibi yandan açılır (`.side-drawer`). Hesap kartı
+  açıklamalarındaki "Etsy Mesajları" sayfada "mesajla" olur: `src/lib/etsy.ts`). Aramada favoriler ve son aramalar
+  yalnız kısa adla. Favoriler, siparişler, kuponlar sepet gibi yandan açılır (`.side-drawer`). Hesap kartı
   sayfa yenilenince anında (`wz_me` çerezi), açılışta tek istek (`GET /me` + üyenin her şeyi, tek D1 batch'i).
-  İstekler: liste için `PUT/DELETE /items/{tür}/{id}`, sepet `PUT /cart` (hızlı dokunuşlar tek istek), ön kontrol
+  İzleme listesi kaldırıldı (kayıtları favorilere geçti, `0003_drop_watchlist.sql`). İstekler: favori için
+  `PUT/DELETE /favorites/{id}`, sepet `PUT /cart` (hızlı dokunuşlar tek istek), ön kontrol
   (preflight) 2 saat önbellekte.
 - 2026-12-20: **Üyelik canlıda, herkese açık.** Ayrı API (`wizyclub-api`, api.wizyclub.com; kendi D1 ve KV'si,
   `deploy-api.yml`), kodla giriş, isteğe bağlı şifre, Google, Turnstile, Cloudflare Email Sending

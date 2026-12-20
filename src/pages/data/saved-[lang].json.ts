@@ -1,4 +1,4 @@
-// /data/saved-{lang}.json: the readings for favorites, the watchlist and the header search (src/lib/saved-data.ts).
+// /data/saved-{lang}.json: the readings for favorites and the header search (src/lib/saved-data.ts).
 import type { APIRoute, GetStaticPaths } from "astro";
 import { LOCALES, type Locale } from "../../i18n/locales";
 import { savedDataJson } from "../../lib/saved-data";

@@ -9,7 +9,6 @@ import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import ReviewList from "../../../components/ReviewList.astro";
 import Stars from "../../../components/Stars.astro";
-import Bookmark from "@lucide/astro/icons/bookmark";
 import Heart from "@lucide/astro/icons/heart";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
@@ -144,9 +143,6 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
             <div class="product-photo-actions">
               <button class="icon-btn product-save" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
                 <Heart size={20} stroke-width={1.75} aria-hidden="true" />
-              </button>
-              <button class="icon-btn product-save" type="button" data-save="watch" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addWatch")} title={t("saved.addWatch")}>
-                <Bookmark size={20} stroke-width={1.75} aria-hidden="true" />
               </button>
             </div>
             {listing.images.length > 1 && (

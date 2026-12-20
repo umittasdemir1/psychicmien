@@ -1,4 +1,4 @@
-// A signed-in member's own things: favourites, the watchlist, the cart, orders and coupons. They live only in the account
+// A signed-in member's own things: favourites, the cart, orders and coupons. They live only in the account
 // (the members API's database): the page holds them in memory while it is open, never in the browser's storage. A
 // guest's lists and cart stay in this browser (localStorage) and move into the account at sign-in (account/state.js).
 // Open tabs of the same browser keep each other up to date (BroadcastChannel), without asking the API again.
@@ -6,8 +6,8 @@
 // `member.on` starts from the API's "signed in" marker cookie, so a member's page never shows the guest's cart first;
 // `memberReady` settles once the account's things have arrived (or it is clear there are none: guest, offline).
 
-export const member = { on: /(?:^|;\s*)wz_in=1/.test(document.cookie), fav: [], watch: [], cart: [], orders: [], coupons: [], tag: null };
-const PARTS = ["fav", "watch", "cart", "orders", "coupons", "tag"];
+export const member = { on: /(?:^|;\s*)wz_in=1/.test(document.cookie), fav: [], cart: [], orders: [], coupons: [], tag: null };
+const PARTS = ["fav", "cart", "orders", "coupons", "tag"];
 
 let settle;
 export const memberReady = new Promise((r) => { settle = r; });
@@ -38,7 +38,7 @@ export function fill(store, share = true) {
 
 /** Signed out (here or in another tab), or the session ended: the member's things leave the page. */
 export function leave(share = true) {
-  Object.assign(member, { on: false, fav: [], watch: [], cart: [], orders: [], coupons: [], tag: null });
+  Object.assign(member, { on: false, fav: [], cart: [], orders: [], coupons: [], tag: null });
   settle();
   changed();
   if (share) channel?.postMessage({ out: true });

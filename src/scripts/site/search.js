@@ -1,6 +1,6 @@
 // Header search (as in solimbic): the icon opens a pill box over the header and a card of results below it. Before
 // anything is typed: the most popular readings in a row that scrolls sideways, then this browser's recent searches,
-// favorites and watchlist. From two letters on: the readings that match every word typed (name, detail and type, in
+// favorites. From two letters on: the readings that match every word typed (name, detail and type, in
 // the page's language too), the most popular first. Up/down and Enter work in the list; Enter with nothing picked
 // opens the readings page filtered by the words.
 import { el, menu, root } from "./dom.js";
@@ -23,7 +23,7 @@ const mark = () => {
   const on = results.querySelector(".nr-item.on");
   if (on) { on.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", on.id); } else input.removeAttribute("aria-activedescendant");
 };
-/** A reading in the list; `short`: only its name (recent searches, favorites, watchlist), the detail line only in results. */
+/** A reading in the list; `short`: only its name (recent searches, favorites), the detail line only in results. */
 const row = (id, i, short = false) => {
   const d = data[id];
   const li = el("li", { role: "option", class: "nr-item", id: `sr-${i}` },
@@ -76,7 +76,7 @@ const popRow = () => {
 const start = () => {
   items = []; active = -1;
   const rows = [];
-  for (const [g, ids] of [["recent", recentGet()], ["fav", listGet("fav").map((it) => it.id)], ["watch", listGet("watch").map((it) => it.id)]]) {
+  for (const [g, ids] of [["recent", recentGet()], ["fav", listGet("fav").map((it) => it.id)]]) {
     if (!ids.length) continue;
     rows.push(groupHead(g));
     for (const id of ids) { rows.push(row(id, items.length, true)); items.push(id); }

@@ -23,7 +23,7 @@ async function syncStore(u, store) {
   const owner = oldCopyOf();
   if (owner && owner !== u.email) forgetGuestLists();
   const lists = guestLists(), cart = guestCart();
-  const moving = lists.fav.length + lists.watch.length + cart.length > 0;
+  const moving = lists.fav.length + cart.length > 0;
   // nothing to move: the account's things came with "me" (one request for the page), or are asked for now
   if (!moving && store) { fill(store); if (owner) forgetGuestLists(); return; }
   await savedReady;

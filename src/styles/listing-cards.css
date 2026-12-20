@@ -254,7 +254,7 @@
 }
 
 /* During a sale (SALE in src/config/site.ts): Etsy's price in black with one black line through it, then the sale
-   price. Used on the reading cards and in the lists the script draws (search, favorites, watchlist). */
+   price. Used on the reading cards and in the lists the script draws (search, favorites). */
 .price-was {
   margin-inline-end: 0.4em;
   color: var(--text);
