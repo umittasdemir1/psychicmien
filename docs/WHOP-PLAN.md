@@ -1,14 +1,15 @@
 # WizyClub ödeme planı (Whop)
 
 Durum: canlı, 2026-12-19 (`PAYMENTS.enabled = true`). Deneme ödemeleri 2026-12-18/19: kendi kartla 2 red (suspected_fraud,
-satıcı = alıcı), başka kartla 2 başarılı; metadata, telefon, indirim kodu ve teşekkür sayfası doğrulandı. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
+satıcı = alıcı), başka kartla 2 başarılı; metadata, telefon, indirim kodu ve teşekkür sayfası doğrulandı. Sepet
+2026-12-19. Bu plan ilk aşamanın kaydıdır; sıradaki işler `docs/WHOP-NEXT-PLAN.md`'de.
 Etiketler: **[Sen]** = senin yapman ya da onaylaman gereken, **[Ben]** = Claude'un yaptığı.
 
 ## Özet
 
 ```
-wizyclub.com (statik)   → okuma sayfası → /[lang]/checkout/[okuma]/  (soru formu + Whop gömülü ödeme formu)
-                                             └─ ödeme Whop'ta (cdn.whop.com), sonra /[lang]/checkout/thanks/
+wizyclub.com (statik)   → okuma sayfası (soru formu, "Sepete ekle") → sepet → /[lang]/checkout/ (sepetin tamamı,
+                          Whop gömülü ödeme formu) └─ ödeme Whop'ta (cdn.whop.com), sonra /[lang]/checkout/thanks/
 Whop                    → satıcı kaydı (Merchant of Record): kartı çeker, vergiyi hesaplar, iade/itiraz, Türkiye'ye ödeme
 sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
                           4B: payment.succeeded webhook → panel Worker (thedottiefamily), Etsy siparişlerinin yanında
@@ -19,7 +20,7 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 - Dönüş adresindeki `status=succeeded` kanıt değildir (herkes yazabilir). Sipariş yalnızca Whop panelinden ya da imzalı
   webhook'tan kesinleşir.
 - Etsy kuralı: Etsy mesajlarında ya da Etsy siparişlerinde müşteri Whop'a/siteye yönlendirilmez.
-- Her şey `PAYMENTS.enabled` ayarının arkasında başlar (false). Ziyaretçiler yarım bir şey görmez.
+- Her şey `PAYMENTS.enabled` ayarının arkasında başladı; 2026-12-19'dan beri `true`.
 
 ### Araştırma notları (Whop belgeleri, 2026-12-18)
 
@@ -66,8 +67,8 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 
 ## Aşama 2: Ürünler
 
-- [x] 2.1 **[Ben]** Sandbox'ta her okuma için ürün ve fiyat (plan); `scripts/sync-whop-plans.ts` ile ya da panelden.
-- [x] 2.2 **[Ben]** Eşleme dosyası `src/config/whop.ts`: Etsy ilan kimliği → `plan_…` (sandbox ve canlı ayrı).
+- [x] 2.1 **[Ben]** Her okuma için ürün ve fiyat (plan); `scripts/sync-whop.ts` ile (sandbox yerine canlıda gizli kayıtlar).
+- [x] 2.2 **[Ben]** Eşleme dosyası `src/data/whop/plans.json`: Etsy ilan kimliği → `plan_…` (yalnız canlı).
 - [x] 2.3 **[Ben]** Fiyatlar otomatik eşitlenir: 6 saatlik Etsy senkronu (sync job) Whop plan fiyatlarını da günceller
       (Whop API anahtarı GitHub secret olarak). Kullanıcı fiyatı yalnız Etsy'de değiştirir (karar 2026-12-18).
       Site ve Whop fiyatı yine de tutmazsa o okumanın satın al düğmesi kapanır (müşteri farklı fiyat ödemez).
@@ -128,10 +129,10 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 
 ## Aşama 5: Deneme ve açılış
 
-- [ ] 5.1 **[Ben]** Sandbox'ta test kartıyla 5 dilde uçtan uca deneme (başarılı, reddedilen, 3DS isteyen kart).
-- [ ] 5.2 **[Ben]** Canlıda gizli deneme: ayar kapalıyken ödeme sayfası sadece doğrudan adresle açılır.
-      **[Sen]** Küçük bir gerçek ödeme + iade.
-- [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay).
+- [x] 5.1 Sandbox yok (Whop gizli kayıtları doğrudan canlıda); yerine 5.2.
+- [x] 5.2 **[Sen]** Canlıda gerçek ödemeler (2026-12-18/19): kendi kartla 2 red (satıcı = alıcı), başka kartla 2
+      başarılı. Sepetle gerçek ödeme: `WHOP-NEXT-PLAN.md` 0b.1.
+- [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay) → `WHOP-NEXT-PLAN.md` 0b.3 ve 1.
 - [x] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (STATUS.md yapılacaklar 6.5).
       2026-12-19: Teslimat politikası da eklendi (`/[lang]/delivery/`, 5 dil); ödeme sayfasında üçü onay cümlesinde.
 - [x] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, STATUS.md güncellemesi.
@@ -139,6 +140,7 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 
 ## Aşama 6: Sonra (ayrıca karar verilecek)
 
-- [ ] 6.1 Abonelik ürünleri (aylık okuma) — Whop abonelik fiyatlarını destekliyor.
-- [ ] 6.2 Üyelikle bağlantı (UYELIK-PLAN.md): üye hesabında "Siparişlerim".
+- [ ] 6.1 Abonelik ürünleri (aylık okuma) → `WHOP-NEXT-PLAN.md` 4.
+- [ ] 6.2 Üyelikle bağlantı: üyelik 2026-12-20'den beri canlı (`UYELIK-PLAN.md`); üye hesabında "Siparişlerim"
+      için siparişin üyeye bağlanması (Whop metadata'sına üye kimliği ya da e-postayla eşleme) gerekir.
 - [ ] 6.3 Whop affiliate kodları (`affiliateCode`) ile ortaklık programı.

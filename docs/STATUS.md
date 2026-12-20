@@ -1,6 +1,7 @@
 # Status and decisions
 
-Last updated: 2026-12-20. Plans: `docs/WHOP-PLAN.md`, `docs/WHOP-NEXT-PLAN.md`, `docs/UYELIK-PLAN.md`. Full research report (competitors, revenue, design direction):
+Last updated: 2026-12-20. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/WHOP-PLAN.md`,
+`docs/WHOP-NEXT-PLAN.md`, `docs/UYELIK-PLAN.md`, `docs/SEO-GEO.md`. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## Decisions
@@ -11,7 +12,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 | Brand | WizyClub (platform); PsychicMien stays the Etsy shop / reader name and should be shown, not hidden. Name lives in `src/config/site.ts`. |
 | Framework | Astro 7, fully static. Old Next.js + Supabase app, admin panel and AdSense removed. |
 | Languages | English (default), Spanish, Turkish, Arabic (RTL), Russian. Multilingual is a priority. |
-| Hosting | Cloudflare Workers, static assets only, same account as the private panel. Live on https://wizyclub.com (domain bought 2026-12-15 via Cloudflare). Deployed from GitHub Actions. Netlify dropped. |
+| Hosting | Cloudflare Workers (Workers Paid since 2026-12-20), static assets only, same account as the private panel; the members API is the one separate Worker (`api/`). Live on https://wizyclub.com (domain bought 2026-12-15 via Cloudflare). Deployed from GitHub Actions. Netlify dropped. |
 | Etsy data | GitHub Actions every 6 h, public API-key-only endpoints. Never the panel's OAuth token. |
 | Horoscopes | Fully AI (OpenAI), daily, English then translated. No manual approval. |
 | Revenue | Etsy readings via Share & Save (not the Etsy affiliate program), live-psychic affiliates (Kasamba, Keen, Psychic Source) later, email list later. |
@@ -24,6 +25,9 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 - Live on https://wizyclub.com with the first full design (2026-12-15): home (hero, popular readings,
   real reviews, Meet Mien, signs, FAQ), readings with category filter and header search (?q=), horoscope index and 12 sign pages, × 5 languages.
   Fonts: Commissioner everywhere (FLAR axis: 100 for headings, 0 for text), plus Google Sans for Arabic letters on the Arabic pages; fetched at build time and self-hosted; tarot art in `src/assets/`.
+- Payments on the site since 2026-12-19 (Whop, `PAYMENTS.enabled`): readings sold here go in a cart (at most 4
+  different readings) and are paid together on /{lang}/checkout/; the rest link to Etsy. Prices follow Etsy minus
+  `SALE.percent`, synced to Whop every 6 h. Next steps: `docs/WHOP-NEXT-PLAN.md`.
 - Member accounts live since 2026-12-20 (`docs/UYELIK-PLAN.md`): the menu's account card opens Solimbic's account
   windows (sign in by emailed code, optional password, Google; birth date required, 18+; profile, avatar, contact
   preferences, linked accounts, delete account), 5 languages. API `wizyclub-api` on api.wizyclub.com (own D1 and KV,
@@ -55,7 +59,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
 2. Done: Share & Save links use the shop subdomain (`https://psychicmien.etsy.com/listing/{id}/{slug}`), applied in
    `etsyLink()` / `etsyShopLink()` (`src/lib/etsy.ts`).
 3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
-   live-psychic page with affiliate links, email signup, privacy/terms pages.
+   live-psychic page with affiliate links, email signup (privacy/terms pages done 2026-12-18; free tarot draw done).
 4. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.
 5. SEO / GEO: `docs/SEO-GEO.md`. Done 2026-12-16: structured data (`src/lib/seo.ts`, no Etsy ratings marked up),
    sitemap without the root page, share image, reading texts translated by the sync job, per-language titles,
@@ -117,10 +121,10 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
         breadcrumbs 5px under the header.
       - Free tarot on the home page: the deck appears once a reading type is chosen, sizes itself once, no page jumps
         (scroll anchoring off on html and body); SEO descriptions without the reader's or shop's name.
-   8d. Done 2026-12-20, membership live: `docs/UYELIK-PLAN.md`. Still open: the panel link (stage 5). Was: draft
-      2026-12-18, waiting for the user's decisions in stage 0. Needs the Cloudflare account on Workers Paid ($5/month) first: the free plan's daily D1
-      limits are shared by the whole account and the panel went over them twice (D29, D34). Adds `api.wizyclub.com`
-      (its own Worker and D1 `wizyclub`), linked to the thedottiefamily panel (members beside Etsy customers).
+   8d. Done 2026-12-20, membership live: `docs/UYELIK-PLAN.md`. Cloudflare moved to Workers Paid first ($5/month:
+      the free plan's daily D1 limits were shared with the panel, which went over them twice, D29, D34). Adds
+      `api.wizyclub.com` (its own Worker, D1 `wizyclub` and KV). Still open: the panel link (members beside Etsy
+      customers, stage 5), "download your data", automated API tests, Facebook/Microsoft sign-in.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.

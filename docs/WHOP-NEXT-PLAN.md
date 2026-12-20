@@ -1,12 +1,13 @@
 # WizyClub ödeme: sıradaki işler (Apple Pay / Google Pay, PayPal, kuponlar, abonelik)
 
-Durum: taslak, 2026-12-19. Öncelik sırası yukarıdan aşağı. **[Sen]** = senin karar ya da işin, **[Ben]** = Claude.
+Durum: taslak 2026-12-19, gözden geçirildi 2026-12-20; hiçbir madde başlamadı. Öncelik sırası yukarıdan aşağı. **[Sen]** = senin karar ya da işin, **[Ben]** = Claude.
 Ödeme 2026-12-19'da canlıya açıldı (`docs/WHOP-PLAN.md`); bu plan onun üstüne kurulur.
 
-## 0. Kararlar (yarın)
+## 0. Kararlar (bekliyor)
 
 - [ ] 0.1 **[Sen]** Abonelik: fiyat (öneri aylık 10 $), içerik (haftada 1 yazılı okuma, kaç soru), deneme süresi var mı.
-- [ ] 0.2 **[Sen]** Abonelikte haftalık soru nasıl gelsin: (a) e-postayla cevap, (b) sitede üye formu (üyelik sistemi ister).
+- [ ] 0.2 **[Sen]** Abonelikte haftalık soru nasıl gelsin: (a) e-postayla cevap, (b) sitede üye formu (üyelik
+      2026-12-20'den beri canlı, `docs/UYELIK-PLAN.md`; form ona eklenebilir).
 - [ ] 0.3 **[Sen]** PayPal için başvuru yapılsın mı (Whop'ta "Apply for PayPal").
 - [ ] 0.4 **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı.
 - [ ] 0.5 **[Sen]** Deneme kodları WIZYTEST/2/3 kalıcı kapatılsın mı (Whop "Expire", geri alınamaz).

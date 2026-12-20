@@ -1,7 +1,8 @@
 # SEO and GEO plan (Google, Bing, AI answer engines)
 
 Researched 2026-12-16 against the live build (`dist/`, 212 pages) and current Google / Bing / Cloudflare documentation.
-Sources at the end. Priority: **P0** = fix before pushing traffic, **P1** = next weeks, **P2** = later.
+Sources at the end. Priority: **P0** = fix before pushing traffic, **P1** = next weeks, **P2** = later. Checklist at the
+end, updated 2026-12-20 (the research text above it is kept as written on 2026-12-16).
 
 ## Main points
 
@@ -100,7 +101,8 @@ note in the footer. Google's 2026 core updates hit sites with no real author beh
 advantage: show it.
 
 ### Content that ranks and gets cited (in order of value)
-1. **78 tarot card meanings** (upright/reversed, love, career, yes/no), × 5 languages, written per language with
+1. **Tarot card meanings** (upright/reversed, love, career, yes/no), × 5 languages (for us: the 22 cards of our own
+   deck, decided 2026-12-16, not 78), written per language with
    our own deck pictures. This is the biggest steady search demand in the niche. Each card page links to the free draw and
    to the matching Etsy reading.
 2. **Turkish coffee reading guide + symbol dictionary**: huge demand in TR, AR and RU, few good sources outside Turkish.
@@ -136,9 +138,10 @@ caching. Remaining:
 - Reading pages: the first Etsy image is the LCP element. Give it `fetchpriority="high"` (no `loading="lazy"`), add
   `<link rel="preconnect" href="https://i.etsystatic.com">`, and `srcset` with Etsy's sizes (`il_340x270`,
   `il_570xN`, `il_794xN`, `il_fullxfull`) so phones don't download large files.
-- Home HTML is 176 KB uncompressed (~40 KB of it inline scripts, plus the menu and 18 cards). It's acceptable
-  compressed, but the per-listing search/saved data (`savedData`) is repeated on every page. A shared static
-  `/{lang}/saved.json` (cached once, fetched when search or the menu opens) would make every page lighter.
+- Done 2026-12-18: the per-listing search/saved data is one hashed static file per language
+  (`/data/saved-{lang}.json?v=…`), the site's script one cached file; the home page went from 34 KB to 22 KB (gzip).
+  The account screens (2026-12-20) follow the same rule: their code and words load only for members or at a tap on
+  the account card, so other pages carry nothing extra.
 - Check Core Web Vitals (LCP < 2.5 s, INP < 200 ms, CLS < 0.1) with PageSpeed Insights now. Search Console's CWV report
   works only after real traffic.
 - Measurement without cookies: Cloudflare Web Analytics (free). Watch referrers `chatgpt.com`, `perplexity.ai`,
@@ -150,16 +153,22 @@ caching. Remaining:
 
 - [x] P0.1 Remove `aggregateRating`; add `sku`, `brand` to Product JSON-LD
 - [x] P0.2 Sitemap: filter `/`, `lastmod`, decide sitemap hreflang
-- [x] P0.3 Reading texts translated in the sync job (`scripts/translate-listings.ts`); untranslated pages noindex, no hreflang, not in sitemap
-- [x] P0.4 Titles and descriptions per language (`seo.*` in ui.ts). Open: visible H1s (home "Clarity for every chapter", "Readings") still say nothing searchable; your call
+- [x] P0.3 Reading texts translated in the sync job (`scripts/translate-listings.ts`, cache `src/data/etsy/translations.json`); untranslated pages noindex, no hreflang, not in sitemap
+- [x] P0.4 Titles and descriptions per language (`seo.*` in ui.ts). Home H1 is now an invitation ("What is your heart
+  asking?", 2026-12-16; keywords stay in `<title>`/meta). Open: the readings page H1, the user's call (PLAN.md 1)
 - [x] P0.5 Default og:image (1200×630) on all pages
 - [x] P0.6 Cloudflare AI crawler settings (nothing blocked); Search Console Domain property + sitemap + generative AI inclusion
 - [x] P1 IndexNow step in `deploy.yml` (`scripts/indexnow.mjs`, key file in public/). Bing Webmaster Tools set up, sitemap submitted
-- [x] P1 Organization/WebSite/BreadcrumbList/Article JSON-LD (`src/lib/seo.ts`); Person waits for the About page
-- [ ] P1 About, Contact, Privacy, Terms, disclosure pages; footer disclaimer
-- [ ] P1 Tarot card meanings (78 × 5), coffee reading guide, sign evergreen sections
+- [x] P1 Organization/WebSite/BreadcrumbList/Article JSON-LD (`src/lib/seo.ts`). No About page (user's choice: Meet Mien
+  on the home page), and no personal name in markup or legal texts, so no `Person`
+- [x] P1 Trust pages (2026-12-18/19, 5 languages): Privacy (accounts added 2026-12-20), Terms, Disclaimer (with the
+  affiliate disclosure), Refunds, Delivery; "for entertainment" note in the footer; Meet Mien on the home page;
+  contact by hello@ and legal@ (no contact form)
+- [ ] P1 Tarot card meanings (22 × 5), coffee reading guide, sign evergreen sections (free tarot draw done)
 - [ ] P1 Pinterest + social profiles, `sameAs`
-- [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic). Open: shared saved.json, CWV check
+- [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic); shared saved data
+  file (2026-12-18). Open: CWV check (PLAN.md 6)
+- [ ] P1 First read of Search Console, Bing AI Performance and Web Analytics together (~2026-12-23, PLAN.md 6)
 
 ## Sources
 

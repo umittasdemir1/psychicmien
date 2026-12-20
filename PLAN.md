@@ -11,11 +11,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
-- [x] **[Sen]** Üyelik kararları (2026-12-20): Canva gibi şifresiz (e-posta kodu), isteyen şifre de ekler; Google +
-      ücretsiz diğerleri (Facebook, Microsoft), Apple ücretli olduğu için sonra; doğum tarihi zorunlu (18+); hesap silme
-      kesin; Solimbic'in iletişim tercihleri; **ekranlar Solimbic'le birebir aynı tasarım**. [Üyelik 0.2, 0.4–0.7]
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
-      sitede üye formuyla mı (üyelik ister). [Ödeme-sonraki 0.1–0.2]
+      sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
 - [ ] **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı. [Ödeme-sonraki 0.4]
 - [ ] **[Sen]** Deneme kodları WIZYTEST/2/3 kalıcı kapatılsın mı (geri alınamaz). [Ödeme-sonraki 0.5]
@@ -30,53 +27,19 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon. [Ödeme 4A]
 - [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 
-## 3. Altyapı ve üyelik (5 $ planından sonra) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
+## 3. Üyelik (canlıda) ve panel — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
 
-- [x] **[Sen]** Cloudflare panelinden Workers Paid'e geç (2026-12-20).
-- [x] **[Ben]** Paneldeki D1 bütçe korumasını yeni plana göre ayarla (panel D65, canlıda 2026-12-20).
-- [x] **[Ben]** `api/` iskeleti: ayrı Worker `wizyclub-api`, veritabanı şeması, e-posta Cloudflare'den
-      (`noreply@mail.wizyclub.com`, Resend yok). (2026-12-20)
-- [x] **[Sen]** Cloudflare anahtarına (wizyclub-deploy) üç yetki: D1, Email Sending, Workers KV Storage. (2026-12-20)
-- [x] **[Ben]** D1 `wizyclub` (weur) ve KV oluşturuldu, tablolar kuruldu. (2026-12-20)
-- [x] **[Sen]** `mail.wizyclub.com` Cloudflare Email Sending'e tanıtıldı (DKIM, SPF, DMARC p=reject; 2026-12-20).
-      Deneme e-postası Outlook'ta spama düştü: SPF, DKIM, DMARC hepsi geçti, sebep itibar ve içerik (SCL 5).
-- [x] **[Ben]** `wizyclub.com` ana alan adına DMARC `p=none` (izleme; 2026-12-20).
-- [x] **[Ben]** Kod e-postası şablonu (`api/src/email.ts`): Solimbic'in şablonu, 5 dil (Arapça sağdan sola), gömülü
-      logo, metin sürümü, altbilgi, Reply-To hello@, kod konuda; kayıt, giriş, şifre ve hesap silme için. (2026-12-20)
-- [x] **[Sen]** Şablon onaylandı (2026-12-20). Hotmail'de yine spama düştü (yeni alan adı, itibar zamanla oluşur);
-      açılıştan önce bir kez daha bakılır, gerekirse Gmail ile karşılaştırılır.
-- [x] **[Ben]** Adım 1, kodla kayıt ve giriş (`api/src/account.ts`, `auth.ts`): e-posta → kod → giriş ya da doğum tarihiyle
-      kayıt (18+); isteğe bağlı şifre (tanınan tarayıcıda kodsuz, yeni tarayıcıda kod, 5 yanlışta 1 saat kilit);
-      şifre ekleme/sıfırlama; çıkış; bülten izni kaydı. Yerelde uçtan uca denendi. Henüz yayında değil. (2026-12-20)
-- [x] **[Ben]** Adım 2 (`api/src/profile.ts`): profil (doğum tarihi yine zorunlu), kullanıcı adı ve zar önerisi, avatar
-      (24 hazır çizim ya da fotoğraf), bülten (her değişiklik izin kaydı), iletişim dili, "kod her seferinde", site dili
-      ve para birimi, favoriler/takip listesi (girişte tarayıcıdakiler eklenir), hesap silme (şifre ya da e-posta kodu;
-      izin kayıtları kişisiz kalır). Yerelde uçtan uca denendi. (2026-12-20)
-- [x] **[Ben]** Adım 3, Google ile giriş (`api/src/google.ts`, PKCE): hesap varsa doğrudan giriş, yoksa doğum tarihi
-      sorulup hesap açılır ve Google bağlanır; bağlama/kaldırma. **[Sen]** Google Cloud projesi `wizyclub`, istemci
-      "WizyClub web", uygulama yayında (Publish); anahtarlar `.env.local`'da (Google'a karşı doğrulandı). (2026-12-20)
-- [x] **[Ben]** Adım 4 (2026-12-20): sitedeki ekranlar Solimbic'le birebir (giriş/kayıt, kod, son bilgiler, hesabın,
-      profil, avatar, iletişim tercihleri, bağlı hesaplar, hesabı sil), 5 dil, Arapça sağdan sola; yalnızca gerekince
-      yüklenir (`src/scripts/account/`, `src/styles/account.css`, sözcükler `src/i18n/account.ts`). Favoriler ve takip
-      listesi hesaba aktarılır. Turnstile anahtarı ("wizyclub check"), `api.wizyclub.com` yayında, gizli değerler
-      girildi, `deploy-api.yml` kuruldu.
-- [x] **[Ben]** Deneme düzeltmeleri (2026-12-20): geri anında (pencere yerinde değişir); şifre değiştir/ekle ve hesabı
-      sil önce "Kod gönder" sorar (yanlış dokunuşta e-posta gitmez), şifre ekranında Vazgeç; doğum tarihi seçilince
-      kart kendi kapanır; favoriler ve takip listesi hesaptan gelir, oturum bitince tarayıcıdan silinir; dil seçimi
-      hatırlanır ve hesaba yazılır (wizyclub.com son seçilen dilde açılır), para birimi zaten hesapta.
-- [x] **[Ben]** Deneme düzeltmeleri 2 (2026-12-20): kaydırılan kutuların kestiği gölgeler (kare görünüyordu) sitenin
-      tamamında ölçülüp düzeltildi (hesap pencereleri, ana sayfa kart sırası, okuma sayfası küçük resimleri ve
-      yorumları); doğum tarihi kartı her açılışta sıfırdan, gün-ay-yıl seçilince kapanır; şifre ekranında kod
-      kutuları baştan soluk görünür, kod yalnızca "Kod gönder"le gider (hesabı silde de).
-- [x] **[Sen]** Gizli deneme ve açılış onayı (2026-12-20: "komple canlıya aç").
-- [x] **[Ben]** Üyelik herkese açık (2026-12-20, `ACCOUNTS.enabled = true`). Gizlilik politikası 5 dilde hesaplara göre
-      güncellendi: hesapta tutulanlar, Google ile giriş, üye çerezleri, Turnstile, hesabı silme, saklama süresi.
-      Şartlar sayfası hesaptan söz etmiyor; gerekirse eklenir.
-- [ ] **[Sen]** Canlıda gerçek telefonlarla dene (e-posta ve Google ile kayıt, giriş, çıkış, silme); gördüğünü yaz.
-- [ ] **[Ben]** Kod e-postalarının Outlook'ta spama düşmesini yeniden kontrol (DMARC'tan sonra).
+- [ ] **[Sen]** Canlıda gerçek telefonlarla dene (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
+      Arapça); gördüğünü yaz. [Üyelik 6.3]
+- [ ] **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
+      engellediği istekler; kod e-postalarının Outlook/Hotmail'de spama düşmesine yeniden bakış. [Üyelik 6.5]
+- [ ] **[Ben]** "Verini indir" (`GET /me/export`); şimdilik istek legal@ adresine e-postayla. [Üyelik 3.5]
+- [ ] **[Ben]** API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap). [Üyelik 3.7]
+- [ ] **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
 - [ ] **[Ben]** **The Dottie paneliyle birleştirme:** panel `wizyclub` D1'ini de okur; müşteri kartında "WizyClub üyesi",
       üyeler listesi, Etsy müşterileriyle e-postadan eşleme, ortak e-posta çıkış listesi. [Üyelik 5]
 - [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında (webhook → panel Worker). [Ödeme 4B, sonraki 5.1]
+- [ ] **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 
@@ -97,7 +60,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Ben]** Türk kahvesi falı rehberi + sembol sözlüğü (önce tr, ar, ru).
 - [ ] **[Ben]** "Hangi okuma sana uygun" testi.
 - [ ] **[Ben]** Canlı medyum sayfası (Kasamba, Keen, Psychic Source ortaklık bağlantıları).
-- [ ] **[Ben]** E-posta listesi kaydı (üyelikteki izin kaydıyla birlikte).
+- [ ] **[Ben]** Üye olmayanlar için e-posta listesi kaydı (üyeler bülteni hesaplarından açıp kapatıyor; aynı izin
+      kaydı kullanılır).
 
 ## 6. Marka, sosyal, ölçüm
 
@@ -109,7 +73,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 7. Sonra (ayrıca karar)
 
-- [ ] Apple ile giriş (yılda 99 $ Apple Developer).
+- [ ] Apple ile giriş (yılda 99 $ Apple Developer). [Üyelik 7.1]
 - [ ] "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar).
 - [ ] Burca göre günlük/haftalık burç e-postası (sadece izin verenlere).
 - [ ] Etsy ile giriş (Etsy'nin ticari erişim onayı gerekir).
@@ -118,6 +82,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## Bitenler (son)
 
+- 2026-12-20: **Üyelik canlıda, herkese açık.** Ayrı API (`wizyclub-api`, api.wizyclub.com; kendi D1 ve KV'si,
+  `deploy-api.yml`), kodla giriş, isteğe bağlı şifre, Google, Turnstile, Cloudflare Email Sending
+  (noreply@mail.wizyclub.com, DKIM/SPF/DMARC). Solimbic'le birebir hesap pencereleri, 5 dil, Arapça sağdan sola.
+  Favoriler, takip listesi, dil ve para birimi hesapla gider. Gizli denemeden gelen düzeltmeler (anında geçişler,
+  "Kod gönder" adımı, doğum tarihi kartı, sitenin tamamında kesik gölgeler). Gizlilik politikası hesaplara göre (5 dil).
 - 2026-12-20: Cloudflare Workers Paid'e geçildi (ayda 5 $); panelin bütçe koruması yeni plana göre canlıda.
 - 2026-12-20: Whop kategori onayı gerekmedi: ödemeler sorunsuz alınıyor.
 - 2026-12-20: Ana sayfa yorum bandı içeriği kadar; sayfa içi bağlantılar adres çubuğuna `#…` yazmıyor.
