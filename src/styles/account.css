@@ -722,6 +722,8 @@
   color: var(--text-soft);
   transform: translateY(-50%);
   pointer-events: none;
+  /* over the field: its glass (backdrop-filter) makes it a layer of its own, which painted over the flag */
+  z-index: 1;
 }
 
 .acct-dialog .cp-lead svg {
