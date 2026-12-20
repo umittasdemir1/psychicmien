@@ -53,6 +53,10 @@
   --shadow-rgb: 16 28 43;
   --dialog-bg: rgb(249 251 252 / 96%);
   --dialog-edge: rgb(255 255 255 / 85%);
+  /* fields one types into (account screens): a crisp hairline edge and a light top highlight, drawn as inset shadows */
+  --field-edge: rgb(16 28 43 / 13%);
+  --field-shine: rgb(255 255 255 / 90%);
+  --field-fill: linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(245 248 250 / 80%));
   /* the account screens (solimbic's): quieter words, field edges, a filled choice, and the "done" / "problem" colours */
   --text-soft: #6b6566;
   --line-strong: #d6d6da;
@@ -98,6 +102,9 @@
   --shadow-rgb: 0 0 0;
   --dialog-bg: rgb(30 23 24 / 97%);
   --dialog-edge: rgb(255 255 255 / 8%);
+  --field-edge: rgb(255 255 255 / 14%);
+  --field-shine: rgb(255 255 255 / 6%);
+  --field-fill: linear-gradient(180deg, rgb(58 46 47 / 85%), rgb(42 32 33 / 80%));
   --text-soft: #a99f9d;
   --line-strong: #4a3d3e;
   --on-text: #120d0e;
