@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-19. Full research report (competitors, revenue, design direction):
+Last updated: 2026-12-20. Plans: `docs/WHOP-PLAN.md`, `docs/WHOP-NEXT-PLAN.md`, `docs/UYELIK-PLAN.md`. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## Decisions
@@ -43,6 +43,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 - The root URL picks the language in the browser (`src/pages/index.astro`); no server-side redirect on purpose.
 
 ## To do
+
+The open tasks, all plans together and in order: `PLAN.md` at the repo root. The list below is the history.
 
 1. Design review on real phones and desktop; tune spacing, copy and images from feedback.
 2. Done: Share & Save links use the shop subdomain (`https://psychicmien.etsy.com/listing/{id}/{slug}`), applied in
@@ -110,6 +112,10 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
         breadcrumbs 5px under the header.
       - Free tarot on the home page: the deck appears once a reading type is chosen, sizes itself once, no page jumps
         (scroll anchoring off on html and body); SEO descriptions without the reader's or shop's name.
+   8d. Membership (sign-in, member data, panel link): `docs/UYELIK-PLAN.md` (draft 2026-12-18, waiting for the user's
+      decisions in stage 0). Needs the Cloudflare account on Workers Paid ($5/month) first: the free plan's daily D1
+      limits are shared by the whole account and the panel went over them twice (D29, D34). Adds `api.wizyclub.com`
+      (its own Worker and D1 `wizyclub`), linked to the thedottiefamily panel (members beside Etsy customers).
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.

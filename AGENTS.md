@@ -1,7 +1,7 @@
 # WizyClub (psychicmien repo)
 
 Static, multilingual sales site for the PsychicMien Etsy shop. Its job: bring outside traffic and send it to the Etsy
-listings (plus live-psychic affiliates and an email list later). Decisions, current state and the to-do list: `docs/STATUS.md` (read it first).
+listings (plus live-psychic affiliates and an email list later). The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: tick what is done, add what is agreed). Decisions and current state: `docs/STATUS.md` (read both first).
 
 ## Stack and rules
 
