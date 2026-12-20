@@ -6,6 +6,7 @@
  * `wrangler dev`), and every request that changes something must come from that origin (no cross-site forms).
  */
 import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
+import { getLinks, googleBack, googleStart, unlink } from "./google.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
   avatarPhoto, deleteAccount, deleteCode, getItems, mergeItems, saveProfile, setAvatar, setContact, setCurrency, setItem, setLang, setNews,
@@ -34,6 +35,10 @@ const ROUTES: Record<string, Handler> = {
   "POST /account/currency": setCurrency,
   "POST /account/delete/code": deleteCode,
   "POST /account/delete": deleteAccount,
+  "GET /auth/google": googleStart,
+  "GET /auth/google/callback": googleBack,
+  "GET /account/links": getLinks,
+  "POST /account/unlink": unlink,
   "GET /items": getItems,
   "POST /items": setItem,
   "POST /items/merge": mergeItems,

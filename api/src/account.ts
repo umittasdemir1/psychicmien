@@ -13,6 +13,7 @@ import {
   knownDevice, langIn, masked, passHuman, pendingOf, publicUser, PW_TRIES, rememberDevice, setPending, startSession, useCode,
   userByEmail, cleanEmail, currentUser,
 } from "./auth.ts";
+import { linkStatements } from "./google.ts";
 import { body, fail, json, limited, RATE_LIMITED, sha256, withCookie, type Ctx } from "./http.ts";
 
 const HUMAN_CHECK = () => fail("HUMAN_CHECK", "The security check did not pass. Reload the page and try again.", 403);
@@ -85,6 +86,8 @@ export async function finish(c: Ctx) {
       VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0),
   ];
   if (news) stmts.push(await consentRow(c, id, p.email, true, lang, now));
+  // made after "Continue with Google": the Google account is linked from the start
+  if (p.link?.p === "google") stmts.push(...linkStatements(c, id, p.link.sub, p.link.email));
   await c.env.DB.batch(stmts);
   const u = await userByEmail(c, p.email);
   if (!u) return fail("INTERNAL", "Something went wrong on our side.", 500);
