@@ -65,16 +65,6 @@
   white-space: nowrap;
 }
 
-.cr-name {
-  overflow-x: clip;
-  color: var(--text-soft);
-  font-size: 13px;
-  line-height: 1.5;
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .cr-price {
   margin: 0;
   font-size: 14px;
@@ -102,7 +92,7 @@
 }
 
 .cr-go {
-  justify-self: start;
+  justify-self: stretch;
   min-block-size: 2.25rem;
   margin-block-start: 6px;
   padding: 0.45rem 1.1rem;
@@ -150,10 +140,6 @@
     font-size: 15px;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .cr-name {
-    display: none;
   }
 
   .cr-price {

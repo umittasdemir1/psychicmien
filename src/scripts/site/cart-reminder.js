@@ -28,9 +28,6 @@ function fill() {
   const first = lines[0], d = data[first.id];
   box.querySelector(".cr-pic").href = d.url;
   box.querySelector(".cr-pic img").src = d.img;
-  const name = box.querySelector(".cr-name");
-  name.href = d.url;
-  name.textContent = d.t;
   box.querySelector(".price-now").textContent = money(d.usd * first.qty);
   const was = box.querySelector(".price-was");
   was.textContent = d.was != null ? money(d.was * first.qty) : "";
