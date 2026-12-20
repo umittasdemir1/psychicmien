@@ -74,7 +74,10 @@ thedottiefamily.com   → panel Worker
       `api/` için kendi kuralları yazılır (sadece kendi D1'i, panel verisine erişim yok).
 - [x] 1.6 **[Sen]** (2026-12-20: proje `wizyclub`, istemci "WizyClub web", uygulama yayında) Google Cloud Console'da
       OAuth istemcisi oluştur (yönlendirme adresi: `https://api.wizyclub.com/auth/google/callback`). İstemci kimliği ve
-      gizli anahtar `.env.local` dosyasında.
+      gizli anahtar `.env.local` dosyasında. 2026-12-20 akşam: wizyclub.com kuruluşuna taşındı, sıfırdan: proje
+      `wizyclub-site` (umit@wizyclub.com, External, yayında), istemci "WizyClub site"; Worker'daki
+      `GOOGLE_CLIENT_ID`/`SECRET` yenisiyle değişti, Google ile giriş denendi. Eski kişisel hesaptaki `wizyclub`
+      projesi silinecek. Ayrıca `wizyclub-workspace` (Internal): Workspace yönetimi, `npm run gws`.
 - [x] 1.7 **[Ben]** (2026-12-20, widget "wizyclub check": wizyclub.com, www, localhost) Turnstile site anahtarı oluştururum (ücretsiz bot koruması, `wizyclub.com` için).
 - [x] 1.8 **[Ben]** (2026-12-20) `mail.wizyclub.com` Cloudflare Email Sending'e eklendi (panelden; API yok): DKIM, SPF,
       DMARC `p=reject`; ana alan adında DMARC `p=none`. Outlook/Hotmail'de kod e-postası spama düşüyor (yeni alan adı,
