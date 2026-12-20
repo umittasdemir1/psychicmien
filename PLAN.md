@@ -47,7 +47,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında (2026-12-20): Whop webhook'u (tüm olay
       türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
       eski test ödemesi siparişlere yazıldı.
-- [ ] **[Sen]** Canlıda üye olarak bir ödeme ve iade; Siparişler'de görünüyor ve "İade edildi" oluyor mu.
+- [x] **[Sen]** Canlıda üye olarak bir ödeme ve iade (2026-12-21): sipariş hesaba bağlandı, iade Whop'tan; webhook 1 sn içinde "İade edildi" yazdı.
 - [ ] **[Ben]** **Siparişlerim bir sayfa olur** (yan pencere yerine; 2026-12-21 kararı), bu repoda:
       - `/[lang]/orders/`: sipariş kartları (tarih, no, okuma resimleri, toplam, durum: Ödendi / Kısmen iade / İade
         edildi / İade talep edildi); karta basınca detay. Menüdeki satır bu sayfaya gider. Statik iskelet, veri
@@ -109,6 +109,12 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 ---
 
 ## Bitenler (son)
+
+- 2026-12-21: Ödemede Apple Pay alan adı doğrulandı; PayPal (30.000 $ hacim şartı) ve taksit sağlayıcıları (kategorimize kapalı)
+  şimdilik yok. Okuma sayfası telefonda: yorumlar ürün bilgisinin altında. Ana sayfa yorumlarında müşterinin kısa adı
+  ("Sarah M.", panelin D1'inden, salt okuma). Hesap kutuları net kenarlı cam; kod e-postası koyu modda okunur, logo ek
+  değil siteden. Menüde Siparişler/Kuponlar satırı baştan yerinde (iskeletle). Sepet hatırlatma kartı (oturumda bir
+  kez; telefonda tek satır). Eski kopya sayfalar kendini yeniler (/version.json), eski CSS/JS 14 gün saklanır.
 
 - 2026-12-20: Sözleşme onayları kanıt olarak D1'de (`consents`, `api/src/agreements.ts`, migration 0004): kayıtta
   zorunlu kutu (kullanım şartları + gizlilik), ödemedeki kutunun kabulü siparişle (`consent` metadata → webhook, ödeme
