@@ -29,6 +29,20 @@ jobs:
       - run: npm ci
       - run: npx astro check
       - run: npm run build
+      # Earlier deploys' hashed files stay 14 days, so a page kept in a browser from before still finds its CSS/JS.
+      - uses: actions/cache/restore@v4
+        with:
+          path: .old-assets
+          key: old-assets-${{ github.run_id }}
+          restore-keys: old-assets-
+      - run: node scripts/keep-old-assets.mjs .old-assets
+        continue-on-error: true
+      - uses: actions/cache/save@v4
+        if: always()
+        continue-on-error: true
+        with:
+          path: .old-assets
+          key: old-assets-${{ github.run_id }}-${{ github.run_attempt }}
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

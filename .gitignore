@@ -56,3 +56,6 @@ src/assets/medallions/*.png
 # screenshots pasted into the chat land in the repo root
 /image*.png
 /Screenshot*.png
+
+# CI only: earlier deploys' hashed files (scripts/keep-old-assets.mjs)
+.old-assets/
