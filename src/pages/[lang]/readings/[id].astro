@@ -154,7 +154,8 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
           </div>
 
           <!-- The reviews under the photo, as wide as the photo and its thumbnails: a row of cards that scrolls
-               sideways, with chevrons under it when they do not all fit. -->
+               sideways, with chevrons under it when they do not all fit. On phones they move under the reading's
+               About and Delivery rows (reading-page.css). -->
           {shown.length > 0 && (
             <div class="product-reviews" id="product-reviews" role="region" aria-label={t("product.reviews")}>
               <!-- One line over the cards: the note on the original language at the start, the chevrons at the end. -->

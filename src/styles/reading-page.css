@@ -509,9 +509,35 @@ main > .product-related {
   margin-block-end: 10px;
 }
 
+/* On phones the order is photo, thumbnails, the reading (price, form, About, Delivery), then the reviews: the gallery's
+   box steps aside (display: contents) so the reviews can sit after the reading in the one column. */
 @media (max-width: 760px) {
+  .product-grid {
+    gap: 1rem;
+  }
+
+  .product-gallery {
+    display: contents;
+  }
+
+  .product-main {
+    order: 1;
+  }
+
+  .product-thumbs {
+    grid-row: auto;
+    order: 2;
+  }
+
+  .product-info {
+    order: 3;
+    margin-block-start: 0.5rem;
+  }
+
   .product-reviews {
+    order: 4;
     grid-column: 1;
+    margin-block-start: 1rem;
   }
 }
 
