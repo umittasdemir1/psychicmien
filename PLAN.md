@@ -54,7 +54,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 
-- [ ] Apple Pay / Google Pay telefonlarda görünüyor mu; gerekirse alan adı doğrulaması. [1]
+- [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
+- [ ] Apple Pay / Google Pay telefonlarda görünüyor mu. [1]
 - [ ] PayPal (başvuru onaylanırsa). [2]
 - [ ] Kuponlar: oluşturma yolu, 6 saat beklemeden tanınma, `?code=…` bağlantısıyla otomatik uygulama,
       %20 indirimle birlikte kuralı, 5 dilde kontrol. [3]

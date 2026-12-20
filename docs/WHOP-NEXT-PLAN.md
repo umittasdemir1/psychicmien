@@ -25,9 +25,9 @@ Durum: taslak 2026-12-19, gözden geçirildi 2026-12-20; hiçbir madde başlamad
 
 - [ ] 1.1 **[Ben]** iPhone Safari ve Android Chrome'da ödeme sayfasında düğmeler çıkıyor mu, kontrol listesi.
       **[Sen]** Telefonlardan bak (Windows'ta Apple Pay hiç görünmez).
-- [ ] 1.2 **[Ben]** Çıkmıyorsa: wizyclub.com alan adını Whop'a Apple Pay için doğrulat (Domains API, beta).
+- [x] 1.2 (2026-12-20, Whop → Websites → wizyclub.com → Apple Pay; Google Pay ayrı adım istemedi) **[Ben]** Çıkmıyorsa: wizyclub.com alan adını Whop'a Apple Pay için doğrulat (Domains API, beta).
       **[Sen]** Bunun için `domain:create` yetkili ayrı bir Whop anahtarı ya da Whop Destek'e yazı.
-- [ ] 1.3 **[Ben]** Gerekirse doğrulama dosyası `public/.well-known/` altına; `public/_headers` uygun mu, bak.
+- [x] 1.3 (2026-12-20, `public/.well-known/apple-developer-merchantid-domain-association`, canlıda 200) **[Ben]** Gerekirse doğrulama dosyası `public/.well-known/` altına; `public/_headers` uygun mu, bak.
 - [ ] 1.4 **[Ben]** Cüzdan düğmeleri ödeme kutusunda görünür kalsın (gizlediğimiz parçalar onları etkilemesin), dene.
 
 ## 2. PayPal
