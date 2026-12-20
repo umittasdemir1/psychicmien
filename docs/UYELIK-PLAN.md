@@ -1,6 +1,6 @@
 # WizyClub üyelik planı (giriş, kayıt, üye verisi, panel bağlantısı)
 
-Durum: taslak, 2026-12-18. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
+Durum: taslak, 2026-12-18; kararlar 2026-12-20. Onaylanınca adımlar sırayla yapılır; her adım bitince `[x]` ile işaretlenir.
 Etiketler: **[Sen]** = senin yapman ya da onaylaman gereken, **[Ben]** = Claude'un yaptığı.
 
 ## Özet
@@ -14,7 +14,10 @@ thedottiefamily.com   → panel Worker
                           └─ D1 "wizyclub" (ikinci bağlantı: üyeleri görür, Etsy müşterileriyle eşler)
 ```
 
-- Giriş: e-postaya gelen 6 haneli kod + Google ile giriş. Şifre yok. Apple girişi sonra eklenir.
+- Giriş (karar 2026-12-20): Canva gibi şifresiz, e-postaya gelen 6 haneli kod; isteyen hesabına şifre de ekler.
+  Google ile giriş; ücretsiz olan diğerleri (Facebook, Microsoft) de eklenebilir; Apple ücretli (yılda 99 $), sonraya.
+- Kaynak: Solimbic'in canlıda çalışan hesap sistemi (repo `umittasdemir1/solimbic`, `handoff/psychicmien/README.md`,
+  `site/v1.js` / `site/v1.css`). **Ekranlar Solimbic'inkilerle birebir aynı tasarımda** (kullanıcının kesin isteği).
 - Hesap özellikleri bitene kadar sitede gizli kalır (`ACCOUNTS.enabled` ayarı). Ziyaretçiler yarım bir şey görmez.
 - Giriş yapmamış ziyaretçi API'ye hiç istek atmaz. Statik sayfalar bugünkü gibi ücretsiz kalır.
 
@@ -25,11 +28,32 @@ thedottiefamily.com   → panel Worker
 - [x] 0.1 **[Sen]** Cloudflare hesabını Workers Paid planına geçirmeyi onayla (ayda 5 $). Sebebi: ücretsiz plandaki
       günlük D1 sınırları tüm hesapta ortak ve iki kere aşıldı (panel D29, D34). Herkese açık bir kayıt formu varken
       bot saldırısı paneli de durdurabilir.
-- [ ] 0.2 **[Sen]** Giriş yöntemlerini onayla: e-posta kodu + Google (Apple sonra).
-- [ ] 0.3 **[Sen]** Adresleri seç: iletişim adresi (ör. `hello@wizyclub.com`) ve gönderici adresi
-      (ör. `noreply@mail.wizyclub.com`). Gönderim ayrı bir alt alan adından yapılır (panel D36 ile aynı kural).
-- [ ] 0.4 **[Sen]** Kayıtta istenecek bilgileri onayla. Öneri: zorunlu sadece e-posta; ad, doğum tarihi/burç, dil
-      ve para birimi isteğe bağlı.
+- [x] 0.2 **[Sen]** Giriş yöntemleri (karar 2026-12-20):
+      - Şifresiz, Canva gibi: e-posta → 6 haneli kod → giriş. Kayıt da aynı yoldan.
+      - İsteğe bağlı şifre: üye isterse hesabına şifre ekler; sonra e-posta + şifre ile de girer. Solimbic'teki
+        "kod ne zaman istensin" kuralı aynen: yeni tarayıcıda ya da yanlış şifreden sonra kod istenir ("Gerektiğinde"),
+        ya da üye seçerse her girişte ("Her seferinde").
+      - Google ile giriş. Ücretsiz olan diğer sağlayıcılar da eklenir: Facebook (Meta geliştirici uygulaması, ücretsiz;
+        gizlilik politikası ve veri silme adresi ister), Microsoft (ücretsiz). Apple ile giriş ücretli (Apple Developer
+        Program, yılda 99 $) → şimdilik yok, Aşama 7.
+- [ ] 0.3 **[Sen]** Gönderici adresi: öneri `noreply@mail.wizyclub.com` (ayrı alt alan adı, panel D36 ile aynı kural).
+      İletişim adresi `hello@wizyclub.com` (kurulu).
+- [x] 0.4 **[Sen]** Kayıtta istenecekler (karar 2026-12-20):
+      - E-posta ve **doğum tarihi zorunlu** (yasal zorunluluk: 18 yaş altı üye olamaz; Solimbic'teki `TOO_YOUNG`
+        kuralı). Google/Facebook ile gelen üye de hesabı tamamlanmadan doğum tarihini girer (sağlayıcılar vermiyor).
+        Burç doğum tarihinden hesaplanır.
+      - Ad, ülke, avatar, dil, para birimi isteğe bağlı (Solimbic'in profil ekranı gibi).
+- [x] 0.5 **[Sen]** Hesap silme kesinlikle olacak (karar 2026-12-20): Solimbic'teki "Delete account" ekranı; hesap,
+      profil, avatar ve bağlı hesaplar kalıcı silinir, her yerde çıkış yapılır. Şifresi olan şifresiyle, olmayan
+      e-posta koduyla onaylar.
+- [x] 0.6 **[Sen]** İletişim tercihleri (karar 2026-12-20): Solimbic'teki "Contact preferences" ekranı: giriş kodu
+      ne zaman istensin (Gerektiğinde / Her seferinde; sadece şifresi olanlar için anlamlı), iletişim dili (5 dil
+      bayraklı), e-posta bülteni açık/kapalı (izin kaydı `consents` tablosuna). Kodların Telegram'a gelmesi şimdilik
+      yok (Telegram bağlama sonra).
+- [x] 0.7 **[Sen]** Tasarım (karar 2026-12-20): Solimbic'in hesap ekranlarıyla **birebir aynı**: giriş/kayıt
+      sekmeleri, sağlayıcı düğmeleri, kod kutuları ve 60 sn sayaç, profil, avatar seçimi, iletişim tercihleri, bağlı
+      hesaplar, hesap silme; aynı pencereler, aynı geçişler. Yazılar 5 dile çevrilir (Solimbic'te ekran yazıları sadece
+      İngilizce), Arapça sağdan sola.
 
 ## Aşama 1: Altyapı
 

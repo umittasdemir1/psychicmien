@@ -11,8 +11,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
-- [ ] **[Sen]** Üyelik: giriş yöntemi (e-posta kodu + Google; Apple sonra), gönderici adresi
-      (öneri `noreply@mail.wizyclub.com`), kayıtta istenecekler (öneri: sadece e-posta zorunlu). [Üyelik 0.2–0.4]
+- [x] **[Sen]** Üyelik kararları (2026-12-20): Canva gibi şifresiz (e-posta kodu), isteyen şifre de ekler; Google +
+      ücretsiz diğerleri (Facebook, Microsoft), Apple ücretli olduğu için sonra; doğum tarihi zorunlu (18+); hesap silme
+      kesin; Solimbic'in iletişim tercihleri; **ekranlar Solimbic'le birebir aynı tasarım**. [Üyelik 0.2, 0.4–0.7]
+- [ ] **[Sen]** Üyelik: gönderici adresi (öneri `noreply@mail.wizyclub.com`). [Üyelik 0.3]
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik ister). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
