@@ -23,6 +23,9 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   (thedottiefamily.com, repo `umittasdemir1/etsy`): only the panel's live Worker may refresh it. The Etsy attribution
   notice (`src/config/site.ts`) must stay on every page, except the checkout pages (`bare` layout, no footer: user's
   choice, 2026-12-18). All outbound Etsy links go through `etsyLink()`.
+  The one thing read from the panel: `sync-etsy.ts` takes each review's buyer name from the panel's D1
+  (`psychicmien-panel`, read only, by transaction id, Cloudflare D1 API) and keeps only first name + initial ("Sarah M.",
+  user's choice, 2026-12-20); the home page's review cards show it in place of the reading.
 - **Hosting:** Cloudflare Workers, static assets only (`wrangler.jsonc`, `public/_headers`), on wizyclub.com, in the same
   account as the private panel. Deployed only from GitHub Actions (`deploy.yml`, secrets `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and

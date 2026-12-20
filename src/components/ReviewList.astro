@@ -34,9 +34,13 @@ const off = new Intl.NumberFormat(tag, { style: "percent", signDisplay: "always"
         <figure class="review">
           <Stars rating={r.rating} label={t("a11y.rating", { n: r.rating })} />
           <blockquote lang="en" dir="auto"><p>“{r.text.trim()}”</p></blockquote>
-          {plain ? (
-            <figcaption><time datetime={r.date}>{date.format(new Date(r.date))}</time></figcaption>
-          ) : listing && (
+          {plain || r.name || !listing ? (
+            // The reviewer's short name ("Sarah M.", user's choice 2026-12-20) and the month, in place of the reading.
+            <figcaption>
+              {!plain && r.name && <span class="review-name">{r.name}</span>}
+              <time datetime={r.date}>{date.format(new Date(r.date))}</time>
+            </figcaption>
+          ) : (
             <figcaption>
               <a class="review-listing" href={readingUrl(lang, listing.id)}>
                 {img && <img src={img.small} alt={listingText(listing, lang).name} width="570" height="570" loading="lazy" decoding="async" />}

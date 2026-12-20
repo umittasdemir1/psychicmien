@@ -188,6 +188,14 @@ main > .reviews-section {
   color: var(--night-muted);
 }
 
+/* The reviewer's short name ("Sarah M."), at the start of the line, the month at its end. */
+.review-name {
+  font-weight: 600;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* The reviewed reading: its picture and its category, linking to the listing on Etsy. */
 .review-listing {
   display: flex;

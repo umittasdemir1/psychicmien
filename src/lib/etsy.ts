@@ -48,6 +48,8 @@ export interface Review {
   /** ISO date (yyyy-mm-dd). */
   date: string;
   listingId: number | null;
+  /** The buyer's first name and last initial ("Sarah M."), from the panel's orders; null when unknown. */
+  name?: string | null;
 }
 
 interface Synced {
@@ -205,7 +207,7 @@ export const listingById = (id: number | null) => (id === null ? undefined : lis
 /** Recent five-star reviews of a readable length, newest first, at most one per listing where possible. */
 export function featuredReviews(n: number): Review[] {
   const good = reviews
-    .filter((r) => r.rating === 5 && r.text.length >= 80 && r.text.length <= 260)
+    .filter((r) => r.rating === 5 && r.text.length >= 80 && r.text.length <= 260 && r.name)
     .sort((a, b) => b.date.localeCompare(a.date));
   const picked: Review[] = [];
   const listingsSeen = new Set<number | null>();
