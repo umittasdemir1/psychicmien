@@ -15,7 +15,10 @@
     "sync:fx": "node --experimental-strip-types scripts/sync-fx.ts",
     "translate:listings": "node --experimental-strip-types scripts/translate-listings.ts",
     "gen:horoscopes": "node --experimental-strip-types scripts/generate-horoscopes.ts",
-    "sync:whop": "node --experimental-strip-types scripts/sync-whop.ts"
+    "sync:whop": "node --experimental-strip-types scripts/sync-whop.ts",
+    "api:types": "wrangler types -c api/wrangler.jsonc api/worker-configuration.d.ts",
+    "api:check": "npm run api:types && tsc -p api",
+    "api:dev": "wrangler dev -c api/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

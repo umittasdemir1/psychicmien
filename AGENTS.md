@@ -28,6 +28,15 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and
   unlimited, Worker invocations count against the free-plan limits shared with the panel. Do not add Cloudflare D1
   either, for the same reason. Never touch the account's other Workers (`psychicmien-panel`, `thedottiefamily`, ...).
+  The account is on Workers Paid since 2026-12-20; the static site still keeps no Worker code and no D1.
+- **Members API (`api/`):** the one exception, a separate Worker `wizyclub-api` on api.wizyclub.com with its own
+  `api/wrangler.jsonc`, its own D1 `wizyclub` (migrations in `api/migrations/`) and KV, and Cloudflare Email Sending
+  from `noreply@mail.wizyclub.com` (no Resend). Plan: `docs/UYELIK-PLAN.md`. Ported from Solimbic's accounts (repo
+  `umittasdemir1/solimbic`, `handoff/psychicmien/README.md`); the account screens look exactly like Solimbic's
+  (user's rule). Sign-in by emailed code, optional password, Google; birth date required (18+); delete account.
+  Never touches the panel's D1 or token; the panel reads `wizyclub` later, not the other way. Only signed-in visitors
+  call it (a "signed in" marker cookie), so the static pages stay free. Hidden until `ACCOUNTS.enabled`.
+  `npm run api:check` type-checks it (`api:types` regenerates the git-ignored `worker-configuration.d.ts`).
 - **Where things live:** the page frame is `src/layouts/Base.astro` with its parts in `src/components/site/` (header,
   menu, search, footer, saved dialog); styles in `src/styles/`, one file per part of the site, imported in order by
   `global.css`; browser code in `src/scripts/` (`site/` runs on every page), loaded with `<script>import "…";</script>`

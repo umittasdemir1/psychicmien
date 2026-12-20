@@ -36,7 +36,8 @@ thedottiefamily.com   → panel Worker
       - Google ile giriş. Ücretsiz olan diğer sağlayıcılar da eklenir: Facebook (Meta geliştirici uygulaması, ücretsiz;
         gizlilik politikası ve veri silme adresi ister), Microsoft (ücretsiz). Apple ile giriş ücretli (Apple Developer
         Program, yılda 99 $) → şimdilik yok, Aşama 7.
-- [ ] 0.3 **[Sen]** Gönderici adresi: öneri `noreply@mail.wizyclub.com` (ayrı alt alan adı, panel D36 ile aynı kural).
+- [x] 0.3 **[Sen]** Gönderici adresi `noreply@mail.wizyclub.com` (karar 2026-12-20). Gönderim Resend değil,
+      Cloudflare Email Sending (Workers Paid'de herkese; ayda 3.000 dahil, sonra 1.000'i 0,35 $; beta). Eski öneri: (ayrı alt alan adı, panel D36 ile aynı kural).
       İletişim adresi `hello@wizyclub.com` (kurulu).
 - [x] 0.4 **[Sen]** Kayıtta istenecekler (karar 2026-12-20):
       - E-posta ve **doğum tarihi zorunlu** (yasal zorunluluk: 18 yaş altı üye olamaz; Solimbic'teki `TOO_YOUNG`
@@ -62,15 +63,16 @@ thedottiefamily.com   → panel Worker
 - [x] 1.2 **[Ben]** Panel reposunda D1 bütçe korumasının (D34) sınırlarını ücretli plana göre güncellerim. Koruma
       kalır ama artık günlük 5M/100k sınırına göre değil, aylık havuza göre çalışır.
 - [ ] 1.3 **[Ben]** `wizyclub` D1 veritabanını oluştururum (bölge weur, panel ile aynı).
-- [ ] 1.4 **[Ben]** Bu repoda `api/` klasörü açarım: kendi `wrangler.jsonc` dosyası, `workers_dev: false`, önizleme
+- [x] 1.4 **[Ben]** (2026-12-20, iskelet: wrangler.jsonc, 0001_init.sql, /health) Bu repoda `api/` klasörü açarım: kendi `wrangler.jsonc` dosyası, `workers_dev: false`, önizleme
       adresleri kapalı, custom domain `api.wizyclub.com`. Statik sitenin `wrangler.jsonc` dosyasına dokunulmaz.
-- [ ] 1.5 **[Ben]** AGENTS.md'yi güncellerim: "Worker kodu yok, D1 yok" kuralı statik site için aynen kalır;
+- [x] 1.5 **[Ben]** AGENTS.md'yi güncellerim: "Worker kodu yok, D1 yok" kuralı statik site için aynen kalır;
       `api/` için kendi kuralları yazılır (sadece kendi D1'i, panel verisine erişim yok).
 - [ ] 1.6 **[Sen]** Google Cloud Console'da OAuth istemcisi oluştur (yönlendirme adresi:
       `https://api.wizyclub.com/auth/google/callback`). İstemci kimliği ve gizli anahtarı `.env.local` dosyasına koy;
       sohbete yapıştırma. **[Ben]** Adım adım ekran tarifini veririm.
 - [ ] 1.7 **[Ben]** Turnstile site anahtarı oluştururum (ücretsiz bot koruması, `wizyclub.com` için).
-- [ ] 1.8 **[Ben]** `mail.wizyclub.com` alt alan adını Resend'e eklerim; SPF, DKIM ve DMARC kayıtlarını Cloudflare
+- [ ] 1.8 **[Ben]** `mail.wizyclub.com` Cloudflare Email Sending'e eklenir (Resend yok; alt alan adı desteklenmezse
+      `wizyclub.com`). Eski metin: alt alan adını Resend'e eklerim; SPF, DKIM ve DMARC kayıtlarını Cloudflare
       DNS'e yazarım. Resend anahtarı panelinkinden ayrı olur.
 - [ ] 1.9 **[Ben]** Worker gizli değerlerini girerim: `SESSION_PEPPER`, `TURNSTILE_SECRET`, `RESEND_API_KEY`,
       `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.

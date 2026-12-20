@@ -14,7 +14,6 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Sen]** Üyelik kararları (2026-12-20): Canva gibi şifresiz (e-posta kodu), isteyen şifre de ekler; Google +
       ücretsiz diğerleri (Facebook, Microsoft), Apple ücretli olduğu için sonra; doğum tarihi zorunlu (18+); hesap silme
       kesin; Solimbic'in iletişim tercihleri; **ekranlar Solimbic'le birebir aynı tasarım**. [Üyelik 0.2, 0.4–0.7]
-- [ ] **[Sen]** Üyelik: gönderici adresi (öneri `noreply@mail.wizyclub.com`). [Üyelik 0.3]
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik ister). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
@@ -35,6 +34,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 - [x] **[Sen]** Cloudflare panelinden Workers Paid'e geç (2026-12-20).
 - [x] **[Ben]** Paneldeki D1 bütçe korumasını yeni plana göre ayarla (panel D65, canlıda 2026-12-20).
+- [x] **[Ben]** `api/` iskeleti: ayrı Worker `wizyclub-api`, veritabanı şeması, e-posta Cloudflare'den
+      (`noreply@mail.wizyclub.com`, Resend yok). (2026-12-20)
+- [ ] **[Sen]** Cloudflare anahtarına üç yetki ekle: D1 Edit, Email Sending Edit, Workers KV Storage Edit.
+      **[Ben]** Sonra veritabanını, KV'yi ve `mail.wizyclub.com` gönderimini kurarım.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.

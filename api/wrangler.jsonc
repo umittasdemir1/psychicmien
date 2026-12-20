@@ -1,0 +1,24 @@
+// WizyClub members API (docs/UYELIK-PLAN.md): sign-in, accounts, favourites, on api.wizyclub.com. A separate Worker
+// from the static site (../wrangler.jsonc), which keeps no Worker code. Only signed-in visitors call it.
+// Deployed by .github/workflows/deploy-api.yml when api/ changes. Its own D1 and KV only: never the panel's.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "wizyclub-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "api.wizyclub.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // database_id / KV id are filled in once the token can create them (PLAN.md §3).
+  "d1_databases": [{ "binding": "DB", "database_name": "wizyclub", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "00000000000000000000000000000000" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SITE_ORIGIN": "https://wizyclub.com",
+    "MAIL_FROM": "noreply@mail.wizyclub.com",
+    "MAIL_NAME": "WizyClub"
+  }
+  // Secrets (wrangler secret put): SESSION_SECRET, TURNSTILE_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET.
+}
