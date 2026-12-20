@@ -4,6 +4,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: DENY
 
+# The live build's id (src/lib/build.ts): pages ask for it to notice they are an old copy, so it is never kept.
+/version.json
+  Cache-Control: no-store
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 

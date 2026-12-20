@@ -16,6 +16,7 @@ import { useT } from "../i18n/ui";
 import { savedDataUrl } from "../lib/saved-data";
 import fx from "../data/fx/rates.json";
 import { SITE } from "../config/site";
+import { BUILD } from "../lib/build";
 
 interface Props {
   lang: Locale;
@@ -69,6 +70,23 @@ const fontPreload = [
         };
         paint();
         dark.addEventListener?.("change", () => { if (!chosen()) { paint(); document.dispatchEvent(new Event("wizy:theme")); } });
+      })();
+    </script>
+    <meta name="wz-build" content={BUILD} />
+    <script is:inline>
+      // An old copy of this page (a phone restoring a tab from its cache, the back button): when the live build is
+      // newer, load the page again, so it never shows without its styles. Once per build in a tab; /version.json is
+      // never cached (public/_headers). src/lib/build.ts.
+      (() => {
+        const mine = document.querySelector('meta[name="wz-build"]').content;
+        const check = () => fetch("/version.json", { cache: "no-store" }).then((r) => r.json()).then(({ build }) => {
+          if (!build || build === mine) return;
+          const key = "wizy.reloaded." + build;
+          try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+          location.reload();
+        }).catch(() => {});
+        check();
+        addEventListener("pageshow", (e) => { if (e.persisted) check(); });
       })();
     </script>
     <link rel="canonical" href={canonical} />
