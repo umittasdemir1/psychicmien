@@ -32,7 +32,7 @@ Durum: taslak 2026-12-19, gözden geçirildi 2026-12-20; hiçbir madde başlamad
 
 ## 2. PayPal
 
-- [ ] 2.1 **[Sen]** Whop → Ayarlar → Payments → "Apply for PayPal" başvurusu (ben ekran ekran eşlik ederim).
+- [ ] 2.1 (2026-12-20 denendi: Whop son 90 günde ≥ 30.000 $ işlem dökümü istiyor, yok; hacim oluşunca tekrar. Taksit sağlayıcıları (Klarna, Afterpay, Tabby, ... 13 tane) da kapalı: "Financing isn't available for businesses in your category") **[Sen]** Whop → Ayarlar → Payments → "Apply for PayPal" başvurusu (ben ekran ekran eşlik ederim).
 - [ ] 2.2 **[Ben]** Onaydan sonra 26 plandaki ödeme yöntemi ayarında PayPal açık mı (kripto kapalı kalır), kontrol.
 - [ ] 2.3 **[Ben]** PayPal ücretini kesinti hesabına ekle; ödeme sayfasında PayPal düğmesi görünüyor mu, dene.
 
