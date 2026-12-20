@@ -11,7 +11,7 @@
  * The one difference from Solimbic: no password is needed. The email and its code are the way in (as Canva), and a
  * member may add a password later.
  */
-import { codeEmail, LANGS, LOGO_ATTACHMENTS, type Purpose } from "./email.ts";
+import { codeEmail, LANGS, type Purpose } from "./email.ts";
 import { body, cookieOf, fail, istanbulDay, isLocal, secure, sha256, type Ctx } from "./http.ts";
 
 export { LANGS, type Purpose };
@@ -54,7 +54,6 @@ async function sendCode(c: Ctx, to: string, code: string, lang: string, purpose:
       subject: m.subject,
       html: m.html,
       text: m.text,
-      attachments: LOGO_ATTACHMENTS,
     });
     return true;
   } catch (e) {

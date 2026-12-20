@@ -1,11 +1,11 @@
 /**
  * The email with a code, in the member's language: Solimbic's code email (lib/auth.ts there), the same plain shape as
  * the big services' code emails: white, one column, the title, one line with the 10 minutes, the code large, a line,
- * why this email came (not marketing, so no unsubscribe link), the logo, the site and the privacy page.
+ * why this email came (not marketing, so no unsubscribe link), the logo, the site and the privacy page. Dark mode has
+ * its own colours; the logo is loaded from the site (public/images/email/), not attached.
  * The code is in the subject, so it can be read from the notification without opening the email.
  * Sent by Cloudflare Email Sending from noreply@mail.wizyclub.com; replies go to hello@wizyclub.com.
  */
-import { EMAIL_LOGO_DARK_BG, EMAIL_LOGO_LIGHT_BG } from "./email-logo.ts";
 
 export type Purpose = "signup" | "login" | "reset" | "delete";
 type Text = { subject: string; title: string; lead: string; ignore: string; why: string };
@@ -86,29 +86,34 @@ export function codeEmail(lang: string, purpose: Purpose, code: string, brand: B
   const host = brand.site.replace(/^https?:\/\//, "");
   const privacy = `${brand.site}/${lg}/privacy/`;
   const font = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+  // The logo is a picture on the site, not an attachment: Apple Mail listed the inline (cid:) logos as two
+  // "mime-attachment.png" files under the email, which looked untrustworthy (2026-12-21).
+  const logo = `${brand.site}/images/email/logo.png`, logoOnDark = `${brand.site}/images/email/logo-on-dark.png`;
+  // Dark mode: the email says it handles dark itself (color-scheme), so every colour has a dark twin below, by class.
+  // Without them Apple Mail painted the page black and left the code dark navy on it, hard to read.
   const html = `<!doctype html><html lang="${lg}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${esc(subject)}</title>
-<style>.logo-light{display:none!important;max-height:0!important;overflow:hidden!important;mso-hide:all}
-@media (prefers-color-scheme:dark){.logo-dark{display:none!important}.logo-light{display:block!important;max-height:none!important}}
+<style>:root{color-scheme:light dark;supported-color-schemes:light dark}
+.logo-light{display:none!important;max-height:0!important;overflow:hidden!important;mso-hide:all}
+@media (prefers-color-scheme:dark){
+body,.bg{background:#121212!important}
+.ink{color:#f2f2f2!important}.soft{color:#c4cbd1!important}.faint,.faint a{color:#9aa3ab!important}.rule{background:#3a3f44!important}
+.logo-dark{display:none!important}.logo-light{display:block!important;max-height:none!important}}
+[data-ogsc] .ink{color:#f2f2f2!important}[data-ogsc] .soft{color:#c4cbd1!important}[data-ogsc] .faint,[data-ogsc] .faint a{color:#9aa3ab!important}
+[data-ogsb] .bg{background:#121212!important}[data-ogsb] .rule{background:#3a3f44!important}
 [data-ogsc] .logo-dark{display:none!important}[data-ogsc] .logo-light{display:block!important;max-height:none!important}</style></head>
-<body style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
+<body class="bg" style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden">${esc(b(w.lead))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:48px 24px">
+<table class="bg" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td class="bg" align="center" style="padding:48px 24px;background:#ffffff">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${dir}" style="max-width:520px;font-family:${font};color:#101c2b;text-align:${align}">
-<tr><td><h1 style="margin:0;font-size:32px;line-height:1.25;font-weight:700;letter-spacing:${rtl ? "0" : "-.02em"};color:#101c2b">${esc(b(w.title))}</h1></td></tr>
-<tr><td style="padding-top:20px"><p style="margin:0;font-size:16px;line-height:1.6;color:#101c2b">${esc(b(w.lead))}</p></td></tr>
-<tr><td align="center" style="padding:36px 0"><div dir="ltr" style="font-family:${font};font-size:36px;line-height:1.2;font-weight:700;letter-spacing:.08em;color:#101c2b">${esc(code)}</div></td></tr>
-<tr><td><p style="margin:0;font-size:14px;line-height:1.6;color:#3d4852">${esc(b(w.ignore))} ${esc(b(L.never))}</p></td></tr>
-<tr><td style="padding:32px 0"><div style="height:1px;line-height:1px;font-size:1px;background:#d3dbe1">&nbsp;</div></td></tr>
-<tr><td align="center"><p style="margin:0;font-size:14px;line-height:1.6;color:#66717a;text-align:center">${esc(why)}</p></td></tr>
-<tr><td align="center" style="padding:32px 0 20px"><img class="logo-dark" src="cid:logo" width="140" height="35" alt="${esc(brand.name)}" style="display:block;width:140px;height:auto;border:0;margin:0 auto"><div class="logo-light" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="cid:logo-light" width="140" height="35" alt="${esc(brand.name)}" style="display:block;width:140px;height:auto;border:0;margin:0 auto"></div></td></tr>
-<tr><td align="center"><p style="margin:0;font-size:13px;line-height:1.7;color:#66717a;text-align:center"><a href="${brand.site}" style="color:#66717a">${esc(host)}</a> · <a href="${privacy}" style="color:#66717a">${esc(L.privacy)}</a> · <a href="mailto:${brand.contact}" style="color:#66717a">${esc(brand.contact)}</a></p></td></tr>
+<tr><td><h1 class="ink" style="margin:0;font-size:32px;line-height:1.25;font-weight:700;letter-spacing:${rtl ? "0" : "-.02em"};color:#101c2b">${esc(b(w.title))}</h1></td></tr>
+<tr><td style="padding-top:20px"><p class="ink" style="margin:0;font-size:16px;line-height:1.6;color:#101c2b">${esc(b(w.lead))}</p></td></tr>
+<tr><td align="center" style="padding:36px 0"><div class="ink" dir="ltr" style="font-family:${font};font-size:36px;line-height:1.2;font-weight:700;letter-spacing:.08em;color:#101c2b">${esc(code)}</div></td></tr>
+<tr><td><p class="soft" style="margin:0;font-size:14px;line-height:1.6;color:#3d4852">${esc(b(w.ignore))} ${esc(b(L.never))}</p></td></tr>
+<tr><td style="padding:32px 0"><div class="rule" style="height:1px;line-height:1px;font-size:1px;background:#d3dbe1">&nbsp;</div></td></tr>
+<tr><td align="center"><p class="faint" style="margin:0;font-size:14px;line-height:1.6;color:#66717a;text-align:center">${esc(why)}</p></td></tr>
+<tr><td align="center" style="padding:32px 0 20px"><img class="logo-dark" src="${logo}" width="140" height="35" alt="${esc(brand.name)}" style="display:block;width:140px;height:auto;border:0;margin:0 auto"><div class="logo-light" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="${logoOnDark}" width="140" height="35" alt="${esc(brand.name)}" style="display:block;width:140px;height:auto;border:0;margin:0 auto"></div></td></tr>
+<tr><td align="center"><p class="faint" style="margin:0;font-size:13px;line-height:1.7;color:#66717a;text-align:center"><a href="${brand.site}" style="color:#66717a">${esc(host)}</a> · <a href="${privacy}" style="color:#66717a">${esc(L.privacy)}</a> · <a href="mailto:${brand.contact}" style="color:#66717a">${esc(brand.contact)}</a></p></td></tr>
 </table></td></tr></table></body></html>`;
   const text = `${b(w.title)}\n\n${b(w.lead)}\n\n${code}\n\n${b(w.ignore)} ${b(L.never)}\n\n—\n${why}\n\n${brand.name} · ${host} · ${brand.contact}`;
   return { subject, html, text };
 }
-
-/** The two logos as inline attachments (Workers binding shape: camelCase contentId). */
-export const LOGO_ATTACHMENTS = [
-  { filename: "wizyclub.png", content: EMAIL_LOGO_LIGHT_BG, type: "image/png", disposition: "inline" as const, contentId: "logo" },
-  { filename: "wizyclub-light.png", content: EMAIL_LOGO_DARK_BG, type: "image/png", disposition: "inline" as const, contentId: "logo-light" },
-];
