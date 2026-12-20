@@ -29,8 +29,6 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Ben]** Tek ürüne bağlı indirim kodu karışık sepette nasıl uygulanıyor. [0b.2]
 - [ ] **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
 - [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon. [Ödeme 4A]
-- [ ] **[Ben]** Whop Destek'e kategori onayı mesajı (eğlence amaçlı, tavsiye değil); **[Sen]** gönder. Durumu belirsiz,
-      bakılacak. [Ödeme 1.2]
 - [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 
 ## 3. Altyapı ve üyelik (5 $ planından sonra) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
@@ -87,6 +85,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## Bitenler (son)
 
+- 2026-12-20: Whop kategori onayı gerekmedi: ödemeler sorunsuz alınıyor.
 - 2026-12-20: Ana sayfa yorum bandı içeriği kadar; sayfa içi bağlantılar adres çubuğuna `#…` yazmıyor.
 - 2026-12-19: Whop ile ödeme canlıda, sepet, ödeme sayfası güven ve cila işleri, Teslimat politikası.
 - 2026-12-18: Yasal sayfalar (5 dil), Mien'in kendi metni, hafif sayfalar, e-posta yönlendirme.

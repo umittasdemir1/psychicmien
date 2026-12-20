@@ -55,8 +55,9 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
       Türkiye'ye para çekme yöntemini ve ücretini not ederiz.
       Yapıldı 2026-12-18: hesap ve işletme "Wizy Club" açıldı; şahıs kimlik doğrulaması (vergi no olarak TC) tamam,
       Payout recipient ve Payouts "Active". Banka hesabı ve Türkiye'ye çekme ücreti ilk para çekmede görülecek.
-- [ ] 1.2 **[Ben]** Whop Destek'e kategori onayı için taslak mesaj (ne satıldığı, "eğlence amaçlı" çerçevesi, terapi/
+- [x] 1.2 **[Ben]** Whop Destek'e kategori onayı için taslak mesaj (ne satıldığı, "eğlence amaçlı" çerçevesi, terapi/
       sağlık/finans tavsiyesi olmadığı). **[Sen]** Gönder; yazılı onay gelmeden Aşama 3 yayına alınmaz.
+      Kapandı 2026-12-20: ayrı onay gerekmedi, ödemeler sorunsuz alınıyor (kullanıcı).
 - [x] 1.3 **[Sen]** Vergi ayarı ve mali müşavirle Türkiye'deki gelir beyanı.
       Karar (2026-12-18): "Whop collects and remits" (Whop toplar ve öder, %2) kalır. "Whop toplar, sen ödersin"
       seçilmedi: ABD/AB/İngiltere'de vergi kaydı ve ödeme bize kalırdı. Gelir beyanı için mali müşavir: açık.
