@@ -88,9 +88,10 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       hours 12:00–22:00 Türkiye time, within 1 hour, else next working day; replaces the long line on the checkout) (texts in `src/content/legal/{lang}/`, `src/lib/legal.ts`), styled after
       solimbic.com's legal pages; "for entertainment" note and a Legal column in the footer. Rules agreed with the user:
       no Whop or Etsy names in the texts (providers by kind), brand only (no personal name), hello@ and legal@wizyclub.com
-      (`SITE.email`; Cloudflare Email Routing set up 2026-12-18 with the separate token `wizyclub-email-routing`
-      (`CLOUDFLARE_EMAIL_TOKEN` in `.env.local`): both forward to the user's inbox, catch-all off, tested; replies still
-      go from the user's own address), full refund until delivery and none after,
+      (`SITE.email`; since 2026-12-20 mail for wizyclub.com is Google Workspace Business Standard: mailbox
+      umit@wizyclub.com with the aliases hello, legal, mien, social, support; MX smtp.google.com, SPF
+      include:_spf.google.com, DKIM google._domainkey, DMARC p=none. Cloudflare Email Routing, which forwarded hello@
+      and legal@ before, is off; Email Sending on mail.wizyclub.com is unchanged), full refund until delivery and none after,
       questions/readings/emails kept 30 days, cup photos 7 days, automated content described as made "with the help of
       our data providers" (no "AI" wording). Translated into es/tr/ar/ru the same day. The name "Mien" appears nowhere in the legal texts (user's
       rule); bold text and links there are black, not brand red. FAQ answers name no Etsy (2026-12-18): delivery "comes to you privately", payment "handled by our payment provider". The footer no longer links the Etsy shop.
