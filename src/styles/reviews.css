@@ -21,6 +21,12 @@
   background: var(--band-gradient);
 }
 
+/* An exception to one screen per section (user's choice, 2026-12-20): the home page's reviews band is only as tall as
+   its content, with the usual room above and below. */
+main > .reviews-section {
+  min-block-size: 0;
+}
+
 .reviews-section .muted,
 .reviews-section .review figcaption {
   color: var(--night-ink);

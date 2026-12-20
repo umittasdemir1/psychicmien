@@ -56,6 +56,7 @@ listings (plus live-psychic affiliates and an email list later). Decisions, curr
   Longer content may grow past one screen; scrolling stays free (no scroll snap). Parts that open later open smoothly.
   Exception (user's choice, 2026-12-19): the home page's free tarot and the popular readings under it are only as tall
   as their content, so no empty room stands between them.
+  Exception (user's choice, 2026-12-20): the home page's reviews band (red) is only as tall as its content.
 - **Never cut letters:** descenders (g, y, p, j) and accents must always show whole. A one-line text that ends in "…" uses
   `overflow-x: clip` (with `white-space: nowrap; text-overflow: ellipsis`), never `overflow: hidden`, which cuts below the
   line box; a multi-line clamp keeps a line height that leaves room for them.

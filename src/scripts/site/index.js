@@ -6,3 +6,4 @@ import "./saved.js";
 import "./cart.js";
 import "./search.js";
 import "./menu.js";
+import "./anchors.js";
