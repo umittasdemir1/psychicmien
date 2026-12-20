@@ -1,18 +1,19 @@
 /* ---------- The cart reminder (CartReminder.astro, src/scripts/site/cart-reminder.js) ----------
    A small card at the bottom start corner: the first reading's picture, "Your reading is waiting in your cart", its
    name, its price (struck price beside it during a sale) and "+2 more", a button that opens the cart, a close button.
-   It rises in softly. Phones: a card across the bottom, picture smaller, the button under the words. */
+   The picture fills the card's start side from top to bottom. It rises in softly. Phones: one row across the bottom. */
 .cart-remind {
   position: fixed;
   inset-block-end: 20px;
   inset-inline-start: 20px;
   z-index: 60;
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 14px;
-  inline-size: min(380px, calc(100vw - 40px));
-  padding: 14px;
-  padding-inline-end: 40px;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  inline-size: min(440px, calc(100vw - 40px));
+  overflow: hidden; /* the picture fills the card's start side, top to bottom, inside its round corners */
+  padding-block: 16px;
+  padding-inline: 0 44px;
   border-radius: 18px;
   background: var(--surface);
   box-shadow: 0 0 0 1px rgb(var(--shadow-rgb) / 6%), var(--shadow-float);
@@ -32,15 +33,16 @@
 }
 
 .cr-pic {
+  position: relative;
   display: block;
-  inline-size: 88px;
-  block-size: 88px;
+  margin-block: -16px; /* through the card's top and bottom padding: no white under or over it */
   overflow: hidden;
-  border-radius: 12px;
   background: var(--bg-soft);
 }
 
 .cr-pic img {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
@@ -117,19 +119,18 @@
   .cart-remind {
     inset-block-end: calc(8px + env(safe-area-inset-bottom));
     inset-inline: 8px;
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 72px minmax(0, 1fr);
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     inline-size: auto;
-    padding: 8px;
-    padding-inline-end: 40px;
+    padding-block: 10px;
+    padding-inline: 0 40px;
     border-radius: 14px;
   }
 
   .cr-pic {
-    inline-size: 44px;
-    block-size: 44px;
-    border-radius: 8px;
+    align-self: stretch;
+    margin-block: -10px;
   }
 
   .cr-main {
