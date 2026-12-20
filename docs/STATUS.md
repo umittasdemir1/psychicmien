@@ -89,7 +89,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       solimbic.com's legal pages; "for entertainment" note and a Legal column in the footer. Rules agreed with the user:
       no Whop or Etsy names in the texts (providers by kind), brand only (no personal name), hello@ and legal@wizyclub.com
       (`SITE.email`; since 2026-12-20 mail for wizyclub.com is Google Workspace Business Standard: mailbox
-      umit@wizyclub.com with the aliases hello, legal, mien, social, support; MX smtp.google.com, SPF
+      umit@wizyclub.com with the aliases hello, legal, mien, social, support, orders (automatic order emails); MX smtp.google.com, SPF
       include:_spf.google.com, DKIM google._domainkey, DMARC p=none. Cloudflare Email Routing, which forwarded hello@
       and legal@ before, is off; Email Sending on mail.wizyclub.com is unchanged), full refund until delivery and none after,
       questions/readings/emails kept 30 days, cup photos 7 days, automated content described as made "with the help of
