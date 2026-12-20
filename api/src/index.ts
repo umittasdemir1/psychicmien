@@ -7,6 +7,10 @@
  */
 import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
+import {
+  avatarPhoto, deleteAccount, deleteCode, getItems, mergeItems, saveProfile, setAvatar, setContact, setCurrency, setItem, setLang, setNews,
+  setTwofa, suggestUsername,
+} from "./profile.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
 const ROUTES: Record<string, Handler> = {
@@ -20,6 +24,19 @@ const ROUTES: Record<string, Handler> = {
   "POST /auth/reset/code": resetCode,
   "POST /auth/reset/finish": resetFinish,
   "POST /auth/logout": logout,
+  "POST /profile": saveProfile,
+  "GET /username/suggest": suggestUsername,
+  "POST /account/avatar": setAvatar,
+  "POST /account/news": setNews,
+  "POST /account/contact": setContact,
+  "POST /account/twofa": setTwofa,
+  "POST /account/lang": setLang,
+  "POST /account/currency": setCurrency,
+  "POST /account/delete/code": deleteCode,
+  "POST /account/delete": deleteAccount,
+  "GET /items": getItems,
+  "POST /items": setItem,
+  "POST /items/merge": mergeItems,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];
@@ -40,6 +57,7 @@ function cors(c: Ctx): Record<string, string> {
 
 async function route(c: Ctx): Promise<Response> {
   if (c.url.pathname === "/health") return json({ ok: true });
+  if (c.req.method === "GET" && c.url.pathname.startsWith("/avatar/")) return avatarPhoto(c);
   const fn = ROUTES[`${c.req.method} ${c.url.pathname.replace(/\/+$/, "")}`];
   if (!fn) return fail("NOT_FOUND", "Unknown endpoint.", 404);
   // a change from anywhere but the site is refused (cross-site requests, forms posted from other pages)
