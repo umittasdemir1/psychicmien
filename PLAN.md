@@ -41,8 +41,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Sen]** `mail.wizyclub.com` Cloudflare Email Sending'e tanıtıldı (DKIM, SPF, DMARC p=reject; 2026-12-20).
       Deneme e-postası Outlook'ta spama düştü: SPF, DKIM, DMARC hepsi geçti, sebep itibar ve içerik (SCL 5).
 - [x] **[Ben]** `wizyclub.com` ana alan adına DMARC `p=none` (izleme; 2026-12-20).
-- [ ] **[Ben]** Gerçek kod e-postası şablonu (logo, metin sürümü, altbilgi, Reply-To hello@, kod konuda);
-      sonra Outlook ve Gmail'e deneme. **[Sen]** Outlook'ta "Gereksiz değil" + kişilere ekle.
+- [x] **[Ben]** Kod e-postası şablonu (`api/src/email.ts`): Solimbic'in şablonu, 5 dil (Arapça sağdan sola), gömülü
+      logo, metin sürümü, altbilgi, Reply-To hello@, kod konuda; kayıt, giriş, şifre ve hesap silme için. (2026-12-20)
+- [ ] **[Sen]** Deneme (Hotmail'e, Türkçe giriş kodu) gelen kutusuna mı düştü? Outlook'ta "Gereksiz değil" + kişilere ekle.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.
