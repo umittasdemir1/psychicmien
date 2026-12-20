@@ -54,7 +54,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       izin kayıtları kişisiz kalır). Yerelde uçtan uca denendi. (2026-12-20)
 - [x] **[Ben]** Adım 3, Google ile giriş (`api/src/google.ts`, PKCE): hesap varsa doğrudan giriş, yoksa doğum tarihi
       sorulup hesap açılır ve Google bağlanır; bağlama/kaldırma. **[Sen]** Google Cloud projesi `wizyclub`, istemci
-      "WizyClub web"; anahtarlar `.env.local`'da (Google'a karşı doğrulandı). (2026-12-20)
+      "WizyClub web", uygulama yayında (Publish); anahtarlar `.env.local`'da (Google'a karşı doğrulandı). (2026-12-20)
 - [ ] **[Ben]** Adım 4: sitedeki ekranlar (Solimbic'le birebir), Turnstile anahtarı, `api.wizyclub.com`'a yayın ve
       GitHub Actions; sonra **[Sen]** gizli deneme.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
