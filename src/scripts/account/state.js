@@ -9,7 +9,8 @@ import { connect, fill, leave, member, memberSettled } from "../site/member.js";
 import { forgetGuestLists, guestLists, oldCopyOf, ready as savedReady } from "../site/saved.js";
 import { api } from "./api.js";
 
-export const state = { me: null, pending: null };
+// askTerms: the window asking a member from before 2026-12-20 to accept the terms (set by index.js: auth.js imports this file)
+export const state = { me: null, pending: null, askTerms: null };
 export const signedIn = () => !!state.me;
 
 /** The member's picture and full name (site/account-card.js), the signed-in member's by default. */
@@ -55,6 +56,8 @@ export function showMe(user, store) {
     else if (chosen && chosen !== user.lang) api("account/lang", { lang: chosen }).then(() => { user.lang = chosen; }).catch(() => {});
     if (user.currency && user.currency !== currencyCode()) chooseCurrency(user.currency);
     else if (!user.currency && currencyCode() !== "USD") api("account/currency", { currency: currencyCode() }).catch(() => {});
+    // no acceptance of the terms on record (accounts from before 2026-12-20): asked once, here
+    if (!user.terms) state.askTerms?.();
   }
   // signed out here, or the session ended elsewhere (expired, signed out on another device): the member's things leave
   // the page

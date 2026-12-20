@@ -11,7 +11,7 @@ import { asPerson } from "./person.js";
 import { countryPicker, datePicker } from "./pickers.js";
 import { showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, emailInput, emailOk, field, h, modal, passwordField, passwordOk, resendLink, setErr, toast } from "./ui.js";
-import { API, LANG, t } from "./words.js";
+import { API, LANG, LEGAL, LOCALE, t } from "./words.js";
 
 /** Opened from the menu (it stays open under the window): back shows the menu again. */
 const backToMenu = () => (menu.open ? (d) => d.close() : null);
@@ -124,6 +124,49 @@ export function codeDialog(kind, email) {
   setTimeout(() => code.input.focus(), 50);
 }
 
+/** "I accept the terms of service and the privacy policy." with the two pages linked (new tab), and its box. */
+function termsCheck() {
+  const input = h("input", { type: "checkbox", name: "terms", required: true });
+  const words = t("termsAccept").split(/(\{(?:terms|privacy)\})/).filter(Boolean).map((part) => {
+    const page = part.match(/^\{(terms|privacy)\}$/)?.[1];
+    return page ? h("a", { href: LEGAL.pages[page].url, target: "_blank", rel: "noopener" }, LEGAL.pages[page].name.toLocaleLowerCase(LOCALE)) : part;
+  });
+  return { input, el: h("label", { class: "ta-check" }, input, h("span", { class: "news-text terms-text" }, ...words)) };
+}
+
+/**
+ * A member with no acceptance on record (accounts made before 2026-12-20) is asked once: accept, or sign out.
+ * The acceptance is kept as proof (api/src/agreements.ts).
+ */
+export function termsDialog() {
+  if (document.getElementById("terms-title")) return;
+  const { dialog, body, close } = modal(t("termsTitle"), "terms-title", { sticky: true });
+  close.remove(); // only Accept or Sign out lead on
+  dialog.addEventListener("cancel", (e) => e.preventDefault());
+  const check = termsCheck();
+  const err = alertSlot();
+  const go = h("button", { type: "submit", class: "ta-submit wide" }, t("acceptTerms"));
+  const out = h("button", { type: "button", class: "ta-link" }, t("signOut"));
+  out.addEventListener("click", async () => {
+    out.disabled = true;
+    try { await api("auth/logout", {}); showMe(null); dialog.close(); } catch (e) { out.disabled = false; setErr(err, friendly(e)); }
+  });
+  const form = h("form", { class: "ta-form", novalidate: true },
+    h("p", { class: "ta-lead" }, t("termsLead")), check.el, err, go, h("div", { class: "ta-links" }, out));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setErr(err, "");
+    if (!check.input.checked) { setErr(err, t("err.NO_TERMS")); check.input.focus(); return; }
+    go.disabled = true;
+    try {
+      await api("account/terms", { version: LEGAL.signup });
+      if (state.me) state.me.terms = true;
+      dialog.close();
+    } catch (e2) { setErr(err, friendly(e2)); } finally { go.disabled = false; }
+  });
+  body.append(form);
+}
+
 /** The last step of a new account: a few details. The date of birth is required: WizyClub is for people 18 and older. */
 export function detailsDialog() {
   const p = state.pending || {};
@@ -133,6 +176,7 @@ export function detailsDialog() {
   const bd = datePicker("");
   const country = countryPicker("");
   const news = h("input", { type: "checkbox", name: "news", checked: !!p.news });
+  const terms = termsCheck();
   const err = alertSlot();
   const save = h("button", { type: "submit", class: "ta-submit wide" }, t("createAccount"));
   const form = h("form", { class: "ta-form", novalidate: true },
@@ -142,16 +186,18 @@ export function detailsDialog() {
     h("p", { class: "ta-why" }, t("birthWhy")),
     h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("country"))), country.el),
     p.via === "google" ? h("label", { class: "ta-check" }, news, h("span", { class: "news-text" }, t("newsText"))) : null,
+    terms.el,
     err, save);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     setErr(err, "");
     if (!fn.value.trim() || !ln.value.trim()) { setErr(err, t("typeName")); (fn.value.trim() ? ln : fn).focus(); return; }
     if (!bd.value) { setErr(err, t("err.NO_BIRTH_DATE")); return; }
+    if (!terms.input.checked) { setErr(err, t("err.NO_TERMS")); terms.input.focus(); return; }
     save.disabled = true;
     try {
       const r = await api("auth/finish", {
-        firstName: fn.value, lastName: ln.value, birthDate: bd.value, country: country.value, lang: LANG,
+        firstName: fn.value, lastName: ln.value, birthDate: bd.value, country: country.value, lang: LANG, terms: LEGAL.signup,
         ...(p.via === "google" ? { news: news.checked } : {}),
       });
       showMe(r.user);

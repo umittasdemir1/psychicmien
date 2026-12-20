@@ -1,7 +1,7 @@
 ---
 title: "Delivery policy"
 description: "How and when your written reading is delivered: within 1 hour for orders placed between 12:00 and 22:00 Türkiye time, otherwise at the start of the next working day."
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 Every reading on {site} is written for you and delivered in writing. Nothing is shipped. This page explains when and how your reading reaches you. It is part of our [Terms of service]({terms}).

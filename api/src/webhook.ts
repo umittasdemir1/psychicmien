@@ -7,6 +7,7 @@
  * webhooks). Delivery is at least once and in any order: each delivery is done once (by webhook-id, in KV), and the
  * payment itself is read back from Whop's API, so the order always holds the latest state whatever came first.
  */
+import { agreementRow, versionsOf } from "./agreements.ts";
 import { fail, json, type Ctx } from "./http.ts";
 import { tagUser } from "./store.ts";
 
@@ -94,6 +95,9 @@ export async function recordPayment(c: Ctx, paymentId: string) {
         status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at`)
       .bind(p.id, userId, email, status, currency, charged, refunded, num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now),
   ];
+  // the terms, refund and delivery texts ticked before paying (kept once per payment, also for guests: by email)
+  const accepted = versionsOf(meta.consent, ["terms", "refunds", "delivery"]);
+  if (accepted) stmts.push(await agreementRow(c, { userId, email, kind: "order", version: accepted, lang: lang ?? "en", at: paidAt, ref: p.id }));
   // a member's cart is paid: it empties in the account (also when the tab closed before the thank-you page)
   if (byTag && !(await c.env.DB.prepare("SELECT 1 FROM orders WHERE id = ?").bind(p.id).first())) {
     stmts.push(c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(byTag));

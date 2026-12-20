@@ -32,6 +32,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 - **Şifren**, yalnızca eklersen. Şifrenin kendisini değil, yalnızca geri çevrilemeyen şifrelenmiş bir biçimini saklarız.
 - **Tercihlerin:** site dili, para birimi, iletişim dili, giriş kodunun ne sıklıkla istendiği ve bültenimizi isteyip istemediğin.
 - **Favorilerin, sepetin, siparişlerin ve kuponların**, her cihazda aynı olsun diye. Bunlar tarayıcında değil, yalnızca hesabında tutulur. Giriş yaptığında tarayıcındaki favoriler ve sepet hesabına taşınır ve tarayıcıdan silinir. Sitede ödeme yaptığında ödeme sağlayıcısı siparişi bize bildirir (ne aldığın, ne zaman, tutar ve durumu); giriş yapmışsan ya da hesabın ödemedeki e-posta adresini kullanıyorsa *Siparişler* bölümünde görünür. Kuponlar sana verdiğimiz indirim kodlarıdır.
+- **Kabul ettiğin metinler:** hesap açarken kullanım şartlarımızı ve gizlilik politikamızı, her ödemeden önce de kullanım şartlarımızı, iade ve teslimat politikalarımızı kabul edersin. Her kabulün kaydını (hangi metinler, hangi sürüm, ne zaman) tutarız; *Hesabın › Sözleşmeler* bölümünde görünür.
 
 **Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 
@@ -39,7 +40,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 
 **Kişi doğrulaması.** Giriş yaptığında ya da hesap açtığında Cloudflare Turnstile, otomatik bir program değil bir insan olduğunu kontrol eder. Bunun için, yalnızca bu amaçla, tarayıcın ve cihazınla ilgili teknik bilgileri işler.
 
-**Hesabını silmek.** Hesabını istediğin zaman *Hesabın* bölümünden kendin silebilirsin. Hesabın, profilin, resmin, listelerin, sepetin, kuponların, bağlı hesapların ve oturumların hemen silinir. Siparişlerin satış kaydı olarak, artık bir hesaba bağlı olmadan kalır. Yalnızca bülten tercihlerinin kaydını, e-posta adresin geri çevrilemeyen bir koda dönüştürülmüş olarak saklarız; böylece abonelikten çıkman yine de geçerli kalır.
+**Hesabını silmek.** Hesabını istediğin zaman *Hesabın* bölümünden kendin silebilirsin. Hesabın, profilin, resmin, listelerin, sepetin, kuponların, bağlı hesapların ve oturumların hemen silinir. Siparişlerin satış kaydı olarak, artık bir hesaba bağlı olmadan kalır. Yalnızca bülten tercihlerinin ve kabul ettiğin metinlerin kaydını, e-posta adresin geri çevrilemeyen bir koda dönüştürülmüş olarak saklarız; böylece abonelikten çıkman yine de geçerli kalır ve bir sözleşme gerektiğinde gösterilebilir.
 
 ## Bir okuma sipariş ettiğinde
 

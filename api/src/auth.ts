@@ -203,8 +203,9 @@ export type User = {
   twofa: number;
   news: number;
   currency: string | null;
+  terms_at: number | null;
 };
-export const USER_COLS = "u.id, u.email, u.lang, u.contact_lang, u.first_name, u.last_name, u.birth_date, u.country, u.username, u.avatar, u.password_hash, u.twofa, u.news, u.currency";
+export const USER_COLS = "u.id, u.email, u.lang, u.contact_lang, u.first_name, u.last_name, u.birth_date, u.country, u.username, u.avatar, u.password_hash, u.twofa, u.news, u.currency, u.terms_at";
 
 /** The signed-in member of this request, or null. */
 export async function currentUser(c: Ctx): Promise<User | null> {
@@ -237,6 +238,7 @@ export const publicUser = (u: User) => ({
   news: !!u.news,
   hasPassword: !!u.password_hash,
   twofa: !!u.twofa,
+  terms: !!u.terms_at, // accepted the terms and privacy policy (members from before 2026-12-20 are asked once)
 });
 
 // ---------- the "known browser" cookie: with a password, the code is skipped only in a browser used before ----------

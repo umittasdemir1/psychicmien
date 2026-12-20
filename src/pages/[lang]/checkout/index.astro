@@ -16,7 +16,7 @@ import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { allPromos, productIds, whopLocale } from "../../../lib/whop";
 import fx from "../../../data/fx/rates.json";
-import { legalLabel, type LegalPage } from "../../../lib/legal";
+import { legalLabel, legalVersions, type LegalPage } from "../../../lib/legal";
 
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
 
@@ -144,9 +144,10 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
             <!-- Every reading paid here has a tax-inclusive Whop plan (scripts/sync-whop.ts), as on the reading page. -->
             <p class="checkout-tax">{t("product.taxNote")}</p>
             <!-- The buyer confirms the reading is digital and accepts the terms, refund and delivery policies (linked in
-                 the sentence, opened in a new tab so the cart stays); until then the payment form stays dimmed and cannot be used. -->
+                 the sentence, opened in a new tab so the cart stays); until then the payment form stays dimmed and cannot be used.
+                 Which texts were accepted (data-version) goes with the payment, and is kept with the order. -->
             <label class="checkout-consent">
-              <input type="checkbox" id="checkout-consent" />
+              <input type="checkbox" id="checkout-consent" data-version={legalVersions(["terms", "refunds", "delivery"], lang)} />
               <span>{consentParts.map((part) => {
                 const m = part.match(/^\{(terms|refunds|delivery)(?:\|([^}]*))?\}$/);
                 return m ? <a href={localeUrl(lang, m[1] as LegalPage)} target="_blank" rel="noopener">{m[2] ?? t(legalLabel(m[1] as LegalPage)).toLocaleLowerCase(lang)}</a> : part;

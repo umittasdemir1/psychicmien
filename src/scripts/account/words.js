@@ -10,6 +10,8 @@ export const LANG = kit.dataset.lang;
 export const LOCALE = document.documentElement.lang;
 /** The site's languages: [code, name, flag picture], for "Contact language". */
 export const LANGS = JSON.parse(kit.dataset.langs);
+/** The legal pages ({ page: { url, name } }) and the texts accepted at sign-up ("terms/tr/2026-12-18 privacy/…"). */
+export const LEGAL = JSON.parse(kit.dataset.legal);
 
 let words = {};
 export const ready = fetch(kit.dataset.words).then((r) => r.json()).then((j) => { words = j; });

@@ -1,7 +1,7 @@
 ---
 // What the account screens (src/scripts/account/) need from the page, inert until they load: where their words are
 // (a hashed file per language), the members API, Turnstile's key, the languages for "Contact language", whether
-// accounts are open to all, and their icons (Lucide, drawn here at build) and the newsletter switch, to be cloned.
+// accounts are open to all, the legal pages to accept, and their icons (Lucide, drawn here at build) and the newsletter switch, to be cloned.
 import Check from "@lucide/astro/icons/check";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
@@ -20,16 +20,25 @@ import { ACCOUNTS } from "../../config/site";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { accountDataUrl } from "../../lib/account-data";
 import { flagSrc } from "../../lib/currency";
+import { LEGAL_PAGES, legalLabel, legalVersions } from "../../lib/legal";
+import { useT } from "../../i18n/ui";
+import { localeUrl } from "../../i18n/url";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const icons = { check: Check, "chevron-left": ChevronLeft, "chevron-right": ChevronRight, alert: CircleExclamationPoint, dices: Dices, eye: Eye,
   "eye-off": EyeOff, globe: Globe, pencil: Pencil, shield: Shield, "shield-check": ShieldCheck, trash: Trash, upload: Upload, x: X };
 const langs = LOCALES.map((l) => [l, LOCALE_META[l].name, flagSrc(LOCALE_META[l].flag)]);
+const t = useT(lang);
+// The legal pages (address and name) for the agreement links, and which texts accepting at sign-up means.
+const legal = {
+  signup: legalVersions(["terms", "privacy"], lang),
+  pages: Object.fromEntries(LEGAL_PAGES.map((p) => [p, { url: localeUrl(lang, p), name: t(legalLabel(p)) }])),
+};
 ---
 
 <template id="account-kit" data-words={accountDataUrl(lang)} data-api={ACCOUNTS.api} data-turnstile={ACCOUNTS.turnstileKey} data-lang={lang}
-  data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)}>
+  data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)} data-legal={JSON.stringify(legal)}>
   {Object.entries(icons).map(([name, Icon]) => <Icon data-icon={name} size={18} stroke-width={2} aria-hidden="true" />)}
   <!-- The newsletter switch (solimbic's), made like the theme switch: off an overcast, rainy sky; on sun, sea and sand. -->
   <button data-icon="mail-toggle" class="mail-toggle" type="button" role="switch" aria-checked="false" dir="ltr">

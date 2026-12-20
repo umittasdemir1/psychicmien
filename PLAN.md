@@ -90,6 +90,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## Bitenler (son)
 
+- 2026-12-20: Sözleşme onayları kanıt olarak D1'de (`consents`, `api/src/agreements.ts`, migration 0004): kayıtta
+  zorunlu kutu (kullanım şartları + gizlilik), ödemedeki kutunun kabulü siparişle (`consent` metadata → webhook, ödeme
+  başına bir satır, misafir dahil). Her kabul metinleri sürümüyle tutar (`terms/tr/2026-12-18 …`). Profilde
+  *Hesabın › Sözleşmeler*. Önceki üyelere bir kez sorulur (kabul et ya da çıkış yap). Gizlilik politikası 5 dilde.
 - 2026-12-20: Sitede Etsy adı yalnız marka bildiriminde (hakkında, teslimat, ürün notları, alt bilgi, hesap silme; ürün
   açıklamalarındaki "Etsy Mesajları" sayfada "mesajla" olur: `src/lib/etsy.ts`). Aramada favoriler ve son aramalar
   yalnız kısa adla. Favoriler, siparişler, kuponlar sepet gibi yandan açılır (`.side-drawer`). Hesap kartı

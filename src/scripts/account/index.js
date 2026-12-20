@@ -3,12 +3,14 @@
 // also brings a member's lists, cart, orders and coupons) and carries on with whatever the
 // address says happened (back from Google: signed in, a step to finish, a link made, a problem).
 import { api, friendly } from "./api.js";
-import { authDialog, resume } from "./auth.js";
+import { authDialog, resume, termsDialog } from "./auth.js";
 import { accountDialog, linksDialog } from "./profile.js";
 import { memberSettled } from "../site/member.js";
 import { showMe, state } from "./state.js";
 import { toast } from "./ui.js";
 import { ready, t } from "./words.js";
+
+state.askTerms = termsDialog;
 
 const RETURN = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"];
 

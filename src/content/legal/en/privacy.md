@@ -32,6 +32,7 @@ An account is optional: everything on the site works without one. If you create 
 - **Your password**, only if you add one. We store only a one-way scrambled form of it, never the password itself.
 - **Your choices**: site language, currency, contact language, how often we ask for a sign-in code, and whether you want our newsletter.
 - **Your favorites, cart, orders and coupons**, so they are the same on every device. They are kept only in your account, not in your browser. When you sign in, the favorites and cart your browser held are moved into your account and removed from the browser. When you pay on the site, the payment provider tells us the order (what you bought, when, the amount and its status); it appears under *Orders* if you were signed in, or if your account uses the email you paid with. Coupons are the discount codes we give you.
+- **The texts you accepted**: when you create an account you accept our terms of service and privacy policy, and before each payment our terms, refund and delivery policies. We keep a record of each acceptance (which texts, in which version, when), shown under *Your account › Agreements*.
 
 **Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
 
@@ -39,7 +40,7 @@ An account is optional: everything on the site works without one. If you create 
 
 **Person check.** When you sign in or create an account, Cloudflare Turnstile checks that you are a person and not an automated program. It processes technical details about your browser and device for this purpose only.
 
-**Deleting your account.** You can delete your account yourself at any time, under *Your account*. Your account, profile, picture, lists, cart, coupons, linked accounts and sessions are deleted at once. Your orders stay as sales records, no longer linked to an account. We keep only the record of your newsletter choices, with your email address replaced by a one-way code, so that an unsubscribe is still respected.
+**Deleting your account.** You can delete your account yourself at any time, under *Your account*. Your account, profile, picture, lists, cart, coupons, linked accounts and sessions are deleted at once. Your orders stay as sales records, no longer linked to an account. We keep only the record of your newsletter choices and of the texts you accepted, with your email address replaced by a one-way code, so that an unsubscribe is still respected and an agreement can still be shown.
 
 ## When you order a reading
 

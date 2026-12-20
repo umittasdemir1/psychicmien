@@ -6,6 +6,7 @@
 //   avatarDialog   a ready-made avatar or the member's own photo, cut to a 256 px square here.
 //   contactDialog  when the code is asked (with a password), the language we write in, the newsletter.
 //   linksDialog    Google: link or unlink.
+//   agreementsDialog  the texts the member accepted (at sign-up, before each order), when, and which version.
 //   deleteDialog   what goes, then the password (or a code from the email) to confirm.
 import { menu } from "../site/dom.js";
 import { api, friendly } from "./api.js";
@@ -14,7 +15,7 @@ import { asPerson } from "./person.js";
 import { countryPicker, datePicker } from "./pickers.js";
 import { avatarSrc, fullName, showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, field, h, icon, mailToggle, modal, passwordField, resendLink, segmented, setErr, toast } from "./ui.js";
-import { API, LANG, LANGS, t } from "./words.js";
+import { API, LANG, LANGS, LEGAL, LOCALE, t } from "./words.js";
 
 const me = () => state.me;
 const PROVIDERS = { google: ["Google", "/images/brand/google-g.svg"] };
@@ -37,7 +38,31 @@ export function accountDialog() {
       h("span", { class: "who-text" }, h("b", { translate: "no" }, name || u.email), name ? h("small", { translate: "no" }, u.email) : null)),
     h("div", { class: "acc-list" }, row(t("editProfile"), () => { editDialog(); })),
     h("div", { class: "acc-list" }, row(t("linkedAccounts"), () => { linksDialog(); }, linksPill())),
+    h("div", { class: "acc-list" }, row(t("agreements"), () => { agreementsDialog(); })),
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));
+}
+
+/**
+ * Agreements: what the member accepted, newest first. Each acceptance (the account, or an order) with its day, and
+ * under it the texts: their names link to the pages as they read today, the date names the version accepted.
+ */
+function agreementsDialog() {
+  const { body } = modal(t("agreements"), "agreements-title", { size: "acct", back: () => { accountDialog(); } });
+  const list = h("div", { class: "agr-list", "aria-busy": "true" });
+  body.append(h("div", { class: "ta-content acc" }, h("p", { class: "ta-lead" }, t("agreementsLead")), list));
+  const day = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+  const dayOf = (iso) => day.format(new Date(`${iso}T12:00:00Z`));
+  api("account/agreements").then(({ agreements }) => {
+    list.removeAttribute("aria-busy");
+    if (!agreements.length) { list.append(h("p", { class: "ta-why" }, t("agreementsEmpty"))); return; }
+    list.append(...agreements.map((a) => h("section", { class: "agr" },
+      h("div", { class: "agr-head" },
+        h("b", {}, a.kind === "order" && a.order ? t("agreementOrder", { order: a.order.replace(/^pay_/, "").slice(0, 8).toUpperCase() }) : t("agreementAccount")),
+        h("small", {}, day.format(new Date(a.at * 1000)))),
+      h("ul", { class: "agr-texts" }, ...a.texts.map((x) => h("li", {},
+        LEGAL.pages[x.page] ? h("a", { href: LEGAL.pages[x.page].url, target: "_blank", rel: "noopener" }, LEGAL.pages[x.page].name) : x.page,
+        h("span", { class: "agr-ver" }, t("versionOf", { date: dayOf(x.date) }))))))));
+  }).catch((e) => { list.removeAttribute("aria-busy"); list.append(h("p", { class: "ta-why" }, friendly(e))); });
 }
 
 /** The linked accounts' marks in a glass pill: coloured when linked, faint when not; checked again as it opens. */

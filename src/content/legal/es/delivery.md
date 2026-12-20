@@ -1,7 +1,7 @@
 ---
 title: "Política de entrega"
 description: "Cuándo y cómo se entrega tu lectura escrita: en 1 hora para pedidos hechos entre las 12:00 y las 22:00, hora de Turquía; si no, al empezar el siguiente día laborable."
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 Cada lectura de {site} se escribe para ti y se entrega por escrito. No se envía nada físico. Esta página explica cuándo y cómo te llega tu lectura. Forma parte de nuestras [Condiciones del servicio]({terms}).

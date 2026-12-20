@@ -1751,3 +1751,59 @@
     animation-duration: 2.4s;
   }
 }
+
+/* Agreements (profile.js agreementsDialog): each acceptance with its day, the texts under it with their versions. */
+.agr-list {
+  display: grid;
+  gap: 12px;
+  min-block-size: 80px;
+}
+
+.agr {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.agr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 8px;
+}
+
+.agr-head b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.agr-head small,
+.agr-ver {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.agr-texts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.agr-texts li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.agr-texts a,
+.terms-text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

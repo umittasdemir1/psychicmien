@@ -8,6 +8,7 @@
  *           every time when the member chose so.
  *   reset   a code + a new password: "Forgot password?", and "Add a password" for members without one.
  */
+import { agreementRow, versionsOf } from "./agreements.ts";
 import {
   checkPassword, CODE_SECONDS, clearPending, details, endCookies, endSession, goodPassword, hashPassword, isHuman, issueCode,
   knownDevice, langIn, masked, passHuman, pendingOf, publicUser, PW_TRIES, rememberDevice, setPending, startSession, useCode,
@@ -85,14 +86,17 @@ export async function finish(c: Ctx) {
   const b = await body(c);
   const d = details(b);
   if ("error" in d) return d.error;
+  const terms = versionsOf(b.terms, ["terms", "privacy"]);
+  if (!terms) return fail("NO_TERMS", "Accept the terms of service and the privacy policy.", 400);
   if (await userByEmail(c, p.email)) return fail("EMAIL_TAKEN", "There is already an account with this email. Sign in instead.", 409);
   const now = Math.floor(Date.now() / 1000);
   const news = b.news === true || (b.news !== false && !!p.news);
   const id = crypto.randomUUID();
   const lang = langIn(b.lang ?? p.lang);
   const stmts = [
-    c.env.DB.prepare(`INSERT INTO users (id, email, created_at, last_login, lang, first_name, last_name, birth_date, country, news, username)
-      VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0, await freeUsername(c)),
+    c.env.DB.prepare(`INSERT INTO users (id, email, created_at, last_login, lang, first_name, last_name, birth_date, country, news, username, terms_at)
+      VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?3)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0, await freeUsername(c)),
+    await agreementRow(c, { userId: id, email: p.email, kind: "terms", version: terms, lang, at: now }),
   ];
   if (news) stmts.push(await consentRow(c, id, p.email, true, lang, now));
   // made after "Continue with Google": the Google account is linked from the start

@@ -32,6 +32,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 - **Tu contraseña**, solo si la añades. Guardamos únicamente una forma cifrada que no se puede revertir, nunca la contraseña misma.
 - **Tus preferencias**: idioma del sitio, moneda, idioma de contacto, cada cuánto pedimos un código de acceso y si quieres nuestro boletín.
 - **Tus favoritos, tu carrito, tus pedidos y tus cupones**, para que sean los mismos en todos tus dispositivos. Se guardan solo en tu cuenta, no en tu navegador. Al iniciar sesión, los favoritos y el carrito que tenía tu navegador pasan a tu cuenta y se borran del navegador. Cuando pagas en el sitio, el proveedor de pagos nos comunica el pedido (qué compraste, cuándo, el importe y su estado); aparece en *Pedidos* si habías iniciado sesión o si tu cuenta usa el correo con el que pagaste. Los cupones son los códigos de descuento que te damos.
+- **Los textos que aceptas**: al crear una cuenta aceptas nuestras condiciones de uso y nuestra política de privacidad, y antes de cada pago nuestras condiciones y las políticas de reembolso y de entrega. Guardamos un registro de cada aceptación (qué textos, qué versión, cuándo), visible en *Tu cuenta › Acuerdos*.
 
 **Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
 
@@ -39,7 +40,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 
 **Verificación de persona.** Cuando inicias sesión o creas una cuenta, Cloudflare Turnstile comprueba que eres una persona y no un programa automático. Para ello trata datos técnicos de tu navegador y dispositivo, solo con este fin.
 
-**Eliminar tu cuenta.** Puedes eliminar tu cuenta tú mismo en cualquier momento, en *Tu cuenta*. Tu cuenta, tu perfil, tu imagen, tus listas, tu carrito, tus cupones, tus cuentas vinculadas y tus sesiones se borran al instante. Tus pedidos se conservan como registros de venta, ya sin vínculo con ninguna cuenta. Solo guardamos el registro de tus elecciones sobre el boletín, con tu correo sustituido por un código que no se puede revertir, para que una baja se siga respetando.
+**Eliminar tu cuenta.** Puedes eliminar tu cuenta tú mismo en cualquier momento, en *Tu cuenta*. Tu cuenta, tu perfil, tu imagen, tus listas, tu carrito, tus cupones, tus cuentas vinculadas y tus sesiones se borran al instante. Tus pedidos se conservan como registros de venta, ya sin vínculo con ninguna cuenta. Solo guardamos el registro de tus elecciones sobre el boletín y de los textos que aceptaste, con tu correo sustituido por un código que no se puede revertir, para que una baja se siga respetando y un acuerdo se pueda seguir mostrando.
 
 ## Cuando pides una lectura
 

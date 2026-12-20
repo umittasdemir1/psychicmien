@@ -33,6 +33,11 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   preferences, linked accounts, delete account), 5 languages. API `wizyclub-api` on api.wizyclub.com (own D1 and KV,
   Cloudflare Email Sending from noreply@mail.wizyclub.com, Turnstile), deployed by `deploy-api.yml`. Members'
   language and currency go with the account. Privacy policy updated for accounts (5 languages).
+- Agreements are kept as proof in D1 `consents` (2026-12-20, `api/src/agreements.ts`): kind 'terms' (terms of service +
+  privacy, a required box at sign-up; members from before are asked once), kind 'order' (terms, refunds, delivery: the
+  checkout box, sent as metadata `consent`, written by the webhook once per payment, guests too). Each row names the
+  texts as shown: "page/lang/updated" (`legalVersions()` in `src/lib/legal.ts`): bump a legal page's `updated` when its
+  text changes. Shown under Your account › Agreements.
 - A member's own things live only in D1, never in the browser (user's rule, 2026-12-20): favorites, watchlist (with
   the price when added), cart, orders and coupons (`api/src/store.ts`, migration 0002; the page holds them in memory,
   `src/scripts/site/member.js`; open tabs follow each other by BroadcastChannel). A guest's lists and cart stay in

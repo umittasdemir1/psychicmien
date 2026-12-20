@@ -1,7 +1,7 @@
 ---
 title: "Teslimat politikası"
 description: "Yazılı okuman ne zaman ve nasıl teslim edilir: Türkiye saatiyle 12:00–22:00 arasında verilen siparişler 1 saat içinde, diğerleri bir sonraki iş gününün başında."
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 {site}'daki her okuma senin için yazılır ve yazılı olarak teslim edilir. Kargo yoktur. Bu sayfa okumanın sana ne zaman ve nasıl ulaştığını anlatır. [Kullanım şartları]({terms}) sayfasının bir parçasıdır.

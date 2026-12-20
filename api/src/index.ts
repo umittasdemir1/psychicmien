@@ -11,6 +11,7 @@ import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
   avatarPhoto, deleteAccount, deleteCode, saveProfile, setAvatar, setContact, setCurrency, setLang, setNews, setTwofa,
 } from "./profile.ts";
+import { acceptTerms, getAgreements } from "./agreements.ts";
 import { deleteFav, favPath, getStore, mergeStore, putFav, setCart } from "./store.ts";
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
@@ -40,6 +41,8 @@ const ROUTES: Record<string, Handler> = {
   "GET /auth/google": googleStart,
   "GET /auth/google/callback": googleBack,
   "GET /account/links": getLinks,
+  "GET /account/agreements": getAgreements,
+  "POST /account/terms": acceptTerms,
   "POST /account/unlink": unlink,
   "GET /store": getStore,
   "POST /store/merge": mergeStore,

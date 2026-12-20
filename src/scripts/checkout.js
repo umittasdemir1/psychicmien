@@ -11,7 +11,7 @@ import { member } from "./site/member.js";
 const WHOP_SCRIPT = "https://cdn.whop.com/elements/amber/elements.js";
 // Whop's metadata: at most 40 string pairs, each value at most 512 characters (tried against Whop, 2026-12-19). A
 // longer answer is cut into parts: per line at most 8 pairs (reading, name, birth, country, questions in 2, second
-// person in 2), so the cart's 4 lines, the language and the member's tag take at most 34.
+// person in 2), so the cart's 4 lines, the language, the member's tag and the accepted texts take at most 35.
 const PART = 512;
 // Whop's form starts with its own header (seller logo and name, "Details", the readings and prices) and offers a
 // "buying for a company" box: our page already shows the order, so those parts are hidden (appearance.classes).
@@ -69,6 +69,8 @@ function loadWhop() {
 function metadata() {
   const meta = { lang: root.dataset.lang };
   if (member.on && member.tag) meta.member = member.tag;
+  // the terms, refund and delivery texts the buyer accepted (the payment form opens only after the box is ticked)
+  meta.consent = document.getElementById("checkout-consent").dataset.version;
   lines.forEach((l, i) => {
     const n = i + 1;
     meta[`${n}_reading`] = `${l.id} x${l.qty}`;
