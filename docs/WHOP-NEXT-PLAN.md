@@ -23,7 +23,7 @@ Durum: taslak 2026-12-19, gözden geçirildi 2026-12-20; hiçbir madde başlamad
 
 ## 1. Apple Pay ve Google Pay
 
-- [ ] 1.1 **[Ben]** iPhone Safari ve Android Chrome'da ödeme sayfasında düğmeler çıkıyor mu, kontrol listesi.
+- [x] 1.1 (2026-12-20: düğmeler çıkıyor; Google Pay Türk hesapla `OR_BIBED_10` = bölge desteklenmiyor, Google tarafı, Türkiye'den test edilemez; VPN/local/Codespace değiştirmez. Teyit: yurt dışı müşterinin ilk cüzdan ödemesi ya da Whop Destek) **[Ben]** iPhone Safari ve Android Chrome'da ödeme sayfasında düğmeler çıkıyor mu, kontrol listesi.
       **[Sen]** Telefonlardan bak (Windows'ta Apple Pay hiç görünmez).
 - [x] 1.2 (2026-12-20, Whop → Websites → wizyclub.com → Apple Pay; Google Pay ayrı adım istemedi) **[Ben]** Çıkmıyorsa: wizyclub.com alan adını Whop'a Apple Pay için doğrulat (Domains API, beta).
       **[Sen]** Bunun için `domain:create` yetkili ayrı bir Whop anahtarı ya da Whop Destek'e yazı.
