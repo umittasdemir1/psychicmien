@@ -11,6 +11,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
+- [ ] **[Ben]** Ödemedeki onayın tamamı kayda: bugün yalnız üç metnin sürümü yazılıyor (şartlar, iade, teslimat);
+      kutudaki cümlenin kendisi de ("dijital bir hizmet satın aldığımı, fiziksel ürün gönderilmeyeceğini onaylıyorum…",
+      gösterildiği dil ve sürümüyle) saklansın, Sözleşmeler'de görünsün (cayma hakkı için önemli). Kayıttaki kutu için
+      de aynısı. (`checkout.consent`, `api/src/agreements.ts`, webhook.) 2026-12-20'den önceki 2 siparişe kayıt
+      eklenmez: kanıt yok.
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]

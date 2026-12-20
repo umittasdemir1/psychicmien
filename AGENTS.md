@@ -53,7 +53,7 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
 - **Cart and checkout:** readings sold on the site (`cartPlan()` in `src/lib/whop.ts`) go in the cart
   (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs) and are paid together on
   `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). The rest go to Etsy.
-- **A member's things live only in D1** (user's rule, 2026-12-20): favorites, watchlist, cart, orders, coupons
+- **A member's things live only in D1** (user's rule, 2026-12-20): favorites, cart, orders, coupons
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written
   by Whop's webhook (`api/src/webhook.ts`); coupons are given with `npm run coupon` (`scripts/coupon.ts`).

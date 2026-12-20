@@ -35,21 +35,22 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   language and currency go with the account. Privacy policy updated for accounts (5 languages).
 - Agreements are kept as proof in D1 `consents` (2026-12-20, `api/src/agreements.ts`): kind 'terms' (terms of service +
   privacy, a required box at sign-up; members from before are asked once), kind 'order' (terms, refunds, delivery: the
-  checkout box, sent as metadata `consent`, written by the webhook once per payment, guests too). Each row names the
+  checkout box, sent as metadata `consent`, written by the webhook once per payment, guests too; orders before
+  2026-12-20 have no record and get none, as there is no proof). Each row names the
   texts as shown: "page/lang/updated" (`legalVersions()` in `src/lib/legal.ts`): bump a legal page's `updated` when its
   text changes. Shown under Your account › Agreements.
-- A member's own things live only in D1, never in the browser (user's rule, 2026-12-20): favorites, watchlist (with
-  the price when added), cart, orders and coupons (`api/src/store.ts`, migration 0002; the page holds them in memory,
+- A member's own things live only in D1, never in the browser (user's rule, 2026-12-20): favorites, cart, orders
+  and coupons (`api/src/store.ts`, migrations 0002 and 0003; the watchlist was dropped 2026-12-20, its readings joined the favorites; the page holds them in memory,
   `src/scripts/site/member.js`; open tabs follow each other by BroadcastChannel). A guest's lists and cart stay in
   localStorage and move into the account at sign-in. Orders come from Whop's webhook (`POST /webhooks/whop` on
   wizyclub-api, `api/src/webhook.ts`: signature checked, payment read back from Whop, the member found by a signed
   tag in the payment's metadata or by email; a member's paid cart empties in D1). Coupons: Whop promo codes given
   to members with `npm run coupon` (`scripts/coupon.ts`). Privacy policy updated (5 languages).
-- Menu after solimbic's (Inter): account card, favorites, watchlist, orders, cart and my coupons (orders and coupons
+- Menu after solimbic's (Inter): account card, favorites, orders, cart and my coupons (orders and coupons
   only for members),
   light/dark theme (follows the device until chosen), pages, and language and currency (daily rates, `scripts/sync-fx.ts`).
 - Header search after solimbic: pill box over the header, results card with popular readings (sideways), recent
-  searches, favorites, watchlist and live matches; type as the hero lead line at 16px.
+  searches, favorites and live matches; type as the hero lead line at 16px.
 - Site-wide sale: one setting, `SALE.percent` in `src/config/site.ts` (now 20). Prices show Etsy's price struck
   through and the sale price (in the card button); the announcement text takes the same percent. Must match the sale
   running in the Etsy shop. Phones' review cards show Etsy's price with a small "-20%".
@@ -101,7 +102,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       our data providers" (no "AI" wording). Translated into es/tr/ar/ru the same day. The name "Mien" appears nowhere in the legal texts (user's
       rule); bold text and links there are black, not brand red. FAQ answers name no Etsy (2026-12-18): delivery "comes to you privately", payment "handled by our payment provider". The footer no longer links the Etsy shop.
    6. Social profiles (Pinterest first) → `SITE.profiles` in `src/config/site.ts` (schema.org sameAs).
-   7. Done 2026-12-18: lighter pages. The readings for favorites, the watchlist and search are one file per language
+   7. Done 2026-12-18: lighter pages. The readings for favorites and search are one file per language
       (`/data/saved-{lang}.json?v=<hash>`, `src/lib/saved-data.ts`), the site's script is one cached file
       (`src/scripts/site/`), stars are one symbol per page; the home page went from 34 KB to 22 KB (gzip). Also:
       `Base.astro` split into `src/components/site/`, `global.css` into parts under `src/styles/`, `migration/` removed.
