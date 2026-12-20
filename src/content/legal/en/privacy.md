@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 description: "What {site} collects, why, who handles it for us, how long we keep it and your rights. No ads, no selling of your data."
-updated: 2026-12-18
+updated: 2026-12-20
 ---
 
 {site} ({domain}) offers personal tarot, psychic and coffee cup readings. This page explains, in plain language, what we collect, why, and what you can do about it. It sits alongside our [Terms of service]({terms}), [Disclaimer]({disclaimer}) and [Refund policy]({refunds}). **We do not sell your data and we do not show ads.**
@@ -9,18 +9,37 @@ updated: 2026-12-18
 ## In short
 
 - You can read everything on the site without giving us any personal information.
-- The site sets no cookies. Your settings and saved readings stay in your own browser.
+- Without an account the site sets no cookies, and your settings and saved readings stay in your own browser. An account is optional; if you make one, a few necessary cookies keep you signed in.
 - When you order a reading, we receive what we need to write and send it: your name, email address, your question and the details you choose to give.
 - We never see or store your card details. Payments are handled by our payment provider.
 - You can ask us at any time to see, correct or delete your data.
 
 ## Using the site without ordering
 
-- **No cookies.** {site} sets no cookies, for advertising or anything else.
+- **No cookies without an account.** {site} sets no advertising or tracking cookies. Only members get the few cookies needed to stay signed in (see *Your account* below).
 - **Settings in your browser.** Your theme (light or dark), your currency, your favorites, your watchlist and your recent searches are kept in your browser's local storage on your device. They are never sent to us. Clearing your browser's site data removes them.
 - **Visit statistics.** We count visits with a privacy-friendly analytics tool that uses no cookies and does not follow you across sites. It tells us which pages are read and roughly from which countries, not who you are.
 - **Technical logs.** Like every website, our hosting provider processes your IP address and browser details to deliver pages and protect the site against attacks. We do not use them to identify you.
 - **Fonts and images** are served from our own site, so loading a page does not send your data to font or image services.
+
+## Your account
+
+An account is optional: everything on the site works without one. If you create one, we keep:
+
+- **Your email address**, to sign you in with a 6-digit code and to send you messages about your account.
+- **Your first and last name, your date of birth and your country.** Your date of birth is required, because accounts are only for people aged 18 and over.
+- **Your username and picture**: a picture you choose from ours, or a photo you upload (we keep a small square copy).
+- **Your password**, only if you add one. We store only a one-way scrambled form of it, never the password itself.
+- **Your choices**: site language, currency, contact language, how often we ask for a sign-in code, and whether you want our newsletter.
+- **Your favorites and watchlist**, so they are the same on every device. When you sign in for the first time on a browser, what it had saved is added to your account; when you sign out, it is removed from that browser.
+
+**Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
+
+**Cookies for members.** Signing in sets only the cookies the account needs, none for advertising or tracking: a session cookie and a "signed in" marker (for 30 days, or until you sign out), a short one while you create an account (30 minutes), one that remembers a browser you have signed in on, so we can ask for codes less often (1 year), and one that remembers you passed the person check (1 day).
+
+**Person check.** When you sign in or create an account, Cloudflare Turnstile checks that you are a person and not an automated program. It processes technical details about your browser and device for this purpose only.
+
+**Deleting your account.** You can delete your account yourself at any time, under *Your account*. Your account, profile, picture, lists, linked accounts and sessions are deleted at once. We keep only the record of your newsletter choices, with your email address replaced by a one-way code, so that an unsubscribe is still respected.
 
 ## When you order a reading
 
@@ -41,15 +60,16 @@ Payments are processed by our payment provider, which acts as the seller of reco
 
 ## Emails
 
-We email you about your order: the confirmation, your reading and replies to your messages. We send newsletters or offers **only if you ask for them**, and every such email has a link to stop them at once.
+We email you about your order: the confirmation, your reading and replies to your messages. We send newsletters or offers **only if you ask for them**, and every such email has a link to stop them at once. If you have an account, we also send you the sign-in codes you ask for and messages about your account's security. The newsletter is off unless you switch it on, and we keep a record of when you did, in which language and with which wording.
 
 ## Who handles the data for us
 
 We work with a small number of service providers, each only for its own task:
 
-- **Hosting and security:** the provider that serves the site, protects it and counts visits without cookies.
+- **Hosting, security and accounts:** the provider that serves the site, keeps member accounts, protects them with the person check and counts visits without cookies.
 - **Payments:** the payment provider described above.
 - **Email:** the provider that delivers our emails and our email inbox.
+- **Sign in with Google:** Google, only if you choose to use it.
 
 They may process data outside your country, including in the United States. Where the law requires, they do so under safeguards such as the European Commission's standard contractual clauses. We do not give your data to anyone else unless the law requires us to.
 
@@ -59,6 +79,7 @@ They may process data outside your country, including in the United States. Wher
 - **Coffee cup photos:** deleted 7 days after delivery.
 - **Order and payment records:** as long as tax and accounting law requires.
 - **Emails with you:** deleted 30 days after our last message, as they may contain your question and your reading.
+- **Your account:** until you delete it. Sign-in sessions end after 30 days, or when you sign out.
 - **Browser settings:** they stay on your device until you clear them.
 
 ## Your rights
@@ -78,7 +99,7 @@ Under the EU and UK General Data Protection Regulation (GDPR), Turkey's Personal
 
 ## Changes
 
-We will update this page when we change what we collect or how we use it, for example when we add accounts or a newsletter. The date at the top shows the latest version. If a change is important, we will make it visible on the site.
+We will update this page when we change what we collect or how we use it. The date at the top shows the latest version. If a change is important, we will make it visible on the site.
 
 ## Contact
 

@@ -24,7 +24,12 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 - Live on https://wizyclub.com with the first full design (2026-12-15): home (hero, popular readings,
   real reviews, Meet Mien, signs, FAQ), readings with category filter and header search (?q=), horoscope index and 12 sign pages, × 5 languages.
   Fonts: Commissioner everywhere (FLAR axis: 100 for headings, 0 for text), plus Google Sans for Arabic letters on the Arabic pages; fetched at build time and self-hosted; tarot art in `src/assets/`.
-- Menu after solimbic's (Inter): account card (no accounts yet), favorites and watchlist (kept in the browser),
+- Member accounts live since 2026-12-20 (`docs/UYELIK-PLAN.md`): the menu's account card opens Solimbic's account
+  windows (sign in by emailed code, optional password, Google; birth date required, 18+; profile, avatar, contact
+  preferences, linked accounts, delete account), 5 languages. API `wizyclub-api` on api.wizyclub.com (own D1 and KV,
+  Cloudflare Email Sending from noreply@mail.wizyclub.com, Turnstile), deployed by `deploy-api.yml`. Members'
+  favorites, watchlist, language and currency go with the account. Privacy policy updated for accounts (5 languages).
+- Menu after solimbic's (Inter): account card, favorites and watchlist (in the browser, or with the account),
   light/dark theme (follows the device until chosen), pages, and language and currency (daily rates, `scripts/sync-fx.ts`).
 - Header search after solimbic: pill box over the header, results card with popular readings (sideways), recent
   searches, favorites, watchlist and live matches; type as the hero lead line at 16px.
@@ -112,8 +117,8 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
         breadcrumbs 5px under the header.
       - Free tarot on the home page: the deck appears once a reading type is chosen, sizes itself once, no page jumps
         (scroll anchoring off on html and body); SEO descriptions without the reader's or shop's name.
-   8d. Membership (sign-in, member data, panel link): `docs/UYELIK-PLAN.md` (draft 2026-12-18, waiting for the user's
-      decisions in stage 0). Needs the Cloudflare account on Workers Paid ($5/month) first: the free plan's daily D1
+   8d. Done 2026-12-20, membership live: `docs/UYELIK-PLAN.md`. Still open: the panel link (stage 5). Was: draft
+      2026-12-18, waiting for the user's decisions in stage 0. Needs the Cloudflare account on Workers Paid ($5/month) first: the free plan's daily D1
       limits are shared by the whole account and the panel went over them twice (D29, D34). Adds `api.wizyclub.com`
       (its own Worker and D1 `wizyclub`), linked to the thedottiefamily panel (members beside Etsy customers).
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.

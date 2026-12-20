@@ -68,14 +68,15 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       tamamında ölçülüp düzeltildi (hesap pencereleri, ana sayfa kart sırası, okuma sayfası küçük resimleri ve
       yorumları); doğum tarihi kartı her açılışta sıfırdan, gün-ay-yıl seçilince kapanır; şifre ekranında kod
       kutuları baştan soluk görünür, kod yalnızca "Kod gönder"le gider (hesabı silde de).
-- [ ] **[Sen]** Gizli deneme: sitede adresin sonuna `?accounts=1` ekle (kapatmak için `?accounts=0`); hesap aç, Google
-      ile gir, profil, avatar, sil. Gördüğün her şeyi bana yaz.
-- [ ] **[Ben]** Gizlilik ve Şartlar sayfaları (taslak; **[Sen]** onay). Bunlar yayınlanmadan üyelik açılmaz; sonra
-      `ACCOUNTS.enabled = true`.
+- [x] **[Sen]** Gizli deneme ve açılış onayı (2026-12-20: "komple canlıya aç").
+- [x] **[Ben]** Üyelik herkese açık (2026-12-20, `ACCOUNTS.enabled = true`). Gizlilik politikası 5 dilde hesaplara göre
+      güncellendi: hesapta tutulanlar, Google ile giriş, üye çerezleri, Turnstile, hesabı silme, saklama süresi.
+      Şartlar sayfası hesaptan söz etmiyor; gerekirse eklenir.
+- [ ] **[Sen]** Canlıda gerçek telefonlarla dene (e-posta ve Google ile kayıt, giriş, çıkış, silme); gördüğünü yaz.
+- [ ] **[Ben]** Kod e-postalarının Outlook'ta spama düşmesini yeniden kontrol (DMARC'tan sonra).
 - [ ] **[Ben]** **The Dottie paneliyle birleştirme:** panel `wizyclub` D1'ini de okur; müşteri kartında "WizyClub üyesi",
       üyeler listesi, Etsy müşterileriyle e-postadan eşleme, ortak e-posta çıkış listesi. [Üyelik 5]
 - [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında (webhook → panel Worker). [Ödeme 4B, sonraki 5.1]
-- [ ] **[Sen]** Gizli deneme (e-posta + Google ile kayıt, giriş, çıkış, silme), gerçek telefonlar; açılış onayı.
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 

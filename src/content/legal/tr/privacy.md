@@ -1,7 +1,7 @@
 ---
 title: "Gizlilik politikası"
 description: "{site} neleri, neden topluyor, verileri bizim için kim işliyor, ne kadar saklıyoruz ve hakların neler. Reklam yok, verin satılmaz."
-updated: 2026-12-18
+updated: 2026-12-20
 ---
 
 {site} ({domain}), kişiye özel tarot, medyumluk ve kahve falı okumaları sunar. Bu sayfa neleri topladığımızı, nedenini ve bu konuda neler yapabileceğini sade bir dille anlatır. [Kullanım şartları]({terms}), [Sorumluluk reddi]({disclaimer}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. **Verilerini satmayız ve reklam göstermeyiz.**
@@ -9,18 +9,37 @@ updated: 2026-12-18
 ## Kısaca
 
 - Sitedeki her şeyi bize hiçbir kişisel bilgi vermeden okuyabilirsin.
-- Site çerez kullanmaz. Ayarların ve kaydettiğin okumalar kendi tarayıcında kalır.
+- Hesabın yoksa site çerez kullanmaz; ayarların ve kaydettiğin okumalar kendi tarayıcında kalır. Hesap açmak isteğe bağlıdır; açarsan, oturumunu açık tutmak için gereken birkaç çerez kullanılır.
 - Bir okuma sipariş ettiğinde, okumayı yazıp göndermek için gerekenleri alırız: adın, e-posta adresin, sorun ve vermeyi seçtiğin bilgiler.
 - Kart bilgilerini asla görmeyiz ve saklamayız. Ödemeleri ödeme sağlayıcımız yürütür.
 - Verilerini görmek, düzeltmek ya da silmek için bize istediğin zaman başvurabilirsin.
 
 ## Siteyi sipariş vermeden kullanmak
 
-- **Çerez yok.** {site} reklam ya da başka herhangi bir amaçla çerez kullanmaz.
+- **Hesapsız çerez yok.** {site} reklam ya da izleme çerezi kullanmaz. Yalnızca üyelere, oturumlarının açık kalması için gereken birkaç çerez verilir (aşağıda *Hesabın* bölümüne bak).
 - **Ayarlar tarayıcında.** Temanı (açık ya da koyu), para birimini, favorilerini, takip listeni ve son aramalarını cihazındaki tarayıcının yerel depolamasında tutarız. Bunlar bize asla gönderilmez. Tarayıcının site verilerini temizlediğinde silinirler.
 - **Ziyaret istatistikleri.** Ziyaretleri, çerez kullanmayan ve seni siteler arasında izlemeyen, gizliliğe saygılı bir ölçüm aracıyla sayarız. Bu araç bize hangi sayfaların okunduğunu ve kabaca hangi ülkelerden gelindiğini söyler; kim olduğunu söylemez.
 - **Teknik kayıtlar.** Her web sitesinde olduğu gibi barındırma sağlayıcımız, sayfaları sana ulaştırmak ve siteyi saldırılara karşı korumak için IP adresini ve tarayıcı bilgilerini işler. Bunları seni tanımak için kullanmayız.
 - **Yazı tipleri ve görseller** kendi sitemizden sunulur; bu yüzden bir sayfayı açmak verilerini yazı tipi ya da görsel hizmetlerine göndermez.
+
+## Hesabın
+
+Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. Hesap açarsan şunları saklarız:
+
+- **E-posta adresin:** seni 6 haneli bir kodla giriş yaptırmak ve hesabınla ilgili mesajlar göndermek için.
+- **Adın, soyadın, doğum tarihin ve ülken.** Doğum tarihi zorunludur, çünkü hesaplar yalnızca 18 yaş ve üzeri içindir.
+- **Kullanıcı adın ve resmin:** bizim resimlerimizden seçtiğin bir resim ya da yüklediğin bir fotoğraf (küçük, kare bir kopyasını saklarız).
+- **Şifren**, yalnızca eklersen. Şifrenin kendisini değil, yalnızca geri çevrilemeyen şifrelenmiş bir biçimini saklarız.
+- **Tercihlerin:** site dili, para birimi, iletişim dili, giriş kodunun ne sıklıkla istendiği ve bültenimizi isteyip istemediğin.
+- **Favorilerin ve takip listen**, her cihazda aynı olsun diye. Bir tarayıcıda ilk kez giriş yaptığında o tarayıcıda kayıtlı olanlar hesabına eklenir; çıkış yaptığında o tarayıcıdan silinir.
+
+**Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
+
+**Üyeler için çerezler.** Giriş yaptığında yalnızca hesabın gerektirdiği çerezler kullanılır; reklam ya da izleme çerezi yoktur: bir oturum çerezi ve bir "giriş yapıldı" işareti (30 gün ya da çıkış yapana kadar), hesap açarken kısa süreli bir çerez (30 dakika), daha seyrek kod isteyebilmemiz için giriş yaptığın tarayıcıyı hatırlayan bir çerez (1 yıl) ve kişi doğrulamasını geçtiğini hatırlayan bir çerez (1 gün).
+
+**Kişi doğrulaması.** Giriş yaptığında ya da hesap açtığında Cloudflare Turnstile, otomatik bir program değil bir insan olduğunu kontrol eder. Bunun için, yalnızca bu amaçla, tarayıcın ve cihazınla ilgili teknik bilgileri işler.
+
+**Hesabını silmek.** Hesabını istediğin zaman *Hesabın* bölümünden kendin silebilirsin. Hesabın, profilin, resmin, listelerin, bağlı hesapların ve oturumların hemen silinir. Yalnızca bülten tercihlerinin kaydını, e-posta adresin geri çevrilemeyen bir koda dönüştürülmüş olarak saklarız; böylece abonelikten çıkman yine de geçerli kalır.
 
 ## Bir okuma sipariş ettiğinde
 
@@ -41,15 +60,16 @@ Lütfen yalnızca sorun için gereken bilgileri paylaş. Sorun başka biriyle il
 
 ## E-postalar
 
-Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdiğimiz cevaplar. Bülten ya da kampanya e-postalarını **yalnızca sen istersen** göndeririz ve bu e-postaların her birinde onları hemen durdurmak için bir bağlantı bulunur.
+Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdiğimiz cevaplar. Bülten ya da kampanya e-postalarını **yalnızca sen istersen** göndeririz ve bu e-postaların her birinde onları hemen durdurmak için bir bağlantı bulunur. Hesabın varsa, istediğin giriş kodlarını ve hesabının güvenliğiyle ilgili mesajları da göndeririz. Bülten, sen açmadıkça kapalıdır; açtığında bunun ne zaman, hangi dilde ve hangi metinle olduğunun kaydını tutarız.
 
 ## Verileri bizim için kim işliyor
 
 Az sayıda hizmet sağlayıcıyla çalışırız; her biri yalnızca kendi işi için:
 
-- **Barındırma ve güvenlik:** siteyi sunan, koruyan ve ziyaretleri çerezsiz sayan sağlayıcı.
+- **Barındırma, güvenlik ve hesaplar:** siteyi sunan, üye hesaplarını tutan, onları kişi doğrulamasıyla koruyan ve ziyaretleri çerezsiz sayan sağlayıcı.
 - **Ödemeler:** yukarıda anlatılan ödeme sağlayıcısı.
 - **E-posta:** e-postalarımızı ileten ve gelen kutumuzu barındıran sağlayıcı.
+- **Google ile giriş:** Google, yalnızca kullanmayı seçersen.
 
 Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere senin ülken dışında işleyebilir. Kanunun gerektirdiği yerlerde bunu Avrupa Komisyonu'nun standart sözleşme maddeleri gibi güvencelerle yaparlar. Kanun zorunlu kılmadıkça verilerini başka hiç kimseye vermeyiz.
 
@@ -59,6 +79,7 @@ Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere 
 - **Kahve fincanı fotoğrafları:** teslimden 7 gün sonra silinir.
 - **Sipariş ve ödeme kayıtları:** vergi ve muhasebe mevzuatının gerektirdiği süre boyunca.
 - **Seninle yazışmalarımız:** son mesajımızdan 30 gün sonra silinir, çünkü sorunu ve okumanı içerebilir.
+- **Hesabın:** sen silene kadar. Giriş oturumları 30 gün sonra ya da çıkış yaptığında sona erer.
 - **Tarayıcı ayarları:** sen temizleyene kadar cihazında kalır.
 
 ## Hakların
@@ -78,7 +99,7 @@ AB ve Birleşik Krallık Genel Veri Koruma Tüzüğü (GDPR), 6698 sayılı Kiş
 
 ## Değişiklikler
 
-Neleri topladığımızı ya da nasıl kullandığımızı değiştirdiğimizde, örneğin hesaplar ya da bülten eklediğimizde, bu sayfayı güncelleriz. En üstteki tarih son sürümü gösterir. Önemli bir değişiklik olursa bunu sitede görünür kılarız.
+Neleri topladığımızı ya da nasıl kullandığımızı değiştirdiğimizde bu sayfayı güncelleriz. En üstteki tarih son sürümü gösterir. Önemli bir değişiklik olursa bunu sitede görünür kılarız.
 
 ## İletişim
 

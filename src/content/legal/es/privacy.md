@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
 description: "Qué recoge {site}, por qué, quién trata los datos por nosotros, cuánto tiempo los guardamos y tus derechos. Sin anuncios y sin vender tus datos."
-updated: 2026-12-18
+updated: 2026-12-20
 ---
 
 {site} ({domain}) ofrece lecturas personales de tarot, videncia y taza de café. Esta página explica, con palabras sencillas, qué datos recogemos, por qué y qué puedes hacer al respecto. Va junto con nuestras [Condiciones del servicio]({terms}), nuestro [Aviso legal]({disclaimer}) y nuestra [Política de reembolso]({refunds}). **No vendemos tus datos ni mostramos anuncios.**
@@ -9,18 +9,37 @@ updated: 2026-12-18
 ## En resumen
 
 - Puedes leer todo el sitio sin darnos ningún dato personal.
-- El sitio no usa cookies. Tus ajustes y tus lecturas guardadas se quedan en tu propio navegador.
+- Sin cuenta, el sitio no usa cookies y tus ajustes y lecturas guardadas se quedan en tu propio navegador. La cuenta es opcional; si creas una, unas pocas cookies necesarias mantienen tu sesión iniciada.
 - Cuando pides una lectura, recibimos lo necesario para escribirla y enviártela: tu nombre, tu correo electrónico, tu pregunta y los datos que decidas darnos.
 - Nunca vemos ni guardamos los datos de tu tarjeta. Los pagos los gestiona nuestro proveedor de pagos.
 - Puedes pedirnos en cualquier momento ver, corregir o borrar tus datos.
 
 ## Usar el sitio sin hacer un pedido
 
-- **Sin cookies.** {site} no usa cookies, ni para publicidad ni para nada más.
+- **Sin cookies si no tienes cuenta.** {site} no usa cookies de publicidad ni de seguimiento. Solo los miembros reciben las pocas cookies necesarias para mantener la sesión (consulta *Tu cuenta* más abajo).
 - **Ajustes en tu navegador.** Tu tema (claro u oscuro), tu moneda, tus favoritos, tu lista de seguimiento y tus búsquedas recientes se guardan en el almacenamiento local del navegador de tu dispositivo. Nunca se nos envían. Si borras los datos del sitio en tu navegador, desaparecen.
 - **Estadísticas de visitas.** Contamos las visitas con una herramienta de medición respetuosa con la privacidad, que no usa cookies y no te sigue de un sitio a otro. Nos dice qué páginas se leen y, de forma aproximada, desde qué países; no quién eres.
 - **Registros técnicos.** Como en cualquier sitio web, nuestro proveedor de alojamiento trata tu dirección IP y los datos de tu navegador para entregarte las páginas y proteger el sitio de ataques. No los usamos para identificarte.
 - **Las fuentes y las imágenes** se sirven desde nuestro propio sitio, así que cargar una página no envía tus datos a servicios de fuentes ni de imágenes.
+
+## Tu cuenta
+
+La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
+
+- **Tu correo electrónico**, para que inicies sesión con un código de 6 dígitos y para enviarte mensajes sobre tu cuenta.
+- **Tu nombre y apellido, tu fecha de nacimiento y tu país.** La fecha de nacimiento es obligatoria, porque las cuentas son solo para mayores de 18 años.
+- **Tu nombre de usuario y tu imagen**: una que eliges de las nuestras o una foto que subes (guardamos una copia pequeña y cuadrada).
+- **Tu contraseña**, solo si la añades. Guardamos únicamente una forma cifrada que no se puede revertir, nunca la contraseña misma.
+- **Tus preferencias**: idioma del sitio, moneda, idioma de contacto, cada cuánto pedimos un código de acceso y si quieres nuestro boletín.
+- **Tus favoritos y tu lista de seguimiento**, para que sean los mismos en todos tus dispositivos. La primera vez que inicias sesión en un navegador, lo que tenía guardado se añade a tu cuenta; al cerrar sesión, se borra de ese navegador.
+
+**Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
+
+**Cookies para miembros.** Al iniciar sesión solo se usan las cookies que la cuenta necesita, ninguna de publicidad ni de seguimiento: una cookie de sesión y una marca de "sesión iniciada" (30 días, o hasta que cierres sesión), una breve mientras creas la cuenta (30 minutos), una que recuerda un navegador donde ya iniciaste sesión, para pedirte códigos con menos frecuencia (1 año), y una que recuerda que pasaste la verificación de persona (1 día).
+
+**Verificación de persona.** Cuando inicias sesión o creas una cuenta, Cloudflare Turnstile comprueba que eres una persona y no un programa automático. Para ello trata datos técnicos de tu navegador y dispositivo, solo con este fin.
+
+**Eliminar tu cuenta.** Puedes eliminar tu cuenta tú mismo en cualquier momento, en *Tu cuenta*. Tu cuenta, tu perfil, tu imagen, tus listas, tus cuentas vinculadas y tus sesiones se borran al instante. Solo guardamos el registro de tus elecciones sobre el boletín, con tu correo sustituido por un código que no se puede revertir, para que una baja se siga respetando.
 
 ## Cuando pides una lectura
 
@@ -41,15 +60,16 @@ Los pagos los procesa nuestro proveedor de pagos, que actúa como vendedor regis
 
 ## Correos electrónicos
 
-Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a tus mensajes. Enviamos boletines u ofertas **solo si nos los pides**, y cada uno de esos correos tiene un enlace para dejar de recibirlos al instante.
+Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a tus mensajes. Enviamos boletines u ofertas **solo si nos los pides**, y cada uno de esos correos tiene un enlace para dejar de recibirlos al instante. Si tienes una cuenta, también te enviamos los códigos de acceso que pidas y mensajes sobre la seguridad de tu cuenta. El boletín está desactivado salvo que lo actives, y guardamos constancia de cuándo lo hiciste, en qué idioma y con qué texto.
 
 ## Quién trata los datos por nosotros
 
 Trabajamos con pocos proveedores de servicios, cada uno solo para su tarea:
 
-- **Alojamiento y seguridad:** el proveedor que sirve el sitio, lo protege y cuenta las visitas sin cookies.
+- **Alojamiento, seguridad y cuentas:** el proveedor que sirve el sitio, guarda las cuentas de los miembros, las protege con la verificación de persona y cuenta las visitas sin cookies.
 - **Pagos:** el proveedor de pagos descrito arriba.
 - **Correo electrónico:** el proveedor que entrega nuestros correos y aloja nuestra bandeja de entrada.
+- **Inicio de sesión con Google:** Google, solo si eliges usarlo.
 
 Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley lo exige, lo hacen con garantías como las cláusulas contractuales tipo de la Comisión Europea. No damos tus datos a nadie más, salvo que la ley nos obligue.
 
@@ -59,6 +79,7 @@ Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley
 - **Fotos de la taza de café:** se borran 7 días después de la entrega.
 - **Registros de pedidos y pagos:** el tiempo que exija la ley fiscal y contable.
 - **Correos contigo:** se borran 30 días después de nuestro último mensaje, porque pueden contener tu pregunta y tu lectura.
+- **Tu cuenta:** hasta que la elimines. Las sesiones terminan a los 30 días o cuando cierras sesión.
 - **Ajustes del navegador:** se quedan en tu dispositivo hasta que los borres.
 
 ## Tus derechos
@@ -78,7 +99,7 @@ Según el Reglamento General de Protección de Datos de la UE y del Reino Unido 
 
 ## Cambios
 
-Actualizaremos esta página cuando cambiemos qué datos recogemos o cómo los usamos, por ejemplo al añadir cuentas o un boletín. La fecha de arriba indica la versión más reciente. Si un cambio es importante, lo haremos visible en el sitio.
+Actualizaremos esta página cuando cambiemos qué datos recogemos o cómo los usamos. La fecha de arriba indica la última versión. Si un cambio es importante, lo haremos visible en el sitio.
 
 ## Contacto
 

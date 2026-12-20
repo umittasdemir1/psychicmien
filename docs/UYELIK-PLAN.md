@@ -18,7 +18,7 @@ thedottiefamily.com   → panel Worker
   Google ile giriş; ücretsiz olan diğerleri (Facebook, Microsoft) de eklenebilir; Apple ücretli (yılda 99 $), sonraya.
 - Kaynak: Solimbic'in canlıda çalışan hesap sistemi (repo `umittasdemir1/solimbic`, `handoff/psychicmien/README.md`,
   `site/v1.js` / `site/v1.css`). **Ekranlar Solimbic'inkilerle birebir aynı tasarımda** (kullanıcının kesin isteği).
-- Hesap özellikleri bitene kadar sitede gizli kalır (`ACCOUNTS.enabled` ayarı). Ziyaretçiler yarım bir şey görmez.
+- Hesap özellikleri bitene kadar sitede gizli kaldı (`ACCOUNTS.enabled` ayarı); 2026-12-20'de herkese açıldı.
 - Giriş yapmamış ziyaretçi API'ye hiç istek atmaz. Statik sayfalar bugünkü gibi ücretsiz kalır.
 
 ---
@@ -146,7 +146,8 @@ thedottiefamily.com   → panel Worker
 - [ ] 6.2 **[Ben]** Canlıda gizli deneme: ayar kapalıyken giriş sayfası sadece doğrudan adresle açılır;
       **[Sen]** kendi e-postanla ve Google ile kayıt olup gir, çık, hesabı sil.
 - [ ] 6.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, 5 dil, Arapça).
-- [ ] 6.4 **[Sen]** Açılış onayı. **[Ben]** `ACCOUNTS.enabled = true`, yayın, STATUS.md güncellemesi.
+- [x] 6.4 **[Sen]** Açılış onayı (2026-12-20). **[Ben]** `ACCOUNTS.enabled = true`, gizlilik politikası 5 dilde
+      hesaplara göre güncellendi, yayın, STATUS.md güncellemesi.
 - [ ] 6.5 **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler,
       Turnstile'ın engellediği istekler.
 

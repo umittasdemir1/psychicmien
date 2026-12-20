@@ -35,14 +35,15 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   `umittasdemir1/solimbic`, `handoff/psychicmien/README.md`); the account screens look exactly like Solimbic's
   (user's rule). Sign-in by emailed code, optional password, Google; birth date required (18+); delete account.
   Never touches the panel's D1 or token; the panel reads `wizyclub` later, not the other way. Only signed-in visitors
-  call it (a "signed in" marker cookie), so the static pages stay free. Hidden until `ACCOUNTS.enabled`.
+  call it (a "signed in" marker cookie), so the static pages stay free. Open to all since 2026-12-20
+  (`ACCOUNTS.enabled`); a change to what accounts collect must also change the privacy policy (`src/content/legal/*/privacy.md`).
   `npm run api:check` type-checks it (`api:types` regenerates the git-ignored `worker-configuration.d.ts`).
   Deployed by `.github/workflows/deploy-api.yml` (D1 migrations, then the Worker) when `api/` changes; its secrets live
   in Cloudflare (local copies in `.env.local`). The account screens are windows, not pages: `src/scripts/account/`
   (loaded only for a signed-in visitor or a tap on the menu's account card, by `src/scripts/site/account.js`),
   `src/styles/account.css`, words in `src/i18n/account.ts` (every language typed against English) served as
-  `/data/account-{lang}.json`, settings and icons in `AccountKit.astro`. Private test on the live site: `?accounts=1`
-  (kept in the browser), `?accounts=0` turns it off.
+  `/data/account-{lang}.json`, settings and icons in `AccountKit.astro`. With `enabled` false, `?accounts=1` on any page
+  shows them in that browser for private testing (`?accounts=0` hides them).
 - **Where things live:** the page frame is `src/layouts/Base.astro` with its parts in `src/components/site/` (header,
   menu, search, footer, saved dialog); styles in `src/styles/`, one file per part of the site, imported in order by
   `global.css`; browser code in `src/scripts/` (`site/` runs on every page), loaded with `<script>import "…";</script>`
