@@ -193,25 +193,44 @@ export function forgotDialog(email = "") {
  * The code and the new password. `known`: the member is signed in (Edit profile's "Change / Add a password"), so the
  * words say plainly where the code went. Every other browser of the account is signed out; this one stays signed in.
  */
-export function resetDialog(email, { known = false, adding = false, onCancel = null } = {}) {
+export function resetDialog(email, { known = false, adding = false, onCancel = null, ask = false } = {}) {
   // from Edit profile (`onCancel`): the account steps' size, a back mark and Cancel, both back to the profile
   const { dialog, body } = modal(t(adding ? "addPasswordTitle" : "newPasswordTitle"), "reset-title",
     { sticky: true, ...(onCancel ? { size: "acct", back: onCancel } : {}) });
   const pw = passwordField("new-password", t("passwordRule"));
   const code = codeBoxes(() => pw.input.focus());
   const err = alertSlot();
-  const go = h("button", { type: "submit", class: "ta-submit wide" }, t("savePassword"));
-  const again = resendLink(dialog, async () => {
-    try { await asPerson(() => api("auth/reset/code", { email })); code.clear(); return true; }
-    catch (e) { setErr(err, friendly(e)); return false; }
-  });
+  // `ask`: nothing is sent yet. The code boxes and the new password show, faded and closed, under "Send code"; only
+  // that button sends the code (a stray tap on Change password sends no email), then they open in place.
+  let sent = !ask;
+  const go = h("button", { type: "submit", class: "ta-submit wide" }, t(sent ? "savePassword" : "sendCode"));
+  const lead = h("p", { class: "ta-lead" }, t(sent ? (known ? "resetLeadKnown" : "resetLead") : "pwSendLead", { email }));
+  const sendCode = async () => {
+    try { await asPerson(() => api("auth/reset/code", { email })); return true; }
+    catch (e) { if (!sent && e.code === "CODE_WAIT") return true; setErr(err, friendly(e)); return false; }
+  };
+  const again = sent ? resendLink(dialog, async () => { if (await sendCode()) { code.clear(); return true; } return false; }) : h("span", {});
+  const fields = h("div", { class: `ta-form ta-step${sent ? "" : " ta-waiting"}`, inert: !sent }, code.el, field(t("newPassword"), pw.el));
   const form = h("form", { class: "ta-form", novalidate: true },
-    h("p", { class: "ta-lead" }, t(known ? "resetLeadKnown" : "resetLead", { email })),
-    code.el, field(t("newPassword"), pw.el), err, go,
+    lead, fields, err, go,
     h("div", { class: "ta-links" }, onCancel ? h("button", { type: "button", class: "ta-link plain", onclick: onCancel }, t("cancel")) : h("span", {}), again));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     setErr(err, "");
+    if (!sent) {
+      go.disabled = true;
+      if (await sendCode()) {
+        sent = true;
+        lead.textContent = t("resetLeadKnown", { email });
+        fields.inert = false;
+        fields.classList.remove("ta-waiting");
+        go.textContent = t("savePassword");
+        again.replaceWith(resendLink(dialog, async () => { if (await sendCode()) { code.clear(); return true; } return false; }));
+        code.input.focus();
+      }
+      go.disabled = false;
+      return;
+    }
     if (code.input.value.length !== 6) { setErr(err, t("typeCode")); code.input.focus(); return; }
     if (!passwordOk(pw.input.value)) { setErr(err, t("err.WEAK_PASSWORD")); pw.input.focus(); return; }
     go.disabled = true;
@@ -223,7 +242,7 @@ export function resetDialog(email, { known = false, adding = false, onCancel = n
     } catch (e2) { setErr(err, friendly(e2)); } finally { go.disabled = false; }
   });
   body.append(form);
-  setTimeout(() => code.input.focus(), 50);
+  if (sent) setTimeout(() => code.input.focus(), 50);
 }
 
 /** Opens the step this browser is at: a code on its way, the details of a new account, or the start. */

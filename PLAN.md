@@ -64,6 +64,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       sil önce "Kod gönder" sorar (yanlış dokunuşta e-posta gitmez), şifre ekranında Vazgeç; doğum tarihi seçilince
       kart kendi kapanır; favoriler ve takip listesi hesaptan gelir, oturum bitince tarayıcıdan silinir; dil seçimi
       hatırlanır ve hesaba yazılır (wizyclub.com son seçilen dilde açılır), para birimi zaten hesapta.
+- [x] **[Ben]** Deneme düzeltmeleri 2 (2026-12-20): kaydırılan kutuların kestiği gölgeler (kare görünüyordu) sitenin
+      tamamında ölçülüp düzeltildi (hesap pencereleri, ana sayfa kart sırası, okuma sayfası küçük resimleri ve
+      yorumları); doğum tarihi kartı her açılışta sıfırdan, gün-ay-yıl seçilince kapanır; şifre ekranında kod
+      kutuları baştan soluk görünür, kod yalnızca "Kod gönder"le gider (hesabı silde de).
 - [ ] **[Sen]** Gizli deneme: sitede adresin sonuna `?accounts=1` ekle (kapatmak için `?accounts=0`); hesap aç, Google
       ile gir, profil, avatar, sil. Gördüğün her şeyi bana yaz.
 - [ ] **[Ben]** Gizlilik ve Şartlar sayfaları (taslak; **[Sen]** onay). Bunlar yayınlanmadan üyelik açılmaz; sonra

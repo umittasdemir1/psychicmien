@@ -93,8 +93,8 @@ export function editDialog() {
     inline(() => [fn.value.trim(), ln.value.trim()].filter(Boolean).join(" ") || t("yourName"), "det-name", [fn, ln], fn),
     inline(() => `@${uname.value.trim().replace(/^@/, "") || "…"}`, "det-user", [h("span", { class: "un-at" }, "@"), uname, dice], uname));
 
-  // a new password: first a window that says a code will be sent (nothing goes out on a stray tap), then the code
-  const passwordRow = () => passwordDialog(!me().hasPassword);
+  // a new password: the code goes only when the member taps "Send code" in that window (resetDialog's `ask`)
+  const passwordRow = () => resetDialog(me().email, { known: true, adding: !me().hasPassword, ask: true, onCancel: () => editDialog() });
   const form = h("form", { class: "ta-form det-form", novalidate: true },
     face,
     h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("birthDate"))), bd.el),
@@ -232,31 +232,6 @@ export function linksDialog(back = {}) {
   if (back.linked && PROVIDERS[back.linked]) toast(t("linkedToast", { p: PROVIDERS[back.linked][0] }));
 }
 
-/**
- * Change (or add) a password, from Edit profile: the code is sent only when the member asks for it, then the code and
- * the new password (resetDialog, as Forgot password). Cancel and the back mark return to the profile.
- */
-function passwordDialog(adding) {
-  const email = me().email;
-  const { body } = modal(t(adding ? "addPasswordTitle" : "newPasswordTitle"), "password-title", { sticky: true, size: "acct", back: () => editDialog() });
-  const err = alertSlot();
-  const send = h("button", { type: "submit", class: "hashtag tag-btn strong" }, t("sendCode"));
-  const next = () => resetDialog(email, { known: true, adding, onCancel: () => editDialog() });
-  const form = h("form", { class: "ta-form", novalidate: true },
-    h("p", { class: "ta-lead" }, t("pwSendLead", { email })),
-    err,
-    h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag tag-btn", onclick: () => editDialog() }, t("cancel")), send));
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    setErr(err, "");
-    send.disabled = true;
-    try { await asPerson(() => api("auth/reset/code", { email })); next(); }
-    catch (e2) { if (e2.code === "CODE_WAIT") next(); else setErr(err, friendly(e2)); }
-    finally { send.disabled = false; }
-  });
-  body.append(form);
-}
-
 /** Deleting the account: what goes, then the password (members who have one) or a code from the email to confirm. */
 function deleteDialog() {
   const u = me();
@@ -274,7 +249,7 @@ function deleteDialog() {
   };
   const confirm = pw
     ? field(t("confirmWithPassword"), pw.el)
-    : h("div", { class: "ta-field", hidden: true }, h("span", { class: "ta-label" }, h("span", {}, t("confirmWithCode", { email: u.email }))), code.el);
+    : h("div", { class: "ta-field ta-step ta-waiting", inert: true }, h("span", { class: "ta-label" }, h("span", {}, t("confirmWithCode", { email: u.email }))), code.el);
   const ask = pw ? null : h("p", { class: "ta-why" }, t("deleteSendLead", { email: u.email }));
   const again = h("span", {}); // "send a new code" takes its place once the first code is out
   const form = h("form", { class: "ta-form", novalidate: true },
@@ -290,8 +265,8 @@ function deleteDialog() {
       if (await sendCode()) {
         sent = true;
         ask.remove();
-        confirm.hidden = false;
-        confirm.classList.add("ta-reveal");
+        confirm.inert = false;
+        confirm.classList.remove("ta-waiting");
         again.replaceWith(resendLink(dialog, sendCode));
         go.textContent = t("deleteForGood");
         go.classList.add("danger");

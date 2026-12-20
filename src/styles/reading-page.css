@@ -59,8 +59,9 @@ main > .product-related {
   flex-direction: column;
   gap: 0.6rem;
   max-block-size: min(70vh, 36rem);
-  margin: -0.5rem;
-  padding: 0.5rem;
+  /* room for the chosen thumb's shadow, which the scrolling box would cut flat */
+  margin: -1.25rem;
+  padding: 1.25rem;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -481,7 +482,7 @@ main > .product-related {
   }
 
   .product-thumbs {
-    margin-block-start: -0.5rem;
+    margin-block-start: -1.25rem;
   }
 
   .product-thumb {
@@ -524,10 +525,11 @@ main > .product-related {
   --gap: 0.7rem;
   display: flex;
   gap: var(--gap);
-  /* A scroll box clips at its edges: room above and below keeps the shadow whole; at the sides the shadow hardly
-     reaches past the card (so no card peeks in from beside the row). */
-  margin-block: -1rem;
-  padding-block: 1rem;
+  /* A scroll box clips at its edges: room on every side keeps the shadow whole (cut flat it looks square); at the sides
+     only as much as the shadow reaches, under the fading edge, so no card peeks in from beside the row. */
+  margin: -1rem -6px;
+  padding: 1rem 6px;
+  scroll-padding-inline: 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;

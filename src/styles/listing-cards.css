@@ -15,8 +15,11 @@
   grid-auto-columns: calc((100% - (var(--feat-per) - 1) * var(--feat-gap)) / var(--feat-per));
   grid-auto-flow: column;
   gap: var(--feat-gap);
-  padding-block: 6px 32px; /* room for the cards' shadows, which the scrolling box would cut */
-  margin-block: -6px -32px;
+  /* room for the cards' shadows, which the scrolling box would cut flat (square-looking): below, and at both ends as
+     wide as the gap, so no next card peeks in */
+  padding: 6px var(--feat-gap) 32px;
+  margin: -6px calc(-1 * var(--feat-gap)) -32px;
+  scroll-padding-inline: var(--feat-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;

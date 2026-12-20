@@ -7,10 +7,15 @@ import { LOCALE, t } from "./words.js";
 const COUNTRIES = "AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
 const flagImg = (c) => h("img", { class: "cp-flag", src: `/images/flags/${c.toLowerCase()}.svg`, alt: "", width: "22", height: "22", loading: "lazy", decoding: "async" });
 
-/** The date of birth, YYYY-MM-DD: a pill with the date in the page's language; it opens three columns to tap. */
+/**
+ * The date of birth, YYYY-MM-DD: a pill with the date in the page's language; it opens three columns to tap. Each
+ * opening starts afresh (day, month and year to pick, near the date already set); once all three are picked the date
+ * is set and the card closes by itself. Closed half-way, the date stays as it was.
+ */
 export function datePicker(value) {
   const d = { value: value || "" };
   let [y, m, dd] = (value || "").split("-").map(Number);
+  let pick = {}; // this opening's choices
   const face = h("span", { class: "pp-face" });
   const btn = h("button", { type: "button", class: "pp-btn", "aria-haspopup": "dialog", "aria-expanded": "false" }, face);
   const panel = h("div", { class: "dp-panel" });
@@ -26,28 +31,45 @@ export function datePicker(value) {
     face.textContent = full ? new Intl.DateTimeFormat(LOCALE, { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(y, m - 1, dd)) : t("choose");
     face.classList.toggle("empty", !full);
   };
-  const col = (items, pick, isOn) => h("ul", { class: "dp-col", role: "listbox" }, items.map(([v, label]) =>
-    h("li", { role: "option", class: `nr-item${isOn(v) ? " on" : ""}`, "aria-selected": String(isOn(v)), onmousedown: (e) => { e.preventDefault(); pick(v); fill(); if (y && m && dd) setTimeout(close, 180); } }, h("span", { class: "nr-title" }, label))));
-  const fill = () => {
-    const days = new Date(y || 2000, m || 1, 0).getDate();
-    if (dd > days) dd = days;
-    panel.replaceChildren(
-      col(Array.from({ length: days }, (_, i) => [i + 1, String(i + 1)]), (v) => { dd = v; }, (v) => v === dd),
-      col(Array.from({ length: 12 }, (_, i) => [i + 1, monthName(i)]), (v) => { m = v; }, (v) => v === m),
-      col(Array.from({ length: top - 1899 }, (_, i) => [top - i, String(top - i)]), (v) => { y = v; }, (v) => v === y));
-    draw();
-    panel.querySelectorAll(".dp-col").forEach((c) => c.querySelector(".on")?.scrollIntoView({ block: "center" }));
-    // no year yet: start near a likely one
-    if (!y) panel.querySelector(".dp-col:nth-child(3) li:nth-child(13)")?.scrollIntoView({ block: "center" });
+  const col = (key, items, near) => {
+    const list = h("ul", { class: "dp-col", role: "listbox" }, items.map(([v, label]) =>
+      h("li", { role: "option", class: `nr-item${pick[key] === v ? " on" : ""}`, "aria-selected": String(pick[key] === v), "data-v": v,
+        onmousedown: (e) => { e.preventDefault(); pick[key] = v; fill(false); if (pick.d && pick.m && pick.y) done(); } },
+        h("span", { class: "nr-title" }, label))));
+    list.dataset.near = String(near ?? "");
+    return list;
   };
-  // the card closes by itself once the date is whole (the last tap shows for a moment first), and fades out
+  const fill = (scroll) => {
+    const days = new Date(pick.y || y || 2000, pick.m || m || 1, 0).getDate();
+    if (pick.d > days) pick.d = days;
+    const lists = [
+      col("d", Array.from({ length: days }, (_, i) => [i + 1, String(i + 1)]), dd),
+      col("m", Array.from({ length: 12 }, (_, i) => [i + 1, monthName(i)]), m),
+      col("y", Array.from({ length: top - 1899 }, (_, i) => [top - i, String(top - i)]), y ?? top - 12),
+    ];
+    // a redraw keeps each column where it was scrolled; a new opening centres it on the date set (or a likely year)
+    const kept = [...panel.children].map((c) => c.scrollTop);
+    panel.replaceChildren(...lists);
+    lists.forEach((c, i) => {
+      if (!scroll) { c.scrollTop = kept[i] ?? 0; return; }
+      c.querySelector(`[data-v="${c.dataset.near}"]`)?.scrollIntoView({ block: "center" });
+    });
+  };
+  // the last tap shows for a moment, then the date is set and the card fades out
+  const done = () => { y = pick.y; m = pick.m; dd = pick.d; draw(); setTimeout(close, 180); };
   const close = () => {
     if (wrap.hidden || wrap.classList.contains("out")) return;
     btn.setAttribute("aria-expanded", "false");
     wrap.classList.add("out");
     setTimeout(() => { wrap.hidden = true; wrap.classList.remove("out"); }, 160);
   };
-  btn.addEventListener("click", () => { if (!wrap.hidden) return close(); wrap.hidden = false; btn.setAttribute("aria-expanded", "true"); fill(); });
+  btn.addEventListener("click", () => {
+    if (!wrap.hidden) return close();
+    pick = {};
+    wrap.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    fill(true);
+  });
   // the press is judged where it starts: a row redrawn by its own press still counts as inside
   document.addEventListener("mousedown", (e) => { if (!wrap.hidden && !e.composedPath().includes(d.el)) close(); });
   btn.addEventListener("keydown", (e) => { if (e.key === "Escape" && !wrap.hidden) { e.preventDefault(); e.stopPropagation(); close(); } });

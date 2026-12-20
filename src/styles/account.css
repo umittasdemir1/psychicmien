@@ -77,8 +77,12 @@
   flex: 1;
   flex-direction: column;
   min-block-size: 0;
+  /* the scrolling part reaches the window's edges, and room under its last row keeps a button's shadow whole (a cut
+     shadow made the pills look square) */
   margin-inline: calc(-1 * var(--dp));
+  margin-block-end: calc(-1 * var(--dp));
   padding-inline: var(--dp);
+  padding-block-end: var(--dp);
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -399,13 +403,14 @@
   cursor: progress;
 }
 
-/* a part that opens later (the code boxes after "Send code") fades in */
-.ta-reveal {
-  animation: reveal-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+/* parts that wait for a step (the code and new password before "Send code"): shown, faded, closed to taps */
+.ta-step {
+  transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
-@keyframes reveal-in {
-  from { opacity: 0; transform: translateY(-4px); }
+.ta-step.ta-waiting {
+  opacity: 0.4;
+  filter: saturate(0.6);
 }
 
 /* ---------- the "done" note: at the top of the screen, over everything ---------- */
@@ -819,6 +824,10 @@
 
 .dp-wrap:not([hidden]) {
   animation: reveal-in 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(-4px); }
 }
 
 .dp-wrap.out {
@@ -1717,7 +1726,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dp-wrap:not([hidden]),
-  .ta-reveal,
+  .ta-step,
   .toast,
   .person-card,
   .person-gate.closing .person-card,
