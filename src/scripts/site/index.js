@@ -5,6 +5,7 @@ import "./lang.js";
 import "./theme.js";
 import "./saved.js";
 import "./cart.js";
+import "./cart-reminder.js";
 import "./search.js";
 import "./menu.js";
 import "./anchors.js";

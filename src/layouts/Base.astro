@@ -7,6 +7,7 @@ import Footer from "../components/site/Footer.astro";
 import SavedDialog from "../components/site/SavedDialog.astro";
 import AccountKit from "../components/site/AccountKit.astro";
 import CartDrawer from "../components/site/CartDrawer.astro";
+import CartReminder from "../components/site/CartReminder.astro";
 import { cartOn } from "../lib/whop";
 import StarSymbol from "../components/StarSymbol.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../i18n/locales";
@@ -131,6 +132,7 @@ const fontPreload = [
     <SavedDialog lang={lang} />
     <AccountKit lang={lang} />
     {cartOn && <CartDrawer lang={lang} />}
+    {cartOn && !bare && <CartReminder lang={lang} />}
     <!-- The day's exchange rates (scripts/sync-fx.ts): small, and needed at once to show prices in the chosen currency. -->
     <script type="application/json" id="fx-rates" set:html={JSON.stringify(fx.rates)} />
     <script>import "../scripts/site/index.js";</script>

@@ -1,0 +1,24 @@
+---
+// The cart reminder (user's choice, 2026-12-21): a small card at the bottom start corner (a thin card across the
+// bottom on phones) that tells a returning visitor a reading is waiting in their cart. Once a session, never on the
+// checkout pages (Base.astro leaves it out of the bare layout); filled and shown by src/scripts/site/cart-reminder.js.
+// Honest words only: no "sold in the last hours", no countdown.
+import X from "@lucide/astro/icons/x";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<aside class="cart-remind" aria-label={t("cart.title")} data-more={t("cart.remindMore")} hidden>
+  <a class="cr-pic" tabindex="-1" aria-hidden="true"><img alt="" width="88" height="88" decoding="async" /></a>
+  <div class="cr-main">
+    <p class="cr-title">{t("cart.remind")}</p>
+    <a class="cr-name" lang="en" dir="auto"></a>
+    <p class="cr-price"><span class="price-now"></span> <s class="price-was"></s> <span class="cr-more"></span></p>
+    <button class="btn btn-primary cr-go" type="button">{t("cart.remindGo")}</button>
+  </div>
+  <button class="icon-btn cr-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={1.75} aria-hidden="true" /></button>
+</aside>

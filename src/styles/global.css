@@ -13,6 +13,7 @@
 @import "./dialogs.css"; /* the frame every window shares */
 @import "./menu.css"; /* menu, theme switch, favorites */
 @import "./cart.css"; /* the cart: header bag with its count, the cart panel */
+@import "./cart-remind.css"; /* the cart reminder card at the bottom start corner */
 @import "./hero.css"; /* home hero and its cards */
 @import "./page-hero.css"; /* inner pages' heading, reading-type and horoscope headings, edge illustrations, breadcrumb */
 @import "./listing-cards.css"; /* reading cards and the popular row */
