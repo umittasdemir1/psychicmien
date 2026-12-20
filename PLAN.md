@@ -39,9 +39,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
 - [ ] **[Ben]** **The Dottie paneliyle birleştirme:** panel `wizyclub` D1'ini de okur; müşteri kartında "WizyClub üyesi",
       üyeler listesi, Etsy müşterileriyle e-postadan eşleme, ortak e-posta çıkış listesi. [Üyelik 5]
-- [ ] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında: **[Sen]** onay; **[Ben]** Whop'ta webhook
-      kaydı (`https://api.wizyclub.com/webhooks/whop`), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'a, yayın,
-      eski test ödemelerinin siparişlere yazılması. **[Sen]** Canlıda üye olarak bir ödeme ve iade.
+- [x] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında (2026-12-20): Whop webhook'u (tüm olay
+      türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
+      eski test ödemesi siparişlere yazıldı.
+- [ ] **[Sen]** Canlıda üye olarak bir ödeme ve iade; Siparişler'de görünüyor ve "İade edildi" oluyor mu.
 - [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında: panel `wizyclub` D1'indeki `orders` tablosunu
       okur (webhook artık wizyclub-api'de). [Ödeme 4B, sonraki 5.1]
 - [ ] **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
