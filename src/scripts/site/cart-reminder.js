@@ -12,8 +12,18 @@ const DELAY = 4000;
 const seen = () => { try { return sessionStorage.getItem(SEEN) === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem(SEEN, "1"); } catch {} };
 
-function fill() {
+// `?remind=1` on any page shows the card at once, every time, for a look at it (with a reading of the shop when the
+// cart is empty); nothing is saved.
+const preview = new URLSearchParams(location.search).get("remind") === "1";
+const linesOf = () => {
   const lines = cartGet().filter((l) => data[l.id]);
+  if (lines.length || !preview) return lines;
+  const id = Object.keys(data).find((k) => data[k].plan) ?? Object.keys(data)[0];
+  return id ? [{ id, qty: 1 }, { id, qty: 1 }] : [];
+};
+
+function fill() {
+  const lines = linesOf();
   if (!lines.length) return false;
   const first = lines[0], d = data[first.id];
   box.querySelector(".cr-pic").href = d.url;
@@ -36,7 +46,7 @@ const busy = () => menu?.open || !!document.querySelector("dialog[open]");
 
 function show() {
   if (!fill()) return;
-  markSeen();
+  if (!preview) markSeen();
   box.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("is-in")));
 }
@@ -47,7 +57,9 @@ function hide() {
   setTimeout(() => { box.hidden = true; }, 300);
 }
 
-if (box && !seen()) {
+if (box && preview) {
+  cartReady.then(() => setTimeout(show, 600));
+} else if (box && !seen()) {
   cartReady.then(() => {
     if (!cartGet().length) return; // only for a cart filled before this page: a new one opens the cart itself
     let tries = 0;
@@ -59,6 +71,9 @@ if (box && !seen()) {
     setTimeout(attempt, DELAY);
   });
 
+}
+
+if (box) {
   box.querySelector(".cr-x").addEventListener("click", hide);
   box.querySelector(".cr-go").addEventListener("click", () => { hide(); openCart(); });
   document.addEventListener("wizy:cart", () => { if (!box.hidden && !fill()) hide(); });
