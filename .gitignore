@@ -52,3 +52,7 @@ next-env.d.ts
 
 # src/assets/medallions: the PNG originals stay on this machine; the WebP masters are committed
 src/assets/medallions/*.png
+
+# screenshots pasted into the chat land in the repo root
+/image*.png
+/Screenshot*.png
