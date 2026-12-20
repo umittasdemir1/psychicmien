@@ -52,8 +52,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       (24 hazır çizim ya da fotoğraf), bülten (her değişiklik izin kaydı), iletişim dili, "kod her seferinde", site dili
       ve para birimi, favoriler/takip listesi (girişte tarayıcıdakiler eklenir), hesap silme (şifre ya da e-posta kodu;
       izin kayıtları kişisiz kalır). Yerelde uçtan uca denendi. (2026-12-20)
-- [ ] **[Ben]** Adım 3: Google. Adım 4: sitedeki ekranlar (Solimbic'le birebir), Turnstile anahtarı, `api.wizyclub.com`'a
-      yayın ve GitHub Actions.
+- [x] **[Ben]** Adım 3, Google ile giriş (`api/src/google.ts`, PKCE): hesap varsa doğrudan giriş, yoksa doğum tarihi
+      sorulup hesap açılır ve Google bağlanır; bağlama/kaldırma. **[Sen]** Google Cloud projesi `wizyclub`, istemci
+      "WizyClub web"; anahtarlar `.env.local`'da (Google'a karşı doğrulandı). (2026-12-20)
+- [ ] **[Ben]** Adım 4: sitedeki ekranlar (Solimbic'le birebir), Turnstile anahtarı, `api.wizyclub.com`'a yayın ve
+      GitHub Actions; sonra **[Sen]** gizli deneme.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.
