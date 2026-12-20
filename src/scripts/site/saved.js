@@ -75,6 +75,7 @@ const list = dialog.querySelector(".saved-list"), title = dialog.querySelector("
 const icons = dialog.querySelector("#saved-icons").content;
 const icon = (name) => icons.querySelector(`[data-icon="${name}"]`).cloneNode(true);
 let kind = "fav";
+let memberDone = false; // set once the account has answered (or could not), below
 
 const countOf = (k) => (k === "orders" ? ordersGet().length : k === "coupons" ? member.coupons.filter((c) => !spent(c)).length : listGet(k).length);
 const picsOf = (k) => (k === "orders" ? ordersGet().map((o) => o.lines.find((l) => data[l.id])?.id) : k === "coupons" ? [] : listGet(k).map((it) => it.id))
@@ -93,9 +94,16 @@ export function drawSaved() {
       row.setAttribute("aria-label", `${row.querySelector(":scope > span").textContent}: ${n}`);
     });
   }
-  // Orders and coupons are a member's: their rows open softly once the account's things are here, and close at sign-out.
-  const shown = member.on && !!member.tag;
-  document.querySelectorAll(".member-only").forEach((w) => { w.classList.toggle("is-on", shown); w.inert = !shown; });
+  // Orders and coupons are a member's. A signed-in visitor (the API's marker cookie) has the rows from the first paint,
+  // with a skeleton in place of the count until the account's things are here; they close at sign-out, or if the
+  // account could not be read.
+  const waiting = member.on && !member.tag && !memberDone;
+  const shown = member.on && (!!member.tag || waiting);
+  document.querySelectorAll(".member-only").forEach((w) => {
+    w.classList.toggle("is-on", shown);
+    w.classList.toggle("is-loading", waiting);
+    w.inert = !shown;
+  });
   if (dialog.open) {
     if (!shown && (kind === "orders" || kind === "coupons")) dialog.close();
     else drawDialog();
@@ -192,5 +200,7 @@ dialog.addEventListener("click", (e) => {
 });
 document.addEventListener("wizy:currency", () => { if (dialog.open) drawDialog(); });
 document.addEventListener("wizy:member", drawSaved);
+// The account answered (or could not): the rows' skeleton gives way to the count, or the rows close.
+memberReady.then(() => { memberDone = true; drawSaved(); });
 addEventListener("storage", (e) => { if (!member.on && Object.values(STORE).includes(e.key)) drawSaved(); });
 drawSaved();

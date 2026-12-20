@@ -1058,6 +1058,29 @@
   min-block-size: 0;
 }
 
+/* Until the account's things arrive: the row is there, its pill a shimmering skeleton (saved.js sets .is-loading). */
+.member-only.is-loading .hashtag.sv-pill {
+  inline-size: 44px;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--hover) 0%, var(--bg-soft) 40%, var(--hover) 80%) 0 0 / 200% 100%;
+  box-shadow: none;
+  animation: sv-shine 1.4s linear infinite;
+}
+
+.member-only.is-loading .hashtag.sv-pill > * {
+  visibility: hidden;
+}
+
+@keyframes sv-shine {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-only.is-loading .hashtag.sv-pill {
+    animation: none;
+  }
+}
+
 .member-only:not(.is-on) > div {
   overflow: hidden;
 }
