@@ -35,7 +35,7 @@ thedottiefamily.com   → panel Worker
 
 - [x] 1.1 **[Sen]** Cloudflare panelinden Workers Paid planına geç (2026-12-20) (ödeme senin hesabından yapılmalı).
       **[Ben]** Planın değiştiğini doğrularım.
-- [ ] 1.2 **[Ben]** Panel reposunda D1 bütçe korumasının (D34) sınırlarını ücretli plana göre güncellerim. Koruma
+- [x] 1.2 **[Ben]** Panel reposunda D1 bütçe korumasının (D34) sınırlarını ücretli plana göre güncellerim. Koruma
       kalır ama artık günlük 5M/100k sınırına göre değil, aylık havuza göre çalışır.
 - [ ] 1.3 **[Ben]** `wizyclub` D1 veritabanını oluştururum (bölge weur, panel ile aynı).
 - [ ] 1.4 **[Ben]** Bu repoda `api/` klasörü açarım: kendi `wrangler.jsonc` dosyası, `workers_dev: false`, önizleme
