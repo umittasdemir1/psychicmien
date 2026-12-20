@@ -28,15 +28,28 @@ function fill() {
   const first = lines[0], d = data[first.id];
   box.querySelector(".cr-pic").href = d.url;
   box.querySelector(".cr-pic img").src = d.img;
-  box.querySelector(".price-now").textContent = money(d.usd * first.qty);
-  const was = box.querySelector(".price-was");
-  was.textContent = d.was != null ? money(d.was * first.qty) : "";
-  was.hidden = d.was == null;
-  const more = lines.length - 1;
-  const moreEl = box.querySelector(".cr-more");
-  moreEl.textContent = more > 0 ? box.dataset.more.replace("{n}", String(more)) : "";
-  moreEl.hidden = more <= 0;
+  const price = box.querySelector(".price-now");
+  if (price) price.textContent = money(d.usd * first.qty);
+  drawEnds();
   return true;
+}
+
+// The sale's real end (SALE.until in src/config/site.ts), as "10 days 4 hours", then "3 hours 12 minutes", by the
+// minute while the card is on screen. Gone once the moment has passed.
+const lang = document.documentElement.lang;
+const unit = (n, u) => new Intl.NumberFormat(lang, { style: "unit", unit: u, unitDisplay: "long" }).format(n);
+let ticking = null;
+function drawEnds() {
+  const ends = box.querySelector(".cr-ends");
+  if (!ends) return;
+  const left = Date.parse(box.dataset.until) - Date.now();
+  if (!(left > 0)) { ends.hidden = true; return; }
+  const m = Math.floor(left / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), min = m % 60;
+  const time = d > 0 ? `${unit(d, "day")} ${unit(h, "hour")}` : h > 0 ? `${unit(h, "hour")} ${unit(min, "minute")}` : unit(Math.max(1, min), "minute");
+  ends.textContent = box.dataset.ends.replace("{time}", time);
+  ends.hidden = false;
+  clearTimeout(ticking);
+  ticking = setTimeout(() => { if (!box.hidden) drawEnds(); }, 60000);
 }
 
 const busy = () => menu?.open || !!document.querySelector("dialog[open]");

@@ -12,11 +12,12 @@
   gap: 16px;
   inline-size: min(480px, calc(100vw - 40px));
   overflow: hidden; /* the picture fills the card's start side, top to bottom, inside its round corners */
-  padding-block: 16px;
+  padding-block: 12px;
   padding-inline: 0 44px;
   border-radius: 18px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px rgb(var(--shadow-rgb) / 6%), var(--shadow-float);
+  /* no border: only a soft, wide shadow (a tight one would read as a line round the card) */
+  box-shadow: 0 6px 16px -4px rgb(var(--shadow-rgb) / 10%), 0 22px 48px -12px rgb(var(--shadow-rgb) / 22%);
   color: var(--text);
   opacity: 0;
   transform: translateY(16px);
@@ -35,7 +36,7 @@
 .cr-pic {
   position: relative;
   display: block;
-  margin-block: -16px; /* through the card's top and bottom padding: no white under or over it */
+  margin-block: -12px; /* through the card's top and bottom padding: no white under or over it */
   overflow: hidden;
   background: var(--bg-soft);
 }
@@ -50,7 +51,7 @@
 
 .cr-main {
   display: grid;
-  gap: 4px;
+  gap: 3px;
   align-content: start;
   min-inline-size: 0;
 }
@@ -77,25 +78,40 @@
   font-weight: 600;
 }
 
-.cr-price .price-was {
-  color: var(--text-soft);
-}
-
-.cr-more {
-  color: var(--text-soft);
-  font-size: 13px;
-}
-
-.cr-more[hidden],
-.cr-price .price-was[hidden] {
+.cr-ends[hidden] {
   display: none;
+}
+
+/* During a sale: the percent in a red pill, white words; under it the time left to the sale's real end. */
+.cr-sale {
+  margin: 2px 0 0;
+  line-height: 1;
+}
+
+.cr-off {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cr-ends {
+  margin: 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 .cr-go {
   justify-self: stretch;
-  min-block-size: 2.25rem;
-  margin-block-start: 6px;
-  padding: 0.45rem 1.1rem;
+  min-block-size: 2rem;
+  margin-block-start: 4px;
+  padding: 0.35rem 1.1rem;
   font-size: 14px;
 }
 
@@ -127,8 +143,8 @@
   }
 
   .cr-main {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "title go" "price go";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title title go" "price ends go";
     align-items: center;
     column-gap: 10px;
     row-gap: 0;
@@ -142,8 +158,23 @@
     white-space: nowrap;
   }
 
+  .cr-sale,
   .cr-price {
     grid-area: price;
+  }
+
+  .cr-off {
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+
+  .cr-ends {
+    grid-area: ends;
+    font-size: 12px;
+  }
+
+  .cr-ends,
+  .cr-price {
     overflow-x: clip;
     font-size: 13px;
     text-overflow: ellipsis;

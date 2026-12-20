@@ -6,17 +6,28 @@
 import X from "@lucide/astro/icons/x";
 import type { Locale } from "../../i18n/locales";
 import { useT } from "../../i18n/ui";
+import { SALE } from "../../config/site";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useT(lang);
+// During a sale: the percent in a red pill and the time left to its real last moment (SALE.until, Türkiye time);
+// without one, the reading's price.
+// The pill says "%20 Off" in every language (user's choice, 2026-12-21).
+const off = SALE.percent > 0 ? `%${SALE.percent} Off` : "";
+const until = SALE.percent > 0 && SALE.until ? `${SALE.until}T23:59:59+03:00` : "";
 ---
 
-<aside class="cart-remind" aria-label={t("cart.title")} data-more={t("cart.remindMore")} hidden>
+<aside class="cart-remind" aria-label={t("cart.title")} data-until={until} data-ends={t("cart.remindEnds")} hidden>
   <a class="cr-pic" tabindex="-1" aria-hidden="true"><img alt="" width="88" height="88" decoding="async" /></a>
   <div class="cr-main">
     <p class="cr-title">{t("cart.remind")}</p>
-    <p class="cr-price"><span class="price-now"></span> <s class="price-was"></s> <span class="cr-more"></span></p>
+    {off ? (
+      <p class="cr-sale"><span class="cr-off" dir="ltr" translate="no">{off}</span></p>
+    ) : (
+      <p class="cr-price"><span class="price-now"></span></p>
+    )}
+    {until && <p class="cr-ends"></p>}
     <button class="btn btn-primary cr-go" type="button">{t("cart.remindGo")}</button>
   </div>
   <button class="icon-btn cr-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={1.75} aria-hidden="true" /></button>
