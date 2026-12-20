@@ -25,7 +25,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       **[Ben]** Whop'ta tutar, satırlar, adetler ve müşterinin yanıtları okunaklı mı. [Ödeme-sonraki 0b.1]
 - [ ] **[Ben]** Tek ürüne bağlı indirim kodu karışık sepette nasıl uygulanıyor. [0b.2]
 - [ ] **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
-- [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon. [Ödeme 4A]
+- [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon, `orders@wizyclub.com`'dan. [Ödeme 4A]
 - [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 
 ## 3. Üyelik (canlıda) ve panel — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
@@ -73,6 +73,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 - [ ] **[Sen]** Pinterest (önce) ve diğer sosyal hesaplar. **[Ben]** `SITE.profiles` (schema.org sameAs).
 - [ ] **[Ben]** WizyClub marka kontrolü (USPTO, EUIPO) ve yaygın yanlış yazımlar.
+- [ ] **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
+- [ ] **[Sen + Ben]** Hesapların iletişim e-postası wizyclub adresine (Whop, Cloudflare, …), tek tek ve her birinden sonra giriş denemesi.
 - [ ] **[Ben]** ~23 Aralık: Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okunur.
 - [ ] **[Ben]** Core Web Vitals kontrolü. [SEO-GEO P2]
 - [ ] **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
