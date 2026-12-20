@@ -45,6 +45,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       logo, metin sürümü, altbilgi, Reply-To hello@, kod konuda; kayıt, giriş, şifre ve hesap silme için. (2026-12-20)
 - [x] **[Sen]** Şablon onaylandı (2026-12-20). Hotmail'de yine spama düştü (yeni alan adı, itibar zamanla oluşur);
       açılıştan önce bir kez daha bakılır, gerekirse Gmail ile karşılaştırılır.
+- [x] **[Ben]** Adım 1, kodla kayıt ve giriş (`api/src/account.ts`, `auth.ts`): e-posta → kod → giriş ya da doğum tarihiyle
+      kayıt (18+); isteğe bağlı şifre (tanınan tarayıcıda kodsuz, yeni tarayıcıda kod, 5 yanlışta 1 saat kilit);
+      şifre ekleme/sıfırlama; çıkış; bülten izni kaydı. Yerelde uçtan uca denendi. Henüz yayında değil. (2026-12-20)
+- [ ] **[Ben]** Adım 2: profil, iletişim tercihleri, hesap silme. Adım 3: Google. Adım 4: sitedeki ekranlar (Solimbic'le
+      birebir), Turnstile anahtarı, `api.wizyclub.com`'a yayın ve GitHub Actions.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.

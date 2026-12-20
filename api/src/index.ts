@@ -1,29 +1,66 @@
 /**
  * WizyClub members API on api.wizyclub.com (docs/UYELIK-PLAN.md). Ported from Solimbic's accounts
- * (repo umittasdemir1/solimbic, handoff/psychicmien/README.md). Only https://wizyclub.com may call it with cookies.
+ * (repo umittasdemir1/solimbic, handoff/psychicmien/README.md).
+ *
+ * Only the site may call it with cookies: CORS answers only https://wizyclub.com (and the local dev site under
+ * `wrangler dev`), and every request that changes something must come from that origin (no cross-site forms).
  */
-const json = (body: unknown, status = 200, headers: HeadersInit = {}) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", ...headers } });
+import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
+import { fail, isLocal, json, type Ctx } from "./http.ts";
 
-function cors(env: Env, req: Request): Record<string, string> {
-  const origin = req.headers.get("origin");
-  if (origin !== env.SITE_ORIGIN) return {};
+type Handler = (c: Ctx) => Promise<Response>;
+const ROUTES: Record<string, Handler> = {
+  "GET /me": me,
+  "POST /human": human,
+  "POST /auth/start": start,
+  "POST /auth/verify": verify,
+  "POST /auth/finish": finish,
+  "POST /auth/resend": resend,
+  "POST /auth/login": login,
+  "POST /auth/reset/code": resetCode,
+  "POST /auth/reset/finish": resetFinish,
+  "POST /auth/logout": logout,
+};
+
+const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];
+const allowedOrigin = (c: Ctx, origin: string | null) => !!origin && (origin === c.env.SITE_ORIGIN || (isLocal(c) && DEV_ORIGINS.includes(origin)));
+
+function cors(c: Ctx): Record<string, string> {
+  const origin = c.req.headers.get("origin");
+  if (!allowedOrigin(c, origin)) return {};
   return {
-    "access-control-allow-origin": origin,
+    "access-control-allow-origin": origin!,
     "access-control-allow-credentials": "true",
     "access-control-allow-headers": "content-type",
-    "access-control-allow-methods": "GET, POST, DELETE",
+    "access-control-allow-methods": "GET, POST",
     "access-control-max-age": "600",
     vary: "origin",
   };
 }
 
+async function route(c: Ctx): Promise<Response> {
+  if (c.url.pathname === "/health") return json({ ok: true });
+  const fn = ROUTES[`${c.req.method} ${c.url.pathname.replace(/\/+$/, "")}`];
+  if (!fn) return fail("NOT_FOUND", "Unknown endpoint.", 404);
+  // a change from anywhere but the site is refused (cross-site requests, forms posted from other pages)
+  if (c.req.method !== "GET" && !allowedOrigin(c, c.req.headers.get("origin"))) return fail("BAD_ORIGIN", "Not allowed.", 403);
+  if (c.req.method === "POST" && !(c.req.headers.get("content-type") ?? "").startsWith("application/json")) return fail("BAD_REQUEST", "Send JSON.", 415);
+  return fn(c);
+}
+
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
-    const url = new URL(req.url);
-    const c = cors(env, req);
-    if (req.method === "OPTIONS") return new Response(null, { status: c["access-control-allow-origin"] ? 204 : 403, headers: c });
-    if (url.pathname === "/health") return json({ ok: true }, 200, c);
-    return json({ error: { code: "NOT_FOUND", message: "Unknown endpoint" } }, 404, c);
+  async fetch(req, env, ctx): Promise<Response> {
+    const c: Ctx = { req, env, url: new URL(req.url), ctx };
+    const h = cors(c);
+    if (req.method === "OPTIONS") return new Response(null, { status: h["access-control-allow-origin"] ? 204 : 403, headers: h });
+    let res: Response;
+    try {
+      res = await route(c);
+    } catch (e) {
+      console.error("api", c.req.method, c.url.pathname, e instanceof Error ? e.stack : String(e));
+      res = fail("INTERNAL", "Something went wrong on our side.", 500);
+    }
+    for (const [k, v] of Object.entries(h)) res.headers.set(k, v);
+    return res;
   },
 } satisfies ExportedHandler<Env>;
