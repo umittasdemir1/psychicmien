@@ -11,9 +11,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
-  // database_id / KV id are filled in once the token can create them (PLAN.md §3).
-  "d1_databases": [{ "binding": "DB", "database_name": "wizyclub", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
-  "kv_namespaces": [{ "binding": "KV", "id": "00000000000000000000000000000000" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "wizyclub", "database_id": "b2800947-4a1a-48ea-bd9f-25447a9e57ee", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "d20343b4e1af4e58a4314cdc440be483" }],
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "SITE_ORIGIN": "https://wizyclub.com",

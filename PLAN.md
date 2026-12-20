@@ -36,8 +36,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Ben]** Paneldeki D1 bütçe korumasını yeni plana göre ayarla (panel D65, canlıda 2026-12-20).
 - [x] **[Ben]** `api/` iskeleti: ayrı Worker `wizyclub-api`, veritabanı şeması, e-posta Cloudflare'den
       (`noreply@mail.wizyclub.com`, Resend yok). (2026-12-20)
-- [ ] **[Sen]** Cloudflare anahtarına üç yetki ekle: D1 Edit, Email Sending Edit, Workers KV Storage Edit.
-      **[Ben]** Sonra veritabanını, KV'yi ve `mail.wizyclub.com` gönderimini kurarım.
+- [x] **[Sen]** Cloudflare anahtarına (wizyclub-deploy) üç yetki: D1, Email Sending, Workers KV Storage. (2026-12-20)
+- [x] **[Ben]** D1 `wizyclub` (weur) ve KV oluşturuldu, tablolar kuruldu. (2026-12-20)
+- [ ] **[Sen]** E-posta gönderim alan adını panelden tanıt (API'si yok): Compute → Email Service → Email Sending →
+      Onboard Domain → `mail.wizyclub.com` (olmazsa `wizyclub.com`). **[Ben]** Sonra deneme e-postası.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.

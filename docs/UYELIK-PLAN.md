@@ -62,7 +62,7 @@ thedottiefamily.com   → panel Worker
       **[Ben]** Planın değiştiğini doğrularım.
 - [x] 1.2 **[Ben]** Panel reposunda D1 bütçe korumasının (D34) sınırlarını ücretli plana göre güncellerim. Koruma
       kalır ama artık günlük 5M/100k sınırına göre değil, aylık havuza göre çalışır.
-- [ ] 1.3 **[Ben]** `wizyclub` D1 veritabanını oluştururum (bölge weur, panel ile aynı).
+- [x] 1.3 **[Ben]** (2026-12-20, KV de) `wizyclub` D1 veritabanını oluştururum (bölge weur, panel ile aynı).
 - [x] 1.4 **[Ben]** (2026-12-20, iskelet: wrangler.jsonc, 0001_init.sql, /health) Bu repoda `api/` klasörü açarım: kendi `wrangler.jsonc` dosyası, `workers_dev: false`, önizleme
       adresleri kapalı, custom domain `api.wizyclub.com`. Statik sitenin `wrangler.jsonc` dosyasına dokunulmaz.
 - [x] 1.5 **[Ben]** AGENTS.md'yi güncellerim: "Worker kodu yok, D1 yok" kuralı statik site için aynen kalır;
