@@ -11,8 +11,6 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
-- [ ] **[Sen]** Cloudflare **Workers Paid** (ayda 5 $) onayı. Üyeliğin ön koşulu: ücretsiz plandaki günlük D1 sınırları
-      tüm hesapta ortak ve panel bunları iki kez aştı (D29, D34). [Üyelik 0.1]
 - [ ] **[Sen]** Üyelik: giriş yöntemi (e-posta kodu + Google; Apple sonra), gönderici adresi
       (öneri `noreply@mail.wizyclub.com`), kayıtta istenecekler (öneri: sadece e-posta zorunlu). [Üyelik 0.2–0.4]
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
@@ -33,8 +31,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 3. Altyapı ve üyelik (5 $ planından sonra) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
 
-- [ ] **[Sen]** Cloudflare panelinden Workers Paid'e geç. **[Ben]** Doğrularım; paneldeki D1 bütçe korumasını yeni plana
-      göre ayarlarım.
+- [x] **[Sen]** Cloudflare panelinden Workers Paid'e geç (2026-12-20).
+- [ ] **[Ben]** Paneldeki D1 bütçe korumasını yeni plana göre ayarla: kod hazır (panel D65, testler geçti),
+      **panelin yayına alınması bekliyor**.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.
@@ -85,6 +84,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## Bitenler (son)
 
+- 2026-12-20: Cloudflare Workers Paid'e geçildi (ayda 5 $).
 - 2026-12-20: Whop kategori onayı gerekmedi: ödemeler sorunsuz alınıyor.
 - 2026-12-20: Ana sayfa yorum bandı içeriği kadar; sayfa içi bağlantılar adres çubuğuna `#…` yazmıyor.
 - 2026-12-19: Whop ile ödeme canlıda, sepet, ödeme sayfası güven ve cila işleri, Teslimat politikası.

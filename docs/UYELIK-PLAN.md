@@ -22,7 +22,7 @@ thedottiefamily.com   → panel Worker
 
 ## Aşama 0: Kararlar
 
-- [ ] 0.1 **[Sen]** Cloudflare hesabını Workers Paid planına geçirmeyi onayla (ayda 5 $). Sebebi: ücretsiz plandaki
+- [x] 0.1 **[Sen]** Cloudflare hesabını Workers Paid planına geçirmeyi onayla (ayda 5 $). Sebebi: ücretsiz plandaki
       günlük D1 sınırları tüm hesapta ortak ve iki kere aşıldı (panel D29, D34). Herkese açık bir kayıt formu varken
       bot saldırısı paneli de durdurabilir.
 - [ ] 0.2 **[Sen]** Giriş yöntemlerini onayla: e-posta kodu + Google (Apple sonra).
@@ -33,7 +33,7 @@ thedottiefamily.com   → panel Worker
 
 ## Aşama 1: Altyapı
 
-- [ ] 1.1 **[Sen]** Cloudflare panelinden Workers Paid planına geç (ödeme senin hesabından yapılmalı).
+- [x] 1.1 **[Sen]** Cloudflare panelinden Workers Paid planına geç (2026-12-20) (ödeme senin hesabından yapılmalı).
       **[Ben]** Planın değiştiğini doğrularım.
 - [ ] 1.2 **[Ben]** Panel reposunda D1 bütçe korumasının (D34) sınırlarını ücretli plana göre güncellerim. Koruma
       kalır ama artık günlük 5M/100k sınırına göre değil, aylık havuza göre çalışır.
