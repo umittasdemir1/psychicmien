@@ -71,7 +71,7 @@ thedottiefamily.com   → panel Worker
       `https://api.wizyclub.com/auth/google/callback`). İstemci kimliği ve gizli anahtarı `.env.local` dosyasına koy;
       sohbete yapıştırma. **[Ben]** Adım adım ekran tarifini veririm.
 - [ ] 1.7 **[Ben]** Turnstile site anahtarı oluştururum (ücretsiz bot koruması, `wizyclub.com` için).
-- [ ] 1.8 **[Ben]** `mail.wizyclub.com` Cloudflare Email Sending'e eklenir (Resend yok; alt alan adı desteklenmezse
+- [x] 1.8 **[Ben]** (2026-12-20, alt alan adı destekleniyor; panelden eklendi, API yok) `mail.wizyclub.com` Cloudflare Email Sending'e eklenir (Resend yok; alt alan adı desteklenmezse
       `wizyclub.com`). Eski metin: alt alan adını Resend'e eklerim; SPF, DKIM ve DMARC kayıtlarını Cloudflare
       DNS'e yazarım. Resend anahtarı panelinkinden ayrı olur.
 - [ ] 1.9 **[Ben]** Worker gizli değerlerini girerim: `SESSION_PEPPER`, `TURNSTILE_SECRET`, `RESEND_API_KEY`,

@@ -38,8 +38,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       (`noreply@mail.wizyclub.com`, Resend yok). (2026-12-20)
 - [x] **[Sen]** Cloudflare anahtarına (wizyclub-deploy) üç yetki: D1, Email Sending, Workers KV Storage. (2026-12-20)
 - [x] **[Ben]** D1 `wizyclub` (weur) ve KV oluşturuldu, tablolar kuruldu. (2026-12-20)
-- [ ] **[Sen]** E-posta gönderim alan adını panelden tanıt (API'si yok): Compute → Email Service → Email Sending →
-      Onboard Domain → `mail.wizyclub.com` (olmazsa `wizyclub.com`). **[Ben]** Sonra deneme e-postası.
+- [x] **[Sen]** `mail.wizyclub.com` Cloudflare Email Sending'e tanıtıldı (DKIM, SPF, DMARC p=reject; 2026-12-20).
+      **[Ben]** Deneme e-postası Cloudflare'e göre teslim edildi; gelen kutusu / gereksiz klasörü kontrolü bekliyor.
 - [ ] **[Ben]** `api.wizyclub.com`: ayrı Worker + ayrı D1 `wizyclub` (statik site aynen ücretsiz kalır), Turnstile,
       `mail.wizyclub.com` (Resend), GitHub Actions. **[Sen]** Google OAuth istemcisi (anahtarlar `.env.local`'a).
 - [ ] **[Ben]** Veritabanı, giriş API'si (e-posta kodu, Google), hesap, veri indirme / hesap silme, testler.
