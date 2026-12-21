@@ -1,16 +1,6 @@
 {
   "promos": [
     {
-      "hash": "be2c92c61721d2caf6309fd3d1979ed2b41de8bd6c2557775ba055af2dc6be28",
-      "type": "percent",
-      "amount": 60,
-      "currency": "usd",
-      "product": null,
-      "expires": "2026-12-21T20:12:40.000Z",
-      "newOnly": false,
-      "full": true
-    },
-    {
       "hash": "f12c96e3a78e4f7653a3396b414dcc57648283cfd4903bfb8ed0ce531f366e82",
       "type": "percent",
       "amount": 65,
