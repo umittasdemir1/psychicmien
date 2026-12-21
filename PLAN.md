@@ -89,8 +89,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
 - [ ] Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
-- [ ] Kuponlar: oluşturma yolu, 6 saat beklemeden tanınma, `?code=…` bağlantısıyla otomatik uygulama,
-      %20 indirimle birlikte kuralı, 5 dilde kontrol. [3]
+- [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
+      indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
 - [ ] Abonelik (haftalık okuma): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
 - [ ] Sonra: makbuz tamamen WizyClub'ın, kartlardaki Etsy bağlantısını kaldırmak (satışlar oturunca),
