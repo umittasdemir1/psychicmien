@@ -4,7 +4,7 @@
 // The readings' names, pictures and prices come from /data/saved-{lang}.json (src/lib/saved-data.ts), named by the
 // page's <link id="saved-data"> and fetched once; the browser keeps it, so other pages read it from its cache.
 import { el, menu } from "./dom.js";
-import { priceNodes } from "./currency.js";
+import { moneyParts, priceNodes } from "./currency.js";
 import { member, memberReady, send } from "./member.js";
 
 export let data = {};
@@ -61,9 +61,6 @@ const toggleSaved = (k, id) => setSaved(k, id, !listGet(k).some((it) => it.id ==
 // ---------- orders and coupons (members only) ----------
 const lang = document.documentElement.lang;
 const day = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" });
-const inCurrency = (amount, currency) => {
-  try { return new Intl.NumberFormat(lang, { style: "currency", currency: currency.toUpperCase() }).format(amount); } catch { return `${amount} ${currency.toUpperCase()}`; }
-};
 const spent = (c) => !!c.used || (c.expires && c.expires * 1000 < Date.now());
 const ordersGet = () => member.orders;
 /** Active coupons first, used and expired ones under them. */
@@ -125,20 +122,32 @@ function savedRow(it) {
     remove);
 }
 
-/** A coupon: its code, what it takes off (and on which reading), until when; a button copies the code. */
+const pctParts = new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: 0 });
+
+/** What a coupon takes off, large: the number, its sign (% or the currency) smaller ("%70", "$5", "₺215"). */
+function couponOff(c) {
+  const parts = c.type === "percent" ? pctParts.formatToParts(c.amount / 100) : moneyParts(c.amount);
+  return el("span", { class: "coupon-off", dir: "ltr" },
+    ...parts.filter((p) => p.type !== "literal" || p.value.trim()).map((p) => el("span", { class: p.type === "percentSign" || p.type === "currency" ? "coupon-sign" : "coupon-num" }, p.value)));
+}
+
+/**
+ * A coupon: what it takes off in large figures, its code, on which reading and until when, and at the bottom whether it
+ * comes on top of sale prices or off the full price; a button copies the code.
+ */
 function couponRow(c) {
-  const off = c.type === "percent" ? list.dataset.cpPercent.replace("{n}", String(c.amount)) : list.dataset.cpFlat.replace("{amount}", inCurrency(c.amount, c.currency || "usd"));
-  const parts = [off];
+  const parts = [];
   if (c.listing && data[c.listing]) parts.push(list.dataset.cpOnly.replace("{reading}", data[c.listing].t));
   if (c.used) parts.push(list.dataset.cpUsed);
   else if (c.expires && c.expires * 1000 < Date.now()) parts.push(list.dataset.cpExpired);
   else if (c.expires) parts.push(list.dataset.cpUntil.replace("{date}", day.format(new Date(c.expires * 1000))));
   const row = el("li", { class: `saved-row coupon-row${spent(c) ? " is-spent no-x" : ""}` },
     el("div", { class: "saved-open" },
-      el("span", { class: "nr-pic coupon-pic" }, icon("coupon")),
+      couponOff(c),
       el("span", { class: "nr-main" },
         el("span", { class: "nr-title coupon-code", translate: "no" }, c.code),
-        el("span", { class: "nr-sub", dir: "auto" }, parts.join(" · ")))));
+        parts.length ? el("span", { class: "nr-sub", dir: "auto" }, parts.join(" · ")) : "",
+        el("span", { class: "nr-sub coupon-kind" }, c.stack === false ? list.dataset.cpFull : list.dataset.cpTop))));
   if (!spent(c)) {
     const copy = el("button", { type: "button", class: "f-clear coupon-copy", "aria-label": list.dataset.cpCopy, title: list.dataset.cpCopy }, icon("copy"), icon("copied"));
     copy.addEventListener("click", () => {

@@ -9,6 +9,15 @@ const rows = [...menu.querySelectorAll("[data-currency]")];
 let cur = "USD", fmt = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" });
 
 export const money = (usd) => (usd == null ? "—" : fmt.format(usd * rates[cur]));
+/**
+ * An amount as a coupon's big figure, split into its parts (the number, and the sign to show smaller): in the chosen
+ * currency, whole when it is not in dollars ("₺215", "$5", "$4.50").
+ */
+export const moneyParts = (usd) => {
+  const v = usd * rates[cur];
+  const whole = cur !== "USD" || Number.isInteger(Math.round(v * 100) / 100);
+  return new Intl.NumberFormat(locale, { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", minimumFractionDigits: 0, maximumFractionDigits: whole ? 0 : 2 }).formatToParts(whole ? Math.round(v) : v);
+};
 /** The chosen currency's code ("USD", "TRY", …). */
 export const currencyCode = () => cur;
 

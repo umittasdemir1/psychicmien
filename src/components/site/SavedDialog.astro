@@ -2,7 +2,6 @@
 // Favorites and coupons in a side panel (orders have their own page), as the cart (.side-drawer): filled by src/scripts/site/saved.js.
 import Check from "@lucide/astro/icons/check";
 import Copy from "@lucide/astro/icons/copy";
-import TicketCheck from "@lucide/astro/icons/ticket-check";
 import X from "@lucide/astro/icons/x";
 import type { Locale } from "../../i18n/locales";
 import { useT } from "../../i18n/ui";
@@ -18,12 +17,11 @@ const t = useT(lang);
     <button class="icon-btn drawer-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
   </div>
   <ul class="saved-list" data-fav-empty={t("saved.favEmpty")} data-remove={t("saved.remove")}
-    data-coupons-empty={t("coupons.empty")} data-cp-percent={t("coupons.percent")} data-cp-flat={t("coupons.flat")} data-cp-only={t("coupons.only")}
-    data-cp-until={t("coupons.until")} data-cp-used={t("coupons.used")} data-cp-expired={t("coupons.expired")} data-coupon-copy={t("coupons.copy")} data-cp-copied={t("coupons.copied")}></ul>
+    data-coupons-empty={t("coupons.empty")} data-cp-only={t("coupons.only")}
+    data-cp-until={t("coupons.until")} data-cp-used={t("coupons.used")} data-cp-expired={t("coupons.expired")} data-coupon-copy={t("coupons.copy")} data-cp-copied={t("coupons.copied")} data-cp-top={t("coupons.top")} data-cp-full={t("coupons.full")}></ul>
   <!-- Icons the script copies into the rows. -->
   <template id="saved-icons">
     <X size={16} stroke-width={2} aria-hidden="true" data-icon="x" />
-    <TicketCheck size={18} stroke-width={1.75} aria-hidden="true" data-icon="coupon" />
     <Copy size={15} stroke-width={2} aria-hidden="true" data-icon="copy" class="coupon-icon" />
     <Check size={15} stroke-width={2.2} aria-hidden="true" data-icon="copied" class="coupon-icon coupon-done" />
   </template>

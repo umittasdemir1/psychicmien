@@ -267,6 +267,11 @@ main > section.checkout {
   font-size: 0.8rem;
 }
 
+.checkout-promo-kind {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 .checkout-promo-code button {
   display: grid;
   place-items: center;

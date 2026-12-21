@@ -35,6 +35,7 @@ const fieldNames = JSON.parse(document.getElementById("checkout-answers").datase
 const promoForm = document.getElementById("checkout-promo-form");
 const promoMsg = document.getElementById("checkout-promo-msg");
 const promoChip = document.getElementById("checkout-promo-chip");
+const promoKind = document.getElementById("checkout-promo-kind");
 const discountRow = document.getElementById("checkout-discount");
 const totalEl = document.getElementById("checkout-total");
 
@@ -324,6 +325,7 @@ async function applyCode(code, quiet = false) {
   input.removeAttribute("aria-invalid");
   promo = { code, entry };
   promoChip.querySelector("[data-code]").textContent = code.toUpperCase();
+  promoKind.textContent = entry.full ? promoKind.dataset.full : promoKind.dataset.top;
   promoForm.hidden = true;
   drawItems();
   drawTotals();

@@ -1119,9 +1119,41 @@ a.pref-saved {
   color: var(--muted);
 }
 
-.coupon-pic {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
+/* What a coupon takes off, in large figures in the brand's red gradient; the % or currency sign smaller beside it. */
+.coupon-off {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: center;
+  min-inline-size: 4.5rem;
+  padding-block: 2px;
+  background: var(--band-gradient);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-sans), var(--font-body);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.coupon-num {
+  font-size: 1.9rem;
+}
+
+.coupon-sign {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Whether it comes on top of sale prices or off the full price: the last line, quieter. */
+.coupon-kind {
+  font-size: 12px;
+}
+
+.coupon-row .saved-open {
+  gap: 14px;
+  padding-block: 12px;
 }
 
 .coupon-code {
