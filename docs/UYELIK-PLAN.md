@@ -180,7 +180,7 @@ değil, süreli KV kayıtlarında.
 
 ## Aşama 7: Sonra (ayrıca karar verilecek)
 
-- [ ] 7.1 Apple ile giriş (Apple Developer hesabı gerekir, yılda 99 $).
+- [x] 7.1 Apple ile giriş: iptal (2026-12-21, kullanıcının kararı).
 - [ ] 7.2 "Okumalarım": panelde gönderildi diye işaretlenen okumalar üyenin hesabında da görünür. Panel `WIZY_DB`'ye
       yazar; okuma metni müşterinin kişisel verisi olduğu için önce ayrı bir karar gerekir.
 - [ ] 7.3 Burca göre günlük ya da haftalık burç e-postası (sadece izin verenlere).

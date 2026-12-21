@@ -8,9 +8,9 @@ Durum: taslak 2026-12-19, gözden geçirildi 2026-12-20; hiçbir madde başlamad
 - [ ] 0.1 **[Sen]** Abonelik: fiyat (öneri aylık 10 $), içerik (haftada 1 yazılı okuma, kaç soru), deneme süresi var mı.
 - [ ] 0.2 **[Sen]** Abonelikte haftalık soru nasıl gelsin: (a) e-postayla cevap, (b) sitede üye formu (üyelik
       2026-12-20'den beri canlı, `docs/UYELIK-PLAN.md`; form ona eklenebilir).
-- [ ] 0.3 **[Sen]** PayPal için başvuru yapılsın mı (Whop'ta "Apply for PayPal").
+- [x] 0.3 İptal (2026-12-21, kullanıcının kararı): PayPal yok; Whop son 90 günde 30.000 $ satış istiyor.
 - [ ] 0.4 **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı.
-- [ ] 0.5 **[Sen]** Deneme kodları WIZYTEST/2/3 kalıcı kapatılsın mı (Whop "Expire", geri alınamaz).
+- [x] 0.5 Deneme kodları WIZYTEST/2/3 kapalı (2026-12-21: ilk ikisinin süresi dolmuştu, WIZYTEST3 arşivlendi).
 
 ## 0b. Sepet: gerçek ödemeyle kontrol (önce bu)
 
@@ -30,7 +30,7 @@ Durum: taslak 2026-12-19, gözden geçirildi 2026-12-20; hiçbir madde başlamad
 - [x] 1.3 (2026-12-20, `public/.well-known/apple-developer-merchantid-domain-association`, canlıda 200) **[Ben]** Gerekirse doğrulama dosyası `public/.well-known/` altına; `public/_headers` uygun mu, bak.
 - [ ] 1.4 **[Ben]** Cüzdan düğmeleri ödeme kutusunda görünür kalsın (gizlediğimiz parçalar onları etkilemesin), dene.
 
-## 2. PayPal
+## 2. PayPal (iptal, 2026-12-21: kullanıcının kararı)
 
 - [ ] 2.1 (2026-12-20 denendi: Whop son 90 günde ≥ 30.000 $ işlem dökümü istiyor, yok; hacim oluşunca tekrar. Taksit sağlayıcıları (Klarna, Afterpay, Tabby, ... 13 tane) da kapalı: "Financing isn't available for businesses in your category") **[Sen]** Whop → Ayarlar → Payments → "Apply for PayPal" başvurusu (ben ekran ekran eşlik ederim).
 - [ ] 2.2 **[Ben]** Onaydan sonra 26 plandaki ödeme yöntemi ayarında PayPal açık mı (kripto kapalı kalır), kontrol.

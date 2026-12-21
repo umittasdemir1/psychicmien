@@ -13,10 +13,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
-- [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
 - [ ] **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı; hangi üyelere (Kuponlarım:
       `npm run coupon -- give KOD e-posta… | --all`). [Ödeme-sonraki 0.4]
-- [ ] **[Sen]** Deneme kodları WIZYTEST/2/3 kalıcı kapatılsın mı (geri alınamaz). [Ödeme-sonraki 0.5]
 - [ ] **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
 
 ## 2. Ödeme: sepeti doğrulamak (önce bu)
@@ -65,7 +63,6 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
 - [ ] Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
-- [ ] PayPal: Whop son 90 günde ≥ 30.000 $ işlem dökümü istiyor (2026-12-20 yok); hacim oluşunca tekrar başvur. Klarna/Afterpay vb. taksit: kategorimize kapalı. [2]
 - [ ] Kuponlar: oluşturma yolu, 6 saat beklemeden tanınma, `?code=…` bağlantısıyla otomatik uygulama,
       %20 indirimle birlikte kuralı, 5 dilde kontrol. [3]
 - [ ] Abonelik (haftalık okuma): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
@@ -87,16 +84,13 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 ## 6. Marka, sosyal, ölçüm
 
 - [ ] **[Sen]** Pinterest (önce) ve diğer sosyal hesaplar. **[Ben]** `SITE.profiles` (schema.org sameAs).
-- [ ] **[Ben]** WizyClub marka kontrolü (USPTO, EUIPO) ve yaygın yanlış yazımlar.
 - [ ] **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
-- [ ] **[Sen + Ben]** Hesapların iletişim e-postası wizyclub adresine (Whop, Cloudflare, …), tek tek ve her birinden sonra giriş denemesi.
 - [ ] **[Ben]** ~23 Aralık: Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okunur.
 - [ ] **[Ben]** Core Web Vitals kontrolü. [SEO-GEO P2]
 - [ ] **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
 
 ## 7. Sonra (ayrıca karar)
 
-- [ ] Apple ile giriş (yılda 99 $ Apple Developer). [Üyelik 7.1]
 - [ ] "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar).
 - [ ] Burca göre günlük/haftalık burç e-postası (sadece izin verenlere).
 - [ ] Etsy ile giriş (Etsy'nin ticari erişim onayı gerekir).
@@ -105,6 +99,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## Bitenler (son)
 
+- 2026-12-21: İptal edildi (kullanıcının kararı): PayPal (Whop son 90 günde 30.000 $ satış istiyor), Apple ile giriş,
+  marka kontrolü, hesapların iletişim e-postasını wizyclub adresine taşıma. Deneme kodları WIZYTEST/2/3 kapalı
+  (ilk ikisinin süresi dolmuştu, WIZYTEST3 Whop'ta arşivlendi).
 - 2026-12-21: Ödemede Apple Pay alan adı doğrulandı; PayPal (30.000 $ hacim şartı) ve taksit sağlayıcıları (kategorimize kapalı)
   şimdilik yok. Okuma sayfası telefonda: yorumlar ürün bilgisinin altında. Ana sayfa yorumlarında müşterinin kısa adı
   ("Sarah M.", panelin D1'inden, salt okuma). Hesap kutuları net kenarlı cam; kod e-postası koyu modda okunur, logo ek

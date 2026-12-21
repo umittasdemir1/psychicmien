@@ -83,7 +83,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
    `etsyLink()` / `etsyShopLink()` (`src/lib/etsy.ts`).
 3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
    live-psychic page with affiliate links, email signup (privacy/terms pages done 2026-12-18; free tarot draw done).
-4. Brand: check the WizyClub trademark (USPTO, EUIPO) and common misspellings.
+4. Brand: trademark check cancelled (user's choice, 2026-12-21).
 5. SEO / GEO: `docs/SEO-GEO.md`. Done 2026-12-16: structured data (`src/lib/seo.ts`, no Etsy ratings marked up),
    sitemap without the root page, share image, reading texts translated by the sync job, per-language titles,
    IndexNow. Also done 2026-12-16: Google Search Console (Domain property, verified via Cloudflare, sitemap
