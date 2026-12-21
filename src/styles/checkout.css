@@ -268,7 +268,7 @@ main > section.checkout {
 }
 
 .checkout-promo-kind {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--text) 50%, transparent);
   font-size: 0.75rem;
 }
 

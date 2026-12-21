@@ -13,7 +13,7 @@ import {
 } from "./profile.ts";
 import { acceptTerms, getAgreement, getAgreements } from "./agreements.ts";
 import { forgetAnswers, getOrder, requestRefund } from "./orders.ts";
-import { deleteFav, favPath, getStore, mergeStore, putFav, setCart } from "./store.ts";
+import { deleteFav, favPath, getStore, hideCoupon, mergeStore, putFav, setCart } from "./store.ts";
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 
@@ -51,6 +51,7 @@ const ROUTES: Record<string, Handler> = {
   "GET /store": getStore,
   "POST /store/merge": mergeStore,
   "PUT /cart": setCart,
+  "POST /coupons/hide": hideCoupon,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];

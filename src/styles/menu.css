@@ -1146,6 +1146,7 @@ a.pref-saved {
 
 /* Whether it comes on top of sale prices or off the full price: the last line, quieter. */
 .coupon-kind {
+  color: color-mix(in srgb, var(--text) 50%, transparent);
   font-size: 12px;
 }
 

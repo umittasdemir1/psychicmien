@@ -114,9 +114,24 @@ type CouponRow = { code: string; type: string; amount: number; currency: string 
 const couponsQuery = (c: Ctx, userId: string) =>
   c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.listing_id, c.expires_at, c.stack, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
     FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
-    WHERE c.everyone = 1 OR mc.user_id IS NOT NULL ORDER BY given DESC`).bind(userId);
+    WHERE (c.everyone = 1 OR mc.user_id IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM coupon_hidden h WHERE h.user_id = ?1 AND h.code = c.code)
+    ORDER BY given DESC`).bind(userId);
 const couponsFrom = (rows: CouponRow[]): Coupon[] =>
   rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, listing: r.listing_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
+
+/**
+ * POST /coupons/hide { code }: a used or expired coupon out of "My coupons" for good (a live one stays: it can still
+ * be used). Answers with the coupons.
+ */
+export const hideCoupon = signedIn(async (c, u, b) => {
+  const code = typeof b.code === "string" ? b.code.trim().toUpperCase().slice(0, 40) : "";
+  if (!code) return fail("BAD_REQUEST", "Request refused.", 400);
+  const at = now();
+  await c.env.DB.prepare(`INSERT OR IGNORE INTO coupon_hidden (user_id, code, hidden_at)
+    SELECT ?1, c.code, ?3 FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
+    WHERE c.code = ?2 AND (c.everyone = 1 OR mc.user_id IS NOT NULL) AND (mc.used_at IS NOT NULL OR c.expires_at <= ?3)`).bind(u.id, code, at).run();
+  return json({ coupons: couponsFrom((await couponsQuery(c, u.id).all<CouponRow>()).results) });
+});
 
 // ---------- the member's tag on a payment ----------
 /** Sent by the checkout page in the payment's metadata, so the webhook knows whose order it is. Signed, so nobody can
@@ -183,5 +198,6 @@ export const forgetStatements = (c: Ctx, userId: string) => [
   c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ?").bind(userId),
   c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(userId),
   c.env.DB.prepare("DELETE FROM member_coupons WHERE user_id = ?").bind(userId),
+  c.env.DB.prepare("DELETE FROM coupon_hidden WHERE user_id = ?").bind(userId),
   c.env.DB.prepare("UPDATE orders SET user_id = NULL WHERE user_id = ?").bind(userId),
 ];

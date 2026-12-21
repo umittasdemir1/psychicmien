@@ -141,7 +141,7 @@ function couponRow(c) {
   if (c.used) parts.push(list.dataset.cpUsed);
   else if (c.expires && c.expires * 1000 < Date.now()) parts.push(list.dataset.cpExpired);
   else if (c.expires) parts.push(list.dataset.cpUntil.replace("{date}", day.format(new Date(c.expires * 1000))));
-  const row = el("li", { class: `saved-row coupon-row${spent(c) ? " is-spent no-x" : ""}` },
+  const row = el("li", { class: `saved-row coupon-row${spent(c) ? " is-spent" : ""}` },
     el("div", { class: "saved-open" },
       couponOff(c),
       el("span", { class: "nr-main" },
@@ -158,6 +158,20 @@ function couponRow(c) {
       }, () => {});
     });
     row.append(copy);
+  } else {
+    // a used or expired one can be thrown away, for good: the row folds away softly, then the account forgets it
+    const bin = el("button", { type: "button", class: "f-clear coupon-copy", "aria-label": list.dataset.cpRemove, title: list.dataset.cpRemove }, icon("trash"));
+    bin.addEventListener("click", () => {
+      bin.disabled = true;
+      row.style.overflow = "clip";
+      const fold = row.animate([{ opacity: 1, blockSize: `${row.offsetHeight}px` }, { opacity: 0, blockSize: "0px" }], { duration: 260, easing: "ease", fill: "forwards" });
+      fold.finished.then(() => {
+        member.coupons = member.coupons.filter((x) => x.code !== c.code);
+        drawDialog();
+        send("coupons/hide", { code: c.code }, "POST");
+      });
+    });
+    row.append(bin);
   }
   return row;
 }
