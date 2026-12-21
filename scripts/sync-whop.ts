@@ -1,24 +1,24 @@
 /**
- * Keeps one Whop price record per Etsy reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
+ * Keeps one Whop price record per reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
  *
  * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
- * API) whose price is the price the site shows (the Etsy price with the site-wide sale taken off), and a second one at
- * the full Etsy price (fullPlan), paid instead when a coupon is taken off the full price rather than on top of the sale
+ * API) whose price is the price the site shows (the reading's price with the site-wide sale taken off), and a second
+ * one at the full price (fullPlan), paid instead when a coupon is taken off the full price rather than on top of the sale
  * (coupons.stack = 0, set in the panel; the checkout page chooses). Nothing is listed on
- * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
- * match. Readings that left the Etsy shop have their plan archived. Every plan allows more than one unit per order
+ * Whop's own store. Prices are changed only in the panel (WizyClub mode → Ürünler): this runs after
+ * scripts/sync-products.ts and moves each plan's price to match. Readings no longer active have their plan archived. Every plan allows more than one unit per order
  * (allow_multiple_quantity), for the quantity on the reading's page; plans made before that are switched on once.
  * Every price is tax-inclusive (override_tax_type "inclusive"; the user's choice, 2026-12-19): where Whop collects tax,
  * it comes out of the price the site shows, never on top of it; plans made before that are switched once.
  *
- * Writes src/data/whop/plans.json (Etsy listing id → product, plan, price, title) for the site's build, and
+ * Writes src/data/whop/plans.json (reading id → product, plan, price, title) for the site's build, and
  * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
  * codes themselves never reach the site: only a SHA-256 hash of each (lowercase), with its discount, so the page can
  * recognise a code the buyer types and show the new total; Whop itself checks and applies the code at payment.
  * Needs WHOP_API_KEY (an account key with "Sell and manage subscriptions"); the key is never logged.
  *   npm run sync:whop            apply the changes
  *   npm run sync:whop -- --dry   only print what would change
- *   npm run sync:whop -- --only=<Etsy listing id>   create or update that one reading only (a first test)
+ *   npm run sync:whop -- --only=<reading id>   create or update that one reading only (a first test)
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -28,7 +28,7 @@ import { D1, d1Query } from "./lib/d1.ts";
 const BASE = "https://api.whop.com/api/v1";
 const API_VERSION = "2026-12-16-2";
 const ACCOUNT_ID = "biz_CPonu9YThst3zL";
-const LISTINGS = new URL("../src/data/etsy/listings.json", import.meta.url);
+const LISTINGS = new URL("../src/data/shop/products.json", import.meta.url);
 const OUT_DIR = new URL("../src/data/whop/", import.meta.url);
 const OUT = new URL("plans.json", OUT_DIR);
 const PROMOS_OUT = new URL("promos.json", OUT_DIR);
@@ -39,33 +39,34 @@ const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".
 
 interface Listing {
   id: number;
+  name?: string;
   title: string;
   price: { amount: number; currency: string };
 }
 interface PlanEntry {
   product: string;
   plan: string;
-  /** USD, what the buyer pays: the Etsy price with the site-wide sale off. */
+  /** USD, what the buyer pays: the reading's price with the site-wide sale off. */
   price: number;
   title: string;
   /** The plan allows a quantity above 1 (allow_multiple_quantity). */
   multi?: boolean;
   /** The price includes tax (override_tax_type "inclusive"). */
   taxIncluded?: boolean;
-  /** The same reading at the full Etsy price, for coupons taken off the full price. */
+  /** The same reading at the full price, for coupons taken off the full price. */
   fullPlan?: string;
   fullPrice?: number;
 }
 interface PlansFile {
   account: string;
-  /** Etsy listing id → its Whop records. */
+  /** Reading id (the Etsy listing id for those that came from Etsy) → its Whop records. */
   plans: Record<string, PlanEntry>;
 }
 
 /** The price with the site-wide sale taken off, to the cent: saleCut() in src/config/site.ts, as the site shows it. */
 const saleAmount = saleCut;
 
-/** Same as shortTitle() in src/lib/etsy.ts: the name before " - " / " | ", without "Same Hour"; Whop allows 80 chars. */
+/** The old title split, for a products file from before the reading names (Whop allows 80 chars). */
 function shortTitle(title: string): string {
   const head = title.split(/\s+[-|–]\s+/)[0]!.trim();
   return (head.replace(/\bsame hour\s*/gi, "").trim() || head).slice(0, 80);
@@ -133,7 +134,7 @@ for (const l of listings) {
   if (l.price.currency !== "USD") throw new Error(`Listing ${l.id}: price in ${l.price.currency}, expected USD`);
   const id = String(l.id);
   const price = saleAmount(l.price.amount);
-  const title = shortTitle(l.title);
+  const title = (l.name ?? shortTitle(l.title)).slice(0, 80);
   const have = old.plans[id];
   if (ONLY && id !== ONLY) {
     if (have) plans[id] = have;
@@ -164,7 +165,7 @@ for (const l of listings) {
     if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { initial_price: price });
     plans[id]!.price = price;
   }
-  // the full-price plan: made once for readings from before it, then kept at the Etsy price
+  // the full-price plan: made once for readings from before it, then kept at the full price
   if (!have.fullPlan) {
     changes++;
     console.log(`full     ${id}  ${l.price.amount.toFixed(2)} USD  ${title}`);
@@ -200,7 +201,7 @@ for (const l of listings) {
   }
 }
 
-// Readings no longer in the Etsy shop: archive their plan, so nobody can pay for them.
+// Readings no longer active: archive their plan, so nobody can pay for them.
 for (const [id, have] of Object.entries(old.plans)) {
   if (plans[id] || ONLY) continue;
   changes++;

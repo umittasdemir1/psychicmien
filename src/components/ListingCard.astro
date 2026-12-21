@@ -20,7 +20,7 @@ const { listing, lang, level = "h3", eager = false } = Astro.props;
 const t = useT(lang);
 const img = listing.images[0];
 const Heading = level;
-// The name and detail line in the page's language when translated (scripts/translate-listings.ts), else English.
+// The name and detail line in the page's language when translated (scripts/translate-products.ts), else English.
 const text = listingText(listing, lang);
 const detail = text.detail;
 const textLang = LOCALE_META[text.lang].tag;

@@ -3,11 +3,11 @@ import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
 import { readdirSync, readFileSync } from "node:fs";
 
-// Reading pages that have a translation, as "lang:id" (scripts/translate-listings.ts).
+// Reading pages that have a translation, as "lang:id" (scripts/translate-products.ts, src/data/shop/products.json).
 const translated = (() => {
   try {
-    const file = JSON.parse(readFileSync(new URL("./src/data/etsy/translations.json", import.meta.url), "utf8")) as { listings?: Record<string, { texts?: Record<string, unknown> }> };
-    return new Set(Object.entries(file.listings ?? {}).flatMap(([id, e]) => Object.keys(e.texts ?? {}).map((l) => `${l}:${id}`)));
+    const file = JSON.parse(readFileSync(new URL("./src/data/shop/products.json", import.meta.url), "utf8")) as { listings?: { id: number; texts?: Record<string, unknown> }[] };
+    return new Set((file.listings ?? []).flatMap((e) => Object.keys(e.texts ?? {}).map((l) => `${l}:${e.id}`)));
   } catch { return new Set<string>(); }
 })();
 

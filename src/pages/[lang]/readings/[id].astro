@@ -39,7 +39,7 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const tag = LOCALE_META[lang].tag;
 
-// Name, detail line and description in the page's language (scripts/translate-listings.ts), else Etsy's English.
+// Name, detail line and description in the page's language (scripts/translate-products.ts), else English.
 // A page still in English outside /en/ is a duplicate of the English page for search engines: noindex until translated.
 const text = listingText(listing, lang);
 const name = text.name;

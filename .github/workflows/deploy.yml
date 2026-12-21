@@ -48,14 +48,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       # Tell Bing/Yandex (IndexNow) which pages changed: the horoscope pages after the daily horoscopes, the readings
-      # and home pages after an Etsy sync, every page after any other change. Never fails the deploy.
+      # and home pages after a data sync, every page after any other change. Never fails the deploy.
       - name: IndexNow
         continue-on-error: true
         run: |
           changed=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo "?")
           if [ -n "$changed" ] && ! echo "$changed" | grep -qv '^src/data/horoscopes/'; then
             node scripts/indexnow.mjs '/horoscope/'
-          elif [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^src/data/(etsy|fx)/'; then
+          elif [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^src/data/(etsy|fx|shop|whop)/'; then
             node scripts/indexnow.mjs '/readings/' '^/[a-z]{2}/$'
           else
             node scripts/indexnow.mjs

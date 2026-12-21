@@ -1,7 +1,10 @@
-# Every 6 hours: read the shop's public Etsy data (and the day's exchange rates), move the Whop prices to match, and commit
-# what changed (then deploys the site).
-# Etsy API Terms: listing content shown no older than 6 hours. Uses only the API key, never the panel's OAuth token.
-name: Sync Etsy data
+# Every 6 hours: the readings from WizyClub's own catalogue (D1, edited in the panel: WizyClub mode → Ürünler) with
+# their translations, the Etsy shop's figures and reviews, the day's exchange rates and the sale in force; move the Whop
+# prices to match, and commit what changed (then deploys the site).
+# Etsy: reviews only (Etsy API Terms: shown no older than 24 hours). Uses only the API key, never the panel's OAuth token.
+# The panel's "Siteye gönder" and its product saves run it at once (workflow_dispatch); keep this file's name, the panel
+# calls it by name.
+name: Sync shop data
 on:
   schedule:
     - cron: "17 */6 * * *"
@@ -36,9 +39,10 @@ jobs:
           # Only to read the reviewers' names (first name + initial) from the panel's D1, read only.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      # Reading texts in the other languages, only for readings whose English text changed. A failure keeps the old
-      # translations and never stops the Etsy sync (pages without one show English and are not indexed in that language).
-      - run: npm run translate:listings
+      # Reading texts in the other languages, in D1, only for readings whose English changed in the panel. A failure
+      # keeps the old translations and never stops the sync (pages without one show English and are not indexed in
+      # that language).
+      - run: npm run translate:products
         continue-on-error: true
         timeout-minutes: 14
         env:
@@ -46,11 +50,18 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
           TRANSLATE_BUDGET_SECONDS: "540"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # The active readings, from WizyClub's D1 into src/data/shop/products.json; a failure keeps the file on disk.
+      - run: npm run sync:products
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       # Exchange rates for the menu's currency choice; a failure keeps yesterday's rates and never stops the Etsy sync.
       - run: npm run sync:fx
         continue-on-error: true
       # Whop price records (the site's payment form): one hidden plan per reading at the site's sale price, moved
-      # whenever the Etsy price or SALE.percent changes. A failure keeps the old prices; the site does not sell a reading
+      # whenever a reading's price (panel) or the sale changes. A failure keeps the old prices; the site does not sell a reading
       # whose Whop price differs from the one it shows.
       # The sale in force, from WizyClub's database (set in the panel), into src/data/shop/sale.json; sync:whop prices
       # the Whop plans from the same file just below, so the site and Whop always agree.
@@ -69,8 +80,8 @@ jobs:
       - name: Commit changes
         id: commit
         run: |
-          # a new sale goes out only together with the Whop prices made from it
-          if [ "${{ steps.whop.outcome }}" != "success" ]; then git checkout -- src/data/shop; echo "Whop not synced: sale kept"; fi
+          # a new sale or reading price goes out only together with the Whop prices made from it
+          if [ "${{ steps.whop.outcome }}" != "success" ]; then git checkout -- src/data/shop; echo "Whop not synced: sale and readings kept"; fi
           git add src/data/etsy src/data/fx src/data/whop src/data/shop
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"

@@ -11,10 +11,18 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   UI strings are in `src/i18n/ui.ts` (English complete, others fall back to English). Use CSS logical properties
   (`margin-inline-start`, not `margin-left`) so Arabic mirrors correctly.
 - **Data comes from GitHub Actions, never from the browser or at request time:**
-  - `scripts/sync-etsy.ts` → `src/data/etsy/*.json`, every 6 h (Etsy API Terms: listing content ≤ 6 h old).
+  - **The readings are WizyClub's own, not Etsy's** (user's choice 2026-12-21): D1 `wizyclub` tables `products`,
+    `product_texts` (5 languages), `product_images` (migration 0011), edited in the panel's WizyClub mode → Ürünler.
+    Imported once from Etsy on 2026-12-22, keeping each Etsy listing id as the reading's id. In the sync job
+    (`.github/workflows/sync-etsy.yml`, every 6 h and on the panel's "Siteye gönder" / product save):
+    `scripts/translate-products.ts` translates English changed in the panel into es/tr/ar/ru (in D1, by text hash;
+    a translation edited by hand in the panel is kept), then `scripts/sync-products.ts` writes the active readings
+    to `src/data/shop/products.json`, which `src/lib/etsy.ts` reads.
+  - `scripts/sync-etsy.ts` → `src/data/etsy/{shop,reviews}.json`, in the same job: only the shop's figures and its
+    reviews come from Etsy now.
   - `scripts/sync-whop.ts` → `src/data/whop/plans.json`, in the same job (`WHOP_API_KEY`): one hidden Whop product
-    and one-time plan per reading, priced at the site's sale price. Prices change only on Etsy (or `SALE.percent`);
-    never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
+    and one-time plan per reading, priced at the site's sale price. Prices change only in the panel (reading price,
+    sale); never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
   - `scripts/sync-fx.ts` → `src/data/fx/rates.json` (USD → menu currencies, keyless currency-api), in the same job.
     Prices stay in USD in the HTML (`data-usd`); the menu's currency choice converts them in the browser.
   - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI).

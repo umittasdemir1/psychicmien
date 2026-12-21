@@ -1,11 +1,12 @@
 /**
- * Etsy data as the site reads it. The JSON files in src/data/etsy/ are written by scripts/sync-etsy.ts (GitHub
- * Actions, every 6 hours) and read at build time; pages never call Etsy themselves.
+ * The shop's data as the site reads it, at build time only; pages never call D1 or Etsy themselves.
+ * - The readings: WizyClub's own catalogue (D1, edited in the panel: WizyClub mode → Ürünler), written to
+ *   src/data/shop/products.json by scripts/sync-products.ts, with their translations. Etsy is no longer their source.
+ * - The shop's Etsy figures and reviews: src/data/etsy/ (scripts/sync-etsy.ts, every 6 hours).
  */
-import listingsFile from "../data/etsy/listings.json";
+import productsFile from "../data/shop/products.json";
 import shopFile from "../data/etsy/shop.json";
 import reviewsFile from "../data/etsy/reviews.json";
-import translationsFile from "../data/etsy/translations.json";
 import type { Locale } from "../i18n/locales";
 import { saleCut, SITE } from "../config/site";
 
@@ -16,15 +17,24 @@ export interface ListingImage {
 }
 
 export interface Listing {
-  /** Etsy listing id; 0 only in the seed data. */
+  /** The reading's id in WizyClub's catalogue: the Etsy listing id for the readings that came from Etsy. */
   id: number;
+  /** English name ("Love Tarot Reading") and the line under it, or null. */
+  name: string;
+  detail: string | null;
+  /** name - detail, as the reading-type rules read it. */
   title: string;
   description: string;
+  /** The same reading on Etsy, or "" when it is not on Etsy. */
   url: string;
   price: { amount: number; currency: string };
   tags: string[];
   images: ListingImage[];
   favorites: number | null;
+  /** Reading types set in the panel; empty = found from the name (categoriesOf). */
+  categories: string[];
+  /** The other languages' words (scripts/translate-products.ts or the panel); a missing one shows the English. */
+  texts: Partial<Record<Locale, Omit<ListingText, "lang">>>;
 }
 
 /** The same Etsy picture in another of Etsy's fixed sizes (570xN, 794xN, 1140xN, 300x300, ...), from its fullxfull URL. */
@@ -57,7 +67,8 @@ interface Synced {
   syncedAt: string | null;
 }
 
-export const listings = (listingsFile as Synced & { listings: Listing[] }).listings;
+/** The active readings, in the panel's order (most popular first). */
+export const listings = (productsFile as { listings: Listing[] }).listings;
 export const shop = shopFile as Synced & Shop;
 export const reviews = (reviewsFile as Synced & { reviews: Review[] }).reviews;
 
@@ -70,8 +81,7 @@ const SHARE_ORIGIN = `https://${SITE.etsyShopName.toLowerCase()}.etsy.com`;
 
 /** A listing on Etsy, Share & Save form: https://psychicmien.etsy.com/listing/{id}/{slug}. */
 export function etsyLink(listing: Listing): string {
-  const path = listing.url ? new URL(listing.url).pathname : `/listing/${listing.id}`;
-  return `${SHARE_ORIGIN}${path}`;
+  return listing.url ? `${SHARE_ORIGIN}${new URL(listing.url).pathname}` : etsyShopLink();
 }
 
 /** The shop on Etsy, Share & Save form (the subdomain is the shop's home page). */
@@ -93,18 +103,11 @@ export const saleAmount = (amount: number): number => saleCut(amount);
 /** A listing's price after the sale. */
 export const salePrice = (p: Listing["price"]): Listing["price"] => ({ ...p, amount: saleAmount(p.amount) });
 
-/** Short display name: the part of the Etsy title before " - " or " | ", without the "Same Hour" marketing prefix. */
-export function shortTitle(listing: Listing): string {
-  const head = listing.title.split(/\s+[-|–]\s+/)[0]!.trim();
-  return head.replace(/\bsame hour\s*/gi, "").trim() || head;
-}
+/** The reading's English name ("Love Tarot Reading"). */
+export const shortTitle = (listing: Listing): string => listing.name;
 
-/** The rest of the Etsy title after the short name, if any (e.g. "Soulmate, Twin Flame and Relationship Guidance"). */
-export function titleDetail(listing: Listing): string | null {
-  const parts = listing.title.split(/\s+[-|–]\s+/);
-  const rest = parts.slice(1).join(" · ").replace(/\bsame hour\s*/gi, "").trim();
-  return rest || null;
-}
+/** The English line under the name, if any (e.g. "Soulmate, Twin Flame and Relationship Guidance"). */
+export const titleDetail = (listing: Listing): string | null => listing.detail;
 
 /** A reading's texts as a page in `lang` shows them, and the language they are really in. */
 export interface ListingText {
@@ -114,8 +117,6 @@ export interface ListingText {
   /** "en" when no translation exists yet for `lang` (the page then shows the English text). */
   lang: Locale;
 }
-
-const translations = (translationsFile as { listings: Record<string, { texts: Partial<Record<Locale, Omit<ListingText, "lang">>> }> }).listings;
 
 /**
  * The site names no marketplace in its words (user's rule, 2026-12-20; only the trademark notice does): the shop's
@@ -132,9 +133,9 @@ const UNBRAND: [RegExp, string][] = [
 ];
 const unbrand = (text: string) => UNBRAND.reduce((t, [re, to]) => t.replace(re, to), text);
 
-/** The reading's name, detail line and description in `lang` (scripts/translate-listings.ts), else in English. */
+/** The reading's name, detail line and description in `lang` (scripts/translate-products.ts), else in English. */
 export function listingText(listing: Listing, lang: Locale): ListingText {
-  const tr = lang === "en" ? undefined : translations[String(listing.id)]?.texts[lang];
+  const tr = lang === "en" ? undefined : listing.texts[lang];
   const text = tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" as const };
   return { ...text, description: unbrand(text.description), detail: text.detail && unbrand(text.detail) };
 }
@@ -170,7 +171,9 @@ const matches = (c: Category, listing: Listing) => {
   return !!rule.wide && rule.wide.test(listing.title) && !CATEGORY_RULES.coffee.re.test(listing.title);
 };
 
-export const categoriesOf = (listing: Listing): Category[] => CATEGORIES.filter((c) => matches(c, listing));
+/** The reading's types: those set in the panel, else the ones its name and title show. */
+export const categoriesOf = (listing: Listing): Category[] =>
+  listing.categories.length ? CATEGORIES.filter((c) => listing.categories.includes(c)) : CATEGORIES.filter((c) => matches(c, listing));
 
 /**
  * The one reading type that best names a listing ("Love reading", "Tarot reading"): matched against its short title
@@ -179,17 +182,15 @@ export const categoriesOf = (listing: Listing): Category[] => CATEGORIES.filter(
 const MAIN_ORDER: Category[] = ["coffee", "dream", "akashic", "yesno", "timing", "love", "career", "blind", "tarot", "psychic", "soulmate"];
 export const mainCategory = (listing: Listing): Category | undefined => {
   const short = shortTitle(listing);
-  return MAIN_ORDER.find((c) => CATEGORY_RULES[c].re.test(short)) ?? MAIN_ORDER.find((c) => matches(c, listing));
+  const own = categoriesOf(listing);
+  return MAIN_ORDER.find((c) => own.includes(c) && CATEGORY_RULES[c].re.test(short)) ?? MAIN_ORDER.find((c) => own.includes(c));
 };
 
 /** The reading types that have at least one listing, in CATEGORIES order (menu and filter chips). */
 export const readingCategories: Category[] = CATEGORIES.filter((c) => listings.some((l) => categoriesOf(l).includes(c)));
 
-/** All listings, most favourited first (Etsy's own order breaks ties). */
-export const popularListings: Listing[] = listings
-  .map((l, i) => ({ l, i }))
-  .sort((a, b) => (b.l.favorites ?? 0) - (a.l.favorites ?? 0) || a.i - b.i)
-  .map(({ l }) => l);
+/** All readings, most popular first: the order set in the panel. */
+export const popularListings: Listing[] = listings;
 
 /** The `n` most popular listings with distinct short names, for the home page. */
 export function featuredListings(n: number): Listing[] {

@@ -1,13 +1,12 @@
 /**
- * Reads the shop's public Etsy data and writes it to src/data/etsy/*.json for the static build.
+ * Reads the shop's public Etsy figures and reviews and writes them to src/data/etsy/*.json for the static build. The
+ * readings themselves are no longer read from Etsy: they live in WizyClub's own catalogue (scripts/sync-products.ts).
  *
- * Runs in GitHub Actions every 6 hours (Etsy API Terms: listing content shown no older than 6 hours, other content
- * no older than 24 hours). Uses only the app's API key: every endpoint here is public (no OAuth). The private panel
+ * Runs in GitHub Actions every 6 hours (Etsy API Terms: content shown no older than 24 hours). Uses only the app's API key: every endpoint here is public (no OAuth). The private panel
  * (thedottiefamily.com) owns the shop's OAuth token; this script must never use or refresh it. The one thing it reads
  * from the panel is each reviewer's name (its D1, read only), kept as first name + initial.
  *
- * Requests per run: shop 1 (+1 to look up the id) + active listing ids 1 per 100 + listing details 1 per 100
- * + reviews 1 per 100.
+ * Requests per run: shop 1 (+1 to look up the id) + reviews 1 per 100.
  *
  * Env: ETSY_API_KEYSTRING, ETSY_SHARED_SECRET, optional ETSY_SHOP_ID, optional ETSY_SHOP_NAME (default PsychicMien),
  * CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID for the reviewers' names (without them the names on disk stay).
@@ -22,12 +21,6 @@ const PAGE = 100;
 const MAX_PAGES = 10;
 const MAX_REVIEWS = 300;
 
-interface RawMoney { amount?: number; divisor?: number; currency_code?: string }
-interface RawImage { rank?: number; url_570xN?: string; url_fullxfull?: string }
-interface RawListing {
-  listing_id?: number; title?: string; description?: string; url?: string; price?: RawMoney;
-  tags?: string[]; num_favorers?: number; images?: RawImage[];
-}
 interface RawShop {
   shop_id?: number; shop_name?: string; url?: string; announcement?: string | null;
   icon_url_fullxfull?: string | null; image_url_760x100?: string | null;
@@ -91,11 +84,6 @@ async function pages<T>(path: string, query: Record<string, string | number> = {
   return out;
 }
 
-const money = (m?: RawMoney) => ({
-  amount: m?.amount !== undefined && m.divisor ? m.amount / m.divisor : 0,
-  currency: m?.currency_code ?? "USD",
-});
-
 /** Writes `data` with a fresh syncedAt only when the rest of it differs from the file on disk. */
 async function save(name: string, data: Record<string, unknown>): Promise<boolean> {
   const file = new URL(name, OUT);
@@ -123,34 +111,6 @@ async function main() {
     salesCount: s.transaction_sold_count ?? null,
   };
 
-  const active = await pages<RawListing>(`/shops/${shopId}/listings/active`);
-  const ids = active.map((l) => l.listing_id).filter((id): id is number => typeof id === "number");
-  const detailed = new Map<number, RawListing>();
-  for (let i = 0; i < ids.length; i += PAGE) {
-    const batch = await etsyGet<EtsyPage<RawListing>>("/listings/batch", { listing_ids: ids.slice(i, i + PAGE).join(","), includes: "Images" });
-    for (const l of batch.results) if (l.listing_id) detailed.set(l.listing_id, l);
-  }
-  const listings = ids.flatMap((id) => {
-    const l = detailed.get(id);
-    if (!l?.title || !l.url) return [];
-    const images = [...(l.images ?? [])]
-      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
-      .filter((im) => im.url_570xN && im.url_fullxfull)
-      .map((im) => ({ small: im.url_570xN, full: im.url_fullxfull }));
-    return [{
-      id,
-      title: decodeEntities(l.title),
-      description: decodeEntities(l.description ?? ""),
-      url: l.url,
-      price: money(l.price),
-      tags: l.tags ?? [],
-      images,
-      favorites: l.num_favorers ?? null,
-    }];
-  });
-  // An empty or cut-off answer must never replace a working catalog.
-  if (listings.length === 0 || listings.length < ids.length * 0.9) throw new Error(`Only ${listings.length} of ${ids.length} listings resolved; nothing written`);
-
   const rawReviews = await pages<RawReview>(`/shops/${shopId}/reviews`);
   const kept = rawReviews
     .filter((r) => typeof r.rating === "number" && r.created_timestamp)
@@ -175,10 +135,9 @@ async function main() {
 
   const changed = [
     (await save("shop.json", shop)) && "shop",
-    (await save("listings.json", { listings })) && "listings",
     (await save("reviews.json", { reviews })) && "reviews",
   ].filter(Boolean);
-  console.log(`${listings.length} listings, ${reviews.length} reviews; changed: ${changed.join(", ") || "nothing"}`);
+  console.log(`${reviews.length} reviews; changed: ${changed.join(", ") || "nothing"}`);
 }
 
 main().catch((e: unknown) => {
