@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
 description: "Qué recoge {site}, por qué, quién trata los datos por nosotros, cuánto tiempo los guardamos y tus derechos. Sin anuncios y sin vender tus datos."
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 {site} ({domain}) ofrece lecturas personales de tarot, videncia y taza de café. Esta página explica, con palabras sencillas, qué datos recogemos, por qué y qué puedes hacer al respecto. Va junto con nuestras [Condiciones del servicio]({terms}), nuestro [Aviso legal]({disclaimer}) y nuestra [Política de reembolso]({refunds}). **No vendemos tus datos ni mostramos anuncios.**
@@ -32,7 +32,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 - **Tu contraseña**, solo si la añades. Guardamos únicamente una forma cifrada que no se puede revertir, nunca la contraseña misma.
 - **Tus preferencias**: idioma del sitio, moneda, idioma de contacto, cada cuánto pedimos un código de acceso y si quieres nuestro boletín.
 - **Tus favoritos, tu carrito, tus pedidos y tus cupones**, para que sean los mismos en todos tus dispositivos. Se guardan solo en tu cuenta, no en tu navegador. Al iniciar sesión, los favoritos y el carrito que tenía tu navegador pasan a tu cuenta y se borran del navegador. Cuando pagas en el sitio, el proveedor de pagos nos comunica el pedido (qué compraste, cuándo, el importe y su estado); aparece en *Pedidos* si habías iniciado sesión o si tu cuenta usa el correo con el que pagaste. Los cupones son los códigos de descuento que te damos.
-- **Los textos que aceptas**: al crear una cuenta aceptas nuestras condiciones de uso y nuestra política de privacidad, y antes de cada pago nuestras condiciones y las políticas de reembolso y de entrega. Guardamos un registro de cada aceptación (qué textos, qué versión, cuándo), visible en *Tu cuenta › Acuerdos*.
+- **Los textos que aceptas**: al crear una cuenta aceptas nuestras condiciones de uso y nuestra política de privacidad, y antes de cada pago nuestras condiciones y las políticas de reembolso y de entrega. Guardamos un registro de cada aceptación (los textos tal como estaban ese día y la frase que marcaste, cuándo, tu nombre, la dirección IP y su ubicación aproximada, y el navegador y el dispositivo que usaste; en un pago, tal como los vio nuestro proveedor de pagos), visible en *Tu cuenta › Acuerdos*.
 
 **Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
 

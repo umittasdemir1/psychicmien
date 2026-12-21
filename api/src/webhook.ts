@@ -7,7 +7,7 @@
  * webhooks). Delivery is at least once and in any order: each delivery is done once (by webhook-id, in KV), and the
  * payment itself is read back from Whop's API, so the order always holds the latest state whatever came first.
  */
-import { agreementRow, versionsOf } from "./agreements.ts";
+import { agreementRow, keepTexts, versionsOf } from "./agreements.ts";
 import { fail, json, type Ctx } from "./http.ts";
 import { tagUser } from "./store.ts";
 
@@ -46,7 +46,10 @@ type Payment = {
   id: string; status?: string; currency?: string; total?: Money; amount_charged?: { currency?: string; amount?: string } | null;
   usd_total?: Money; refunded_amount?: Money;
   paid_at?: string | null; created_at?: string; promo_code_id?: string | null; customer_email?: string | null;
-  user?: { email?: string | null } | null; metadata?: Record<string, unknown> | null;
+  user?: { email?: string | null; name?: string | null } | null; metadata?: Record<string, unknown> | null;
+  // who paid, from where and on what: kept with the acceptance of the policies (agreements.ts)
+  billing_address?: { name?: string | null } | null; ip_address?: string | null; user_agent?: string | null;
+  risk_analysis?: { ip_city?: string | null; ip_country?: string | null } | null;
 };
 
 /** The readings of the order, from the metadata the checkout page sent: "1_reading": "<listing id> x<quantity>". The
@@ -96,8 +99,15 @@ export async function recordPayment(c: Ctx, paymentId: string) {
       .bind(p.id, userId, email, status, currency, charged, refunded, num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now),
   ];
   // the terms, refund and delivery texts ticked before paying (kept once per payment, also for guests: by email)
-  const accepted = versionsOf(meta.consent, ["terms", "refunds", "delivery"]);
-  if (accepted) stmts.push(await agreementRow(c, { userId, email, kind: "order", version: accepted, lang: lang ?? "en", at: paidAt, ref: p.id }));
+  // (with who paid: the card holder's name, the IP address and its place, the browser, as Whop saw them)
+  const accepted = versionsOf(meta.consent, ["terms", "refunds", "delivery"], "checkout");
+  if (accepted) {
+    const place = [p.risk_analysis?.ip_city, p.risk_analysis?.ip_country].filter(Boolean).join(", ") || null;
+    stmts.push(await agreementRow(c, {
+      userId, email, kind: "order", version: accepted, lang: lang ?? "en", at: paidAt, ref: p.id,
+      name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, ip: p.ip_address ?? null, place, device: p.user_agent?.slice(0, 500) ?? null,
+    }));
+  }
   // a member's cart is paid: it empties in the account (also when the tab closed before the thank-you page)
   if (byTag && !(await c.env.DB.prepare("SELECT 1 FROM orders WHERE id = ?").bind(p.id).first())) {
     stmts.push(c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(byTag));
@@ -111,6 +121,8 @@ export async function recordPayment(c: Ctx, paymentId: string) {
     }
   }
   await c.env.DB.batch(stmts);
+  // the texts and the sentence accepted, as the site serves them, kept once each (a failure leaves the order written)
+  if (accepted) await keepTexts(c, lang ?? "en", accepted).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
 }
 
 /** Which payment an event is about: a payment event carries the payment, a refund or dispute names it. */

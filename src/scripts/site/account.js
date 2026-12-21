@@ -33,7 +33,8 @@ if (kit) {
     let screens = null;
     const load = () => (screens ??= import("../account/index.js").then((m) => m.start(early)).catch((e) => { memberSettled(); throw e; }));
     document.querySelectorAll(".menu-profile").forEach((card) => card.addEventListener("click", () => load().then((s) => s.open())));
-    const back = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"].some((k) => url.searchParams.has(k));
+    const back = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"].some((k) => url.searchParams.has(k))
+      || (import.meta.env.DEV && url.searchParams.has("agreement")); // the local preview (account/demo.js)
     if (back || member.on) load();
     // signed out while away, with a copy of a member's lists from an older version of the site: it leaves this browser
     else if (oldCopyOf()) forgetGuestLists();

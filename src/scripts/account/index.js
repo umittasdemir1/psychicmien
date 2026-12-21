@@ -36,5 +36,7 @@ export async function start(early = null) {
   else if (error) authDialog("login", { notice: friendly({ code: error }) });
   else if (step && state.pending) resume();
   else if (signed && state.me) toast(t("signedIn"));
+  // the local preview of an agreement (npm run dev only; left out of the built site)
+  if (import.meta.env.DEV && url.searchParams.get("agreement") === "demo") import("./demo.js").then((m) => m.demoAgreement());
   return { open: () => (state.me ? accountDialog() : resume()) };
 }

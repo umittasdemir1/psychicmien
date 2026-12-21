@@ -3,9 +3,11 @@
 // {hello} and {legal} stand for the brand and its addresses (src/config/site.ts), and {privacy}, {terms},
 // {disclaimer}, {refunds} and {delivery} for the other legal pages in the same language, so a rename touches only the config.
 import type { MarkdownInstance } from "astro";
+import { createHash } from "node:crypto";
 import { DEFAULT_LOCALE, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
-import type { UiKey } from "../i18n/ui";
+import { useT, type UiKey } from "../i18n/ui";
+import { ACCOUNT_WORDS } from "../i18n/account";
 import { SITE } from "../config/site";
 
 export const LEGAL_PAGES = ["privacy", "terms", "disclaimer", "refunds", "delivery"] as const;
@@ -55,6 +57,25 @@ export function legalVersion(page: LegalPage, lang: Locale) {
 }
 /** The texts accepted together, e.g. at checkout: "terms/tr/2026-12-18 refunds/tr/2026-12-18 delivery/tr/2026-12-20". */
 export const legalVersions = (pages: LegalPage[], lang: Locale) => pages.map((p) => legalVersion(p, lang)).join(" ");
+
+/** The two boxes a visitor ticks: on the checkout page (checkout.consent) and when making an account (termsAccept). */
+export type ConsentBox = "checkout" | "signup";
+
+/** The sentence beside a box as plain text, the page names in it as the page shows them. */
+export function boxSentence(box: ConsentBox, lang: Locale) {
+  const t = useT(lang);
+  const name = (p: string) => t(legalLabel(p as LegalPage)).toLocaleLowerCase(lang);
+  return box === "checkout"
+    ? t("checkout.consent").replace(/\{(terms|refunds|delivery)(?:\|([^}]*))?\}/g, (_, p: string, own?: string) => own ?? name(p))
+    : ACCOUNT_WORDS[lang].termsAccept.replace(/\{(terms|privacy)\}/g, (_, p: string) => name(p));
+}
+
+/** Which sentence was ticked: "checkout/tr/0123abcd" (the box, the language, a hash of its words). */
+export const boxVersion = (box: ConsentBox, lang: Locale) =>
+  `${box}/${lang}/${createHash("sha256").update(boxSentence(box, lang)).digest("hex").slice(0, 8)}`;
+
+/** What ticking a box accepts, kept with it: the texts' versions and the sentence's ("terms/tr/… checkout/tr/…"). */
+export const acceptance = (pages: LegalPage[], box: ConsentBox, lang: Locale) => `${legalVersions(pages, lang)} ${boxVersion(box, lang)}`;
 
 /** The languages a legal page really exists in (its own text), for hreflang. */
 export const legalLangs = (page: LegalPage) =>

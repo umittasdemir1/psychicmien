@@ -11,11 +11,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
-- [ ] **[Ben]** Ödemedeki onayın tamamı kayda: bugün yalnız üç metnin sürümü yazılıyor (şartlar, iade, teslimat);
-      kutudaki cümlenin kendisi de ("dijital bir hizmet satın aldığımı, fiziksel ürün gönderilmeyeceğini onaylıyorum…",
-      gösterildiği dil ve sürümüyle) saklansın, Sözleşmeler'de görünsün (cayma hakkı için önemli). Kayıttaki kutu için
-      de aynısı. (`checkout.consent`, `api/src/agreements.ts`, webhook.) 2026-12-20'den önceki 2 siparişe kayıt
-      eklenmez: kanıt yok.
+- [x] **[Ben]** Onayın tamamı kayıtta (2026-12-21, yayına çıkınca): metinlerin o günkü hâli ve kutudaki cümle (D1
+      `legal_texts`, bir kez), ad, IP ve yaklaşık konum, cihaz (siparişte Whop'un gördüğü). Sözleşmeler'de her kabul bir
+      kart ("Politikalar"); dokununca kabul edildiği dilde, PDF sayfası gibi belge. Yerel önizleme: `?agreement=demo`.
+      Gizlilik politikası buna göre güncellendi (2026-12-21).
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
@@ -26,8 +25,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 2. Ödeme: sepeti doğrulamak (önce bu)
 
-- [ ] **[Sen]** 2 farklı okuma (birinden 2 adet) ile küçük gerçek ödeme, sonra iade.
-      **[Ben]** Whop'ta tutar, satırlar, adetler ve müşterinin yanıtları okunaklı mı. [Ödeme-sonraki 0b.1]
+- [x] **[Sen]** Sepetle (birden çok okuma) küçük gerçek ödeme ve iade (2026-12-21). [Ödeme-sonraki 0b.1]
+- [ ] **[Ben]** O siparişte Whop'ta tutar, satırlar, adetler ve müşterinin yanıtları okunaklı mı. [0b.1]
 - [ ] **[Ben]** Tek ürüne bağlı indirim kodu karışık sepette nasıl uygulanıyor. [0b.2]
 - [ ] **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
 - [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon, `orders@wizyclub.com`'dan. [Ödeme 4A]

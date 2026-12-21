@@ -1,7 +1,7 @@
 ---
 title: "Gizlilik politikası"
 description: "{site} neleri, neden topluyor, verileri bizim için kim işliyor, ne kadar saklıyoruz ve hakların neler. Reklam yok, verin satılmaz."
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 {site} ({domain}), kişiye özel tarot, medyumluk ve kahve falı okumaları sunar. Bu sayfa neleri topladığımızı, nedenini ve bu konuda neler yapabileceğini sade bir dille anlatır. [Kullanım şartları]({terms}), [Sorumluluk reddi]({disclaimer}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. **Verilerini satmayız ve reklam göstermeyiz.**
@@ -32,7 +32,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 - **Şifren**, yalnızca eklersen. Şifrenin kendisini değil, yalnızca geri çevrilemeyen şifrelenmiş bir biçimini saklarız.
 - **Tercihlerin:** site dili, para birimi, iletişim dili, giriş kodunun ne sıklıkla istendiği ve bültenimizi isteyip istemediğin.
 - **Favorilerin, sepetin, siparişlerin ve kuponların**, her cihazda aynı olsun diye. Bunlar tarayıcında değil, yalnızca hesabında tutulur. Giriş yaptığında tarayıcındaki favoriler ve sepet hesabına taşınır ve tarayıcıdan silinir. Sitede ödeme yaptığında ödeme sağlayıcısı siparişi bize bildirir (ne aldığın, ne zaman, tutar ve durumu); giriş yapmışsan ya da hesabın ödemedeki e-posta adresini kullanıyorsa *Siparişler* bölümünde görünür. Kuponlar sana verdiğimiz indirim kodlarıdır.
-- **Kabul ettiğin metinler:** hesap açarken kullanım şartlarımızı ve gizlilik politikamızı, her ödemeden önce de kullanım şartlarımızı, iade ve teslimat politikalarımızı kabul edersin. Her kabulün kaydını (hangi metinler, hangi sürüm, ne zaman) tutarız; *Hesabın › Sözleşmeler* bölümünde görünür.
+- **Kabul ettiğin metinler:** hesap açarken kullanım şartlarımızı ve gizlilik politikamızı, her ödemeden önce de kullanım şartlarımızı, iade ve teslimat politikalarımızı kabul edersin. Her kabulün kaydını (metinlerin o günkü hâli ve işaretlediğin cümle, ne zaman, adın, IP adresin ve yaklaşık konumu, kullandığın tarayıcı ve cihaz; bir ödemede bunları ödeme sağlayıcımızın gördüğü hâliyle) tutarız; *Hesabın › Sözleşmeler* bölümünde görünür.
 
 **Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 

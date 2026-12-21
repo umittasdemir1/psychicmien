@@ -6,7 +6,8 @@
 //   avatarDialog   a ready-made avatar or the member's own photo, cut to a 256 px square here.
 //   contactDialog  when the code is asked (with a password), the language we write in, the newsletter.
 //   linksDialog    Google: link or unlink.
-//   agreementsDialog  the texts the member accepted (at sign-up, before each order), when, and which version.
+//   agreementsDialog  what the member accepted (at sign-up, before each order) and when; agreementDialog shows one
+//                  as a signed document, in the language it was accepted in.
 //   deleteDialog   what goes, then the password (or a code from the email) to confirm.
 import { menu } from "../site/dom.js";
 import { api, friendly } from "./api.js";
@@ -42,27 +43,86 @@ export function accountDialog() {
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));
 }
 
-/**
- * Agreements: what the member accepted, newest first. Each acceptance (the account, or an order) with its day, and
- * under it the texts: their names link to the pages as they read today, the date names the version accepted.
- */
+/** An acceptance's name: the order it came with, or the account. */
+const agreementName = (a, words = null) => {
+  const order = a.kind === "order" && a.order ? a.order.replace(/^pay_/, "").slice(0, 8).toUpperCase() : "";
+  if (!order) return t("agreementAccount");
+  return words ? words.agreementOrder.replace("{order}", order) : t("agreementOrder", { order });
+};
+
+/** Agreements: what the member accepted, newest first; a tap opens one as the document that was signed. */
 function agreementsDialog() {
   const { body } = modal(t("agreements"), "agreements-title", { size: "acct", back: () => { accountDialog(); } });
   const list = h("div", { class: "agr-list", "aria-busy": "true" });
   body.append(h("div", { class: "ta-content acc" }, h("p", { class: "ta-lead" }, t("agreementsLead")), list));
   const day = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric" });
-  const dayOf = (iso) => day.format(new Date(`${iso}T12:00:00Z`));
   api("account/agreements").then(({ agreements }) => {
     list.removeAttribute("aria-busy");
     if (!agreements.length) { list.append(h("p", { class: "ta-why" }, t("agreementsEmpty"))); return; }
-    list.append(...agreements.map((a) => h("section", { class: "agr" },
-      h("div", { class: "agr-head" },
-        h("b", {}, a.kind === "order" && a.order ? t("agreementOrder", { order: a.order.replace(/^pay_/, "").slice(0, 8).toUpperCase() }) : t("agreementAccount")),
-        h("small", {}, day.format(new Date(a.at * 1000)))),
-      h("ul", { class: "agr-texts" }, ...a.texts.map((x) => h("li", {},
-        LEGAL.pages[x.page] ? h("a", { href: LEGAL.pages[x.page].url, target: "_blank", rel: "noopener" }, LEGAL.pages[x.page].name) : x.page,
-        h("span", { class: "agr-ver" }, t("versionOf", { date: dayOf(x.date) }))))))));
+    list.append(...agreements.map((a) => h("button", { type: "button", class: "agr", onclick: () => { agreementDialog(a); } },
+      h("span", { class: "agr-main" },
+        h("span", { class: "agr-head" }, h("b", {}, agreementName(a)), h("small", {}, day.format(new Date(a.at * 1000)))),
+        h("span", { class: "agr-what" }, t("agreementPolicies"))),
+      icon("chevron-right"))));
   }).catch((e) => { list.removeAttribute("aria-busy"); list.append(h("p", { class: "ta-why" }, friendly(e))); });
+}
+
+/** The browser and the device a user agent names, in plain words ("Safari · iPhone"); the full string stays beside it. */
+function deviceName(ua) {
+  const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows"
+    : /Mac OS X|Macintosh/.test(ua) ? "macOS" : /CrOS/.test(ua) ? "ChromeOS" : /Linux/.test(ua) ? "Linux" : "";
+  const browser = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /SamsungBrowser/.test(ua) ? "Samsung Internet"
+    : /Firefox\/|FxiOS/.test(ua) ? "Firefox" : /Chrome\/|CriOS/.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
+  return [browser, os].filter(Boolean).join(" · ");
+}
+
+/**
+ * One agreement as the document that was signed, on a white sheet like a PDF page, in the language it was accepted
+ * in (its words from /data/legal-{lang}.json): the date it was signed at the top, the sentence beside the box, each
+ * text as it read that day (kept by the API when it was accepted), and at the foot who accepted, when, from where
+ * and on what. `data`, when given, is shown as it is (the local preview).
+ */
+export function agreementDialog(a, data = null) {
+  const { body } = modal(agreementName(a), "agreement-title", { size: "acct", back: () => { agreementsDialog(); } });
+  const sheet = h("div", { class: "agr-sheet", "aria-busy": "true" });
+  body.append(h("div", { class: "ta-content acc" }, sheet));
+  const asked = data ? Promise.resolve({ agreement: data }) : api(`account/agreement?id=${encodeURIComponent(a.id)}`);
+  asked.then(async ({ agreement: g }) => {
+    const words = (await fetch(LEGAL.docs[g.lang] ?? LEGAL.docs[LANG]).then((r) => r.json())).doc;
+    const loc = g.lang;
+    const when = new Date(g.at * 1000);
+    const day = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric" }).format(when);
+    const time = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZoneName: "short" }).format(when);
+    const s = g.signer || {};
+    const line = (label, ...value) => (value.some(Boolean) ? [h("dt", {}, label), h("dd", {}, ...value)] : []);
+    const html = (markup) => { const d = h("div", { class: "agr-doc-html" }); d.innerHTML = markup; return d; };
+    const device = s.device ? [deviceName(s.device) || s.device, deviceName(s.device) ? h("small", { dir: "ltr" }, s.device) : null] : [];
+    const doc = h("article", { class: "agr-doc", lang: loc, dir: loc === "ar" ? "rtl" : "ltr" },
+      h("header", { class: "agr-doc-top" },
+        h("img", { class: "agr-doc-logo", src: "/images/logo-light.svg", alt: "", width: "120", height: "32" }),
+        h("span", {}, words.docSigned.replace("{date}", day))),
+      h("h3", { class: "agr-doc-title" }, a.kind === "order" ? words.docOrder : words.docAccount),
+      a.kind === "order" && a.order ? h("p", { class: "agr-doc-ref" }, agreementName(a, words)) : null,
+      g.statement ? h("section", { class: "agr-doc-part" },
+        h("h4", {}, words.docStatement),
+        h("p", { class: "agr-doc-box" }, h("span", { class: "agr-doc-tick", "aria-hidden": "true" }, icon("check")), g.statement)) : null,
+      ...g.texts.map((x) => h("section", { class: "agr-doc-part", lang: x.lang },
+        x.html ? [h("h4", {}, x.title), html(x.html)] : [h("h4", {}, LEGAL.pages[x.page]?.name ?? x.page), h("p", { class: "agr-doc-missing" }, words.docMissing)])),
+      h("footer", { class: "agr-doc-sign" },
+        h("h4", {}, words.docDetails),
+        h("dl", {},
+          ...line(words.docName, s.name),
+          ...line(words.docEmail, s.email ? h("span", { dir: "ltr" }, s.email) : null),
+          ...line(words.docTime, time),
+          ...line(words.docIp, s.ip ? h("span", { dir: "ltr" }, s.ip) : null),
+          ...line(words.docPlace, s.place),
+          ...line(words.docDevice, ...device),
+          ...(a.kind === "order" && a.order ? line(words.docOrderNo, h("span", { dir: "ltr" }, a.order)) : [])),
+        h("p", { class: "agr-doc-note" }, words.docNote)));
+    sheet.removeAttribute("aria-busy");
+    sheet.append(doc);
+    requestAnimationFrame(() => sheet.classList.add("is-in"));
+  }).catch((e) => { sheet.removeAttribute("aria-busy"); sheet.append(h("p", { class: "ta-why" }, friendly(e))); });
 }
 
 /** The linked accounts' marks in a glass pill: coloured when linked, faint when not; checked again as it opens. */
