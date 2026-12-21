@@ -13,6 +13,7 @@
  * CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID for the reviewers' names (without them the names on disk stay).
  * Files are rewritten only when their content changed, so an unchanged shop makes no commit.
  */
+import { D1, d1Query } from "./lib/d1.ts";
 import { readFile, writeFile } from "node:fs/promises";
 import { decodeEntities, etsyGet, type EtsyPage } from "./lib/etsy-api.ts";
 
@@ -34,9 +35,6 @@ interface RawShop {
 }
 interface RawReview { listing_id?: number | null; transaction_id?: number | null; rating?: number | null; review?: string | null; created_timestamp?: number | null }
 
-/** The panel's D1 (psychicmien-panel), read only, for the reviewers' names (user's choice, 2026-12-20). */
-const PANEL_D1 = "ef02c0f3-f1b8-4aec-9a9c-22a1f79d483d";
-
 /** "sarah jane MILLER" → "Sarah M.": the first name and the last name's initial, nothing more ever leaves the panel. */
 function shortName(full: string | null | undefined): string | null {
   const words = (full ?? "").normalize("NFC").split(/\s+/).map((w) => w.replace(/[^\p{L}'-]/gu, "")).filter((w) => /\p{L}/u.test(w));
@@ -51,9 +49,7 @@ function shortName(full: string | null | undefined): string | null {
  * null when it cannot be read, so the names already on disk stay.
  */
 async function reviewerNames(txIds: number[]): Promise<Map<number, string> | null> {
-  const token = env("CLOUDFLARE_API_TOKEN");
-  const account = env("CLOUDFLARE_ACCOUNT_ID");
-  if (!token || !account || txIds.length === 0) return null;
+  if (txIds.length === 0) return null;
   const out = new Map<number, string>();
   try {
     // D1 binds at most 100 parameters a query.
@@ -61,14 +57,9 @@ async function reviewerNames(txIds: number[]): Promise<Map<number, string> | nul
       const ids = txIds.slice(i, i + 90);
       const sql = `SELECT j.value ->> 'transactionId' AS tx, o.buyer_name AS name FROM etsy_orders o, json_each(o.items_json) j
         WHERE CAST(j.value ->> 'transactionId' AS TEXT) IN (${ids.map(() => "?").join(",")})`;
-      const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/d1/database/${PANEL_D1}/query`, {
-        method: "POST",
-        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-        body: JSON.stringify({ sql, params: ids.map(String) }),
-      });
-      const body = (await res.json()) as { success?: boolean; result?: { results?: { tx: string | number; name: string | null }[] }[] };
-      if (!res.ok || !body.success) throw new Error(`HTTP ${res.status}`);
-      for (const row of body.result?.[0]?.results ?? []) {
+      const rows = await d1Query<{ tx: string | number; name: string | null }>(D1.panel, sql, ids.map(String));
+      if (!rows) return null;
+      for (const row of rows) {
         const name = shortName(row.name);
         if (name) out.set(Number(row.tx), name);
       }

@@ -13,8 +13,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
-- [ ] **[Sen]** İlk kampanya kuponları: ad, oran, süre, kullanım sınırı; hangi üyelere (Kuponlarım:
-      `npm run coupon -- give KOD e-posta… | --all`). [Ödeme-sonraki 0.4]
+- [ ] **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
 - [ ] **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
 
 ## 2. Ödeme: sepeti doğrulamak (önce bu)
@@ -62,7 +61,16 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       talepleri (iki dokunuşla tek tuşla iade Whop'tan, reddet), Üyeler (sipariş, harcama). Test + build geçti.
 - [x] **[Ben]** 1. aşama yayında (2026-12-21): panele `WHOP_API_KEY` secret'ı, `npm run cf:deploy` (sürüm 1d237d71).
 - [ ] **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene.
-- [ ] **[Ben]** Kuponlar: Whop'ta kod oluştur, üyelere ver / herkese aç, kullanım ve süre (bugünkü `npm run coupon`'un yerine).
+- [x] **[Ben]** İndirimler ve kuponlar (2026-12-21, panel D67): mağaza indirimi tek yerden (panel → `sales` → eşitleme
+      `sale.json` + Whop fiyatları birlikte; Etsy'den ayrı); kupon kampanyaları: herkese açık kod ya da gruptaki her üyeye
+      tek kullanımlık kendi kodu (sepet, favori, yeniden gel, hoş geldin, doğum günü, teşekkür, özür, pazarlama), yüzde ya
+      da tutar, bir okumaya ya da bütün sepete, süre / sınır / kişi başı / ilk alışveriş; kampanya sayfasında kodlar,
+      sipariş ve ciro, bitirme. Sitede `?code=` bağlantısı ödemede kendiliğinden uygulanır; üyenin kodu hemen çalışır.
+      `npm run coupon` kaldırıldı. Whop eşitlemesinin 20 Aralık'tan beri sessizce çöktüğü bulundu ve düzeldi.
+- [ ] **[Sen]** Panel → "Siteye gönder" için GitHub anahtarı (adımlar sohbette); o zamana kadar değişiklik siteye en
+      geç 6 saatte (ve gece 00:01'de) yansır.
+- [ ] **[Ben]** Otomatik kampanyalar: kural olarak (ör. sepette 24 saat bekleyen, 60 gündür gelmeyen, doğum günü) her
+      gün kendiliğinden kod verilir ve üyeye 5 dilde e-posta gider (WizyClub API'nin cron'u ve e-postası).
 - [ ] **[Ben]** Ürünler: `wizyclub` D1'inde ürün tabloları (ad, açıklama, fiyat, indirim, resimler, form soruları, 5 dil);
       bugünkü Etsy verisi bir kez aktarılır; resimler Cloudflare R2'ye; panelde düzenleme; kayıtta 5 dile çeviri; site
       derlemesi ürünleri D1'den okur (`sync-etsy.ts` yerine), Whop fiyatları D1'den; kayıttan sonra site kendiliğinden

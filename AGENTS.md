@@ -64,10 +64,17 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
 - **A member's things live only in D1** (user's rule, 2026-12-20): favorites, cart, orders, coupons
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written
-  by Whop's webhook (`api/src/webhook.ts`); coupons are given with `npm run coupon` (`scripts/coupon.ts`).
+  by Whop's webhook (`api/src/webhook.ts`); coupons are given in the panel's WizyClub mode.
 - **Brand name** lives only in `src/config/site.ts`.
-- **Sale:** one setting, `SALE.percent` in `src/config/site.ts`. Every price shows the Etsy price struck through and the
-  sale price beside it; the announcement text uses `{percent}`. 0 turns it off. Keep it equal to the Etsy shop's sale.
+- **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
+  D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to
+  `src/data/shop/sale.json` (read by `SALE` in `src/config/site.ts`) and `sync-whop.ts` prices the Whop plans from the same
+  file in the same run; a sale goes out only together with its Whop prices, so the price shown is the price charged.
+  Every price shows the full price struck through and the sale price beside it; the announcement text uses `{percent}`.
+  The site's sale is separate from the Etsy shop's (user's choice, 2026-12-21). Coupons: public codes, or a unique
+  single-use code per member of a group; a member's own coupons work at checkout at once (from the account), public
+  ones once the sync has run; `?code=` on any page is applied at checkout (`src/scripts/site/promo-link.js`). The panel's
+  "Siteye gönder" runs the sync (`GITHUB_SYNC_TOKEN` in the panel); otherwise it runs every 6 h and at 00:01 Türkiye.
 - **Icons:** Lucide only, via `@lucide/astro` with per-icon imports (`import Star from "@lucide/astro/icons/star"`).
   No emoji or text glyphs (→ ★ ⚡) as icons. No arrow icons on buttons or links (exceptions, asked for: the
   announcement link shows a move-right arrow on mouse hover; on the home page the tarot's closing button shows

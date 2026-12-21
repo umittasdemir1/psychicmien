@@ -16,7 +16,7 @@
     "translate:listings": "node --experimental-strip-types scripts/translate-listings.ts",
     "gen:horoscopes": "node --experimental-strip-types scripts/generate-horoscopes.ts",
     "sync:whop": "node --experimental-strip-types scripts/sync-whop.ts",
-    "coupon": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/coupon.ts",
+    "sync:shop": "node --experimental-strip-types scripts/sync-shop.ts",
     "gws": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/google-workspace.ts",
     "api:types": "wrangler types -c api/wrangler.jsonc api/worker-configuration.d.ts",
     "api:check": "npm run api:types && tsc -p api",

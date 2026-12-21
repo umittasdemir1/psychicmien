@@ -5,11 +5,11 @@ name: Sync Etsy data
 on:
   schedule:
     - cron: "17 */6 * * *"
+    # just after midnight in Türkiye (21:00 UTC): a sale set to start or end on a day does so on time
+    - cron: "1 21 * * *"
   workflow_dispatch:
-  # A new sale percent (SALE in src/config/site.ts) reaches the Whop prices at once, not at the next 6-hour run.
-  push:
-    branches: [main]
-    paths: [src/config/site.ts]
+  # The panel's "Siteye gönder" (WizyClub → İndirimler ve kuponlar) runs it by workflow_dispatch: a new sale or code
+  # reaches the site and the Whop prices at once, not at the next run.
 permissions:
   contents: write
 concurrency:
@@ -52,14 +52,23 @@ jobs:
       # Whop price records (the site's payment form): one hidden plan per reading at the site's sale price, moved
       # whenever the Etsy price or SALE.percent changes. A failure keeps the old prices; the site does not sell a reading
       # whose Whop price differs from the one it shows.
+      # The sale in force, from WizyClub's database (set in the panel), into src/data/shop/sale.json; sync:whop prices
+      # the Whop plans from the same file just below, so the site and Whop always agree.
+      - run: npm run sync:shop
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - run: npm run sync:whop
+        id: whop
         continue-on-error: true
         env:
           WHOP_API_KEY: ${{ secrets.WHOP_API_KEY }}
       - name: Commit changes
         id: commit
         run: |
-          git add src/data/etsy src/data/fx src/data/whop
+          # a new sale goes out only together with the Whop prices made from it
+          if [ "${{ steps.whop.outcome }}" != "success" ]; then git checkout -- src/data/shop; echo "Whop not synced: sale kept"; fi
+          git add src/data/etsy src/data/fx src/data/whop src/data/shop
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

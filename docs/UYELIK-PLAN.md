@@ -146,7 +146,7 @@ değil, süreli KV kayıtlarında.
       `PUT|DELETE /favorites/{id}`, `PUT /cart` (hızlı dokunuşlar 0,4 sn'de tek istek); `GET /store` yalnız hata
       sonrası). Menüdeki hesap kartı `wz_me` çerezinden (kullanıcı adı, ad, resim) her sayfada anında çizilir; misafirin
       listeleri ve sepeti tarayıcıda, girişte hesaba taşınır ve tarayıcıdan silinir. Siparişler Whop webhook'undan
-      (`POST /webhooks/whop`), kuponlar `npm run coupon` ile.
+      (`POST /webhooks/whop`), kuponlar panelden (WizyClub → İndirimler ve kuponlar, 2026-12-21).
 - [x] 4.6 **[Ben]** `public/_headers` dosyasında CSP: `api.wizyclub.com`, Turnstile ve Google adreslerine izin.
       (2026-12-20: sitede CSP yok, engelleyen bir şey yok; CSP eklenirse bu üç adres eklenmeli.)
 - [x] 4.7 **[Ben]** Gizlilik politikası 5 dilde hesaplara göre güncellendi (2026-12-20): hesapta tutulanlar, Google

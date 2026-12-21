@@ -7,6 +7,7 @@ import { currencyCode, money } from "./site/currency.js";
 import { data } from "./site/saved.js";
 import { cartGet, cartReady } from "./site/cart.js";
 import { member } from "./site/member.js";
+import { promoLinkCode } from "./site/promo-link.js";
 
 const WHOP_SCRIPT = "https://cdn.whop.com/elements/amber/elements.js";
 // Whop's metadata: at most 40 string pairs, each value at most 512 characters (tried against Whop, 2026-12-19). A
@@ -249,20 +250,41 @@ async function sha256(text) {
 }
 
 // The discount code field (as shop checkouts). The page knows the active codes only by their SHA-256 hash
-// (scripts/sync-whop.ts): a code the buyer types is hashed and looked up, the discount and the new total are shown,
-// and Whop's form opens again with the code, which Whop itself checks and applies at payment.
-promoForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const input = promoForm.elements.namedItem("code");
-  const code = input.value.trim();
-  if (!code) return;
+// (scripts/sync-whop.ts), and a signed-in member's own coupons from the account (site/member.js), so a code given in
+// the panel a moment ago works at once. A code the buyer types (or brought in a ?code= link, site/promo-link.js) is
+// looked up, the discount and the new total are shown, and Whop's form opens again with the code, which Whop itself
+// checks and applies at payment.
+const fitsCart = (entry) => entry.product === null || lines.some((l) => products[l.id] === entry.product);
+const live = (entry) => !entry.expires || Date.parse(entry.expires) > Date.now();
+
+/** A signed-in member's unused coupon with this code, in the shape of a promos.json entry. */
+function memberEntry(code) {
+  const c = member.on ? member.coupons.find((x) => !x.used && x.code.toLowerCase() === code.toLowerCase()) : null;
+  if (!c) return null;
+  return {
+    type: c.type, amount: c.amount, currency: (c.currency ?? "usd").toLowerCase(),
+    product: c.listing ? (products[c.listing] ?? "none") : null,
+    expires: c.expires ? new Date(c.expires * 1000).toISOString() : null, newOnly: false,
+  };
+}
+
+async function findEntry(code) {
+  const own = memberEntry(code);
+  if (own) return live(own) && fitsCart(own) ? own : null;
   const hash = await sha256(code.toLowerCase());
-  const entry = promos.find((p) => p.hash === hash && (!p.expires || Date.parse(p.expires) > Date.now()) &&
-    (p.product === null || lines.some((l) => products[l.id] === p.product)));
+  return promos.find((p) => p.hash === hash && live(p) && fitsCart(p)) ?? null;
+}
+
+/** Takes a code: true when it gives this cart a discount. `quiet`: a code from a link that does not fit says nothing. */
+async function applyCode(code, quiet = false) {
+  const input = promoForm.elements.namedItem("code");
+  const entry = code ? await findEntry(code) : null;
   if (!entry) {
-    promoMsg.hidden = false;
-    input.setAttribute("aria-invalid", "true");
-    return;
+    if (!quiet) {
+      promoMsg.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+    }
+    return false;
   }
   promoMsg.hidden = true;
   input.removeAttribute("aria-invalid");
@@ -271,6 +293,12 @@ promoForm.addEventListener("submit", async (e) => {
   promoForm.hidden = true;
   drawTotals();
   openPayment();
+  return true;
+}
+
+promoForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  applyCode(promoForm.elements.namedItem("code").value.trim());
 });
 promoChip.querySelector("button").addEventListener("click", () => removePromo());
 
@@ -282,6 +310,14 @@ document.addEventListener("wizy:currency", () => {
 });
 document.addEventListener("wizy:cart", () => cartReady.then(draw));
 cartReady.then(draw, draw);
+// A code brought in a link (?code=…, kept by site/promo-link.js) is tried once the cart is drawn; a member's own
+// coupons arrive with the account, so it is tried again then.
+const linkCode = promoLinkCode();
+if (linkCode) {
+  const tryLink = () => { if (!promo && lines.length) applyCode(linkCode, true); };
+  cartReady.then(tryLink, () => {});
+  document.addEventListener("wizy:member", tryLink);
+}
 
 // The exchange rate window (the underlined words under the totals): each reading's price in the chosen currency and in
 // dollars, the total, the site's rate and its date, then why Whop's form can show a slightly different amount. Drawn
