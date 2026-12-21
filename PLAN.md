@@ -29,7 +29,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon, `orders@wizyclub.com`'dan. [Ödeme 4A]
 - [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 
-## 3. Üyelik (canlıda) ve panel — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
+## 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
 
 - [ ] **[Sen]** Canlıda gerçek telefonlarla dene (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
       Arapça); gördüğünü yaz. [Üyelik 6.3]
@@ -38,8 +38,6 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Ben]** "Verini indir" (`GET /me/export`); şimdilik istek legal@ adresine e-postayla. [Üyelik 3.5]
 - [ ] **[Ben]** API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap). [Üyelik 3.7]
 - [ ] **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
-- [ ] **[Ben]** **The Dottie paneliyle birleştirme:** panel `wizyclub` D1'ini de okur; müşteri kartında "WizyClub üyesi",
-      üyeler listesi, Etsy müşterileriyle e-postadan eşleme, ortak e-posta çıkış listesi. [Üyelik 5]
 - [x] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında (2026-12-20): Whop webhook'u (tüm olay
       türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
       eski test ödemesi siparişlere yazıldı.
@@ -49,14 +47,30 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       bilgileri ve ödeme yöntemini D1'e yazar; bilgiler her gece, ödemeden 30 gün sonra silinir (cron). "İade talep et":
       neden + not → D1 `refund_requests` + `orders@wizyclub.com`'a e-posta; iade gelince talep kendiliğinden kapanır.
       Menüdeki Siparişler satırı bu sayfaya gider. Yerel önizleme: `?demo=1`.
-- [ ] **[Ben]** **Panelden tek tuşla iade** (panel reposu `umittasdemir1/etsy`; panelde başka işler bitince, kullanıcının
-      kararı 2026-12-21; o zamana kadar iade Whop'tan elle, talep kendiliğinden kapanır): panel `wizyclub` D1'indeki iade
-      taleplerini gösterir, "İade et" Whop API'siyle iadeyi yapar; Whop'un webhook'u siparişi "İade edildi" yapar.
-      Whop'u elle açmak gerekmez.
-- [ ] **[Ben]** Sonra: teslim durumu (Hazırlanıyor / Teslim edildi) panelden sipariş sayfasına.
-- [ ] **[Ben]** Whop siparişleri panelde, Etsy siparişlerinin yanında: panel `wizyclub` D1'indeki `orders` tablosunu
-      okur (webhook artık wizyclub-api'de). [Ödeme 4B, sonraki 5.1]
 - [ ] **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
+
+## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
+
+Kullanıcının kararı (2026-12-21): WizyClub'ın yönetimi panelde. Sağ üstteki WizyClub düğmesi paneli **WizyClub
+moduna** çevirir (sekmeler WizyClub'ınki olur, tekrar basınca Etsy paneline dönülür); panelin stili aynı kalır.
+Ürünler artık Etsy'den çekilmez: sitenin kataloğu panelden yönetilir, **Etsy'den tamamen ayrı** (Etsy'den yalnız
+yorumlar okunur). Panel `wizyclub` D1'ine bağlı (`WIZY`); şema ve migration'lar bu repoda (`api/migrations/`).
+Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
+
+- [x] **[Ben]** 1. aşama kodu (2026-12-21, panel `cbee679`): WizyClub düğmesi ve modu; Genel bakış (30 gün ciro,
+      bekleyen iade, üyeler), Siparişler (filtre, arama; tek sipariş: okumalar, gönderilen bilgiler, ödeme), İade
+      talepleri (iki dokunuşla tek tuşla iade Whop'tan, reddet), Üyeler (sipariş, harcama). Test + build geçti.
+- [ ] **[Ben]** 1. aşamayı yayına al: panele `WHOP_API_KEY` secret'ı, `npm run cf:deploy`; canlıda bak.
+- [ ] **[Ben]** Kuponlar: Whop'ta kod oluştur, üyelere ver / herkese aç, kullanım ve süre (bugünkü `npm run coupon`'un yerine).
+- [ ] **[Ben]** Ürünler: `wizyclub` D1'inde ürün tabloları (ad, açıklama, fiyat, indirim, resimler, form soruları, 5 dil);
+      bugünkü Etsy verisi bir kez aktarılır; resimler Cloudflare R2'ye; panelde düzenleme; kayıtta 5 dile çeviri; site
+      derlemesi ürünleri D1'den okur (`sync-etsy.ts` yerine), Whop fiyatları D1'den; kayıttan sonra site kendiliğinden
+      yeniden kurulur. `SALE.percent` panele taşınır.
+- [ ] **[Ben]** Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
+- [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
+      siparişlerinin yanında (Genel bakış, Analiz).
+- [ ] **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
+      ortak e-posta çıkış listesi.
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 

@@ -30,14 +30,14 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   account as the private panel. Deployed only from GitHub Actions (`deploy.yml`, secrets `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and
   unlimited, Worker invocations count against the free-plan limits shared with the panel. Do not add Cloudflare D1
-  either, for the same reason. Never touch the account's other Workers (`psychicmien-panel`, `thedottiefamily`, ...).
+  either, for the same reason. Never touch the account's other Workers (`thedottiefamily`, ...), except the panel `psychicmien-panel` for the WizyClub mode below.
   The account is on Workers Paid since 2026-12-20; the static site still keeps no Worker code and no D1.
 - **Members API (`api/`):** the one exception, a separate Worker `wizyclub-api` on api.wizyclub.com with its own
   `api/wrangler.jsonc`, its own D1 `wizyclub` (migrations in `api/migrations/`) and KV, and Cloudflare Email Sending
   from `noreply@mail.wizyclub.com` (no Resend). Plan: `docs/UYELIK-PLAN.md`. Ported from Solimbic's accounts (repo
   `umittasdemir1/solimbic`, `handoff/psychicmien/README.md`); the account screens look exactly like Solimbic's
   (user's rule). Sign-in by emailed code, optional password, Google; birth date required (18+); delete account.
-  Never touches the panel's D1 or token; the panel reads `wizyclub` later, not the other way. Only signed-in visitors
+  Never touches the panel's D1 or token. Only signed-in visitors
   call it (a "signed in" marker cookie), so the static pages stay free. Open to all since 2026-12-20
   (`ACCOUNTS.enabled`); a change to what accounts collect must also change the privacy policy (`src/content/legal/*/privacy.md`).
   `npm run api:check` type-checks it (`api:types` regenerates the git-ignored `worker-configuration.d.ts`).
@@ -47,6 +47,11 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   `src/styles/account.css`, words in `src/i18n/account.ts` (every language typed against English) served as
   `/data/account-{lang}.json`, settings and icons in `AccountKit.astro`. With `enabled` false, `?accounts=1` on any page
   shows them in that browser for private testing (`?accounts=0` hides them).
+- **The panel's WizyClub mode** (user's choice 2026-12-21; decision D66 in the panel repo `umittasdemir1/etsy`, clone
+  `/workspaces/etsy`, which has its own rules): a WizyClub logo button at the panel's top right swaps its tabs for
+  WizyClub's. The panel binds `wizyclub` as `WIZY`: orders, refund requests (one-tap refund through Whop), members; next
+  coupons and the site's products, managed there and separate from Etsy. The schema stays here (`api/migrations/`); the
+  panel never migrates it, and a schema change here also updates the panel's `tests/fixtures/wizyclub-schema.sql`.
 - **Where things live:** the page frame is `src/layouts/Base.astro` with its parts in `src/components/site/` (header,
   menu, search, footer, saved dialog); styles in `src/styles/`, one file per part of the site, imported in order by
   `global.css`; browser code in `src/scripts/` (`site/` runs on every page), loaded with `<script>import "…";</script>`
