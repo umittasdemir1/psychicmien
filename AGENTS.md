@@ -74,7 +74,9 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   The site's sale is separate from the Etsy shop's (user's choice, 2026-12-21). Coupons: public codes, or a unique
   single-use code per member of a group; a member's own coupons work at checkout at once (from the account), public
   ones once the sync has run; `?code=` on any page is applied at checkout (`src/scripts/site/promo-link.js`). The panel's
-  "Siteye gönder" runs the sync (`GITHUB_SYNC_TOKEN` in the panel); otherwise it runs every 6 h and at 00:01 Türkiye.
+  "Siteye gönder" runs the sync (`GITHUB_SYNC_TOKEN` in the panel), and so does the panel's minute cron at a sale's start
+  and end minute (set to the minute in the panel; `until` in sale.json is that moment); otherwise it runs every 6 h and at
+  00:01 Türkiye.
 - **Icons:** Lucide only, via `@lucide/astro` with per-icon imports (`import Star from "@lucide/astro/icons/star"`).
   No emoji or text glyphs (→ ★ ⚡) as icons. No arrow icons on buttons or links (exceptions, asked for: the
   announcement link shows a move-right arrow on mouse hover; on the home page the tarot's closing button shows

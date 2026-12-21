@@ -30,7 +30,8 @@ export const ETSY_ATTRIBUTION =
  * The sync job (scripts/sync-shop.ts) writes the sale in force to src/data/shop/sale.json and, in the same run, prices
  * the Whop plans at it (sync-whop.ts), so the price shown is always the price charged. Every price on the site shows
  * the full price struck through and the sale price beside it; the announcement text says the same percent
- * ("{percent}"). percent 0: no sale. `until` is the sale's last day (Türkiye time), for the cart reminder's time left.
+ * ("{percent}"). percent 0: no sale. `until` is the moment the sale ends (ISO, Türkiye time; the panel sets it to the minute), for the cart reminder's
+ * time left.
  * The panel's "Siteye gönder" runs the job at once; otherwise it runs every 6 hours and just after midnight (Türkiye).
  */
 export const SALE: { percent: number; until: string | null } = { percent: saleData.percent, until: saleData.until };

@@ -15,7 +15,8 @@ const t = useT(lang);
 // and at the end of that line the time left to its real last moment (SALE.until, Türkiye time), small and grey;
 // without one, the reading's price. It says "%20 Off" in every language (user's choice, 2026-12-21).
 const off = SALE.percent > 0 ? `%${SALE.percent} Off` : "";
-const until = SALE.percent > 0 && SALE.until ? `${SALE.until}T23:59:59+03:00` : "";
+// (a bare day, as written before 2026-12-21, ends at that Türkiye day's end)
+const until = SALE.percent > 0 && SALE.until ? (SALE.until.length === 10 ? `${SALE.until}T23:59:59+03:00` : SALE.until) : "";
 ---
 
 <aside class="cart-remind" aria-label={t("cart.title")} data-until={until} data-ends={t("cart.remindEnds")} hidden>

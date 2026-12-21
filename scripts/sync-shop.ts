@@ -11,8 +11,8 @@ import { D1, d1Query } from "./lib/d1.ts";
 const OUT = new URL("../src/data/shop/sale.json", import.meta.url);
 const now = Math.floor(Date.now() / 1000);
 
-/** Unix seconds → the Türkiye calendar day (YYYY-MM-DD), the sale's last day as the site shows it. */
-const trDay = (s: number) => new Date((s + 3 * 3600) * 1000).toISOString().slice(0, 10);
+/** Unix seconds → the moment just after the sale's last second, in Türkiye time ("2026-12-31T15:00:00+03:00"). */
+const trEnd = (s: number) => `${new Date((s + 1 + 3 * 3600) * 1000).toISOString().slice(0, 19)}+03:00`;
 
 const rows = await d1Query<{ id: number; percent: number; ends_at: number | null }>(
   D1.wizyclub,
@@ -29,7 +29,7 @@ if (!rows) {
   console.log("The sale on disk stays");
 } else {
   const s = rows[0];
-  const sale = s ? { id: s.id, percent: s.percent, until: s.ends_at ? trDay(s.ends_at) : null } : { id: null, percent: 0, until: null };
+  const sale = s ? { id: s.id, percent: s.percent, until: s.ends_at ? trEnd(s.ends_at) : null } : { id: null, percent: 0, until: null };
   const json = `${JSON.stringify(sale, null, 2)}\n`;
   if ((await readFile(OUT, "utf8").catch(() => "")) === json) console.log(`Sale unchanged (${sale.percent}%)`);
   else {
