@@ -20,7 +20,8 @@ const targets = Object.fromEntries(LOCALES.map((l) => [l, localeUrl(l)]));
       try { chosen = localStorage.getItem("wizy.lang") || ""; } catch {}
       const prefs = [chosen, ...(navigator.languages?.length ? navigator.languages : [navigator.language || ""])];
       const hit = prefs.map((p) => p.slice(0, 2).toLowerCase()).find((p) => p in targets);
-      location.replace(hit ? targets[hit] : fallback);
+      // the address's ?query and #hash go along (a shared link's ?code=… must reach the site)
+      location.replace((hit ? targets[hit] : fallback) + location.search + location.hash);
     </script>
   </head>
   <body><a href={fallback}>Continue</a></body>
