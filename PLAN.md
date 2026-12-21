@@ -80,9 +80,9 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       D1'de (`translate-products.ts`, yalnız İngilizcesi değişenler), Whop fiyatları aynı dosyadan; Etsy'den artık yalnız
       yorumlar ve mağaza bilgisi. Panelde WizyClub → Ürünler: liste, düzenleme, yeni okuma; kayıt siteyi eşitler.
 - [ ] **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
-- [ ] **[Sen + Ben]** Ürünler, 2. aşama: resim yükleme (Cloudflare R2; panelden sürükle-bırak, sıralama). **[Sen]** R2'yi
-      Cloudflare'de aç ve API anahtarlarına R2 izni ver (şu an iki anahtarda da yok). Resimler o zamana kadar Etsy'nin
-      sunucusundan (adres olarak) gösterilir.
+- [x] **[Ben]** Ürünler, 2. aşama (2026-12-22): resim yükleme. R2 kovası `wizyclub-products`, img.wizyclub.com; panelde
+      "Resim yükle" (tarayıcı 1140/794/570 ve 300 kare boyutları yapar), Sola / Sağa / Sil, ilki kapak. Aktarılan okumaların
+      resimleri hâlâ Etsy'nin sunucusundan; istenirse bir kez R2'ye taşınır.
 - [ ] **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
 - [ ] **[Ben]** Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy

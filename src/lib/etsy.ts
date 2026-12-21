@@ -37,8 +37,15 @@ export interface Listing {
   texts: Partial<Record<Locale, Omit<ListingText, "lang">>>;
 }
 
-/** The same Etsy picture in another of Etsy's fixed sizes (570xN, 794xN, 1140xN, 300x300, ...), from its fullxfull URL. */
-export const etsySized = (fullUrl: string, size: string) => fullUrl.replace("il_fullxfull.", `il_${size}.`);
+/**
+ * A reading's picture in one of the sizes pages use (570xN, 794xN, 1140xN, 300x300). WizyClub's own pictures
+ * (img.wizyclub.com, uploaded in the panel: a folder with 1140/794/570 wide and a 300 square) and Etsy's (its server
+ * makes the size from the fullxfull URL); any other address is used as it is.
+ */
+export const etsySized = (fullUrl: string, size: "570xN" | "794xN" | "1140xN" | "300x300") =>
+  fullUrl.startsWith("https://img.wizyclub.com/")
+    ? fullUrl.replace(/\/1140\.(webp|jpg)$/, `/${parseInt(size, 10)}.$1`)
+    : fullUrl.replace("il_fullxfull.", `il_${size}.`);
 
 export interface Shop {
   id: number | null;

@@ -17,8 +17,9 @@ interface Row { id: number; price_cents: number; categories: string; tags: strin
 interface TextRow extends ProductText { product_id: number; lang: Lang }
 interface ImageRow { product_id: number; url: string }
 
-/** Etsy's picture server makes the card size from the full one; other pictures are served as they are. */
-const smallOf = (url: string) => (url.includes("il_fullxfull.") ? url.replace("il_fullxfull.", "il_570xN.") : url);
+/** The card size (570 wide): WizyClub's own pictures (img.wizyclub.com, a folder per picture) and Etsy's come in it. */
+const smallOf = (url: string) =>
+  url.startsWith("https://img.wizyclub.com/") ? url.replace(/\/1140\.(webp|jpg)$/, "/570.$1") : url.replace("il_fullxfull.", "il_570xN.");
 
 async function main() {
   const q = <T>(sql: string) => d1Query<T>(D1.wizyclub, sql);
