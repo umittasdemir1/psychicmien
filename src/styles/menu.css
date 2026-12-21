@@ -1119,7 +1119,7 @@ a.pref-saved {
   color: var(--muted);
 }
 
-/* What a coupon takes off, in large figures in the brand's red gradient; the % or currency sign smaller beside it. */
+/* What a coupon takes off, in large red figures; the % or currency sign smaller beside it. */
 .coupon-off {
   display: inline-flex;
   flex: none;
@@ -1127,9 +1127,7 @@ a.pref-saved {
   justify-content: center;
   min-inline-size: 4.5rem;
   padding-block: 2px;
-  background: var(--band-gradient);
-  background-clip: text;
-  color: transparent;
+  color: var(--ink);
   font-family: var(--font-sans), var(--font-body);
   font-weight: 800;
   line-height: 1.15;
@@ -1151,8 +1149,14 @@ a.pref-saved {
   font-size: 12px;
 }
 
+/* A coupon has up to three lines: its row grows to them instead of the list's 60px. */
+.saved-list:has(.coupon-row) {
+  grid-auto-rows: auto;
+}
+
 .coupon-row .saved-open {
   gap: 14px;
+  min-block-size: 60px;
   padding-block: 12px;
 }
 
