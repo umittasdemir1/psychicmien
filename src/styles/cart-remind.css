@@ -1,14 +1,16 @@
 /* ---------- The cart reminder (CartReminder.astro, src/scripts/site/cart-reminder.js) ----------
    A small card at the bottom start corner: the first reading's picture, "Your reading is waiting in your cart", its
    name, its price (struck price beside it during a sale) and "+2 more", a button that opens the cart, a close button.
-   The picture fills the card's start side from top to bottom. It rises in softly. Phones: one row across the bottom. */
+   The picture fills the card's start side from top to bottom. It rises in softly. Phones: the same stack, smaller. */
 .cart-remind {
   position: fixed;
   inset-block-end: 20px;
   inset-inline-start: 20px;
   z-index: 60;
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
+  /* The picture's column is as wide as the card is tall (cart-reminder.js measures it), so the square product picture
+     shows whole, never cropped; 140px until measured. */
+  grid-template-columns: var(--pic, 140px) minmax(0, 1fr);
   gap: 16px;
   inline-size: min(480px, calc(100vw - 40px));
   overflow: hidden; /* the picture fills the card's start side, top to bottom, inside its round corners */
@@ -94,7 +96,7 @@
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font-size: 16px;
+  font-size: 17px; /* the same size as the title above it */
   font-weight: 400;
   line-height: 1.2;
 }
@@ -109,10 +111,11 @@
 
 .cr-go {
   justify-self: stretch;
+  border-radius: 8px; /* a small card's corners, not a pill: on a 32px button the card's own 14-18px reads as one */
   min-block-size: 2rem;
   margin-block-start: 4px;
-  padding: 0.35rem 1.1rem;
-  font-size: 14px;
+  padding: 0.4rem 1.1rem;
+  font-size: 17px; /* the same size as the title, like the pill */
 }
 
 .cr-x {
@@ -123,78 +126,53 @@
   block-size: 32px;
 }
 
-/* Phones: one clean row across the bottom: picture, the title over the price, the button, the close. */
+/* Phones: the same stack as on a computer, a little smaller, so every word shows whole on any width: the title,
+   the red pill, the time left, the button the width of the column. Nothing on one cramped row, nothing cut. */
 @media (max-width: 640px) {
   .cart-remind {
     inset-block-end: calc(8px + env(safe-area-inset-bottom));
     inset-inline: 8px;
-    grid-template-columns: 72px minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: var(--pic, 128px) minmax(0, 1fr);
     gap: 12px;
     inline-size: auto;
-    padding-block: 10px;
-    padding-inline: 0 40px;
+    padding-block: 12px;
+    padding-inline: 0 12px; /* the close sits over the title's end, so the rest of the column runs to the edge */
     border-radius: 14px;
   }
 
-  .cr-pic {
-    align-self: stretch;
-    margin-block: -10px;
-  }
-
   .cr-main {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "title title go" "price ends go";
-    align-items: center;
-    column-gap: 10px;
-    row-gap: 0;
+    gap: 4px;
   }
 
   .cr-title {
-    grid-area: title;
-    overflow-x: clip;
-    font-size: 15px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .cr-sale,
-  .cr-price {
-    grid-area: price;
+    padding-inline-end: 26px;
+    font-size: 16px;
+    white-space: normal; /* wraps on a very narrow screen rather than losing words */
   }
 
   .cr-off {
-    padding: 4px 10px;
-    font-size: 14px;
+    padding: 3px 10px;
+    font-size: 16px; /* the same size as the title */
+    white-space: nowrap;
   }
 
   .cr-ends {
-    grid-area: ends;
     font-size: 12px;
   }
 
-  .cr-ends,
-  .cr-price {
-    overflow-x: clip;
-    font-size: 13px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .cr-go {
-    grid-area: go;
-    min-block-size: 2rem;
-    margin: 0;
-    padding: 0.35rem 0.9rem;
-    font-size: 13px;
-    white-space: nowrap;
+    margin-block-start: 4px;
+    padding: 0.4rem 0.6rem;
+    font-size: 16px; /* the same size as the title */
+    line-height: 1.25;
+    text-align: center;
   }
 
   .cr-x {
-    inset-block-start: 50%;
+    inset-block-start: 4px;
+    inset-inline-end: 4px;
     inline-size: 30px;
     block-size: 30px;
-    transform: translateY(-50%);
   }
 }
 

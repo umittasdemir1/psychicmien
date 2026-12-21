@@ -52,12 +52,24 @@ function drawEnds() {
   ticking = setTimeout(() => { if (!box.hidden) drawEnds(); }, 60000);
 }
 
+// The picture's column as wide as the card is tall, so the square picture shows whole. Twice: the new width can
+// rewrap the words beside it and change the height once more.
+function fitPic() {
+  for (let i = 0; i < 3; i++) {
+    const h = Math.round(box.getBoundingClientRect().height);
+    if (box.style.getPropertyValue("--pic") === `${h}px`) break;
+    box.style.setProperty("--pic", `${h}px`);
+  }
+}
+addEventListener("resize", () => { if (!box?.hidden) { box.style.removeProperty("--pic"); fitPic(); } });
+
 const busy = () => menu?.open || !!document.querySelector("dialog[open]");
 
 function show() {
   if (!fill()) return;
   if (!preview) markSeen();
   box.hidden = false;
+  fitPic();
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("is-in")));
 }
 
