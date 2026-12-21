@@ -70,7 +70,9 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to
   `src/data/shop/sale.json` (read by `SALE` in `src/config/site.ts`) and `sync-whop.ts` prices the Whop plans from the same
   file in the same run; a sale goes out only together with its Whop prices, so the price shown is the price charged.
-  Every price shows the full price struck through and the sale price beside it; the announcement text uses `{percent}`.
+  A sale has a name and is a percent or a flat USD amount off each reading (`SALE.type`, `saleCut()` in `site.ts`, used by
+  the site and the Whop prices alike). Every price shows the full price struck through and the sale price beside it; the
+  announcement text uses `{off}`. Checkout refuses a code that would leave less than $1 (Whop cannot charge it).
   The site's sale is separate from the Etsy shop's (user's choice, 2026-12-21). Coupons: public codes, or a unique
   single-use code per member of a group; a member's own coupons work at checkout at once (from the account), public
   ones once the sync has run; `?code=` on any page is applied at checkout (`src/scripts/site/promo-link.js`). The panel's

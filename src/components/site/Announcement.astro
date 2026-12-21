@@ -5,18 +5,26 @@ import MoveRight from "@lucide/astro/icons/move-right";
 import type { Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
-import { ANNOUNCEMENT, SALE } from "../../config/site";
+import { ANNOUNCEMENT, SALE, saleOffText } from "../../config/site";
+import { LOCALE_META } from "../../i18n/locales";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useT(lang);
+// "{off}" in the text is what comes off: "20%", or a flat amount in dollars that the currency menu converts ([data-usd]).
+const [before = "", after = ""] = t("announcement.text", { off: "\u0001" }).split("\u0001");
+const offText = saleOffText(LOCALE_META[lang].tag);
 ---
 
-{ANNOUNCEMENT.enabled && SALE.percent > 0 && (
+{ANNOUNCEMENT.enabled && SALE.on && (
   <aside class="announcement" aria-label={t("announcement.label")}>
     <div class="container-wide">
       <p>
-        {ANNOUNCEMENT.path !== null ? <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{t("announcement.text", { percent: SALE.percent })}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a> : t("announcement.text", { percent: SALE.percent })}
+        {ANNOUNCEMENT.path !== null ? (
+          <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{before}{SALE.type === "flat" ? <span data-usd={SALE.amount}>{offText}</span> : offText}{after}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a>
+        ) : (
+          <>{before}{SALE.type === "flat" ? <span data-usd={SALE.amount}>{offText}</span> : offText}{after}</>
+        )}
       </p>
     </div>
   </aside>

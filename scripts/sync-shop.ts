@@ -14,9 +14,9 @@ const now = Math.floor(Date.now() / 1000);
 /** Unix seconds → the moment just after the sale's last second, in Türkiye time ("2026-12-31T15:00:00+03:00"). */
 const trEnd = (s: number) => `${new Date((s + 1 + 3 * 3600) * 1000).toISOString().slice(0, 19)}+03:00`;
 
-const rows = await d1Query<{ id: number; percent: number; ends_at: number | null }>(
+const rows = await d1Query<{ id: number; type: "percent" | "flat"; amount: number; ends_at: number | null }>(
   D1.wizyclub,
-  `SELECT id, percent, ends_at FROM sales
+  `SELECT id, type, amount, ends_at FROM sales
    WHERE stopped_at IS NULL AND starts_at <= ?1 AND (ends_at IS NULL OR ends_at >= ?1)
    ORDER BY starts_at DESC LIMIT 1`,
   [now],
@@ -29,11 +29,13 @@ if (!rows) {
   console.log("The sale on disk stays");
 } else {
   const s = rows[0];
-  const sale = s ? { id: s.id, percent: s.percent, until: s.ends_at ? trEnd(s.ends_at) : null } : { id: null, percent: 0, until: null };
+  // type: a percent, or US dollars off each reading (SALE in src/config/site.ts)
+  const sale = s ? { id: s.id, type: s.type, amount: s.amount, until: s.ends_at ? trEnd(s.ends_at) : null } : { id: null, type: "percent", amount: 0, until: null };
   const json = `${JSON.stringify(sale, null, 2)}\n`;
-  if ((await readFile(OUT, "utf8").catch(() => "")) === json) console.log(`Sale unchanged (${sale.percent}%)`);
+  const what = sale.amount ? (sale.type === "flat" ? `$${sale.amount} off` : `${sale.amount}% off`) : "none";
+  if ((await readFile(OUT, "utf8").catch(() => "")) === json) console.log(`Sale unchanged (${what})`);
   else {
     await writeFile(OUT, json);
-    console.log(`Sale: ${sale.percent ? `${sale.percent}% until ${sale.until ?? "stopped"}` : "none"}`);
+    console.log(`Sale: ${sale.amount ? `${what} until ${sale.until ?? "stopped"}` : "none"}`);
   }
 }

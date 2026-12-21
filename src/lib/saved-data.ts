@@ -24,7 +24,7 @@ export function savedDataJson(lang: Locale): string {
       t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l.id),
       // the price after the sale (SALE), and Etsy's own while a sale is on
       usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
-      was: SALE.percent > 0 && l.price.currency === "USD" ? l.price.amount : null,
+      was: SALE.on && l.price.currency === "USD" ? l.price.amount : null,
       d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
       // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
       ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l) } : {}),

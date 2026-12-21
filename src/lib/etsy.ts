@@ -7,7 +7,7 @@ import shopFile from "../data/etsy/shop.json";
 import reviewsFile from "../data/etsy/reviews.json";
 import translationsFile from "../data/etsy/translations.json";
 import type { Locale } from "../i18n/locales";
-import { SALE, SITE } from "../config/site";
+import { saleCut, SITE } from "../config/site";
 
 export interface ListingImage {
   /** ~570 px wide, for cards. */
@@ -88,7 +88,7 @@ export function formatPrice(p: Listing["price"], localeTag: string): string {
 }
 
 /** A price with the site-wide sale (SALE in src/config/site.ts) taken off, to the cent. */
-export const saleAmount = (amount: number): number => Math.round(amount * (100 - SALE.percent)) / 100;
+export const saleAmount = (amount: number): number => saleCut(amount);
 
 /** A listing's price after the sale. */
 export const salePrice = (p: Listing["price"]): Listing["price"] => ({ ...p, amount: saleAmount(p.amount) });

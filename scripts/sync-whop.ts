@@ -2,7 +2,7 @@
  * Keeps one Whop price record per Etsy reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
  *
  * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
- * API) whose price is the price the site shows (the Etsy price with SALE.percent taken off). Nothing is listed on
+ * API) whose price is the price the site shows (the Etsy price with the site-wide sale taken off). Nothing is listed on
  * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
  * match. Readings that left the Etsy shop have their plan archived. Every plan allows more than one unit per order
  * (allow_multiple_quantity), for the quantity on the reading's page; plans made before that are switched on once.
@@ -20,7 +20,7 @@
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { SALE } from "../src/config/site.ts";
+import { saleCut } from "../src/config/site.ts";
 
 const BASE = "https://api.whop.com/api/v1";
 const API_VERSION = "2026-12-16-2";
@@ -42,7 +42,7 @@ interface Listing {
 interface PlanEntry {
   product: string;
   plan: string;
-  /** USD, what the buyer pays: the Etsy price with SALE.percent off. */
+  /** USD, what the buyer pays: the Etsy price with the site-wide sale off. */
   price: number;
   title: string;
   /** The plan allows a quantity above 1 (allow_multiple_quantity). */
@@ -56,8 +56,8 @@ interface PlansFile {
   plans: Record<string, PlanEntry>;
 }
 
-/** Same as saleAmount() in src/lib/etsy.ts: the price with the site-wide sale taken off, to the cent. */
-const saleAmount = (amount: number): number => Math.round(amount * (100 - SALE.percent)) / 100;
+/** The price with the site-wide sale taken off, to the cent: saleCut() in src/config/site.ts, as the site shows it. */
+const saleAmount = saleCut;
 
 /** Same as shortTitle() in src/lib/etsy.ts: the name before " - " / " | ", without "Same Hour"; Whop allows 80 chars. */
 function shortTitle(title: string): string {

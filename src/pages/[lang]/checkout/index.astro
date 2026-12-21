@@ -114,7 +114,7 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
               <input name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={t("checkout.promoPlaceholder")} aria-label={t("checkout.promoPlaceholder")} />
               <button type="submit">{t("checkout.promoApply")}</button>
             </form>
-            <p id="checkout-promo-msg" class="checkout-promo-msg" role="status" hidden>{t("checkout.promoInvalid")}</p>
+            <p id="checkout-promo-msg" class="checkout-promo-msg" role="status" data-invalid={t("checkout.promoInvalid")} data-low={t("checkout.promoTooLow")} hidden>{t("checkout.promoInvalid")}</p>
             <script type="application/json" id="checkout-promos" set:html={JSON.stringify({ promos: allPromos(), products: productIds() })} />
           </div>
 

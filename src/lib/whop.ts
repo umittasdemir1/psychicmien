@@ -24,7 +24,7 @@ const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;
 
 /**
  * The Whop plan that sells `listing` on this site, or null. Null too when the plan's price is not the price the site
- * shows (the Etsy price with SALE.percent off): the buyer must never pay another price than the one on the page. That
+ * shows (the Etsy price with the site-wide sale off): the buyer must never pay another price than the one on the page. That
  * happens only between a price change and the next Whop sync; the page then sends the buyer to Etsy.
  */
 export function sitePlan(listing: Listing): string | null {

@@ -1,5 +1,6 @@
 {
   "id": 2,
-  "percent": 50,
+  "type": "percent",
+  "amount": 50,
   "until": null
 }

@@ -59,7 +59,7 @@ const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${tex
       {detail && <p class="listing-detail" lang={textLang} dir="auto">{detail}</p>}
       <div class="listing-foot">
         <span class="price">
-          {SALE.percent > 0 && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+          {SALE.on && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
         </span>
         <span class="listing-cta"><span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span></span>
       </div>

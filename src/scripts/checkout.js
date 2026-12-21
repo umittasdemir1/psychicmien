@@ -92,8 +92,14 @@ const showError = (err) => {
   frameWrap.classList.add("is-ready");
 };
 
-/** Opens Whop's form for the cart, or opens it again with a promo code (Whop fixes the code when the form is made). */
+/** Opens Whop's form for the cart, or opens it again with a promo code (Whop fixes the code when the form is made).
+ * Calls can overlap (the cart drawn, then a code from a link at once): only the latest one makes a form, so the page
+ * never holds two. */
+let paymentRun = 0;
+/** The least a payment can be (USD): below it Whop offers no way to pay. */
+const MIN_CHARGE = 1;
 async function openPayment() {
+  const run = ++paymentRun;
   try {
     handle?.destroy();
   } catch {}
@@ -103,6 +109,8 @@ async function openPayment() {
   document.getElementById("whop-checkout").replaceChildren();
   try {
     await loadWhop();
+    if (run !== paymentRun) return; // a newer call makes the form
+    document.getElementById("whop-checkout").replaceChildren();
     const dark = document.documentElement.dataset.theme === "dark";
     const returnUrl = new URL(root.dataset.thanks, location.origin);
     handle = window.WhopElements({ locale: root.dataset.locale }).checkout.create({
@@ -279,8 +287,12 @@ async function findEntry(code) {
 async function applyCode(code, quiet = false) {
   const input = promoForm.elements.namedItem("code");
   const entry = code ? await findEntry(code) : null;
-  if (!entry) {
-    if (!quiet) {
+  // a code that leaves less than Whop can charge (with the sale already off) would leave a form that cannot be paid:
+  // it is refused with the reason, also when it came in a link
+  const low = entry !== null && round(subtotal() - discountOf(entry)) < MIN_CHARGE;
+  if (!entry || low) {
+    if (!quiet || low) {
+      promoMsg.textContent = low ? promoMsg.dataset.low : promoMsg.dataset.invalid;
       promoMsg.hidden = false;
       input.setAttribute("aria-invalid", "true");
     }
