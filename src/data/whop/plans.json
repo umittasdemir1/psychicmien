@@ -7,7 +7,9 @@
       "price": 4,
       "title": "Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_AM3AvATxZIwW4",
+      "fullPrice": 8
     },
     "1605397830": {
       "product": "prod_ZdjWKG3CXe375",
@@ -15,7 +17,9 @@
       "price": 1.5,
       "title": "Yes or No Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_Pu9FClFbbhlAv",
+      "fullPrice": 3
     },
     "1612343034": {
       "product": "prod_uzzb7JzT6G8VR",
@@ -23,7 +27,9 @@
       "price": 4,
       "title": "Blind Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_vzM9Pf7b1oJEG",
+      "fullPrice": 8
     },
     "1617656500": {
       "product": "prod_Wj1ctkMAGWm6n",
@@ -31,7 +37,9 @@
       "price": 2.5,
       "title": "Exact Time Frame Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_OvX7sRXZj4IvV",
+      "fullPrice": 5
     },
     "1626508165": {
       "product": "prod_DWrUdNamo3bEZ",
@@ -39,7 +47,9 @@
       "price": 4,
       "title": "Love Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_LjQYlOGSZyMDM",
+      "fullPrice": 8
     },
     "1626512921": {
       "product": "prod_twxtn8I2izksm",
@@ -47,7 +57,9 @@
       "price": 4,
       "title": "Soulmate Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_sizmjcP7hg2zB",
+      "fullPrice": 8
     },
     "1626516439": {
       "product": "prod_0I5J155WV2BSF",
@@ -55,7 +67,9 @@
       "price": 4,
       "title": "Career Tarot Reading for Job Decisions, Business & Work Life Guidance",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_VvlXHxpb1W2ra",
+      "fullPrice": 8
     },
     "1627572572": {
       "product": "prod_1P9jQnmeL1RL2",
@@ -63,7 +77,9 @@
       "price": 4,
       "title": "Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_cDBkBnfugEzQL",
+      "fullPrice": 8
     },
     "1629513340": {
       "product": "prod_wuhKZWUxLkncD",
@@ -71,7 +87,9 @@
       "price": 4,
       "title": "Turkish Coffee Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_znQLUbu9Jyx7S",
+      "fullPrice": 8
     },
     "1631778483": {
       "product": "prod_W5YPzoPHHQb7u",
@@ -79,7 +97,9 @@
       "price": 4,
       "title": "Soulmate Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_kPBvA7HeIvHNI",
+      "fullPrice": 8
     },
     "1639419143": {
       "product": "prod_s9pCP2d0hSoGC",
@@ -87,7 +107,9 @@
       "price": 4,
       "title": "Love Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_oShZvECemX317",
+      "fullPrice": 8
     },
     "1643678857": {
       "product": "prod_R5plHZ6jCEKPy",
@@ -95,7 +117,9 @@
       "price": 4,
       "title": "Relationship Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_Mgko9RJHXFQpd",
+      "fullPrice": 8
     },
     "1646412718": {
       "product": "prod_FraXoD3XLy643",
@@ -103,7 +127,9 @@
       "price": 4,
       "title": "Love Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_CW71w29G2EYTF",
+      "fullPrice": 8
     },
     "1689911258": {
       "product": "prod_F4WzkCSzMglRY",
@@ -111,7 +137,9 @@
       "price": 4,
       "title": "Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_xikFsFyGvq3EK",
+      "fullPrice": 8
     },
     "1708044712": {
       "product": "prod_WCz7PqpEWEGKl",
@@ -119,7 +147,9 @@
       "price": 1.5,
       "title": "Yes or No Pendulum Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_aI5K9lhshzCGP",
+      "fullPrice": 3
     },
     "1708950162": {
       "product": "prod_RgjR0n6L27DEm",
@@ -127,7 +157,9 @@
       "price": 6.25,
       "title": "Love and Relationship Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_IGj4Ov4oTL0u6",
+      "fullPrice": 12.5
     },
     "1714601686": {
       "product": "prod_1zKiTAlOeYDKD",
@@ -135,7 +167,9 @@
       "price": 4,
       "title": "Love Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_g1F2rDoNmOwpj",
+      "fullPrice": 8
     },
     "1721159887": {
       "product": "prod_q7lIbQN62JgSF",
@@ -143,7 +177,9 @@
       "price": 6.25,
       "title": "Love and Relationship Tarot Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_lcOk07HPdgOkm",
+      "fullPrice": 12.5
     },
     "1721177255": {
       "product": "prod_wxl0kOfRsHbue",
@@ -151,7 +187,9 @@
       "price": 4,
       "title": "No Tools Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_RyZZ4JanYkBcw",
+      "fullPrice": 8
     },
     "1722225875": {
       "product": "prod_Rs8fPt7Bu4djh",
@@ -159,7 +197,9 @@
       "price": 4,
       "title": "Intuitive Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_jPFz3bdHUrH0H",
+      "fullPrice": 8
     },
     "1723159603": {
       "product": "prod_poorwg9xmLASj",
@@ -167,7 +207,9 @@
       "price": 4,
       "title": "No Tools Psychic Love Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_jE738luXGIkrD",
+      "fullPrice": 8
     },
     "1728787707": {
       "product": "prod_ZgDl0qenqm2kG",
@@ -175,7 +217,9 @@
       "price": 4,
       "title": "Career Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_H3Xfob1QZEn2L",
+      "fullPrice": 8
     },
     "1845036294": {
       "product": "prod_S4pbaJWGUSRV1",
@@ -183,7 +227,9 @@
       "price": 4,
       "title": "No Tools Psychic Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_hRbnyKRrogrZM",
+      "fullPrice": 8
     },
     "4630072217": {
       "product": "prod_Hfhz8hBkDQJTE",
@@ -191,7 +237,9 @@
       "price": 4,
       "title": "Dream Interpretation Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_dZWc8t1e9iCHJ",
+      "fullPrice": 8
     },
     "4630088360": {
       "product": "prod_2dAyaFk9gydSL",
@@ -199,7 +247,9 @@
       "price": 4,
       "title": "Akashic Records Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_sOLCo2zcmtz1Y",
+      "fullPrice": 8
     },
     "4639293010": {
       "product": "prod_YIGiaISCmhOBG",
@@ -207,7 +257,9 @@
       "price": 1.5,
       "title": "Yes or No Pendulum Reading",
       "multi": true,
-      "taxIncluded": true
+      "taxIncluded": true,
+      "fullPlan": "plan_d8rQAKuIQuW4O",
+      "fullPrice": 3
     }
   }
 }
