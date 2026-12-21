@@ -63,6 +63,9 @@ jobs:
         continue-on-error: true
         env:
           WHOP_API_KEY: ${{ secrets.WHOP_API_KEY }}
+          # which codes are taken off the full price (WizyClub's D1, coupons.stack)
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Commit changes
         id: commit
         run: |

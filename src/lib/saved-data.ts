@@ -6,7 +6,7 @@ import { readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { SALE } from "../config/site";
 import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./etsy";
-import { cartPlan, maxQuantity } from "./whop";
+import { cartPlan, fullPlan, maxQuantity } from "./whop";
 import { hashedUrl } from "./hashed";
 
 const cache = new Map<Locale, string>();
@@ -27,7 +27,8 @@ export function savedDataJson(lang: Locale): string {
       was: SALE.on && l.price.currency === "USD" ? l.price.amount : null,
       d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
       // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
-      ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l) } : {}),
+      // fp: the full-price plan, paid with a coupon taken off the full price instead of the sale
+      ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l), ...(fullPlan(l) ? { fp: fullPlan(l) } : {}) } : {}),
       s: [l.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
     }];
   }));

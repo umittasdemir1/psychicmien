@@ -108,14 +108,15 @@ const ordersFrom = (rows: OrderRow[]): Order[] =>
   rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, refundedCharged: r.refunded_charged, lines: JSON.parse(r.lines), at: r.paid_at, asked: r.asked }));
 
 // ---------- coupons ----------
-type Coupon = { code: string; type: string; amount: number; currency: string | null; listing: number | null; expires: number | null; used: number | null };
-type CouponRow = { code: string; type: string; amount: number; currency: string | null; listing_id: number | null; expires_at: number | null; used_at: number | null };
+/** `stack` false: taken off the full price instead of the shop-wide sale (migration 0009). */
+type Coupon = { code: string; type: string; amount: number; currency: string | null; listing: number | null; expires: number | null; used: number | null; stack: boolean };
+type CouponRow = { code: string; type: string; amount: number; currency: string | null; listing_id: number | null; expires_at: number | null; used_at: number | null; stack: number };
 const couponsQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.listing_id, c.expires_at, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
+  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.listing_id, c.expires_at, c.stack, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
     FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
     WHERE c.everyone = 1 OR mc.user_id IS NOT NULL ORDER BY given DESC`).bind(userId);
 const couponsFrom = (rows: CouponRow[]): Coupon[] =>
-  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, listing: r.listing_id, expires: r.expires_at, used: r.used_at }));
+  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, listing: r.listing_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
 
 // ---------- the member's tag on a payment ----------
 /** Sent by the checkout page in the payment's metadata, so the webhook knows whose order it is. Signed, so nobody can

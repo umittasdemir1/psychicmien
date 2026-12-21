@@ -43,8 +43,14 @@ let promo = null; // the code taken: { code, entry }
 let handle = null;
 
 const round = (n) => Math.round(n * 100) / 100;
-const lineSum = (l) => round(data[l.id].usd * l.qty);
-const subtotal = () => round(lines.reduce((sum, l) => sum + lineSum(l), 0));
+// Two ways to price the cart: at the sale price (the usual plans), or at the full price (fp: the full-price plans),
+// paid when a coupon is taken off the full price instead of the sale (entry.full). `full` picks the way.
+const unitOf = (l, full) => (full ? (data[l.id].was ?? data[l.id].usd) : data[l.id].usd);
+const lineSumOf = (l, full) => round(unitOf(l, full) * l.qty);
+const subtotalOf = (full) => round(lines.reduce((sum, l) => sum + lineSumOf(l, full), 0));
+const fullNow = () => !!promo?.entry.full;
+const lineSum = (l) => lineSumOf(l, fullNow());
+const subtotal = () => subtotalOf(fullNow());
 
 // For /checkout/thanks/ (where Whop sends the buyer after paying): which language this tab bought in.
 try {
@@ -114,7 +120,7 @@ async function openPayment() {
     const dark = document.documentElement.dataset.theme === "dark";
     const returnUrl = new URL(root.dataset.thanks, location.origin);
     handle = window.WhopElements({ locale: root.dataset.locale }).checkout.create({
-      items: lines.map((l) => ({ plan: data[l.id].plan, quantity: l.qty })),
+      items: lines.map((l) => ({ plan: fullNow() ? data[l.id].fp : data[l.id].plan, quantity: l.qty })),
       ...(promo ? { promoCode: promo.code } : {}),
       metadata: metadata(),
       returnUrl: returnUrl.href,
@@ -165,7 +171,8 @@ function drawItems() {
         el("a", { class: "checkout-item-name", href: d.url, lang: "en", dir: "auto" }, d.t),
         el("span", { class: "checkout-item-sku" }, root.dataset.sku.replace("{id}", String(l.id)))),
       el("span", { class: "checkout-item-price" },
-        d.was != null ? el("s", { class: "price-was" }, money(round(d.was * l.qty))) : null,
+        // with a coupon off the full price the line is at the full price (the coupon is the discount)
+        d.was != null && !fullNow() ? el("s", { class: "price-was" }, money(round(d.was * l.qty))) : null,
         el("span", { class: "price-now" }, money(lineSum(l)))));
   }));
 }
@@ -182,7 +189,7 @@ function drawAnswers() {
 /** The discount a promo code gives this cart: on every line, or only on its own reading's lines. A flat discount in
  * another currency than dollars: Whop applies it, the page cannot show its size. */
 function discountOf(entry) {
-  const base = round(lines.filter((l) => entry.product === null || products[l.id] === entry.product).reduce((s, l) => s + lineSum(l), 0));
+  const base = round(lines.filter((l) => entry.product === null || products[l.id] === entry.product).reduce((s, l) => s + lineSumOf(l, !!entry.full), 0));
   if (entry.type === "percent") return round((base * entry.amount) / 100);
   return entry.currency === "usd" ? Math.min(base, entry.amount) : 0;
 }
@@ -200,6 +207,7 @@ function removePromo(reopen = true) {
   promo = null;
   promoForm.hidden = false;
   promoForm.reset();
+  if (lines.length) drawItems();
   drawTotals();
   if (reopen) openPayment();
 }
@@ -245,6 +253,8 @@ function draw() {
   }
   // A code limited to a reading that left the cart no longer counts.
   if (promo && !lines.some((l) => promo.entry.product === null || products[l.id] === promo.entry.product)) removePromo(false);
+  // nor one that no longer suits the cart as it is now (too low, or no longer better than the sale)
+  if (promo && whyNot(promo.entry)) removePromo(false);
   drawItems();
   drawAnswers();
   drawTotals();
@@ -273,6 +283,7 @@ function memberEntry(code) {
     type: c.type, amount: c.amount, currency: (c.currency ?? "usd").toLowerCase(),
     product: c.listing ? (products[c.listing] ?? "none") : null,
     expires: c.expires ? new Date(c.expires * 1000).toISOString() : null, newOnly: false,
+    ...(c.stack === false ? { full: true } : {}),
   };
 }
 
@@ -283,16 +294,27 @@ async function findEntry(code) {
   return promos.find((p) => p.hash === hash && live(p) && fitsCart(p)) ?? null;
 }
 
+/**
+ * Why a code cannot be taken for this cart, or null. The total with it is the sale price less the code, or (a code off
+ * the full price) the full price less the code. "low": under what Whop can charge, so the form could not be paid;
+ * "better": a code off the full price that does not beat the sale price the buyer already has; "invalid": a code off
+ * the full price for a reading without a full-price plan yet.
+ */
+function whyNot(entry) {
+  if (entry.full && lines.some((l) => !data[l.id].fp)) return "invalid";
+  const total = round(subtotalOf(!!entry.full) - discountOf(entry));
+  if (total < MIN_CHARGE) return "low";
+  return entry.full && total >= subtotalOf(false) ? "better" : null;
+}
+
 /** Takes a code: true when it gives this cart a discount. `quiet`: a code from a link that does not fit says nothing. */
 async function applyCode(code, quiet = false) {
   const input = promoForm.elements.namedItem("code");
   const entry = code ? await findEntry(code) : null;
-  // a code that leaves less than Whop can charge (with the sale already off) would leave a form that cannot be paid:
-  // it is refused with the reason, also when it came in a link
-  const low = entry !== null && round(subtotal() - discountOf(entry)) < MIN_CHARGE;
-  if (!entry || low) {
-    if (!quiet || low) {
-      promoMsg.textContent = low ? promoMsg.dataset.low : promoMsg.dataset.invalid;
+  const why = entry ? whyNot(entry) : "invalid";
+  if (why) {
+    if (!quiet || why !== "invalid") {
+      promoMsg.textContent = promoMsg.dataset[why];
       promoMsg.hidden = false;
       input.setAttribute("aria-invalid", "true");
     }
@@ -303,6 +325,7 @@ async function applyCode(code, quiet = false) {
   promo = { code, entry };
   promoChip.querySelector("[data-code]").textContent = code.toUpperCase();
   promoForm.hidden = true;
+  drawItems();
   drawTotals();
   openPayment();
   return true;

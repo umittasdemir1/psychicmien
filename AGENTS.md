@@ -73,6 +73,9 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   A sale has a name and is a percent or a flat USD amount off each reading (`SALE.type`, `saleCut()` in `site.ts`, used by
   the site and the Whop prices alike). Every price shows the full price struck through and the sale price beside it; the
   announcement text uses `{off}`. Checkout refuses a code that would leave less than $1 (Whop cannot charge it).
+  A coupon is on top of the sale or off the full price (`coupons.stack`, migration 0009): each reading also has a
+  full-price Whop plan (`fullPlan` in plans.json, `fp` in the reading data), paid only with such a code and only when it
+  beats the sale price.
   The site's sale is separate from the Etsy shop's (user's choice, 2026-12-21). Coupons: public codes, or a unique
   single-use code per member of a group; a member's own coupons work at checkout at once (from the account), public
   ones once the sync has run; `?code=` on any page is applied at checkout (`src/scripts/site/promo-link.js`). The panel's

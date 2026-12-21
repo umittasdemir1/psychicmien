@@ -18,6 +18,9 @@ interface PlanEntry {
   multi?: boolean;
   /** The price includes tax (override_tax_type "inclusive"). */
   taxIncluded?: boolean;
+  /** The same reading at the full Etsy price, for coupons taken off the full price. */
+  fullPlan?: string;
+  fullPrice?: number;
 }
 
 const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;
@@ -31,6 +34,14 @@ export function sitePlan(listing: Listing): string | null {
   const entry = plans[String(listing.id)];
   if (!entry || listing.price.currency !== "USD") return null;
   return Math.abs(entry.price - saleAmount(listing.price.amount)) < 0.005 ? entry.plan : null;
+}
+
+/** The full-price Whop plan of `listing` (paid with a coupon taken off the full price), or null when its price is not
+ * the Etsy price (between a price change and the next Whop sync). */
+export function fullPlan(listing: Listing): string | null {
+  const entry = plans[String(listing.id)];
+  if (!entry?.fullPlan || entry.fullPrice === undefined || listing.price.currency !== "USD") return null;
+  return Math.abs(entry.fullPrice - listing.price.amount) < 0.005 ? entry.fullPlan : null;
 }
 
 /** Payments on the site, and so the cart, are on (PAYMENTS.enabled; always in `npm run dev`). */
@@ -60,6 +71,8 @@ export interface Promo {
   product: string | null;
   expires: string | null;
   newOnly: boolean;
+  /** Taken off the full price instead of on top of the sale (the full-price plans are paid). */
+  full?: boolean;
 }
 
 const promos = (promosFile as { promos: Promo[] }).promos;

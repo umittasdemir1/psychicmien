@@ -2,7 +2,9 @@
  * Keeps one Whop price record per Etsy reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
  *
  * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
- * API) whose price is the price the site shows (the Etsy price with the site-wide sale taken off). Nothing is listed on
+ * API) whose price is the price the site shows (the Etsy price with the site-wide sale taken off), and a second one at
+ * the full Etsy price (fullPlan), paid instead when a coupon is taken off the full price rather than on top of the sale
+ * (coupons.stack = 0, set in the panel; the checkout page chooses). Nothing is listed on
  * Whop's own store. Prices are changed only on Etsy: this runs after the Etsy sync and moves each plan's price to
  * match. Readings that left the Etsy shop have their plan archived. Every plan allows more than one unit per order
  * (allow_multiple_quantity), for the quantity on the reading's page; plans made before that are switched on once.
@@ -21,6 +23,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { saleCut } from "../src/config/site.ts";
+import { D1, d1Query } from "./lib/d1.ts";
 
 const BASE = "https://api.whop.com/api/v1";
 const API_VERSION = "2026-12-16-2";
@@ -30,7 +33,7 @@ const OUT_DIR = new URL("../src/data/whop/", import.meta.url);
 const OUT = new URL("plans.json", OUT_DIR);
 const PROMOS_OUT = new URL("promos.json", OUT_DIR);
 /** Payment methods: Whop's defaults without crypto (user's choice, 2026-12-18). */
-const PAYMENT_METHODS = { enabled: [], disabled: ["crypto", "coinbase"], include_platform_defaults: true };
+const PAYMENTS_OFF_CRYPTO = { enabled: [], disabled: ["crypto", "coinbase"], include_platform_defaults: true };
 const DRY = process.argv.includes("--dry");
 const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
 
@@ -49,6 +52,9 @@ interface PlanEntry {
   multi?: boolean;
   /** The price includes tax (override_tax_type "inclusive"). */
   taxIncluded?: boolean;
+  /** The same reading at the full Etsy price, for coupons taken off the full price. */
+  fullPlan?: string;
+  fullPrice?: number;
 }
 interface PlansFile {
   account: string;
@@ -90,6 +96,28 @@ async function whop<T>(method: string, path: string, body?: unknown, idempotency
   }
 }
 
+/** A hidden one-time plan of `product` at `price` (more than one per order, tax included, no crypto). */
+const newPlan = (product: string, id: string, title: string, price: number, key: string) =>
+  whop<{ id: string }>(
+    "POST",
+    "/variants",
+    {
+      account_id: ACCOUNT_ID,
+      product_id: product,
+      title,
+      billing_type: "one_time",
+      initial_price: price,
+      currency: "usd",
+      visibility: "hidden",
+      release_method: "buy_now",
+      allow_multiple_quantity: true,
+      override_tax_type: "inclusive",
+      payment_method_configuration: PAYMENTS_OFF_CRYPTO,
+      metadata: { etsy_listing_id: id },
+    },
+    key,
+  );
+
 // Check the key on every run, even when no price changed, so a broken key shows up at once and not at the next price change.
 await whop("GET", `/variants?account_id=${ACCOUNT_ID}&first=1`);
 console.log("Whop key works");
@@ -123,26 +151,9 @@ for (const l of listings) {
       { account_id: ACCOUNT_ID, title, visibility: "hidden", metadata: { etsy_listing_id: id } },
       `wizyclub-product-${id}`,
     );
-    const plan = await whop<{ id: string }>(
-      "POST",
-      "/variants",
-      {
-        account_id: ACCOUNT_ID,
-        product_id: product.id,
-        title,
-        billing_type: "one_time",
-        initial_price: price,
-        currency: "usd",
-        visibility: "hidden",
-        release_method: "buy_now",
-        allow_multiple_quantity: true,
-        override_tax_type: "inclusive",
-        payment_method_configuration: PAYMENT_METHODS,
-        metadata: { etsy_listing_id: id },
-      },
-      `wizyclub-plan-${id}`,
-    );
-    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true };
+    const plan = await newPlan(product.id, id, title, price, `wizyclub-plan-${id}`);
+    const full = await newPlan(product.id, id, title, l.price.amount, `wizyclub-plan-full-${id}`);
+    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true, fullPlan: full.id, fullPrice: l.price.amount };
     continue;
   }
 
@@ -153,12 +164,25 @@ for (const l of listings) {
     if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { initial_price: price });
     plans[id]!.price = price;
   }
+  // the full-price plan: made once for readings from before it, then kept at the Etsy price
+  if (!have.fullPlan) {
+    changes++;
+    console.log(`full     ${id}  ${l.price.amount.toFixed(2)} USD  ${title}`);
+    if (!DRY) plans[id]!.fullPlan = (await newPlan(have.product, id, title, l.price.amount, `wizyclub-plan-full-${id}`)).id;
+    plans[id]!.fullPrice = l.price.amount;
+  } else if (have.fullPrice !== l.price.amount) {
+    changes++;
+    console.log(`full     ${id}  ${(have.fullPrice ?? 0).toFixed(2)} → ${l.price.amount.toFixed(2)} USD  ${title}`);
+    if (!DRY) await whop("PATCH", `/variants/${have.fullPlan}`, { initial_price: l.price.amount });
+    plans[id]!.fullPrice = l.price.amount;
+  }
   if (have.title !== title) {
     changes++;
     console.log(`title    ${id}  "${have.title}" → "${title}"`);
     if (!DRY) {
       await whop("PATCH", `/products/${have.product}`, { title });
       await whop("PATCH", `/variants/${have.plan}`, { title });
+      if (plans[id]!.fullPlan) await whop("PATCH", `/variants/${plans[id]!.fullPlan}`, { title });
     }
     plans[id]!.title = title;
   }
@@ -181,7 +205,10 @@ for (const [id, have] of Object.entries(old.plans)) {
   if (plans[id] || ONLY) continue;
   changes++;
   console.log(`archive  ${id}  ${have.title}`);
-  if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { visibility: "archived" });
+  if (!DRY) {
+    await whop("PATCH", `/variants/${have.plan}`, { visibility: "archived" });
+    if (have.fullPlan) await whop("PATCH", `/variants/${have.fullPlan}`, { visibility: "archived" });
+  }
 }
 
 if (DRY) {
@@ -211,7 +238,15 @@ interface PromoCode {
   new_users_only: boolean;
   product: { id: string } | null;
 }
-const promos: { hash: string; type: "percent" | "flat"; amount: number; currency: string; product: string | null; expires: string | null; newOnly: boolean }[] = [];
+const promos: { hash: string; type: "percent" | "flat"; amount: number; currency: string; product: string | null; expires: string | null; newOnly: boolean; full?: true }[] = [];
+// Codes made in the panel to be taken off the full price (coupons.stack = 0 in WizyClub's D1). Without the database
+// every code counts as on top of the sale, as Whop applies it to the plan the form is opened with.
+const fullCodes = new Set(
+  ((await d1Query<{ code: string }>(D1.wizyclub, "SELECT code FROM coupons WHERE stack = 0", []).catch((e: unknown) => {
+    console.warn(`Coupon kinds not read (${e instanceof Error ? e.message : e})`);
+    return null;
+  })) ?? []).map((r) => r.code.trim().toLowerCase()),
+);
 for (let after: string | null = null; ; ) {
   const page: { data: PromoCode[]; page_info: { has_next_page: boolean; end_cursor: string | null } } = await whop(
     "GET",
@@ -230,6 +265,7 @@ for (let after: string | null = null; ; ) {
       product: p.product?.id ?? null,
       expires: p.expires_at,
       newOnly: p.new_users_only,
+      ...(fullCodes.has(p.code.trim().toLowerCase()) ? { full: true as const } : {}),
     });
   }
   if (!page.page_info.has_next_page || !page.page_info.end_cursor) break;
