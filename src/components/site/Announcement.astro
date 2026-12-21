@@ -1,5 +1,6 @@
 ---
-// The announcement bar over the header (ANNOUNCEMENT and SALE in src/config/site.ts).
+// The announcement bar over the header (ANNOUNCEMENT and SALE in src/config/site.ts). Its text is the sale's, so it
+// shows only while a sale runs: with no sale there is nothing to announce (never "0% off").
 import MoveRight from "@lucide/astro/icons/move-right";
 import type { Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
@@ -11,7 +12,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 ---
 
-{ANNOUNCEMENT.enabled && (
+{ANNOUNCEMENT.enabled && SALE.percent > 0 && (
   <aside class="announcement" aria-label={t("announcement.label")}>
     <div class="container-wide">
       <p>
