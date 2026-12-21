@@ -11,6 +11,26 @@
       "full": true
     },
     {
+      "hash": "9d3bdb52f57a2673e734488ddca17a14c339263a188210420a395f3beeb49a7b",
+      "type": "flat",
+      "amount": 5,
+      "currency": "usd",
+      "product": null,
+      "expires": "2027-01-04T20:59:59.000Z",
+      "newOnly": false,
+      "full": true
+    },
+    {
+      "hash": "a42d8607ffdfa7f6e48c6a5e47d52ac51e28e2bb59470d10c5bd82a3d7c418b9",
+      "type": "flat",
+      "amount": 5,
+      "currency": "usd",
+      "product": null,
+      "expires": "2027-01-04T20:59:59.000Z",
+      "newOnly": false,
+      "full": true
+    },
+    {
       "hash": "f12c96e3a78e4f7653a3396b414dcc57648283cfd4903bfb8ed0ce531f366e82",
       "type": "percent",
       "amount": 65,
