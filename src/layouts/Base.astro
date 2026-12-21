@@ -15,7 +15,7 @@ import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
 import { savedDataUrl } from "../lib/saved-data";
 import fx from "../data/fx/rates.json";
-import { SITE } from "../config/site";
+import { SITE, SALE } from "../config/site";
 import { BUILD } from "../lib/build";
 
 interface Props {
@@ -49,7 +49,7 @@ const fontPreload = [
 ---
 
 <!doctype html>
-<html lang={meta.tag} dir={meta.dir}>
+<html lang={meta.tag} dir={meta.dir} data-sale={SALE.percent > 0 ? "" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

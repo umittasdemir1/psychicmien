@@ -76,8 +76,12 @@
 }
 
 .cr-price .price-now {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 600;
+}
+
+[data-sale] .cr-price .price-now {
+  color: var(--ink);
 }
 
 .cr-ends[hidden] {

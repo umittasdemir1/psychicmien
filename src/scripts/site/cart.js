@@ -139,11 +139,12 @@ function drawLines() {
         el("a", { class: "cart-name", href: d.url, lang: "en", dir: "auto" }, d.t),
         l.a?.name ? el("span", { class: "cart-for", dir: "auto" }, drawer.dataset.for.replace("{name}", l.a.name)) : null,
         el("div", { class: "cart-qty" }, down, el("span", { "aria-live": "polite" }, String(l.qty)), up)),
+      // the price beside the name, the remove button beside the quantity: with one price (no sale) no hole is left
       el("div", { class: "cart-side" },
-        remove,
         el("span", { class: "cart-price" },
           d.was != null ? el("s", { class: "price-was" }, money(d.was * l.qty)) : null,
-          el("span", { class: "price-now" }, money(d.usd * l.qty)))));
+          el("span", { class: "price-now" }, money(d.usd * l.qty))),
+        remove));
   }));
   drawer.querySelector("[data-cart-sub]").textContent = money(lines.reduce((sum, l) => sum + (data[l.id]?.usd ?? 0) * l.qty, 0));
 }

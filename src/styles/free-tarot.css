@@ -665,8 +665,8 @@ main > .home-readings {
   text-rendering: optimizeLegibility;
 }
 
-/* In the search card the sale price is in the brand red. */
-.search-bar .price-now {
+/* In the search card the sale price is in the brand red (only during a sale). */
+[data-sale] .search-bar .price-now {
   color: var(--ink);
 }
 

@@ -233,7 +233,8 @@ b {
   color: var(--text);
 }
 
-/* Red text only in the home page title, the zodiac sign names and sale prices (.listing-cta, the search card's
+/* Red text only in the home page title, the zodiac sign names and, while a sale runs (html[data-sale]), sale prices
+   (.listing-cta, the cart reminder's and the search card's
    .price-now); everything else is black. */
 /* The home page's heading and every inner page's (readings, reading types, horoscope, signs, the free tarot): one red,
    one weight, so the pages read as one site; inner ones stay a size smaller than the home page's. */

@@ -123,6 +123,7 @@
   text-align: center;
 }
 
+/* The price at the top (beside the name), the remove button at the bottom (beside the quantity). */
 .cart-side {
   display: grid;
   justify-items: end;
