@@ -81,8 +81,11 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       yorumlar ve mağaza bilgisi. Panelde WizyClub → Ürünler: liste, düzenleme, yeni okuma; kayıt siteyi eşitler.
 - [ ] **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
 - [x] **[Ben]** Ürünler, 2. aşama (2026-12-22): resim yükleme. R2 kovası `wizyclub-products`, img.wizyclub.com; panelde
-      "Resim yükle" (tarayıcı 1140/794/570 ve 300 kare boyutları yapar), Sola / Sağa / Sil, ilki kapak. Aktarılan okumaların
-      resimleri hâlâ Etsy'nin sunucusundan; istenirse bir kez R2'ye taşınır.
+      "Resim yükle" (tarayıcı 1140/794/570 ve 300 kare boyutları yapar), Sola / Sağa / Sil, ilki kapak. Aktarılan 26 okumanın
+      104 resmi de R2'ye taşındı (2026-12-22); artık hiçbir resim Etsy'den gelmiyor.
+- [x] **[Ben]** Ürünler → "Hızlı düzenle" (2026-12-22): listede ad ve fiyat yerinde düzenlenir, satırdan çıkınca kendiliğinden
+      kaydedilir (dönen halka, sonra tik); her kayıt siteyi eşitler.
+- [ ] **[Ben]** Ürünler: "başka okumadan resim al" (ortak üç fotoğraf 17–18 okumada aynı; her yeni okumaya yeniden yüklemek yerine).
 - [ ] **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
 - [ ] **[Ben]** Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
