@@ -37,8 +37,12 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   privacy, a required box at sign-up; members from before are asked once), kind 'order' (terms, refunds, delivery: the
   checkout box, sent as metadata `consent`, written by the webhook once per payment, guests too; orders before
   2026-12-20 have no record and get none, as there is no proof). Each row names the
-  texts as shown: "page/lang/updated" (`legalVersions()` in `src/lib/legal.ts`): bump a legal page's `updated` when its
-  text changes. Shown under Your account › Agreements.
+  texts as shown: "page/lang/updated" (`acceptance()` in `src/lib/legal.ts`), and since 2026-12-21 the sentence beside
+  the box ("checkout/tr/<hash>"): bump a legal page's `updated` when its text changes. Since 2026-12-21 each row also
+  keeps who accepted (name, IP, approximate place, user agent; for an order as Whop saw the payment), and the texts and
+  sentences themselves are kept once in D1 `legal_texts`, read from `/data/legal-{lang}.json` (migration 0005). Under
+  Your account › Agreements each acceptance is a card ("Policies"); a tap shows it as a signed document on a white
+  sheet, in the language it was accepted in (user's choice, 2026-12-21). Local preview: `?agreement=demo`.
 - A member's own things live only in D1, never in the browser (user's rule, 2026-12-20): favorites, cart, orders
   and coupons (`api/src/store.ts`, migrations 0002 and 0003; the watchlist was dropped 2026-12-20, its readings joined the favorites; the page holds them in memory,
   `src/scripts/site/member.js`; open tabs follow each other by BroadcastChannel). A guest's lists and cart stay in

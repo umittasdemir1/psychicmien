@@ -11,10 +11,6 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
-- [x] **[Ben]** Onayın tamamı kayıtta (2026-12-21, yayına çıkınca): metinlerin o günkü hâli ve kutudaki cümle (D1
-      `legal_texts`, bir kez), ad, IP ve yaklaşık konum, cihaz (siparişte Whop'un gördüğü). Sözleşmeler'de her kabul bir
-      kart ("Politikalar"); dokununca kabul edildiği dilde, PDF sayfası gibi belge. Yerel önizleme: `?agreement=demo`.
-      Gizlilik politikası buna göre güncellendi (2026-12-21).
 - [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [ ] **[Sen]** PayPal başvurusu yapılsın mı. [Ödeme-sonraki 0.3]
@@ -113,7 +109,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
   şimdilik yok. Okuma sayfası telefonda: yorumlar ürün bilgisinin altında. Ana sayfa yorumlarında müşterinin kısa adı
   ("Sarah M.", panelin D1'inden, salt okuma). Hesap kutuları net kenarlı cam; kod e-postası koyu modda okunur, logo ek
   değil siteden. Menüde Siparişler/Kuponlar satırı baştan yerinde (iskeletle). Sepet hatırlatma kartı (oturumda bir
-  kez; telefonda tek satır). Eski kopya sayfalar kendini yeniler (/version.json), eski CSS/JS 14 gün saklanır.
+  kez; telefonda tek satır). Eski kopya sayfalar kendini yeniler (/version.json), eski CSS/JS 14 gün saklanır. Sepet
+  hatırlatmasında "%20 Off" kırmızı yazı, başlıkla aynı boy ve satır aralığı (hap yok). Sözleşmeler imzalı belge
+  olarak: metinler ve kutudaki cümle o günkü hâliyle, ad, IP, konum, cihaz (migration 0005).
 
 - 2026-12-20: Sözleşme onayları kanıt olarak D1'de (`consents`, `api/src/agreements.ts`, migration 0004): kayıtta
   zorunlu kutu (kullanım şartları + gizlilik), ödemedeki kutunun kabulü siparişle (`consent` metadata → webhook, ödeme
