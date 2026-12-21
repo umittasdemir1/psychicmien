@@ -67,8 +67,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       da tutar, bir okumaya ya da bütün sepete, süre / sınır / kişi başı / ilk alışveriş; kampanya sayfasında kodlar,
       sipariş ve ciro, bitirme. Sitede `?code=` bağlantısı ödemede kendiliğinden uygulanır; üyenin kodu hemen çalışır.
       `npm run coupon` kaldırıldı. Whop eşitlemesinin 20 Aralık'tan beri sessizce çöktüğü bulundu ve düzeldi.
-- [ ] **[Sen]** Panel → "Siteye gönder" için GitHub anahtarı (adımlar sohbette); o zamana kadar değişiklik siteye en
-      geç 6 saatte (ve gece 00:01'de) yansır.
+- [x] **[Sen + Ben]** "Siteye gönder" anahtarı (2026-12-21): `GITHUB_SYNC_TOKEN` (yalnız psychicmien, Actions) `.env.local`'da
+      ve panelde; ilk çalıştırma başarılı (indirim %20 aynı, Whop eşitlemesi artık çökmüyor, süresi dolmuş kodlar listeden çıktı).
 - [ ] **[Ben]** Otomatik kampanyalar: kural olarak (ör. sepette 24 saat bekleyen, 60 gündür gelmeyen, doğum günü) her
       gün kendiliğinden kod verilir ve üyeye 5 dilde e-posta gider (WizyClub API'nin cron'u ve e-postası).
 - [ ] **[Ben]** Ürünler: `wizyclub` D1'inde ürün tabloları (ad, açıklama, fiyat, indirim, resimler, form soruları, 5 dil);
