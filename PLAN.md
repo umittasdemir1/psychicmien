@@ -66,6 +66,9 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       tek kullanımlık kendi kodu (sepet, favori, yeniden gel, hoş geldin, doğum günü, teşekkür, özür, pazarlama), yüzde ya
       da tutar, bir okumaya ya da bütün sepete, süre / sınır / kişi başı / ilk alışveriş; kampanya sayfasında kodlar,
       sipariş ve ciro, bitirme. Sitede `?code=` bağlantısı ödemede kendiliğinden uygulanır; üyenin kodu hemen çalışır.
+- [x] **[Ben]** Kupon türü (2026-12-21, D67 6): "İndirimin üstüne eklenir" ya da "Tam fiyattan düşülür" (her okumaya
+      ikinci, tam fiyatlı Whop planı; ödeme kodu yalnız indirimli fiyattan iyiyse alır). Okumayı 1 $'ın altına düşüren kod
+      için panelde bir kez uyarı. Kuponlarım'da büyük kırmızı indirim yazısı ve türü; ödemede kodun altında türü.
       `npm run coupon` kaldırıldı. Whop eşitlemesinin 20 Aralık'tan beri sessizce çöktüğü bulundu ve düzeldi.
 - [x] **[Sen + Ben]** "Siteye gönder" anahtarı (2026-12-21): `GITHUB_SYNC_TOKEN` (yalnız psychicmien, Actions) `.env.local`'da
       ve panelde; ilk çalıştırma başarılı (indirim %20 aynı, Whop eşitlemesi artık çökmüyor, süresi dolmuş kodlar listeden çıktı).
