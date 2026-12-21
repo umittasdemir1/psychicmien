@@ -60,7 +60,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [x] **[Ben]** 1. aşama kodu (2026-12-21, panel `cbee679`): WizyClub düğmesi ve modu; Genel bakış (30 gün ciro,
       bekleyen iade, üyeler), Siparişler (filtre, arama; tek sipariş: okumalar, gönderilen bilgiler, ödeme), İade
       talepleri (iki dokunuşla tek tuşla iade Whop'tan, reddet), Üyeler (sipariş, harcama). Test + build geçti.
-- [ ] **[Ben]** 1. aşamayı yayına al: panele `WHOP_API_KEY` secret'ı, `npm run cf:deploy`; canlıda bak.
+- [x] **[Ben]** 1. aşama yayında (2026-12-21): panele `WHOP_API_KEY` secret'ı, `npm run cf:deploy` (sürüm 1d237d71).
+- [ ] **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene.
 - [ ] **[Ben]** Kuponlar: Whop'ta kod oluştur, üyelere ver / herkese aç, kullanım ve süre (bugünkü `npm run coupon`'un yerine).
 - [ ] **[Ben]** Ürünler: `wizyclub` D1'inde ürün tabloları (ad, açıklama, fiyat, indirim, resimler, form soruları, 5 dil);
       bugünkü Etsy verisi bir kez aktarılır; resimler Cloudflare R2'ye; panelde düzenleme; kayıtta 5 dile çeviri; site
