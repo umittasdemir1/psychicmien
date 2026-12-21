@@ -96,12 +96,16 @@ export const setCart = signedIn(async (c, u, b) => {
 const sameAnswers = (a: Line["a"], b: Line["a"]) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
 
 // ---------- orders ----------
-type Order = { id: string; status: string; currency: string; total: number; refunded: number; lines: { id: number; qty: number }[]; at: number };
-type OrderRow = { id: string; status: string; currency: string; total: number; refunded: number; lines: string; paid_at: number };
+// `asked`: when the member asked for a refund that is still open (the order shows "Refund requested")
+type Order = { id: string; status: string; currency: string; total: number; refunded: number; refundedCharged: number; lines: { id: number; qty: number }[]; at: number; asked: number | null };
+type OrderRow = { id: string; status: string; currency: string; total: number; refunded: number; refunded_charged: number; lines: string; paid_at: number; asked: number | null };
 const ordersQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare("SELECT id, status, currency, total, refunded, lines, paid_at FROM orders WHERE user_id = ? ORDER BY paid_at DESC LIMIT 100").bind(userId);
+  c.env.DB.prepare(`SELECT o.id, o.status, o.currency, o.total, o.refunded, o.refunded_charged, o.lines, o.paid_at, r.created_at AS asked
+    FROM orders o LEFT JOIN refund_requests r ON r.order_id = o.id AND r.status = 'open' WHERE o.user_id = ? ORDER BY o.paid_at DESC LIMIT 100`).bind(userId);
+/** The member's orders, as the menu and the orders page show them. */
+export const ordersOf = async (c: Ctx, userId: string) => ordersFrom((await ordersQuery(c, userId).all<OrderRow>()).results);
 const ordersFrom = (rows: OrderRow[]): Order[] =>
-  rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, lines: JSON.parse(r.lines), at: r.paid_at }));
+  rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, refundedCharged: r.refunded_charged, lines: JSON.parse(r.lines), at: r.paid_at, asked: r.asked }));
 
 // ---------- coupons ----------
 type Coupon = { code: string; type: string; amount: number; currency: string | null; listing: number | null; expires: number | null; used: number | null };

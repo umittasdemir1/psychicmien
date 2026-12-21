@@ -1,0 +1,74 @@
+---
+// The member's orders (/{lang}/orders/): a list of cards, and one order in full (?id=pay_…) with what was sent, how it
+// was paid, the accepted policies, and a refund request. Built empty: src/scripts/orders.js fills it from the
+// account (the list comes with the member's things, GET /me; one order from GET /orders/one). Not for search.
+import Base from "../../layouts/Base.astro";
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Package from "@lucide/astro/icons/package";
+import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT, type UiKey } from "../../i18n/ui";
+import { SITE } from "../../config/site";
+
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+// the words the script needs, by their key without "orders." (and the reading form's field names)
+const keys = ["number", "all", "paid", "asked", "partly", "refunded", "paidNote", "askedNote", "refundedNote", "partlyNote", "answeredNote",
+  "readings", "qty", "sent", "forgotten", "noSent", "payment", "paidAmount", "method", "card", "date", "refundedAmount", "orderId",
+  "policies", "policiesOpen", "help", "helpLead", "requestRefund", "contact", "refundTitle", "refundLead", "reason.not_received",
+  "reason.wrong_order", "reason.not_happy", "reason.other", "note", "notePh", "send", "cancel", "pickReason", "requestSent", "failed", "error"];
+const words = {
+  ...Object.fromEntries(keys.map((k) => [k, t(`orders.${k}` as UiKey)])),
+  fields: { name: t("form.name"), birth: t("form.birth"), country: t("form.country"), questions: t("form.questions"), second: t("form.second") },
+  locale: LOCALE_META[lang].tag,
+  support: SITE.email.hello,
+};
+---
+
+<Base lang={lang} title={t("orders.title")} description={t("orders.lead")} path="orders" alternates={[]}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="orders">
+    <div class="container orders-column" id="orders" data-readings={localeUrl(lang, "readings")}>
+      <script type="application/json" id="orders-words" set:html={JSON.stringify(words)} />
+
+      <!-- The list: shown first, with soft cards until the account has answered. -->
+      <div class="orders-view is-on" data-view="list">
+        <header class="orders-head">
+          <h1>{t("orders.title")}</h1>
+          <p class="orders-lead">{t("orders.lead")}</p>
+        </header>
+        <ul class="orders-list" aria-busy="true">
+          <li class="order-card is-skel" aria-hidden="true"><i></i><i></i></li>
+          <li class="order-card is-skel" aria-hidden="true"><i></i><i></i></li>
+        </ul>
+        <div class="orders-note" data-state="out" hidden>
+          <Package size={28} stroke-width={1.5} aria-hidden="true" />
+          <p>{t("orders.signedOut")}</p>
+          <button type="button" class="btn btn-primary" data-sign-in>{t("orders.signIn")}</button>
+        </div>
+        <div class="orders-note" data-state="empty" hidden>
+          <Package size={28} stroke-width={1.5} aria-hidden="true" />
+          <p>{t("orders.empty")}</p>
+          <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("orders.browse")}</a>
+        </div>
+        <p class="orders-note" data-state="error" hidden>{t("orders.error")}</p>
+      </div>
+
+      <!-- One order, filled by the script. -->
+      <div class="orders-view" data-view="one" hidden>
+        <button type="button" class="orders-back" data-back><ChevronLeft size={18} stroke-width={1.75} aria-hidden="true" />{t("orders.all")}</button>
+        <div class="order-one" aria-live="polite"></div>
+      </div>
+
+      <template id="orders-icons">
+        <ChevronRight data-icon="chevron-right" size={18} stroke-width={1.75} aria-hidden="true" />
+        <Package data-icon="package" size={20} stroke-width={1.5} aria-hidden="true" />
+      </template>
+    </div>
+  </section>
+</Base>
+
+<script>import "../../scripts/orders.js";</script>

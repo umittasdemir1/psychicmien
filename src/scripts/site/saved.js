@@ -1,4 +1,4 @@
-// The menu's own lists and their side panel: favorites (heart), and for a member also their orders and coupons. Cards,
+// The menu's own lists and their side panel: favorites (heart), and for a member also their coupons (orders: their own page). Cards,
 // the menu rows and the panel all follow.
 // A guest's favorites are kept in this browser; a member's live only in their account (member.js), changes go there.
 // The readings' names, pictures and prices come from /data/saved-{lang}.json (src/lib/saved-data.ts), named by the
@@ -105,7 +105,7 @@ export function drawSaved() {
     w.inert = !shown;
   });
   if (dialog.open) {
-    if (!shown && (kind === "orders" || kind === "coupons")) dialog.close();
+    if (!shown && kind === "coupons") dialog.close();
     else drawDialog();
   }
 }
@@ -123,22 +123,6 @@ function savedRow(it) {
       el("span", { class: "nr-main" }, el("span", { class: "nr-title", lang: "en", dir: "auto" }, d.t)),
       el("span", { class: "saved-nums" }, el("b", {}, ...priceNodes(d)))),
     remove);
-}
-
-/** An order: its first reading's picture, the readings, the day and its number, what was paid and where it stands. */
-function orderRow(o) {
-  const first = o.lines.find((l) => data[l.id]);
-  const names = o.lines.filter((l) => data[l.id]).map((l) => (l.qty > 1 ? `${data[l.id].t} × ${l.qty}` : data[l.id].t));
-  const state = { paid: ["up", list.dataset.paid], partly_refunded: ["none", list.dataset.partly], refunded: ["none", list.dataset.refunded] }[o.status] ?? ["none", o.status];
-  const main = el("span", { class: "nr-main" },
-    el("span", { class: "nr-title", lang: "en", dir: "auto" }, names.join(", ") || list.dataset.order),
-    el("span", { class: "nr-sub" }, `${day.format(new Date(o.at * 1000))} · #${o.id.replace(/^pay_/, "").slice(0, 8).toUpperCase()}`));
-  const body = [
-    el("span", { class: "nr-pic" }, first ? el("img", { src: data[first.id].img, alt: "", width: "36", height: "36", loading: "lazy" }) : icon("order")),
-    main,
-    el("span", { class: "saved-nums" }, el("b", { translate: "no" }, inCurrency(o.total, o.currency)), el("span", { class: `saved-ch ${state[0]}` }, state[1])),
-  ];
-  return el("li", { class: "saved-row no-x" }, first ? el("a", { class: "saved-open", href: data[first.id].url }, ...body) : el("div", { class: "saved-open" }, ...body));
 }
 
 /** A coupon: its code, what it takes off (and on which reading), until when; a button copies the code. */
@@ -171,10 +155,7 @@ function couponRow(c) {
 
 function drawDialog() {
   title.textContent = title.dataset[kind];
-  if (kind === "orders") {
-    const orders = ordersGet();
-    list.replaceChildren(...(orders.length ? orders.map(orderRow) : [empty(list.dataset.ordersEmpty)]));
-  } else if (kind === "coupons") {
+  if (kind === "coupons") {
     const coupons = couponsGet();
     list.replaceChildren(...(coupons.length ? coupons.map(couponRow) : [empty(list.dataset.couponsEmpty)]));
   } else {
@@ -192,7 +173,8 @@ const openSaved = (k) => Promise.all([ready, memberReady]).then(() => {
 
 document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => toggleSaved(b.dataset.save, Number(b.dataset.id))));
 // from the menu: the menu closes, the list opens in its place (as the cart)
-document.querySelectorAll("[data-saved]").forEach((b) => b.addEventListener("click", () => { if (menu?.contains(b)) menu.open = false; openSaved(b.dataset.saved); }));
+// (Orders is a link to its own page: it only shows the count here)
+document.querySelectorAll("button[data-saved]").forEach((b) => b.addEventListener("click", () => { if (menu?.contains(b)) menu.open = false; openSaved(b.dataset.saved); }));
 dialog.querySelector(".drawer-x").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (e) => {
   const r = dialog.getBoundingClientRect();

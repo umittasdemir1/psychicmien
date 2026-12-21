@@ -22,8 +22,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 ## 2. Ödeme: sepeti doğrulamak (önce bu)
 
 - [x] **[Sen]** Sepetle (birden çok okuma) küçük gerçek ödeme ve iade (2026-12-21). [Ödeme-sonraki 0b.1]
-- [ ] **[Ben]** O siparişte Whop'ta tutar, satırlar, adetler ve müşterinin yanıtları okunaklı mı. [0b.1]
-- [ ] **[Ben]** Tek ürüne bağlı indirim kodu karışık sepette nasıl uygulanıyor. [0b.2]
+- [x] **[Ben]** Whop'ta satırlar okunaklı (2026-12-21): her satır okumanın adı, adedi, ara toplamı ve indirimi; yanıtlar
+      metadata'da numaralı (`1_name`, `1_questions`…). Ama ödenmiş **iki farklı okumalı** sepet yok: WS5ZFBGP tek okuma
+      (×1); ×3'lük deneme ödenmemiş (open). [0b.1]
+- [ ] **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
+      **[Ben]** Whop'ta satırlar ve kodun karışık sepette nasıl uygulandığı. [0b.1, 0b.2]
 - [ ] **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
 - [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon, `orders@wizyclub.com`'dan. [Ödeme 4A]
 - [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
@@ -43,16 +46,13 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
       eski test ödemesi siparişlere yazıldı.
 - [x] **[Sen]** Canlıda üye olarak bir ödeme ve iade (2026-12-21): sipariş hesaba bağlandı, iade Whop'tan; webhook 1 sn içinde "İade edildi" yazdı.
-- [ ] **[Ben]** **Siparişlerim bir sayfa olur** (yan pencere yerine; 2026-12-21 kararı), bu repoda:
-      - `/[lang]/orders/`: sipariş kartları (tarih, no, okuma resimleri, toplam, durum: Ödendi / Kısmen iade / İade
-        edildi / İade talep edildi); karta basınca detay. Menüdeki satır bu sayfaya gider. Statik iskelet, veri
-        hesaptan sonra; giriş yoksa giriş penceresi.
-      - Sipariş detayı: okumalar (resim, ad, adet, fiyat), ödenen tutar ve para birimi, tarih, ödeme yöntemi,
-        gönderilen bilgiler (ad, doğum, ülke, sorular), "İade talep et" ve "Destekle iletişim".
-      - Webhook gönderilen bilgileri de D1'e yazar; sorular 30 gün sonra kendiliğinden silinir (gizlilik politikası).
-      - "İade talep et": kısa form (neden, isteğe bağlı not) → D1'de iade talebi + `orders@wizyclub.com`'a e-posta;
-        düğme her ödenmiş siparişte (teslim edildi mi, site bilmiyor).
-- [ ] **[Ben]** **Panelden tek tuşla iade** (panel reposu `umittasdemir1/etsy`): panel `wizyclub` D1'indeki iade
+- [x] **[Ben]** Siparişlerim bir sayfa (2026-12-21, yayına çıkınca): `/[lang]/orders/` (kartlar; `?id=` ile tek sipariş:
+      durum ve anlamı, okumalar, gönderilen bilgiler, ödeme, kabul edilen politikalar, yardım). Webhook gönderilen
+      bilgileri ve ödeme yöntemini D1'e yazar; bilgiler her gece, ödemeden 30 gün sonra silinir (cron). "İade talep et":
+      neden + not → D1 `refund_requests` + `orders@wizyclub.com`'a e-posta; iade gelince talep kendiliğinden kapanır.
+      Menüdeki Siparişler satırı bu sayfaya gider. Yerel önizleme: `?demo=1`.
+- [ ] **[Ben]** **Panelden tek tuşla iade** (panel reposu `umittasdemir1/etsy`; panelde başka işler bitince, kullanıcının
+      kararı 2026-12-21; o zamana kadar iade Whop'tan elle, talep kendiliğinden kapanır): panel `wizyclub` D1'indeki iade
       taleplerini gösterir, "İade et" Whop API'siyle iadeyi yapar; Whop'un webhook'u siparişi "İade edildi" yapar.
       Whop'u elle açmak gerekmez.
 - [ ] **[Ben]** Sonra: teslim durumu (Hazırlanıyor / Teslim edildi) panelden sipariş sayfasına.

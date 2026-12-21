@@ -36,6 +36,17 @@
   background: var(--btn-gradient-hover);
 }
 
+/* a quieter button beside a primary one: the line of the page, no fill */
+.btn-outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--bg-soft);
+}
+
 .on-night .btn-primary {
   background: var(--btn-gradient);
   color: #fff;

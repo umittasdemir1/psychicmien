@@ -12,6 +12,7 @@ import {
   avatarPhoto, deleteAccount, deleteCode, saveProfile, setAvatar, setContact, setCurrency, setLang, setNews, setTwofa,
 } from "./profile.ts";
 import { acceptTerms, getAgreement, getAgreements } from "./agreements.ts";
+import { forgetAnswers, getOrder, requestRefund } from "./orders.ts";
 import { deleteFav, favPath, getStore, mergeStore, putFav, setCart } from "./store.ts";
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
@@ -43,6 +44,8 @@ const ROUTES: Record<string, Handler> = {
   "GET /account/links": getLinks,
   "GET /account/agreements": getAgreements,
   "GET /account/agreement": getAgreement,
+  "GET /orders/one": getOrder,
+  "POST /orders/refund": requestRefund,
   "POST /account/terms": acceptTerms,
   "POST /account/unlink": unlink,
   "GET /store": getStore,
@@ -98,5 +101,9 @@ export default {
     }
     for (const [k, v] of Object.entries(h)) res.headers.set(k, v);
     return res;
+  },
+  // each night (api/wrangler.jsonc triggers): the answers of orders older than 30 days are emptied
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(forgetAnswers(env));
   },
 } satisfies ExportedHandler<Env>;

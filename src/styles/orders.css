@@ -1,0 +1,522 @@
+/* ---------- The orders page (src/pages/[lang]/orders.astro, src/scripts/orders.js) ----------
+   A list of cards (the readings' pictures, their names, the day and number, what was paid and where it stands), and
+   one order in full on a sheet: its head and state, the readings, what was sent, the payment, the accepted policies
+   and help. The two views fade into each other; the refund form unfolds softly. */
+main > section.orders {
+  justify-content: flex-start;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 8vw, 5rem);
+}
+
+.orders-column {
+  max-inline-size: 46rem;
+}
+
+.orders-view {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.orders-view.is-on {
+  opacity: 1;
+}
+
+.orders-head h1 {
+  margin-block-end: 0.4rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+.orders-lead {
+  margin: 0 0 1.75rem;
+  color: var(--text-soft);
+}
+
+.orders-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- a card ---------- */
+.order-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+  border-color: var(--text-soft);
+  box-shadow: 0 8px 24px -16px rgb(var(--shadow-rgb) / 30%);
+}
+
+.order-card > svg {
+  flex: none;
+  color: var(--text-soft);
+}
+
+/* the readings' pictures, a little over each other */
+.oc-pics {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 48px;
+  color: var(--text-soft);
+}
+
+.oc-pics img {
+  inline-size: 48px;
+  block-size: 48px;
+  border: 2px solid var(--surface);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.oc-pics img + img {
+  margin-inline-start: -26px;
+}
+
+.oc-main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.oc-title {
+  overflow-x: clip;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-sub {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.oc-end {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: 4px;
+}
+
+.oc-end b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the soft cards shown until the account answers */
+.order-card.is-skel {
+  display: grid;
+  gap: 10px;
+  min-block-size: 78px;
+  align-content: center;
+  cursor: default;
+}
+
+.order-card.is-skel i,
+.order-sheet.is-skel i {
+  display: block;
+  block-size: 12px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  animation: orders-pulse 1.4s ease-in-out infinite;
+}
+
+.order-card.is-skel i:first-child { inline-size: 55%; }
+.order-card.is-skel i:last-child { inline-size: 35%; }
+
+@keyframes orders-pulse {
+  50% { opacity: 0.5; }
+}
+
+/* ---------- where an order stands ---------- */
+.order-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.order-status.s-paid { background: #e3f4e8; color: #1e6b37; }
+.order-status.s-asked { background: #fdf0d8; color: #8a5a00; }
+.order-status.s-partly { background: #e8eef8; color: #2f4f7f; }
+.order-status.s-refunded { background: var(--bg-soft); color: var(--text-soft); }
+
+[data-theme="dark"] .order-status.s-paid { background: #17331f; color: #8fd6a5; }
+[data-theme="dark"] .order-status.s-asked { background: #3a2a0c; color: #f1c46b; }
+[data-theme="dark"] .order-status.s-partly { background: #1c2740; color: #a9c1ec; }
+
+/* ---------- signed out, none yet, a problem ---------- */
+.orders-note {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.orders-note[hidden] {
+  display: none;
+}
+
+.orders-note p {
+  margin: 0;
+}
+
+/* ---------- one order ---------- */
+.orders-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-end: 1rem;
+  margin-inline-start: -6px;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.orders-back:hover {
+  color: var(--text);
+}
+
+[dir="rtl"] .orders-back svg {
+  transform: scaleX(-1);
+}
+
+.order-sheet {
+  display: grid;
+  gap: 0;
+}
+
+.order-sheet.is-skel {
+  gap: 14px;
+  padding-block: 1rem;
+}
+
+.order-sheet.is-skel i:nth-child(1) { inline-size: 40%; block-size: 28px; }
+.order-sheet.is-skel i:nth-child(2) { inline-size: 70%; }
+.order-sheet.is-skel i:nth-child(3) { inline-size: 100%; block-size: 120px; border-radius: var(--radius); }
+
+.os-done {
+  margin: 0 0 1rem;
+  padding: 10px 14px;
+  border-radius: var(--radius-s);
+  background: #e3f4e8;
+  color: #1e6b37;
+}
+
+[data-theme="dark"] .os-done { background: #17331f; color: #8fd6a5; }
+
+.os-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.os-head h1 {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+}
+
+.os-muted {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.os-state {
+  margin: 1rem 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  background: var(--bg-soft);
+  line-height: 1.55;
+}
+
+.os-part {
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.os-part:last-child {
+  border-block-end: 0;
+}
+
+.os-part h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.os-part h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.os-lines {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.os-lines li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.os-lines img,
+.os-pic {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.os-pic {
+  display: grid;
+  place-items: center;
+  background: var(--bg-soft);
+  color: var(--text-soft);
+}
+
+.os-lines li > div {
+  display: grid;
+  gap: 2px;
+}
+
+.os-lines a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.os-lines a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.os-lines small {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.os-sent + .os-sent {
+  margin-block-start: 1.25rem;
+}
+
+/* label and value side by side; under each other on a phone */
+.os-pairs {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.os-pairs dt {
+  color: var(--text-soft);
+}
+
+.os-pairs dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.os-answer {
+  white-space: pre-line;
+}
+
+/* the accepted policies: one row that opens the agreement */
+.os-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.os-row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+[dir="rtl"] .os-row-end svg,
+[dir="rtl"] .order-card > svg {
+  transform: scaleX(-1);
+}
+
+.os-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 1rem;
+}
+
+/* the refund form unfolds under the buttons */
+.os-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+}
+
+.os-fold > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.os-fold.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.os-refund {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.os-refund h3 {
+  margin: 0;
+}
+
+.os-reasons {
+  display: grid;
+  gap: 8px;
+}
+
+.os-reason {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.os-reason:has(input:checked) {
+  border-color: var(--text);
+  background: var(--bg-soft);
+}
+
+.os-reason input {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.os-field {
+  display: grid;
+  gap: 6px;
+}
+
+.os-field span {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.os-field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.os-error {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.os-error:empty {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  /* a card on a phone: the pictures and the names on one row, the amount and the state across the card under them */
+  .order-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px 14px;
+  }
+
+  .oc-end {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .order-card > svg {
+    display: none;
+  }
+
+  .os-pairs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .os-pairs dd {
+    margin-block-end: 10px;
+  }
+
+  .os-head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .os-actions .btn {
+    flex: 1 1 100%;
+  }
+}

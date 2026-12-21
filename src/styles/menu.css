@@ -761,6 +761,12 @@
   padding: 6px 22px 0;
 }
 
+/* the Orders row is a link to the orders page; it looks as the rows that open a panel */
+a.menu-saved-row,
+a.pref-saved {
+  text-decoration: none;
+}
+
 .menu-saved-row {
   display: flex;
   align-items: center;

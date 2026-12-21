@@ -25,4 +25,5 @@
 @import "./free-tarot.css"; /* the free tarot reading */
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
 @import "./checkout.css"; /* checkout and thank-you pages */
+@import "./orders.css"; /* the orders page: order cards, one order, the refund request */
 @import "./account.css"; /* the account screens: sign in, profile, avatar, contact preferences, linked accounts */

@@ -43,6 +43,11 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   sentences themselves are kept once in D1 `legal_texts`, read from `/data/legal-{lang}.json` (migration 0005). Under
   Your account › Agreements each acceptance is a card ("Policies"); a tap shows it as a signed document on a white
   sheet, in the language it was accepted in (user's choice, 2026-12-21). Local preview: `?agreement=demo`.
+- Orders page (2026-12-21): `/{lang}/orders/` (`src/scripts/orders.js`, `api/src/orders.ts`, migration 0006) replaces
+  the side panel's orders: cards, one order in full (`?id=pay_…`), refund requests (D1 `refund_requests`, emailed to
+  orders@wizyclub.com; a refund closes them). What was sent with each reading is kept in `orders.details` and emptied
+  30 days after the payment by the API's nightly cron. Local preview: `?demo=1`. The panel's one-tap refund waits
+  (user's choice: other panel work first); refunds are made in Whop meanwhile.
 - A member's own things live only in D1, never in the browser (user's rule, 2026-12-20): favorites, cart, orders
   and coupons (`api/src/store.ts`, migrations 0002 and 0003; the watchlist was dropped 2026-12-20, its readings joined the favorites; the page holds them in memory,
   `src/scripts/site/member.js`; open tabs follow each other by BroadcastChannel). A guest's lists and cart stay in

@@ -48,6 +48,7 @@ type Payment = {
   paid_at?: string | null; created_at?: string; promo_code_id?: string | null; customer_email?: string | null;
   user?: { email?: string | null; name?: string | null } | null; metadata?: Record<string, unknown> | null;
   // who paid, from where and on what: kept with the acceptance of the policies (agreements.ts)
+  presentment_refunded_amount?: Money; payment_method_type?: string | null;
   billing_address?: { name?: string | null } | null; ip_address?: string | null; user_agent?: string | null;
   risk_analysis?: { ip_city?: string | null; ip_country?: string | null } | null;
 };
@@ -64,6 +65,30 @@ function linesOf(meta: Record<string, unknown>) {
     .map((n) => String(meta[`${n}_reading`]).match(/^(\d+) x(\d+)$/))
     .filter((m): m is RegExpMatchArray => !!m)
     .map((m) => ({ id: Number(m[1]), qty: Number(m[2]) }));
+}
+
+/**
+ * What the buyer sent with each reading, from the same metadata: "1_name", "1_birth", ..., a long answer in parts
+ * ("1_questions_1", "1_questions_2"), in the order of the lines. Shown on the order's page, emptied after 30 days.
+ */
+function detailsOf(meta: Record<string, unknown>) {
+  // the first payments (one reading, before the cart, 2026-12-18/19) carried the answers without a number
+  if (!Object.keys(meta).some((k) => /^\d+_reading$/.test(k))) {
+    return [Object.fromEntries(["name", "birth", "country", "questions", "second"].filter((k) => meta[k]).map((k) => [k, String(meta[k])]))];
+  }
+  const numbers = Object.keys(meta).map((k) => k.match(/^(\d+)_reading$/)?.[1]).filter((n): n is string => !!n).sort((a, b) => Number(a) - Number(b));
+  return numbers.map((n) => {
+    const out: Record<string, string> = {};
+    const keys = Object.keys(meta).filter((k) => k.startsWith(`${n}_`) && k !== `${n}_reading`);
+    for (const k of keys) {
+      const m = k.slice(n.length + 1).match(/^([a-z]+)(?:_(\d+))?$/);
+      if (!m || (m[2] && out[m[1]] !== undefined)) continue;
+      out[m[1]] = m[2]
+        ? keys.filter((x) => x.startsWith(`${n}_${m[1]}_`)).sort((a, b) => Number(a.split("_").pop()) - Number(b.split("_").pop())).map((x) => String(meta[x])).join("")
+        : String(meta[k]);
+    }
+    return out;
+  });
 }
 
 /** Reads the payment from Whop and writes (or updates) its order. Payments not made with the site's cart are left. */
@@ -84,6 +109,8 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const refunded = num(p.refunded_amount) ?? 0;
   const status = refunded > 0 ? (refunded >= total - 0.005 ? "refunded" : "partly_refunded") : "paid";
   const charged = num(p.amount_charged) ?? total;
+  const refundedCharged = num(p.presentment_refunded_amount) ?? (total > 0 ? (refunded / total) * (num(p.amount_charged) ?? total) : 0);
+  const details = detailsOf(meta);
   const currency = (p.amount_charged?.currency ?? p.currency ?? "usd").toLowerCase();
   const email = (p.customer_email ?? p.user?.email ?? null)?.trim().toLowerCase() || null;
   const byTag = await tagUser(c, meta.member);
@@ -92,11 +119,17 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const lang = typeof meta.lang === "string" ? meta.lang.slice(0, 5) : null;
   const now = Math.floor(Date.now() / 1000);
   const stmts = [
-    c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at)
-      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
+    // the answers are written while the order is under 30 days old, never again after they were emptied
+    c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at, details, method, refunded_charged)
+      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, CASE WHEN ?12 > ?13 - 30 * 86400 THEN ?14 END, ?15, ?16)
       ON CONFLICT (id) DO UPDATE SET user_id = COALESCE(orders.user_id, excluded.user_id), email = COALESCE(excluded.email, orders.email),
-        status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at`)
-      .bind(p.id, userId, email, status, currency, charged, refunded, num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now),
+        status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at,
+        details = CASE WHEN orders.paid_at > excluded.updated_at - 30 * 86400 THEN COALESCE(orders.details, excluded.details) ELSE orders.details END,
+        method = COALESCE(excluded.method, orders.method), refunded_charged = excluded.refunded_charged`)
+      .bind(p.id, userId, email, status, currency, charged, refunded, num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now,
+        details.some((d) => Object.keys(d).length) ? JSON.stringify(details) : null, p.payment_method_type ?? null, Math.round(refundedCharged * 100) / 100),
+    // a refund closes the member's open request for it (the panel's tap, or one made at Whop)
+    ...(refunded > 0 ? [c.env.DB.prepare("UPDATE refund_requests SET status = 'refunded', closed_at = ? WHERE order_id = ? AND status = 'open'").bind(now, p.id)] : []),
   ];
   // the terms, refund and delivery texts ticked before paying (kept once per payment, also for guests: by email)
   // (with who paid: the card holder's name, the IP address and its place, the browser, as Whop saw them)

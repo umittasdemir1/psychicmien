@@ -80,10 +80,11 @@ function deviceName(ua) {
  * One agreement as the document that was signed, on a white sheet like a PDF page, in the language it was accepted
  * in (its words from /data/legal-{lang}.json): the date it was signed at the top, the sentence beside the box, each
  * text as it read that day (kept by the API when it was accepted), and at the foot who accepted, when, from where
- * and on what. `data`, when given, is shown as it is (the local preview).
+ * and on what. `data`, when given, is shown as it is (the local preview); `back: false` (opened from an order's page)
+ * leaves out the way back to the list of agreements.
  */
-export function agreementDialog(a, data = null) {
-  const { body } = modal(agreementName(a), "agreement-title", { size: "acct", back: () => { agreementsDialog(); } });
+export function agreementDialog(a, { data = null, back = true } = {}) {
+  const { body } = modal(agreementName(a), "agreement-title", { size: "acct", back: back ? () => { agreementsDialog(); } : null });
   const sheet = h("div", { class: "agr-sheet", "aria-busy": "true" });
   body.append(h("div", { class: "ta-content acc" }, sheet));
   const asked = data ? Promise.resolve({ agreement: data }) : api(`account/agreement?id=${encodeURIComponent(a.id)}`);
