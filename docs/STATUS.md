@@ -18,7 +18,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 | Revenue | Etsy readings via Share & Save (not the Etsy affiliate program), live-psychic affiliates (Kasamba, Keen, Psychic Source) later, email list later. |
 | Copy rules | No "same day" / "same hour" anywhere in our own copy: orders placed in working hours (12:00–22:00 Türkiye time) are delivered within 1 hour, others at the start of the next working day (FAQ says this; Etsy descriptions already do). The hero invites, it does not sell: keywords go in `<title>`/meta (`seo.*` in ui.ts), not the H1. Lead with the real difference: Mien, a real person, writes every reading. Look at competitors' real copy before proposing headlines. |
 | Home hero (2026-12-16) | H1 "What is your heart asking?" / "Kalbin sana ne soruyor?" (chosen from three options after a competitor check: Keen, Purple Garden, Psychic Source, Biddy Tarot, Trusted Tarot, Kasamba). Lead: "Tell Mien your question. Your cards are read by a real person, not an app, and your reading comes to you in writing, yours to keep." |
-| Reading translations | Etsy name, detail and description translated into es/tr/ar/ru by the sync job (`scripts/translate-listings.ts`, cached by text hash + `PROMPT_VERSION`). Voice as the rest of the site: Turkish "sen", Spanish "tú", Russian "вы". Raising `PROMPT_VERSION` re-translates everything on the next sync. |
+| Readings (catalogue) | WizyClub's own, in D1 (`products`, `product_texts`, `product_images`, migration 0011), edited in the panel (WizyClub → Ürünler, panel D68); imported once from Etsy 2026-12-22 with the same ids. `scripts/sync-products.ts` → `src/data/shop/products.json` for the build and the Whop prices. Pictures are still Etsy image addresses until upload to R2. |
+| Reading translations | English name, detail and description translated into es/tr/ar/ru in D1 by the sync job (`scripts/translate-products.ts`), only when the English changed (hash of the English beside each translation). A translation edited by hand in the panel is kept. `--force` re-translates everything. Voice as the rest of the site: Turkish "sen", Spanish "tú", Russian "вы". |
 
 ## State
 
@@ -68,7 +69,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   shop's); reviews cut after five lines, opening whole in a dialog.
 - Arabic pages mirror the layout (logo on the right): decided 2026-12-15, keep it.
 - Favicon: the swirl alone, black, white when the device is in dark mode.
-- Real Etsy data (26 listings, 300 latest reviews; shop id 39478590) synced 2026-12-15.
+- Etsy data: only the shop's figures and its 300 latest reviews (shop id 39478590); the 26 readings moved to WizyClub's D1 on 2026-12-22.
 - GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ETSY_API_KEYSTRING`, `ETSY_SHARED_SECRET`,
   `OPENAI_API_KEY`; variables `OPENAI_MODEL` (gpt-6.2-sol), `ETSY_SHOP_ID`.
 - www.wizyclub.com → 301 → wizyclub.com (Cloudflare Single Redirect rule). Old Netlify site deleted 2026-12-15.

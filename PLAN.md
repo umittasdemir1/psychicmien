@@ -74,10 +74,16 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       ve panelde; ilk çalıştırma başarılı (indirim %20 aynı, Whop eşitlemesi artık çökmüyor, süresi dolmuş kodlar listeden çıktı).
 - [ ] **[Ben]** Otomatik kampanyalar: kural olarak (ör. sepette 24 saat bekleyen, 60 gündür gelmeyen, doğum günü) her
       gün kendiliğinden kod verilir ve üyeye 5 dilde e-posta gider (WizyClub API'nin cron'u ve e-postası).
-- [ ] **[Ben]** Ürünler: `wizyclub` D1'inde ürün tabloları (ad, açıklama, fiyat, indirim, resimler, form soruları, 5 dil);
-      bugünkü Etsy verisi bir kez aktarılır; resimler Cloudflare R2'ye; panelde düzenleme; kayıtta 5 dile çeviri; site
-      derlemesi ürünleri D1'den okur (`sync-etsy.ts` yerine), Whop fiyatları D1'den; kayıttan sonra site kendiliğinden
-      yeniden kurulur. `SALE.percent` panele taşınır.
+- [x] **[Ben]** Ürünler, 1. aşama (2026-12-22, panel D68): `wizyclub` D1'inde `products`, `product_texts` (5 dil),
+      `product_images` (migration 0011); Etsy'deki 26 okuma bir kez aktarıldı (aynı id'lerle: sayfalar, sepetler, favoriler,
+      siparişler, Whop planları aynı). Site ürünleri D1'den okur (`sync-products.ts` → `src/data/shop/products.json`), çeviri
+      D1'de (`translate-products.ts`, yalnız İngilizcesi değişenler), Whop fiyatları aynı dosyadan; Etsy'den artık yalnız
+      yorumlar ve mağaza bilgisi. Panelde WizyClub → Ürünler: liste, düzenleme, yeni okuma; kayıt siteyi eşitler.
+- [ ] **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
+- [ ] **[Sen + Ben]** Ürünler, 2. aşama: resim yükleme (Cloudflare R2; panelden sürükle-bırak, sıralama). **[Sen]** R2'yi
+      Cloudflare'de aç ve API anahtarlarına R2 izni ver (şu an iki anahtarda da yok). Resimler o zamana kadar Etsy'nin
+      sunucusundan (adres olarak) gösterilir.
+- [ ] **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
 - [ ] **[Ben]** Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
       siparişlerinin yanında (Genel bakış, Analiz).
