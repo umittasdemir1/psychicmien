@@ -1,13 +1,3 @@
 {
-  "promos": [
-    {
-      "hash": "c766fb91057c2745aa3e6ad148f3360ee5c27be2acc769dcaa69e90135d67912",
-      "type": "percent",
-      "amount": 90,
-      "currency": "usd",
-      "product": null,
-      "expires": null,
-      "newOnly": false
-    }
-  ]
+  "promos": []
 }
