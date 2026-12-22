@@ -15,6 +15,7 @@ import {
   userByEmail, cleanEmail, currentUser,
 } from "./auth.ts";
 import { linkStatements } from "./google.ts";
+import { onList, setList } from "./news.ts";
 import { storeOf } from "./store.ts";
 import { freeUsername } from "./username.ts";
 import { body, cookieOf, fail, json, limited, RATE_LIMITED, sha256, withCookie, type Ctx } from "./http.ts";
@@ -90,7 +91,9 @@ export async function finish(c: Ctx) {
   if (!terms) return fail("NO_TERMS", "Accept the terms of service and the privacy policy.", 400);
   if (await userByEmail(c, p.email)) return fail("EMAIL_TAKEN", "There is already an account with this email. Sign in instead.", 409);
   const now = Math.floor(Date.now() / 1000);
-  const news = b.news === true || (b.news !== false && !!p.news);
+  // the box ticked, or the address already on the newsletter's list (the footer form): the switch starts on
+  const ticked = b.news === true || (b.news !== false && !!p.news);
+  const news = ticked || (await onList(c, p.email));
   const id = crypto.randomUUID();
   const lang = langIn(b.lang ?? p.lang);
   const stmts = [
@@ -98,7 +101,8 @@ export async function finish(c: Ctx) {
       VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?3)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0, await freeUsername(c)),
     await agreementRow(c, { userId: id, email: p.email, kind: "terms", version: terms, lang, at: now, ...signerOf(c, fullName(d.first ?? p.first, d.last ?? p.last)) }),
   ];
-  if (news) stmts.push(await consentRow(c, id, p.email, true, lang, now));
+  if (news) stmts.push(setList(c, p.email, true, lang, now));
+  if (ticked) stmts.push(await consentRow(c, id, p.email, true, lang, now)); // else the footer form's own proof stands
   // made after "Continue with Google": the Google account is linked from the start
   if (p.link?.p === "google") stmts.push(...linkStatements(c, id, p.link.sub, p.link.email));
   await c.env.DB.batch(stmts);

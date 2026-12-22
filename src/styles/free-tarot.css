@@ -569,7 +569,7 @@ main > .home-readings {
 /* The same ground and text colour as the reviews section. */
 .site-footer {
   --night-ink: #ffffff;
-  padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  padding-block: clamp(2rem, 3vw, 2.75rem) 1.5rem;
   background: var(--footer-gradient);
   color: #ffffff;
   font-size: 0.925rem;
@@ -578,15 +578,20 @@ main > .home-readings {
 .footer-grid {
   display: grid;
   gap: 2.5rem;
-  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+}
+
+/* A member has no newsletter form here. */
+.footer-grid:has(> .footer-news[hidden]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .footer-grid h2 {
   margin-block-end: 0.9rem;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--night-ink);
 }
@@ -608,31 +613,249 @@ main > .home-readings {
   text-decoration: underline;
 }
 
+/* The picture has empty room around the drawing: pulled out by it, the logo starts level with the headings and in line
+   with the links under it. */
 .site-footer .brand {
-  margin-block-end: 1rem;
+  margin-block: -6px 0.75rem;
+  margin-inline-start: -5px;
 }
 
 .site-footer .brand img {
   block-size: 3.25rem;
 }
 
+/* The languages at the start, the note in the middle, the copyright at the end. */
 .footer-legal {
   display: grid;
-  gap: 0.4rem;
-  margin-block-start: 2.5rem;
-  padding-block-start: 1.5rem;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
   border-block-start: 1px solid rgb(255 255 255 / 10%);
   font-size: 0.8rem;
 }
 
-@media (max-width: 720px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
+.footer-legal p {
+  margin: 0;
+}
+
+.footer-legal .footer-lang {
+  justify-self: start;
+}
+
+.footer-legal > p {
+  font-size: 0.95rem;
+}
+
+.footer-note {
+  text-align: center;
+}
+
+.footer-copy {
+  justify-self: end;
+}
+
+/* Phones and tablets: the note on a row of its own, over the other two. */
+@media (max-width: 1200px) {
+  .footer-legal {
+    grid-template-columns: 1fr auto;
   }
 
-  .footer-grid > :first-child {
+  .footer-note {
     grid-column: 1 / -1;
+    order: -1;
   }
+}
+
+/* The language choice: its list opens upward. */
+.footer-lang {
+  position: relative;
+  font-size: 0.925rem;
+}
+
+.footer-lang summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 8px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.footer-lang summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-lang summary:hover,
+.footer-lang[open] summary {
+  background: rgb(255 255 255 / 10%);
+}
+
+.fl-chev {
+  rotate: 180deg;
+  transition: rotate 0.2s;
+}
+
+.footer-lang[open] .fl-chev {
+  rotate: 0deg;
+}
+
+.footer-lang ul {
+  position: absolute;
+  z-index: 5;
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 0;
+  min-inline-size: 100%;
+  margin: 0;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 32px rgb(0 0 0 / 25%);
+  color: var(--text);
+  list-style: none;
+  animation: menu-in 0.2s ease;
+}
+
+.footer-lang a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-lang a:hover,
+.footer-lang a[aria-current] {
+  background: var(--bg-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-lang ul { animation: none; }
+  .fl-chev { transition: none; }
+}
+
+/* Tablets: three across, the newsletter beside Explore. */
+@media (min-width: 721px) and (max-width: 1200px) {
+  .footer-grid:not(:has(> .footer-news[hidden])) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .footer-grid > .footer-news {
+    grid-column: span 2;
+  }
+}
+
+/* The headings are buttons for phones; on wider screens they look and act like plain headings, and the legal list,
+   under the logo, has none. */
+.footer-head button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-transform: inherit;
+}
+
+.footer-head svg {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  .footer-policies .footer-head {
+    display: none;
+  }
+}
+
+/* Phones: one row per list, folding open under its heading; the newsletter stays open below them. */
+@media (max-width: 720px) {
+  .footer-grid:is(*, :has(> .footer-news[hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .footer-grid nav {
+    border-block-end: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .footer-grid .footer-head {
+    margin: 0;
+  }
+
+  .footer-head button {
+    padding-block: 1rem;
+    cursor: pointer;
+  }
+
+  .footer-head svg {
+    display: block;
+    flex: none;
+    transition: rotate 0.32s ease;
+  }
+
+  .footer-head [aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+
+  .footer-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition: grid-template-rows 0.32s ease, opacity 0.32s ease, visibility 0.32s;
+  }
+
+  .footer-head:has([aria-expanded="true"]) + .footer-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .footer-fold ul {
+    min-block-size: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .footer-fold a {
+    display: block;
+    padding-block: 0.45rem;
+  }
+
+  .footer-fold li:last-child {
+    padding-block-end: 0.75rem;
+  }
+
+  .footer-grid > .footer-news {
+    margin-block-start: 1.5rem;
+  }
+}
+
+/* Without scripts nothing could open them. */
+@media (max-width: 720px) and (scripting: none) {
+  .footer-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-fold,
+  .footer-head svg { transition: none; }
 }
 
 /* Utility: hide until JavaScript enables the feature (filter chips). */
@@ -719,41 +942,65 @@ main > .home-readings {
 /* The footer's newsletter form (src/scripts/site/newsletter.js shows it to people without an account). */
 .footer-news {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 1rem 2rem;
-  align-items: center;
-  margin-block: 2rem 0;
-  padding-block: 1.75rem;
-  border-block-start: 1px solid rgb(255 255 255 / 12%);
+  align-content: start;
 }
 
-.footer-news h2 {
-  margin-block-end: 0.35rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.footer-news[hidden] {
+  display: none;
 }
 
 .footer-news p { margin: 0; }
 
-/* the button goes under the box when both do not fit (a long word, a narrow phone) */
+/* One pill: the address, and at its end, inside it, the check that sends it. */
 .footer-news-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  position: relative;
 }
 
-.footer-news-row .btn { flex: none; }
-
 .footer-news-row input[type="email"] {
-  flex: 1 1 11rem;
-  min-inline-size: 0;
-  padding: 0.75rem 1.1rem;
+  inline-size: 100%;
+  padding-block: 0.75rem;
+  padding-inline: 1.1rem 3.25rem;
   border: 1px solid rgb(255 255 255 / 22%);
   border-radius: 999px;
   background: rgb(255 255 255 / 6%);
   color: inherit;
   font: inherit;
+  text-overflow: ellipsis;
+}
+
+/* An address filled in by the browser keeps the pill's look: its own white ground would only arrive after a day. */
+.footer-news-row input:autofill,
+.footer-news-row input:autofill:is(:hover, :focus) {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  transition: background-color 86400s;
+}
+
+.footer-news-send {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 3.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.footer-news-send:hover,
+.footer-news-send:focus-visible {
+  opacity: 1;
+}
+
+.footer-news-send:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .footer-news-trap {
@@ -764,15 +1011,18 @@ main > .home-readings {
   pointer-events: none;
 }
 
+.footer-news-msg.on {
+  margin-block-start: 0.75rem;
+}
+
+.footer-news-row[hidden] + .footer-news-msg {
+  margin-block-start: 0;
+}
+
 .footer-news-msg {
-  grid-column: 1 / -1;
-  min-block-size: 1.5em;
   opacity: 0;
   transition: opacity 0.3s;
 }
 
 .footer-news-msg.on { opacity: 1; }
 
-@media (max-width: 720px) {
-  .footer-news { grid-template-columns: minmax(0, 1fr); }
-}

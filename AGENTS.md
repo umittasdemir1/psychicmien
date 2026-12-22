@@ -72,6 +72,14 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   so it is built once and cached. Keep `is:inline` only for what must run before the page paints (theme, section
   heights). Data the browser needs on every page goes in a hashed static file (`src/lib/saved-data.ts` →
   `/data/saved-{lang}.json?v=…`), not inline in each page.
+- **Menus** (user's choice, 2026-12-22): three words, Readings, Astrology (the twelve signs) and Explore (the guides; no page of
+  its own), each with its list under a chevron: on hover in the header, folding open in the phone menu
+  (`src/lib/nav.ts`).
+- **Footer** (user's choice, 2026-12-22): the legal pages under the logo, popular readings, daily horoscopes (the sun's sign first, then the most read) and
+  Explore, each by what visitors open most in that language (`src/lib/popular.ts`), the newsletter as the last column; on phones each list folds open under
+  its heading (`src/scripts/site/footer.js`); the languages are a list opening
+  upward at the bottom start corner. The order comes from Cloudflare Web Analytics' own page views of the last 28 days,
+  read once a day in the sync job (`scripts/sync-popular.ts` → `src/data/popular.json`: the order only, no numbers).
 - **Cart and checkout:** readings sold on the site (`cartPlan()` in `src/lib/whop.ts`) go in the cart
   (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs) and are paid together on
   `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). Only between a price change and its Whop sync
@@ -114,7 +122,9 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
 - **Newsletter without an account** (2026-12-22): the footer form (hidden for members) → `POST /news/subscribe`
   (`api/src/news.ts`, D1 `subscribers`, migration 0017): a confirmation email, then `GET /news/confirm`; `/news/leave`
   (GET or one-click POST) deletes the address and keeps the choice in `consents`; unconfirmed addresses go after 30
-  days. Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
+  days. **One list** (user's rule, 2026-12-22): `subscribers` also holds every member whose newsletter switch (account →
+  contact preferences, `users.news`) is on; form, switch, sign-up, the emailed links and deleting the account all change
+  both together (`setList` in `api/src/news.ts`, migration 0018), and the browser remembers it (`newsletter.js`). Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to

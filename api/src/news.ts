@@ -1,6 +1,7 @@
 /**
- * The email list for people without an account (2026-12-22, PLAN: "üye olmayanlar için e-posta listesi"), from the
- * footer form on every page. Double opt-in: POST /news/subscribe sends a confirmation email; its link
+ * The newsletter's one list (D1 subscribers, migration 0018): every address that gets it, members' too. A member's switch
+ * (users.news, contact preferences) and the footer form are the same choice: whichever changes, setList and the
+ * statements here keep both alike. The form is for people without an account (2026-12-22). Double opt-in: POST /news/subscribe sends a confirmation email; its link
  * (GET /news/confirm?t=…) puts the address on the list; every newsletter's link (GET or one-click POST
  * /news/leave?t=…) takes it off. Each yes and no is kept in consents (kind 'news', as members' choices).
  * Answers never say whether an address is already on the list. Leaving deletes the row; nightly, unconfirmed rows
@@ -79,6 +80,21 @@ export function confirmEmail(lang: Lang, link: string, brand: Brand) {
   return { subject, html, text };
 }
 
+/** Puts an address on the list or takes it off, for the batch that changes a member's own switch (users.news). */
+export const setList = (c: Ctx, email: string, on: boolean, lang: string, now: number) =>
+  on
+    ? c.env.DB.prepare(
+        `INSERT INTO subscribers (email, lang, token, status, created_at, asked_at, confirmed_at) VALUES (?1, ?2, ?3, 'on', ?4, ?4, ?4)
+         ON CONFLICT (email) DO UPDATE SET lang = ?2, status = 'on', confirmed_at = COALESCE(confirmed_at, ?4)`,
+      ).bind(email.toLowerCase(), lang, token(), now)
+    : c.env.DB.prepare("DELETE FROM subscribers WHERE email = ?").bind(email.toLowerCase());
+
+/** Whether an address is on the list (an account being made with it starts with its switch on). */
+export const onList = async (c: Ctx, email: string) =>
+  !!(await c.env.DB.prepare("SELECT 1 FROM subscribers WHERE email = ? AND status = 'on'").bind(email.toLowerCase()).first());
+
+const memberOf = async (c: Ctx, email: string) => (await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>())?.id ?? null;
+
 const token = () => [...crypto.getRandomValues(new Uint8Array(20))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /** POST /news/subscribe { email, lang, website }: a confirmation email, at most one per address in 10 minutes. */
@@ -112,7 +128,7 @@ async function byToken(c: Ctx) {
   return c.env.DB.prepare("SELECT email, lang, token, status, asked_at FROM subscribers WHERE token = ?").bind(t).first<Row>();
 }
 
-/** GET /news/confirm?t=…: on the list (a second open changes nothing). */
+/** GET /news/confirm?t=…: on the list (a second open changes nothing); a member's switch goes on with it. */
 export async function confirm(c: Ctx) {
   const r = await byToken(c);
   if (!r) return back(c, "en", "bad");
@@ -120,22 +136,24 @@ export async function confirm(c: Ctx) {
     const now = Math.floor(Date.now() / 1000);
     await c.env.DB.batch([
       c.env.DB.prepare("UPDATE subscribers SET status = 'on', confirmed_at = ? WHERE email = ?").bind(now, r.email),
-      await consentRow(c, null, r.email, true, r.lang, now),
+      c.env.DB.prepare("UPDATE users SET news = 1 WHERE email = ?").bind(r.email),
+      await consentRow(c, await memberOf(c, r.email), r.email, true, r.lang, now),
     ]);
   }
   return back(c, r.lang, "on");
 }
 
 /** GET (a person) or POST (a mail app's one-click unsubscribe) /news/leave?t=…: the address leaves the list for good
- *  (the privacy policy: only the record of the choice stays, in consents, with the address as a one-way code). An
- *  unknown link answers "unsubscribed" too: a second tap finds nothing left. */
+ *  (the privacy policy: only the record of the choice stays, in consents, with the address as a one-way code). A
+ *  member's switch goes off with it. An unknown link answers "unsubscribed" too: a second tap finds nothing left. */
 export async function leave(c: Ctx) {
   const r = await byToken(c);
   if (r) {
     const now = Math.floor(Date.now() / 1000);
     await c.env.DB.batch([
       c.env.DB.prepare("DELETE FROM subscribers WHERE email = ?").bind(r.email),
-      ...(r.status === "on" ? [await consentRow(c, null, r.email, false, r.lang, now)] : []),
+      c.env.DB.prepare("UPDATE users SET news = 0 WHERE email = ?").bind(r.email),
+      ...(r.status === "on" ? [await consentRow(c, await memberOf(c, r.email), r.email, false, r.lang, now)] : []),
     ]);
   }
   return c.req.method === "POST" ? json({ ok: true }) : back(c, r?.lang ?? (c.url.searchParams.get("lang") ?? "en"), "off");

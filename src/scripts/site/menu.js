@@ -39,6 +39,10 @@ const show = (name, focus = true) => {
 // was closed).
 const folds = [...menu.querySelectorAll(".pref-fold:not(.pref-saved)")];
 const fold = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.hidden = !open; };
+// Phones: Readings, Astrology and Explore fold their links open under them.
+const groups = [...menu.querySelectorAll(".menu-group > button")];
+const group = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.inert = !open; };
+groups.forEach((g) => g.addEventListener("click", () => group(g, g.getAttribute("aria-expanded") !== "true")));
 // Inter (the menu's font) is fetched once the page has loaded, so the menu opens in it without a swap.
 const loadMenuFont = () => setTimeout(() => {
   const family = getComputedStyle(menu).fontFamily;
@@ -59,7 +63,7 @@ menu.querySelector("summary").addEventListener("click", (e) => {
 });
 menu.addEventListener("toggle", () => {
   if (menu.open) opened();
-  else { show(null, false); folds.forEach((f) => fold(f, false)); root.classList.remove("menu-open"); }
+  else { show(null, false); folds.forEach((f) => fold(f, false)); groups.forEach((g) => group(g, false)); root.classList.remove("menu-open"); }
 });
 // A page brought back from the browser's memory (Back, especially Safari on phones) comes back as it was left: the menu
 // open, maybe on its language page. Start it fresh, closed and on its first page.
@@ -68,6 +72,7 @@ addEventListener("pageshow", (e) => {
   menu.open = false;
   show(null, false);
   folds.forEach((f) => fold(f, false));
+  groups.forEach((g) => group(g, false));
   root.classList.remove("menu-open", "theme-snap");
   syncTheme();
   drawSaved();

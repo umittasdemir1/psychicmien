@@ -15,7 +15,8 @@ import { cartOn } from "../../lib/whop";
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
 const t = useT(lang);
-const { readingsHref, pages, readingTypes, guides, guidesLabel } = siteNav(lang);
+const { groups, readingsHref } = siteNav(lang);
+const current = (href: string) => (isCurrent(lang, here, href) ? "page" as const : undefined);
 const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
@@ -23,18 +24,18 @@ const here = Astro.url.pathname.replace(/\/$/, "");
   <div class="container-wide header-row">
     <div class="header-end">
       <nav class="header-pages" aria-label={t("nav.main")}>
-        <!-- Readings: a chevron after it, and under it (on mouse-over or focus) the reading types, words only, then
-             "All categories" (the readings page, as the word itself). -->
-        {pages.map((n) => n.href === readingsHref ? (
+        <!-- Each word has a chevron and, under it (on mouse-over or focus), its list, words only, ending with its own
+             page ("All categories"), which the word itself opens too. Explore has no page of its own: its word is a button. -->
+        {groups.map((g) => (
           <div class="hp-drop">
-            <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>{n.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></a>
-            <div class="hp-list">
-              {readingTypes.map((r) => <a href={r.href}>{r.label}</a>)}
-              <a href={readingsHref}>{t("nav.allTypes")}</a>
+            {g.href
+              ? <a href={g.href} aria-current={current(g.href)}>{g.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></a>
+              : <button type="button" aria-current={g.links.some((l) => current(l.href)) ? "true" : undefined}>{g.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></button>}
+            <div class:list={["hp-list", { two: g.id === "astrology" }]}>
+              {g.links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+              {g.href && <a class="hp-all" href={g.href}>{g.all}</a>}
             </div>
           </div>
-        ) : (
-          <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>{n.label}</a>
         ))}
       </nav>
       <Search lang={lang} readingsHref={readingsHref} />
@@ -49,6 +50,6 @@ const here = Astro.url.pathname.replace(/\/$/, "");
       <img class="logo-on-light" src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
       <img class="logo-on-dark" src="/images/logo-dark.svg" alt={SITE.name} width="192" height="48" />
     </a>
-    <Menu lang={lang} path={path} pages={pages} readingTypes={readingTypes} guides={guides} guidesLabel={guidesLabel} />
+    <Menu lang={lang} path={path} groups={groups} />
   </div>
 </header>

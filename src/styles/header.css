@@ -120,7 +120,7 @@ main {
   margin-inline-end: 0.5rem;
 }
 
-.header-pages a {
+.header-pages :is(a, button) {
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
   color: var(--text);
@@ -132,21 +132,28 @@ main {
   text-decoration: none;
 }
 
-.header-pages a:hover,
-.header-pages a[aria-current="page"] {
+.header-pages :is(a, button):hover,
+.header-pages :is(a, button)[aria-current] {
   background: var(--bg-soft);
 }
 
-/* Readings in the header: a chevron after the word, and the reading types under it on mouse-over or keyboard focus, one
+/* Readings, Astrology and Explore in the header: a chevron after the word, and its links under it on mouse-over or keyboard focus, one
    under the other, words only, in a white card centred under the word with a small point toward it. */
 .hp-drop {
   position: relative;
 }
 
-.header-pages a {
+.header-pages :is(a, button) {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.header-pages button {
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 .hp-chev {
@@ -155,7 +162,7 @@ main {
   transition: rotate 0.2s;
 }
 
-.hp-drop:is(:hover, :focus-within) .hp-chev {
+.hp-drop:is(:hover, :has(:focus-visible)) .hp-chev {
   rotate: 180deg;
 }
 
@@ -212,10 +219,17 @@ main {
   rotate: -45deg;
 }
 
-.hp-drop:is(:hover, :focus-within) .hp-list {
+.hp-drop:is(:hover, :has(:focus-visible)) .hp-list {
   visibility: visible;
   opacity: 1;
   transition: opacity 0.15s, visibility 0s;
+}
+
+/* The mouse on another word: the list left behind goes at once, without the wait, so two are never open together. */
+.header-pages:has(.hp-drop:hover) .hp-drop:not(:hover) .hp-list {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
 }
 
 .header-pages .hp-list a {
@@ -225,6 +239,75 @@ main {
   font-size: 16px;
   font-weight: 400;
   white-space: nowrap;
+}
+
+/* Narrower screens: the three words closer together, so the logo stays in the middle (Russian's are longer). */
+@media (max-width: 1320px) {
+  .header-pages {
+    gap: 0;
+    margin-inline-end: 0.25rem;
+  }
+
+  .header-pages .hp-drop > :is(a, button) {
+    gap: 0.15rem;
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .hp-chev {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}
+
+@media (max-width: 1540px) {
+  :lang(ru) .header-pages {
+    gap: 0;
+    margin-inline-end: 0.25rem;
+  }
+
+  :lang(ru) .header-pages .hp-drop > :is(a, button) {
+    gap: 0.15rem;
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+  }
+
+  :lang(ru) .hp-chev {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+}
+
+@media (max-width: 1060px) {
+  .header-pages .hp-chev {
+    display: none;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 960px) {
+  .site-header .brand img {
+    block-size: 2.25rem;
+  }
+
+  .header-pages .hp-drop > :is(a, button) {
+    padding-inline: 0.35rem;
+  }
+
+  :lang(ru) .header-pages .hp-drop > :is(a, button) {
+    padding-inline: 0.25rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* The twelve signs: two columns, read downwards, "All signs" across the foot. */
+.hp-list.two {
+  display: grid;
+  grid-template: repeat(7, auto) / repeat(2, 1fr);
+  grid-auto-flow: column;
+}
+
+.hp-list.two .hp-all {
+  grid-area: 7 / 1 / auto / -1;
 }
 
 @media (prefers-reduced-motion: reduce) {

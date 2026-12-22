@@ -68,12 +68,18 @@ jobs:
           # which codes are taken off the full price (WizyClub's D1, coupons.stack)
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # What visitors open most, for the footer's popular links (once a day; a failure keeps yesterday's).
+      - run: npm run sync:popular
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Commit changes
         id: commit
         run: |
           # a new sale or reading price goes out only together with the Whop prices made from it
           if [ "${{ steps.whop.outcome }}" != "success" ]; then git checkout -- src/data/shop; echo "Whop not synced: sale and readings kept"; fi
-          git add src/data/fx src/data/whop src/data/shop
+          git add src/data/fx src/data/whop src/data/shop src/data/popular.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

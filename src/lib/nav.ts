@@ -1,4 +1,4 @@
-// The site's pages and reading types, as the header, the menu and the footer list them.
+// The site's three menus (Readings, Astrology, Explore) with the links under each, as the header, the menu and the footer list them.
 import HandCoins from "@lucide/astro/icons/hand-coins";
 import EyeClosed from "@lucide/astro/icons/eye-closed";
 import InfinityIcon from "@lucide/astro/icons/infinity";
@@ -10,7 +10,20 @@ import Heart from "@lucide/astro/icons/heart";
 import ChevronsDownUpOffset from "@lucide/astro/icons/chevrons-down-up-offset";
 import LayoutTemplate from "@lucide/astro/icons/layout-template";
 import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
+import ZodiacAries from "@lucide/astro/icons/zodiac-aries";
+import ZodiacTaurus from "@lucide/astro/icons/zodiac-taurus";
+import ZodiacGemini from "@lucide/astro/icons/zodiac-gemini";
 import ZodiacCancer from "@lucide/astro/icons/zodiac-cancer";
+import ZodiacLeo from "@lucide/astro/icons/zodiac-leo";
+import ZodiacVirgo from "@lucide/astro/icons/zodiac-virgo";
+import ZodiacLibra from "@lucide/astro/icons/zodiac-libra";
+import ZodiacScorpio from "@lucide/astro/icons/zodiac-scorpio";
+import ZodiacSagittarius from "@lucide/astro/icons/zodiac-sagittarius";
+import ZodiacCapricorn from "@lucide/astro/icons/zodiac-capricorn";
+import ZodiacAquarius from "@lucide/astro/icons/zodiac-aquarius";
+import ZodiacPisces from "@lucide/astro/icons/zodiac-pisces";
+import Compass from "@lucide/astro/icons/compass";
+import Sparkles from "@lucide/astro/icons/sparkles";
 import Regex from "@lucide/astro/icons/regex";
 import SwatchBook from "@lucide/astro/icons/swatch-book";
 import Coffee from "@lucide/astro/icons/coffee";
@@ -22,26 +35,29 @@ import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { readingCategories, type Category } from "./shop";
+import { SIGN_NAMES, SIGN_SLUGS, type SignSlug } from "./zodiac";
 
 type Icon = typeof Heart | typeof Hearts;
 export interface NavLink { href: string; label: string; icon: Icon }
+/** A word of the menu with its list under a chevron. `href`: its own page, also the list's last row (`all`); Explore has none. */
+export interface NavGroup { id: string; label: string; icon: Icon; links: NavLink[]; href?: string; all?: string }
 
 const TYPE_ICONS: Record<Category, Icon> = {
   love: Hearts, soulmate: InfinityIcon, career: HandCoins, tarot: PlayingCardsFan, blind: EyeClosed, psychic: Bubbles, yesno: ChevronsDownUpOffset,
   timing: Hourglass, dream: MoonStar, akashic: BookOpenText, coffee: Regex,
 };
 
+const SIGN_ICONS: Record<SignSlug, Icon> = {
+  aries: ZodiacAries, taurus: ZodiacTaurus, gemini: ZodiacGemini, cancer: ZodiacCancer, leo: ZodiacLeo, virgo: ZodiacVirgo,
+  libra: ZodiacLibra, scorpio: ZodiacScorpio, sagittarius: ZodiacSagittarius, capricorn: ZodiacCapricorn, aquarius: ZodiacAquarius, pisces: ZodiacPisces,
+};
+
 export function siteNav(lang: Locale) {
   const t = useT(lang);
-  const readingsHref = localeUrl(lang, "readings");
-  // (no Home: the logo goes home)
-  const pages: NavLink[] = [
-    { href: readingsHref, label: t("nav.readings"), icon: LayoutTemplate },
-    { href: localeUrl(lang, "horoscope"), label: t("nav.horoscope"), icon: ZodiacCancer },
-  ];
   // Reading types open their own pages (/readings/love/).
   const readingTypes: NavLink[] = readingCategories.map((c) => ({ href: localeUrl(lang, `readings/${c}`), label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
-  // Guides: tarot card meanings, Turkish coffee reading, dream meanings, the "which reading" quiz.
+  const signs: NavLink[] = SIGN_SLUGS.map((x) => ({ href: localeUrl(lang, `horoscope/${x}`), label: SIGN_NAMES[lang][x], icon: SIGN_ICONS[x] }));
+  // Explore: tarot card meanings, Turkish coffee reading, dream meanings, the "which reading" quiz.
   const g = guide(lang).ui;
   const guides: NavLink[] = [
     { href: localeUrl(lang, "tarot-cards"), label: g.tarotTitle, icon: SwatchBook },
@@ -49,7 +65,13 @@ export function siteNav(lang: Locale) {
     { href: localeUrl(lang, "dream-meanings"), label: dreamBook(lang).ui.title, icon: MoonStar },
     { href: localeUrl(lang, "which-reading"), label: g.quizTitle, icon: ListChecks },
   ];
-  return { readingsHref, pages, readingTypes, guides, guidesLabel: g.guides };
+  // (no Home: the logo goes home)
+  const groups: NavGroup[] = [
+    { id: "readings", label: t("nav.readings"), icon: LayoutTemplate, links: readingTypes, href: localeUrl(lang, "readings"), all: t("nav.allTypes") },
+    { id: "astrology", label: t("nav.astrology"), icon: Sparkles, links: signs, href: localeUrl(lang, "horoscope"), all: t("nav.allSigns") },
+    { id: "explore", label: t("nav.explore"), icon: Compass, links: guides },
+  ];
+  return { groups, readingsHref: groups[0].href! };
 }
 
 /** Whether a link points at the page shown (`here`: its path without the trailing slash). The home link is only

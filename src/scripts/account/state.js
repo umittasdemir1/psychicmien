@@ -47,6 +47,7 @@ export function showMe(user, store) {
   drawCards(user);
   rememberCard(user);
   connect(user ? api : null);
+  document.dispatchEvent(new CustomEvent("wizy:news", { detail: user })); // the footer's newsletter form
   if (user && user.email !== was) {
     syncStore(user, store);
     // the language and currency the member chose go with the account: a new browser takes them (the language for the

@@ -1,6 +1,6 @@
 ---
 // The menu, as in solimbic's. Phones: a full-screen sheet (account, favorites, orders, cart and coupons,
-// theme, pages, reading types, and language and currency at the foot, each opening its own page). Wide screens: a
+// theme, the three menus folding open, and language and currency at the foot, each opening its own page). Wide screens: a
 // settings panel (account, the same lists, theme, language, currency). Orders and coupons are a member's: their rows
 // open once the account's things are here (src/scripts/site/saved.js). Behaviour: src/scripts/site/; the account card opens src/scripts/account/.
 import Check from "@lucide/astro/icons/check";
@@ -23,12 +23,12 @@ import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { BASE_CURRENCY, flagSrc } from "../../lib/currency";
-import { isCurrent, type NavLink } from "../../lib/nav";
+import { type NavGroup } from "../../lib/nav";
 import { ACCOUNTS } from "../../config/site";
 import { cartOn } from "../../lib/whop";
 
-interface Props { lang: Locale; path: string; pages: NavLink[]; readingTypes: NavLink[]; guides: NavLink[]; guidesLabel: string }
-const { lang, path, pages, readingTypes, guides, guidesLabel } = Astro.props;
+interface Props { lang: Locale; path: string; groups: NavGroup[] }
+const { lang, path, groups } = Astro.props;
 const t = useT(lang);
 const meta = LOCALE_META[lang];
 const here = Astro.url.pathname.replace(/\/$/, "");
@@ -83,33 +83,24 @@ const off = !ACCOUNTS.enabled;
         <div class="theme-row"><ThemeToggle lang={lang} /><span class="tt-word" data-light={t("theme.light")} data-dark={t("theme.dark")}>{t("theme.light")}</span></div>
       </div>
       <p class="menu-head pages" id="menu-pages">{t("menu.pages")}</p>
+      <!-- Each opens its list under it (src/scripts/site/menu.js). -->
       <nav class="menu-nav" aria-labelledby="menu-pages">
-        {pages.map((n) => (
-          <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>
-            <n.icon size={20} stroke-width={1.75} aria-hidden="true" />
-            <span>{n.label}</span>
-            <ChevronRight size={18} stroke-width={2} class="menu-chev flip" aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
-      <p class="menu-head pages" id="menu-guides">{guidesLabel}</p>
-      <nav class="menu-nav" aria-labelledby="menu-guides">
-        {guides.map((n) => (
-          <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>
-            <n.icon size={20} stroke-width={1.75} aria-hidden="true" />
-            <span>{n.label}</span>
-            <ChevronRight size={18} stroke-width={2} class="menu-chev flip" aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
-      <p class="menu-head pages" id="menu-types">{t("menu.types")}</p>
-      <nav class="menu-nav" aria-labelledby="menu-types">
-        {readingTypes.map((r) => (
-          <a href={r.href}>
-            <r.icon size={20} stroke-width={1.75} aria-hidden="true" />
-            <span>{r.label}</span>
-            <ChevronRight size={18} stroke-width={2} class="menu-chev flip" aria-hidden="true" />
-          </a>
+        {groups.map((g) => (
+          <div class="menu-group">
+            <button type="button" aria-expanded="false" aria-controls={`menu-${g.id}`}>
+              <g.icon size={20} stroke-width={1.75} aria-hidden="true" />
+              <span>{g.label}</span>
+              <ChevronDown size={18} stroke-width={2} class="menu-chev" aria-hidden="true" />
+            </button>
+            <div class="menu-sub" id={`menu-${g.id}`} inert><div>
+              {[...g.links, ...(g.href ? [{ href: g.href, label: g.all, icon: g.icon }] : [])].map((l) => (
+                <a href={l.href} aria-current={here === l.href.replace(/\/$/, "") ? "page" : undefined}>
+                  <l.icon size={20} stroke-width={1.75} aria-hidden="true" />
+                  <span>{l.label}</span>
+                </a>
+              ))}
+            </div></div>
+          </div>
         ))}
       </nav>
     </div>

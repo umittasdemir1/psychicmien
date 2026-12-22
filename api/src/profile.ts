@@ -7,6 +7,7 @@
 import { CODE_SECONDS, checkPassword, details, endCookies, issueCode, LANGS, publicUser, signedIn, useCode } from "./auth.ts";
 import { consentRow } from "./account.ts";
 import { fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
+import { setList } from "./news.ts";
 import { forgetStatements } from "./store.ts";
 import { cleanUsername } from "./username.ts";
 
@@ -70,12 +71,13 @@ export async function avatarPhoto(c: Ctx) {
 }
 
 // ---------- contact preferences, language, currency ----------
-/** The newsletter on or off. Every change is a new consent row (proof); none is changed or deleted. */
+/** The newsletter on or off, on the one list the footer form uses too (news.ts). Every change is a new consent row (proof); none is changed or deleted. */
 export const setNews = signedIn(async (c, u, b) => {
   const news = b.news === true ? 1 : 0;
   const now = Math.floor(Date.now() / 1000);
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE users SET news = ? WHERE id = ?").bind(news, u.id),
+    setList(c, u.email, !!news, u.contact_lang ?? u.lang, now),
     await consentRow(c, u.id, u.email, !!news, u.contact_lang ?? u.lang, now),
   ]);
   return json({ user: publicUser({ ...u, news }) });
@@ -140,6 +142,7 @@ export const deleteAccount = signedIn(async (c, u, b) => {
     c.env.DB.prepare("DELETE FROM auth_sessions WHERE user_id = ?").bind(u.id),
     c.env.DB.prepare("DELETE FROM oauth_links WHERE user_id = ?").bind(u.id),
     ...forgetStatements(c, u.id),
+    c.env.DB.prepare("DELETE FROM subscribers WHERE email = ?").bind(u.email.toLowerCase()),
     c.env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id),
   ]);
   await c.env.KV.delete(`avatar:${u.id}`);

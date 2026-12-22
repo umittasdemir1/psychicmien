@@ -13,6 +13,7 @@
     "check": "astro check",
     "sync:fx": "node --experimental-strip-types scripts/sync-fx.ts",
     "translate:products": "node --experimental-strip-types scripts/translate-products.ts",
+    "sync:popular": "node --experimental-strip-types scripts/sync-popular.ts",
     "sync:products": "node --experimental-strip-types scripts/sync-products.ts",
     "gen:horoscopes": "node --experimental-strip-types scripts/generate-horoscopes.ts",
     "sync:whop": "node --experimental-strip-types scripts/sync-whop.ts",

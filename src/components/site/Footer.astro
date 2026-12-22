@@ -1,17 +1,26 @@
 ---
-// Footer: the logo, the pages, the languages, the legal pages, the "for entertainment" note and the
-// copyright (Etsy's trademark notice was taken down by the owner, 2026-12-22: the site no longer uses Etsy's API).
+// Footer: the logo with the legal pages under it; what visitors open most (readings, daily horoscopes, the free pages;
+// src/lib/popular.ts), folding open under their headings on phones; the newsletter (people without an account); at the foot the language choice, its list opening upward, the "for entertainment" note and the copyright.
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import CircleCheck from "@lucide/astro/icons/circle-check";
+import Languages from "@lucide/astro/icons/languages";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
-import { siteNav } from "../../lib/nav";
+import { flagSrc } from "../../lib/currency";
+import { popularLinks } from "../../lib/popular";
 import { SITE, ACCOUNTS } from "../../config/site";
 import { LEGAL_PAGES, legalLabel } from "../../lib/legal";
 
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
 const t = useT(lang);
-const { pages, guides, guidesLabel } = siteNav(lang);
+const { readings, signs, explore } = popularLinks(lang);
+const columns = [
+  { id: "readings", title: t("footer.popular"), links: [...readings, { href: localeUrl(lang, "readings"), label: t("nav.allTypes") }] },
+  { id: "signs", title: t("footer.signs"), links: [...signs, { href: localeUrl(lang, "horoscope"), label: t("nav.allSigns") }] },
+  { id: "explore", title: t("nav.explore"), links: explore },
+];
 ---
 
 <footer class="site-footer">
@@ -21,48 +30,57 @@ const { pages, guides, guidesLabel } = siteNav(lang);
         <a class="brand" href={localeUrl(lang)}>
           <img src="/images/logo-dark.svg" alt={SITE.name} width="208" height="52" loading="lazy" />
         </a>
+        <nav class="footer-policies" aria-label={t("footer.legal")}>
+          <h2 class="footer-head" id="footer-policies">
+            <button type="button" aria-expanded="false" disabled>{t("footer.legal")}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></button>
+          </h2>
+          <div class="footer-fold"><ul>
+            {LEGAL_PAGES.map((p) => <li><a href={localeUrl(lang, p)}>{t(legalLabel(p))}</a></li>)}
+          </ul></div>
+        </nav>
       </div>
-      <nav aria-labelledby="footer-explore">
-        <h2 id="footer-explore">{t("footer.explore")}</h2>
-        <ul>
-          {pages.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-labelledby="footer-guides">
-        <h2 id="footer-guides">{guidesLabel}</h2>
-        <ul>
-          {guides.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-labelledby="footer-languages">
-        <h2 id="footer-languages">{t("footer.languages")}</h2>
-        <ul>
-          {LOCALES.map((l) => <li><a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag}>{LOCALE_META[l].name}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-labelledby="footer-legal-pages">
-        <h2 id="footer-legal-pages">{t("footer.legal")}</h2>
-        <ul>
-          {LEGAL_PAGES.map((p) => <li><a href={localeUrl(lang, p)}>{t(legalLabel(p))}</a></li>)}
-        </ul>
-      </nav>
-    </div>
-    <form class="footer-news" data-news data-api={ACCOUNTS.api} data-lang={lang} hidden>
-      <div class="footer-news-copy">
+      {columns.map((c) => (
+        <nav class={`footer-${c.id}`} aria-labelledby={`footer-${c.id}`}>
+          <h2 class="footer-head" id={`footer-${c.id}`}>
+            <button type="button" aria-expanded="false" disabled>{c.title}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></button>
+          </h2>
+          <div class="footer-fold"><ul>
+            {c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul></div>
+        </nav>
+      ))}
+      <form class="footer-news" data-news data-api={ACCOUNTS.api} data-lang={lang} hidden>
         <h2>{t("footer.newsTitle")}</h2>
-        <p>{t("footer.newsText")}</p>
-      </div>
-      <div class="footer-news-row">
-        <input type="email" name="email" required autocomplete="email" placeholder={t("footer.newsEmail")} aria-label={t("footer.newsEmail")} />
-        <input class="footer-news-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button class="btn btn-primary" type="submit">{t("footer.newsButton")}</button>
-      </div>
-      <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
-    </form>
+        <div class="footer-news-row">
+          <input type="email" name="email" required autocomplete="email" placeholder={t("footer.newsEmail")} aria-label={t("footer.newsEmail")} />
+          <input class="footer-news-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="footer-news-send" type="submit" aria-label={t("footer.newsButton")} title={t("footer.newsButton")}><CircleCheck size={26} stroke-width={1.75} aria-hidden="true" /></button>
+        </div>
+        <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
+      </form>
+    </div>
     <div class="footer-legal">
-      <p>{t("footer.note")}</p>
-      <p>© {new Date().getFullYear()} {SITE.name}</p>
+      <!-- (closes on a click outside or Escape like the header's menus: src/scripts/site/menu.js) -->
+      <details class="footer-lang dropdown">
+        <summary aria-label={`${t("nav.language")}: ${LOCALE_META[lang].name}`}>
+          <Languages size={20} stroke-width={1.75} aria-hidden="true" />
+          <span translate="no">{LOCALE_META[lang].name}</span>
+          <ChevronDown size={16} stroke-width={2} class="fl-chev" aria-hidden="true" />
+        </summary>
+        <ul>
+          {LOCALES.map((l) => (
+            <li>
+              <a href={localeUrl(l, path)} hreflang={LOCALE_META[l].tag} lang={LOCALE_META[l].tag} translate="no" aria-current={l === lang ? "true" : undefined}>
+                <img class="flag" src={flagSrc(LOCALE_META[l].flag)} alt="" width="20" height="20" loading="lazy" />
+                {LOCALE_META[l].name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <p class="footer-note">{t("footer.note")}</p>
+      <p class="footer-copy">© {new Date().getFullYear()} {SITE.name}</p>
     </div>
   </div>
 </footer>
-<script>import "../../scripts/site/newsletter.js";</script>
+<script>import "../../scripts/site/newsletter.js"; import "../../scripts/site/footer.js";</script>
