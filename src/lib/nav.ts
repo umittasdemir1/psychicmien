@@ -16,7 +16,7 @@ import Hearts from "../components/Hearts.astro";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { readingCategories, type Category } from "./etsy";
+import { readingCategories, type Category } from "./shop";
 
 type Icon = typeof Heart | typeof Hearts;
 export interface NavLink { href: string; label: string; icon: Icon }

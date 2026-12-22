@@ -1,8 +1,8 @@
 ---
-// A reading's own page, laid out as the reading's Etsy page: the pictures (thumbnails in a column, the big one with
+// A reading's own page, laid out as a marketplace's product page: the pictures (thumbnails in a column, the big one with
 // arrows) beside the name, price, sale, rating, the reading form and the buy button, then "About this reading" and
-// "Delivery" as open/close rows; under them its reviews and similar readings. The buy button goes to Etsy, or, when
-// payments are on (always in the dev server, to try it), the form's answers go on to the site's checkout page.
+// "Delivery" as open/close rows; under them its reviews and similar readings. The form's answers go into the cart and
+// on to the site's checkout page.
 // One page per reading and language: /{lang}/readings/{slug}-{code}/ (readingUrl; old addresses redirect, astro.config).
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
@@ -20,9 +20,9 @@ import { useT, type UiKey } from "../../../i18n/ui";
 import { SALE, SITE, saleOffText } from "../../../config/site";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
-  categoriesOf, etsyLink, etsySized, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
+  categoriesOf, imageSized, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
   type Listing,
-} from "../../../lib/etsy";
+} from "../../../lib/shop";
 import { cartPlan, maxQuantity } from "../../../lib/whop";
 
 export function getStaticPaths() {
@@ -54,7 +54,8 @@ const [offBefore = "", offAfter = ""] = t("product.percentOff", { percent: "\u00
 const rating = listingRating(listing);
 const own = reviews.filter((r) => r.productId === listing.id).sort((a, b) => b.date.localeCompare(a.date));
 const shown = [...own.filter((r) => r.text.trim().length >= 20)].slice(0, 6);
-// Sold on the site (Whop) when payments are on and the reading's Whop price is the one shown; else the button goes to Etsy.
+// Sold on the site (Whop) when payments are on and the reading's Whop price is the one shown. Otherwise (only for the few
+// minutes between a price change and its Whop sync) the page says to try again soon; it never sends the buyer elsewhere.
 const onSite = cartPlan(listing) !== null;
 const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -81,23 +82,33 @@ const related = [
   ...popularListings.filter((l) => l.id !== listing.id),
 ].filter((l, i, all) => all.findIndex((x) => x.id === l.id) === i).slice(0, 4);
 
-const firstSentence = text.description.split(/\n/)[0]?.trim() ?? "";
+// The page's description for search engines: the description's opening paragraph when it has one; when it opens with
+// a heading ("WHAT'S INCLUDED") or a list instead, the reading's name and the line under it, then its first points.
+// (A short line is a heading too: Arabic has no capitals to tell one by.)
+const lead = blocks[0]?.kind === "p" ? blocks[0].text.replace(/\s*\n\s*/g, " ").trim() : "";
+const opening = lead.length >= 60 ? lead : "";
+const points = blocks.find((b): b is { kind: "ul" | "ol"; items: string[] } => b.kind === "ul" || b.kind === "ol")?.items ?? [];
+const firstSentence = opening || [text.detail ? `${name}: ${text.detail}.` : `${name}.`, ...points.slice(0, 3).map((i) => `${i.replace(/[.;:,]\s*$/, "")}.`)].join(" ");
 const description = firstSentence.length > 155 ? `${firstSentence.slice(0, 152).replace(/\s+\S*$/, "")}…` : firstSentence;
-// The reading for search engines. No aggregateRating or Review: the reviews are Etsy's, and Google's rules forbid
-// marking up ratings gathered on another site (they stay visible below). The offer is the price Etsy charges (SALE).
+// The reading for search engines, its offer at this page's price (with the sale) and address. No aggregateRating or
+// Review yet: the reviews shown were written on the shop's former marketplace, and Google's rules forbid marking up
+// ratings gathered elsewhere (they stay visible below); the site's own reviews will be marked up when they come.
+const pageUrl = new URL(readingUrl(lang, listing), Astro.site).href;
 const productLd = {
   "@type": "Product",
+  "@id": `${pageUrl}#product`,
   name,
   description: firstSentence,
-  sku: String(listing.id),
+  sku: listing.sku,
+  url: pageUrl,
   brand: { "@type": "Brand", name: SITE.name },
-  image: listing.images.slice(0, 5).map((i) => etsySized(i.full, "1140xN")),
+  image: listing.images.slice(0, 5).map((i) => imageSized(i.full, "1140xN")),
   offers: {
     "@type": "Offer",
     price: now.amount.toFixed(2),
     priceCurrency: now.currency,
-    availability: "https://schema.org/InStock",
-    url: etsyLink(listing),
+    availability: onSite ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    url: pageUrl,
     seller: { "@id": orgId(Astro.site) },
   },
 };
@@ -106,14 +117,13 @@ const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("readings.title"), href: localeUrl(lang, "readings") },
   { name, href: readingUrl(lang, listing) },
 ]);
-// Etsy serves each picture in fixed widths (il_570xN, il_794xN, il_1140xN, il_fullxfull ~400 KB): the main photo takes
-// the one that fits the screen.
+// Each picture comes in fixed widths (570, 794, 1140): the main photo takes the one that fits the screen.
 const mainImg = listing.images[0];
-const srcsetOf = (full: string) => (["570xN", "794xN", "1140xN"] as const).map((s) => `${etsySized(full, s)} ${s.slice(0, -2)}w`).join(", ");
+const srcsetOf = (full: string) => (["570xN", "794xN", "1140xN"] as const).map((s) => `${imageSized(full, s)} ${s.slice(0, -2)}w`).join(", ");
 const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 ---
 
-<Base lang={lang} title={name} description={description} path={`readings/${readingPath(listing)}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? etsySized(mainImg.full, "1140xN") : null}>
+<Base lang={lang} title={name} description={description} path={`readings/${readingPath(listing)}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? imageSized(mainImg.full, "1140xN") : null}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(productLd, crumbsLd)} />
   {mainImg && <link slot="head" rel="preconnect" href={new URL(mainImg.full).origin} />}
   {untranslated && <meta slot="head" name="robots" content="noindex" />}
@@ -132,15 +142,15 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
           {listing.images.length > 1 && (
             <div class="product-thumbs">
               {listing.images.map((img, i) => (
-                <button class="product-thumb" type="button" data-src={etsySized(img.full, "794xN")} data-srcset={srcsetOf(img.full)} aria-label={t("product.photo", { n: i + 1 })} aria-pressed={i === 0 ? "true" : "false"}>
-                  <img src={etsySized(img.full, "300x300")} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                <button class="product-thumb" type="button" data-src={imageSized(img.full, "794xN")} data-srcset={srcsetOf(img.full)} aria-label={t("product.photo", { n: i + 1 })} aria-pressed={i === 0 ? "true" : "false"}>
+                  <img src={imageSized(img.full, "300x300")} alt="" width="80" height="80" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
           )}
           <div class="product-main">
             {listing.images[0] && (
-              <img id="product-photo" src={etsySized(mainImg.full, "794xN")} srcset={mainSrcset} sizes="(max-width: 760px) 100vw, 560px" alt={name} width="794" height="794" loading="eager" fetchpriority="high" />
+              <img id="product-photo" src={imageSized(mainImg.full, "794xN")} srcset={mainSrcset} sizes="(max-width: 760px) 100vw, 560px" alt={name} width="794" height="794" loading="eager" fetchpriority="high" />
             )}
             <div class="product-photo-actions">
               <button class="icon-btn product-save" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
@@ -187,7 +197,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
               {SALE.on && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
               {SALE.on && <span class="product-off">{offBefore}{SALE.type === "flat" ? <span data-usd={SALE.amount}>{off}</span> : off}{offAfter}</span>}
             </p>
-            {/* Only for readings paid on the site: their Whop plan is tax-inclusive. Etsy adds US sales tax on top. */}
+            {/* Only for readings paid on the site: their Whop plan is tax-inclusive. */}
             {onSite && <p class="product-tax">{t("product.taxNote")}</p>}
           </div>
           <p class="product-rating">
@@ -196,14 +206,9 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
           </p>
 
           {onSite ? (
-            <>
-              <ReadingForm lang={lang} id="product-form" submit={t("product.addToCart")} listingId={listing.id} maxQuantity={maxQuantity(listing)} />
-            </>
+            <ReadingForm lang={lang} id="product-form" submit={t("product.addToCart")} listingId={listing.id} maxQuantity={maxQuantity(listing)} />
           ) : (
-            <>
-              <a class="btn btn-primary btn-lg product-buy" href={etsyLink(listing)} rel="noopener" target="_blank">{t("product.buy")}</a>
-              <p class="product-note">{t("product.etsyNote")}</p>
-            </>
+            <p class="product-note">{t("product.unavailable")}</p>
           )}
 
           <details class="product-fold">
@@ -220,7 +225,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 
           <details class="product-fold">
             <summary>{t("product.delivery")}<ChevronDown size={20} stroke-width={1.75} aria-hidden="true" /></summary>
-            <p>{onSite ? t("product.deliverySite") : t("product.deliveryEtsy")}</p>
+            <p>{t("product.deliverySite")}</p>
             <p>{t("faq.a2")}</p>
           </details>
         </div>

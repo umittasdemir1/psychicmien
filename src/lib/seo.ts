@@ -1,7 +1,8 @@
 /**
  * schema.org structured data (JSON-LD) shared by the pages. Only types that search engines use: the site and its
- * owner (home), breadcrumbs, a reading (Product) and a sign's daily text (Article). No ratings: the reviews come from
- * Etsy, and Google's review rules forbid marking up ratings gathered on another site (they stay visible on the page).
+ * owner (home), breadcrumbs, a reading (Product) and a sign's daily text (Article). No ratings yet: the reviews shown
+ * were written on the shop's former marketplace, and Google's review rules forbid marking up ratings gathered on
+ * another site (they stay visible on the page). The site's own reviews will be marked up when they come.
  */
 import { SITE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
@@ -19,7 +20,8 @@ export function organizationLd(site: URL | undefined) {
     name: SITE.name,
     url: abs(site, "/"),
     logo: { "@type": "ImageObject", url: abs(site, "/images/logo-512.png"), width: 512, height: 512 },
-    sameAs: [SITE.etsyShopUrl, ...SITE.profiles],
+    // the brand's own profiles only (none yet: PLAN, "Pinterest ve diğer sosyal hesaplar")
+    ...(SITE.profiles.length ? { sameAs: SITE.profiles } : {}),
   };
 }
 

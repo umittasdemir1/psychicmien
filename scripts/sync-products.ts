@@ -1,6 +1,7 @@
 /**
- * The site's readings, from WizyClub's own catalogue in D1 (products, product_texts, product_images; edited in the
- * panel: WizyClub mode → Ürünler) into src/data/shop/products.json, which the build (src/lib/etsy.ts) and the Whop
+ * The site's readings and reviews, from WizyClub's own catalogue in D1 (products, product_texts, product_images, reviews;
+ * edited in the panel: WizyClub mode → Ürünler) into src/data/shop/products.json and reviews.json, which the build
+ * (src/lib/shop.ts) and the Whop
  * prices (scripts/sync-whop.ts, run after this in the same job) both read. Only active readings are written, in the
  * panel's order. Runs after scripts/translate-products.ts, so new English words go out with their translations.
  *
@@ -16,11 +17,13 @@ import { D1, d1Query } from "./lib/d1.ts";
 import { LANGS, type Lang, type ProductText } from "./lib/products.ts";
 
 const OUT = new URL("../src/data/shop/products.json", import.meta.url);
+const REVIEWS_OUT = new URL("../src/data/shop/reviews.json", import.meta.url);
 
-interface Row { id: number; sku: string; price_cents: number; categories: string; tags: string; etsy_listing_id: number | null; etsy_url: string | null }
+interface Row { id: number; sku: string; price_cents: number; categories: string; tags: string }
 interface TextRow extends ProductText { product_id: number; lang: Lang }
 interface ImageRow { product_id: number; url: string }
 interface OldRow { old_id: number; product_id: number }
+interface ReviewRow { product_id: number | null; rating: number; text: string; name: string | null; date: string }
 interface Written { id: number; slug: string; pastSlugs?: string[] }
 
 /** The page address's words, from the English name: "Love & Soulmate Tarot" → "love-soulmate-tarot"; whole words, at
@@ -35,14 +38,13 @@ function slugOf(name: string): string {
   return slug || "reading";
 }
 
-/** The card size (570 wide): WizyClub's own pictures (img.wizyclub.com, a folder per picture) and Etsy's come in it. */
-const smallOf = (url: string) =>
-  url.startsWith("https://img.wizyclub.com/") ? url.replace(/\/1140\.(webp|jpg)$/, "/570.$1") : url.replace("il_fullxfull.", "il_570xN.");
+/** The card size (570 wide) of a picture on img.wizyclub.com (a folder per picture: 1140, 794, 570 wide, 300 square). */
+const smallOf = (url: string) => url.replace(/\/1140\.(webp|jpg)$/, "/570.$1");
 
 async function main() {
   const q = <T>(sql: string) => d1Query<T>(D1.wizyclub, sql);
   const products = await q<Row>(
-    "SELECT id, sku, price_cents, categories, tags, etsy_listing_id, etsy_url FROM products WHERE status = 'active' ORDER BY position, id",
+    "SELECT id, sku, price_cents, categories, tags FROM products WHERE status = 'active' ORDER BY position, id",
   );
   if (!products) return console.log("No Cloudflare keys: the readings on disk stay");
   if (products.length === 0) throw new Error("No active readings in D1; nothing written");
@@ -76,16 +78,13 @@ async function main() {
       sku: p.sku,
       slug,
       ...(pastSlugs.length ? { pastSlugs } : {}),
-      // only to tie Etsy's reviews to the reading (src/lib/etsy.ts); never shown
-      etsyId: p.etsy_listing_id,
       // the ids it had before its code: old links and saved carts still find it
       oldIds: oldIds.filter((o) => o.product_id === p.id).map((o) => o.old_id),
       name: en.name,
       detail: en.detail,
-      // the full title as the reading-type rules read it (src/lib/etsy.ts)
+      // the full title as the reading-type rules read it (src/lib/shop.ts)
       title: en.detail ? `${en.name} - ${en.detail}` : en.name,
       description: en.description,
-      url: p.etsy_url ?? "",
       price: { amount: p.price_cents / 100, currency: "USD" },
       categories: JSON.parse(p.categories) as string[],
       tags: JSON.parse(p.tags) as string[],
@@ -95,9 +94,25 @@ async function main() {
     }];
   });
 
+  await writeReviews(q);
   if (old && JSON.stringify(old.listings) === JSON.stringify(listings)) return console.log(`${listings.length} readings, unchanged`);
   await writeFile(OUT, `${JSON.stringify({ source: "wizyclub", syncedAt: new Date().toISOString(), listings }, null, 1)}\n`);
   console.log(`${listings.length} readings written`);
+}
+
+/**
+ * The shop's reviews (D1 reviews, migration 0013: the Etsy shop's, imported once on 2026-12-22, then the site's own),
+ * newest first, without the hidden ones, into src/data/shop/reviews.json: every one counts in the shop's rating, the
+ * pages show those with words. Written only when they changed.
+ */
+async function writeReviews(q: <T>(sql: string) => Promise<T[] | null>) {
+  const rows = await q<ReviewRow>("SELECT product_id, rating, text, name, date FROM reviews WHERE hidden = 0 ORDER BY date DESC, id DESC");
+  if (!rows?.length) return console.log("No reviews in D1: the reviews on disk stay");
+  const reviews = rows.map((r) => ({ rating: r.rating, text: r.text, date: r.date, productId: r.product_id, name: r.name }));
+  const old = await readFile(REVIEWS_OUT, "utf8").then((s) => JSON.parse(s) as { reviews?: unknown }, () => null);
+  if (old && JSON.stringify(old.reviews) === JSON.stringify(reviews)) return console.log(`${reviews.length} reviews, unchanged`);
+  await writeFile(REVIEWS_OUT, `${JSON.stringify({ syncedAt: new Date().toISOString(), reviews }, null, 1)}\n`);
+  console.log(`${reviews.length} reviews written`);
 }
 
 main().catch((e: unknown) => {

@@ -3,8 +3,6 @@
  * Returns null when the keys are missing, so a job without them keeps the data already on disk.
  */
 export const D1 = {
-  /** The panel's database (psychicmien-panel): read only, for the reviewers' names. */
-  panel: "ef02c0f3-f1b8-4aec-9a9c-22a1f79d483d",
   /** WizyClub's own database (wizyclub): the sale and coupons set in the panel's WizyClub mode. */
   wizyclub: "b2800947-4a1a-48ea-bd9f-25447a9e57ee",
 } as const;

@@ -1,14 +1,12 @@
 /**
- * The shop's data as the site reads it, at build time only; pages never call D1 or Etsy themselves.
- * - The readings: WizyClub's own catalogue (D1, edited in the panel: WizyClub mode → Ürünler), written to
- *   src/data/shop/products.json by scripts/sync-products.ts, with their translations. Etsy is no longer their source.
- * - The shop's Etsy figures and reviews: src/data/etsy/ (scripts/sync-etsy.ts, every 6 hours).
+ * The shop's data as the site reads it, at build time only; pages never call D1 themselves. The readings and the
+ * reviews are WizyClub's own (D1, edited in the panel: WizyClub mode → Ürünler), written to src/data/shop/ by
+ * scripts/sync-products.ts with their translations. Nothing here comes from a marketplace (user's choice, 2026-12-22).
  */
 import productsFile from "../data/shop/products.json";
-import shopFile from "../data/etsy/shop.json";
-import reviewsFile from "../data/etsy/reviews.json";
+import reviewsFile from "../data/shop/reviews.json";
 import type { Locale } from "../i18n/locales";
-import { saleCut, SITE } from "../config/site";
+import { saleCut } from "../config/site";
 
 export interface ListingImage {
   /** ~570 px wide, for cards. */
@@ -25,9 +23,7 @@ export interface Listing {
   slug: string;
   /** Slugs it had before a rename; the build sends them on to the page (astro.config _redirects). */
   pastSlugs?: string[];
-  /** The same reading on Etsy, only to tie Etsy's reviews to it; null when it is not on Etsy. Never shown. */
-  etsyId: number | null;
-  /** Ids it had before its code (the Etsy listing id it was imported with): old links and saved carts find it. */
+  /** Ids it had before its code: old links and saved carts find it (astro.config _redirects, old-ids.js). */
   oldIds: number[];
   /** English name ("Love Tarot Reading") and the line under it, or null. */
   name: string;
@@ -35,8 +31,6 @@ export interface Listing {
   /** name - detail, as the reading-type rules read it. */
   title: string;
   description: string;
-  /** The same reading on Etsy, or "" when it is not on Etsy. */
-  url: string;
   price: { amount: number; currency: string };
   tags: string[];
   images: ListingImage[];
@@ -48,65 +42,32 @@ export interface Listing {
 }
 
 /**
- * A reading's picture in one of the sizes pages use (570xN, 794xN, 1140xN, 300x300). WizyClub's own pictures
- * (img.wizyclub.com, uploaded in the panel: a folder with 1140/794/570 wide and a 300 square) and Etsy's (its server
- * makes the size from the fullxfull URL); any other address is used as it is.
+ * A reading's picture in one of the sizes pages use. Every picture is on img.wizyclub.com (uploaded in the panel): a
+ * folder with 1140, 794 and 570 wide and a 300 square; any other address is used as it is.
  */
-export const etsySized = (fullUrl: string, size: "570xN" | "794xN" | "1140xN" | "300x300") =>
-  fullUrl.startsWith("https://img.wizyclub.com/")
-    ? fullUrl.replace(/\/1140\.(webp|jpg)$/, `/${parseInt(size, 10)}.$1`)
-    : fullUrl.replace("il_fullxfull.", `il_${size}.`);
-
-export interface Shop {
-  id: number | null;
-  name: string;
-  url: string;
-  iconUrl: string | null;
-  bannerUrl: string | null;
-  announcement: string | null;
-  reviewCount: number | null;
-  reviewAverage: number | null;
-  salesCount: number | null;
-}
+export const imageSized = (fullUrl: string, size: "570xN" | "794xN" | "1140xN" | "300x300") =>
+  fullUrl.replace(/\/1140\.(webp|jpg)$/, `/${parseInt(size, 10)}.$1`);
 
 export interface Review {
   rating: number;
   text: string;
   /** ISO date (yyyy-mm-dd). */
   date: string;
-  /** The reading reviewed (its code), found from Etsy's listing id; null when it is not one of the site's readings. */
+  /** The reading reviewed (its code); null when it is not one of the site's readings. */
   productId: number | null;
-  /** The buyer's first name and last initial ("Sarah M."), from the panel's orders; null when unknown. */
-  name?: string | null;
-}
-
-interface Synced {
-  source: "seed" | "etsy-api";
-  syncedAt: string | null;
+  /** The buyer's first name and last initial ("Sarah M."); null when unknown. */
+  name: string | null;
 }
 
 /** The active readings, in the panel's order (most popular first). */
 export const listings = (productsFile as { listings: Listing[] }).listings;
-export const shop = shopFile as Synced & Shop;
-const byEtsyId = new Map(listings.flatMap((l) => (l.etsyId ? [[l.etsyId, l.id] as const] : [])));
-/** Etsy's reviews (src/data/etsy/reviews.json, by Etsy listing id), each tied to the site's reading it is about. */
-export const reviews: Review[] = (reviewsFile as Synced & { reviews: (Omit<Review, "productId"> & { listingId: number | null })[] }).reviews
-  .map(({ listingId, ...r }) => ({ ...r, productId: (listingId !== null && byEtsyId.get(listingId)) || null }));
-
-/**
- * Etsy's Share & Save format: links on the shop's own subdomain (https://psychicmien.etsy.com/...), the form Etsy gives
- * when the shop shares a listing; the shop's Share & Save credit only counts links made this way. Every outbound Etsy
- * link goes through etsyLink() or etsyShopLink().
- */
-const SHARE_ORIGIN = `https://${SITE.etsyShopName.toLowerCase()}.etsy.com`;
-
-/** A listing on Etsy, Share & Save form: https://psychicmien.etsy.com/listing/{id}/{slug}. */
-export function etsyLink(listing: Listing): string {
-  return listing.url ? `${SHARE_ORIGIN}${new URL(listing.url).pathname}` : etsyShopLink();
-}
-
-/** The shop on Etsy, Share & Save form (the subdomain is the shop's home page). */
-export const etsyShopLink = (): string => `${SHARE_ORIGIN}/`;
+/** Every review, newest first (src/data/shop/reviews.json: D1 reviews, written by scripts/sync-products.ts). */
+export const reviews = (reviewsFile as { reviews: Review[] }).reviews;
+/** The shop's rating: the average of every review, and how many there are. */
+export const shopRating = {
+  count: reviews.length,
+  average: reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null,
+};
 
 /** The shop's per-sign tarot reading, matched by the sign's English name in the title (e.g. "Scorpio Tarot Reading"). */
 export function readingForSign(englishName: string): Listing | undefined {
@@ -139,26 +100,10 @@ export interface ListingText {
   lang: Locale;
 }
 
-/**
- * The site names no marketplace in its words (user's rule, 2026-12-20; only the trademark notice does): the shop's
- * texts say a reading comes "through Etsy Messages", the page says "by message". Each language's phrasings, as the
- * listings and their translations write them; the data itself stays as Etsy has it.
- */
-const UNBRAND: [RegExp, string][] = [
-  [/Etsy [Mm]esajları üzerinden/g, "mesajla"], // tr
-  [/Etsy [Mm]esajları/g, "mesajlar"],
-  [/(?:los )?[Mm]ensajes de Etsy/g, "mensajes"], // es
-  [/رسائل Etsy/g, "الرسائل"], // ar
-  [/(сообщени[а-я]*) (?:на )?Etsy/g, "$1"], // ru
-  [/Etsy [Mm]essages/g, "messages"], // en
-];
-const unbrand = (text: string) => UNBRAND.reduce((t, [re, to]) => t.replace(re, to), text);
-
 /** The reading's name, detail line and description in `lang` (scripts/translate-products.ts), else in English. */
 export function listingText(listing: Listing, lang: Locale): ListingText {
   const tr = lang === "en" ? undefined : listing.texts[lang];
-  const text = tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" as const };
-  return { ...text, description: unbrand(text.description), detail: text.detail && unbrand(text.detail) };
+  return tr ? { ...tr, lang } : { name: shortTitle(listing), detail: titleDetail(listing), description: listing.description, lang: "en" };
 }
 
 export const CATEGORIES = ["love", "soulmate", "career", "tarot", "blind", "psychic", "yesno", "timing", "dream", "akashic", "coffee"] as const;
@@ -166,7 +111,7 @@ export type Category = (typeof CATEGORIES)[number];
 
 /**
  * How a listing falls into a type. Most types go by the reading's own name (shortTitle: "Love Tarot Reading"), not by
- * the long list of keywords after it on Etsy ("... Love, Career and Future Predictions"), so a coffee reading is not
+ * the long list of keywords after it in its title ("... Love, Career and Future Predictions"), so a coffee reading is not
  * also a love and a career reading. The `full` ones look at the whole title: their words only come up there when the
  * reading really covers them (soulmate and twin flame, "When will I get married?", timing predictions).
  */
@@ -246,20 +191,9 @@ export function featuredReviews(n: number): Review[] {
   return picked;
 }
 
-/** The shop owner's photo at a sensible size (Etsy serves resized variants of the shop icon). */
-export function shopPhoto(size: 180 | 300 | 500 = 500): string | null {
-  return shop.iconUrl ? shop.iconUrl.replace("isla_fullxfull", `isla_${size}x${size}`) : null;
-}
-
-/** The shop's reviews page on Etsy. */
-/**
- * A listing's star rating: the average of its reviews among the synced ones, or the shop's average when it has
- * none. Null when neither is known.
- */
+/** A reading's star rating: the average of its reviews, or the shop's when it has none. Null when neither is known. */
 export function listingRating(listing: Listing): number | null {
   const own = reviews.filter((r) => r.productId === listing.id);
   if (own.length) return own.reduce((sum, r) => sum + r.rating, 0) / own.length;
-  return shop.reviewAverage ?? null;
+  return shopRating.average;
 }
-
-export const shopReviewsUrl = () => `${etsyShopLink()}#reviews`;

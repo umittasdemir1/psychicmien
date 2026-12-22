@@ -1,7 +1,7 @@
 ---
 title: "Delivery policy"
 description: "How and when your written reading is delivered: within 1 hour for orders placed between 12:00 and 22:00 Türkiye time, otherwise at the start of the next working day."
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 Every reading on {site} is written for you and delivered in writing. Nothing is shipped. This page explains when and how your reading reaches you. It is part of our [Terms of service]({terms}).
@@ -21,7 +21,6 @@ The time counts from the moment your payment goes through.
 ## How your reading is delivered
 
 - **Readings paid on {domain}** are sent by email to the address you pay with. Please check that it is correct before you pay.
-- **Readings ordered through our marketplace shop** are sent privately in that marketplace's messages, and its own rules apply to that order.
 
 ## If your reading has not arrived
 

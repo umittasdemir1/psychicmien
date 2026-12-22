@@ -1,7 +1,7 @@
 # WizyClub (psychicmien repo)
 
-Static, multilingual sales site for the PsychicMien Etsy shop. Its job: bring outside traffic and send it to the Etsy
-listings (plus live-psychic affiliates and an email list later). The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: tick what is done, add what is agreed). Decisions and current state: `docs/STATUS.md` (read both first).
+Static, multilingual site that sells Mien's (PsychicMien's) readings itself, paid on the site (Whop). It stands on its
+own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next: live-psychic affiliates and an email list. The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: tick what is done, add what is agreed). Decisions and current state: `docs/STATUS.md` (read both first).
 
 ## Stack and rules
 
@@ -18,14 +18,17 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
     (the Etsy shop's SKU scheme with WizyClub's prefix; the imported readings kept their Etsy SKU's digits, PM → WZ),
     and the code is the SKU's digits (`products.id` = 110008), used by pages, carts, favourites, orders, coupons and
     Whop (`{ product_id, sku }` metadata). Pages are `/{lang}/readings/{slug}-{code}/`; old addresses (Etsy ids, bare
-    codes, renamed slugs) redirect through the build's `_redirects` (`astro.config.ts`). `products.etsy_listing_id`
-    only ties Etsy's reviews to a reading; `product_old_ids` keeps every old id for good. In the sync job
-    (`.github/workflows/sync-etsy.yml`, every 6 h and on the panel's "Siteye gönder" / product save):
+    codes, renamed slugs) redirect through the build's `_redirects` (`astro.config.ts`); `product_old_ids` keeps every
+    old id for good. In the sync job (`.github/workflows/sync-shop.yml`, every 6 h and on the panel's "Siteye gönder" /
+    product save; the panel calls it by that file name):
     `scripts/translate-products.ts` translates English changed in the panel into es/tr/ar/ru (in D1, by text hash;
     a translation edited by hand in the panel is kept), then `scripts/sync-products.ts` writes the active readings
-    to `src/data/shop/products.json`, which `src/lib/etsy.ts` reads.
-  - `scripts/sync-etsy.ts` → `src/data/etsy/{shop,reviews}.json`, in the same job: only the shop's figures and its
-    reviews come from Etsy now.
+    and the reviews to `src/data/shop/{products,reviews}.json`, which `src/lib/shop.ts` reads.
+  - **Reviews:** D1 `reviews` (migration 0013). The Etsy shop's 576 reviews were read from Etsy's API once, on
+    2026-12-22, with each buyer's first name + initial ("Sarah M.") from the panel's orders, and kept for good (the
+    user's choice, knowing Etsy's API terms ask for fresh or deleted data). The shop's rating is their average. The
+    site's own reviews will join them (`source` 'site'). No review markup for search engines until then: Google forbids
+    marking up ratings gathered on another site.
   - `scripts/sync-whop.ts` → `src/data/whop/plans.json`, in the same job (`WHOP_API_KEY`): one hidden Whop product
     and one-time plan per reading, priced at the site's sale price. Prices change only in the panel (reading price,
     sale); never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
@@ -33,13 +36,11 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
     Prices stay in USD in the HTML (`data-usd`); the menu's currency choice converts them in the browser.
   - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI).
   After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
-- **Etsy:** only public, API-key-only endpoints. Never use or refresh the OAuth token of the private panel
-  (thedottiefamily.com, repo `umittasdemir1/etsy`): only the panel's live Worker may refresh it. The Etsy attribution
-  notice (`src/config/site.ts`) must stay on every page, except the checkout pages (`bare` layout, no footer: user's
-  choice, 2026-12-18). All outbound Etsy links go through `etsyLink()`.
-  The one thing read from the panel: `sync-etsy.ts` takes each review's buyer name from the panel's D1
-  (`psychicmien-panel`, read only, by transaction id, Cloudflare D1 API) and keeps only first name + initial ("Sarah M.",
-  user's choice, 2026-12-20); the home page's review cards show it in place of the reading.
+- **No Etsy** (user's rule, 2026-12-22): the site never calls Etsy's API, links to Etsy, loads Etsy's pictures or names a
+  marketplace in its words, and nothing reads the panel's Etsy data (its D1 or OAuth token). Every picture is on
+  img.wizyclub.com (R2) or in `src/assets/`. The one exception: Etsy's trademark notice (`ETSY_ATTRIBUTION`,
+  `src/config/site.ts`) stays in every page's footer until the user takes it down (not on the checkout pages: `bare`
+  layout, user's choice, 2026-12-18).
 - **Hosting:** Cloudflare Workers, static assets only (`wrangler.jsonc`, `public/_headers`), on wizyclub.com, in the same
   account as the private panel. Deployed only from GitHub Actions (`deploy.yml`, secrets `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and
@@ -74,7 +75,8 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
   `/data/saved-{lang}.json?v=…`), not inline in each page.
 - **Cart and checkout:** readings sold on the site (`cartPlan()` in `src/lib/whop.ts`) go in the cart
   (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs) and are paid together on
-  `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). The rest go to Etsy.
+  `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). Only between a price change and its Whop sync
+  can a reading not be bought; its page then says to try again in a few minutes.
 - **A member's things live only in D1** (user's rule, 2026-12-20): favorites, cart, orders, coupons
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written
@@ -125,7 +127,7 @@ npm run dev            # local dev server
 npm run build          # static build into dist/
 npx wrangler deploy    # deploy dist/ (normally done by CI; needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID)
 npx astro check        # type check
-npm run sync:etsy      # needs ETSY_API_KEYSTRING, ETSY_SHARED_SECRET
+npm run sync:products  # readings and reviews from D1; needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 npm run sync:fx        # exchange rates, no key
 npm run gen:horoscopes # needs OPENAI_API_KEY, OPENAI_MODEL
 ```

@@ -1,5 +1,5 @@
 ---
-import { formatPrice, listingRating, listingText, salePrice, categoriesOf, type Listing } from "../lib/etsy";
+import { formatPrice, listingRating, listingText, salePrice, categoriesOf, type Listing } from "../lib/shop";
 import { SALE } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
@@ -25,7 +25,7 @@ const text = listingText(listing, lang);
 const detail = text.detail;
 const textLang = LOCALE_META[text.lang].tag;
 const categories = categoriesOf(listing);
-// The price: during a sale (SALE), Etsy's price struck through, and the price to pay in the button beside it. Each amount has its own
+// The price: during a sale (SALE), the full price struck through, and the price to pay in the button beside it. Each amount has its own
 // element, which the menu's currency choice converts in the browser.
 const usd = listing.price.currency === "USD";
 const now = salePrice(listing.price);

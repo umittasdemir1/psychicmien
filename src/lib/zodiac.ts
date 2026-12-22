@@ -16,7 +16,7 @@ export const SIGN_SLUGS = [
 ] as const;
 export type SignSlug = (typeof SIGN_SLUGS)[number];
 
-/** Sign names per language. English names also match the shop's per-sign Etsy listings. */
+/** Sign names per language. English names also match the shop's per-sign readings (readingForSign). */
 export const SIGN_NAMES: Record<Locale, Record<SignSlug, string>> = {
   en: {
     aries: "Aries", taurus: "Taurus", gemini: "Gemini", cancer: "Cancer", leo: "Leo", virgo: "Virgo",

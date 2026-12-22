@@ -13,7 +13,7 @@ import { LOCALES, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
 import { breadcrumbLd, ldGraph } from "../../../lib/seo";
-import { categoriesOf, popularListings, readingCategories, type Category } from "../../../lib/etsy";
+import { categoriesOf, popularListings, readingCategories, type Category } from "../../../lib/shop";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((lang) => readingCategories.map((type) => ({ params: { lang, type } })));

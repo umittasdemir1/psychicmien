@@ -1,7 +1,7 @@
 /**
- * Currencies a visitor can see prices in (menu → currency). Etsy prices are in USD; the others are converted in the
- * browser with the day's rates from src/data/fx/rates.json (scripts/sync-fx.ts, GitHub Actions). Etsy charges in its
- * own way at checkout, so converted prices are a guide.
+ * Currencies a visitor can see prices in (menu → currency). Prices are in USD; the others are converted in the
+ * browser with the day's rates from src/data/fx/rates.json (scripts/sync-fx.ts, GitHub Actions). Payment is in USD
+ * (the payment provider may convert it), so converted prices are a guide.
  * [code, region for the country name and flag]. "EU" is the euro area.
  */
 export const CURRENCIES = [

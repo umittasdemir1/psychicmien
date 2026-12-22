@@ -1,5 +1,5 @@
 ---
-// What the buyer tells Mien for a reading, as the Etsy listings ask it: name, date of birth and gender, country, up to
+// What the buyer tells Mien for a reading, as the readings have always asked it: name, date of birth and gender, country, up to
 // three questions, a second person; above them the quantity (when the reading's Whop plan allows more than one). On a
 // reading's page, "Add to cart" puts the reading with these answers in the cart (src/scripts/site/cart.js). The fields
 // fold away under their title (+ / −); "Add to cart" opens them again when one is still empty. Script:
@@ -15,7 +15,7 @@ interface Props {
   id: string;
   /** The button's text. */
   submit: string;
-  /** The Etsy listing id of the reading. */
+  /** The reading's code. */
   listingId: number;
   /** The most one order may hold (src/lib/whop.ts maxQuantity); 1 shows no quantity. */
   maxQuantity?: number;
@@ -23,7 +23,7 @@ interface Props {
 const { lang, id, submit, listingId, maxQuantity = 1 } = Astro.props;
 const t = useT(lang);
 
-// Etsy's own limits for these fields.
+// The fields' limits (as the shop has always used them).
 const fields = [
   { name: "name", label: t("form.name"), hint: t("form.nameHint"), max: 256, rows: 1, required: true, autocomplete: "name" },
   { name: "birth", label: t("form.birth"), hint: t("form.birthHint"), max: 256, rows: 1, required: true },

@@ -1,12 +1,12 @@
 /**
  * Whop, the site's till (docs/WHOP-PLAN.md): each reading's hidden Whop plan, from src/data/whop/plans.json
- * (scripts/sync-whop.ts, run after every Etsy sync). Read at build time only.
+ * (scripts/sync-whop.ts, run in the shop's sync job after the readings are written). Read at build time only.
  */
 import plansFile from "../data/whop/plans.json";
 import promosFile from "../data/whop/promos.json";
 import type { Locale } from "../i18n/locales";
 import { PAYMENTS } from "../config/site";
-import { saleAmount, type Listing } from "./etsy";
+import { saleAmount, type Listing } from "./shop";
 
 interface PlanEntry {
   product: string;
@@ -18,7 +18,7 @@ interface PlanEntry {
   multi?: boolean;
   /** The price includes tax (override_tax_type "inclusive"). */
   taxIncluded?: boolean;
-  /** The same reading at the full Etsy price, for coupons taken off the full price. */
+  /** The same reading at its full price, for coupons taken off the full price. */
   fullPlan?: string;
   fullPrice?: number;
 }
@@ -27,8 +27,8 @@ const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;
 
 /**
  * The Whop plan that sells `listing` on this site, or null. Null too when the plan's price is not the price the site
- * shows (the Etsy price with the site-wide sale off): the buyer must never pay another price than the one on the page. That
- * happens only between a price change and the next Whop sync; the page then sends the buyer to Etsy.
+ * shows (the reading's price with the site-wide sale off): the buyer must never pay another price than the one on the
+ * page. That happens only between a price change and the next Whop sync; the page then says to try again soon.
  */
 export function sitePlan(listing: Listing): string | null {
   const entry = plans[String(listing.id)];
@@ -37,7 +37,7 @@ export function sitePlan(listing: Listing): string | null {
 }
 
 /** The full-price Whop plan of `listing` (paid with a coupon taken off the full price), or null when its price is not
- * the Etsy price (between a price change and the next Whop sync). */
+ * the reading's full price (between a price change and the next Whop sync). */
 export function fullPlan(listing: Listing): string | null {
   const entry = plans[String(listing.id)];
   if (!entry?.fullPlan || entry.fullPrice === undefined || listing.price.currency !== "USD") return null;
@@ -80,6 +80,6 @@ const promos = (promosFile as { promos: Promo[] }).promos;
 /** Every active promo code, for the checkout page: a code limited to one product counts only for that reading's lines. */
 export const allPromos = (): Promo[] => promos;
 
-/** Etsy listing id → its Whop product, to match the promo codes limited to one product. */
+/** Reading code → its Whop product, to match the promo codes limited to one product. */
 export const productIds = (): Record<string, string> =>
   Object.fromEntries(Object.entries(plans).map(([id, e]) => [id, e.product]));

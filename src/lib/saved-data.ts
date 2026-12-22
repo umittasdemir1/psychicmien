@@ -5,7 +5,7 @@ import type { Locale } from "../i18n/locales";
 import { readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { SALE } from "../config/site";
-import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./etsy";
+import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./shop";
 import { cartPlan, fullPlan, maxQuantity } from "./whop";
 import { hashedUrl } from "./hashed";
 
@@ -22,7 +22,7 @@ export function savedDataJson(lang: Locale): string {
     const text = listingText(l, lang);
     return [l.id, {
       t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l),
-      // the price after the sale (SALE), and Etsy's own while a sale is on
+      // the price after the sale (SALE), and the full price while a sale is on
       usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
       was: SALE.on && l.price.currency === "USD" ? l.price.amount : null,
       d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",

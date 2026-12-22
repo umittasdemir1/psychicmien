@@ -4,9 +4,6 @@ import saleData from "../data/shop/sale.json" with { type: "json" };
 
 export const SITE = {
   name: "WizyClub",
-  /** The Etsy shop every "get a reading" button leads to. */
-  etsyShopName: "PsychicMien",
-  etsyShopUrl: "https://www.etsy.com/shop/PsychicMien",
   /** The brand's own social profiles (Pinterest, Instagram, ...), full URLs: search engines read them as the same
    * brand (schema.org sameAs). Add each one when it exists. */
   profiles: [] as string[],
@@ -16,12 +13,15 @@ export const SITE = {
 } as const;
 
 /**
- * The numbers on the home page's hero (with the Etsy star rating beside them): the shop's own counts over all its
- * years, set here by hand (Etsy's API knows only the Etsy shop's sales). Shown rounded to thousands: 3000 → "3K".
+ * The numbers on the home page's hero (with the shop's star rating beside them, src/lib/shop.ts): Mien's own counts
+ * over all her years, set here by hand. Shown rounded to thousands: 3000 → "3K".
  */
 export const STATS = { clients: 3000, readings: 18000 } as const;
 
-/** Etsy API Terms §2: shown verbatim on every page while the site uses the Etsy API. */
+/**
+ * Etsy API Terms §2 notice, shown verbatim in every page's footer. The site has not called Etsy's API since
+ * 2026-12-22 (the reviews were read once and kept); the notice stays until the owner takes it down (user's choice).
+ */
 export const ETSY_ATTRIBUTION =
   "The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.";
 
@@ -65,7 +65,7 @@ export function saleOffText(localeTag: string, sign = false): string {
  * Payments on the site (docs/WHOP-PLAN.md). Whop is the till: a reading's own checkout page (/{lang}/checkout/{id}/)
  * takes the buyer's question, then shows Whop's embedded payment form for that reading's hidden Whop plan
  * (src/data/whop/plans.json, kept by scripts/sync-whop.ts). While `enabled` is false the checkout pages exist but
- * nothing links to them (testing by direct address only), and the buy buttons go to Etsy as before.
+ * nothing links to them (testing by direct address only), and a reading's page says it cannot be ordered now.
  */
 export const PAYMENTS = { enabled: true } as const;
 

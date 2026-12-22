@@ -18,7 +18,8 @@ import { useT, type UiKey } from "../../i18n/ui";
 import { STATS } from "../../config/site";
 import { aboutText } from "../../lib/about";
 import { ldGraph, organizationLd, websiteLd } from "../../lib/seo";
-import { featuredListings, featuredReviews, shop, shopPhoto, shopReviewsUrl } from "../../lib/etsy";
+import { featuredListings, featuredReviews, shopRating } from "../../lib/shop";
+import mien from "../../assets/about/mien.webp";
 import fool from "../../assets/tarot/00-fool.png";
 import star from "../../assets/tarot/17-star.png";
 
@@ -28,11 +29,11 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 // The free ways on, as one sentence: its {tarot} and {horoscope} become red links, wherever the language puts them.
 const freeLine = t("home.free").split(/(\{tarot\}|\{horoscope\})/).filter(Boolean);
-// Hero numbers, short and rounded: clients and readings in thousands (3K, from src/config/site.ts), the Etsy rating to
-// one decimal (4.8/5).
+// Hero numbers, short and rounded: clients and readings in thousands (3K, from src/config/site.ts), the shop's rating
+// (src/lib/shop.ts) to one decimal (4.8/5).
 const thousands = (n: number) => `${new Intl.NumberFormat(LOCALE_META[lang].tag, { maximumFractionDigits: 1 }).format(Math.round(n / 100) / 10)}K`;
-const rating = shop.reviewAverage !== null
-  ? new Intl.NumberFormat(LOCALE_META[lang].tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shop.reviewAverage)
+const rating = shopRating.average !== null
+  ? new Intl.NumberFormat(LOCALE_META[lang].tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(shopRating.average)
   : null;
 // The hero's four cards (as keen.com's): cream ones with a tarot picture, red ones plain, each a short line that turns
 // over to a longer affirmation (affirmation cards, not sales lines: the Fool's card on trusting the path, the Star's on hope).
@@ -46,7 +47,6 @@ const heroCards = [
 ] as const;
 const featured = featuredListings(18);
 const picked = featuredReviews(6);
-const photo = shopPhoto(500);
 const about = await aboutText(lang);
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: t(`faq.q${i}` as UiKey), a: t(`faq.a${i}` as UiKey) }));
 const faqLd = {
@@ -170,9 +170,6 @@ const faqLd = {
         <ReviewList reviews={picked} lang={lang} />
       </div>
       <div class="container">
-        <div class="review-summary">
-          <a class="btn btn-ghost" href={shopReviewsUrl()} rel="noopener" target="_blank">{t("reviews.all")}</a>
-        </div>
         {lang !== "en" && <p class="muted reviews-original">{t("reviews.original")}</p>}
       </div>
     </section>
@@ -192,11 +189,9 @@ const faqLd = {
     <Spot name="lotus" side="end" at="6%" size={280} vw={20} tilt={8} />
     <div class="container about">
       <div class="about-copy">
-        {photo && (
-          <div class="about-photo">
-            <img src={photo} alt={t("about.photoAlt")} width="500" height="500" loading="lazy" decoding="async" />
-          </div>
-        )}
+        <div class="about-photo">
+          <Image src={mien} alt={t("about.photoAlt")} width={480} height={480} widths={[240, 480]} sizes="15rem" loading="lazy" decoding="async" />
+        </div>
         <h2>{t("about.title")}</h2>
         <div class="about-text" set:html={about.html} />
         <p class="about-sign">{about.closing}<strong>Mien</strong><em>{about.role}</em></p>

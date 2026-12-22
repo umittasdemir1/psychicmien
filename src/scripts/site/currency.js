@@ -1,4 +1,4 @@
-// Currency: Etsy prices are in US dollars; the chosen currency converts every [data-usd] amount with the day's rates
+// Currency: prices are in US dollars; the chosen currency converts every [data-usd] amount with the day's rates
 // (built into the page, #fx-rates). The choice is kept in this browser. A change is announced as "wizy:currency".
 import { el, menu } from "./dom.js";
 
@@ -21,9 +21,9 @@ export const moneyParts = (usd) => {
 /** The chosen currency's code ("USD", "TRY", …). */
 export const currencyCode = () => cur;
 
-// A reading's price in the lists the scripts draw (search, favorites): during a sale, Etsy's price struck
+// A reading's price in the lists the scripts draw (search, favorites): during a sale, the full price struck
 // through, then the sale price, then the discount ("-20%"), which only phones show, in the search card, in place of
-// Etsy's price (as the review cards).
+// the full price (as the review cards).
 const pct = new Intl.NumberFormat(locale, { style: "percent", signDisplay: "always" });
 export const priceNodes = (d) => [
   d.was != null ? el("s", { class: "price-was" }, money(d.was)) : null,

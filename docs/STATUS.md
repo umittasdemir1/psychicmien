@@ -8,14 +8,14 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 | Topic | Decision |
 | --- | --- |
-| Goal | Bring outside traffic to the PsychicMien Etsy shop. Etsy visits fell from 23,762 (2023) to ~700 (2026) while conversion stayed 4–7 %. |
+| Goal | Sell Mien's readings on the site itself, with outside traffic (search, social). Started as traffic for the PsychicMien Etsy shop (Etsy visits fell from 23,762 in 2023 to ~700 in 2026); since 2026-12-22 the site stands on its own. |
 | Brand | WizyClub (platform); PsychicMien stays the Etsy shop / reader name and should be shown, not hidden. Name lives in `src/config/site.ts`. |
 | Framework | Astro 7, fully static. Old Next.js + Supabase app, admin panel and AdSense removed. |
 | Languages | English (default), Spanish, Turkish, Arabic (RTL), Russian. Multilingual is a priority. |
 | Hosting | Cloudflare Workers (Workers Paid since 2026-12-20), static assets only, same account as the private panel; the members API is the one separate Worker (`api/`). Live on https://wizyclub.com (domain bought 2026-12-15 via Cloudflare). Deployed from GitHub Actions. Netlify dropped. |
-| Etsy data | GitHub Actions every 6 h, public API-key-only endpoints. Never the panel's OAuth token. |
+| No Etsy (2026-12-22) | Nothing ties the site to Etsy: no API call, link, picture or marketplace name. The 576 Etsy reviews (with buyers' short names) and Mien's photo were read once and kept (D1 `reviews`, `src/assets/about/mien.webp`); the user chose to keep them knowing Etsy's API terms ask for fresh or deleted data. Etsy's trademark notice stays in the footer until the user takes it down. Etsy keys removed from GitHub. |
 | Horoscopes | Fully AI (OpenAI), daily, English then translated. No manual approval. |
-| Revenue | Etsy readings via Share & Save (not the Etsy affiliate program), live-psychic affiliates (Kasamba, Keen, Psychic Source) later, email list later. |
+| Revenue | Readings paid on the site (Whop); live-psychic affiliates (Kasamba, Keen, Psychic Source) later, email list later. |
 | Copy rules | No "same day" / "same hour" anywhere in our own copy: orders placed in working hours (12:00–22:00 Türkiye time) are delivered within 1 hour, others at the start of the next working day (FAQ says this; Etsy descriptions already do). The hero invites, it does not sell: keywords go in `<title>`/meta (`seo.*` in ui.ts), not the H1. Lead with the real difference: Mien, a real person, writes every reading. Look at competitors' real copy before proposing headlines. |
 | Home hero (2026-12-16) | H1 "What is your heart asking?" / "Kalbin sana ne soruyor?" (chosen from three options after a competitor check: Keen, Purple Garden, Psychic Source, Biddy Tarot, Trusted Tarot, Kasamba). Lead: "Tell Mien your question. Your cards are read by a real person, not an app, and your reading comes to you in writing, yours to keep." |
 | Readings (catalogue) | WizyClub's own, in D1 (`products`, `product_texts`, `product_images`, migration 0011), edited in the panel (WizyClub → Ürünler, panel D68); imported once from Etsy 2026-12-22 with the same ids. `scripts/sync-products.ts` → `src/data/shop/products.json` for the build and the Whop prices. Pictures: uploaded in the panel to R2 `wizyclub-products`, served at img.wizyclub.com (a folder per picture: 1140/794/570 wide, 300 square; `etsySized()` picks the size); the imported readings' 104 pictures were moved there too (2026-12-22). |
@@ -70,9 +70,9 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   shop's); reviews cut after five lines, opening whole in a dialog.
 - Arabic pages mirror the layout (logo on the right): decided 2026-12-15, keep it.
 - Favicon: the swirl alone, black, white when the device is in dark mode.
-- Etsy data: only the shop's figures and its 300 latest reviews (shop id 39478590); the 26 readings moved to WizyClub's D1 on 2026-12-22.
-- GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ETSY_API_KEYSTRING`, `ETSY_SHARED_SECRET`,
-  `OPENAI_API_KEY`; variables `OPENAI_MODEL` (gpt-6.2-sol), `ETSY_SHOP_ID`.
+- No data comes from Etsy since 2026-12-22: the readings and reviews are in WizyClub's D1, synced by `sync-shop.yml`.
+- GitHub secrets set: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `OPENAI_API_KEY`, `WHOP_API_KEY`, and the
+  rest the jobs name; variables `OPENAI_MODEL` (gpt-6.2-sol). Etsy's keys and `ETSY_SHOP_ID` removed (2026-12-22).
 - www.wizyclub.com → 301 → wizyclub.com (Cloudflare Single Redirect rule). Old Netlify site deleted 2026-12-15.
 - The root URL picks the language in the browser (`src/pages/index.astro`); no server-side redirect on purpose.
 

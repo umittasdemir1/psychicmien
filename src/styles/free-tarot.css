@@ -709,9 +709,9 @@ main > .home-readings {
 }
 
 
-/* Under the reviews' button: they are shown in their original language. */
+/* Under the reviews: they are shown in their original language. */
 .reviews-original {
-  margin-block-start: 1.25rem;
+  margin-block-start: 2.25rem;
   font-size: 0.85rem;
   text-align: center;
 }
