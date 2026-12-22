@@ -1,6 +1,6 @@
 # WizyClub — plan (tek sayfa)
 
-Son güncelleme: 2026-12-21. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
+Son güncelleme: 2026-12-22. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
 en alttaki "Bitenler" bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/STATUS.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 
@@ -85,7 +85,6 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       104 resmi de R2'ye taşındı (2026-12-22); artık hiçbir resim Etsy'den gelmiyor.
 - [x] **[Ben]** Ürünler → "Hızlı düzenle" (2026-12-22): listede ad ve fiyat yerinde düzenlenir, satırdan çıkınca kendiliğinden
       kaydedilir (dönen halka, sonra tik); her kayıt siteyi eşitler.
-- [ ] **[Ben]** Ürünler: "başka okumadan resim al" (ortak üç fotoğraf 17–18 okumada aynı; her yeni okumaya yeniden yüklemek yerine).
 - [ ] **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
 - [ ] **[Ben]** Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
@@ -134,6 +133,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 
 ## Bitenler (son)
 
+- 2026-12-22: İptal edildi (kullanıcının kararı): Ürünlerde "başka okumadan resim al"; her okumaya resim ayrı yüklenir.
 - 2026-12-21: İptal edildi (kullanıcının kararı): PayPal (Whop son 90 günde 30.000 $ satış istiyor), Apple ile giriş,
   marka kontrolü, hesapların iletişim e-postasını wizyclub adresine taşıma. Deneme kodları WIZYTEST/2/3 kapalı
   (ilk ikisinin süresi dolmuştu, WIZYTEST3 Whop'ta arşivlendi).
