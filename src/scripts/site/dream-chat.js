@@ -171,7 +171,7 @@ if (root) {
       const since = Date.now();
       let r = null, a = {};
       try {
-        r = await fetch(`${d.api}/dream`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: talk.slice(-12), lang: d.lang }) });
+        r = await fetch(`${d.api}/dream`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: talk.slice(-24), lang: d.lang }) });
         a = await r.json().catch(() => ({}));
       } catch { /* offline: told below */ }
       if (r?.ok && a.text && !member.on) countGuest();
