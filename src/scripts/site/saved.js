@@ -3,6 +3,7 @@
 // A guest's favorites are kept in this browser; a member's live only in their account (member.js), changes go there.
 // The readings' names, pictures and prices come from /data/saved-{lang}.json (src/lib/saved-data.ts), named by the
 // page's <link id="saved-data"> and fetched once; the browser keeps it, so other pages read it from its cache.
+import "./old-ids.js";
 import { el, menu } from "./dom.js";
 import { moneyParts, priceNodes } from "./currency.js";
 import { member, memberReady, send } from "./member.js";
@@ -137,7 +138,7 @@ function couponOff(c) {
  */
 function couponRow(c) {
   const parts = [];
-  if (c.listing && data[c.listing]) parts.push(list.dataset.cpOnly.replace("{reading}", data[c.listing].t));
+  if (c.product && data[c.product]) parts.push(list.dataset.cpOnly.replace("{reading}", data[c.product].t));
   if (c.used) parts.push(list.dataset.cpUsed);
   else if (c.expires && c.expires * 1000 < Date.now()) parts.push(list.dataset.cpExpired);
   else if (c.expires) parts.push(list.dataset.cpUntil.replace("{date}", day.format(new Date(c.expires * 1000))));

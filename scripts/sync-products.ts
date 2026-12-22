@@ -4,6 +4,10 @@
  * prices (scripts/sync-whop.ts, run after this in the same job) both read. Only active readings are written, in the
  * panel's order. Runs after scripts/translate-products.ts, so new English words go out with their translations.
  *
+ * A reading is known by its code (products.id, e.g. 110008; its SKU is WZ110008, migration 0012) and its page is
+ * /{lang}/readings/{slug}-{code}/, the slug made from the English name. When a name changes, the old slug is kept in
+ * pastSlugs and the build sends it on to the new address; the ids a reading had before its code (oldIds) too.
+ *
  * Without CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID, or when D1 cannot be read, the file on disk stays. An empty
  * answer never replaces a working catalogue. The file is rewritten only when its content changed.
  */
@@ -13,9 +17,23 @@ import { LANGS, type Lang, type ProductText } from "./lib/products.ts";
 
 const OUT = new URL("../src/data/shop/products.json", import.meta.url);
 
-interface Row { id: number; price_cents: number; categories: string; tags: string; etsy_url: string | null }
+interface Row { id: number; sku: string; price_cents: number; categories: string; tags: string; etsy_listing_id: number | null; etsy_url: string | null }
 interface TextRow extends ProductText { product_id: number; lang: Lang }
 interface ImageRow { product_id: number; url: string }
+interface OldRow { old_id: number; product_id: number }
+interface Written { id: number; slug: string; pastSlugs?: string[] }
+
+/** The page address's words, from the English name: "Love & Soulmate Tarot" → "love-soulmate-tarot"; whole words, at
+ * most 60 characters. */
+function slugOf(name: string): string {
+  const words = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  let slug = "";
+  for (const w of words) {
+    if (slug && slug.length + 1 + w.length > 60) break;
+    slug = slug ? `${slug}-${w}` : w.slice(0, 60);
+  }
+  return slug || "reading";
+}
 
 /** The card size (570 wide): WizyClub's own pictures (img.wizyclub.com, a folder per picture) and Etsy's come in it. */
 const smallOf = (url: string) =>
@@ -24,7 +42,7 @@ const smallOf = (url: string) =>
 async function main() {
   const q = <T>(sql: string) => d1Query<T>(D1.wizyclub, sql);
   const products = await q<Row>(
-    "SELECT id, price_cents, categories, tags, etsy_url FROM products WHERE status = 'active' ORDER BY position, id",
+    "SELECT id, sku, price_cents, categories, tags, etsy_listing_id, etsy_url FROM products WHERE status = 'active' ORDER BY position, id",
   );
   if (!products) return console.log("No Cloudflare keys: the readings on disk stay");
   if (products.length === 0) throw new Error("No active readings in D1; nothing written");
@@ -32,6 +50,10 @@ async function main() {
   // all rows of the active readings; a catalogue of a few dozen readings fits one answer
   const texts = (await q<TextRow>("SELECT product_id, lang, name, detail, description FROM product_texts"))!.filter((t) => ids.has(t.product_id));
   const images = (await q<ImageRow>("SELECT product_id, url FROM product_images ORDER BY product_id, position, id"))!.filter((i) => ids.has(i.product_id));
+  const oldIds = (await q<OldRow>("SELECT old_id, product_id FROM product_old_ids ORDER BY old_id"))!;
+  const old = await readFile(OUT, "utf8").then((s) => JSON.parse(s) as { listings?: Written[] }, () => null);
+  // a page that was at another address keeps it as a permanent redirect (the build's _redirects): a renamed reading
+  const before = new Map((old?.listings ?? []).map((l) => [l.id, l]));
 
   const listings = products.flatMap((p) => {
     const own = texts.filter((t) => t.product_id === p.id);
@@ -46,8 +68,18 @@ async function main() {
         return t ? [[l, { name: t.name, detail: t.detail, description: t.description }]] : [];
       }),
     );
+    const slug = slugOf(en.name);
+    const was = before.get(p.id);
+    const pastSlugs = [...new Set([...(was?.pastSlugs ?? []), ...(was?.slug && was.slug !== slug ? [was.slug] : [])])].filter((s) => s !== slug);
     return [{
       id: p.id,
+      sku: p.sku,
+      slug,
+      ...(pastSlugs.length ? { pastSlugs } : {}),
+      // only to tie Etsy's reviews to the reading (src/lib/etsy.ts); never shown
+      etsyId: p.etsy_listing_id,
+      // the ids it had before its code: old links and saved carts still find it
+      oldIds: oldIds.filter((o) => o.product_id === p.id).map((o) => o.old_id),
       name: en.name,
       detail: en.detail,
       // the full title as the reading-type rules read it (src/lib/etsy.ts)
@@ -63,7 +95,6 @@ async function main() {
     }];
   });
 
-  const old = await readFile(OUT, "utf8").then((s) => JSON.parse(s) as { listings?: unknown }, () => null);
   if (old && JSON.stringify(old.listings) === JSON.stringify(listings)) return console.log(`${listings.length} readings, unchanged`);
   await writeFile(OUT, `${JSON.stringify({ source: "wizyclub", syncedAt: new Date().toISOString(), listings }, null, 1)}\n`);
   console.log(`${listings.length} readings written`);

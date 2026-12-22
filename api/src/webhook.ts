@@ -53,8 +53,9 @@ type Payment = {
   risk_analysis?: { ip_city?: string | null; ip_country?: string | null } | null;
 };
 
-/** The readings of the order, from the metadata the checkout page sent: "1_reading": "<listing id> x<quantity>". The
- * first payments (one reading, before the cart, 2026-12-18/19) carried only "etsy_listing_id". */
+/** The readings of the order, from the metadata the checkout page sent: "1_reading": "<product code> x<quantity>". The
+ * first payments (one reading, before the cart, 2026-12-18/19) carried only "etsy_listing_id". Payments made before
+ * the readings had their own codes (2026-12-22) carry Etsy listing ids: oldToCodes() turns them into codes. */
 function linesOf(meta: Record<string, unknown>) {
   const single = String(meta.etsy_listing_id ?? "");
   if (!Object.keys(meta).some((k) => /^\d+_reading$/.test(k))) return /^\d+$/.test(single) ? [{ id: Number(single), qty: 1 }] : [];
@@ -65,6 +66,16 @@ function linesOf(meta: Record<string, unknown>) {
     .map((n) => String(meta[`${n}_reading`]).match(/^(\d+) x(\d+)$/))
     .filter((m): m is RegExpMatchArray => !!m)
     .map((m) => ({ id: Number(m[1]), qty: Number(m[2]) }));
+}
+
+/** Lines with an id a reading had before its code (product_old_ids, migration 0012) get the reading's code. */
+async function oldToCodes(c: Ctx, lines: { id: number; qty: number }[]) {
+  const old = lines.filter((l) => l.id > 999_999).map((l) => l.id);
+  if (!old.length) return lines;
+  const { results } = await c.env.DB.prepare(`SELECT old_id, product_id FROM product_old_ids WHERE old_id IN (${old.map(() => "?").join(",")})`)
+    .bind(...old).all<{ old_id: number; product_id: number }>();
+  const code = new Map(results.map((r) => [r.old_id, r.product_id]));
+  return lines.map((l) => ({ ...l, id: code.get(l.id) ?? l.id }));
 }
 
 /**
@@ -100,7 +111,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   if (!r.ok) throw new Error(`Whop payment ${paymentId}: HTTP ${r.status}`);
   const p = (await r.json()) as Payment;
   const meta = p.metadata ?? {};
-  const lines = linesOf(meta);
+  const lines = await oldToCodes(c, linesOf(meta));
   if (!lines.length) return;
   // total and refunds are in the shop's currency (USD); amount_charged is what the buyer paid, in their currency
   const total = num(p.total);

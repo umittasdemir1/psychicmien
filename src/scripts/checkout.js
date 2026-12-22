@@ -282,7 +282,7 @@ function memberEntry(code) {
   if (!c) return null;
   return {
     type: c.type, amount: c.amount, currency: (c.currency ?? "usd").toLowerCase(),
-    product: c.listing ? (products[c.listing] ?? "none") : null,
+    product: c.product ? (products[c.product] ?? "none") : null,
     expires: c.expires ? new Date(c.expires * 1000).toISOString() : null, newOnly: false,
     ...(c.stack === false ? { full: true } : {}),
   };

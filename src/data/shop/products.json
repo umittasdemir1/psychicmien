@@ -3,7 +3,13 @@
  "syncedAt": "2026-12-21T22:34:17.298Z",
  "listings": [
   {
-   "id": 1453461061,
+   "id": 310012,
+   "sku": "WZ310012",
+   "slug": "tarot-reading",
+   "etsyId": 1453461061,
+   "oldIds": [
+    1453461061
+   ],
    "name": "Tarot Reading",
    "detail": "3 Questions, Tarot Card Predictions for Love and Career, Blind Reading, Psychic Medium Reading",
    "title": "Tarot Reading - 3 Questions, Tarot Card Predictions for Love and Career, Blind Reading, Psychic Medium Reading",
@@ -72,7 +78,13 @@
    }
   },
   {
-   "id": 1721177255,
+   "id": 320013,
+   "sku": "WZ320013",
+   "slug": "no-tools-psychic-reading",
+   "etsyId": 1721177255,
+   "oldIds": [
+    1721177255
+   ],
    "name": "No Tools Psychic Reading",
    "detail": "Clairvoyant Insights on Love, Career and Timing",
    "title": "No Tools Psychic Reading - Clairvoyant Insights on Love, Career and Timing",
@@ -141,7 +153,13 @@
    }
   },
   {
-   "id": 1626512921,
+   "id": 120011,
+   "sku": "WZ120011",
+   "slug": "soulmate-psychic-reading",
+   "etsyId": 1626512921,
+   "oldIds": [
+    1626512921
+   ],
    "name": "Soulmate Psychic Reading",
    "detail": "Love, Twin Flame and Relationship Guidance",
    "title": "Soulmate Psychic Reading - Love, Twin Flame and Relationship Guidance",
@@ -210,7 +228,13 @@
    }
   },
   {
-   "id": 1629513340,
+   "id": 330003,
+   "sku": "WZ330003",
+   "slug": "turkish-coffee-reading",
+   "etsyId": 1629513340,
+   "oldIds": [
+    1629513340
+   ],
    "name": "Turkish Coffee Reading",
    "detail": "Psychic Medium Reading, Love, Career and Future Psychic Predictions",
    "title": "Turkish Coffee Reading - Psychic Medium Reading, Love, Career and Future Psychic Predictions",
@@ -279,7 +303,13 @@
    }
   },
   {
-   "id": 1617656500,
+   "id": 510003,
+   "sku": "WZ510003",
+   "slug": "exact-time-frame-tarot-reading",
+   "etsyId": 1617656500,
+   "oldIds": [
+    1617656500
+   ],
    "name": "Exact Time Frame Tarot Reading",
    "detail": "Timing Predictions, Psychic Medium Reading",
    "title": "Exact Time Frame Tarot Reading - Timing Predictions, Psychic Medium Reading",
@@ -348,7 +378,13 @@
    }
   },
   {
-   "id": 1639419143,
+   "id": 120010,
+   "sku": "WZ120010",
+   "slug": "love-psychic-reading",
+   "etsyId": 1639419143,
+   "oldIds": [
+    1639419143
+   ],
    "name": "Love Psychic Reading",
    "detail": "Soulmate, Twin Flame and Relationship Reading",
    "title": "Love Psychic Reading - Soulmate, Twin Flame and Relationship Reading",
@@ -417,7 +453,13 @@
    }
   },
   {
-   "id": 1626508165,
+   "id": 120012,
+   "sku": "WZ120012",
+   "slug": "love-psychic-reading",
+   "etsyId": 1626508165,
+   "oldIds": [
+    1626508165
+   ],
    "name": "Love Psychic Reading",
    "detail": "Soulmate, Twin Flame and Relationship Guidance",
    "title": "Love Psychic Reading - Soulmate, Twin Flame and Relationship Guidance",
@@ -486,7 +528,13 @@
    }
   },
   {
-   "id": 1626516439,
+   "id": 210003,
+   "sku": "WZ210003",
+   "slug": "career-tarot-reading-for-job-decisions-business-work-life",
+   "etsyId": 1626516439,
+   "oldIds": [
+    1626516439
+   ],
    "name": "Career Tarot Reading for Job Decisions, Business & Work Life Guidance",
    "detail": null,
    "title": "Career Tarot Reading for Job Decisions, Business & Work Life Guidance",
@@ -555,7 +603,13 @@
    }
   },
   {
-   "id": 1845036294,
+   "id": 320010,
+   "sku": "WZ320010",
+   "slug": "no-tools-psychic-reading",
+   "etsyId": 1845036294,
+   "oldIds": [
+    1845036294
+   ],
    "name": "No Tools Psychic Reading",
    "detail": "Love, Career, Soulmate, Twin Flame and Clairvoyant Guidance",
    "title": "No Tools Psychic Reading - Love, Career, Soulmate, Twin Flame and Clairvoyant Guidance",
@@ -624,7 +678,13 @@
    }
   },
   {
-   "id": 1627572572,
+   "id": 310003,
+   "sku": "WZ310003",
+   "slug": "tarot-reading",
+   "etsyId": 1627572572,
+   "oldIds": [
+    1627572572
+   ],
    "name": "Tarot Reading",
    "detail": null,
    "title": "Tarot Reading",
@@ -693,7 +753,13 @@
    }
   },
   {
-   "id": 1643678857,
+   "id": 110010,
+   "sku": "WZ110010",
+   "slug": "relationship-tarot-reading",
+   "etsyId": 1643678857,
+   "oldIds": [
+    1643678857
+   ],
    "name": "Relationship Tarot Reading",
    "detail": null,
    "title": "Relationship Tarot Reading",
@@ -762,7 +828,13 @@
    }
   },
   {
-   "id": 1612343034,
+   "id": 610004,
+   "sku": "WZ610004",
+   "slug": "blind-tarot-reading",
+   "etsyId": 1612343034,
+   "oldIds": [
+    1612343034
+   ],
    "name": "Blind Tarot Reading",
    "detail": "Intuitive Insights on Love, Career and Future Predictions",
    "title": "Blind Tarot Reading - Intuitive Insights on Love, Career and Future Predictions",
@@ -831,7 +903,13 @@
    }
   },
   {
-   "id": 1723159603,
+   "id": 120009,
+   "sku": "WZ120009",
+   "slug": "no-tools-psychic-love-reading",
+   "etsyId": 1723159603,
+   "oldIds": [
+    1723159603
+   ],
    "name": "No Tools Psychic Love Reading",
    "detail": "Soulmate, Twin Flame and Relationship Guidance",
    "title": "No Tools Psychic Love Reading - Soulmate, Twin Flame and Relationship Guidance",
@@ -900,7 +978,13 @@
    }
   },
   {
-   "id": 1722225875,
+   "id": 320003,
+   "sku": "WZ320003",
+   "slug": "intuitive-psychic-reading",
+   "etsyId": 1722225875,
+   "oldIds": [
+    1722225875
+   ],
    "name": "Intuitive Psychic Reading",
    "detail": "Love and Career Readings · Clairvoyant Predictions and Medium Insights",
    "title": "Intuitive Psychic Reading - Love and Career Readings · Clairvoyant Predictions and Medium Insights",
@@ -969,7 +1053,13 @@
    }
   },
   {
-   "id": 1708044712,
+   "id": 440001,
+   "sku": "WZ440001",
+   "slug": "yes-or-no-pendulum-reading",
+   "etsyId": 1708044712,
+   "oldIds": [
+    1708044712
+   ],
    "name": "Yes or No Pendulum Reading",
    "detail": null,
    "title": "Yes or No Pendulum Reading",
@@ -1038,7 +1128,13 @@
    }
   },
   {
-   "id": 1689911258,
+   "id": 310002,
+   "sku": "WZ310002",
+   "slug": "tarot-reading",
+   "etsyId": 1689911258,
+   "oldIds": [
+    1689911258
+   ],
    "name": "Tarot Reading",
    "detail": "Love and Career Readings, Soulmate, Twin Flame and Future Predictions",
    "title": "Tarot Reading - Love and Career Readings, Soulmate, Twin Flame and Future Predictions",
@@ -1107,7 +1203,13 @@
    }
   },
   {
-   "id": 1605397830,
+   "id": 410003,
+   "sku": "WZ410003",
+   "slug": "yes-or-no-tarot-reading",
+   "etsyId": 1605397830,
+   "oldIds": [
+    1605397830
+   ],
    "name": "Yes or No Tarot Reading",
    "detail": null,
    "title": "Yes or No Tarot Reading",
@@ -1176,7 +1278,13 @@
    }
   },
   {
-   "id": 1631778483,
+   "id": 110009,
+   "sku": "WZ110009",
+   "slug": "soulmate-tarot-reading",
+   "etsyId": 1631778483,
+   "oldIds": [
+    1631778483
+   ],
    "name": "Soulmate Tarot Reading",
    "detail": null,
    "title": "Soulmate Tarot Reading",
@@ -1245,7 +1353,13 @@
    }
   },
   {
-   "id": 1646412718,
+   "id": 110008,
+   "sku": "WZ110008",
+   "slug": "love-tarot-reading",
+   "etsyId": 1646412718,
+   "oldIds": [
+    1646412718
+   ],
    "name": "Love Tarot Reading",
    "detail": null,
    "title": "Love Tarot Reading",
@@ -1314,7 +1428,13 @@
    }
   },
   {
-   "id": 1721159887,
+   "id": 110006,
+   "sku": "WZ110006",
+   "slug": "love-and-relationship-tarot-reading",
+   "etsyId": 1721159887,
+   "oldIds": [
+    1721159887
+   ],
    "name": "Love and Relationship Tarot Reading",
    "detail": "How Does He / She Feel About Me?",
    "title": "Love and Relationship Tarot Reading - How Does He / She Feel About Me?",
@@ -1383,7 +1503,13 @@
    }
   },
   {
-   "id": 4639293010,
+   "id": 440002,
+   "sku": "WZ440002",
+   "slug": "yes-or-no-pendulum-reading",
+   "etsyId": 4639293010,
+   "oldIds": [
+    4639293010
+   ],
    "name": "Yes or No Pendulum Reading",
    "detail": "3 Questions Pendulum Reading, Psychic Medium Reading",
    "title": "Yes or No Pendulum Reading - 3 Questions Pendulum Reading, Psychic Medium Reading",
@@ -1452,7 +1578,13 @@
    }
   },
   {
-   "id": 4630088360,
+   "id": 320015,
+   "sku": "WZ320015",
+   "slug": "akashic-records-reading",
+   "etsyId": 4630088360,
+   "oldIds": [
+    4630088360
+   ],
    "name": "Akashic Records Reading",
    "detail": "Soul Journey, Past Lives and Future Insights",
    "title": "Akashic Records Reading - Soul Journey, Past Lives and Future Insights",
@@ -1521,7 +1653,13 @@
    }
   },
   {
-   "id": 4630072217,
+   "id": 320014,
+   "sku": "WZ320014",
+   "slug": "dream-interpretation-reading",
+   "etsyId": 4630072217,
+   "oldIds": [
+    4630072217
+   ],
    "name": "Dream Interpretation Reading",
    "detail": "Dream Analysis, Hidden Meanings and Symbolic Insights",
    "title": "Dream Interpretation Reading - Dream Analysis, Hidden Meanings and Symbolic Insights",
@@ -1590,7 +1728,13 @@
    }
   },
   {
-   "id": 1714601686,
+   "id": 120005,
+   "sku": "WZ120005",
+   "slug": "love-psychic-reading",
+   "etsyId": 1714601686,
+   "oldIds": [
+    1714601686
+   ],
    "name": "Love Psychic Reading",
    "detail": "Soulmate, Twin Flame and Relationship Reading",
    "title": "Love Psychic Reading - Soulmate, Twin Flame and Relationship Reading",
@@ -1659,7 +1803,13 @@
    }
   },
   {
-   "id": 1708950162,
+   "id": 110003,
+   "sku": "WZ110003",
+   "slug": "love-and-relationship-tarot-reading",
+   "etsyId": 1708950162,
+   "oldIds": [
+    1708950162
+   ],
    "name": "Love and Relationship Tarot Reading",
    "detail": "When Will I Get Married?",
    "title": "Love and Relationship Tarot Reading - When Will I Get Married?",
@@ -1728,7 +1878,13 @@
    }
   },
   {
-   "id": 1728787707,
+   "id": 220002,
+   "sku": "WZ220002",
+   "slug": "career-psychic-reading",
+   "etsyId": 1728787707,
+   "oldIds": [
+    1728787707
+   ],
    "name": "Career Psychic Reading",
    "detail": "Job, Business, Money and Clairvoyant Career Predictions",
    "title": "Career Psychic Reading - Job, Business, Money and Clairvoyant Career Predictions",

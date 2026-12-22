@@ -24,7 +24,7 @@ const off = saleOffText(tag, true);
 
 <ul class:list={["reviews", { "reviews-plain": plain }]} id={id} data-more={t("reviews.more")}>
   {reviews.map((r) => {
-    const listing = listingById(r.listingId);
+    const listing = listingById(r.productId);
     const img = listing?.images[0];
     const category = listing ? mainCategory(listing) : undefined;
     const usd = listing?.price.currency === "USD";
@@ -42,7 +42,7 @@ const off = saleOffText(tag, true);
             </figcaption>
           ) : (
             <figcaption>
-              <a class="review-listing" href={readingUrl(lang, listing.id)}>
+              <a class="review-listing" href={readingUrl(lang, listing)}>
                 {img && <img src={img.small} alt={listingText(listing, lang).name} width="570" height="570" loading="lazy" decoding="async" />}
                 <span class="review-listing-text">
                   {category && <span class="review-listing-name">{t(`type.${category}` as UiKey)}</span>}

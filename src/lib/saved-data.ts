@@ -21,7 +21,7 @@ export function savedDataJson(lang: Locale): string {
     const main = mainCategory(l);
     const text = listingText(l, lang);
     return [l.id, {
-      t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l.id),
+      t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l),
       // the price after the sale (SALE), and Etsy's own while a sale is on
       usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
       was: SALE.on && l.price.currency === "USD" ? l.price.amount : null,

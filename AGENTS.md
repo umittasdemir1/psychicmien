@@ -13,7 +13,13 @@ listings (plus live-psychic affiliates and an email list later). The whole plan,
 - **Data comes from GitHub Actions, never from the browser or at request time:**
   - **The readings are WizyClub's own, not Etsy's** (user's choice 2026-12-21): D1 `wizyclub` tables `products`,
     `product_texts` (5 languages), `product_images` (migration 0011), edited in the panel's WizyClub mode → Ürünler.
-    Imported once from Etsy on 2026-12-22, keeping each Etsy listing id as the reading's id. In the sync job
+    Imported once from Etsy on 2026-12-22. A reading is known by its own code, never by an Etsy id (user's choice,
+    2026-12-22; migration 0012): SKU `WZ110008` = WZ + topic digit + method digit + four-digit number in that family
+    (the Etsy shop's SKU scheme with WizyClub's prefix; the imported readings kept their Etsy SKU's digits, PM → WZ),
+    and the code is the SKU's digits (`products.id` = 110008), used by pages, carts, favourites, orders, coupons and
+    Whop (`{ product_id, sku }` metadata). Pages are `/{lang}/readings/{slug}-{code}/`; old addresses (Etsy ids, bare
+    codes, renamed slugs) redirect through the build's `_redirects` (`astro.config.ts`). `products.etsy_listing_id`
+    only ties Etsy's reviews to a reading; `product_old_ids` keeps every old id for good. In the sync job
     (`.github/workflows/sync-etsy.yml`, every 6 h and on the panel's "Siteye gönder" / product save):
     `scripts/translate-products.ts` translates English changed in the panel into es/tr/ar/ru (in D1, by text hash;
     a translation edited by hand in the panel is kept), then `scripts/sync-products.ts` writes the active readings

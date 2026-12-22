@@ -5,7 +5,7 @@
  *   GET  /me           (account.ts) who is signed in, with everything below: one request when a page opens
  *   GET  /store        everything at once again (after a change that failed)
  *   POST /store/merge  at sign-in: what this browser held as a guest (favourites, cart) is added to the account
- *   PUT|DELETE /favorites/{listing id}   one reading on or off the favourites
+ *   PUT|DELETE /favorites/{product code}   one reading on or off the favourites
  *   PUT  /cart         the cart as it is now (the page sends all of it, at most 4 lines)
  */
 import { signedIn } from "./auth.ts";
@@ -15,24 +15,24 @@ const now = () => Math.floor(Date.now() / 1000);
 
 // ---------- favourites (member_items, kind 'fav') ----------
 const MAX_FAV = 200;
-const listingId = (v: unknown) => (typeof v === "number" && Number.isSafeInteger(v) && v > 0 ? v : null);
+const productId = (v: unknown) => (typeof v === "number" && Number.isSafeInteger(v) && v > 0 ? v : null);
 
 type Fav = { id: number };
 const favQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare("SELECT listing_id FROM member_items WHERE user_id = ? AND kind = 'fav' ORDER BY added_at DESC, rowid DESC").bind(userId);
-const favFrom = (rows: { listing_id: number }[]): Fav[] => rows.map((r) => ({ id: r.listing_id }));
-const favOf = async (c: Ctx, userId: string) => ({ fav: favFrom((await favQuery(c, userId).all<{ listing_id: number }>()).results) });
+  c.env.DB.prepare("SELECT product_id FROM member_items WHERE user_id = ? AND kind = 'fav' ORDER BY added_at DESC, rowid DESC").bind(userId);
+const favFrom = (rows: { product_id: number }[]): Fav[] => rows.map((r) => ({ id: r.product_id }));
+const favOf = async (c: Ctx, userId: string) => ({ fav: favFrom((await favQuery(c, userId).all<{ product_id: number }>()).results) });
 
 const addFav = (c: Ctx, userId: string, id: number, at: number) =>
-  c.env.DB.prepare("INSERT OR IGNORE INTO member_items (user_id, kind, listing_id, added_at) VALUES (?, 'fav', ?, ?)").bind(userId, id, at);
+  c.env.DB.prepare("INSERT OR IGNORE INTO member_items (user_id, kind, product_id, added_at) VALUES (?, 'fav', ?, ?)").bind(userId, id, at);
 
-/** The reading of `/favorites/{listing id}`, or null. */
+/** The reading of `/favorites/{product code}`, or null. */
 export const favPath = (path: string) => {
   const m = path.match(/^\/favorites\/(\d{1,15})$/);
-  return m ? listingId(Number(m[1])) : null;
+  return m ? productId(Number(m[1])) : null;
 };
 
-/** PUT /favorites/{listing id}: the reading among the favourites. DELETE: out of them. Both answer with the favourites. */
+/** PUT /favorites/{product code}: the reading among the favourites. DELETE: out of them. Both answer with the favourites. */
 export const putFav = signedIn(async (c, u) => {
   const id = favPath(c.url.pathname.replace(/\/+$/, ""));
   if (!id) return fail("BAD_REQUEST", "Request refused.", 400);
@@ -44,7 +44,7 @@ export const putFav = signedIn(async (c, u) => {
 export const deleteFav = signedIn(async (c, u) => {
   const id = favPath(c.url.pathname.replace(/\/+$/, ""));
   if (!id) return fail("BAD_REQUEST", "Request refused.", 400);
-  await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = 'fav' AND listing_id = ?").bind(u.id, id).run();
+  await c.env.DB.prepare("DELETE FROM member_items WHERE user_id = ? AND kind = 'fav' AND product_id = ?").bind(u.id, id).run();
   return json(await favOf(c, u.id));
 });
 
@@ -57,7 +57,7 @@ type Line = { k: string; id: number; qty: number; a: Record<string, string> };
 function cleanLine(v: unknown): Line | null {
   if (!v || typeof v !== "object") return null;
   const l = v as Record<string, unknown>;
-  const id = listingId(l.id);
+  const id = productId(l.id);
   if (typeof l.k !== "string" || !/^[a-z0-9]{4,32}$/.test(l.k) || !id) return null;
   const qty = typeof l.qty === "number" && Number.isInteger(l.qty) ? Math.min(MAX_QTY, Math.max(1, l.qty)) : 1;
   const a: Record<string, string> = {};
@@ -73,15 +73,15 @@ const cleanLines = (v: unknown) => {
   return (Array.isArray(v) ? v : []).map(cleanLine).filter((l): l is Line => !!l && !seen.has(l.k) && !!seen.add(l.k));
 };
 
-type CartRow = { line_key: string; listing_id: number; qty: number; answers: string };
+type CartRow = { line_key: string; product_id: number; qty: number; answers: string };
 const cartQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare("SELECT line_key, listing_id, qty, answers FROM cart_lines WHERE user_id = ? ORDER BY pos").bind(userId);
-const cartFrom = (rows: CartRow[]): Line[] => rows.map((r) => ({ k: r.line_key, id: r.listing_id, qty: r.qty, a: JSON.parse(r.answers || "{}") }));
+  c.env.DB.prepare("SELECT line_key, product_id, qty, answers FROM cart_lines WHERE user_id = ? ORDER BY pos").bind(userId);
+const cartFrom = (rows: CartRow[]): Line[] => rows.map((r) => ({ k: r.line_key, id: r.product_id, qty: r.qty, a: JSON.parse(r.answers || "{}") }));
 const cartOf = async (c: Ctx, userId: string) => cartFrom((await cartQuery(c, userId).all<CartRow>()).results);
 
 const writeCart = (c: Ctx, userId: string, lines: Line[]) => [
   c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(userId),
-  ...lines.map((l, pos) => c.env.DB.prepare("INSERT INTO cart_lines (user_id, line_key, listing_id, qty, answers, pos) VALUES (?, ?, ?, ?, ?, ?)")
+  ...lines.map((l, pos) => c.env.DB.prepare("INSERT INTO cart_lines (user_id, line_key, product_id, qty, answers, pos) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(userId, l.k, l.id, l.qty, JSON.stringify(l.a), pos)),
 ];
 
@@ -109,15 +109,15 @@ const ordersFrom = (rows: OrderRow[]): Order[] =>
 
 // ---------- coupons ----------
 /** `stack` false: taken off the full price instead of the shop-wide sale (migration 0009). */
-type Coupon = { code: string; type: string; amount: number; currency: string | null; listing: number | null; expires: number | null; used: number | null; stack: boolean };
-type CouponRow = { code: string; type: string; amount: number; currency: string | null; listing_id: number | null; expires_at: number | null; used_at: number | null; stack: number };
+type Coupon = { code: string; type: string; amount: number; currency: string | null; product: number | null; expires: number | null; used: number | null; stack: boolean };
+type CouponRow = { code: string; type: string; amount: number; currency: string | null; product_id: number | null; expires_at: number | null; used_at: number | null; stack: number };
 const couponsQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.listing_id, c.expires_at, c.stack, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
+  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.product_id, c.expires_at, c.stack, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
     FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
     WHERE (c.everyone = 1 OR mc.user_id IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM coupon_hidden h WHERE h.user_id = ?1 AND h.code = c.code)
     ORDER BY given DESC`).bind(userId);
 const couponsFrom = (rows: CouponRow[]): Coupon[] =>
-  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, listing: r.listing_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
+  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, product: r.product_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
 
 /**
  * POST /coupons/hide { code }: a used or expired coupon out of "My coupons" for good (a live one stays: it can still
@@ -155,7 +155,7 @@ export async function storeOf(c: Ctx, userId: string, extra: D1PreparedStatement
   ]);
   const [fav, cart, orders, coupons, ...more] = res;
   const store = {
-    fav: favFrom(fav.results as { listing_id: number }[]),
+    fav: favFrom(fav.results as { product_id: number }[]),
     cart: cartFrom(cart.results as CartRow[]),
     orders: ordersFrom(orders.results as OrderRow[]),
     coupons: couponsFrom(coupons.results as CouponRow[]),
@@ -176,7 +176,7 @@ export const mergeStore = signedIn(async (c, u, b) => {
   const list = Array.isArray(b.fav) ? (b.fav as unknown[]).slice(0, MAX_FAV) : [];
   // oldest first, so the newest keeps the newest time
   list.reverse().forEach((v, i) => {
-    const id = listingId(v && typeof v === "object" ? (v as Record<string, unknown>).id : v);
+    const id = productId(v && typeof v === "object" ? (v as Record<string, unknown>).id : v);
     if (id) stmts.push(addFav(c, u.id, id, at - list.length + i));
   });
   const guest = cleanLines(b.cart);

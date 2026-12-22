@@ -77,7 +77,7 @@ async function route(c: Ctx): Promise<Response> {
   // Whop's server, not a browser: no origin; it proves itself with its signature (webhook.ts)
   if (c.req.method === "POST" && c.url.pathname === "/webhooks/whop") return whopWebhook(c);
   const path = c.url.pathname.replace(/\/+$/, "");
-  // one reading on or off the favourites: /favorites/{listing id}
+  // one reading on or off the favourites: /favorites/{product code}
   const fn = ROUTES[`${c.req.method} ${path}`] ?? (favPath(path) ? { PUT: putFav, DELETE: deleteFav }[c.req.method] : undefined);
   if (!fn) return fail("NOT_FOUND", "Unknown endpoint.", 404);
   // a change from anywhere but the site is refused (cross-site requests, forms posted from other pages)

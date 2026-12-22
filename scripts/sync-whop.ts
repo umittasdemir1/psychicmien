@@ -11,14 +11,17 @@
  * Every price is tax-inclusive (override_tax_type "inclusive"; the user's choice, 2026-12-19): where Whop collects tax,
  * it comes out of the price the site shows, never on top of it; plans made before that are switched once.
  *
- * Writes src/data/whop/plans.json (reading id → product, plan, price, title) for the site's build, and
+ * Whop's product and plans of a reading carry its code and SKU in their metadata ({ product_id, sku }); those from
+ * before the codes (2026-12-22) carried etsy_listing_id and are moved once, keeping the same Whop records.
+ *
+ * Writes src/data/whop/plans.json (reading code → product, plan, price, title) for the site's build, and
  * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
  * codes themselves never reach the site: only a SHA-256 hash of each (lowercase), with its discount, so the page can
  * recognise a code the buyer types and show the new total; Whop itself checks and applies the code at payment.
  * Needs WHOP_API_KEY (an account key with "Sell and manage subscriptions"); the key is never logged.
  *   npm run sync:whop            apply the changes
  *   npm run sync:whop -- --dry   only print what would change
- *   npm run sync:whop -- --only=<reading id>   create or update that one reading only (a first test)
+ *   npm run sync:whop -- --only=<reading code>   create or update that one reading only (a first test)
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -39,6 +42,9 @@ const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".
 
 interface Listing {
   id: number;
+  sku: string;
+  /** Ids it had before its code: its Whop records may still be filed under one of them in plans.json. */
+  oldIds?: number[];
   name?: string;
   title: string;
   price: { amount: number; currency: string };
@@ -56,10 +62,12 @@ interface PlanEntry {
   /** The same reading at the full price, for coupons taken off the full price. */
   fullPlan?: string;
   fullPrice?: number;
+  /** The SKU the Whop records carry in their metadata; missing = still the Etsy listing id. */
+  sku?: string;
 }
 interface PlansFile {
   account: string;
-  /** Reading id (the Etsy listing id for those that came from Etsy) → its Whop records. */
+  /** Reading code (products.id, e.g. 110008) → its Whop records. */
   plans: Record<string, PlanEntry>;
 }
 
@@ -97,8 +105,11 @@ async function whop<T>(method: string, path: string, body?: unknown, idempotency
   }
 }
 
+/** What Whop keeps of the reading on its product and plans: its code and SKU. */
+type Meta = { product_id: string; sku: string };
+
 /** A hidden one-time plan of `product` at `price` (more than one per order, tax included, no crypto). */
-const newPlan = (product: string, id: string, title: string, price: number, key: string) =>
+const newPlan = (product: string, meta: Meta, title: string, price: number, key: string) =>
   whop<{ id: string }>(
     "POST",
     "/variants",
@@ -114,7 +125,7 @@ const newPlan = (product: string, id: string, title: string, price: number, key:
       allow_multiple_quantity: true,
       override_tax_type: "inclusive",
       payment_method_configuration: PAYMENTS_OFF_CRYPTO,
-      metadata: { etsy_listing_id: id },
+      metadata: meta,
     },
     key,
   );
@@ -135,7 +146,8 @@ for (const l of listings) {
   const id = String(l.id);
   const price = saleAmount(l.price.amount);
   const title = (l.name ?? shortTitle(l.title)).slice(0, 80);
-  const have = old.plans[id];
+  const meta: Meta = { product_id: id, sku: l.sku };
+  const have = old.plans[id] ?? (l.oldIds ?? []).map((o) => old.plans[String(o)]).find(Boolean);
   if (ONLY && id !== ONLY) {
     if (have) plans[id] = have;
     continue;
@@ -149,12 +161,12 @@ for (const l of listings) {
     const product = await whop<{ id: string }>(
       "POST",
       "/products",
-      { account_id: ACCOUNT_ID, title, visibility: "hidden", metadata: { etsy_listing_id: id } },
+      { account_id: ACCOUNT_ID, title, visibility: "hidden", metadata: meta },
       `wizyclub-product-${id}`,
     );
-    const plan = await newPlan(product.id, id, title, price, `wizyclub-plan-${id}`);
-    const full = await newPlan(product.id, id, title, l.price.amount, `wizyclub-plan-full-${id}`);
-    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true, fullPlan: full.id, fullPrice: l.price.amount };
+    const plan = await newPlan(product.id, meta, title, price, `wizyclub-plan-${id}`);
+    const full = await newPlan(product.id, meta, title, l.price.amount, `wizyclub-plan-full-${id}`);
+    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true, fullPlan: full.id, fullPrice: l.price.amount, sku: l.sku };
     continue;
   }
 
@@ -169,7 +181,7 @@ for (const l of listings) {
   if (!have.fullPlan) {
     changes++;
     console.log(`full     ${id}  ${l.price.amount.toFixed(2)} USD  ${title}`);
-    if (!DRY) plans[id]!.fullPlan = (await newPlan(have.product, id, title, l.price.amount, `wizyclub-plan-full-${id}`)).id;
+    if (!DRY) plans[id]!.fullPlan = (await newPlan(have.product, meta, title, l.price.amount, `wizyclub-plan-full-${id}`)).id;
     plans[id]!.fullPrice = l.price.amount;
   } else if (have.fullPrice !== l.price.amount) {
     changes++;
@@ -187,6 +199,17 @@ for (const l of listings) {
     }
     plans[id]!.title = title;
   }
+  // the code and SKU in Whop's metadata, in place of the Etsy listing id (once per reading, and after a SKU change)
+  if (have.sku !== l.sku) {
+    changes++;
+    console.log(`sku      ${id}  ${have.sku ?? "Etsy id"} → ${l.sku}  ${title}`);
+    if (!DRY) {
+      await whop("PATCH", `/products/${have.product}`, { metadata: meta });
+      await whop("PATCH", `/variants/${have.plan}`, { metadata: meta });
+      if (plans[id]!.fullPlan) await whop("PATCH", `/variants/${plans[id]!.fullPlan}`, { metadata: meta });
+    }
+    plans[id]!.sku = l.sku;
+  }
   if (!have.multi) {
     changes++;
     console.log(`quantity ${id}  more than one per order  ${title}`);
@@ -202,8 +225,9 @@ for (const l of listings) {
 }
 
 // Readings no longer active: archive their plan, so nobody can pay for them.
+const moved = new Set(listings.flatMap((l) => (l.oldIds ?? []).map(String)));
 for (const [id, have] of Object.entries(old.plans)) {
-  if (plans[id] || ONLY) continue;
+  if (plans[id] || moved.has(id) || ONLY) continue;
   changes++;
   console.log(`archive  ${id}  ${have.title}`);
   if (!DRY) {

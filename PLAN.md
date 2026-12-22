@@ -79,6 +79,10 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       siparişler, Whop planları aynı). Site ürünleri D1'den okur (`sync-products.ts` → `src/data/shop/products.json`), çeviri
       D1'de (`translate-products.ts`, yalnız İngilizcesi değişenler), Whop fiyatları aynı dosyadan; Etsy'den artık yalnız
       yorumlar ve mağaza bilgisi. Panelde WizyClub → Ürünler: liste, düzenleme, yeni okuma; kayıt siteyi eşitler.
+- [x] **[Ben]** Kendi ürün kodlarımız (2026-12-22, panel D69): her okumanın SKU'su `WZ` + konu + yöntem + sıra (Etsy'deki
+      PM düzeni, aktarılanlar aynı rakamlarla: PM110008 → WZ110008), rakamları okumanın kodu (110008): D1, sepet, favori,
+      sipariş, kupon, Whop. Sayfa adresi `/readings/love-tarot-reading-110008/`; eski adresler 301 ile yeniye. Etsy
+      numarası yalnız yorumları bağlamak için gizli. Panelde adın altında SKU; yeni okumada konu + yöntem seçilir.
 - [ ] **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
 - [x] **[Ben]** Ürünler, 2. aşama (2026-12-22): resim yükleme. R2 kovası `wizyclub-products`, img.wizyclub.com; panelde
       "Resim yükle" (tarayıcı 1140/794/570 ve 300 kare boyutları yapar), Sola / Sağa / Sil, ilki kapak. Aktarılan 26 okumanın

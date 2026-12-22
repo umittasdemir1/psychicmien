@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-20. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/WHOP-PLAN.md`,
+Last updated: 2026-12-22. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/WHOP-PLAN.md`,
 `docs/WHOP-NEXT-PLAN.md`, `docs/UYELIK-PLAN.md`, `docs/SEO-GEO.md`. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
@@ -19,6 +19,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 | Copy rules | No "same day" / "same hour" anywhere in our own copy: orders placed in working hours (12:00–22:00 Türkiye time) are delivered within 1 hour, others at the start of the next working day (FAQ says this; Etsy descriptions already do). The hero invites, it does not sell: keywords go in `<title>`/meta (`seo.*` in ui.ts), not the H1. Lead with the real difference: Mien, a real person, writes every reading. Look at competitors' real copy before proposing headlines. |
 | Home hero (2026-12-16) | H1 "What is your heart asking?" / "Kalbin sana ne soruyor?" (chosen from three options after a competitor check: Keen, Purple Garden, Psychic Source, Biddy Tarot, Trusted Tarot, Kasamba). Lead: "Tell Mien your question. Your cards are read by a real person, not an app, and your reading comes to you in writing, yours to keep." |
 | Readings (catalogue) | WizyClub's own, in D1 (`products`, `product_texts`, `product_images`, migration 0011), edited in the panel (WizyClub → Ürünler, panel D68); imported once from Etsy 2026-12-22 with the same ids. `scripts/sync-products.ts` → `src/data/shop/products.json` for the build and the Whop prices. Pictures: uploaded in the panel to R2 `wizyclub-products`, served at img.wizyclub.com (a folder per picture: 1140/794/570 wide, 300 square; `etsySized()` picks the size); the imported readings' 104 pictures were moved there too (2026-12-22). |
+| Reading codes (2026-12-22) | Every reading has WizyClub's own SKU (`WZ110008`: the Etsy shop's scheme, topic + method + number, with prefix WZ, not WC, which reads as "toilet"); its digits are the reading's code everywhere (D1, carts, orders, coupons, Whop metadata, page address `/{lang}/readings/{slug}-{code}/`). No Etsy listing id is used or shown; old ones redirect (`product_old_ids`, `_redirects`). New readings get their family's next number in the panel. Migration 0012. |
 | Reading translations | English name, detail and description translated into es/tr/ar/ru in D1 by the sync job (`scripts/translate-products.ts`), only when the English changed (hash of the English beside each translation). A translation edited by hand in the panel is kept. `--force` re-translates everything. Voice as the rest of the site: Turkish "sen", Spanish "tú", Russian "вы". |
 
 ## State

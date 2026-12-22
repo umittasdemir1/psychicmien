@@ -38,7 +38,7 @@ const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${tex
 ---
 
 <article class="listing-card" data-categories={categories.join(" ")} data-search={searchText} data-price={now.amount} data-rating={rating ?? 0}>
-  <a class="listing" href={readingUrl(lang, listing.id)}>
+  <a class="listing" href={readingUrl(lang, listing)}>
     <div class="listing-media">
       {img && <img src={img.small} alt="" width="570" height="570" loading={eager ? "eager" : "lazy"} decoding="async" />}
       {rating != null && (

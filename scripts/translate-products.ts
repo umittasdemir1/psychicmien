@@ -7,7 +7,7 @@
  * scripts/lib/products.ts). A reading is translated again only when its English changed or a language is missing, so
  * most runs make no request. A translation written by hand in the panel takes the current hash and is left alone. A
  * reading whose translation fails keeps its old one; its pages show the English text in a missing language (and are not
- * indexed in it, see src/pages/[lang]/readings/[id].astro). Archived readings are skipped.
+ * indexed in it, see src/pages/[lang]/readings/[reading].astro). Archived readings are skipped.
  *
  * Four readings are translated at a time, each written to D1 as soon as it is done, so a run cut short keeps its work.
  * A run stops starting new readings after TRANSLATE_BUDGET_SECONDS (default 600); the next sync carries on.

@@ -3,7 +3,7 @@
 // arrows) beside the name, price, sale, rating, the reading form and the buy button, then "About this reading" and
 // "Delivery" as open/close rows; under them its reviews and similar readings. The buy button goes to Etsy, or, when
 // payments are on (always in the dev server, to try it), the form's answers go on to the site's checkout page.
-// One page per Etsy listing id and language: /{lang}/readings/{id}/.
+// One page per reading and language: /{lang}/readings/{slug}-{code}/ (readingUrl; old addresses redirect, astro.config).
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
@@ -15,7 +15,7 @@ import ChevronRight from "@lucide/astro/icons/chevron-right";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ReadingForm from "../../../components/ReadingForm.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
-import { localeUrl, readingUrl } from "../../../i18n/url";
+import { localeUrl, readingPath, readingUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
 import { SALE, SITE, saleOffText } from "../../../config/site";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
@@ -27,7 +27,7 @@ import { cartPlan, maxQuantity } from "../../../lib/whop";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((lang) =>
-    listings.filter((l) => l.id).map((listing) => ({ params: { lang, id: String(listing.id) }, props: { listing } })),
+    listings.filter((l) => l.id).map((listing) => ({ params: { lang, reading: readingPath(listing) }, props: { listing } })),
   );
 }
 
@@ -52,7 +52,7 @@ const off = saleOffText(tag);
 // a flat amount stays a [data-usd] amount, so the currency menu converts it as it does the prices
 const [offBefore = "", offAfter = ""] = t("product.percentOff", { percent: "\u0001" }).split("\u0001");
 const rating = listingRating(listing);
-const own = reviews.filter((r) => r.listingId === listing.id).sort((a, b) => b.date.localeCompare(a.date));
+const own = reviews.filter((r) => r.productId === listing.id).sort((a, b) => b.date.localeCompare(a.date));
 const shown = [...own.filter((r) => r.text.trim().length >= 20)].slice(0, 6);
 // Sold on the site (Whop) when payments are on and the reading's Whop price is the one shown; else the button goes to Etsy.
 const onSite = cartPlan(listing) !== null;
@@ -104,7 +104,7 @@ const productLd = {
 const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("nav.home"), href: localeUrl(lang) },
   { name: t("readings.title"), href: localeUrl(lang, "readings") },
-  { name, href: readingUrl(lang, listing.id) },
+  { name, href: readingUrl(lang, listing) },
 ]);
 // Etsy serves each picture in fixed widths (il_570xN, il_794xN, il_1140xN, il_fullxfull ~400 KB): the main photo takes
 // the one that fits the screen.

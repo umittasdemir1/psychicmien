@@ -1,15 +1,27 @@
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { DEFAULT_LOCALE, LOCALES } from "./src/i18n/locales";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// Reading pages that have a translation, as "lang:id" (scripts/translate-products.ts, src/data/shop/products.json).
-const translated = (() => {
-  try {
-    const file = JSON.parse(readFileSync(new URL("./src/data/shop/products.json", import.meta.url), "utf8")) as { listings?: { id: number; texts?: Record<string, unknown> }[] };
-    return new Set((file.listings ?? []).flatMap((e) => Object.keys(e.texts ?? {}).map((l) => `${l}:${e.id}`)));
-  } catch { return new Set<string>(); }
+// The readings as the build reads them (scripts/sync-products.ts → src/data/shop/products.json).
+type Reading = { id: number; slug: string; pastSlugs?: string[]; oldIds?: number[]; texts?: Record<string, unknown> };
+const readings = (() => {
+  try { return (JSON.parse(readFileSync(new URL("./src/data/shop/products.json", import.meta.url), "utf8")) as { listings?: Reading[] }).listings ?? []; }
+  catch { return [] as Reading[]; }
 })();
+
+// Reading pages that have a translation, as "lang:code" (scripts/translate-products.ts).
+const translated = new Set(readings.flatMap((e) => Object.keys(e.texts ?? {}).map((l) => `${l}:${e.id}`)));
+
+// Every address a reading's page had or may be asked by, sent on for good (301) to /{lang}/readings/{slug}-{code}/:
+// the Etsy listing id it was known by before its code (2026-12-22), its bare code, and its slugs before a rename.
+// Written as dist/_redirects, which Cloudflare's static assets apply before anything else (no Worker code).
+const readingRedirects = () =>
+  LOCALES.flatMap((lang) => readings.flatMap((r) => {
+    const to = `/${lang}/readings/${r.slug}-${r.id}/`;
+    const from = [...(r.oldIds ?? []).map(String), String(r.id), ...(r.pastSlugs ?? []).map((s) => `${s}-${r.id}`)];
+    return from.flatMap((f) => [`/${lang}/readings/${f} ${to} 301`, `/${lang}/readings/${f}/ ${to} 301`]);
+  }));
 
 // Legal pages that have their own text, as "lang:page" (src/content/legal/{lang}/{page}.md); the others show the
 // English text, noindex, so they stay out of the sitemap.
@@ -108,12 +120,22 @@ export default defineConfig({
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
   integrations: [
+    {
+      name: "reading-redirects",
+      hooks: {
+        "astro:build:done": ({ dir }) => {
+          const lines = readingRedirects();
+          if (lines.length > 2000) throw new Error(`_redirects: ${lines.length} rules, Cloudflare takes 2000`);
+          writeFileSync(new URL("_redirects", dir), `${lines.join("\n")}\n`);
+        },
+      },
+    },
     sitemap({
       // The root URL only picks a language in the browser (noindex), so it stays out of the sitemap.
-      // So do reading pages not yet translated into their language (noindex, see src/pages/[lang]/readings/[id].astro).
+      // So do reading pages not yet translated into their language (noindex, see src/pages/[lang]/readings/[reading].astro).
       filter: (page) => {
         const path = new URL(page).pathname;
-        const m = path.match(/^\/([a-z]{2})\/readings\/(\d+)\/?$/);
+        const m = path.match(/^\/([a-z]{2})\/readings\/[a-z0-9-]+-(\d+)\/?$/);
         const legal = path.match(/^\/([a-z]{2})\/(privacy|terms|disclaimer|refunds)\/?$/);
         if (/^\/([a-z]{2}\/)?checkout\//.test(path)) return false; // checkout and thank-you pages: noindex
         return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`)) && !(legal && !legalTexts.has(`${legal[1]}:${legal[2]}`));

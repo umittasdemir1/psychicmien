@@ -17,8 +17,18 @@ export interface ListingImage {
 }
 
 export interface Listing {
-  /** The reading's id in WizyClub's catalogue: the Etsy listing id for the readings that came from Etsy. */
+  /** The reading's code in WizyClub's catalogue (110008): its SKU without the prefix (api/migrations/0012). */
   id: number;
+  /** WZ110008: the code with WizyClub's prefix. */
+  sku: string;
+  /** The page address's words from the English name; the page is /{lang}/readings/{slug}-{id}/ (readingUrl). */
+  slug: string;
+  /** Slugs it had before a rename; the build sends them on to the page (astro.config _redirects). */
+  pastSlugs?: string[];
+  /** The same reading on Etsy, only to tie Etsy's reviews to it; null when it is not on Etsy. Never shown. */
+  etsyId: number | null;
+  /** Ids it had before its code (the Etsy listing id it was imported with): old links and saved carts find it. */
+  oldIds: number[];
   /** English name ("Love Tarot Reading") and the line under it, or null. */
   name: string;
   detail: string | null;
@@ -64,7 +74,8 @@ export interface Review {
   text: string;
   /** ISO date (yyyy-mm-dd). */
   date: string;
-  listingId: number | null;
+  /** The reading reviewed (its code), found from Etsy's listing id; null when it is not one of the site's readings. */
+  productId: number | null;
   /** The buyer's first name and last initial ("Sarah M."), from the panel's orders; null when unknown. */
   name?: string | null;
 }
@@ -77,7 +88,10 @@ interface Synced {
 /** The active readings, in the panel's order (most popular first). */
 export const listings = (productsFile as { listings: Listing[] }).listings;
 export const shop = shopFile as Synced & Shop;
-export const reviews = (reviewsFile as Synced & { reviews: Review[] }).reviews;
+const byEtsyId = new Map(listings.flatMap((l) => (l.etsyId ? [[l.etsyId, l.id] as const] : [])));
+/** Etsy's reviews (src/data/etsy/reviews.json, by Etsy listing id), each tied to the site's reading it is about. */
+export const reviews: Review[] = (reviewsFile as Synced & { reviews: (Omit<Review, "productId"> & { listingId: number | null })[] }).reviews
+  .map(({ listingId, ...r }) => ({ ...r, productId: (listingId !== null && byEtsyId.get(listingId)) || null }));
 
 /**
  * Etsy's Share & Save format: links on the shop's own subdomain (https://psychicmien.etsy.com/...), the form Etsy gives
@@ -221,8 +235,8 @@ export function featuredReviews(n: number): Review[] {
   const listingsSeen = new Set<number | null>();
   for (const r of good) {
     if (picked.length === n) break;
-    if (listingsSeen.has(r.listingId)) continue;
-    listingsSeen.add(r.listingId);
+    if (listingsSeen.has(r.productId)) continue;
+    listingsSeen.add(r.productId);
     picked.push(r);
   }
   for (const r of good) {
@@ -243,7 +257,7 @@ export function shopPhoto(size: 180 | 300 | 500 = 500): string | null {
  * none. Null when neither is known.
  */
 export function listingRating(listing: Listing): number | null {
-  const own = reviews.filter((r) => r.listingId === listing.id);
+  const own = reviews.filter((r) => r.productId === listing.id);
   if (own.length) return own.reduce((sum, r) => sum + r.rating, 0) / own.length;
   return shop.reviewAverage ?? null;
 }
