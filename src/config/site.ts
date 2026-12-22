@@ -18,12 +18,6 @@ export const SITE = {
  */
 export const STATS = { clients: 3000, readings: 18000 } as const;
 
-/**
- * Etsy API Terms §2 notice, shown verbatim in every page's footer. The site has not called Etsy's API since
- * 2026-12-22 (the reviews were read once and kept); the notice stays until the owner takes it down (user's choice).
- */
-export const ETSY_ATTRIBUTION =
-  "The term 'Etsy' is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.";
 
 /**
  * The site-wide sale, set in one place: the panel's WizyClub mode → İndirimler ve kuponlar (WizyClub's D1, `sales`).

@@ -1,11 +1,11 @@
 ---
 // Footer: the logo, the pages, the languages, the legal pages, the "for entertainment" note and the
-// Etsy's trademark notice (ETSY_ATTRIBUTION in src/config/site.ts), kept until the owner takes it down.
+// copyright (Etsy's trademark notice was taken down by the owner, 2026-12-22: the site no longer uses Etsy's API).
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { siteNav } from "../../lib/nav";
-import { SITE, ETSY_ATTRIBUTION, ACCOUNTS } from "../../config/site";
+import { SITE, ACCOUNTS } from "../../config/site";
 import { LEGAL_PAGES, legalLabel } from "../../lib/legal";
 
 interface Props { lang: Locale; path: string }
@@ -61,7 +61,6 @@ const { pages, guides, guidesLabel } = siteNav(lang);
     </form>
     <div class="footer-legal">
       <p>{t("footer.note")}</p>
-      <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
       <p>© {new Date().getFullYear()} {SITE.name}</p>
     </div>
   </div>

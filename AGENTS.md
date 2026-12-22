@@ -38,9 +38,8 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
 - **No Etsy** (user's rule, 2026-12-22): the site never calls Etsy's API, links to Etsy, loads Etsy's pictures or names a
   marketplace in its words, and nothing reads the panel's Etsy data (its D1 or OAuth token). Every picture is on
-  img.wizyclub.com (R2) or in `src/assets/`. The one exception: Etsy's trademark notice (`ETSY_ATTRIBUTION`,
-  `src/config/site.ts`) stays in every page's footer until the user takes it down (not on the checkout pages: `bare`
-  layout, user's choice, 2026-12-18).
+  img.wizyclub.com (R2) or in `src/assets/`. Etsy's trademark notice was taken out of the footer too (user's choice,
+  2026-12-22: the site no longer uses Etsy's API).
 - **Hosting:** Cloudflare Workers, static assets only (`wrangler.jsonc`, `public/_headers`), on wizyclub.com, in the same
   account as the private panel. Deployed only from GitHub Actions (`deploy.yml`, secrets `CLOUDFLARE_API_TOKEN`,
   `CLOUDFLARE_ACCOUNT_ID`). Never add Worker code (`main`) or `run_worker_first`: static asset requests are free and
