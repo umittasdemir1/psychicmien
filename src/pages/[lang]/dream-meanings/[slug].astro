@@ -1,10 +1,11 @@
 ---
 // Two kinds of page under /{lang}/dream-meanings/: a letter's page (/a/), every dream starting with that letter and
-// its short meaning, with the letters at the start edge; and a dream's own page (/snake/) for the most searched
+// its short meaning, with the letters in a row above; and a dream's own page (/snake/) for the most searched
 // dreams, with the common versions of the dream and questions to ask yourself. Ids are words and letters are one
 // character, so the two never meet.
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
+import Strip from "../../../components/Strip.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -102,11 +103,13 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
     ) : (
       <div class="container-wide symbols">
         <!-- Every letter, this one marked; each opens its own page. -->
-        <nav class="az" aria-label={u.lettersLabel}>
-          {book.letters.map((l) => <a href={`${base}${l.slug}/`} class={l.letter === group.letter ? "on" : undefined} aria-current={l.letter === group.letter ? "page" : undefined}>{l.letter}</a>)}
-        </nav>
+        <Strip class="az-bar">
+          <nav class="az" data-strip-row aria-label={u.lettersLabel}>
+            {book.letters.map((l) => <a href={`${base}${l.slug}/`} class={l.letter === group.letter ? "on" : undefined} aria-current={l.letter === group.letter ? "page" : undefined}>{l.letter}</a>)}
+          </nav>
+        </Strip>
         <div class="symbols-main">
-          <ul class="symbol-list dream-cards">
+          <ul class="symbol-list dream-cards" data-more-cards>
             {group.dreams.map((d) => (
               <li id={d.id}>
                 <strong>{d.page ? <a href={`${base}${d.id}/`}>{d.name}</a> : d.name}</strong>
@@ -115,6 +118,7 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
               </li>
             ))}
           </ul>
+          <p class="guide-more" hidden><button class="btn btn-outline" type="button" data-more-btn>{u.moreDreams}</button></p>
         </div>
       </div>
     )}
@@ -128,4 +132,5 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/az-rail.js";</script>
+<script>import "../../../scripts/az-rail.js";
+import "../../../scripts/more-cards.js";</script>

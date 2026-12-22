@@ -1,5 +1,5 @@
 /* ---------- The dream reader (DreamChat.astro, src/scripts/site/dream-chat.js) ----------
-   A round button at the bottom end corner with the swirl; it opens a chat window above it (full screen on phones).
+   A round button at the bottom end corner with the swirl; it opens a chat window above it (as wide as the screen on phones).
    It rises softly; messages fade in. */
 .dream-fab {
   position: fixed;
@@ -8,14 +8,14 @@
   z-index: 61;
   display: grid;
   place-items: center;
-  inline-size: 58px;
-  block-size: 58px;
+  inline-size: 40px;
+  block-size: 40px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--ink), #7a2333);
   cursor: pointer;
-  box-shadow: 0 10px 30px rgb(var(--shadow-rgb) / 22%), 0 2px 6px rgb(var(--shadow-rgb) / 18%);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 20%), 0 2px 5px rgb(var(--shadow-rgb) / 18%);
   transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease, inset-block-end 0.3s ease;
 }
 
@@ -25,15 +25,15 @@
 
 .dream-panel {
   position: fixed;
-  inset-block-end: 96px;
+  inset-block-end: 76px;
   inset-inline-end: 24px;
   z-index: 61;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto 1fr auto;
   inline-size: min(400px, calc(100vw - 48px));
-  block-size: min(560px, calc(100svh - 130px));
+  block-size: min(560px, calc(100svh - 76px - var(--chrome, 7.5rem) - 10px)); /* at most to 10px under the site's header */
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 24px 60px rgb(var(--shadow-rgb) / 22%), 0 4px 14px rgb(var(--shadow-rgb) / 12%);
@@ -48,19 +48,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 12px 12px 18px;
-  padding-inline: 18px 10px;
+  padding-block: 4px;
+  padding-inline: 14px 6px;
   background: linear-gradient(135deg, var(--ink), #7a2333);
   color: #fff;
 }
 
-.dream-title { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-head); font-size: 1.05rem; }
+.dream-title { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-size: 1rem; }
+
+.dream-head-actions { display: inline-flex; gap: 2px; }
 
 .dream-x {
   display: grid;
   place-items: center;
-  inline-size: 34px;
-  block-size: 34px;
+  inline-size: 32px;
+  block-size: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -110,7 +112,7 @@
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  padding: 12px 12px 6px;
+  padding: 12px;
   border-block-start: 1px solid var(--line);
 }
 
@@ -131,7 +133,6 @@
 }
 
 .dream-form textarea:focus { outline: none; border-color: var(--ink); }
-.dream-form textarea:disabled { opacity: 0.55; }
 
 .dream-send {
   flex: none;
@@ -150,12 +151,10 @@
 
 .dream-send:disabled { opacity: 0.35; cursor: default; }
 
-.dream-note { margin: 0; padding: 0 16px 12px; color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
-
 /* The invitation on phones (dream pages): a speech bubble above the button. */
 .dream-hint {
   position: fixed;
-  inset-block-end: 82px;
+  inset-block-end: 66px;
   inset-inline-end: 16px;
   z-index: 61;
   max-inline-size: min(260px, calc(100vw - 32px));
@@ -179,11 +178,11 @@
 .dream-hint.in { opacity: 1; transform: none; }
 .dream-hint[hidden] { display: none; }
 
-/* phones: the window fills the screen and the button steps aside while it is open; over the cart reminder the
+/* phones: the window fills the screen up to 10px under the site's header, and the button steps aside while it is open; over the cart reminder the
    button rises above it */
 @media (max-width: 640px) {
-  .dream-fab { inset-block-end: 16px; inset-inline-end: 16px; inline-size: 54px; block-size: 54px; }
-  .dream-panel { inset: 0; inline-size: auto; block-size: auto; border-radius: 0; z-index: 70; }
+  .dream-fab { inset-block-end: 16px; inset-inline-end: 16px; }
+  .dream-panel { inset: calc(var(--chrome, 7.5rem) + 10px) 0 0; inline-size: auto; block-size: auto; border-radius: 10px 10px 0 0; z-index: 70; }
   .dream-chat.open .dream-fab { display: none; }
   .dream-form textarea { font-size: 16px; } /* iPhone zooms into a smaller one */
   body:has(.cart-remind.is-in) .dream-fab { inset-block-end: 160px; }

@@ -44,7 +44,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
   <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
   <div class="screen">
     <section class="page-hero">
-      <Spot name="pendulum" side="start" at="12%" size={200} vw={14} tilt={-6} />
+      <Spot name="pendulum" side="start" at="45%" size={200} vw={14} tilt={-6} />
       <div class="container-wide crumbs-row">
         <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{g.ui.quizTitle}</span></nav>
       </div>
@@ -53,7 +53,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
         <p class="lead">{g.ui.quizLead}</p>
       </div>
     </section>
-    <section class="section" style="padding-block-start: 0.5rem">
+    <section class="section">
       <div class="container">
         <div class="quiz" data-quiz>
           {q.questions.map((x, i) => (

@@ -5,6 +5,7 @@
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Search from "@lucide/astro/icons/search";
 import Base from "../../../layouts/Base.astro";
+import Strip from "../../../components/Strip.astro";
 import Banner from "../../../components/Banner.astro";
 import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -56,16 +57,20 @@ const articleLd = {
       </div>
     </section>
 
-    <div class="container-wide">
-      <nav class="dream-letters" aria-label={u.lettersLabel}>
-        {book.letters.map((l) => <a href={`${base}${l.slug}/`}><span>{l.letter}</span><small>{l.dreams.length}</small></a>)}
-      </nav>
+    <div class="container guide-body">
+      <Strip>
+        <nav class="dream-letters" data-strip-row aria-label={u.lettersLabel}>
+          {book.letters.map((l) => <a href={`${base}${l.slug}/`}><span>{l.letter}</span><small>{l.dreams.length}</small></a>)}
+        </nav>
+      </Strip>
     </div>
 
     <div class="container guide-body">
       <section class="guide-part">
         <h2>{u.popularTitle}</h2>
-        <ul class="tags dream-popular" data-rows="4" data-more={u.more}>{book.featured.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+        <Strip>
+          <ul class="tags pill-row" data-strip-row>{book.featured.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+        </Strip>
       </section>
       <section class="guide-part">
         <h2>{u.introTitle}</h2>
@@ -86,5 +91,4 @@ const articleLd = {
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/dream-find.js";
-import "../../../scripts/more-pills.js";</script>
+<script>import "../../../scripts/dream-find.js";</script>

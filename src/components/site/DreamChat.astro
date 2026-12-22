@@ -1,12 +1,14 @@
 ---
-// The dream reader on every page (but bare ones, like checkout): a round WizyClub button at the bottom end corner
-// opens a small chat window. It asks what you saw in your dream; a member gets a short reading by AI (the members
-// API's POST /dream, once a day, no follow-up), with the way to Mien's dream reading; a guest is told it is for
-// members (free) and offered the account window. Nothing is kept: the talk lives only in the open page.
+// Wizy, the dream chat, on every page (but bare ones, like checkout): a round WizyClub button at the bottom end corner
+// opens a small chat window. Wizy (an AI, and says so) greets a member by name, asks a guest theirs, chats a little and
+// reads a member's dream once a day (the members API's POST /dream), with the way to Mien's dream reading; a guest who
+// tells a dream is offered the account window. Nothing is kept: the talk lives only in the open page.
+// The minus shrinks the window to its button and keeps the talk; the cross ends the talk. A click on the page does neither.
 // On the dream pages it comes to the visitor: on a wide screen the window opens by itself after a few seconds, on a
 // phone a small bubble beside the button says what it does (a window over the whole phone screen would hide the page).
 // Once per visit (sessionStorage), and never after the visitor closed it.
 // src/scripts/site/dream-chat.js, src/styles/dream-chat.css. Any [data-dream-chat-open] on a page opens it too.
+import Minus from "@lucide/astro/icons/minus";
 import X from "@lucide/astro/icons/x";
 import ArrowUp from "@lucide/astro/icons/arrow-up";
 import type { Locale } from "../../i18n/locales";
@@ -19,20 +21,24 @@ const { lang } = Astro.props;
 const u = dreamBook(lang).ui;
 ---
 
-<div class="dream-chat" data-dream-chat data-api={ACCOUNTS.api} data-lang={lang} data-hello={u.chatHello}
-  data-guest={u.askGuest} data-daily={u.askDaily} data-short={u.askShort} data-error={u.askError} data-done={u.chatDone}
+<div class="dream-chat" data-dream-chat data-api={ACCOUNTS.api} data-lang={lang}
+  data-hello={u.chatHello} data-hello-name={u.chatHelloName} data-note={u.chatNote} data-ask-dream={u.chatAskDream}
+  data-guest-hello={u.chatGuestHello} data-guest-note={u.chatGuestNote} data-ask-name={u.chatAskName}
+  data-limit={u.chatLimit} data-guest-limit={u.chatGuestLimit} data-error={u.askError} data-done={u.chatDone}
   data-join={u.askJoin} data-hint={u.askText} data-more={u.askMore} data-more-href={localeUrl(lang, "readings/dream")}>
   <section class="dream-panel" role="dialog" aria-label={u.chatTitle} hidden>
     <header class="dream-head">
       <span class="dream-title"><img src="/images/brand/swirl-white.svg" alt="" width="16" height="16" />{u.chatTitle}</span>
-      <button class="dream-x" type="button" aria-label={u.chatClose}><X size={20} stroke-width={1.75} aria-hidden="true" /></button>
+      <span class="dream-head-actions">
+        <button class="dream-x" type="button" data-min aria-label={u.chatMin}><Minus size={20} stroke-width={1.75} aria-hidden="true" /></button>
+        <button class="dream-x" type="button" data-close aria-label={u.chatClose}><X size={20} stroke-width={1.75} aria-hidden="true" /></button>
+      </span>
     </header>
     <div class="dream-list" aria-live="polite"></div>
     <form class="dream-form">
       <textarea rows="1" dir="auto" maxlength="2000" placeholder={u.chatPlaceholder} aria-label={u.chatPlaceholder}></textarea>
       <button class="dream-send" type="submit" aria-label={u.chatSend} disabled><ArrowUp size={18} stroke-width={2} aria-hidden="true" /></button>
     </form>
-    <p class="dream-note">{u.askNote}</p>
   </section>
   <button class="dream-hint" type="button" hidden></button>
   <button class="dream-fab" type="button" aria-label={u.chatOpen} aria-expanded="false">

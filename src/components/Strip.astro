@@ -1,0 +1,15 @@
+---
+// One row that scrolls sideways (the dictionaries' letters, the most searched dreams), as wide as the content it stands
+// in: where there is more on a side the row fades out there and a chevron moves it on; a finger scrolls it and a mouse
+// can pull it (src/scripts/strip.js). The row itself is the one element in the slot, with data-strip-row.
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+interface Props { class?: string }
+---
+
+<div class:list={["strip", Astro.props.class]} data-strip>
+  <slot />
+  <button class="strip-go left" type="button" tabindex="-1" aria-hidden="true" hidden><ChevronLeft size={22} stroke-width={1.75} /></button>
+  <button class="strip-go right" type="button" tabindex="-1" aria-hidden="true" hidden><ChevronRight size={22} stroke-width={1.75} /></button>
+</div>
+<script>import "../scripts/strip.js";</script>

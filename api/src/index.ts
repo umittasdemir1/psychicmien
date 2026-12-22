@@ -17,7 +17,7 @@ import { deleteFav, favPath, getStore, hideCoupon, mergeStore, putFav, setCart }
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
-import { readDream } from "./dream.ts";
+import { dreamChat } from "./dream.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
 const ROUTES: Record<string, Handler> = {
@@ -57,7 +57,7 @@ const ROUTES: Record<string, Handler> = {
   "POST /news/subscribe": subscribe,
   "GET /news/confirm": confirm,
   "GET /news/leave": leave,
-  "POST /dream": readDream,
+  "POST /dream": dreamChat,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];

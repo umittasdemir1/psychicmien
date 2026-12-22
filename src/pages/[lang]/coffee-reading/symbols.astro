@@ -1,8 +1,9 @@
 ---
-// The coffee cup symbol dictionary: every symbol with its traditional meaning, and a box that narrows the list as
-// you type (src/scripts/symbols.js).
+// The coffee cup symbol dictionary: every symbol with its traditional meaning, the letters (a tap shows only
+// that letter's symbols) and a box that narrows the list as you type (src/scripts/symbols.js).
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
+import Strip from "../../../components/Strip.astro";
 import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -51,13 +52,15 @@ const termsLd = {
     </section>
 
     <div class="container-wide symbols" data-symbols>
-      <!-- The letters at the page's start edge, kept in view while scrolling: a tap jumps to the letter, the letter of the
-           symbols on screen is shown large (src/scripts/symbols.js). -->
-      <nav class="az" aria-label={g.ui.symbolsTitle}>
-        {letters.map((l, i) => <a href={`#s-${i}`} data-letter={l}>{l}</a>)}
-      </nav>
+      <input class="symbol-find" type="search" placeholder={g.ui.symbolsFind} aria-label={g.ui.symbolsFind} autocomplete="off" />
+      <!-- The letters as on the dream dictionary, with how many symbols each holds. -->
+      <Strip>
+        <nav class="dream-letters" data-strip-row aria-label={g.ui.symbolsTitle}>
+          <a class="all on" href="#s-0" data-letter="" aria-current="true"><span>{t("filter.all")}</span><small>{symbols.length}</small></a>
+          {letters.map((l, i) => <a href={`#s-${i}`} data-letter={l}><span>{l}</span><small>{symbols.filter((s) => letterOf(s.name) === l).length}</small></a>)}
+        </nav>
+      </Strip>
       <div class="symbols-main">
-        <input class="symbol-find" type="search" placeholder={g.ui.symbolsFind} aria-label={g.ui.symbolsFind} autocomplete="off" />
         <ul class="symbol-list">
           {symbols.map((s, i) => {
             const l = letterOf(s.name);

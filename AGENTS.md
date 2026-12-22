@@ -98,12 +98,17 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   subjects only) and Google's search suggestions in the five languages; every text is our own, in
   `src/data/dreams/{lang}.json`, written by `npm run gen:dreams` and edited by hand since (page words in
   `src/lib/dreams-source.ts`). Letters and order: `src/lib/alpha.ts`, shared with the coffee symbols.
-  Members' free dream reading (2026-12-22): the dream reader, a round WizyClub button at the bottom end corner of every
-  page but bare ones, opening a chat window (`src/components/site/DreamChat.astro`, `src/scripts/site/dream-chat.js`,
-  `dream-chat.css`; `[data-dream-chat-open]` opens it; on the dream pages it opens by itself on wide screens, a bubble invites on phones, once per visit)
-  → `POST /dream` on the members API (`api/src/dream.ts`): once a day per member (KV marker, 2 days), 4-5 sentences by
-  OpenAI (`DREAM_MODEL` in `api/wrangler.jsonc`, secret `OPENAI_API_KEY`), no follow-up; the dream and the answer are
-  never stored or logged (privacy policy, "Free dream reading"). A guest is told it is for members (free).
+  **Wizy, the dream chat** (2026-12-22): a round WizyClub button at the bottom end corner of every page but bare ones,
+  opening a chat window (`src/components/site/DreamChat.astro`, `src/scripts/site/dream-chat.js`, `dream-chat.css`;
+  `[data-dream-chat-open]` opens it; on the dream pages it opens by itself on wide screens, a bubble invites on phones,
+  once per visit) → `POST /dream` on the members API (`api/src/dream.ts`, `DREAM_MODEL` in `api/wrangler.jsonc`, secret
+  `OPENAI_API_KEY`). The name is only "Wizy", nothing under it; that it is an AI, not Mien, it says itself in its second
+  message (user's choice). The minus shrinks the window and keeps the talk, the cross ends it, a click on the page does
+  neither. It answers small talk naturally, writes with "…" first and long answers in a few bubbles,
+  greets a member by first name and asks a guest theirs. One dream read a day per member (KV marker, 2 days; small talk
+  does not use it), no interpretation after it; 40 messages a day. A guest gets 10 messages a day (counted in the
+  browser; 100 per IP in the API) and is told readings are for members, free. The talk lives only in the open page, sent
+  along with each message (last 12), never stored or logged.
 - **Newsletter without an account** (2026-12-22): the footer form (hidden for members) → `POST /news/subscribe`
   (`api/src/news.ts`, D1 `subscribers`, migration 0017): a confirmation email, then `GET /news/confirm`; `/news/leave`
   (GET or one-click POST) deletes the address and keeps the choice in `consents`; unconfirmed addresses go after 30
@@ -142,6 +147,11 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   Exception (user's choice, 2026-12-19): the home page's free tarot and the popular readings under it are only as tall
   as their content, so no empty room stands between them.
   Exception (user's choice, 2026-12-20): the home page's reviews band (red) is only as tall as its content.
+- **One gap** (user's rule, 2026-12-22): on every inner page the parts that follow one another (breadcrumb, title, text,
+  search box, letters, lists, a guide's parts) stand the same distance apart: `--rhythm` in `src/styles/rhythm.css`
+  (loaded last). Never give a part its own gap; only a heading and its text stay closer. Cards of one list are all one
+  size on every screen, never cut and never one longer than the others. Letter indexes and the most searched dreams are one
+  row (`Strip.astro`), as wide as the content under it, fading out with a chevron on each side that has more.
 - **Never cut letters:** descenders (g, y, p, j) and accents must always show whole. A one-line text that ends in "…" uses
   `overflow-x: clip` (with `white-space: nowrap; text-overflow: ellipsis`), never `overflow: hidden`, which cuts below the
   line box; a multi-line clamp keeps a line height that leaves room for them.

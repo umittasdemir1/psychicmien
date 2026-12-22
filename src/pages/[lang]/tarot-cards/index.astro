@@ -26,7 +26,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
   <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
   <div class="screen">
     <section class="page-hero">
-      <Spot name="ink-stars" side="start" at="18%" size={240} vw={16} tilt={-4} />
+      <Spot name="ink-stars" side="start" at="45%" size={240} vw={16} tilt={-4} />
       <div class="container-wide crumbs-row">
         <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{g.ui.tarotTitle}</span></nav>
       </div>
@@ -35,7 +35,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
         <p class="lead">{g.ui.tarotLead}</p>
       </div>
     </section>
-    <section class="section" style="padding-block-start: 0.5rem">
+    <section class="section">
       <div class="container-wide">
         <ul class="card-grid">
           {MAJOR_ARCANA.map((c) => {
@@ -43,9 +43,8 @@ const crumbsLd = breadcrumbLd(Astro.site, [
             return (
               <li>
                 <a class="card-tile" href={localeUrl(lang, `tarot-cards/${cardSlug(c.n)}`)}>
-                  {picture && <Image class="card-tile-art" src={picture} alt="" widths={[220, 440]} sizes="(max-width: 640px) 42vw, 200px" loading="lazy" />}
+                  {picture && <Image class="card-tile-art" src={picture} alt="" widths={[200, 400, 600]} sizes="(max-width: 640px) 46vw, 192px" loading="lazy" />}
                   <strong>{c.name[lang]}</strong>
-                  <small>{c.keys[lang].join(" · ")}</small>
                 </a>
               </li>
             );

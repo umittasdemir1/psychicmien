@@ -1,0 +1,41 @@
+/* ---------- One gap ----------
+   On every inner page the parts that follow one another (breadcrumb, title, text, search box, letters, a list, each
+   part of a guide) stand the same distance apart, on every screen: --rhythm. A heading and its own text, and the
+   paragraphs of one text, stay closer, as they belong together. Loaded last, so a part's own file sets no other gap. */
+:root {
+  --rhythm: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+main > .screen,
+main > .guide-page { gap: var(--rhythm); }
+
+.screen > .page-hero,
+.screen > .type-hero { padding-block-end: 0; }
+.screen > .page-hero .container,
+.screen > .type-hero .container { gap: var(--rhythm); }
+.screen > .page-hero .crumbs-row { margin-block-end: var(--rhythm); }
+.screen > .type-hero .type-art,
+.screen .list-tools { margin-block: 0; }
+
+.screen > section:not(.page-hero, .type-hero) { padding-block-start: 0; }
+.guide-page > .section { padding-block-end: 0; }
+
+/* a guide's parts */
+.guide-part h2,
+.guide-note,
+.guide-body .trait-lists,
+.guide-more,
+.card-deck { margin-block-start: var(--rhythm); }
+.guide-body > :first-child,
+.guide-note h2 { margin-block-start: 0; }
+.guide-part > :last-child,
+.guide-note > :last-child { margin-block-end: 0; }
+
+/* search box, letters, lists */
+.dream-find,
+.dream-letters,
+.symbol-list { margin-block-start: 0; }
+.symbols > * + *,
+.symbols .symbol-find + .strip { margin-block-start: var(--rhythm); }
+.az-bar + .symbols-main { margin-block-start: 0; padding-block-start: var(--rhythm); }
+.type-picks { margin-block-end: var(--rhythm); }

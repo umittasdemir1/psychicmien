@@ -18,7 +18,7 @@
   "vars": {
     "SITE_ORIGIN": "https://wizyclub.com",
     "MAIL_FROM": "noreply@mail.wizyclub.com",
-    // the model of the members' free dream reading (src/dream.ts)
+    // the model of Wizy, the dream chat (src/dream.ts)
     "DREAM_MODEL": "gpt-6-luna",
     "MAIL_NAME": "WizyClub",
     // where a member's refund request is told (orders.ts)

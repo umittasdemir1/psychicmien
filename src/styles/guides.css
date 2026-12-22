@@ -1,31 +1,28 @@
 /* ---------- Guides: tarot card meanings, the zodiac profile, Turkish coffee reading, the quiz ---------- */
 
-/* The 22 cards: picture cards in a grid, name and keywords under them. */
+/* The 22 cards, all one size: only the picture, the name in the empty lower part the deck's pictures leave for it. */
 .card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 42vw), 1fr));
-  grid-auto-rows: 1fr; /* every card as tall as the tallest, on every screen */
-  gap: clamp(1rem, 2.4vw, 1.6rem);
+  --gap: clamp(0.8rem, 2vw, 1.4rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* the last row too, when it is not full */
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.card-grid > li {
-  display: grid;
-}
+.card-grid > li { inline-size: 12rem; }
 
 .card-tile {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-  align-content: start;
-  justify-items: center;
-  gap: 0.45rem;
-  padding: 0.7rem 0.7rem 1rem;
-  background: var(--surface);
-  border-radius: var(--radius);
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--radius-card);
+  background: #f6e3c8;
   box-shadow: var(--shadow-float);
-  text-align: center;
   text-decoration: none;
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -36,24 +33,29 @@
 }
 
 .card-tile-art {
+  display: block;
   inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 5 / 8;
+  block-size: 100%;
   object-fit: cover;
-  border-radius: calc(var(--radius) - 6px);
 }
 
+/* the card's own colours (a cream card in both themes), so the name always reads */
 .card-tile strong {
+  position: absolute;
+  inset-inline: 6%;
+  inset-block: 73% 3%;
+  display: grid;
+  place-items: center;
+  color: #3b1519;
   font-family: var(--font-head);
   font-weight: 400;
-  font-size: 1.05rem;
-  line-height: 1.25;
+  font-size: 10.5cqi;
+  line-height: 1.2;
+  text-align: center;
 }
 
-.card-tile small {
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.45;
+@media (max-width: 640px) {
+  .card-grid > li { inline-size: calc((100% - var(--gap)) / 2); }
 }
 
 /* A card's page: the picture beside its name and summary. */
@@ -310,31 +312,52 @@ main > .guide-page {
 .tags a { display: block; color: var(--text); transition: background 0.2s; }
 .tags a:hover { background: var(--line); }
 
-/* Long lists of pills (src/scripts/more-pills.js): four rows, then a "+" that opens four more each time. */
-.tags [hidden] { display: none; }
-.tags .pill-in { animation: pill-in 0.3s ease; }
-@keyframes pill-in { from { opacity: 0; transform: translateY(4px); } }
+/* One row that scrolls sideways (Strip.astro), as wide as its content's column: it fades out on a side that has more,
+   under a chevron that moves it on. Left and right here are the screen's own, in every language. */
+.strip { position: relative; }
 
-.pills-more {
+[data-strip-row] {
+  --fade-l: 0rem;
+  --fade-r: 0rem;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.more-left > [data-strip-row] { --fade-l: 1.5rem; }
+.more-right > [data-strip-row] { --fade-r: 1.5rem; }
+
+.more-left > [data-strip-row],
+.more-right > [data-strip-row] {
+  mask-image: linear-gradient(to right, transparent var(--fade-l), #000 calc(var(--fade-l) * 2.5), #000 calc(100% - var(--fade-r) * 2.5), transparent calc(100% - var(--fade-r)));
+}
+
+.strip-go {
+  position: absolute;
+  inset-block-start: 0;
   display: grid;
   place-items: center;
-  min-inline-size: 2.6rem;
-  block-size: 100%;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
+  inline-size: 2rem;
+  block-size: var(--row-h, 100%);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text);
-  font: inherit;
   cursor: pointer;
-  transition: background 0.2s;
 }
 
-.pills-more:hover { background: var(--bg-soft); }
+.strip-go[hidden] { display: none; }
+.strip-go.left { left: -0.4rem; }
+.strip-go.right { right: -0.4rem; }
+.strip-go:hover { color: var(--ink); }
 
-@media (prefers-reduced-motion: reduce) {
-  .tags .pill-in { animation: none; }
-}
+/* a mouse pulling the row (src/scripts/strip.js) */
+.pulling, .pulling a { cursor: grabbing; }
+
+/* a long list of pills in one row (the most searched dreams) */
+.guide-part ul.pill-row { flex-wrap: nowrap; }
+.pill-row li { flex: none; }
 
 @media (max-width: 520px) {
   .sign-facts, .trait-lists { grid-template-columns: 1fr; }
@@ -356,23 +379,22 @@ main > .guide-page {
 .symbol-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
+  grid-auto-rows: minmax(var(--card-h, 0px), 1fr);
   gap: 0.9rem;
   margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-/* Square cards (1:1), rounded, all one size; the text centred in them. */
+/* Cards of one size on every screen: every row is as tall as the tallest text of the whole list (--card-h, measured by
+   src/scripts/even-cards.js, keeps it so while only some are shown); nothing is cut, the text starts at the top. */
 .symbol-list li {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  aspect-ratio: 1;
   padding: clamp(1rem, 2.4vw, 1.4rem);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-float);
-  scroll-margin-block-start: calc(var(--bar, 2rem) + 1rem);
 }
 
 .symbol-list li[hidden] { display: none; }
@@ -390,72 +412,59 @@ main > .guide-page {
   font-weight: inherit;
 }
 
-/* The dictionary: the letters in a narrow column at the start edge, the cards beside them. */
-.symbols {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  gap: clamp(0.5rem, 2vw, 1.5rem);
-  align-items: start;
-}
-
-/* Fixed at the middle of the screen's start edge (it does not move with the page or the header), shown while the
-   dictionary is on screen (src/scripts/symbols.js adds .shown); the grid's first column keeps its room. */
-.az {
-  position: fixed;
-  inset-block-start: 50%;
-  inset-inline-start: var(--gutter-wide);
+/* A letter's page in the dream dictionary: every letter in one row over the list, on every screen, held under the top
+   bar while the list scrolls (sticky inside the dictionary, so it leaves with it); where the letters do not all fit the
+   row scrolls sideways (src/scripts/az-rail.js). */
+.az-bar {
+  position: sticky;
+  inset-block-start: var(--bar, 0px);
   z-index: 5;
-  inline-size: 2.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-block-size: calc(100svh - 2rem);
-  overflow-y: auto;
-  scrollbar-width: none;
-  transform: translateY(-50%);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s, visibility 0.3s;
+  padding-block: 0.35rem;
+  background: var(--bg);
+  transition: box-shadow 0.25s;
 }
 
-.az.shown {
-  opacity: 1;
-  visibility: visible;
+/* a shadow only while the row is held at the top over the cards */
+.az-bar.stuck { box-shadow: 0 6px 12px -10px rgb(0 0 0 / 0.25); }
+.az-bar .strip-go { inset-block: 0; block-size: auto; }
+
+.az {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 0.1rem;
+  min-block-size: 2.4rem;
 }
 
 .az a {
+  flex: none;
   display: grid;
   place-items: center;
-  min-block-size: 1.55rem;
-  inline-size: 100%;
+  min-inline-size: 1.75rem;
+  min-block-size: 2.2rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   line-height: 1.3;
   text-decoration: none;
-  transition: font-size 0.25s, color 0.25s, opacity 0.25s;
+  transition: color 0.25s;
 }
 
 .az a:hover { color: var(--text); }
 
-/* the letter on screen: large */
+/* the page's own letter: large */
 .az a.on {
-  min-block-size: 2.6rem;
+  min-inline-size: 2.4rem;
   color: var(--ink);
   font-family: var(--font-head);
-  font-size: 1.9rem;
+  font-size: 1.6rem;
   font-weight: 600;
+  line-height: 1.35;
 }
 
-.az a.off { opacity: 0.3; }
-
-@media (prefers-reduced-motion: reduce) {
-  .az a { transition: none; }
-}
 
 .symbol-none {
   text-align: center;
   color: var(--muted);
-  transition: opacity 0.25s;
 }
 
 /* ---------- The quiz ---------- */
@@ -568,9 +577,6 @@ main > .guide-page {
 .trait-lists { margin-block-start: 2rem; }
 .sign-facts { margin-block-start: 0.4rem; }
 
-/* the letters are fixed (out of the grid): the cards keep the second column, beside the letters' room */
-.symbols-main { grid-column: 2; }
-
 /* ---------- Dream dictionary ---------- */
 /* The search box under the front page's heading, and the dreams it finds under it. */
 .dream-find {
@@ -635,40 +641,56 @@ main > .guide-page {
 .dream-find-list a:focus-visible { background: var(--bg-soft); }
 .dream-find-none { color: var(--muted); }
 
-/* The letters, each opening its page, with how many dreams it holds. */
+/* The letters, with how many each holds: on the dream dictionary each opens its page, on the coffee cup symbols' page
+   each shows its own symbols (.on: the one shown). Always one row: the letters share its width, and where they would get
+   too narrow to tap (phones) the row scrolls sideways (Strip.astro). The room at the sides and below is for the shadows,
+   which the scrolling row would cut. */
 .dream-letters {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
-  gap: 0.5rem;
-  max-inline-size: 52rem;
-  margin: 2rem auto 0;
+  display: flex;
+  justify-content: safe center;
+  gap: 0.35rem;
+  margin: 0 -0.4rem -1.5rem;
+  padding: 0 0.4rem 1.5rem;
 }
 
 .dream-letters a {
+  flex: 1 1 0;
+  min-inline-size: 2.1rem;
+  max-inline-size: 3.6rem;
   display: grid;
   place-items: center;
+  align-content: center;
   gap: 0.1rem;
-  padding-block: 0.6rem;
-  border-radius: calc(var(--radius) - 4px);
+  padding-block: 0.5rem;
+  border-radius: var(--radius-s);
   background: var(--surface);
   box-shadow: var(--shadow-float);
   color: var(--text);
   text-decoration: none;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: box-shadow 0.2s;
 }
 
-.dream-letters a:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.dream-letters a.all { flex: none; padding-inline: 0.7rem; max-inline-size: none; }
+
+/* over a guide's text the row is as wide as the text and scrolls */
+.guide-body .dream-letters a { flex: none; inline-size: 2.6rem; }
+
+@media (max-width: 640px) {
+  .dream-letters a { flex: none; inline-size: 2.6rem; }
+  .dream-letters a.all { inline-size: auto; }
+}
+
+.dream-letters a:hover { box-shadow: var(--shadow-lift); }
 .dream-letters span { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.25; }
+.dream-letters .all span { font-size: 1.05rem; line-height: 1.875rem; }
+.dream-letters a.on { background: var(--ink); color: #fff; }
+.dream-letters a.on small { color: inherit; }
+.symbols .symbol-find { margin-inline: auto; }
 .dream-letters small { color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
 
-/* A letter's dreams: cards of one size (every row as tall as the tallest), text from the top. */
-.symbol-list.dream-cards { grid-auto-rows: 1fr; }
-
-.dream-cards li {
-  aspect-ratio: auto;
-  justify-content: flex-start;
-}
-
+/* a dream reached by its address (#id) stands clear of the row of letters */
+.dream-cards li { scroll-margin-block-start: calc(var(--bar, 2rem) + 4rem); }
+.dream-cards li:focus { outline: none; }
 .dream-cards strong a { color: inherit; text-decoration: none; }
 .dream-cards strong a:hover { color: var(--ink); }
 
@@ -698,65 +720,3 @@ main > .guide-page {
   .dream-find-list { animation: none; }
   .dream-letters a { transition: none; }
 }
-
-/* Phones: the letters as one row over the list, kept under the top bar while the list scrolls (sticky inside the
-   dictionary, so they leave with it); the row scrolls sideways and keeps the letter on screen in view. */
-@media (max-width: 640px) {
-  .symbols { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .symbols-main { grid-column: 1; }
-
-  .az {
-    position: sticky;
-    inset-block-start: var(--bar, 0px);
-    inset-inline-start: auto;
-    inline-size: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.1rem;
-    margin-inline: calc(-1 * var(--gutter-wide));
-    padding: 0.35rem var(--gutter-wide);
-    min-block-size: 3.1rem;
-    max-block-size: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    background: var(--bg);
-    transform: none;
-    transition: box-shadow 0.25s;
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .az a {
-    flex: none;
-    inline-size: auto;
-    min-inline-size: 1.75rem;
-    min-block-size: 2.2rem;
-    font-size: 0.95rem;
-  }
-
-  .az a.on {
-    min-inline-size: 2.4rem;
-    min-block-size: 2.2rem;
-    font-size: 1.6rem;
-    line-height: 1.35;
-  }
-
-  .symbol-list li { scroll-margin-block-start: calc(var(--bar, 2rem) + 4rem); }
-
-  /* a shadow only while the row is held at the top over the cards (src/scripts/az-rail.js) */
-  .az.stuck { box-shadow: 0 6px 12px -10px rgb(0 0 0 / 0.25); }
-
-  /* the row stands halfway between the heading's text and the list: the same room above and below it */
-  .guide-page:has(> .symbols) > .page-hero { padding-block-end: 0; }
-  .symbols-main { padding-block-start: clamp(1.5rem, 4vw, 2.5rem); }
-  .symbols-main > :first-child { margin-block-start: 0; }
-}
-
-/* Phones: a full-width square would be mostly empty, so there the cards are as tall as the tallest text (all one
-   size still), not square. */
-@media (max-width: 640px) {
-  .symbol-list { grid-auto-rows: 1fr; }
-  .symbol-list li { aspect-ratio: auto; }
-}
-

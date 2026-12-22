@@ -1,6 +1,8 @@
-// The dream reader (src/components/site/DreamChat.astro): open and close, the greeting, one dream sent and its reading.
-// A member gets one reading a day (the API says when it is used); after it the box closes for the day in this page.
-// A guest's dream is not sent: the window says the readings are for members and offers the account window.
+// Wizy, the dream chat (src/components/site/DreamChat.astro): open and close, the greeting, the talk with the members
+// API (POST /dream). Every line of Wizy's comes as in a messenger: three dots first, for as long as its length would
+// take to write, and a long answer in a few bubbles. A member is greeted by name; a guest is asked theirs. The talk is
+// kept only in this page and sent along with each message, so Wizy remembers it.
+import { keptCard } from "./account-card.js";
 import { member } from "./member.js";
 
 const root = document.querySelector("[data-dream-chat]");
@@ -12,9 +14,12 @@ if (root) {
   const form = root.querySelector(".dream-form");
   const area = form.querySelector("textarea");
   const send = form.querySelector(".dream-send");
+  const GUEST_MESSAGES = 10; // a day, in this browser
+  const talk = []; // { role, text }
   let busy = false;
-  let done = false;
+  let round = 0; // one talk; the cross starts another
 
+  const toEnd = () => { list.scrollTop = list.scrollHeight; };
   const bubble = (who, text, extra) => {
     const m = document.createElement("div");
     m.className = `dream-msg ${who}`;
@@ -24,52 +29,107 @@ if (root) {
     m.append(b);
     if (extra) m.append(extra);
     list.append(m);
-    list.scrollTop = list.scrollHeight;
+    toEnd();
     return m;
   };
-  const link = (text, href) => { const a = document.createElement("a"); a.className = "dream-link"; a.href = href; a.textContent = text; return a; };
+  const dots = () => {
+    const m = bubble("bot", "");
+    m.setAttribute("aria-hidden", "true");
+    m.firstChild.classList.add("typing");
+    m.firstChild.innerHTML = "<i></i><i></i><i></i>";
+    return m;
+  };
+
+  // What Wizy says goes through one line, so bubbles never overtake each other. `hurry` ends the waits (the visitor
+  // wrote before the greeting was over).
+  let line = Promise.resolve();
+  let hurry = null;
+  let hurried = false;
+  const wait = (ms) => (hurried || ms <= 0 ? Promise.resolve() : new Promise((r) => {
+    const t = setTimeout(r, ms);
+    hurry = () => { clearTimeout(t); r(); };
+  }));
+  const writing = (text) => Math.min(3000, 900 + text.length * 16);
+  /** Wizy's lines, one bubble each; `extra` stands under the last. `since`: when the dots (`shown`) already began. */
+  const say = (lines, { extra, shown, since } = {}, mine = round) => (line = line.then(async () => {
+    for (const [i, text] of lines.entries()) {
+      if (i) await wait(450);
+      if (mine !== round) return;
+      const typing = (i === 0 && shown) || dots();
+      await wait(writing(text) - (i === 0 && since ? Date.now() - since : 0));
+      typing.remove();
+      if (mine !== round) return;
+      bubble("bot", text, i === lines.length - 1 ? extra : undefined);
+      talk.push({ role: "assistant", text });
+    }
+  }));
+
+  const moreLink = () => { const a = document.createElement("a"); a.className = "dream-link"; a.href = d.moreHref; a.textContent = d.more; return a; };
   const joinBtn = () => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "btn btn-primary dream-join";
     b.textContent = d.join;
-    b.addEventListener("click", () => { close(); document.querySelector(".menu-profile")?.click(); });
+    b.addEventListener("click", () => { shrink(); document.querySelector(".menu-profile")?.click(); });
     return b;
   };
-  const finish = (text) => {
-    done = true;
-    bubble("bot", text, link(d.more, d.moreHref));
-    area.value = "";
-    area.disabled = true;
-    send.disabled = true;
+
+  const greet = () => {
+    if (!member.on) return say([d.guestHello, d.guestNote, d.askName]);
+    const name = keptCard()?.firstName;
+    return say([name ? d.helloName.replace("{name}", () => name) : d.hello, d.note, d.askDream]);
   };
+
+  // A guest's messages of the day, counted in this browser.
+  const today = () => new Date().toLocaleDateString("en-CA");
+  const guestCount = () => {
+    try { const k = JSON.parse(localStorage.getItem("wz-wizy")); return k?.day === today() ? k.n : 0; } catch { return 0; }
+  };
+  const countGuest = () => { try { localStorage.setItem("wz-wizy", JSON.stringify({ day: today(), n: guestCount() + 1 })); } catch {} };
 
   const hint = root.querySelector(".dream-hint");
   const hideHint = () => { hint.classList.remove("in"); setTimeout(() => { hint.hidden = true; }, 300); };
   hint.addEventListener("click", () => open());
 
+  let greeted = false;
   const open = () => {
     hideHint();
     panel.hidden = false;
     fab.setAttribute("aria-expanded", "true");
     root.classList.add("open");
-    if (!list.children.length) bubble("bot", d.hello);
-    if (!done) area.focus();
+    if (!greeted) { greeted = true; greet(); }
+    toEnd();
+    area.focus();
   };
-  const close = () => {
+  /** The window shrinks to its button; the talk stays and goes on. */
+  const shrink = () => {
     hideHint();
     try { sessionStorage.setItem("wz-dream-invite", "1"); } catch {}
     panel.hidden = true;
     fab.setAttribute("aria-expanded", "false");
     root.classList.remove("open");
   };
-  fab.addEventListener("click", () => (panel.hidden ? open() : close()));
-  root.querySelector(".dream-x").addEventListener("click", close);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+  /** The talk ends: the next time Wizy greets anew. What is still on its way is dropped (`round`). */
+  const end = () => {
+    shrink();
+    round++;
+    hurry?.();
+    line = Promise.resolve();
+    hurried = busy = greeted = false;
+    talk.length = 0;
+    list.replaceChildren();
+    area.value = "";
+    ready();
+  };
+  fab.addEventListener("click", () => (panel.hidden ? open() : shrink()));
+  root.querySelector("[data-min]").addEventListener("click", shrink);
+  root.querySelector("[data-close]").addEventListener("click", end);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) shrink(); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-dream-chat-open]")) { e.preventDefault(); open(); } });
 
-  area.addEventListener("input", () => { send.disabled = busy || done || !area.value.trim(); });
-  area.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  const ready = () => { send.disabled = busy || !area.value.trim(); };
+  area.addEventListener("input", ready);
+  area.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 
   // the dream pages invite the visitor once per visit
   let invited = false;
@@ -88,32 +148,45 @@ if (root) {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const dream = area.value.trim();
-    if (!dream || busy || done) return;
-    bubble("me", dream);
-    area.value = "";
-    send.disabled = true;
-    if (!member.on) { bubble("bot", d.guest, joinBtn()); return; }
-    if (dream.length < 20) { bubble("bot", d.short); return; }
+    const text = area.value.trim();
+    if (!text || busy) return;
     busy = true;
-    const typing = bubble("bot", "");
-    typing.querySelector(".dream-bubble").classList.add("typing");
-    typing.querySelector(".dream-bubble").innerHTML = "<i></i><i></i><i></i>";
+    const mine = round;
+    area.value = "";
+    ready();
     try {
-      const r = await fetch(`${d.api}/dream`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: dream, lang: d.lang }) });
-      const a = await r.json().catch(() => ({}));
-      typing.remove();
-      const code = a.error?.code;
-      if (r.ok && a.text) { bubble("bot", a.text); finish(d.done); }
-      else if (code === "DAILY_LIMIT") finish(d.daily);
-      else if (code === "SIGNED_OUT") bubble("bot", d.guest, joinBtn());
-      else if (code === "TOO_SHORT") bubble("bot", d.short);
-      else bubble("bot", d.error);
-    } catch {
-      typing.remove();
-      bubble("bot", d.error);
+      // a greeting still being written is finished at once, then the visitor's message follows it
+      hurried = true;
+      hurry?.();
+      await line;
+      if (mine !== round) return;
+      hurried = false;
+      bubble("me", text);
+      talk.push({ role: "user", text });
+
+      if (!member.on && guestCount() >= GUEST_MESSAGES) { await say([d.guestLimit], { extra: joinBtn() }); return; }
+      await wait(500);
+      if (mine !== round) return;
+      const shown = dots();
+      const since = Date.now();
+      let r = null, a = {};
+      try {
+        r = await fetch(`${d.api}/dream`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: talk.slice(-12), lang: d.lang }) });
+        a = await r.json().catch(() => ({}));
+      } catch { /* offline: told below */ }
+      if (r?.ok && a.text && !member.on) countGuest();
+      if (mine !== round) return;
+      if (r?.ok && a.text) {
+        const extra = a.kind === "join" ? joinBtn() : a.kind === "used" ? moreLink() : undefined;
+        await say(a.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), { shown, since, extra });
+        if (a.kind === "reading" && mine === round) await say([d.done], { extra: moreLink() });
+      } else if (a.error?.code === "DAILY_LIMIT") {
+        await say([member.on ? d.limit : d.guestLimit], { shown, since, extra: member.on ? undefined : joinBtn() });
+      } else {
+        await say([d.error], { shown, since });
+      }
     } finally {
-      busy = false;
+      if (mine === round) { busy = false; ready(); }
     }
   });
 }
