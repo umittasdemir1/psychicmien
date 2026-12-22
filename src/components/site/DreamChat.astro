@@ -3,6 +3,9 @@
 // opens a small chat window. It asks what you saw in your dream; a member gets a short reading by AI (the members
 // API's POST /dream, once a day, no follow-up), with the way to Mien's dream reading; a guest is told it is for
 // members (free) and offered the account window. Nothing is kept: the talk lives only in the open page.
+// On the dream pages it comes to the visitor: on a wide screen the window opens by itself after a few seconds, on a
+// phone a small bubble beside the button says what it does (a window over the whole phone screen would hide the page).
+// Once per visit (sessionStorage), and never after the visitor closed it.
 // src/scripts/site/dream-chat.js, src/styles/dream-chat.css. Any [data-dream-chat-open] on a page opens it too.
 import X from "@lucide/astro/icons/x";
 import ArrowUp from "@lucide/astro/icons/arrow-up";
@@ -18,7 +21,7 @@ const u = dreamBook(lang).ui;
 
 <div class="dream-chat" data-dream-chat data-api={ACCOUNTS.api} data-lang={lang} data-hello={u.chatHello}
   data-guest={u.askGuest} data-daily={u.askDaily} data-short={u.askShort} data-error={u.askError} data-done={u.chatDone}
-  data-join={u.askJoin} data-more={u.askMore} data-more-href={localeUrl(lang, "readings/dream")}>
+  data-join={u.askJoin} data-hint={u.askText} data-more={u.askMore} data-more-href={localeUrl(lang, "readings/dream")}>
   <section class="dream-panel" role="dialog" aria-label={u.chatTitle} hidden>
     <header class="dream-head">
       <span class="dream-title"><img src="/images/brand/swirl-white.svg" alt="" width="16" height="16" />{u.chatTitle}</span>
@@ -31,6 +34,7 @@ const u = dreamBook(lang).ui;
     </form>
     <p class="dream-note">{u.askNote}</p>
   </section>
+  <button class="dream-hint" type="button" hidden></button>
   <button class="dream-fab" type="button" aria-label={u.chatOpen} aria-expanded="false">
     <img src="/images/brand/swirl-white.svg" alt="" width="28" height="28" />
   </button>

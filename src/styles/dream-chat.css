@@ -152,6 +152,33 @@
 
 .dream-note { margin: 0; padding: 0 16px 12px; color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
 
+/* The invitation on phones (dream pages): a speech bubble above the button. */
+.dream-hint {
+  position: fixed;
+  inset-block-end: 82px;
+  inset-inline-end: 16px;
+  z-index: 61;
+  max-inline-size: min(260px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  border-end-end-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -4px rgb(var(--shadow-rgb) / 12%), 0 18px 40px -12px rgb(var(--shadow-rgb) / 24%);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dream-hint.in { opacity: 1; transform: none; }
+.dream-hint[hidden] { display: none; }
+
 /* phones: the window fills the screen and the button steps aside while it is open; over the cart reminder the
    button rises above it */
 @media (max-width: 640px) {

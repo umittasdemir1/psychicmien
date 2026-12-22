@@ -44,7 +44,12 @@ if (root) {
     send.disabled = true;
   };
 
+  const hint = root.querySelector(".dream-hint");
+  const hideHint = () => { hint.classList.remove("in"); setTimeout(() => { hint.hidden = true; }, 300); };
+  hint.addEventListener("click", () => open());
+
   const open = () => {
+    hideHint();
     panel.hidden = false;
     fab.setAttribute("aria-expanded", "true");
     root.classList.add("open");
@@ -52,6 +57,8 @@ if (root) {
     if (!done) area.focus();
   };
   const close = () => {
+    hideHint();
+    try { sessionStorage.setItem("wz-dream-invite", "1"); } catch {}
     panel.hidden = true;
     fab.setAttribute("aria-expanded", "false");
     root.classList.remove("open");
@@ -63,6 +70,21 @@ if (root) {
 
   area.addEventListener("input", () => { send.disabled = busy || done || !area.value.trim(); });
   area.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+
+  // the dream pages invite the visitor once per visit
+  let invited = false;
+  try { invited = sessionStorage.getItem("wz-dream-invite") === "1"; } catch {}
+  if (!invited && /\/dream-meanings(\/|$)/.test(location.pathname)) {
+    setTimeout(() => {
+      if (!panel.hidden) return;
+      try { sessionStorage.setItem("wz-dream-invite", "1"); } catch {}
+      if (matchMedia("(min-width: 641px)").matches) { open(); area.blur(); return; }
+      hint.textContent = d.hint;
+      hint.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add("in")));
+      setTimeout(hideHint, 9000);
+    }, 3500);
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

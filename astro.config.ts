@@ -38,6 +38,12 @@ const horoscopeDay = (() => {
   catch { return undefined; }
 })();
 
+// The day the dream pages were last rewritten (src/data/dreams/list.json "updated", also shown on each page).
+const dreamsDay = (() => {
+  try { return JSON.parse(readFileSync(new URL("./src/data/dreams/list.json", import.meta.url), "utf8")).updated ?? undefined; }
+  catch { return undefined; }
+})();
+
 // The dev server is slow to serve fonts (many unbundled files, often through a tunnel), so "optional" would leave it
 // on the fallback font; use "swap" there so what you see locally matches the live site.
 const fontDisplay = process.argv.includes("dev") ? "swap" : "optional";
@@ -140,9 +146,10 @@ export default defineConfig({
         if (/^\/([a-z]{2}\/)?checkout\//.test(path)) return false; // checkout and thank-you pages: noindex
         return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`)) && !(legal && !legalTexts.has(`${legal[1]}:${legal[2]}`));
       },
-      // The horoscope pages change every day: tell crawlers when. Other pages get no lastmod rather than a made-up one.
+      // The horoscope pages change every day: tell crawlers when. So do the dream pages, rewritten on a known day. Other pages get no lastmod rather than a made-up one.
       serialize(item) {
         if (/\/horoscope\/[a-z]+\/?$/.test(new URL(item.url).pathname) && horoscopeDay) item.lastmod = horoscopeDay;
+        if (/\/dream-meanings\//.test(new URL(item.url).pathname) && dreamsDay) item.lastmod = dreamsDay;
         return item;
       },
       i18n: {

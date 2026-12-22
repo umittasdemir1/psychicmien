@@ -760,19 +760,3 @@ main > .guide-page {
   .symbol-list li { aspect-ratio: auto; }
 }
 
-/* The way to the dream reader on the dream pages: a card with a button that opens its chat window. */
-.dream-ask {
-  display: grid;
-  justify-items: start;
-  gap: 0.6rem;
-  margin-block-start: 2.5rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-float);
-}
-
-.dream-ask h2 { margin: 0; font-size: 1.35rem; }
-.dream-ask p { margin: 0 0 0.3rem; color: var(--muted); }
-.dream-ask .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
-.dream-ask small { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
