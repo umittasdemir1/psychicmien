@@ -125,8 +125,7 @@ notu: kullanıcı kaldırana kadar kalır.
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
 - [ ] Abonelik (haftalık okuma): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
-- [ ] Sonra: makbuz tamamen WizyClub'ın, kartlardaki Etsy bağlantısını kaldırmak (satışlar oturunca),
-      Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
+- [ ] Sonra: makbuz tamamen WizyClub'ın, Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
 
 ## 5. İçerik (arama trafiği)
 
@@ -151,7 +150,6 @@ notu: kullanıcı kaldırana kadar kalır.
 
 - [ ] "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar).
 - [ ] Burca göre günlük/haftalık burç e-postası (sadece izin verenlere).
-- [ ] Etsy ile giriş (Etsy'nin ticari erişim onayı gerekir).
 
 ---
 
