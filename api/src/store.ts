@@ -97,15 +97,15 @@ const sameAnswers = (a: Line["a"], b: Line["a"]) => JSON.stringify(Object.entrie
 
 // ---------- orders ----------
 // `asked`: when the member asked for a refund that is still open (the order shows "Refund requested")
-type Order = { id: string; status: string; currency: string; total: number; refunded: number; refundedCharged: number; lines: { id: number; qty: number }[]; at: number; asked: number | null };
-type OrderRow = { id: string; status: string; currency: string; total: number; refunded: number; refunded_charged: number; lines: string; paid_at: number; asked: number | null };
+type Order = { id: string; status: string; currency: string; total: number; refunded: number; refundedCharged: number; lines: { id: number; qty: number }[]; at: number; asked: number | null; delivered: number | null };
+type OrderRow = { id: string; status: string; currency: string; total: number; refunded: number; refunded_charged: number; lines: string; paid_at: number; asked: number | null; delivered_at: number | null };
 const ordersQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare(`SELECT o.id, o.status, o.currency, o.total, o.refunded, o.refunded_charged, o.lines, o.paid_at, r.created_at AS asked
+  c.env.DB.prepare(`SELECT o.id, o.status, o.currency, o.total, o.refunded, o.refunded_charged, o.lines, o.paid_at, o.delivered_at, r.created_at AS asked
     FROM orders o LEFT JOIN refund_requests r ON r.order_id = o.id AND r.status = 'open' WHERE o.user_id = ? ORDER BY o.paid_at DESC LIMIT 100`).bind(userId);
 /** The member's orders, as the menu and the orders page show them. */
 export const ordersOf = async (c: Ctx, userId: string) => ordersFrom((await ordersQuery(c, userId).all<OrderRow>()).results);
 const ordersFrom = (rows: OrderRow[]): Order[] =>
-  rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, refundedCharged: r.refunded_charged, lines: JSON.parse(r.lines), at: r.paid_at, asked: r.asked }));
+  rows.map((r) => ({ id: r.id, status: r.status, currency: r.currency, total: r.total, refunded: r.refunded, refundedCharged: r.refunded_charged, lines: JSON.parse(r.lines), at: r.paid_at, asked: r.asked, delivered: r.delivered_at }));
 
 // ---------- coupons ----------
 /** `stack` false: taken off the full price instead of the shop-wide sale (migration 0009). */

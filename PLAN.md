@@ -135,7 +135,10 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       sayfasında okuma bölümü. Okuma müşterinin sitedeki dilinde gider (PDF yalnız İngilizce ve İspanyolcada).
       22 Aralık'tan önceki siparişler kendiliğinden yazılmaz, sipariş sayfasında "Okuma yaz" ile yazılır.
 - [ ] **[Sen]** Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
-- [ ] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (kullanıcı sona bıraktı).
+- [x] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (panelde D72): Telegram'da "📧 Müşteriye gönder" (ikinci
+      dokunuşla), panelde "E-postayla gönder"; okuma müşterinin dilinde e-postanın içinde, İngilizce ve İspanyolcada PDF ekli.
+      Hepsi gidince sipariş sitede "Teslim edildi".
+- [ ] **[Sen]** Gerçek ödeme denemesinde okumayı Telegram'dan "Müşteriye gönder" ile kendine gönder; e-postaya bak.
 - [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi; yayınlanınca asistan kişisel
       verileri de görür (panelde `WIZY_PERSONAL`).
 

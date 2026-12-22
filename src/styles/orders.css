@@ -158,11 +158,13 @@ main > section.orders {
 
 .order-status.s-paid { background: #e3f4e8; color: #1e6b37; }
 .order-status.s-asked { background: #fdf0d8; color: #8a5a00; }
+.order-status.s-delivered { background: #dff1ef; color: #17625a; }
 .order-status.s-partly { background: #e8eef8; color: #2f4f7f; }
 .order-status.s-refunded { background: var(--bg-soft); color: var(--text-soft); }
 
 [data-theme="dark"] .order-status.s-paid { background: #17331f; color: #8fd6a5; }
 [data-theme="dark"] .order-status.s-asked { background: #3a2a0c; color: #f1c46b; }
+[data-theme="dark"] .order-status.s-delivered { background: #12332f; color: #8fd8cf; }
 [data-theme="dark"] .order-status.s-partly { background: #1c2740; color: #a9c1ec; }
 
 /* ---------- signed out, none yet, a problem ---------- */

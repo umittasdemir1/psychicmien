@@ -37,8 +37,8 @@ const shortNo = (id) => id.replace(/^pay_/, "").slice(0, 8).toUpperCase();
 const METHODS = { apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link", klarna: "Klarna", cashapp: "Cash App" };
 const methodName = (m) => (!m ? null : m === "card" ? W.card : METHODS[m] ?? m.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()));
 
-/** Where an order stands, in one word: refunded, partly refunded, a refund asked for, or paid. */
-const stateOf = (o) => (o.status === "refunded" ? "refunded" : o.status === "partly_refunded" ? "partly" : o.asked ? "asked" : "paid");
+/** Where an order stands, in one word: refunded, partly refunded, a refund asked for, delivered (emailed), or paid. */
+const stateOf = (o) => (o.status === "refunded" ? "refunded" : o.status === "partly_refunded" ? "partly" : o.asked ? "asked" : o.delivered ? "delivered" : "paid");
 const statusPill = (o) => h("span", { class: `order-status s-${stateOf(o)}` }, W[stateOf(o)]);
 
 // the local preview (orders-demo.js): /{lang}/orders/?demo=1 in `npm run dev`; left out of the built site
@@ -105,6 +105,7 @@ function stateNote(o) {
   if (s === "partly") return fmt(W.partlyNote, { amount: money(o.refundedCharged, o.currency) });
   if (s === "asked") return fmt(W.askedNote, { date: day.format(new Date((req?.at ?? o.asked) * 1000)) });
   if (req && req.status === "declined") return fmt(W.answeredNote, { date: day.format(new Date(req.at * 1000)) });
+  if (s === "delivered") return fmt(W.deliveredNote, { date: day.format(new Date(o.delivered * 1000)) });
   return W.paidNote;
 }
 

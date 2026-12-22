@@ -17,11 +17,11 @@ import { recordPayment } from "./webhook.ts";
 const KEEP = 30 * 86400;
 export const REASONS = ["not_received", "wrong_order", "not_happy", "other"] as const;
 
-type Row = { id: string; status: string; currency: string; total: number; refunded: number; refunded_charged: number; lines: string; paid_at: number; details: string | null; method: string | null };
+type Row = { id: string; status: string; currency: string; total: number; refunded: number; refunded_charged: number; lines: string; paid_at: number; details: string | null; method: string | null; delivered_at: number | null };
 type Request = { reason: string; note: string | null; status: string; created_at: number; closed_at: number | null };
 
 const orderRow = (c: Ctx, id: string, userId: string) =>
-  c.env.DB.prepare("SELECT id, status, currency, total, refunded, refunded_charged, lines, paid_at, details, method FROM orders WHERE id = ? AND user_id = ?").bind(id, userId).first<Row>();
+  c.env.DB.prepare("SELECT id, status, currency, total, refunded, refunded_charged, lines, paid_at, details, method, delivered_at FROM orders WHERE id = ? AND user_id = ?").bind(id, userId).first<Row>();
 
 const PAYMENT = /^pay_[A-Za-z0-9]{6,40}$/;
 
@@ -49,6 +49,7 @@ export const getOrder = signedIn(async (c, u) => {
       refundedCharged: o.refunded_charged,
       lines: JSON.parse(o.lines),
       at: o.paid_at,
+      delivered: o.delivered_at,
       method: o.method,
       details: o.details ? JSON.parse(o.details) : null,
       forgotten: o.paid_at <= now - KEEP, // the answers were emptied after 30 days
