@@ -113,7 +113,7 @@ const srcsetOf = (full: string) => (["570xN", "794xN", "1140xN"] as const).map((
 const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 ---
 
-<Base lang={lang} title={name} description={description} path={`readings/${listing.id}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? etsySized(mainImg.full, "1140xN") : null}>
+<Base lang={lang} title={name} description={description} path={`readings/${readingPath(listing)}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? etsySized(mainImg.full, "1140xN") : null}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(productLd, crumbsLd)} />
   {mainImg && <link slot="head" rel="preconnect" href={new URL(mainImg.full).origin} />}
   {untranslated && <meta slot="head" name="robots" content="noindex" />}
