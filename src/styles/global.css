@@ -27,4 +27,5 @@
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
 @import "./checkout.css"; /* checkout and thank-you pages */
 @import "./orders.css"; /* the orders page: order cards, one order, the refund request */
+@import "./dream-chat.css"; /* the dream reader: the round button and its chat window */
 @import "./account.css"; /* the account screens: sign in, profile, avatar, contact preferences, linked accounts */

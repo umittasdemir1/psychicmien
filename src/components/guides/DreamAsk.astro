@@ -1,32 +1,16 @@
 ---
-// A member's free dream reading (once a day, by AI; the members API's POST /dream, api/src/dream.ts): the visitor
-// writes a dream and gets a short reading under the box, with the way to Mien's own dream reading. A guest is told
-// it is for members (free) and offered the account window. No follow-up questions. src/scripts/dream-ask.js.
+// On the dream pages: the way to the dream reader (the round button's chat window, DreamChat.astro): a member's
+// dream gets a short reading by AI, once a day.
 import Sparkles from "@lucide/astro/icons/sparkles";
-import type { Locale } from "../../i18n/locales";
-import { localeUrl } from "../../i18n/url";
 import type { DreamUi } from "../../lib/dreams-source";
-import { ACCOUNTS } from "../../config/site";
 
-interface Props { lang: Locale; u: DreamUi }
-const { lang, u } = Astro.props;
+interface Props { u: DreamUi }
+const { u } = Astro.props;
 ---
 
-<section class="dream-ask" data-dream-ask data-api={ACCOUNTS.api} data-lang={lang}
-  data-guest={u.askGuest} data-daily={u.askDaily} data-short={u.askShort} data-error={u.askError} data-busy={u.askBusy}>
+<section class="dream-ask">
   <h2>{u.askTitle}</h2>
   <p>{u.askText}</p>
-  <form>
-    <label class="sr-only" for={`dream-${lang}`}>{u.askLabel}</label>
-    <textarea id={`dream-${lang}`} name="dream" dir="auto" rows="4" minlength="20" maxlength="2000" placeholder={u.askPlaceholder} required></textarea>
-    <div class="dream-ask-row">
-      <button class="btn btn-primary" type="submit"><Sparkles size={18} stroke-width={1.75} aria-hidden="true" /><span>{u.askButton}</span></button>
-      <small>{u.askNote}</small>
-    </div>
-  </form>
-  <div class="dream-ask-out" aria-live="polite" hidden>
-    <p class="dream-ask-text"></p>
-    <p class="dream-ask-join" hidden><button class="btn btn-outline" type="button">{u.askJoin}</button></p>
-    <p class="dream-ask-more" hidden><a href={localeUrl(lang, "readings/dream")}>{u.askMore}</a></p>
-  </div>
+  <button class="btn btn-primary" type="button" data-dream-chat-open><Sparkles size={18} stroke-width={1.75} aria-hidden="true" /><span>{u.askOpen}</span></button>
+  <small>{u.askNote}</small>
 </section>

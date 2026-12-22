@@ -98,7 +98,9 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   subjects only) and Google's search suggestions in the five languages; every text is our own, in
   `src/data/dreams/{lang}.json`, written by `npm run gen:dreams` and edited by hand since (page words in
   `src/lib/dreams-source.ts`). Letters and order: `src/lib/alpha.ts`, shared with the coffee symbols.
-  Members' free dream reading (2026-12-22): the box on the dream pages (`DreamAsk.astro`, `src/scripts/dream-ask.js`)
+  Members' free dream reading (2026-12-22): the dream reader, a round WizyClub button at the bottom end corner of every
+  page but bare ones, opening a chat window (`src/components/site/DreamChat.astro`, `src/scripts/site/dream-chat.js`,
+  `dream-chat.css`; `[data-dream-chat-open]` opens it, as the card on the dream pages does)
   → `POST /dream` on the members API (`api/src/dream.ts`): once a day per member (KV marker, 2 days), 4-5 sentences by
   OpenAI (`DREAM_MODEL` in `api/wrangler.jsonc`, secret `OPENAI_API_KEY`), no follow-up; the dream and the answer are
   never stored or logged (privacy policy, "Free dream reading"). A guest is told it is for members (free).

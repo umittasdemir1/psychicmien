@@ -1,4 +1,5 @@
 ---
+import DreamChat from "../components/site/DreamChat.astro";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import Announcement from "../components/site/Announcement.astro";
@@ -154,6 +155,7 @@ const fontPreload = [
     <AccountKit lang={lang} />
     {cartOn && <CartDrawer lang={lang} />}
     {cartOn && !bare && <CartReminder lang={lang} />}
+    {!bare && <DreamChat lang={lang} />}
     <!-- The day's exchange rates (scripts/sync-fx.ts): small, and needed at once to show prices in the chosen currency. -->
     <script type="application/json" id="fx-rates" set:html={JSON.stringify(fx.rates)} />
     <script>import "../scripts/site/index.js";</script>

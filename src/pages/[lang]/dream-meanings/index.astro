@@ -76,7 +76,7 @@ const articleLd = {
         <h2>{u.tipsTitle}</h2>
         {u.tips.split("|").map((x) => <p>{x}</p>)}
       </aside>
-      <DreamAsk lang={lang} u={u} />
+      <DreamAsk u={u} />
     </div>
 
     <div class="container">
@@ -89,5 +89,4 @@ const articleLd = {
   </div>
 </Base>
 <script>import "../../../scripts/dream-find.js";
-import "../../../scripts/dream-ask.js";
 import "../../../scripts/more-pills.js";</script>

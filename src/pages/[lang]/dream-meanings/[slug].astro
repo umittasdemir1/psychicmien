@@ -93,7 +93,7 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
           <h2>{u.questionsTitle}</h2>
           <ul>{page.questions.map((q) => <li>{q}</li>)}</ul>
         </aside>
-        <DreamAsk lang={lang} u={u} />
+        <DreamAsk u={u} />
         <section class="guide-part">
           <h2>{u.relatedTitle}</h2>
           <ul class="tags dream-popular">{related.map((d) => <li><a href={dreamHref(book, d, base)}>{d.name}</a></li>)}</ul>
@@ -130,5 +130,4 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/az-rail.js";
-import "../../../scripts/dream-ask.js";</script>
+<script>import "../../../scripts/az-rail.js";</script>
