@@ -2,6 +2,7 @@
 // One tarot card's meaning: the picture, keywords, upright and reversed, in love, at work, as a yes or no, its advice,
 // and the way to the free reading and the tarot readings.
 import ChevronRight from "@lucide/astro/icons/chevron-right";
+import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import { Image } from "astro:assets";
 import Base from "../../../layouts/Base.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
@@ -27,6 +28,14 @@ const picture = tarotPicture(n);
 const answer = YES_NO[n] ?? "maybe";
 const prev = MAJOR_ARCANA.find((x) => x.n === (n + 21) % 22)!;
 const next = MAJOR_ARCANA.find((x) => x.n === (n + 1) % 22)!;
+const prevHref = localeUrl(lang, `tarot-cards/${cardSlug(prev.n)}`);
+const nextHref = localeUrl(lang, `tarot-cards/${cardSlug(next.n)}`);
+// drawn in this order: the side cards first, this card on top of them
+const deck = [
+  { side: "prev", href: prevHref, name: prev.name[lang], picture: tarotPicture(prev.n) },
+  { side: "next", href: nextHref, name: next.name[lang], picture: tarotPicture(next.n) },
+  { side: "cur", href: localeUrl(lang, `tarot-cards/${slug}`), name, picture },
+];
 const title = fill(g.ui.cardSeoTitle, { card: name });
 const description = text?.summary ?? c.meaning[lang];
 const pageUrl = new URL(localeUrl(lang, `tarot-cards/${slug}`), Astro.site).href;
@@ -91,11 +100,21 @@ const sections: [string, string | undefined][] = [
           <p>{text.advice}</p>
         </aside>
       )}
-      <nav class="card-steps" aria-label={g.ui.allCards}>
-        <a href={localeUrl(lang, `tarot-cards/${cardSlug(prev.n)}`)}><small>{g.ui.prevCard}</small><span>{prev.name[lang]}</span></a>
-        <a class="all" href={localeUrl(lang, "tarot-cards")}>{g.ui.allCards}</a>
-        <a href={localeUrl(lang, `tarot-cards/${cardSlug(next.n)}`)}><small>{g.ui.nextCard}</small><span>{next.name[lang]}</span></a>
+      <!-- The deck: the previous and next cards fanned out behind this one, each named in the empty lower part of its
+           picture; the chevrons and the side cards go to them. -->
+      <nav class="card-deck" aria-label={g.ui.allCards}>
+        <a class="deck-chev" href={prevHref} aria-label={`${g.ui.prevCard}: ${prev.name[lang]}`}><ChevronLeft size={26} stroke-width={1.75} class="flip" aria-hidden="true" /></a>
+        <div class="deck">
+          {deck.map((d) => (
+            <a class={`deck-card ${d.side}`} href={d.href} aria-current={d.side === "cur" ? "page" : undefined} aria-label={d.side === "cur" ? undefined : `${d.side === "prev" ? g.ui.prevCard : g.ui.nextCard}: ${d.name}`}>
+              {d.picture && <Image src={d.picture} alt="" widths={[180, 360]} sizes="9rem" loading="lazy" />}
+              <span class="deck-name">{d.name}</span>
+            </a>
+          ))}
+        </div>
+        <a class="deck-chev" href={nextHref} aria-label={`${g.ui.nextCard}: ${next.name[lang]}`}><ChevronRight size={26} stroke-width={1.75} class="flip" aria-hidden="true" /></a>
       </nav>
+      <p class="deck-all"><a href={localeUrl(lang, "tarot-cards")}>{g.ui.allCards}</a></p>
     </div>
 
     <div class="container">
