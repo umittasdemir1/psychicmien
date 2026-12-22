@@ -116,6 +116,21 @@ notu: kullanıcı kaldırana kadar kalır.
 - [ ] **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (aşağıdaki ~23 Aralık kontrolüyle birlikte).
 - [ ] **[Ben]** Kendi yorumlarımız gelince arama motoru için yıldız (aggregateRating) eklenir.
 
+## 3d. Telegram botu: WizyClub'ı da yönetir — öncelikli (kullanıcının kararı, 2026-12-22; panelde D70)
+
+Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ…` koduyla.
+
+- [x] **[Ben]** Yeni sipariş ve iade talebi bildirimi (dakikalık iş, "Panelde aç" düğmesi).
+- [x] **[Ben]** Asistan WizyClub'ın her şeyini görür: siparişler, üyeler (favori, sepet, kupon), okumalar (5 dil), indirim ve
+      kuponlar, dönem karşılaştırması, serbest sorgu. Etsy ile WizyClub'ı ayrı söyler, toplamaz. Kişisel veriler (e-posta,
+      doğum tarihi, siparişteki cevaplar, iade notu) gizlilik politikası değişene kadar kapalı.
+- [ ] **[Ben]** Asistan iş yapar, her biri **Onayla** düğmesiyle: okuma hazırlama ve güncelleme (çeviri ve siteye gönderme
+      kendiliğinden), fiyat, indirim başlat/durdur, kupon kampanyası, iade (Whop) ve iade talebini reddetme.
+- [ ] **[Ben]** WizyClub siparişlerinde ChatGPT okumayı yazar (Etsy'deki gibi; not yazıp yeniden yazdırma).
+- [ ] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (kullanıcı sona bıraktı).
+- [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi; yayınlanınca asistan kişisel
+      verileri de görür (panelde `WIZY_PERSONAL`).
+
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
