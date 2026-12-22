@@ -128,7 +128,11 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       kendiliğinden), fiyat, indirim başlat/durdur, kupon kampanyası, iade (Whop) ve iade talebini reddetme.
       Yeni okuma taslak olarak açılır; resmi panelden eklenir.
 - [ ] **[Sen]** Bottan dene: bir okumanın fiyatını değiştirt, sonra geri aldır; bir kupon yaptır, sonra bitirt.
-- [ ] **[Ben]** WizyClub siparişlerinde ChatGPT okumayı yazar (Etsy'deki gibi; not yazıp yeniden yazdırma).
+- [x] **[Ben]** WizyClub siparişlerinde ChatGPT okumayı yazar, Etsy'deki gibi (panelde D71): Telegram'da kopyalanacak metin,
+      Türkçesi, PDF, "Müşteriye gönderdim", "Yeniden yazdır", nota göre yeniden yazma, hatırlatma; WizyClub sipariş
+      sayfasında okuma bölümü. Okuma müşterinin sitedeki dilinde gider (PDF yalnız İngilizce ve İspanyolcada).
+      22 Aralık'tan önceki siparişler kendiliğinden yazılmaz, sipariş sayfasında "Okuma yaz" ile yazılır.
+- [ ] **[Sen]** Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
 - [ ] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (kullanıcı sona bıraktı).
 - [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi; yayınlanınca asistan kişisel
       verileri de görür (panelde `WIZY_PERSONAL`).
