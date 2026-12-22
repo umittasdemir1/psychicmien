@@ -127,6 +127,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** Asistan iş yapar, her biri **Onayla** düğmesiyle: okuma hazırlama ve güncelleme (çeviri ve siteye gönderme
       kendiliğinden), fiyat, indirim başlat/durdur, kupon kampanyası, iade (Whop) ve iade talebini reddetme.
       Yeni okuma taslak olarak açılır; resmi panelden eklenir.
+- [x] **[Ben]** Bot kişiye özel kupon da verir (üyenin adı, kullanıcı adı ya da yazdığın e-posta); biten bir kuponun adı
+      yeniden kullanılabilir (kuponlar Whop'un seri numarasıyla tutulur, migration 0014). Site telefona uygulama olarak yüklenir.
 - [ ] **[Sen]** Bottan dene: bir okumanın fiyatını değiştirt, sonra geri aldır; bir kupon yaptır, sonra bitirt.
 - [x] **[Ben]** WizyClub siparişlerinde ChatGPT okumayı yazar, Etsy'deki gibi (panelde D71): Telegram'da kopyalanacak metin,
       Türkçesi, PDF, "Müşteriye gönderdim", "Yeniden yazdır", nota göre yeniden yazma, hatırlatma; WizyClub sipariş
