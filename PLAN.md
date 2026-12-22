@@ -124,8 +124,10 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** Asistan WizyClub'ın her şeyini görür: siparişler, üyeler (favori, sepet, kupon), okumalar (5 dil), indirim ve
       kuponlar, dönem karşılaştırması, serbest sorgu. Etsy ile WizyClub'ı ayrı söyler, toplamaz. Kişisel veriler (e-posta,
       doğum tarihi, siparişteki cevaplar, iade notu) gizlilik politikası değişene kadar kapalı.
-- [ ] **[Ben]** Asistan iş yapar, her biri **Onayla** düğmesiyle: okuma hazırlama ve güncelleme (çeviri ve siteye gönderme
+- [x] **[Ben]** Asistan iş yapar, her biri **Onayla** düğmesiyle: okuma hazırlama ve güncelleme (çeviri ve siteye gönderme
       kendiliğinden), fiyat, indirim başlat/durdur, kupon kampanyası, iade (Whop) ve iade talebini reddetme.
+      Yeni okuma taslak olarak açılır; resmi panelden eklenir.
+- [ ] **[Sen]** Bottan dene: bir okumanın fiyatını değiştirt, sonra geri aldır; bir kupon yaptır, sonra bitirt.
 - [ ] **[Ben]** WizyClub siparişlerinde ChatGPT okumayı yazar (Etsy'deki gibi; not yazıp yeniden yazdırma).
 - [ ] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (kullanıcı sona bıraktı).
 - [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi; yayınlanınca asistan kişisel
