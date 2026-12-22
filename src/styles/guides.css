@@ -4,14 +4,21 @@
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 42vw), 1fr));
+  grid-auto-rows: 1fr; /* every card as tall as the tallest, on every screen */
   gap: clamp(1rem, 2.4vw, 1.6rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.card-grid > li {
+  display: grid;
+}
+
 .card-tile {
   display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
   justify-items: center;
   gap: 0.45rem;
   padding: 0.7rem 0.7rem 1rem;
@@ -83,40 +90,39 @@
   .card-hero-art { inline-size: min(13rem, 60vw); }
 }
 
-/* A guide's text: parts one under another in a readable column. */
-.guide-body {
-  display: grid;
-  gap: clamp(1.25rem, 3vw, 1.75rem);
-  max-inline-size: 46rem;
+/* A guide's page: one flowing column, read from the top like the legal pages (no boxes, no screen-tall gaps). */
+main > .guide-page {
+  justify-content: flex-start;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding-block-end: clamp(3rem, 8vw, 5rem);
 }
 
-.guide-part {
-  padding: clamp(1.4rem, 3.5vw, 2.25rem);
-  background: var(--surface);
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow-float);
+.guide-body {
+  max-inline-size: 45rem;
+  line-height: 1.7;
 }
 
 .guide-part h2,
 .guide-note h2 {
-  margin-block-end: 0.8rem;
-  font-size: 1.45rem;
+  margin-block: 2.25rem 0.6rem;
+  font-size: 1.35rem;
+  color: var(--text);
 }
+
+.guide-body > :first-child h2 { margin-block-start: 0; }
 
 .guide-part p,
 .guide-note p {
-  margin: 0;
-  font-size: 1.1rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
   line-height: 1.75;
 }
 
-.guide-part p + p { margin-block-start: 0.9rem; }
-
 .guide-part ol,
-.guide-part ul {
+.guide-part ul:not(.tags) {
   display: grid;
   gap: 0.9rem;
-  margin: 0;
+  margin: 0 0 0.9rem;
   padding-inline-start: 1.3rem;
   font-size: 1.05rem;
   line-height: 1.7;
@@ -124,14 +130,23 @@
 
 .guide-part li strong { display: block; }
 
+/* The card's advice and the tips: set off by a line at the start edge, not a box. */
 .guide-note {
-  padding: clamp(1.4rem, 3.5vw, 2.25rem);
-  border-radius: var(--radius-l);
-  background: var(--bg-soft);
+  margin-block: 2rem 0;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 3px solid var(--ink);
+}
+
+.guide-note h2 { margin-block-start: 0; }
+
+.guide-more {
+  margin-block: 1.5rem 0;
+  text-align: center;
 }
 
 /* Previous card · all cards · next card. */
 .card-steps {
+  margin-block-start: 2.5rem;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: 0.75rem;
@@ -235,7 +250,6 @@
 .symbol-find {
   inline-size: 100%;
   max-inline-size: 24rem;
-  margin-inline: auto;
   display: block;
   padding: 0.8rem 1.1rem;
   border: 1px solid var(--line);
@@ -247,24 +261,88 @@
 
 .symbol-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
   gap: 0.9rem;
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
+/* Square cards (1:1), rounded, all one size; the text centred in them. */
 .symbol-list li {
-  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: clamp(1rem, 2.4vw, 1.4rem);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-float);
-  transition: opacity 0.25s;
+  scroll-margin-block-start: calc(var(--bar, 2rem) + 1rem);
 }
 
 .symbol-list li[hidden] { display: none; }
-.symbol-list strong { display: block; margin-block-end: 0.3rem; font-family: var(--font-head); font-weight: 400; font-size: 1.1rem; }
-.symbol-list p { margin: 0; line-height: 1.6; }
+.symbol-list strong { display: block; margin-block-end: 0.45rem; font-family: var(--font-head); font-weight: 400; font-size: 1.2rem; line-height: 1.3; }
+.symbol-list p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
+
+/* The word's first letter a size larger and a little bold (not in Arabic, where it would break the joined letters). */
+.symbol-list strong::first-letter {
+  font-size: 1.45em;
+  font-weight: 600;
+}
+
+:lang(ar) .symbol-list strong::first-letter {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* The dictionary: the letters in a narrow column at the start edge, the cards beside them. */
+.symbols {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.az {
+  position: sticky;
+  inset-block-start: calc(var(--bar, 2rem) + 0.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-block-size: calc(100svh - var(--bar, 2rem) - 1.5rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.az a {
+  display: grid;
+  place-items: center;
+  min-block-size: 1.55rem;
+  inline-size: 100%;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: font-size 0.25s, color 0.25s, opacity 0.25s;
+}
+
+.az a:hover { color: var(--text); }
+
+/* the letter on screen: large */
+.az a.on {
+  min-block-size: 2.6rem;
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.az a.off { opacity: 0.3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .az a { transition: none; }
+}
 
 .symbol-none {
   text-align: center;
@@ -378,3 +456,6 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.trait-lists { margin-block-start: 2rem; }
+.sign-facts { margin-block-start: 0.4rem; }

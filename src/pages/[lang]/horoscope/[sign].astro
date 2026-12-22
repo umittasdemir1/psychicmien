@@ -59,7 +59,7 @@ const articleLd = text && daily.date ? {
 
 <Base lang={lang} title={t("seo.sign.title", { sign: name })} description={description} path={`horoscope/${sign}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
-  <div class="screen">
+  <div class="screen guide-page">
   <section class="page-hero">
     <div class="container-wide crumbs-row">
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
@@ -87,12 +87,9 @@ const articleLd = text && daily.date ? {
       </article>
     </div>
   </section>
-  </div>
-
   {profile && (
-    <section class="section">
-      <div class="container guide-body">
-        <article class="guide-part">
+      <div class="container guide-body sign-profile">
+        <section class="guide-part">
           <h2>{fill(g.ui.about, { sign: name })}</h2>
           <dl class="sign-facts">
             <div><dt>{g.ui.element}</dt><dd>{word(facts.element)}</dd></div>
@@ -100,26 +97,26 @@ const articleLd = text && daily.date ? {
             <div><dt>{g.ui.planet}</dt><dd>{word(facts.planet)}</dd></div>
           </dl>
           {paras(profile.overview).map((p) => <p>{p}</p>)}
-        </article>
-        <article class="guide-part trait-lists">
+        </section>
+        <section class="guide-part trait-lists">
           <div><h3>{g.ui.strengths}</h3><ul class="tags">{profile.strengths.map((x) => <li>{x}</li>)}</ul></div>
           <div><h3>{g.ui.challenges}</h3><ul class="tags">{profile.challenges.map((x) => <li>{x}</li>)}</ul></div>
-        </article>
-        <article class="guide-part">
+        </section>
+        <section class="guide-part">
           <h2>{fill(g.ui.inLove, { sign: name })}</h2>
           <p>{profile.love}</p>
-        </article>
-        <article class="guide-part">
+        </section>
+        <section class="guide-part">
           <h2>{fill(g.ui.atWork, { sign: name })}</h2>
           <p>{profile.work}</p>
-        </article>
-        <article class="guide-part">
+        </section>
+        <section class="guide-part">
           <h2>{g.ui.matches}</h2>
           <ul class="tags">{facts.matches.map((m) => <li><a href={localeUrl(lang, `horoscope/${m}`)}>{SIGN_NAMES[lang][m as SignSlug]}</a></li>)}</ul>
-        </article>
+        </section>
       </div>
-    </section>
   )}
+  </div>
 
   {reading && (
     <section class="section">

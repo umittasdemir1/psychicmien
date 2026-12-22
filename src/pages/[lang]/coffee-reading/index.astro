@@ -4,7 +4,6 @@
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
 import Banner from "../../../components/Banner.astro";
-import Spot from "../../../components/Spot.astro";
 import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -36,12 +35,13 @@ const articleLd = {
   author: { "@id": orgId(Astro.site) },
   publisher: { "@id": orgId(Astro.site) },
 };
-const some = (c?.symbols ?? []).slice(0, 12);
+const some = (c?.symbols ?? []).slice(0, 8);
 ---
 
 <Base lang={lang} title={g.ui.coffeeSeoTitle} description={g.ui.coffeeSeoDescription} path="coffee-reading">
   <script slot="head" type="application/ld+json" set:html={ldGraph(...[articleLd, howToLd, crumbsLd].filter(Boolean) as object[])} />
-  <div class="screen">
+  <!-- One flowing page, read from the top like the legal pages. -->
+  <div class="screen guide-page">
     <section class="type-hero">
       <div class="container">
         <Banner name="coffee" sizes="(max-width: 640px) 90vw, 42rem" />
@@ -50,47 +50,37 @@ const some = (c?.symbols ?? []).slice(0, 12);
         <p class="lead">{g.ui.coffeeLead}</p>
       </div>
     </section>
-    <section class="section" style="padding-block-start: 0.5rem">
-      <div class="container guide-body">
-        <article class="guide-part">{paras(c?.intro).map((p) => <p>{p}</p>)}</article>
-      </div>
-    </section>
-  </div>
 
-  {c && (
-    <section class="section">
-      <Spot name="olive-branch" side="start" at="10%" size={200} vw={14} tilt={-8} />
-      <div class="container guide-body">
-        <article class="guide-part">
-          <h2>{g.ui.prepareTitle}</h2>
-          <ol>{c.prepare.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}</ol>
-        </article>
-        <article class="guide-part">
-          <h2>{g.ui.readTitle}</h2>
-          <ul>{c.read.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}</ul>
-        </article>
-        <aside class="guide-note">
-          <h2>{g.ui.tipsTitle}</h2>
-          {c.tips.map((x) => <p>{x}</p>)}
-        </aside>
-      </div>
-    </section>
-  )}
-
-  {c && (
-    <section class="section">
+    <div class="container guide-body">
+      <section class="guide-part">{paras(c?.intro).map((p) => <p>{p}</p>)}</section>
+      {c && (
+        <>
+          <section class="guide-part">
+            <h2>{g.ui.prepareTitle}</h2>
+            <ol>{c.prepare.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}</ol>
+          </section>
+          <section class="guide-part">
+            <h2>{g.ui.readTitle}</h2>
+            <ul>{c.read.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}</ul>
+          </section>
+          <aside class="guide-note">
+            <h2>{g.ui.tipsTitle}</h2>
+            {c.tips.map((x) => <p>{x}</p>)}
+          </aside>
+          <section class="guide-part">
+            <h2>{g.ui.symbolsTitle}</h2>
+            <p>{g.ui.symbolsLead}</p>
+          </section>
+        </>
+      )}
+    </div>
+    {c && (
       <div class="container-wide">
-        <div class="section-head center">
-          <h2>{g.ui.symbolsTitle}</h2>
-          <p class="lead">{g.ui.symbolsLead}</p>
-        </div>
         <ul class="symbol-list">{some.map((s) => <li><strong>{s.name}</strong><p>{s.meaning}</p></li>)}</ul>
-        <p style="text-align:center;margin-block-start:1.75rem"><a class="btn btn-outline" href={localeUrl(lang, "coffee-reading/symbols")}>{fill(g.ui.symbolsAll, { n: c.symbols.length })}</a></p>
+        <p class="guide-more"><a class="btn btn-outline" href={localeUrl(lang, "coffee-reading/symbols")}>{fill(g.ui.symbolsAll, { n: c.symbols.length })}</a></p>
       </div>
-    </section>
-  )}
+    )}
 
-  <section class="section">
     <div class="container">
       <div class="guide-cta on-night">
         <h2>{g.ui.coffeeCtaTitle}</h2>
@@ -98,5 +88,5 @@ const some = (c?.symbols ?? []).slice(0, 12);
         <div class="guide-cta-actions"><a class="btn btn-primary" href={localeUrl(lang, "readings/coffee")}>{g.ui.coffeeCtaButton}</a></div>
       </div>
     </div>
-  </section>
+  </div>
 </Base>

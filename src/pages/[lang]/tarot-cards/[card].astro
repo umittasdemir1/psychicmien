@@ -4,7 +4,6 @@
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import { Image } from "astro:assets";
 import Base from "../../../layouts/Base.astro";
-import Spot from "../../../components/Spot.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -55,7 +54,8 @@ const sections: [string, string | undefined][] = [
 
 <Base lang={lang} title={title} description={description} path={`tarot-cards/${slug}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
-  <div class="screen">
+  <!-- One flowing page, read from the top like the legal pages: the card, its meanings, the way on. -->
+  <div class="screen guide-page">
     <section class="page-hero">
       <div class="container-wide crumbs-row">
         <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
@@ -73,21 +73,18 @@ const sections: [string, string | undefined][] = [
         </div>
       </div>
     </section>
-  </div>
 
-  <section class="section">
-    <Spot name="ink-stars" side="end" at="8%" size={200} vw={14} tilt={8} />
     <div class="container guide-body">
       {sections.filter(([, v]) => v).map(([h, v]) => (
-        <article class="guide-part">
+        <section class="guide-part">
           <h2>{h}</h2>
           {paras(v).map((p) => <p>{p}</p>)}
-        </article>
+        </section>
       ))}
-      <article class="guide-part">
+      <section class="guide-part">
         <h2>{g.ui.yesNo}</h2>
         <p><strong>{g.ui[answer]}.</strong> {fill(g.ui[`${answer}Text`], { card: name })}</p>
-      </article>
+      </section>
       {text?.advice && (
         <aside class="guide-note">
           <h2>{g.ui.advice}</h2>
@@ -100,9 +97,7 @@ const sections: [string, string | undefined][] = [
         <a href={localeUrl(lang, `tarot-cards/${cardSlug(next.n)}`)}><small>{g.ui.nextCard}</small><span>{next.name[lang]}</span></a>
       </nav>
     </div>
-  </section>
 
-  <section class="section">
     <div class="container">
       <div class="guide-cta on-night">
         <h2>{g.ui.tarotCtaTitle}</h2>
@@ -113,5 +108,5 @@ const sections: [string, string | undefined][] = [
         </div>
       </div>
     </div>
-  </section>
+  </div>
 </Base>

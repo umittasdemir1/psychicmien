@@ -3,7 +3,6 @@
 // you type (src/scripts/symbols.js).
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
-import Spot from "../../../components/Spot.astro";
 import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -16,7 +15,12 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const g = guide(lang);
 const tag = LOCALE_META[lang].tag;
-const symbols = [...(g.coffee?.symbols ?? [])].sort((a, b) => a.name.localeCompare(b.name, tag));
+// Sorted and indexed by first letter in the page's language; in Arabic the article "ال" and the hamza forms are not
+// what a reader looks a word up by, so they are left out of the letter.
+const keyOf = (name: string) => (lang === "ar" ? name.replace(/^ال/, "").replace(/^[أإآ]/, "ا") : name);
+const letterOf = (name: string) => keyOf(name).charAt(0).toLocaleUpperCase(tag);
+const symbols = [...(g.coffee?.symbols ?? [])].sort((a, b) => keyOf(a.name).localeCompare(keyOf(b.name), tag));
+const letters = [...new Set(symbols.map((s) => letterOf(s.name)))];
 const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("nav.home"), href: localeUrl(lang) },
   { name: g.ui.coffeeTitle, href: localeUrl(lang, "coffee-reading") },
@@ -32,9 +36,8 @@ const termsLd = {
 
 <Base lang={lang} title={g.ui.symbolsSeoTitle} description={g.ui.symbolsSeoDescription} path="coffee-reading/symbols">
   <script slot="head" type="application/ld+json" set:html={ldGraph(termsLd, crumbsLd)} />
-  <div class="screen">
+  <div class="screen guide-page">
     <section class="page-hero">
-      <Spot name="olive-branch" side="end" at="14%" size={220} vw={15} tilt={6} />
       <div class="container-wide crumbs-row">
         <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
           <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
@@ -47,18 +50,31 @@ const termsLd = {
         <p class="lead">{g.ui.symbolsLead}</p>
       </div>
     </section>
-    <section class="section" style="padding-block-start: 0.5rem">
-      <div class="container-wide" data-symbols>
+
+    <div class="container-wide symbols" data-symbols>
+      <!-- The letters at the page's start edge, kept in view while scrolling: a tap jumps to the letter, the letter of the
+           symbols on screen is shown large (src/scripts/symbols.js). -->
+      <nav class="az" aria-label={g.ui.symbolsTitle}>
+        {letters.map((l, i) => <a href={`#s-${i}`} data-letter={l}>{l}</a>)}
+      </nav>
+      <div class="symbols-main">
         <input class="symbol-find" type="search" placeholder={g.ui.symbolsFind} aria-label={g.ui.symbolsFind} autocomplete="off" />
         <ul class="symbol-list">
-          {symbols.map((s) => <li data-name={s.name.toLocaleLowerCase(tag)}><strong>{s.name}</strong><p>{s.meaning}</p></li>)}
+          {symbols.map((s, i) => {
+            const l = letterOf(s.name);
+            const first = symbols.findIndex((x) => letterOf(x.name) === l) === i;
+            return (
+              <li id={first ? `s-${letters.indexOf(l)}` : undefined} data-letter={l} data-name={s.name.toLocaleLowerCase(tag)}>
+                <strong>{s.name}</strong>
+                <p>{s.meaning}</p>
+              </li>
+            );
+          })}
         </ul>
         <p class="symbol-none" hidden>{g.ui.symbolsNone}</p>
       </div>
-    </section>
-  </div>
+    </div>
 
-  <section class="section">
     <div class="container">
       <div class="guide-cta on-night">
         <h2>{g.ui.coffeeCtaTitle}</h2>
@@ -66,6 +82,6 @@ const termsLd = {
         <div class="guide-cta-actions"><a class="btn btn-primary" href={localeUrl(lang, "readings/coffee")}>{g.ui.coffeeCtaButton}</a></div>
       </div>
     </div>
-  </section>
+  </div>
 </Base>
 <script>import "../../../scripts/symbols.js";</script>
