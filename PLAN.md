@@ -30,7 +30,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
 
-- [ ] **[Sen]** Canlıda gerçek telefonlarla dene (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
+- [x] **[Sen]** (2026-12-22) Canlıda gerçek telefonlarla dene, uygulama olarak yükleme dahil (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
       Arapça); gördüğünü yaz. [Üyelik 6.3]
 - [ ] **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
       engellediği istekler; kod e-postalarının Outlook/Hotmail'de spama düşmesine yeniden bakış. [Üyelik 6.5]
@@ -129,7 +129,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       Yeni okuma taslak olarak açılır; resmi panelden eklenir.
 - [x] **[Ben]** Bot kişiye özel kupon da verir (üyenin adı, kullanıcı adı ya da yazdığın e-posta); biten bir kuponun adı
       yeniden kullanılabilir (kuponlar Whop'un seri numarasıyla tutulur, migration 0014). Site telefona uygulama olarak yüklenir.
-- [ ] **[Sen]** Bottan dene: bir okumanın fiyatını değiştirt, sonra geri aldır; bir kupon yaptır, sonra bitirt.
+- [x] **[Sen]** (2026-12-22) Bottan dene: bir okumanın fiyatını değiştirt, sonra geri aldır; bir kupon yaptır, sonra bitirt.
 - [x] **[Ben]** WizyClub siparişlerinde ChatGPT okumayı yazar, Etsy'deki gibi (panelde D71): Telegram'da kopyalanacak metin,
       Türkçesi, PDF, "Müşteriye gönderdim", "Yeniden yazdır", nota göre yeniden yazma, hatırlatma; WizyClub sipariş
       sayfasında okuma bölümü. Okuma müşterinin sitedeki dilinde gider (PDF yalnız İngilizce ve İspanyolcada).
