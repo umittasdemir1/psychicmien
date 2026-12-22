@@ -25,7 +25,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
       **[Ben]** Whop'ta satırlar ve kodun karışık sepette nasıl uygulandığı. [0b.1, 0b.2]
 - [ ] **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
-- [ ] **[Sen]** Whop'ta sipariş e-posta bildirimleri açık mı. **[Ben]** Teslim e-postası için 5 dilde şablon, `orders@wizyclub.com`'dan. [Ödeme 4A]
+- [ ] **[Sen]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
+- [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
 - [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 
 ## 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
@@ -90,7 +91,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [x] **[Ben]** Ürünler → "Hızlı düzenle" (2026-12-22): listede ad ve fiyat yerinde düzenlenir, satırdan çıkınca kendiliğinden
       kaydedilir (dönen halka, sonra tik); her kayıt siteyi eşitler.
 - [ ] **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
-- [ ] **[Ben]** Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
+- [x] **[Ben]** (2026-12-22) Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
       siparişlerinin yanında (Genel bakış, Analiz).
 - [ ] **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
