@@ -65,7 +65,7 @@ const articleLd = {
     <div class="container guide-body">
       <section class="guide-part">
         <h2>{u.popularTitle}</h2>
-        <ul class="tags dream-popular">{book.featured.slice(0, 40).map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+        <ul class="tags dream-popular" data-rows="4" data-more={u.more}>{book.featured.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
       </section>
       <section class="guide-part">
         <h2>{u.introTitle}</h2>
@@ -86,4 +86,5 @@ const articleLd = {
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/dream-find.js";</script>
+<script>import "../../../scripts/dream-find.js";
+import "../../../scripts/more-pills.js";</script>

@@ -48,7 +48,7 @@ const ld = page
   : { "@type": "DefinedTermSet", name: letterTitle, inLanguage: tag, hasDefinedTerm: group.dreams.map((d) => ({ "@type": "DefinedTerm", name: d.name, description: d.meaning })) };
 // on a dream's page: more of the most searched dreams, the ones after it first
 const at = dream ? book.featured.findIndex((d) => d.id === dream.id) : -1;
-const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.slice(0, at)].slice(0, 12) : [];
+const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.slice(0, at)].slice(0, 40) : [];
 ---
 
 <Base lang={lang} title={title} description={description} path={path}>
@@ -81,7 +81,7 @@ const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.
         </aside>
         <section class="guide-part">
           <h2>{u.popularTitle}</h2>
-          <ul class="tags dream-popular">{more.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+          <ul class="tags dream-popular" data-rows="4" data-more={u.more}>{more.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
           <p class="dream-back"><a href={`${base}${group.slug}/`}>{letterTitle}</a> · <a href={base}>{u.backToDictionary}</a></p>
         </section>
       </div>
@@ -114,4 +114,5 @@ const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/az-rail.js";</script>
+<script>import "../../../scripts/az-rail.js";
+import "../../../scripts/more-pills.js";</script>

@@ -23,6 +23,7 @@ export const DREAM_UI_EN = {
   questionsTitle: "Ask yourself",
   pageMetaDescription: "{lead}",
   readMore: "Read more",
+  more: "Show more dreams",
   backToDictionary: "Dream dictionary",
   ctaTitle: "Have Mien read your dream",
   ctaText: "Tell Mien your dream in your own words. She reads it with you and writes what it may be saying about your life now.",

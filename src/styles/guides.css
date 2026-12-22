@@ -305,7 +305,36 @@ main > .guide-page {
   text-decoration: none;
 }
 
+/* a pill that is a link: the link is the pill (not a pill inside a pill) */
+.tags li:has(> a, > button) { padding: 0; background: none; }
+.tags a { display: block; color: var(--text); transition: background 0.2s; }
 .tags a:hover { background: var(--line); }
+
+/* Long lists of pills (src/scripts/more-pills.js): four rows, then a "+" that opens four more each time. */
+.tags [hidden] { display: none; }
+.tags .pill-in { animation: pill-in 0.3s ease; }
+@keyframes pill-in { from { opacity: 0; transform: translateY(4px); } }
+
+.pills-more {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.6rem;
+  block-size: 100%;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pills-more:hover { background: var(--bg-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tags .pill-in { animation: none; }
+}
 
 @media (max-width: 520px) {
   .sign-facts, .trait-lists { grid-template-columns: 1fr; }
