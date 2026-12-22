@@ -582,7 +582,7 @@ main > .home-readings {
 }
 
 /* A member has no newsletter form here. */
-.footer-grid:has(> .footer-news[hidden]) {
+.footer-grid:has(> .footer-end:not(:has(.footer-social)):has(.footer-news[hidden])) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
@@ -742,12 +742,12 @@ main > .home-readings {
 
 /* Tablets: three across, the newsletter beside Explore. */
 @media (min-width: 721px) and (max-width: 1200px) {
-  .footer-grid:not(:has(> .footer-news[hidden])) {
+  .footer-grid:not(:has(> .footer-end:not(:has(.footer-social)):has(.footer-news[hidden]))) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem 1.5rem;
   }
 
-  .footer-grid > .footer-news {
+  .footer-grid > .footer-end {
     grid-column: span 2;
   }
 }
@@ -782,7 +782,7 @@ main > .home-readings {
 
 /* Phones: one row per list, folding open under its heading; the newsletter stays open below them. */
 @media (max-width: 720px) {
-  .footer-grid:is(*, :has(> .footer-news[hidden])) {
+  .footer-grid:is(*, :has(> .footer-end:not(:has(.footer-social)):has(.footer-news[hidden]))) {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
@@ -839,7 +839,7 @@ main > .home-readings {
     padding-block-end: 0.75rem;
   }
 
-  .footer-grid > .footer-news {
+  .footer-grid > .footer-end {
     margin-block-start: 1.5rem;
   }
 }
@@ -947,6 +947,59 @@ main > .home-readings {
 
 .footer-news[hidden] {
   display: none;
+}
+
+/* The social accounts, under the newsletter: eight white icons from one end of the column to the other,
+   larger on phones, growing with the screen. Their
+   heading shows only where the newsletter's is gone (members, subscribers). */
+.footer-news:not([hidden]) + .footer-social {
+  margin-block-start: 1.5rem;
+}
+
+.footer-news:not([hidden]) + .footer-social h2 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.footer-grid .footer-social ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.footer-social a {
+  position: relative;
+  display: block;
+  color: #ffffff;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+/* a larger place to tap than the icon */
+.footer-social a::after {
+  content: "";
+  position: absolute;
+  inset: -0.7rem -0.5rem;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  opacity: 1;
+}
+
+.footer-social svg {
+  display: block;
+  inline-size: var(--social, 1.25rem);
+  block-size: var(--social, 1.25rem);
+}
+
+@media (max-width: 720px) {
+  .footer-social {
+    --social: clamp(1.375rem, 7vw, 2.75rem);
+  }
 }
 
 .footer-news p { margin: 0; }

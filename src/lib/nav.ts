@@ -22,14 +22,13 @@ import ZodiacSagittarius from "@lucide/astro/icons/zodiac-sagittarius";
 import ZodiacCapricorn from "@lucide/astro/icons/zodiac-capricorn";
 import ZodiacAquarius from "@lucide/astro/icons/zodiac-aquarius";
 import ZodiacPisces from "@lucide/astro/icons/zodiac-pisces";
-import Compass from "@lucide/astro/icons/compass";
-import Sparkles from "@lucide/astro/icons/sparkles";
+import LayoutGridPlus from "@lucide/astro/icons/layout-grid-plus";
+import Orbit from "@lucide/astro/icons/orbit";
 import Regex from "@lucide/astro/icons/regex";
 import SwatchBook from "@lucide/astro/icons/swatch-book";
 import Coffee from "@lucide/astro/icons/coffee";
 import ListChecks from "@lucide/astro/icons/list-checks";
 import { guide } from "./guides";
-import { dreamBook } from "./dreams";
 import Hearts from "../components/Hearts.astro";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
@@ -57,19 +56,20 @@ export function siteNav(lang: Locale) {
   // Reading types open their own pages (/readings/love/).
   const readingTypes: NavLink[] = readingCategories.map((c) => ({ href: localeUrl(lang, `readings/${c}`), label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
   const signs: NavLink[] = SIGN_SLUGS.map((x) => ({ href: localeUrl(lang, `horoscope/${x}`), label: SIGN_NAMES[lang][x], icon: SIGN_ICONS[x] }));
-  // Explore: tarot card meanings, Turkish coffee reading, dream meanings, the "which reading" quiz.
+  // Explore: tarot card meanings, Turkish coffee reading, dream meanings, the "which reading" quiz, each named by the
+  // question it answers (ask.*, user's choice 2026-12-22; the pages keep the titles people search for).
   const g = guide(lang).ui;
   const guides: NavLink[] = [
-    { href: localeUrl(lang, "tarot-cards"), label: g.tarotTitle, icon: SwatchBook },
-    { href: localeUrl(lang, "coffee-reading"), label: g.coffeeTitle, icon: Coffee },
-    { href: localeUrl(lang, "dream-meanings"), label: dreamBook(lang).ui.title, icon: MoonStar },
+    { href: localeUrl(lang, "tarot-cards"), label: t("ask.cards"), icon: SwatchBook },
+    { href: localeUrl(lang, "coffee-reading"), label: t("ask.coffee"), icon: Coffee },
+    { href: localeUrl(lang, "dream-meanings"), label: t("ask.dream"), icon: MoonStar },
     { href: localeUrl(lang, "which-reading"), label: g.quizTitle, icon: ListChecks },
   ];
   // (no Home: the logo goes home)
   const groups: NavGroup[] = [
     { id: "readings", label: t("nav.readings"), icon: LayoutTemplate, links: readingTypes, href: localeUrl(lang, "readings"), all: t("nav.allTypes") },
-    { id: "astrology", label: t("nav.astrology"), icon: Sparkles, links: signs, href: localeUrl(lang, "horoscope"), all: t("nav.allSigns") },
-    { id: "explore", label: t("nav.explore"), icon: Compass, links: guides },
+    { id: "astrology", label: t("nav.astrology"), icon: Orbit, links: signs, href: localeUrl(lang, "horoscope"), all: t("nav.allSigns") },
+    { id: "explore", label: t("nav.explore"), icon: LayoutGridPlus, links: guides },
   ];
   return { groups, readingsHref: groups[0].href! };
 }

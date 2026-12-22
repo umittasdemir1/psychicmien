@@ -50,7 +50,7 @@ export function popularLinks(lang: Locale, n = 5) {
   const g = guide(lang).ui, book = dreamBook(lang);
   const label = (page: string): string | undefined => {
     const [part, id] = page.split("/");
-    if (!id) return { "free-tarot": t("tarot.title"), "dream-meanings": book.ui.title, "tarot-cards": g.tarotTitle, "coffee-reading": g.coffeeTitle, "which-reading": g.quizTitle }[part!];
+    if (!id) return { "free-tarot": t("ask.tarot"), "dream-meanings": t("ask.dream"), "tarot-cards": t("ask.cards"), "coffee-reading": t("ask.coffee"), "which-reading": g.quizTitle }[part!];
     if (page === "coffee-reading/symbols") return g.symbolsTitle;
     if (part === "dream-meanings") return book.dream(id)?.page ? book.page(id)?.title : undefined;
     if (part === "tarot-cards") {

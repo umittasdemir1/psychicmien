@@ -204,7 +204,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 ## 6. Marka, sosyal, ölçüm
 
-- [ ] **[Sen]** Pinterest (önce) ve diğer sosyal hesaplar. **[Ben]** `SITE.profiles` (schema.org sameAs).
+- [ ] **[Sen]** Pinterest (önce) ve diğer sosyal hesaplar. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
 - [ ] **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
 - [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
       bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası

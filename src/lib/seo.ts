@@ -4,7 +4,7 @@
  * were written on the shop's former marketplace, and Google's review rules forbid marking up ratings gathered on
  * another site (they stay visible on the page). The site's own reviews will be marked up when they come.
  */
-import { SITE } from "../config/site";
+import { SITE, SOCIAL } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 
@@ -14,14 +14,15 @@ const abs = (site: URL | undefined, path: string) => new URL(path, site).href;
 export const orgId = (site: URL | undefined) => `${abs(site, "/")}#organization`;
 
 export function organizationLd(site: URL | undefined) {
+  const profiles = [...new Set(Object.values(SOCIAL).flatMap((a) => Object.values(a)))];
   return {
     "@type": "Organization",
     "@id": orgId(site),
     name: SITE.name,
     url: abs(site, "/"),
     logo: { "@type": "ImageObject", url: abs(site, "/images/logo-512.png"), width: 512, height: 512 },
-    // the brand's own profiles only (none yet: PLAN, "Pinterest ve diğer sosyal hesaplar")
-    ...(SITE.profiles.length ? { sameAs: SITE.profiles } : {}),
+    // the brand's own profiles only
+    ...(profiles.length ? { sameAs: profiles } : {}),
   };
 }
 

@@ -1,9 +1,10 @@
 ---
 // Footer: the logo with the legal pages under it; what visitors open most (readings, daily horoscopes, the free pages;
-// src/lib/popular.ts), folding open under their headings on phones; the newsletter (people without an account); at the foot the language choice, its list opening upward, the "for entertainment" note and the copyright.
+// src/lib/popular.ts), folding open under their headings on phones; the newsletter (people without an account) with the social accounts under it; at the foot the language choice, its list opening upward, the "for entertainment" note and the copyright.
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import CircleCheck from "@lucide/astro/icons/circle-check";
 import Languages from "@lucide/astro/icons/languages";
+import Social from "./Social.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
@@ -49,15 +50,18 @@ const columns = [
           </ul></div>
         </nav>
       ))}
-      <form class="footer-news" data-news data-api={ACCOUNTS.api} data-lang={lang} hidden>
-        <h2>{t("footer.newsTitle")}</h2>
-        <div class="footer-news-row">
-          <input type="email" name="email" required autocomplete="email" placeholder={t("footer.newsEmail")} aria-label={t("footer.newsEmail")} />
-          <input class="footer-news-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button class="footer-news-send" type="submit" aria-label={t("footer.newsButton")} title={t("footer.newsButton")}><CircleCheck size={26} stroke-width={1.75} aria-hidden="true" /></button>
-        </div>
-        <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
-      </form>
+      <div class="footer-end">
+        <form class="footer-news" data-news data-api={ACCOUNTS.api} data-lang={lang} hidden>
+          <h2>{t("footer.newsTitle")}</h2>
+          <div class="footer-news-row">
+            <input type="email" name="email" required autocomplete="email" placeholder={t("footer.newsEmail")} aria-label={t("footer.newsEmail")} />
+            <input class="footer-news-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="footer-news-send" type="submit" aria-label={t("footer.newsButton")} title={t("footer.newsButton")}><CircleCheck size={26} stroke-width={1.75} aria-hidden="true" /></button>
+          </div>
+          <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
+        </form>
+        <Social lang={lang} />
+      </div>
     </div>
     <div class="footer-legal">
       <!-- (closes on a click outside or Escape like the header's menus: src/scripts/site/menu.js) -->

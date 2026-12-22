@@ -76,7 +76,9 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   its own), each with its list under a chevron: on hover in the header, folding open in the phone menu
   (`src/lib/nav.ts`).
 - **Footer** (user's choice, 2026-12-22): the legal pages under the logo, popular readings, daily horoscopes (the sun's sign first, then the most read) and
-  Explore, each by what visitors open most in that language (`src/lib/popular.ts`), the newsletter as the last column; on phones each list folds open under
+  Explore, each by what visitors open most in that language (`src/lib/popular.ts`), the newsletter as the last column, the social
+  accounts' white icons under it (`SOCIAL` in `src/config/site.ts`, by language, `en` the main account; a network
+  without an account shows its icon without a link; brand marks from Simple Icons in `src/assets/social/`, as Lucide has none); on phones each list folds open under
   its heading (`src/scripts/site/footer.js`); the languages are a list opening
   upward at the bottom start corner. The order comes from Cloudflare Web Analytics' own page views of the last 28 days,
   read once a day in the sync job (`scripts/sync-popular.ts` → `src/data/popular.json`: the order only, no numbers).
@@ -159,6 +161,8 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   Exception (user's choice, 2026-12-19): the home page's free tarot and the popular readings under it are only as tall
   as their content, so no empty room stands between them.
   Exception (user's choice, 2026-12-20): the home page's reviews band (red) is only as tall as its content.
+  Exception (user's choice, 2026-12-22): so are the home page's parts under it (signs, Meet Mien, questions:
+  `.home-part`), one gap apart; only its hero still fills the screen.
 - **One gap** (user's rule, 2026-12-22): on every inner page the parts that follow one another (breadcrumb, title, text,
   search box, letters, lists, a guide's parts) stand the same distance apart: `--rhythm` in `src/styles/rhythm.css`
   (loaded last). Never give a part its own gap; only a heading and its text stay closer. Cards of one list are all one

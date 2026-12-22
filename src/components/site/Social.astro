@@ -1,0 +1,40 @@
+---
+// The brand's social accounts (SOCIAL in src/config/site.ts), one white icon each: the footer's row under the newsletter.
+// Brand marks from Simple Icons (CC0), as Lucide has none. A network without an account yet is shown too,
+// without a link (user's choice, 2026-12-22).
+import Instagram from "../../assets/social/instagram.svg";
+import Facebook from "../../assets/social/facebook.svg";
+import Pinterest from "../../assets/social/pinterest.svg";
+import XMark from "../../assets/social/x.svg";
+import TikTok from "../../assets/social/tiktok.svg";
+import YouTube from "../../assets/social/youtube.svg";
+import Snapchat from "../../assets/social/snapchat.svg";
+import Telegram from "../../assets/social/telegram.svg";
+import { SOCIAL } from "../../config/site";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const NETWORKS = [
+  ["instagram", "Instagram", Instagram],
+  ["facebook", "Facebook", Facebook],
+  ["pinterest", "Pinterest", Pinterest],
+  ["x", "X", XMark],
+  ["tiktok", "TikTok", TikTok],
+  ["youtube", "YouTube", YouTube],
+  ["snapchat", "Snapchat", Snapchat],
+  ["telegram", "Telegram", Telegram],
+] as const;
+const links = NETWORKS.map(([id, name, Icon]) => ({ name, Icon, href: SOCIAL[id][lang] ?? SOCIAL[id].en }));
+---
+
+  <div class="footer-social">
+    <h2 id="footer-social">{t("footer.follow")}</h2>
+    <ul aria-labelledby="footer-social">
+      {links.map(({ name, Icon, href }) => (
+        <li><a href={href} target={href && "_blank"} rel={href && "me noopener"} aria-label={name} title={name}><Icon width={20} height={20} aria-hidden="true" /></a></li>
+      ))}
+    </ul>
+  </div>

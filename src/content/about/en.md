@@ -5,7 +5,7 @@ role: "Founder of {site}"
 
 Hello, I'm Mien. I founded {site}, and I'm the person behind the PsychicMien brand.
 
-I was born in 1991, I'm an Aries, and I graduated in Architectural Restoration. For more than 16 years I have studied spiritual teachings, esoteric traditions, astrology and tarot. What began as personal curiosity slowly became the great passion of my life, and my profession.
+I was born in 1991 and I'm an Aries. For more than 16 years I have studied spiritual teachings, esoteric traditions, astrology and tarot. What began as personal curiosity slowly became the great passion of my life, and my profession.
 
 Over the years I have guided more than 3,000 clients and given more than 18,000 readings. After many years of working one to one, four years ago I brought my work online under the name PsychicMien. Since then I have met people from 60 countries and earned a customer rating of 4.8 out of 5.
 

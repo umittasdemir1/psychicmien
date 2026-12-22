@@ -5,7 +5,7 @@ role: "{site} Kurucusu"
 
 Merhaba, ben Mien. {site}'ın kurucusu ve PsychicMien markasının arkasındaki kişiyim.
 
-1991 doğumluyum, Koç burcuyum ve Mimari Restorasyon mezunuyum. 16 yılı aşkın süredir spiritüel ilimler, ezoterik öğretiler, astroloji ve tarot üzerine çalışmalar yürütüyorum. Kişisel bir merakla başlayan bu yolculuk, zamanla hayatımın en büyük tutkusuna ve mesleğime dönüştü.
+1991 doğumluyum ve Koç burcuyum. 16 yılı aşkın süredir spiritüel ilimler, ezoterik öğretiler, astroloji ve tarot üzerine çalışmalar yürütüyorum. Kişisel bir merakla başlayan bu yolculuk, zamanla hayatımın en büyük tutkusuna ve mesleğime dönüştü.
 
 Profesyonel yolculuğum boyunca 3.000'den fazla danışana rehberlik ettim ve 18.000'in üzerinde okuma gerçekleştirdim. Uzun yıllar bireysel olarak sürdürdüğüm çalışmalarımı, dört yıl önce PsychicMien adıyla internete taşıdım. O günden beri dünyanın 60 farklı ülkesinden insanlarla buluşarak 5 üzerinden 4,8 müşteri değerlendirme puanına ulaştım.
 

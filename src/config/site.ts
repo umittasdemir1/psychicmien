@@ -4,13 +4,27 @@ import saleData from "../data/shop/sale.json" with { type: "json" };
 
 export const SITE = {
   name: "WizyClub",
-  /** The brand's own social profiles (Pinterest, Instagram, ...), full URLs: search engines read them as the same
-   * brand (schema.org sameAs). Add each one when it exists. */
-  profiles: [] as string[],
   /** The site's email addresses (Cloudflare Email Routing). The legal pages show them: hello for orders and anything
    * else, legal for privacy requests and the legal pages. */
   email: { hello: "hello@wizyclub.com", legal: "legal@wizyclub.com" },
 } as const;
+
+/**
+ * The brand's own social accounts, full URLs, by site language ("WizyClub Türkiye" under tr, ...): the footer's icons,
+ * in this order. `en` is the main account, shown in every language without one of its own; a network with neither
+ * shows its icon without a link. Search engines get them all (schema.org sameAs).
+ */
+type Accounts = { en?: string; es?: string; tr?: string; ar?: string; ru?: string };
+export const SOCIAL: Record<"instagram" | "facebook" | "pinterest" | "x" | "tiktok" | "youtube" | "snapchat" | "telegram", Accounts> = {
+  instagram: {},
+  facebook: {},
+  pinterest: {},
+  x: {},
+  tiktok: {},
+  youtube: {},
+  snapchat: {},
+  telegram: {},
+};
 
 /**
  * The numbers on the home page's hero (with the shop's star rating beside them, src/lib/shop.ts): Mien's own counts
