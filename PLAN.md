@@ -1,6 +1,6 @@
 # WizyClub — plan (tek sayfa)
 
-Son güncelleme: 2026-12-22. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
+Son güncelleme: 2026-12-23. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
 en alttaki "Bitenler" bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/STATUS.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 
@@ -99,8 +99,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 
 ## 3c. Etsy bağımlılığını sıfırlamak — bitti (kullanıcının kararı, 2026-12-22)
 
-Site Etsy'ye hiçbir şeyle bağlı değil: API çağrısı, bağlantı, resim, ad, kod yok. Tek istisna alt bilgideki Etsy marka
-notu: kullanıcı kaldırana kadar kalır.
+Site Etsy'ye hiçbir şeyle bağlı değil: API çağrısı, bağlantı, resim, ad, kod yok. Alt bilgideki Etsy marka notu da
+kalktı (kullanıcının kararı, 2026-12-22).
 
 - [x] **[Ben]** Ürün kodları (WZ SKU), sayfa adresleri, 301 yönlendirmeler; canonical/hreflang kendi adreste.
 - [x] **[Sen]** Yorumlar: Etsy'deki 576 yorum (müşterinin kısa adıyla) ve Mien'in fotoğrafı bir kez çekildi, kalıcı
@@ -200,11 +200,22 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       başlık ve açıklama, 8 durum (bekâr/evli, ikiz, korkmak/sevinmek gibi aranan haller), güncelleme tarihi.
       Yapılmayacak: "Mien inceledi" yazmak (metinleri okumadıkça), dile göre adresler (getirisi küçük).
 - [x] **[Ben]** (2026-12-22) Üye olmayanlar için e-posta listesi: her sayfanın altında form, onay e-postası (5 dil),
-      çıkış bağlantısı, izin kaydı; gizlilik politikası (5 dil) güncellendi. Bülten gönderimi ve panelde liste: sonra.
+      çıkış bağlantısı, izin kaydı; gizlilik politikası (5 dil) güncellendi.
+- [x] **[Ben]** (2026-12-22) Bülten tek liste: alttaki form, üyenin menüdeki anahtarı, üyelik, e-postadaki çıkış bağlantısı
+      ve hesap silme aynı kaydı değiştirir (migration 0018); abone olana form bir daha gösterilmez.
+- [ ] **[Ben]** Bülten gönderimi ve panelde abone listesi (her bültende çıkış bağlantısı).
+- [ ] **[Sen]** Bülten kutusuna tarayıcının kayıtlı e-postasını doldurt: kutu koyu kalıyor mu.
+- [x] **[Ben]** (2026-12-22) Wizy'nin tanımı baştan yazıldı (karakter, sohbet, durumlar, 5 dilde örnekler: `api/src/wizy.ts`);
+      sınır üye olmayana günde 100, üyeye 200 mesaj.
 
 ## 6. Marka, sosyal, ölçüm
 
-- [ ] **[Sen]** Pinterest (önce) ve diğer sosyal hesaplar. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
+- [x] **[Ben]** (2026-12-22) Menüler: Okumalar, Astroloji (12 burç), Keşfet (rehberler, soru biçiminde adlarla), listeleri
+      oklu. Alt bilgi yeniden: yasal sayfalar logonun altında, en çok açılan okumalar, burçlar ve Keşfet (sıra Cloudflare
+      Web Analytics'ten, günde bir), bülten, 8 sosyal ikon, yukarı açılan diller; telefonda listeler açılıp kapanır.
+- [x] **[Ben]** (2026-12-22) Ana sayfada fazla boşluklar kapandı; Mien'in metninden restorasyon mezuniyeti çıktı (5 dil).
+- [ ] **[Sen]** Sosyal hesaplar, dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
+      TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
 - [ ] **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
 - [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
       bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası

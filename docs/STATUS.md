@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-22. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/WHOP-PLAN.md`,
+Last updated: 2026-12-23. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/WHOP-PLAN.md`,
 `docs/WHOP-NEXT-PLAN.md`, `docs/UYELIK-PLAN.md`, `docs/SEO-GEO.md`. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
@@ -156,6 +156,9 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       every page, chat window, one AI reading a day on gpt-6-luna, nothing stored; it opens by itself on dream pages on
       wide screens, a bubble invites on phones). Open: the privacy policy still says readings' questions never go to
       automated systems, though the panel's AI drafts send them (PLAN.md).
+   8f. Done 2026-12-22: new menus (Readings, Astrology, Explore) and footer (most visited links from Cloudflare Web
+      Analytics, social icons still without links), one newsletter list for the form and the members' switch (migration
+      0018), Wizy redefined (`api/src/wizy.ts`), the home page's lower parts only as tall as their content.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.
