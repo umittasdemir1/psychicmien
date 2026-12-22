@@ -26,7 +26,7 @@ type Json = Record<string, unknown>;
 type Entry = { name: string; meaning: string };
 type Page = { title: string; lead: string; intro: string; cases: { title: string; text: string }[]; questions: string[] };
 type DreamFile = { ui?: Json; entries: Record<string, Entry>; pages: Record<string, Page> };
-type ListFile = { made: string; symbols: { id: string; en: string }[]; featured: string[] };
+type ListFile = { made: string; updated?: string; symbols: { id: string; en: string }[]; featured: string[]; related?: Record<string, string[]> };
 
 const RULES = `You write for WizyClub, a website of personal tarot, psychic, dream and Turkish coffee readings by a reader called Mien.
 Voice: warm, clear and grounded, like a thoughtful reader explaining to one person. Plain words; no clichés; no fake mysticism.
@@ -140,7 +140,7 @@ ${lang === "tr" ? "Turkish: address the reader as 'sen'." : ""}${lang === "ar" ?
 const goodEntry = (e: unknown): e is Entry => !!e && typeof (e as Entry).name === "string" && !!(e as Entry).name.trim() && typeof (e as Entry).meaning === "string" && (e as Entry).meaning.length > 60;
 const goodPage = (p: unknown): p is Page => {
   const x = p as Page;
-  return !!x && [x.title, x.lead, x.intro].every((s) => typeof s === "string" && s.trim().length > 0) && Array.isArray(x.cases) && x.cases.length === 5 && x.cases.every((c) => c?.title?.trim() && c?.text?.trim()) && Array.isArray(x.questions) && x.questions.length === 3 && x.questions.every((q) => typeof q === "string" && q.trim());
+  return !!x && [x.title, x.lead, x.intro].every((s) => typeof s === "string" && s.trim().length > 0) && Array.isArray(x.cases) && x.cases.length >= 5 && x.cases.every((c) => c?.title?.trim() && c?.text?.trim()) && Array.isArray(x.questions) && x.questions.length === 3 && x.questions.every((q) => typeof q === "string" && q.trim());
 };
 
 async function writeTexts() {
@@ -200,4 +200,60 @@ async function writeTexts() {
   for (const l of LOCALES) console.log(l, Object.keys(files[l].entries).length, "entries,", Object.keys(files[l].pages).length, "pages");
 }
 
-(arg("stage") === "list" ? makeList() : writeTexts()).catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });
+// ---------------------------------------------------------------- 3. more for the dreams with a page (2026-12-22)
+// `--stage=more`: for each dream with a page, the dreams closest to it in subject (list.json → related, shown under
+// it), and three more common versions of the dream (cases 6-8: the ones people search for, like being single or
+// married, twins, being scared or glad), then those three translated. Whatever is already there is kept.
+
+async function writeMore() {
+  const listFile = new URL("list.json", DIR);
+  const list = readJson<ListFile | null>(listFile, null);
+  if (!list) throw new Error("no list.json");
+  const names = Object.fromEntries(list.symbols.map((s) => [s.id, s.en]));
+  const all = list.symbols.map((s) => `${s.id}: ${s.en}`).join("\n");
+  list.related ??= {};
+  const want = list.featured.filter((id) => !(list.related![id]?.length >= 6));
+  await pool(chunks(want, 30).map((part) => async () => {
+    const out = await ask(RULES, `Here is a dream dictionary (id: headword):\n${all}\n\nFor each of these dreams, choose the 10 entries of the dictionary closest to it in subject, the ones a reader of that dream would most likely want to read next (for Pregnancy: Baby, Giving birth, Breastfeeding, Twins, Newborn baby…), the closest first. Use only ids from the dictionary, never the dream itself.\n${part.map((id) => `${id}: ${names[id]}`).join("\n")}\nShape: { "related": { "<id>": ["id", "id"] } }`);
+    for (const id of part) {
+      const r = ((out.related as Record<string, string[]> | undefined)?.[id] ?? []).filter((x) => x !== id && names[x]);
+      if (r.length) list.related![id] = [...new Set(r)].slice(0, 10);
+    }
+    writeJson(listFile, list);
+    console.log(`related ${Object.keys(list.related!).length}/${list.featured.length}`);
+  }), 6);
+
+  const files = Object.fromEntries(LOCALES.map((l) => [l, readJson<DreamFile>(new URL(`${l}.json`, DIR), { entries: {}, pages: {} })])) as Record<Locale, DreamFile>;
+  const save = (l: Locale) => writeJson(new URL(`${l}.json`, DIR), { ui: files[l].ui, entries: files[l].entries, pages: files[l].pages });
+  const en = files.en;
+  const short = Object.keys(en.pages).filter((id) => en.pages[id]!.cases.length < 8);
+  await pool(chunks(short, 4).map((part) => async () => {
+    const out = await ask(RULES, `Each of these dream pages already explains five versions of the dream. Write three more common versions of each dream, different from those five: the versions people often search for, such as the dreamer being single or married, twins or more than one, the dream with someone else in it, or feeling scared or glad in the dream — whichever fit this dream. Keep the voice of the page.\n${part.map((id) => `${id}: ${en.pages[id]!.title}; already: ${en.pages[id]!.cases.map((c) => c.title).join("; ")}`).join("\n")}\nShape: { "cases": { "<id>": [ { "title": "the version, 2-7 words", "text": "what it often reflects, 45-70 words" } ] } } (exactly 3 for each id)`);
+    for (const id of part) {
+      const c = (out.cases as Record<string, { title: string; text: string }[]> | undefined)?.[id];
+      if (Array.isArray(c) && c.length === 3 && c.every((x) => x?.title?.trim() && x?.text?.trim())) en.pages[id]!.cases = [...en.pages[id]!.cases.slice(0, 5), ...c];
+    }
+    save("en");
+    console.log(`en cases ${Object.values(en.pages).filter((p) => p.cases.length >= 8).length}/${Object.keys(en.pages).length}`);
+  }), 10);
+
+  const jobs: (() => Promise<void>)[] = [];
+  for (const lang of LOCALES.filter((l) => l !== "en")) {
+    const f = files[lang];
+    const ids = Object.keys(en.pages).filter((id) => en.pages[id]!.cases.length >= 8 && f.pages[id] && f.pages[id]!.cases.length < 8);
+    for (const part of chunks(ids, 8)) jobs.push(async () => {
+      const out = await ask(TRANSLATE(lang), JSON.stringify({ cases: Object.fromEntries(part.map((id) => [id, en.pages[id]!.cases.slice(5)])) }) + "\nEach list holds versions of the dream named by its id; write each title the way dream pages in this language head such versions.");
+      for (const id of part) {
+        const c = (out.cases as Record<string, { title: string; text: string }[]> | undefined)?.[id];
+        if (Array.isArray(c) && c.length === 3 && c.every((x) => x?.title?.trim() && x?.text?.trim())) f.pages[id]!.cases = [...f.pages[id]!.cases.slice(0, 5), ...c];
+      }
+      save(lang);
+      console.log(`${lang} cases ${Object.values(f.pages).filter((p) => p.cases.length >= 8).length}`);
+    });
+  }
+  await pool(jobs, 12);
+  list.updated = new Date().toISOString().slice(0, 10);
+  writeJson(listFile, list);
+}
+
+(arg("stage") === "list" ? makeList() : arg("stage") === "more" ? writeMore() : writeTexts()).catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

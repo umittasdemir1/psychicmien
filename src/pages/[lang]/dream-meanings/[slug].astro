@@ -9,7 +9,7 @@ import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { fill, paras } from "../../../lib/guides";
-import { dreamBook, type Dream } from "../../../lib/dreams";
+import { dreamBook, dreamHref, type Dream } from "../../../lib/dreams";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 
 export function getStaticPaths() {
@@ -35,8 +35,8 @@ const dream = id ? book.dream(id)! : undefined;
 const page = id ? book.page(id)! : undefined;
 const path = `dream-meanings/${letter ? group.slug : id}`;
 const letterTitle = fill(u.letterTitle, { letter: group.letter });
-const title = page ? page.title : fill(u.letterMetaTitle, { letter: group.letter });
-const description = page ? page.lead : fill(u.letterMetaDescription, { letter: group.letter, examples: group.dreams.slice(0, 3).map((d) => d.name).join(", ") });
+const title = page ? fill(u.pageMetaTitle, { title: page.title }) : fill(u.letterMetaTitle, { letter: group.letter });
+const description = page ? fill(u.pageMetaDescription, { lead: page.lead, cases: page.cases.slice(0, 2).map((c) => c.title).join(", ") }) : fill(u.letterMetaDescription, { letter: group.letter, examples: group.dreams.slice(0, 3).map((d) => d.name).join(", ") });
 const crumbs = [
   { name: t("nav.home"), href: localeUrl(lang) },
   { name: u.title, href: base },
@@ -44,11 +44,11 @@ const crumbs = [
   ...(dream ? [{ name: dream.name, href: `${base}${dream.id}/` }] : []),
 ];
 const ld = page
-  ? { "@type": "Article", headline: page.title, description: page.lead, inLanguage: tag, mainEntityOfPage: new URL(`${base}${id}/`, Astro.site).href, author: { "@id": orgId(Astro.site) }, publisher: { "@id": orgId(Astro.site) } }
+  ? { "@type": "Article", headline: page.title, description: page.lead, inLanguage: tag, datePublished: book.published, dateModified: book.updated, mainEntityOfPage: new URL(`${base}${id}/`, Astro.site).href, author: { "@id": orgId(Astro.site) }, publisher: { "@id": orgId(Astro.site) } }
   : { "@type": "DefinedTermSet", name: letterTitle, inLanguage: tag, hasDefinedTerm: group.dreams.map((d) => ({ "@type": "DefinedTerm", name: d.name, description: d.meaning })) };
-// on a dream's page: more of the most searched dreams, the ones after it first
-const at = dream ? book.featured.findIndex((d) => d.id === dream.id) : -1;
-const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.slice(0, at)].slice(0, 40) : [];
+// on a dream's page: the dreams closest to it (each to its own page, or to its place on its letter's page)
+const related: Dream[] = dream ? book.related(dream.id) : [];
+const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${book.updated}T00:00:00Z`));
 ---
 
 <Base lang={lang} title={title} description={description} path={path}>
@@ -80,9 +80,10 @@ const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.
           <ul>{page.questions.map((q) => <li>{q}</li>)}</ul>
         </aside>
         <section class="guide-part">
-          <h2>{u.popularTitle}</h2>
-          <ul class="tags dream-popular" data-rows="4" data-more={u.more}>{more.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+          <h2>{u.relatedTitle}</h2>
+          <ul class="tags dream-popular">{related.map((d) => <li><a href={dreamHref(book, d, base)}>{d.name}</a></li>)}</ul>
           <p class="dream-back"><a href={`${base}${group.slug}/`}>{letterTitle}</a> · <a href={base}>{u.backToDictionary}</a></p>
+          <p class="dream-updated"><time datetime={book.updated}>{fill(u.updated, { date: updated })}</time></p>
         </section>
       </div>
     ) : (
@@ -114,5 +115,4 @@ const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/az-rail.js";
-import "../../../scripts/more-pills.js";</script>
+<script>import "../../../scripts/az-rail.js";</script>

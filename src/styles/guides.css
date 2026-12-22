@@ -692,6 +692,7 @@ main > .guide-page {
 }
 
 .dream-back a { color: inherit; text-underline-offset: 0.2em; }
+.dream-updated { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .dream-find-list { animation: none; }

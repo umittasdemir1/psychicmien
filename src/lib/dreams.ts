@@ -6,7 +6,9 @@
 import type { Locale } from "../i18n/locales";
 import { DREAM_UI_EN, type DreamUi } from "./dreams-source";
 import { alphabet } from "./alpha";
-import list from "../data/dreams/list.json";
+import listJson from "../data/dreams/list.json";
+
+const list = listJson as { made: string; updated?: string; symbols: { id: string; en: string }[]; featured: string[]; related?: Record<string, string[]> };
 
 export interface DreamEntry { name: string; meaning: string }
 export interface DreamPage { title: string; lead: string; intro: string; cases: { title: string; text: string }[]; questions: string[] }
@@ -44,6 +46,14 @@ function build(lang: Locale) {
     dream: (id: string) => byId.get(id),
     page: (id: string): DreamPage | undefined => f.pages?.[id] ?? en.pages?.[id],
     letterOf: (id: string) => letters.find((l) => l.dreams.some((d) => d.id === id)),
+    /** The dreams closest to a dream in subject (chosen once, list.json → related), else the most searched. */
+    related: (id: string) => {
+      const near = (list.related?.[id] ?? []).map((x) => byId.get(x)).filter((d): d is Dream => !!d);
+      return near.length ? near : featured.filter((x) => x !== id).slice(0, 10).map((x) => byId.get(x)!).filter(Boolean);
+    },
+    /** When the dream texts last changed (YYYY-MM-DD). */
+    updated: list.updated ?? list.made,
+    published: list.made,
   };
 }
 
