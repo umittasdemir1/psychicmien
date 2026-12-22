@@ -13,6 +13,7 @@ import { signedIn } from "./auth.ts";
 import { fail, json, limited, type Ctx } from "./http.ts";
 import { ordersOf } from "./store.ts";
 import { recordPayment } from "./webhook.ts";
+import { langOf, refundAsked } from "./mails.ts";
 
 const KEEP = 30 * 86400;
 export const REASONS = ["not_received", "wrong_order", "not_happy", "other"] as const;
@@ -72,6 +73,9 @@ export const requestRefund = signedIn(async (c, u, b) => {
   const r = await c.env.DB.prepare("INSERT OR IGNORE INTO refund_requests (order_id, user_id, reason, note, created_at) VALUES (?, ?, ?, ?, ?)")
     .bind(id, u.id, reason, note, now).run();
   if (!r.meta.changes) return fail("ALREADY_ASKED", "A refund request for this order is already open.", 409);
+  // the buyer hears it arrived, in the language of the site they ordered on
+  const lang = (await c.env.DB.prepare("SELECT lang FROM orders WHERE id = ?").bind(id).first<{ lang: string | null }>())?.lang;
+  c.ctx.waitUntil(refundAsked(c, { id, email: u.email, lang: langOf(lang), at: now }).catch(() => undefined));
   c.ctx.waitUntil(tellOrders(c, { order: o, email: u.email, name: [u.first_name, u.last_name].filter(Boolean).join(" "), reason, note }).catch((e) =>
     console.error("refund email", e instanceof Error ? e.message : String(e))));
   return json({ orders: await ordersOf(c, u.id) });

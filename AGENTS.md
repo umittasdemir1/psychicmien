@@ -81,6 +81,12 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written
   by Whop's webhook (`api/src/webhook.ts`); coupons are given in the panel's WizyClub mode.
+- **Emails about an order** (user's rule, 2026-12-22: everything that should come by email does), each sent once
+  (`sent_mails`, migration 0016): to the buyer in their site language (order received, refund request received,
+  refund made; the panel sends the reading, a turned-down refund request) and to `orders@wizyclub.com` in Turkish
+  (new order, refund, dispute; the panel: a reading not written, an order past the delivery promise). `api/src/mails.ts`
+  and the panel's `src/lib/wizy/{delivery,mails}.ts`; the shared look is `frame()` in `api/src/email.ts`. A promise
+  in an email must match the delivery and refund policies.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to

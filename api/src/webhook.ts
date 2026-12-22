@@ -10,6 +10,7 @@
 import { agreementRow, keepTexts, versionsOf } from "./agreements.ts";
 import { fail, json, type Ctx } from "./http.ts";
 import { tagUser } from "./store.ts";
+import { langOf, orderReceived, refundMade, shopDispute, shopNewOrder, shopRefund } from "./mails.ts";
 
 const WHOP_API = "https://api.whop.com/api/v1";
 const WHOP_VERSION = "2026-12-16-2"; // the same as scripts/sync-whop.ts: the payment's fields as read on 2026-12-20
@@ -129,6 +130,8 @@ export async function recordPayment(c: Ctx, paymentId: string) {
     ?? (email ? (await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>())?.id ?? null : null);
   const lang = typeof meta.lang === "string" ? meta.lang.slice(0, 5) : null;
   const now = Math.floor(Date.now() / 1000);
+  // what the order was before this event: a new order and a new refund are emailed (mails.ts, once each)
+  const before = await c.env.DB.prepare("SELECT refunded_charged FROM orders WHERE id = ?").bind(p.id).first<{ refunded_charged: number }>();
   const stmts = [
     // the answers are written while the order is under 30 days old, never again after they were emptied
     c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at, details, method, refunded_charged)
@@ -167,6 +170,23 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   await c.env.DB.batch(stmts);
   // the texts and the sentence accepted, as the site serves them, kept once each (a failure leaves the order written)
   if (accepted) await keepTexts(c, lang ?? "en", accepted).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
+
+  const lg = langOf(lang);
+  const paidBack = Math.round(refundedCharged * 100) / 100;
+  const mails: Promise<unknown>[] = [];
+  if (!before && status !== "refunded") {
+    const facts = { id: p.id, email, lang: lg, member: !!userId, lines, paidAt };
+    mails.push(orderReceived(c, facts));
+    mails.push(shopNewOrder(c, {
+      ...facts, name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, charged, currency, usd: num(p.usd_total) ?? total,
+      method: p.payment_method_type ?? null, promo: p.promo_code_id ?? null, details,
+    }));
+  }
+  if (paidBack > (before?.refunded_charged ?? 0) + 0.005) {
+    const r = { id: p.id, email, refunded: paidBack, currency, full: status === "refunded" };
+    mails.push(refundMade(c, { ...r, lang: lg }), shopRefund(c, r));
+  }
+  if (mails.length) c.ctx.waitUntil(Promise.allSettled(mails));
 }
 
 /** Which payment an event is about: a payment event carries the payment, a refund or dispute names it. */
@@ -190,6 +210,8 @@ export async function whopWebhook(c: Ctx) {
   const seen = `wh:${id}`;
   if (await c.env.KV.get(seen)) return json({ ok: true, seen: true });
   await recordPayment(c, payment); // a failure answers 500: Whop tries again
+  // a dispute (chargeback) is told to the shop at once: it has a deadline
+  if ((ev.type ?? "").startsWith("dispute")) c.ctx.waitUntil(shopDispute(c, { payment, type: ev.type ?? "dispute", dispute: ev.data ?? {} }).catch(() => undefined));
   await c.env.KV.put(seen, "1", { expirationTtl: 7 * 24 * 3600 });
   return json({ ok: true });
 }

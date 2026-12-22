@@ -138,7 +138,10 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (panelde D72): Telegram'da "📧 Müşteriye gönder" (ikinci
       dokunuşla), panelde "E-postayla gönder"; okuma müşterinin dilinde e-postanın içinde, İngilizce ve İspanyolcada PDF ekli.
       Hepsi gidince sipariş sitede "Teslim edildi".
-- [ ] **[Sen]** Gerçek ödeme denemesinde okumayı Telegram'dan "Müşteriye gönder" ile kendine gönder; e-postaya bak.
+- [x] **[Sen]** (2026-12-22) Test siparişiyle okuma e-postası denendi: orders@ ve Hotmail'e geldi (Hotmail birkaç dakika geç).
+- [x] **[Ben]** Sipariş e-postaları: müşteriye sipariş onayı, iade talebi alındı, iade yapıldı, iade talebi reddedildi (5 dilde);
+      orders@wizyclub.com'a yeni sipariş, iade, itiraz, okuma yazılamadı, teslim sözü geçti. Her biri bir kez gider.
+- [ ] **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
 - [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi; yayınlanınca asistan kişisel
       verileri de görür (panelde `WIZY_PERSONAL`).
 
