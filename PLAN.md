@@ -96,6 +96,27 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [ ] **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
       ortak e-posta çıkış listesi.
 
+## 3c. Etsy bağımlılığını sıfırlamak — öncelikli (kullanıcının kararı, 2026-12-22)
+
+Amaç: site Etsy'ye hiçbir şeyle bağlı kalmasın (veri, bağlantı, ad, kod), SEO ve Google doğru çalışsın. Sıra önemli:
+yorumlar Etsy API'sinden geliyor; API bırakılınca Etsy'nin şartları gereği o veriler de silinmeli, o yüzden önce kendi
+yorumlarımız gelir. Ürün kodları bitti (yukarıda); canonical/hreflang düzeltmesi yapıldı (2026-12-22).
+
+- [ ] **[Sen]** Yorumlar: kendi yorum sistemimiz mi (teslimden sonra müşteriye 5 dilde e-posta, sitede yıldız ve yorum;
+      Google'da yıldızlar ancak böyle görünebilir), Etsy yorumları ne zamana kadar kalsın.
+- [ ] **[Ben]** Satın al düğmesi Etsy'ye hiç gitmesin: her okuma sitede satılır; Whop fiyatı tutmayan kısa anda düğme
+      "birazdan" der, Etsy'ye göndermez (`product.etsyNote`, `etsyLink()` kalkar).
+- [ ] **[Ben]** Arama motoru bilgisi (schema.org): teklifin adresi kendi sayfamız, `sameAs`'tan Etsy çıkar; kendi
+      yorumlarımız gelince `aggregateRating` ve `Review` eklenir. Google Rich Results testiyle her sayfa türü denenir.
+- [ ] **[Ben]** Ana sayfa: Etsy puanı, Etsy'deki mağaza fotoğrafı ve "Tüm yorumlar" (Etsy) bağlantısı yerine kendi
+      verimiz (fotoğraf R2'ye, puan kendi yorumlarımızdan).
+- [ ] **[Ben]** Etsy API'si bırakılır: `sync-etsy.ts`, `src/data/etsy/`, panel D1'inden isim okuma, Etsy anahtarları
+      (GitHub secrets), alt bilgideki Etsy bildirimi (API kullanılmayınca gerekmez); `products.etsy_listing_id` / `etsy_url`
+      boşalır, `product_old_ids` ve yönlendirmeler kalır.
+- [ ] **[Ben]** Kod ve metin temizliği: `src/lib/etsy.ts` → `shop.ts`, `etsySized` vb. adlar, yorumlar, `ui.ts`'teki
+      Etsy anahtarları; "mağazanın mesajları" gibi teslim metinleri sitenin kendi teslim yoluna göre.
+- [ ] **[Ben]** Son kontrol: Search Console (yönlendirmeler, dizin, canonical), site haritası, Bing, kırık bağlantı taraması.
+
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
