@@ -91,7 +91,7 @@ const REASON_WORDS: Record<(typeof REASONS)[number], string> = {
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
 
 /** The shop is told of a refund request (in Turkish: it is for the shop, not the buyer). */
-async function tellOrders(c: Ctx, r: { order: Row; email: string; name: string; reason: (typeof REASONS)[number]; note: string | null }) {
+export async function tellOrders(c: Ctx, r: { order: Row; email: string; name: string; reason: (typeof REASONS)[number]; note: string | null }) {
   const no = r.order.id.replace(/^pay_/, "").slice(0, 8).toUpperCase();
   const paid = `${r.order.total.toFixed(2)} ${r.order.currency.toUpperCase()}`;
   const rows: [string, string][] = [
