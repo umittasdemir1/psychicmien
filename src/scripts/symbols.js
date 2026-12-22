@@ -23,8 +23,13 @@ if (root) {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
   mark();
 
+  // the letters stay at the middle of the screen while the dictionary is in view, and fade away outside it
+  const rail = root.querySelector(".az");
+  const list = root.querySelector(".symbols-main");
+  new IntersectionObserver(([e]) => rail.classList.toggle("shown", e.isIntersecting), { rootMargin: "-45% 0px -45% 0px" }).observe(list);
+
   // a tap on a letter: to its first symbol shown (the search may have hidden the first one)
-  root.querySelector(".az").addEventListener("click", (e) => {
+  rail.addEventListener("click", (e) => {
     const a = e.target.closest("a");
     if (!a) return;
     e.preventDefault();

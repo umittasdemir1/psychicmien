@@ -304,15 +304,29 @@ main > .guide-page {
   align-items: start;
 }
 
+/* Fixed at the middle of the screen's start edge (it does not move with the page or the header), shown while the
+   dictionary is on screen (src/scripts/symbols.js adds .shown); the grid's first column keeps its room. */
 .az {
-  position: sticky;
-  inset-block-start: calc(var(--bar, 2rem) + 0.75rem);
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: var(--gutter-wide);
+  z-index: 5;
+  inline-size: 2.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-block-size: calc(100svh - var(--bar, 2rem) - 1.5rem);
+  max-block-size: calc(100svh - 2rem);
   overflow-y: auto;
   scrollbar-width: none;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.az.shown {
+  opacity: 1;
+  visibility: visible;
 }
 
 .az a {
@@ -459,3 +473,6 @@ main > .guide-page {
 
 .trait-lists { margin-block-start: 2rem; }
 .sign-facts { margin-block-start: 0.4rem; }
+
+/* the letters are fixed (out of the grid): the cards keep the second column, beside the letters' room */
+.symbols-main { grid-column: 2; }
