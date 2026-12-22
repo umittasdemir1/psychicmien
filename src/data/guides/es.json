@@ -1,0 +1,901 @@
+{
+ "ui": {
+  "guides": "Guías",
+  "tarotTitle": "Significado de las cartas del tarot",
+  "tarotLead": "Las 22 cartas de los arcanos mayores de nuestra propia baraja ilustrada: qué significa cada una al derecho y al revés, en el amor, en el trabajo y en una tirada de sí o no.",
+  "tarotSeoTitle": "Significado de las 22 cartas de los arcanos mayores del tarot",
+  "tarotSeoDescription": "Descubre qué significa cada arcano mayor al derecho y al revés, en el amor, en el trabajo y el dinero, y en una tirada de sí o no. Una guía clara, ilustrada y gratuita.",
+  "cardSeoTitle": "{card} en el tarot: significado al derecho, al revés y en el amor",
+  "keywords": "Palabras clave",
+  "upright": "Al derecho",
+  "reversed": "Al revés",
+  "love": "En el amor",
+  "career": "Trabajo y dinero",
+  "yesNo": "En una tirada de sí o no",
+  "yes": "Sí",
+  "no": "No",
+  "maybe": "Aún no está claro",
+  "yesText": "En una tirada de sí o no, {card} se inclina por el sí.",
+  "noText": "En una tirada de sí o no, {card} se inclina por el no.",
+  "maybeText": "En una tirada de sí o no, {card} sugiere que la respuesta aún no está clara.",
+  "advice": "El consejo de la carta",
+  "prevCard": "Carta anterior",
+  "nextCard": "Carta siguiente",
+  "allCards": "Todas las cartas",
+  "tarotCtaTitle": "Hazles tu pregunta a las cartas",
+  "tarotCtaText": "Saca tres cartas gratis para explorar tu pasado, presente y futuro, o pídele a Mien una tirada completa.",
+  "tarotCtaFree": "Lectura de tarot gratis",
+  "tarotCtaReadings": "Lecturas de tarot",
+  "about": "Sobre {sign}",
+  "element": "Elemento",
+  "modality": "Modalidad",
+  "planet": "Planeta regente",
+  "strengths": "Fortalezas",
+  "challenges": "Retos",
+  "inLove": "{sign} en el amor",
+  "atWork": "{sign} en el trabajo",
+  "matches": "Signos más compatibles",
+  "fire": "Fuego",
+  "earth": "Tierra",
+  "air": "Aire",
+  "water": "Agua",
+  "cardinal": "Cardinal",
+  "fixed": "Fijo",
+  "mutable": "Mutable",
+  "mars": "Marte",
+  "venus": "Venus",
+  "mercury": "Mercurio",
+  "moon": "Luna",
+  "sun": "Sol",
+  "pluto": "Plutón",
+  "jupiter": "Júpiter",
+  "saturn": "Saturno",
+  "uranus": "Urano",
+  "neptune": "Neptuno",
+  "coffeeTitle": "Lectura del café turco",
+  "coffeeLead": "Cómo se prepara y se lee la taza, y qué significados se atribuyen a las figuras que aparecen en ella.",
+  "coffeeSeoTitle": "Lectura del café turco: cómo leer una taza de café",
+  "coffeeSeoDescription": "Una guía sencilla para leer el café turco: cómo prepararlo, dar la vuelta a la taza, leer el borde, el fondo y el plato, e interpretar los símbolos más comunes.",
+  "prepareTitle": "Cómo preparar la taza",
+  "readTitle": "Cómo leer la taza",
+  "tipsTitle": "Lo que conviene saber",
+  "symbolsTitle": "Símbolos en la taza de café",
+  "symbolsLead": "Las figuras que más suelen aparecer en una taza de café y cómo se interpretan según la tradición.",
+  "symbolsSeoTitle": "Símbolos del café turco y sus significados",
+  "symbolsSeoDescription": "Un diccionario de los símbolos más comunes en la lectura del café turco: desde pájaros y peces hasta caminos, anillos y corazones, con su significado tradicional.",
+  "symbolsFind": "Busca un símbolo",
+  "symbolsNone": "No encontramos ningún símbolo con ese nombre. Prueba con otra palabra.",
+  "symbolsAll": "Ver los {n} símbolos",
+  "coffeeCtaTitle": "Pídele a Mien que lea tu taza",
+  "coffeeCtaText": "Mien prepara y bebe el café por ti, lee las figuras que quedan en la taza y te cuenta por escrito qué le sugieren sobre tus preguntas.",
+  "coffeeCtaButton": "Lectura de la taza de café",
+  "quizTitle": "¿Qué lectura es para ti?",
+  "quizLead": "Responde tres preguntas breves y te sugerimos una lectura según lo que tengas en mente.",
+  "quizSeoTitle": "¿Qué lectura es para ti? Un test de tres preguntas",
+  "quizSeoDescription": "Responde tres preguntas breves sobre lo que tienes en mente y descubre qué tipo de lectura encaja mejor contigo: de tarot, intuitiva, de amor o de café turco.",
+  "quizStart": "Empezar",
+  "quizStep": "Pregunta {n} de {total}",
+  "quizBack": "Volver",
+  "quizAgain": "Volver a empezar",
+  "quizResult": "Tu lectura",
+  "quizAlso": "Otras lecturas que podrían interesarte",
+  "quizSee": "Ver las lecturas",
+  "quiz": {
+   "questions": [
+    {
+     "q": "¿En qué piensas más en este momento?",
+     "answers": [
+      {
+       "id": "love",
+       "text": "En alguien a quien quiero o en una relación"
+      },
+      {
+       "id": "soulmate",
+       "text": "En si conoceré a la persona adecuada"
+      },
+      {
+       "id": "work",
+       "text": "En el trabajo, el dinero o un paso importante"
+      },
+      {
+       "id": "decision",
+       "text": "En una decisión que tengo que tomar"
+      },
+      {
+       "id": "dream",
+       "text": "En un sueño que no se me va de la cabeza"
+      },
+      {
+       "id": "path",
+       "text": "En quién soy y hacia dónde va mi vida"
+      }
+     ]
+    },
+    {
+     "q": "¿Qué tipo de respuesta te ayudaría más?",
+     "answers": [
+      {
+       "id": "yesno",
+       "text": "Un sí o un no claro"
+      },
+      {
+       "id": "when",
+       "text": "Una idea de cuándo podría pasar algo"
+      },
+      {
+       "id": "picture",
+       "text": "Una visión completa y detallada"
+      },
+      {
+       "id": "guidance",
+       "text": "Un poco de orientación sin tener que contar mucho"
+      }
+     ]
+    },
+    {
+     "q": "¿Qué tipo de lectura te llama más la atención?",
+     "answers": [
+      {
+       "id": "cards",
+       "text": "Las cartas del tarot"
+      },
+      {
+       "id": "intuition",
+       "text": "Solo la intuición"
+      },
+      {
+       "id": "coffee",
+       "text": "Una taza de café turco"
+      },
+      {
+       "id": "any",
+       "text": "Cualquiera, prefiero que elija Mien"
+      }
+     ]
+    }
+   ],
+   "results": {
+    "love": "Estás pensando en alguien y en lo que hay entre ustedes. Una lectura de amor explora lo que esa persona podría sentir, el vínculo y hacia dónde podría ir.",
+    "soulmate": "Te preguntas si conocerás a la persona adecuada y cuándo podrían cruzarse sus caminos. Una lectura de alma gemela te invita a pensar en el tipo de amor que te gustaría encontrar.",
+    "career": "Tienes el trabajo y el dinero en mente. Una lectura laboral te invita a pensar en tu próximo paso, en cuándo darlo y en qué podría ayudarte a avanzar.",
+    "tarot": "Quieres ver la situación en conjunto. En una lectura de tarot, Mien hace una tirada sobre tu pregunta y te explica qué sugiere cada carta.",
+    "blind": "Prefieres no contar mucho. Para una lectura a ciegas basta con tu nombre y unos datos básicos. No tienes que hacer ninguna pregunta: Mien te cuenta qué le sugieren las cartas.",
+    "psychic": "Te interesa la intuición. En una lectura intuitiva, Mien te cuenta con palabras sencillas qué percibe sobre ti y tu pregunta.",
+    "yesno": "Buscas una respuesta clara. En una lectura de sí o no, Mien aborda una sola pregunta y te explica por qué la tirada se inclina hacia una respuesta u otra.",
+    "timing": "Quieres saber cuándo podría pasar algo. Una lectura de tiempos explora los próximos meses y señala en qué momentos la lectura sugiere que podría haber cambios.",
+    "dream": "Hay un sueño al que sigues dando vueltas. Una interpretación de sueños explora sus símbolos y lo que podrían significar para ti.",
+    "akashic": "Te haces preguntas sobre tu camino y tu alma. Una lectura de registros akáshicos te invita a reflexionar sobre lo que se repite en tu vida, lo que has aprendido y lo que le da sentido a tu camino.",
+    "coffee": "Te llama la atención la lectura del café. Mien prepara y bebe el café turco por ti y luego interpreta las figuras que quedan en la taza, siguiendo la tradición."
+   }
+  }
+ },
+ "coffee": {
+  "intro": "La lectura del café turco, o kahve falı, consiste en buscar formas reconocibles en los posos que quedan en la taza. Quien hace la lectura vuelca la taza sobre el platillo, deja que los posos se asienten y se inspira en las figuras para contar una historia sobre la persona que bebió el café.\n\nEsta costumbre forma parte de la cultura del café turco, que tomó forma en la época otomana. Es habitual compartirla con amigos o familiares después del café. No hay un único modo de leer: los significados varían de una persona a otra, y una misma figura puede contar una historia distinta en otra taza. Disfruta la lectura como una forma de reflexionar, no como una predicción.",
+  "prepare": [
+   {
+    "title": "Prepara el café en un cezve",
+    "text": "Mide una tacita de agua fría y viértela en un cezve, el recipiente de mango largo que se usa para preparar café turco. Añade café turco molido muy fino y, si quieres, azúcar. Remueve antes de ponerlo al fuego. Caliéntalo suavemente hasta que suba la espuma, retíralo del fuego y sírvelo en la taza sin colar los posos."
+   },
+   {
+    "title": "Bebe despacio y pide un deseo",
+    "text": "Deja que los posos se asienten un momento y bebe a sorbos. Detente cuando llegues a la capa espesa del fondo: deja los posos y un chorrito de café para que se deslicen al voltear la taza. Piensa en un deseo o una pregunta. No tienes que contárselo a nadie."
+   },
+   {
+    "title": "Voltea la taza",
+    "text": "Coloca el platillo boca abajo sobre la taza. Sujeta bien las dos piezas y dales la vuelta en un solo movimiento, de modo que la taza quede boca abajo sobre el platillo. Déjalas sobre una superficie plana. El café que queda arrastrará parte de los posos por las paredes interiores de la taza."
+   },
+   {
+    "title": "Deja que la taza se enfríe",
+    "text": "Deja la taza boca abajo hasta que esté fría al tacto. No hace falta medir el tiempo. Mientras esperas, el café sobrante cae al platillo y los posos forman líneas y manchas. Procura no levantar la taza para mirar antes de que se enfríe."
+   },
+   {
+    "title": "Levanta la taza",
+    "text": "Levanta la taza del platillo en línea recta y ponla boca arriba sin agitarla. Sostenla donde puedas ver bien las paredes interiores y el fondo. Fíjate en qué figura te llama primero la atención y luego gira la taza despacio, sujetándola por el asa. Ten el platillo a mano si también quieres leerlo."
+   }
+  ],
+  "read": [
+   {
+    "title": "Empieza por el asa",
+    "text": "En una forma habitual de leer la taza, el asa representa a quien bebió el café. Empieza por los posos más cercanos y busca figuras que puedan relacionarse con su hogar, su vida diaria o sus vínculos más cercanos. Según lo que veas en el resto de la taza, una figura del lado opuesto podría evocar a alguien o algo ajeno a su entorno más inmediato."
+   },
+   {
+    "title": "Mira cerca del borde",
+    "text": "El borde suele asociarse con el futuro cercano o con algo que ya está ocurriendo. Un pájaro en la parte alta, por ejemplo, podría recordarte una conversación o una noticia a la que le has estado dando vueltas. Usa el borde como una referencia para pensar en lo que sientes cercano, no como un calendario para fijar fechas."
+   },
+   {
+    "title": "Lee el fondo",
+    "text": "No todo el mundo interpreta el fondo del mismo modo. Hay quien lo relaciona con el pasado, sobre todo con experiencias que aún pesan. Otras personas lo asocian con un futuro más lejano o con algo que necesita más tiempo. Elige una de estas maneras de leerlo antes de empezar y no tomes cada mancha oscura como un problema."
+   },
+   {
+    "title": "Mira el platillo",
+    "text": "Hay quien mira el platillo para añadir una última observación sobre el deseo que se formuló antes de voltear la taza. Un rastro que va hacia fuera podría sugerir movimiento o la idea de dejar algo atrás. Si los posos se juntan en un punto, podrían recordarte algo que aún te ronda la cabeza. No todo el mundo lee el platillo, y sus marcas no deciden si un deseo se cumple."
+   },
+   {
+    "title": "Fíjate en la forma y la nitidez",
+    "text": "Empieza por las siluetas que reconoces sin esfuerzo. Una figura bien definida suele tener más peso que una borrosa, y las marcas cercanas pueden cambiar su sentido. Un pájaro junto a un camino, por ejemplo, podría sugerir noticias sobre un viaje. Si una marca puede parecer tres cosas distintas, déjala abierta a interpretación en vez de forzar un significado."
+   }
+  ],
+  "tips": [
+   "Usa una taza lisa y de color claro para distinguir bien los contornos de los posos.",
+   "Antes de compartir tu interpretación, pregúntale a quien bebió el café qué figuras ve.",
+   "Lee juntas dos figuras cercanas antes de buscar su significado por separado.",
+   "Toma la lectura como una conversación, no como un motivo para tomar una decisión importante."
+  ],
+  "symbols": [
+   {
+    "id": "anchor",
+    "name": "Ancla",
+    "meaning": "El ancla suele asociarse con la estabilidad, el compromiso o un lugar donde te sientes a gusto. Junto a un camino, puede sugerir que estás sopesando la tranquilidad de quedarte y las ganas de partir."
+   },
+   {
+    "id": "angel",
+    "name": "Ángel",
+    "meaning": "Un ángel suele evocar bondad, consuelo o el apoyo de alguien a quien le importas. Puede recordarte que no tienes que hacerte cargo de todo sin ayuda."
+   },
+   {
+    "id": "apple",
+    "name": "Manzana",
+    "meaning": "La manzana suele representar el aprendizaje, la satisfacción o una opción que te atrae. Cerca de un libro, puede evocar el gusto de aprender algo nuevo o de explorar un tema que te da curiosidad."
+   },
+   {
+    "id": "arrow",
+    "name": "Flecha",
+    "meaning": "La flecha suele indicar un rumbo o un movimiento. Mira qué figura señala su punta y piensa si guarda relación con una decisión, un mensaje o el próximo paso."
+   },
+   {
+    "id": "baby",
+    "name": "Bebé",
+    "meaning": "Un bebé suele representar algo nuevo que necesita cuidado, como una idea, un papel que acabas de asumir o una relación. No tiene por qué interpretarse como una señal de embarazo."
+   },
+   {
+    "id": "bell",
+    "name": "Campana",
+    "meaning": "La campana se asocia con un anuncio, una invitación o una noticia que te llama la atención. Junto a una taza o una flor, puede hacerte pensar en una reunión."
+   },
+   {
+    "id": "bird",
+    "name": "Pájaro",
+    "meaning": "Un pájaro suele interpretarse como una noticia, un mensaje o el contacto con alguien que está lejos. Su posición y las figuras cercanas pueden sugerir de qué trata ese mensaje."
+   },
+   {
+    "id": "boat",
+    "name": "Barca",
+    "meaning": "Una barca suele sugerir un viaje corto o un cambio de aires. También puede evocar una forma de atravesar una situación sin prisas."
+   },
+   {
+    "id": "book",
+    "name": "Libro",
+    "meaning": "El libro se asocia con el estudio, el conocimiento o algo que aún no llegas a comprender. Si está abierto, puede sugerir que compartas lo que sabes; si está cerrado, puede evocar algo que prefieres guardar para ti."
+   },
+   {
+    "id": "bridge",
+    "name": "Puente",
+    "meaning": "El puente suele sugerir una conexión entre personas, lugares o etapas de la vida que parecían distantes. Fíjate en las marcas que hay a cada lado para ver qué podría unir."
+   },
+   {
+    "id": "butterfly",
+    "name": "Mariposa",
+    "meaning": "La mariposa suele evocar un cambio, un ánimo más ligero o un gusto pasajero. También puede sugerir intereses que van y vienen antes de que te decidas por uno."
+   },
+   {
+    "id": "camel",
+    "name": "Camello",
+    "meaning": "El camello suele sugerir resistencia, paciencia o un viaje largo. Puede hablar de un avance constante, sobre todo cuando alcanzar una meta lleva más tiempo del que esperabas."
+   },
+   {
+    "id": "candle",
+    "name": "Vela",
+    "meaning": "La vela suele representar esperanza, atención o un poco más de claridad sobre una pregunta. Junto a un libro, podría sugerir que te tomes un tiempo para averiguar lo que aún no sabes."
+   },
+   {
+    "id": "cat",
+    "name": "Gato",
+    "meaning": "Un gato puede sugerir independencia, discreción o señales contradictorias en una amistad. En vez de dar por hecho que no puedes confiar en alguien, distingue lo que sabes de lo que estás suponiendo."
+   },
+   {
+    "id": "circle",
+    "name": "Círculo",
+    "meaning": "El círculo suele representar el cierre de una etapa, la unión o una situación que se repite. Un contorno bien cerrado puede sugerir que algo se siente resuelto; una abertura puede dejar la historia sin cerrar."
+   },
+   {
+    "id": "cloud",
+    "name": "Nube",
+    "meaning": "La nube suele sugerir incertidumbre, distracción o un bajón pasajero. Si las figuras a su alrededor son más nítidas, hay quien interpreta que una preocupación empieza a disiparse."
+   },
+   {
+    "id": "clover",
+    "name": "Trébol",
+    "meaning": "El trébol, sobre todo si tiene cuatro hojas, suele asociarse con la suerte o una oportunidad que llega en buen momento. Puede invitarte a notar una pequeña posibilidad que normalmente pasarías por alto."
+   },
+   {
+    "id": "coin",
+    "name": "Moneda",
+    "meaning": "La moneda suele asociarse con el dinero, el intercambio o el reconocimiento de un esfuerzo. Tómala como una invitación a pensar en lo que para ti vale la pena, no como un anuncio de ganancias."
+   },
+   {
+    "id": "cross",
+    "name": "Cruz",
+    "meaning": "La cruz suele interpretarse como una dificultad, un deber o dos responsabilidades que coinciden. También puede tener un sentido espiritual, según lo que la figura le evoque a quien bebió el café."
+   },
+   {
+    "id": "crown",
+    "name": "Corona",
+    "meaning": "La corona suele apuntar al reconocimiento, la autoridad o la responsabilidad que trae el hecho de destacar. Podría recordarte algún papel en el que otras personas cuentan contigo para orientarse."
+   },
+   {
+    "id": "cup",
+    "name": "Taza",
+    "meaning": "La taza suele sugerir hospitalidad, tiempo compartido o una invitación. Cerca de un corazón o una casa, puede evocar una visita agradable o una conversación entre personas que se conocen bien."
+   },
+   {
+    "id": "dog",
+    "name": "Perro",
+    "meaning": "El perro suele representar lealtad, amistad o una compañía con la que puedes contar. Cerca del asa, podría recordarte a alguien cuyo apoyo ya forma parte de tu día a día."
+   },
+   {
+    "id": "door",
+    "name": "Puerta",
+    "meaning": "Una puerta suele representar el acceso a algo, una elección o un cambio de circunstancias. Una puerta abierta puede leerse como una invitación; una cerrada, como un límite."
+   },
+   {
+    "id": "dove",
+    "name": "Paloma",
+    "meaning": "La paloma suele evocar paz, buena voluntad o un intento de hacer las paces. Junto a una carta, puede sugerir un mensaje pensado para aliviar la tensión."
+   },
+   {
+    "id": "eagle",
+    "name": "Águila",
+    "meaning": "El águila suele sugerir ambición, independencia o una visión más amplia de la situación. Puede reflejar tus ganas de tener más margen para tomar tus propias decisiones."
+   },
+   {
+    "id": "elephant",
+    "name": "Elefante",
+    "meaning": "El elefante suele representar fuerza, paciencia y buena fortuna. Hay quien también lo relaciona con la memoria o con el apoyo discreto de quienes te conocen desde hace años."
+   },
+   {
+    "id": "eye",
+    "name": "Ojo",
+    "meaning": "El ojo suele asociarse con la atención, la envidia o la sensación de que alguien te observa. Puede recordar al nazar, el mal de ojo en la tradición turca, sin que eso implique que alguien te desee el mal."
+   },
+   {
+    "id": "fish",
+    "name": "Pez",
+    "meaning": "El pez suele vincularse con el kısmet, la parte de buena fortuna que te toca, y con la abundancia o las oportunidades. Suele leerse como una imagen alentadora, no como una promesa concreta."
+   },
+   {
+    "id": "flower",
+    "name": "Flor",
+    "meaning": "Una flor suele sugerir aprecio, cariño o un pequeño gusto que merece atención. Varias flores juntas pueden recordarte una celebración, una visita o un gesto amable de varias personas."
+   },
+   {
+    "id": "fox",
+    "name": "Zorro",
+    "meaning": "El zorro suele asociarse con el ingenio, el tacto o las intenciones difíciles de entender. Puede invitarte a escuchar con atención sin sacar conclusiones precipitadas sobre nadie."
+   },
+   {
+    "id": "frog",
+    "name": "Rana",
+    "meaning": "La rana suele sugerir un cambio, un nuevo comienzo o un primer paso tras una etapa tranquila. Las líneas cercanas pueden dar una pista sobre dónde empieza a notarse ese movimiento."
+   },
+   {
+    "id": "goat",
+    "name": "Cabra",
+    "meaning": "La cabra suele sugerir constancia, independencia o terquedad. Cerca de una montaña, puede evocar la paciencia que hace falta para encontrar tu manera de desenvolverte en una situación exigente."
+   },
+   {
+    "id": "hand",
+    "name": "Mano",
+    "meaning": "La mano suele representar ayuda, contacto o un ofrecimiento. Una mano abierta puede sugerir generosidad; una cerrada, reserva o falta de ganas de dar un paso."
+   },
+   {
+    "id": "heart",
+    "name": "Corazón",
+    "meaning": "El corazón suele asociarse con el amor, el afecto o algo que te importa mucho. Las figuras cercanas pueden ayudarte a distinguir entre el amor de pareja, la amistad, los lazos familiares o el cuidado que te das."
+   },
+   {
+    "id": "horse",
+    "name": "Caballo",
+    "meaning": "El caballo suele sugerir energía, libertad o avance. Si parece correr, puede evocar un ritmo que se acelera; si está quieto, puede sugerir que estás guardando fuerzas."
+   },
+   {
+    "id": "horseshoe",
+    "name": "Herradura",
+    "meaning": "La herradura suele interpretarse como símbolo de buena suerte o protección. Hay quien se fija en hacia dónde apunta la abertura, aunque no todas las tradiciones le dan importancia a su orientación."
+   },
+   {
+    "id": "house",
+    "name": "Casa",
+    "meaning": "La casa suele representar el hogar, la familia o el sentido de pertenencia. Cerca del asa, puede sugerir tu entorno actual; junto a un camino, podría hacerte pensar en una visita o una mudanza."
+   },
+   {
+    "id": "key",
+    "name": "Llave",
+    "meaning": "La llave suele asociarse con el acceso a algo, una respuesta o una forma de avanzar. Junto a una puerta, puede sugerir que cómo entras importa tanto como tener la posibilidad de hacerlo."
+   },
+   {
+    "id": "ladder",
+    "name": "Escalera",
+    "meaning": "La escalera suele sugerir un progreso gradual, un ascenso o un aprendizaje paso a paso. Los peldaños pueden llamar tu atención sobre el esfuerzo necesario, no solo sobre la meta."
+   },
+   {
+    "id": "letters_and_numbers",
+    "name": "Letras y números",
+    "meaning": "Las letras suelen leerse como iniciales o como guiños a nombres y lugares. Los números pueden recordarte una fecha, una cantidad o un plazo, pero no sirven para fijar fechas con certeza."
+   },
+   {
+    "id": "lion",
+    "name": "León",
+    "meaning": "El león suele representar valentía, orgullo o liderazgo. Puede recordarte a alguien de carácter fuerte o una situación en la que te gustaría hablar con más confianza."
+   },
+   {
+    "id": "moon",
+    "name": "Luna",
+    "meaning": "La luna suele vincularse con las emociones, la imaginación o los cambios de ánimo. Una media luna puede sugerir que algo todavía está tomando forma; una luna llena, que empiezas a entender mejor lo que sientes."
+   },
+   {
+    "id": "mountain",
+    "name": "Montaña",
+    "meaning": "La montaña suele representar un obstáculo, una meta exigente o algo que requiere tiempo. Una línea a su lado puede sugerir que hay una forma de rodear la dificultad en vez de afrontarla de frente."
+   },
+   {
+    "id": "owl",
+    "name": "Búho",
+    "meaning": "El búho puede representar la observación atenta, el buen juicio o la sabiduría. Hay quien lo toma como una señal de cautela: quizá valga la pena observar un poco más antes de reaccionar."
+   },
+   {
+    "id": "peacock",
+    "name": "Pavo real",
+    "meaning": "El pavo real suele asociarse con la belleza, el orgullo o las ganas de que te vean. Con la cola desplegada, puede sugerir una celebración o llevarte a pensar en cuánto te importan las apariencias."
+   },
+   {
+    "id": "rabbit",
+    "name": "Conejo",
+    "meaning": "El conejo suele sugerir rapidez, sensibilidad o un cambio repentino de opinión. Hay quien ve en él una oportunidad que te toma por sorpresa; otras personas ven ganas de dar un paso atrás."
+   },
+   {
+    "id": "ring",
+    "name": "Anillo",
+    "meaning": "El anillo suele representar una promesa, un acuerdo o un compromiso. Puede sugerir un vínculo de pareja, pero también una amistad o una responsabilidad compartida."
+   },
+   {
+    "id": "road",
+    "name": "Camino",
+    "meaning": "El camino suele leerse como un viaje, un rumbo o una decisión que ya empieza a tomar forma. Una bifurcación puede sugerir varias opciones; una curva, un cambio de planes."
+   },
+   {
+    "id": "rose",
+    "name": "Rosa",
+    "meaning": "La rosa suele simbolizar afecto, admiración o amor romántico. Si se ven las espinas, hay quien las interpreta como un recordatorio de que puedes mostrar cariño y poner límites a la vez."
+   },
+   {
+    "id": "scissors",
+    "name": "Tijeras",
+    "meaning": "Las tijeras suelen asociarse con una separación, un recorte o la decisión de no seguir con algo. Pueden hablar de simplificar un plan, no necesariamente de terminar una relación."
+   },
+   {
+    "id": "ship",
+    "name": "Barco",
+    "meaning": "Un barco suele sugerir un viaje más largo, contacto con lugares lejanos o un cambio de mayor alcance. El rumbo que parece llevar puede relacionarlo con otra figura de la taza."
+   },
+   {
+    "id": "snake",
+    "name": "Serpiente",
+    "meaning": "La serpiente suele asociarse con la cautela, la rivalidad o algo difícil de interpretar. Hay quien ve en la muda de piel una imagen de renovación. En cualquier caso, no es prueba de una traición."
+   },
+   {
+    "id": "spider",
+    "name": "Araña",
+    "meaning": "La araña suele representar paciencia, trabajo cuidadoso o una red de vínculos. Si está rodeada de líneas enredadas, podría recordarte una situación en la que intervienen varias personas."
+   },
+   {
+    "id": "square",
+    "name": "Cuadrado",
+    "meaning": "El cuadrado suele asociarse con el orden, la seguridad o los límites claros. Puede evocar la tranquilidad de una rutina previsible o una situación en la que sientes que tienes poco margen."
+   },
+   {
+    "id": "star",
+    "name": "Estrella",
+    "meaning": "La estrella suele sugerir esperanza, ánimo o reconocimiento. La figura más cercana puede dar una pista sobre dónde encuentras ese aliento: en una relación, un proyecto o una decisión."
+   },
+   {
+    "id": "sun",
+    "name": "Sol",
+    "meaning": "El sol suele asociarse con la calidez, la claridad o un mejor ánimo. Junto a una nube, puede sugerir que una parte de lo que te confundía empieza a verse más clara."
+   },
+   {
+    "id": "tree",
+    "name": "Árbol",
+    "meaning": "El árbol suele simbolizar las raíces, los vínculos familiares o un crecimiento lento. Las raíces pueden llevarte a pensar en tus orígenes, mientras que las ramas abiertas pueden sugerir nuevos vínculos."
+   },
+   {
+    "id": "triangle",
+    "name": "Triángulo",
+    "meaning": "El triángulo suele asociarse con una oportunidad, una tensión o una situación en la que coinciden tres personas o prioridades. Las figuras junto a sus vértices pueden ayudarte a elegir entre esas interpretaciones."
+   },
+   {
+    "id": "umbrella",
+    "name": "Paraguas",
+    "meaning": "El paraguas suele sugerir refugio, apoyo o la conveniencia de prepararte un poco. Cerca de una nube, puede señalar algo que te da tranquilidad mientras una pregunta sigue sin respuesta."
+   },
+   {
+    "id": "wings",
+    "name": "Alas",
+    "meaning": "Las alas suelen asociarse con la libertad, el movimiento o las noticias que llegan de lejos. Si no se distingue la silueta de un pájaro, pueden sugerir que quieres más espacio para explorar una idea o hacer un cambio."
+   }
+  ]
+ },
+ "zodiac": {
+  "aries": {
+   "overview": "Aries suele sentirse en su elemento al empezar algo, cuando todavía puede probar una idea sin que todas las reglas estén escritas. Tiende a aprender haciendo y quizá confíe más en lo que ve en la práctica que en lo que suena bien después de una larga conversación. Su franqueza puede resultar refrescante, sobre todo cuando los demás esperan a que alguien se anime a decir lo que piensa.\n\nEsa disposición a actuar puede parecer seguridad, incluso cuando Aries todavía está tanteando el terreno. A veces le cuesta más esperar que arriesgarse, y una reacción sincera puede sonar más cortante de lo que pretendía. Una breve pausa no le quita empuje: le ayuda a aprovecharlo mejor.",
+   "strengths": [
+    "Valor para empezar",
+    "Franqueza al hablar",
+    "Rapidez para pasar a la acción",
+    "Capacidad de animar a otros a intentarlo"
+   ],
+   "challenges": [
+    "Pasar por alto detalles por las prisas",
+    "Hablar antes de pensar",
+    "Impacientarse con los retrasos"
+   ],
+   "love": "En el amor, Aries suele mostrar su interés sin rodeos y disfruta haciendo planes en vez de dejar a la otra persona adivinando. Puede atraerle alguien con opiniones e intereses propios, capaz de discrepar sin sentir que la relación está en juego. Cuando la conversación se calienta, a Aries puede venirle bien una pausa en lugar de intentar resolverlo todo en el momento. Si su pareja se la pide con claridad y sin dejar de mostrarle cariño, quizá le resulte más fácil retomar la conversación y escuchar.",
+   "work": "En el trabajo, Aries suele desenvolverse bien cuando tiene un problema concreto y libertad para abordarlo. Puede ser quien ponga en marcha un proyecto estancado o se ofrezca a probar una idea prometedora. Cuando pasa la novedad, saber qué falta para terminar y contar con algunas revisiones intermedias puede ayudarle a prestar a los últimos detalles la misma atención que puso al principio."
+  },
+  "taurus": {
+   "overview": "Tauro suele tomarse su tiempo para conocer a una persona, un lugar o una idea. Se fija en lo que da gusto tener cerca día tras día: una silla cómoda, una rutina que deja espacio para descansar o alguien que cumple su palabra. Para este signo, la confianza suele crecer con el trato, por muy buena que haya sido la primera impresión.\n\nCuando encuentra algo que valora, a Tauro puede costarle soltarlo. Esa constancia le ayuda a seguir con una tarea difícil hasta ver avances, aunque también puede llevarle a mantener una costumbre que ya no le sirve. Los cambios suelen resultarle más llevaderos cuando puede hacerlos a un ritmo que le permite familiarizarse con lo nuevo.",
+   "strengths": [
+    "Constancia para llevar las cosas a término",
+    "Paciencia para practicar",
+    "Gestos prácticos de cuidado",
+    "Buen ojo para la calidad"
+   ],
+   "challenges": [
+    "Aferrarse a algo más de la cuenta",
+    "Resistirse a los cambios bruscos",
+    "Seguir haciendo algo por costumbre"
+   ],
+   "love": "Tauro suele expresar cariño con cosas con las que su pareja puede contar: una comida preparada pensando en ella, una tarde sin prisas o una promesa que recuerda semanas después. Puede buscar a alguien que cumpla su palabra y no confunda un ritmo más lento con falta de interés. Las rutinas compartidas pueden crear intimidad, pero vale la pena comprobar que sigan funcionando para ambos. Un pequeño cambio hablado de antemano puede sentar mejor que cambiarlo todo de golpe.",
+   "work": "En el trabajo, Tauro suele disfrutar al ver cómo algo toma forma con un esfuerzo constante. Puede tener buen ojo para distinguir lo que durará, sobre todo cuando los demás están pendientes de entregar cuanto antes. Los cambios bruscos de rumbo pueden frustrarle. Entender por qué cambió el plan y qué se puede conservar quizá le ayude a adaptarse sin sentir que el esfuerzo anterior fue en vano."
+  },
+  "gemini": {
+   "overview": "Géminis suele aclarar sus ideas al hablar de ellas, hacer una pregunta o mirarlas desde otro ángulo. Puede encontrar una relación entre dos temas que otros han tratado por separado. Una conversación con Géminis puede ir deprisa, pero los cambios de tema no siempre son al azar. A veces, un comentario al pasar le ayuda a dar con lo que quería decir.\n\nTener intereses variados puede ayudar a Géminis a entender cómo piensan distintas personas. También puede dificultarle elegir a qué prestar atención, sobre todo cuando aparece algo nuevo antes de que termine lo anterior. Quizá le sirva distinguir entre una idea que vale la pena explorar y otra a la que quiere dedicar tiempo de verdad.",
+   "strengths": [
+    "Hacer preguntas útiles",
+    "Encontrar conexiones inesperadas",
+    "Explicar ideas con claridad",
+    "Adaptarse a información nueva"
+   ],
+   "challenges": [
+    "Dispersar la atención",
+    "Dejar cosas a medias",
+    "Dar rodeos al hablar de lo que siente"
+   ],
+   "love": "Géminis suele disfrutar de una relación en la que la conversación puede pasar de una tontería a un tema serio sin previo aviso. Compartir la curiosidad importa, pero también puede importar que cada quien tenga sus propios intereses y algo nuevo que contar. Una pareja que escuche sin tomar cada idea como una opinión definitiva puede ayudar a Géminis a hablar con sinceridad. Cuando cuesta expresar un sentimiento, quizá le convenga decir cómo se siente en vez de convertirlo en un tema interesante de debate.",
+   "work": "En el trabajo, Géminis suele plantear preguntas útiles al comienzo de un proyecto y puede ayudar a que se entiendan personas con conocimientos distintos. La variedad de tareas puede mantener su interés, siempre que las prioridades estén claras. Dejar por escrito qué se decidió, quién se encarga del siguiente paso y para cuándo puede evitar que una conversación animada se quede en eso."
+  },
+  "cancer": {
+   "overview": "Cáncer suele fijarse en lo que hace que un lugar o una relación le dé la confianza necesaria para sentirse a gusto. Puede recordar detalles que otros olvidan, como lo que alguien dijo antes de un día difícil o cómo le gusta que lo reciban al llegar a casa. Este signo suele notar los cambios de tono y de ánimo, aunque percibir que algo ha cambiado no es lo mismo que saber por qué.\n\nCáncer puede tardar en mostrar lo que más le importa. Si algo le duele, quizá se cierre antes de que la otra persona se dé cuenta de que pasa algo. Ese silencio puede darle un respiro, pero también hacer que se quede a solas con lo que siente. Decir lo que notó y hacer una pregunta sencilla puede servirle más que intentar entender toda la situación en silencio.",
+   "strengths": [
+    "Recordar detalles personales",
+    "Cuidar con atención en el día a día",
+    "Hacer que los demás se sientan bienvenidos",
+    "Notar cambios de ánimo"
+   ],
+   "challenges": [
+    "Tomarse como algo personal el ánimo ajeno",
+    "Cerrarse cuando algo le duele",
+    "Descuidar sus propias necesidades"
+   ],
+   "love": "En el amor, Cáncer suele valorar el cariño que se nota también en los días corrientes. Puede sentir cercanía a través de pequeños rituales, bromas que solo entiende la pareja o ratos juntos en los que no hace falta hablar. A Cáncer suele importarle que su pareja valore esos cuidados y también tome la iniciativa de cuidar el vínculo. Pedir de forma directa una muestra de cariño o unas palabras que le den tranquilidad puede costarle al principio, pero le da a su pareja una forma clara de responder.",
+   "work": "En el trabajo, Cáncer suele notar cómo afectará una decisión a quienes tendrán que llevarla a la práctica. Puede tener facilidad para acompañar a alguien que empieza en un puesto nuevo o para estar pendiente de detalles importantes para un cliente o un colega. Cuando las responsabilidades están claras, le resulta más fácil distinguir entre ofrecer apoyo y hacerse cargo, sin decir nada, de un problema que le toca a todo el equipo."
+  },
+  "leo": {
+   "overview": "A Leo suele gustarle dar un toque personal a lo que hace, ya sea al contar una historia o al recibir a alguien que no conoce a nadie en la sala. Este signo tiende a mostrar su entusiasmo abiertamente. Puede disfrutar de que lo noten y, al mismo tiempo, tener la generosidad de reconocer el esfuerzo de otros, sobre todo cuando ese esfuerzo podría pasar desapercibido.\n\nEl orgullo puede ayudar a Leo a tomarse sus ideas lo bastante en serio como para compartirlas. También puede hacer que la indiferencia o las críticas le duelan más de lo que deja ver. Un elogio que reconozca una decisión concreta o un esfuerzo puede significar más que la admiración en general. Leo suele sentirse más libre para crear y aportar cuando no cree que deba demostrar lo que vale cada vez que hace algo nuevo.",
+   "strengths": [
+    "Dar ánimo en público con calidez",
+    "Expresarse a través de decisiones creativas",
+    "Dar la cara y asumir responsabilidades",
+    "Celebrar el esfuerzo ajeno"
+   ],
+   "challenges": [
+    "Tomarse las críticas como algo personal",
+    "Buscar reconocimiento constante",
+    "Ocultar lo que le duele"
+   ],
+   "love": "A Leo suele gustarle que el cariño se note de alguna manera, aunque sea con un cumplido sincero en la cocina y no con un gesto público. Suele disfrutar de prestar toda su atención a su pareja, y puede querer sentir que la otra persona también lo elige con entusiasmo. Puede llevarse bien con alguien que exprese lo que aprecia y hable con franqueza cuando algo no funciona. Ayuda que ambos puedan sentirse celebrados y también disfrutar de un día cualquiera sin tener que hacer nada especial.",
+   "work": "En el trabajo, Leo suele aportar energía a una presentación, una propuesta creativa o un proyecto en el que alguien tiene que dar la cara. Puede tener especial facilidad para reconocer por su nombre a quien hizo una aportación. Los comentarios suelen sentarle mejor cuando señalan una decisión concreta y explican qué se podría cambiar, en lugar de dejarle con la duda de si falló todo el trabajo."
+  },
+  "virgo": {
+   "overview": "Virgo suele detectar ese pequeño detalle que complica una tarea más de lo necesario. Puede ver una instrucción poco clara, un paso que falta o una rutina incómoda que todos han aprendido a sortear. Este signo tiende a mostrar su cuidado prestando atención y haciendo que algo resulte más útil, sin anunciar cuánto esfuerzo le ha costado.\n\nEsa mirada minuciosa puede volverse hacia sí, sobre todo cuando Virgo se siente responsable del resultado. Quizá siga pensando en lo único que cambiaría mucho después de que los demás hayan pasado a otra cosa. Distinguir entre una mejora que aporta algo y otra ronda de retoques puede hacer que la vida se parezca menos a una lista de tareas pendientes. Hay cosas que ya están lo bastante bien como para usarlas y disfrutarlas.",
+   "strengths": [
+    "Atención al detalle",
+    "Capacidad práctica para resolver problemas",
+    "Ayuda atenta en el día a día",
+    "Instrucciones claras y útiles"
+   ],
+   "challenges": [
+    "Juzgarse con dureza",
+    "Dedicar demasiado tiempo a detalles menores",
+    "Proponer soluciones que nadie ha pedido"
+   ],
+   "love": "Virgo suele mostrar cariño al recordar qué le facilitaría el día a su pareja y hacerlo sin darle importancia. Puede apreciar a alguien que reconozca ese esfuerzo sin esperar que sustituya las conversaciones sobre lo que sienten. Si algo le pasa a su pareja, quizá Virgo busque una solución antes de preguntar si hace falta. Decir claramente si lo que se necesita es que alguien escuche o que eche una mano puede ahorrarles muchas suposiciones. Virgo también suele necesitar espacio para recibir cuidados sin sentir que tiene que ganárselos.",
+   "work": "En el trabajo, Virgo suele destacar al convertir una idea imprecisa en instrucciones que alguien puede seguir. Puede disfrutar revisando un borrador, organizando un proceso o aclarando algo que causa confusión una y otra vez. Tener criterios claros le ayuda a decidir dónde importa más la precisión. Acordar de antemano cuándo se dará la tarea por terminada puede impedir que una revisión útil se convierta en una cadena de retoques."
+  },
+  "libra": {
+   "overview": "Libra suele notar qué facilita que la gente esté a gusto en compañía. Puede darse cuenta de quién aún no ha podido hablar o encontrar una forma de expresar el desacuerdo sin poner a nadie en evidencia. Este signo tiende a pensar en cómo se vivirá una decisión desde distintos puntos de vista. También puede disfrutar eligiendo un color, un sonido o una distribución que haga más acogedor un espacio compartido.\n\nVer varias opciones razonables puede hacer que a Libra le cueste decir cuál prefiere de verdad. Quizá acepte algo para evitar una incomodidad en el momento y descubra después que la decisión no le convence. Expresar su preferencia pronto, aunque todavía no sea definitiva, les da a los demás una oportunidad de tenerla en cuenta y buscar un punto medio.",
+   "strengths": [
+    "Considerar distintos puntos de vista",
+    "Dar espacio a los demás",
+    "Discrepar con tacto",
+    "Buen criterio para el estilo"
+   ],
+   "challenges": [
+    "Posponer decisiones",
+    "Evitar conversaciones incómodas",
+    "Restar importancia a sus propias preferencias"
+   ],
+   "love": "Libra suele disfrutar de esos pequeños acuerdos que hacen que dos vidas se sientan compartidas: a qué amistades invitar, qué hacer en una tarde libre o cómo respetar los ratos de tranquilidad de cada quien. Suele querer una pareja que participe en esas decisiones, en vez de esperar que Libra se encargue de que todo el mundo esté a gusto. Un desacuerdo hablado con amabilidad puede generar más confianza que pasar la tarde fingiendo que no pasa nada. Puede ayudar que su pareja le pregunte qué quiere y le dé tiempo para contestar con sinceridad.",
+   "work": "En el trabajo, Libra suele ayudar al grupo a comparar ideas sin dejar que quien más habla marque la pauta. Puede tener facilidad para pulir una presentación o encontrar palabras que resulten justas para las personas afectadas. Cuando ninguna opción es perfecta, un plazo y unos criterios acordados pueden ayudarle a dejar de recabar opiniones y hacer una recomendación."
+  },
+  "scorpio": {
+   "overview": "Escorpio suele querer entender qué hay detrás de la primera respuesta de alguien o de la explicación más obvia de una situación. Tiende a observar si las palabras coinciden con los hechos, a veces durante bastante tiempo. Puede guardarse lo que piensa hasta saber cómo se recibirá. Esa reserva no siempre es distancia: puede ser una forma de decidir qué se siente a gusto compartiendo.\n\nCuando un asunto o una relación le importa, Escorpio puede dedicarle atención mucho después de que otras personas hayan pasado a otra cosa. Esa concentración le ayuda a seguir presente en conversaciones difíciles, aunque también puede hacer que le cueste dejar de darle vueltas a un comentario ambiguo. Preguntar directamente qué quiso decir alguien puede aclararle más que esperar a encontrar otra pista.",
+   "strengths": [
+    "Mantener la concentración",
+    "Guardar confidencias",
+    "Abordar temas difíciles",
+    "Indagar hasta aclarar una duda"
+   ],
+   "challenges": [
+    "Quedarse demasiado tiempo con lo que le dolió",
+    "Buscar significados en el silencio",
+    "Guardarse las preocupaciones"
+   ],
+   "love": "Escorpio suele preferir que la confianza se construya con lo que su pareja hace a lo largo del tiempo. Puede valorar a alguien que respete lo íntimo, admita que ha cambiado de opinión y pueda hablar de un sentimiento difícil sin convertirlo en una competencia. Escorpio suele necesitar espacio para abrirse a su ritmo. A la vez, su pareja no puede responder a una inquietud que no conoce. Compartirla antes puede darles a ambos más posibilidades de entenderla.",
+   "work": "En el trabajo, Escorpio suele desenvolverse bien en tareas que requieren concentración, discreción o paciencia con una pregunta aún sin resolver. Puede seguir con un proyecto complicado cuando ya ha pasado el entusiasmo del principio. Dar una breve actualización antes de cerrar todos los detalles permite a sus colegas saber cómo va el trabajo y aportar información útil sin romper su concentración."
+  },
+  "sagittarius": {
+   "overview": "A Sagitario suele darle curiosidad cómo se ve la vida desde otros lugares. Eso puede significar visitar un sitio desconocido, leer un argumento con el que no coincide o pasar tiempo con personas que tienen rutinas distintas. Tiende a disfrutar de las experiencias que le dejan algo en qué pensar después. El humor puede ser una forma de compartir lo aprendido sin ponerse demasiado solemne.\n\nSagitario puede ver enseguida una posibilidad nueva mientras los demás aún intentan resolver lo que tienen entre manos. Eso se agradece cuando un grupo se atasca, aunque puede frustrar a quien necesita ayuda con algo que ya se había prometido. Dejar espacio para descubrir cosas nuevas y ser realista con los compromisos pendientes puede darle más libertad para disfrutar de ambos.",
+   "strengths": [
+    "Curiosidad por lo diferente",
+    "Capacidad de encontrar otros puntos de vista",
+    "Sentido del humor que invita a compartir",
+    "Ganas de probar cosas desconocidas"
+   ],
+   "challenges": [
+    "Prometer más de lo que puede cumplir",
+    "Hablar con demasiada brusquedad",
+    "Inquietarse con la rutina"
+   ],
+   "love": "A Sagitario suele gustarle una pareja dispuesta a probar cosas nuevas, aunque solo sea volver a casa por otro camino o reconsiderar una vieja opinión. Puede necesitar tiempo para sus propios intereses y suele ofrecer la misma libertad. La franqueza ayuda si también presta atención a cómo se reciben sus palabras. Hablar de lo que significa el compromiso en el día a día puede servir más que dar por hecho que ambos entienden igual la vida en pareja y la independencia.",
+   "work": "En el trabajo, a Sagitario suele gustarle saber qué se espera cambiar con un proyecto más allá de la tarea del momento. Puede disfrutar enseñando, probando un enfoque desconocido o aplicando en un lugar lo que aprendió en otro. Es más fácil que mantenga el interés por las tareas repetitivas si tiene claro para qué sirven. Antes de ofrecerse para otro proyecto, revisar qué entregas tiene pendientes puede ayudarle a hacer promesas que pueda cumplir."
+  },
+  "capricorn": {
+   "overview": "Capricornio suele mirar una meta y pensar qué haría falta para alcanzarla semana a semana, no solo en los días en que todo sale bien. Quizá prefiera un plan modesto que pueda cumplir a uno impresionante que dependa de que nada falle. Este signo tiende a tomarse los compromisos en serio y puede mostrar cariño o lealtad ocupándose de esas tareas poco visibles que permiten que todo siga funcionando.\n\nSer una persona en quien otros pueden confiar puede resultar agotador cuando Capricornio da por hecho que todo lo que queda sin hacer le corresponde. Quizá aplace un descanso hasta terminar, solo para encontrarse con otra tarea pendiente. Suele venirle bien hacer sitio para disfrutar antes de cumplir con todas las obligaciones. Descansar y estar en buena compañía tienen valor por sí mismos, no solo como premio por haber hecho lo suficiente.",
+   "strengths": [
+    "Planificar a largo plazo",
+    "Cumplir los compromisos del día a día",
+    "Tener paciencia cuando el avance es lento",
+    "Mantener un sentido firme de la responsabilidad"
+   ],
+   "challenges": [
+    "Asumir demasiadas tareas",
+    "Posponer el descanso",
+    "Juzgar con dureza sus avances"
+   ],
+   "love": "Capricornio suele tardar en sentirse a gusto en el amor, y puede mostrar su compromiso cumpliendo su palabra antes de encontrar cómo expresarlo. Tiende a apreciar a alguien que respete los acuerdos y no tome el silencio como falta de cariño. A Capricornio puede venirle bien recordar que no tiene que ser siempre quien se ocupa de todo. Una pareja que comparta las tareas y deje sitio para ratos juntos sin planear puede ayudar a que el cariño no dependa tanto de lo que se consigue hacer.",
+   "work": "En el trabajo, Capricornio suele aportar paciencia a los proyectos que no dan resultados inmediatos. Puede tener facilidad para ordenar los pasos de forma realista, prever qué podría retrasar el trabajo y comprometerse solo con lo que puede cumplir. Cuando los demás cuentan con su constancia, es fácil que acabe haciendo tareas que nadie ha asumido. Poner límites claros y repartir las responsabilidades ayuda a mantener ese esfuerzo sin agotarse."
+  },
+  "aquarius": {
+   "overview": "Acuario suele detectar una regla no escrita y preguntarse qué pasaría si la gente dejara de seguirla. Puede interesarle saber a quién beneficia la forma en que funciona un grupo y quién ha quedado fuera de la conversación. Este signo tiende a valorar el pensamiento independiente, pero eso no significa que quiera hacerlo todo por su cuenta. Puede disfrutar más de la compañía cuando no hace falta estar de acuerdo para formar parte del grupo.\n\nA veces, Acuario se pone a analizar lo ocurrido cuando la otra persona busca una reacción más inmediata. Explicar por qué pasó algo puede parecerle útil, aunque la otra persona quizá quiera saber primero cómo se sintió Acuario al vivirlo. Poner en palabras su propia reacción puede ayudarle a mantener la cercanía sin renunciar a su forma de ver las cosas.",
+   "strengths": [
+    "Cuestionar ideas que se dan por sentadas",
+    "Pensar con independencia",
+    "Acoger distintos puntos de vista",
+    "Entender cómo funcionan los grupos"
+   ],
+   "challenges": [
+    "Analizar en lugar de escuchar",
+    "Aferrarse a una opinión",
+    "Distanciarse bajo presión"
+   ],
+   "love": "Acuario suele apreciar una relación que permita a ambos pensar distinto y conservar espacios propios. La amistad puede importarle tanto como el romance: da gusto intercambiar ideas o compartir una broma que nadie más entendería. Acuario suele necesitar una pareja que respete sus ratos a solas y pueda decirle abiertamente cuándo echa de menos más cercanía. Por su parte, explicar para qué necesita ese espacio puede evitar que la otra persona lo viva como un alejamiento sin explicación.",
+   "work": "En el trabajo, Acuario suele aportar algo valioso al cuestionar una forma de hacer las cosas que, de tan habitual, a nadie se le ocurre cambiar. Puede disfrutar de proyectos que den a más personas la posibilidad de participar o compartir lo que saben. Es más fácil que sus colegas apoyen una idea nueva si Acuario muestra cómo funcionaría en la práctica y qué tendría que hacer cada quien de otra manera."
+  },
+  "pisces": {
+   "overview": "Piscis suele captar el ambiente de un lugar antes de poder explicar qué le dio esa impresión. Una pieza de música, una frase oída al pasar o una escena corriente pueden quedarse en su memoria y convertirse más tarde en una idea. Este signo tiende a dar espacio a los sentimientos contradictorios y puede escuchar con calma a alguien que todavía no sabe bien cómo contar lo que le pasó.\n\nUna imaginación activa puede ayudar a Piscis a ponerse en el lugar de otra persona, pero también puede llevarle a dar por ciertos detalles que no conoce. Comprobar una impresión con una pregunta sencilla puede ser más amable que darla por buena. A Piscis suele venirle bien tener tiempo para reflexionar y poner límites claros a lo que asume, sobre todo cuando varias personas le piden apoyo.",
+   "strengths": [
+    "Escuchar sin meter prisa",
+    "Expresarse con imágenes evocadoras",
+    "Dar espacio a los sentimientos",
+    "Ponerse en el lugar de otras personas"
+   ],
+   "challenges": [
+    "Dejarse afectar por el estado de ánimo ajeno",
+    "Evitar poner límites firmes",
+    "Dar cosas por hechas sin preguntar"
+   ],
+   "love": "Piscis suele valorar la ternura y sentir que su pareja escucha no solo las palabras, sino también lo que hay detrás. Puede mostrar cariño con una canción, un pequeño gesto o un rato reservado para la otra persona después de un día difícil. Que alguien te entienda sin tener que dar explicaciones puede ser bonito, pero a Piscis también le importa que su pareja pregunte si lo ha entendido bien. Hablar con claridad de los planes y los límites les da a ambos más espacio para cuidarse sin tener que adivinar lo que piensa el otro.",
+   "work": "En el trabajo, Piscis suele aportar imaginación a las tareas que requieren pensar en la experiencia de quienes van a usar algo. Puede proponer un ejemplo o un cambio de redacción que haga más fácil entender una idea abstracta. Tener plazos claros y prioridades por escrito puede ayudar cuando llegan varias peticiones a la vez: así Piscis tiene espacio para explorar sin tener que adivinar qué va primero."
+  }
+ },
+ "tarotA": {
+  "the-fool": {
+   "summary": "El Loco marca un nuevo comienzo y te invita a confiar en ti y a disfrutar de la libertad de no tenerlo todo resuelto.",
+   "upright": "El Loco muestra a un viajero que se pone en marcha con más curiosidad que certezas. Al derecho, la carta suele aparecer cuando estás empezando algo y aún no sabes adónde te llevará. Puede resultar incómodo si estás acostumbrado a desenvolverte bien, pero empezar de cero también te permite hacer preguntas básicas y probar cosas sin tener que defender una forma de hacerlas.\n\nAquí, confiar significa saber que puedes responder a lo que surja, no dar por hecho que todo saldrá bien. No necesitas un mapa completo, pero sí conviene mirar dónde pisas. Si algo te interesa, busca un primer paso que te permita aprender de la experiencia sin comprometerte con todo el recorrido.",
+   "reversed": "Invertido, El Loco te pregunta si estás corriendo un riesgo a sabiendas o si, sencillamente, no estás mirando por dónde vas. Un nuevo comienzo puede atraerte porque te saca de una situación incómoda, pero no todas las salidas te convienen. La carta invertida también puede señalar lo contrario: sigues preparándote porque no quieres que te vean cometer errores. Piensa qué cambiaría de verdad tu decisión. Si hay una duda concreta que puedes resolver, plantéala. Si lo que buscas es una garantía, fíjate en cuánto tiempo llevas esperando.",
+   "love": "Al derecho, El Loco puede reflejar el gusto de conocer a alguien sin decidir de antemano en qué tiene que convertirse el vínculo. En una relación estable, quizá invite a hacer juntos algo que ninguno de los dos domine. Invertido, puede que una persona disfrute de la libertad mientras la otra se queda sin saber qué compromiso hay. Puedes tomártelo con calma y, aun así, decir claramente qué puedes ofrecer.",
+   "career": "En el trabajo, El Loco suele encajar con una primera tarea, un cambio de rumbo o un puesto en el que vuelves a aprender desde cero. Fíjate en qué partes del trabajo despiertan tu curiosidad, más allá de lo atractivo que suene el cargo. Invertido, puede señalar un sí precipitado o la costumbre de descartarte antes de tiempo. Si hay dinero de por medio, aclara qué exige el proyecto antes de dar por hecho lo que podría aportarte.",
+   "advice": "No necesitas saber cómo va a terminar todo. Elige un primer paso que te deje margen para mirar a tu alrededor y cambiar de opinión."
+  },
+  "the-magician": {
+   "summary": "El Mago une la voluntad y la habilidad. Te invita a aprovechar lo que ya tienes para hacer algo concreto que esté a tu alcance.",
+   "upright": "El Mago está frente a sus herramientas, listo para usar lo que tiene a mano. Al derecho, la carta llama tu atención sobre la distancia que hay entre tener una buena idea y ponerla en práctica. Quizá ya cuentes con una habilidad útil, alguien a quien pedir ayuda o tiempo suficiente para un primer intento. Lo importante ahora es reunir esos recursos en torno a un propósito claro.\n\nTener voluntad no siempre significa esforzarte más. A veces significa elegir una cosa y terminarla en vez de repartir tu esfuerzo entre cinco ideas prometedoras. El Mago también tiene un lado práctico: haz la petición, escribe un primer borrador o muéstrale a alguien lo que has hecho. Cuando haya algo concreto sobre lo que opinar, tendrás más información que si te quedas haciendo planes.",
+   "reversed": "Invertido, El Mago puede señalar una distancia entre lo que se anuncia y lo que realmente se puede hacer. Quizá estés hablando maravillas de una idea antes de revisar los detalles, o dando demasiado crédito a alguien solo porque habla con seguridad. También puede reflejar una frustración menos visible: tienes habilidades útiles, pero intentas usarlas todas a la vez y acabas terminando muy poco. Busca qué parte puedes demostrar. Un poco de trabajo honesto puede decirte más que una presentación impresionante.",
+   "love": "Al derecho, El Mago favorece dar el primer paso con honestidad: hacer una invitación, decir lo que quieres o iniciar una conversación que los dos han ido aplazando. Invertido, puede que haya más encanto que hechos, o que estés ensayando la frase perfecta en lugar de hablar con claridad. Fíjate en si ambos pueden expresarse con libertad y en si los gestos cotidianos están a la altura de las promesas. No tienes que conquistar a nadie para que te escuchen.",
+   "career": "En el trabajo, El Mago te invita a usar tus habilidades de forma que el resultado se pueda ver. Puedes preparar una muestra, llevar una propuesta clara a una reunión o explicar con precisión de qué puedes encargarte. Invertido, conviene comprobar si lo que se pide encaja con el tiempo y las herramientas disponibles. Si se habla de dinero, distingue lo que ya se acordó de lo que solo se mencionó. Una presentación convincente puede abrir la conversación, pero no resuelve los detalles.",
+   "advice": "Elige un resultado que quieras conseguir y haz una lista de las herramientas que ya tienes. Empieza por algo lo bastante concreto como para que otra persona pueda darte una opinión sincera."
+  },
+  "the-high-priestess": {
+   "summary": "La Sacerdotisa te pide que escuches tu voz interior y te des tiempo cuando todavía no conoces toda la historia.",
+   "upright": "La Sacerdotisa permanece en silencio junto a un umbral. Su imagen sugiere que, desde donde estás, no se ve todo. Al derecho, la carta hace espacio para la intuición: esa impresión que tienes antes de poder explicar de dónde viene. Quizá hayas notado una pequeña contradicción, te hayas sentido en confianza con una facilidad que te sorprendió o te hayas dado cuenta de que una opción sensata no parece adecuada para ti. Vale la pena prestar atención a esas impresiones sin tomarlas como pruebas.\n\nLa carta también habla de intimidad. No tienes por qué compartir una idea mientras aún le estás dando forma, y el silencio de otra persona no te invita a completar su parte de la historia. Busca un momento de calma para escuchar lo que piensas. Después, decide si hace falta preguntar algo o si basta con darte un poco más de tiempo.",
+   "reversed": "Invertida, La Sacerdotisa puede sugerir que te cuesta distinguir tu propio criterio del ruido de alrededor. Tal vez estés pidiendo opinión a todo el mundo porque no te gusta la respuesta a la que siempre vuelves. O quizá llames intuición a un miedo que ya has sentido en situaciones parecidas. Guardarte algo también puede ser una forma de evitar una conversación necesaria. Prueba a separar lo que observaste, lo que sentiste y lo que diste por hecho. Puedes tener en cuenta las tres cosas sin darles el mismo peso.",
+   "love": "Al derecho, La Sacerdotisa te pide que observes cómo te sientes con alguien cuando no estás buscando señales. Quizá necesites tiempo para entender lo que sientes antes de compartirlo. Invertida, el silencio puede dar demasiado margen a las suposiciones, sobre todo si cada persona espera que la otra hable primero. Una sensación de inquietud no demuestra que alguien oculte algo, pero puede ayudarte a encontrar la pregunta que quieres hacer.",
+   "career": "En el trabajo, esta carta favorece escuchar con atención antes de dar tu opinión, especialmente si solo conoces una versión de lo ocurrido. También puede encajar con un proyecto que necesita concentración y calma en lugar de informes constantes. Invertida, quizá las expectativas poco claras o la información de segunda mano estén ocupando más espacio que el propio trabajo. Si no está claro cuánto se paga o con qué presupuesto cuenta un proyecto, anota qué sabes y qué preguntas siguen sin una respuesta directa.",
+   "advice": "Busca un momento de calma para escuchar tu primera respuesta sincera. Luego pregúntate qué sabes, qué sospechas y qué te falta averiguar."
+  },
+  "the-empress": {
+   "summary": "La Emperatriz habla de abundancia, cuidado y creatividad. Te pregunta qué podría crecer si le dedicaras tiempo y atención con regularidad.",
+   "upright": "La Emperatriz está sentada en un entorno frondoso, rodeada de señales de crecimiento. Al derecho, señala las condiciones que permiten que algo se desarrolle: tiempo suficiente, atención constante y un poco de margen para experimentar. Puede tratarse de un proyecto creativo, de un hogar en el que quieres sentirte a gusto o de una relación que necesita algo más que una charla apresurada. Aquí, cuidar cobra sentido en los pequeños gestos que repites.\n\nEn esta carta, la abundancia no tiene por qué significar tener más. Puede ser reconocer lo que ya te sostiene: una amistad que te echa una mano o una tarde en la que nadie necesita una respuesta tuya. La Emperatriz también te incluye en ese cuidado. Si siempre te toca ofrecerlo, quizá sea momento de dejar que alguien cuide de ti.",
+   "reversed": "Invertida, La Emperatriz puede reflejar una forma de cuidar que ya no te hace bien. Tal vez te adelantes a hacer cosas por los demás y después te moleste que no vean el esfuerzo que te supone. En lo creativo, quizá juzgues una idea tan pronto que no le das ocasión de desarrollarse. La carta no te pide necesariamente más esfuerzo. Tal vez te pida cambiar el reparto: asumir menos tareas que nadie ve, disponer de tiempo sin tener que ganártelo o hacer algo sin exigir que sea útil desde el primer momento.",
+   "love": "Al derecho, La Emperatriz habla del cariño que se nota en el día a día: sentir que te reciben con gusto, que te escuchan y que te cuidan de maneras que para ti cuentan. Invertida, quizá una persona esté dando más de lo que quiere admitir, o esté ofreciendo ayuda cuando la otra solo quiere que la escuchen. Fíjate en si el cuidado va en ambas direcciones y en si puedes pedir lo que necesitas sin disculparte por necesitarlo.",
+   "career": "La Emperatriz encaja con el trabajo que crece gracias a la atención constante, ya sea crear algo, acompañar a alguien que está aprendiendo o mejorar un espacio compartido. Invertida, puede llamar la atención sobre las tareas de apoyo que sostienen a un equipo pero no figuran en la lista de nadie. Si hay dinero de por medio, la carta puede llevarte a pensar qué recursos sostienen realmente el trabajo y qué gastos has ido asumiendo en silencio porque a nadie se le ocurrió preguntar.",
+   "advice": "Elige algo que quieras ver crecer y préstale atención con regularidad, en vez de dedicarle todo tu esfuerzo de golpe. Haz espacio para recibir parte del cuidado que das."
+  },
+  "the-emperor": {
+   "summary": "El Emperador te pregunta dónde la estructura, la estabilidad y la autoridad pueden aclarar las cosas sin quitar más libertad de la necesaria.",
+   "upright": "El Emperador está sentado con firmeza en su trono y transmite orden y determinación. Al derecho, esta carta suele aparecer cuando cada persona da por sentada una cosa distinta y hace falta aclarar cómo van a organizarse. Puede ser necesario poner un límite, decidir quién se ocupa de cada tarea o establecer un horario que puedas cumplir. Una estructura útil evita que tengas que resolver la misma cuestión todos los días.\n\nAquí, la autoridad va unida a la responsabilidad. Si tomas la decisión, también te corresponde explicarla y hacerte cargo de sus efectos. Si otra persona está al mando, fíjate en si sus indicaciones te dan una base clara para trabajar. El Emperador resulta más útil cuando las reglas sirven a quienes las siguen y se pueden revisar cuando dejan de hacerlo.",
+   "reversed": "Invertido, El Emperador puede señalar un control que ya no cumple su propósito. Quizá se siga aplicando una regla que nadie sabe explicar, o tal vez te aferres a un plan porque cambiarlo te parece admitir un error. La carta también puede mostrar qué pasa cuando nadie quiere asumir la responsabilidad y los demás tienen que adivinar a qué atenerse. Identifica qué falta de verdad: una decisión más clara, margen para usar tu criterio o una forma de cuestionar una regla sin que termine en pelea.",
+   "love": "Al derecho, El Emperador puede reflejar la tranquilidad de estar con alguien que cumple lo acordado y está dispuesto a hablar del reparto de responsabilidades. Invertido, esa firmeza puede convertirse en la costumbre de decidir qué es razonable para los dos. También puede verse en quien evita decidir hasta que la otra persona acaba tomando todas las decisiones. Fíjate en qué preferencias marcan la rutina y en si ambos tienen voz cuando hace falta cambiar algo.",
+   "career": "En el trabajo, El Emperador destaca la importancia de tener funciones claras, plazos realistas y saber quién puede tomar cada decisión. Invertido, puede describir un control excesivo o la frustración de responder por un trabajo que no te dejan dirigir. Si hay un desacuerdo sobre el pago o los gastos compartidos, la claridad importa más que hablar con seguridad. Ayuda saber quién hizo el acuerdo, qué incluía y si quienes hacen el trabajo entendieron lo mismo.",
+   "advice": "Pon un límite claro o llega a un acuerdo concreto sobre eso que tienes que negociar una y otra vez. Si eres tú quien fija la regla, asegúrate de poder explicar para qué sirve."
+  },
+  "the-hierophant": {
+   "summary": "El Hierofante explora la tradición, la guía y las creencias. Te pregunta qué quieres aprender de otras personas y qué necesitas decidir por tu cuenta.",
+   "upright": "El Hierofante muestra a un maestro o una figura ceremonial ante un grupo que se ha reunido para escuchar su orientación. Al derecho, la carta habla de aprender dentro de una tradición compartida, ya sea formándote con alguien con experiencia, entrando en un programa de estudios o participando en una práctica importante para tu comunidad. Un método establecido puede ayudarte a poner en palabras cosas que ya intuías y a aprender sin tener que inventar cada paso por tu cuenta.\n\nLa carta también te pregunta qué significa para ti formar parte de un grupo. Quizá valga la pena conservar una costumbre porque ayuda a las personas a estar presentes unas para otras. Otra puede parecerte vacía si solo la sigues para evitar críticas. Puedes tomarte una tradición lo bastante en serio como para preguntar por qué importa y, aun así, decidir qué parte quieres mantener.",
+   "reversed": "Invertido, El Hierofante suele aparecer cuando la forma aceptada de hacer las cosas ya no te convence. Quizá estés dejando atrás una creencia que antes compartías o viendo que un consejo adecuado para otra persona no encaja en tu vida. Cuestionar una regla no significa rechazar a todo el que la sigue. Del mismo modo, hacer siempre lo contrario de lo que se espera de ti puede dejar que esa regla siga marcando tus decisiones. Pregúntate qué parte de la tradición todavía te aporta algo y en qué prefieres aprender probando por tu cuenta.",
+   "love": "Al derecho, El Hierofante puede señalar una idea compartida del compromiso o pequeños rituales que ayudan a una pareja a sentirse unida. Invertido, quizá las expectativas de la familia estén marcando la relación más de lo que ustedes querían. También puede reflejar que dos personas esperan cosas distintas de un mismo paso importante. En vez de dar por hecho que el compromiso significa lo mismo para ambos, hablen de cómo se vería en su vida cotidiana.",
+   "career": "En el trabajo, El Hierofante favorece aprender de personas que pueden explicarte por qué se sigue un proceso, no solo enseñarte los pasos. Invertido, una trayectoria establecida puede dar más importancia a los títulos o a la antigüedad que a la experiencia útil. Si surge el tema del sueldo o de un ascenso, averigua qué requisitos son formales y cuáles se siguen por costumbre. Esa distinción puede ayudarte a preguntar con más precisión cómo se toman las decisiones.",
+   "advice": "Aprende de alguien cuyo criterio respetes, pero pregunta por qué funciona su manera de hacer las cosas. Puedes quedarte con lo que te sirve sin adoptar todas las creencias que lo acompañan."
+  },
+  "the-lovers": {
+   "summary": "Los Enamorados unen el amor, la elección y la unión. Te preguntan si lo que los acerca también te permite hablar con honestidad de lo que te importa.",
+   "upright": "Los Enamorados muestran a dos personas juntas en un espacio abierto, con una figura más grande sobre ellas. Al derecho, la carta puede señalar una intimidad que nace de la franqueza y de elegirse mutuamente. La atracción puede ser parte del vínculo, pero la pregunta de fondo es qué pasa cuando ambos dicen con honestidad lo que quieren. Hay más espacio para acercarse cuando nadie tiene que ocultar una parte importante de sí para que el vínculo se mantenga.\n\nFuera del amor, Los Enamorados pueden aparecer cuando dos opciones atractivas te piden cosas distintas. Puede que sobre el papel no haya una opción claramente mejor. Piensa en los compromisos que cada elección traería a tu día a día y en cuáles podrías asumir sin quedarte deseando en silencio haber elegido lo contrario.",
+   "reversed": "Invertidos, Los Enamorados pueden señalar una distancia entre lo que dices que te importa y aquello a lo que tus decisiones dan espacio. Dos personas pueden quererse y aun así desear cosas distintas. También puede que aceptes algo para evitar una discusión, con la esperanza de que el acuerdo cambie más adelante. En una decisión personal, la carta puede reflejar el desgaste de intentar mantener abiertas opciones incompatibles. No hace falta ver la diferencia como un fallo de nadie. Empieza por ponerla en palabras claras para poder decidir qué hacer con ella.",
+   "love": "Al derecho, Los Enamorados reflejan una cercanía que ambos eligen, con espacio para la atracción, la honestidad y una voz compartida en lo que viene después. Invertidos, puede haber mucha química aunque las expectativas sean distintas, o una persona puede estar diciendo que sí por miedo a perder a la otra. La carta no decide si debes quedarte o irte. Te pregunta si cada persona puede decir lo que necesita y escuchar la respuesta de la otra.",
+   "career": "En el trabajo, Los Enamorados pueden plantear una elección entre un puesto atractivo y una colaboración o un proyecto que encaja con tu forma de trabajar. Invertidos, quizá estés pasando por alto una diferencia de valores porque la oferta te halaga o el sueldo resulta atractivo. Si en un proyecto se comparte dinero o responsabilidades, hablen de lo que cada persona cree estar aceptando. Llevarse bien no siempre significa haber entendido el acuerdo de la misma manera.",
+   "advice": "Ten presentes tus valores al elegir, sobre todo si te tienta dar la respuesta que otra persona espera. Puedes querer a alguien y, aun así, necesitar tiempo para decidir por ti."
+  },
+  "the-chariot": {
+   "summary": "El Carro une el impulso y la dirección. Aquí, la victoria consiste en avanzar sin perder de vista el objetivo, aunque haya exigencias que tiren en sentidos distintos.",
+   "upright": "El Carro muestra a una figura dispuesta a guiar un vehículo del que tiran dos criaturas distintas. Al derecho, habla de lo que cuesta avanzar cuando tus prioridades no apuntan en la misma dirección. Quizá quieras terminar pronto y hacer bien el trabajo, o avanzar hacia una meta sin descuidar a quienes cuentan contigo. Lo primero es decidir adónde vas y qué merece tu atención por el camino.\n\nEn esta carta, la victoria puede ser algo tan sencillo como terminar lo que te propusiste sin dejarte arrastrar por cada discusión o distracción. El empuje ayuda más cuando va acompañado de criterio. No tienes que dedicar el mismo esfuerzo a cada parte del plan, y puedes corregir el rumbo sin renunciar al objetivo.",
+   "reversed": "Invertido, El Carro puede describir la sensación de esforzarte mucho sin acercarte demasiado a donde querías llegar. Quizá estés aceptando exigencias incompatibles, corriendo para compensar una decisión poco clara o intentando controlar una situación que requiere colaboración. A veces el problema es que nunca se definió el éxito con suficiente claridad como para reconocerlo. Antes de volver a empujar, pregúntate qué objetivo es realmente tuyo y qué contaría como avance esta semana. Ponerlo en palabras puede mostrarte tanto lo que conviene dejar de hacer como lo que vale la pena mantener.",
+   "love": "Al derecho, El Carro puede reflejar a dos personas que avanzan hacia un objetivo común y concretan cómo quieren darle forma. Invertido, quizá una persona esté marcando el ritmo y la otra la siga para evitar una discusión. También puede que los desacuerdos se hayan convertido en competencias que ninguno quiere perder. Antes de hacer otro plan, comprueba si ambos quieren llegar al mismo lugar y si los dos pueden decidir cómo hacerlo.",
+   "career": "En el trabajo, El Carro encaja con una etapa agitada en la que necesitas proteger tiempo para la prioridad que más importa. Invertido, las urgencias pueden llegar de varios lados sin que nadie se ponga de acuerdo sobre qué tarea va primero. Aclarar qué significa dar algo por terminado puede ayudarte a ver si el esfuerzo está sirviendo. Si el dinero añade presión, fíjate en si la prisa por mostrar avances está impidiendo hablar de los costos reales.",
+   "advice": "Decide adónde quieres que te lleve tu esfuerzo antes de dedicarle más energía. Cuando lo tengas claro, date permiso para dejar de lado las exigencias que no te ayudan a llegar."
+  },
+  "strength": {
+   "summary": "La Fuerza muestra cómo el valor, la paciencia y la suavidad pueden ayudarte a estar presente ante emociones intensas sin dejar que decidan cómo actúas.",
+   "upright": "La Fuerza muestra a una persona que se acerca con calma a un león y reconoce su poder sin enfrentarlo con la fuerza. Al derecho, la carta habla del valor que hace falta para no apartarte cuando algo te remueve. Puedes sentir enojo, vergüenza o miedo a que no te entiendan. Esas emociones pueden decirte algo útil, aunque seguir el primer impulso complique la situación.\n\nAquí, tratar a alguien con suavidad no es lo mismo que ceder. Puedes decir con firmeza qué no vas a aceptar sin levantar la voz ni humillar a nadie. La paciencia puede consistir en esperar a que baje la tensión antes de responder, volver a intentar algo que te cuesta o tratarte con amabilidad mientras haces algo que todavía no te sale con naturalidad.",
+   "reversed": "Invertida, La Fuerza puede reflejar lo agotador que es mantener la compostura cuando apenas has tenido apoyo. Quizá reacciones mal ante algo pequeño porque es la primera salida que encuentra tu frustración. O tal vez te preocupe tanto no herir a nadie que no dices qué te molesta hasta que ya no puedes más. La carta te invita a mirar qué te estás exigiendo. Una pausa, un límite más claro o la oportunidad de hablar sin rodeos pueden ayudarte más que hacer otro esfuerzo por callártelo todo.",
+   "love": "Al derecho, La Fuerza favorece las conversaciones sinceras y cuidadosas. Puedes reconocer que algo te dolió sin usarlo para castigar a la otra persona, y puedes escuchar sin estar de acuerdo con todo. Invertida, quizá evitar discusiones te esté costando más de lo que tu pareja imagina, o quizá estés haciendo críticas en lugar de pedir directamente lo que necesitas. Fíjate en qué pasa cuando lo dices sin quitarle importancia ni convertirlo en una prueba para la otra persona.",
+   "career": "En el trabajo, La Fuerza puede reflejar la paciencia para aprender de los comentarios, mantener la calma en una reunión tensa o decir algo cuando sería más fácil dejarlo pasar. Invertida, quizá estés gastando demasiada energía en aparentar que nada te afecta. Si el tema es la carga de trabajo o el sueldo, puedes hablar con respeto y ser preciso a la vez. Describir el trabajo que has asumido puede ser más útil que intentar demostrar cuánta presión puedes soportar.",
+   "advice": "Tómate un momento para notar lo que sientes antes de decidir cómo responder. Puedes hablar con amabilidad y ser firme al decir lo que necesitas."
+  },
+  "the-hermit": {
+   "summary": "El Ermitaño te invita a pasar un tiempo a solas y reflexionar para escuchar mejor tu propio criterio y reconocer lo que has aprendido.",
+   "upright": "El Ermitaño está apartado de los demás, con una luz que solo ilumina un pequeño tramo del camino. Al derecho, la carta habla de pasar un tiempo a solas con un propósito. Quizá una pregunta se haya vuelto difícil de responder porque demasiadas personas tienen una opinión al respecto. Tomar un poco de distancia puede ayudarte a distinguir qué preocupaciones son tuyas y cuáles has recogido de quienes te rodean.\n\nTal vez la sabiduría de esta carta venga de algo que ya sabes por experiencia, pero que no has tenido tiempo de pensar. Recuerda qué pasó la última vez que afrontaste una elección parecida, incluido lo que te sorprendió. El Ermitaño no te exige hacerlo todo por tu cuenta. Puede que vuelvas de ese rato de calma con una mejor pregunta para alguien en cuyo criterio confías.",
+   "reversed": "Invertido, El Ermitaño pregunta si pasar tiempo a solas te ayuda a pensar o te facilita evitar una conversación en la que tendrías que hablar de lo que te pasa. Quizá estés repasando la misma charla sin descubrir nada nuevo, o diciendo que necesitas más tiempo porque no sabes cómo retomar el contacto. La carta también puede señalar lo contrario: llevas semanas sin una hora de calma y te cuesta concentrarte. Fíjate en qué te ayudaría a pensar con más claridad. Puede ser un rato a solas que nadie interrumpa o una conversación sencilla con alguien que sabe escuchar.",
+   "love": "Al derecho, El Ermitaño puede indicar que necesitas tiempo para entender lo que sientes antes de intentar explicarlo, incluso en una relación cercana. Decirlo con claridad ayuda a que la otra persona entienda la pausa. Invertido, esa pausa puede volverse una costumbre: una persona se aparta y la otra se queda haciendo suposiciones. Si no tienes pareja, piensa si disfrutas del tiempo a solas o si te gustaría tener más contacto pero has dejado de hacerle espacio.",
+   "career": "En el trabajo, El Ermitaño encaja con la investigación, el estudio por tu cuenta y la revisión de lo aprendido antes de elegir un rumbo. Invertido, trabajar sin compañía puede estar impidiéndote recibir comentarios que facilitarían la tarea. Si entra en juego el dinero, la carta puede invitarte a mirar con calma qué te aporta un puesto además del sueldo y qué te pide a cambio. Tu propia experiencia merece peso junto a las opiniones de los demás.",
+   "advice": "Deja a un lado las opiniones ajenas el tiempo suficiente para escuchar la tuya. Si después sigues dándole vueltas a lo mismo, quizá te ayude hablarlo con alguien de confianza."
+  },
+  "wheel-of-fortune": {
+   "summary": "La Rueda de la Fortuna habla de cambios, ciclos y suerte. Te invita a observar qué está cambiando y a decidir cómo quieres responder.",
+   "upright": "La Rueda de la Fortuna muestra una rueda en movimiento, rodeada de figuras y símbolos. Al derecho, suele aparecer cuando las circunstancias cambian por motivos que no dependen del todo de ti. Puede que algo que llevaba tiempo parado avance, que cambie un acuerdo conocido o que surja una oportunidad antes de lo que habrías elegido. No todo giro es una recompensa ni un juicio sobre cómo has hecho las cosas.\n\nLos ciclos también te dan algo que observar. Si ya has estado en una situación parecida, piensa qué hiciste entonces y qué te gustaría hacer de otra forma ahora. La suerte puede influir en las opciones que aparecen, pero la carta pone el foco en lo que aún puedes decidir: si una oportunidad encaja contigo y cómo quieres responder.",
+   "reversed": "Invertida, La Rueda de la Fortuna puede sentirse como volver a encontrarte con el mismo problema o ver que el momento nunca parece adecuado para un plan razonable. Es fácil culparte por cada retraso, igual que es fácil achacarlo todo a la mala suerte. Ninguna de las dos explicaciones te dice mucho por sí sola. Fíjate en lo que se repite: las circunstancias que no elegiste, lo que diste por hecho y el momento en que todavía podías responder de otra manera. La carta no anuncia otro contratiempo. Te pregunta qué puedes aprender de lo que ya has visto repetirse.",
+   "love": "Al derecho, La Rueda puede describir una relación que entra en otra etapa porque han cambiado los horarios, las prioridades u otras circunstancias. Comprueba si un acuerdo anterior les sigue sirviendo a ambos. Invertida, puede que el mismo desacuerdo vuelva cada vez que tienen demasiadas cosas encima, aunque los detalles cambien. En lugar de decir que es un buen o un mal momento, fíjate en cómo responden cuando cambian los planes y en qué necesita cada persona entonces.",
+   "career": "En el trabajo, La Rueda puede reflejar cambios en las prioridades, en los planes del equipo o en el momento en que se presenta una oportunidad. Al derecho, invita a mirar qué es posible ahora, en lugar de dar por hecho que el plan anterior sigue encajando. Invertida, los retrasos repetidos pueden mostrar dónde un proyecto depende demasiado de una sola decisión o persona. Si tus ingresos varían, puede ser útil distinguir entre una racha breve de mucho trabajo y un cambio más duradero en el tipo o la cantidad de trabajo disponible.",
+   "advice": "Fíjate en qué ha cambiado antes de intentar que el plan anterior vuelva a funcionar. No puedes elegir cuándo ocurre todo, pero sí qué merece tu esfuerzo ahora."
+  }
+ },
+ "tarotB": {
+  "justice": {
+   "summary": "La Justicia te invita a mirar de frente lo que pasó, sopesar qué es justo y asumir la responsabilidad por las decisiones que están en tus manos.",
+   "upright": "La Justicia muestra a una figura sentada que sostiene una balanza y una espada. La balanza sugiere que hay que sopesar lo que importa, mientras que la espada apunta a la claridad que hace falta para decidir. Al derecho, esta carta te pide que mires lo que pasó antes de decidir qué significa. Lo que sientes cuenta, pero también cuentan los hechos, las personas afectadas y las consecuencias en las que quizá prefieras no pensar.\n\nLa Justicia puede aparecer cuando una decisión exige aplicar el mismo criterio a todos. ¿Juzgarías ese mismo acto de otra manera si lo hubiera hecho alguien más? La carta también distingue entre hacerte cargo de tu parte y echarte toda la culpa. Una decisión justa aun así puede decepcionar a alguien. Lo importante es que puedas explicar tus razones sin dejar fuera lo que resulta incómodo.",
+   "reversed": "Invertida, la Justicia puede señalar una doble vara de medir, un juicio apresurado o una versión de los hechos que omite algo importante. Tal vez estés defendiendo una decisión porque te cuesta admitir que te equivocaste. O quizá estés intentando entender una situación en la que no tuviste una oportunidad justa de dar tu versión. Son problemas distintos, y esta carta te invita a no confundirlos. Fíjate en qué sabes de primera mano, qué estás dando por hecho y qué información te falta. Si te equivocaste, reconocer en concreto en qué vale más que una disculpa general.",
+   "love": "Al derecho, la Justicia pregunta si los acuerdos de la relación les parecen justos a ambos. Quizá una persona se encarga de casi todos los planes, o un límite se trata como si fuera una simple preferencia. Invertida, la carta puede señalar que están llevando la cuenta de lo que hace cada quien o que las reglas son distintas para cada persona. Si estás saliendo con alguien, fíjate en si sientes que puedes decir que no. La justicia no exige repartir todo por igual, pero sí que ambas personas tengan voz.",
+   "career": "En el trabajo, la Justicia habla de expectativas claras, de reconocer el mérito de cada persona y de tomar decisiones que puedas explicar. Si estás revisando una evaluación, pregunta en qué se basa y si se aplican los mismos criterios a todo el mundo. En temas de dinero, la carta te invita a fijarte en si las cifras cuentan una historia distinta de la que te has estado contando. Invertida, puede reflejar condiciones poco claras o una carga de trabajo mal repartida. Prueba a señalar qué no cuadra en lugar de discutir sobre las intenciones de los demás.",
+   "advice": "Antes de decidir, pregúntate si aplicarías el mismo criterio si se invirtieran los papeles. Hazte cargo de tu parte sin asumir lo que le corresponde a otra persona."
+  },
+  "the-hanged-man": {
+   "summary": "El Colgado te invita a dejar de insistir en encontrar una respuesta y ver qué cambia cuando miras la situación desde otro ángulo.",
+   "upright": "El Colgado muestra a una figura suspendida boca abajo que parece tranquila a pesar de no poder avanzar. Ese contraste importa: la situación no se mueve, pero el punto de vista ha cambiado. Al derecho, la carta sugiere que quizá este momento no pida más esfuerzo. Si sigues haciéndote la misma pregunta y llegas siempre a la misma respuesta, dejarla a un lado puede ayudarte a ver qué estás pasando por alto al formularla así.\n\nDejar de forzar las cosas no significa aguantar lo que venga. Significa aflojar el agarre sobre un resultado que no depende solo de tu determinación. Puedes dejar de llenar cada silencio, aplazar un poco una decisión o replantearte una regla que aceptaste sin preguntarte por qué. La pausa tiene sentido si te ayuda a ver una opción que las prisas no te dejaban considerar.",
+   "reversed": "Invertido, el Colgado te pregunta si la pausa todavía te ayuda o si se ha convertido en una forma de evitar una decisión. Tal vez estés esperando tener absoluta certeza, sigas pendiente de alguien que no te da una respuesta clara o cedas tu tiempo porque te incomoda decir que no. La carta también puede describir lo contrario: precipitarte solo para escapar de la incomodidad de la espera. Pregúntate qué esperas que aclare el paso del tiempo. Si no se te ocurre nada concreto, un pequeño paso puede enseñarte más que otra semana de darle vueltas.",
+   "love": "Al derecho, el Colgado sugiere darle un poco de espacio a una duda sobre la relación antes de insistir en obtener una respuesta. Escuchar cómo entendió la otra persona una conversación puede cambiar lo que creías que estaba en el fondo de la discusión. Invertido, puede señalar que una pausa se ha convertido en una espera indefinida o en la costumbre de dejar tus necesidades para el final. Si estás saliendo con alguien, fíjate en si ambos quieren ir despacio o si solo una persona marca el ritmo.",
+   "career": "En el trabajo, el Colgado puede reflejar un proyecto estancado o un problema que se ve distinto para quienes se ocupan de él a diario. Antes de insistir, prueba a mirar la tarea desde su lado. En temas de dinero, puede ayudarte a notar cuándo es la impaciencia la que hace que una decisión parezca urgente. Invertido, los retrasos repetidos pueden estar consumiendo tiempo y atención sin aportar información nueva. Pregúntate qué tendría que pasar para que valiera la pena esperar y si es razonable contar con ello.",
+   "advice": "Date espacio para mirar la decisión de otra manera. Si no encuentras un motivo concreto para seguir esperando, piensa qué pequeño paso puedes dar ya."
+  },
+  "death": {
+   "summary": "La Muerte señala un final que cambia tu manera de seguir adelante. Deja espacio para empezar de nuevo sin pedirte que celebres la pérdida.",
+   "upright": "La carta de la Muerte muestra a un jinete esquelético que avanza por una escena en plena transformación. En una lectura, representa un final o un cambio profundo, no una predicción de muerte física. Al derecho, suele describir el momento en que reconoces que un papel que desempeñabas, una dinámica conocida o una versión de ti ya no encajan. Quizá llevas tiempo notando el cambio, aunque sea la primera vez que lo dices sin rodeos.\n\nEsta carta deja espacio para sentir alivio y tristeza a la vez. Puedes echar de menos una etapa sin querer que vuelva tal como era. No necesitas tener un plan para lo que viene ni un cierre perfecto para reconocer que algo terminó. Por ahora, quizá baste con dejar de hacer una cosa que mantiene en pie la dinámica anterior.",
+   "reversed": "Invertida, la Muerte puede describir lo que cuesta asimilar un final. Tal vez mantengas una rutina porque en su día te daba un propósito, o vuelvas sobre una decisión antigua esperando encontrar una respuesta menos incómoda. No todo retraso es resistencia: hay cambios que necesitan tiempo para asimilarse. La distinción útil es si te estás dando espacio para adaptarte o si estás gastando energía en mantener algo como estaba. Fíjate en un hábito que todavía pertenece a esa etapa y pregúntate qué te aporta hoy.",
+   "love": "Al derecho, la Muerte puede hablar del final de una dinámica de pareja, no necesariamente de la relación. Tal vez dejes de fingir que un desacuerdo no importa o renuncies a una expectativa que ya no comparte nadie. Invertida, la carta puede reflejar una vuelta a viejas costumbres porque no está claro qué hacer en su lugar. Si no tienes pareja, pregúntate si una relación pasada sigue marcando cuánto de ti dejas ver a alguien nuevo.",
+   "career": "En el trabajo, la Muerte puede reflejar un puesto, un proyecto o una forma de verte profesionalmente que ya no encaja. Lo útil es preguntarte qué habilidades y relaciones quieres conservar aunque cambie la estructura en la que surgieron. En temas de dinero, puede hacerte notar un hábito de gasto ligado a una etapa que ya pasó. Invertida, quizá el esfuerzo que ya invertiste sea lo único que te hace pensar que vale la pena seguir. Fíjate en si aquello todavía cumple alguna función hoy.",
+   "advice": "Ponle nombre a lo que terminó sin exigirte decidir qué viene después. Puedes quedarte con lo aprendido sin mantener en pie lo de antes."
+  },
+  "temperance": {
+   "summary": "La Templanza habla de encontrar un equilibrio que puedas sostener, hacer pequeños ajustes y darte tiempo para ver qué te ayuda a recuperarte.",
+   "upright": "La Templanza muestra a una figura alada que vierte líquido de una copa a otra. La imagen sugiere un equilibrio que no se consigue de una vez: ajustas la mezcla y observas cómo queda. Al derecho, la carta favorece los cambios pequeños, de los que puedes sostener en el día a día. Si has pasado de hacerlo todo a no hacer nada, te pregunta cómo sería un ritmo más constante en un día cualquiera, no solo cuando tienes muchas ganas.\n\nLa Templanza también puede hablar de recuperarte: volver a confiar o sentirte a gusto contigo. Ese proceso quizá implique atender dos necesidades sin tener que elegir entre ellas. Puedes hablar con honestidad y tacto, o tener ambición sin dejar de cuidar tu tiempo. El equilibrio no tiene por qué estar justo a mitad de camino entre dos extremos. Es lo que permite que las partes importantes de tu vida convivan sin que una quede siempre relegada.",
+   "reversed": "Invertida, la Templanza puede aparecer cuando la forma de compensar una tensión te está creando otra. Tal vez digas que sí a todo durante la semana y luego necesites cancelar todos tus planes, o te calles hasta que un pequeño fastidio termine en una conversación mucho más tensa. No se trata de ser moderado en todo, sino de notar en qué punto esos vaivenes te están agotando. Fíjate en si el mismo compromiso siempre acaba desplazando lo demás. Cambiar cuándo lo haces o con qué frecuencia puede ayudar más que querer cambiarlo todo.",
+   "love": "Al derecho, la Templanza favorece un ritmo que les resulte llevadero a ambos. Quizá necesiten encajar rutinas distintas o encontrar una forma de hablar de un tema delicado sin intentar resolverlo todo de una vez. Invertida, puede señalar que una sola persona hace casi todos los ajustes. Si después de cada acuerdo te queda resentimiento, presta atención a qué estás cediendo una y otra vez. Un acuerdo que funciona deja espacio para las preferencias de ambos.",
+   "career": "En el trabajo, la Templanza te invita a mirar cómo se combinan las tareas de tu día. Las interrupciones constantes pueden cansarte tanto como trabajar muchas horas seguidas sin una pausa, aunque en el papel la jornada parezca razonable. En temas de dinero, la carta invita a reflexionar sobre si tus hábitos cotidianos reflejan tus prioridades. Invertida, puede describir el ir y venir entre imponerte reglas estrictas y abandonarlas. Piensa en qué te resultaría llevadero en una semana normal.",
+   "advice": "Elige un ajuste que puedas probar sin reorganizar toda tu vida. Date tiempo para notar si te ayuda a encontrar un ritmo más estable."
+  },
+  "the-devil": {
+   "summary": "El Diablo llama la atención sobre los apegos, las tentaciones y lo que quizá escondes de ti, sobre todo cuando la vergüenza te impide hacerte preguntas.",
+   "upright": "El Diablo muestra a una figura imponente sobre dos personas que llevan cadenas holgadas. La imagen pregunta dónde tienes margen para elegir, aunque la elección no sea sencilla. Al derecho, la carta suele señalar un apego que da consuelo, placer o aprobación, pero que te exige más de lo que quieres dar. Reconocer qué tiene de atractivo importa: si solo te dices que el hábito es malo, se te escapa el motivo por el que vuelves a él.\n\nLa parte que cuesta mirar puede ser un deseo muy corriente que te da vergüenza admitir, como querer más atención o querer tener el control. Reconocerlo con honestidad no significa actuar en consecuencia. Te ayuda a ver cuándo ya está influyendo en tus decisiones, sobre todo en las que no dejas de justificar.",
+   "reversed": "Invertido, el Diablo puede describir el momento en que algo que siempre te atraía empieza a perder fuerza. Quizá te descubras poniendo una excusa justo cuando la estás diciendo o notes que un hábito no te da el alivio que esperabas. La carta también puede señalar que estás escondiendo un apego con más cuidado en vez de examinarlo. La vergüenza suele dificultar distinguir una cosa de la otra. En lugar de preguntarte si ya has dejado atrás ese patrón, fíjate en dónde tienes un poco más de margen para responder de otra manera. El cambio cuenta aunque la tentación siga ahí.",
+   "love": "Al derecho, el Diablo puede señalar una atracción intensa mezclada con celos, secretos o la necesidad de que la otra persona te confirme lo que siente. La intensidad de una conexión no dice si ambos se sienten respetados. Invertido, quizá estés reconociendo un patrón o te resulte más fácil marcar un límite que antes tendías a justificar no poner. Si estás saliendo con alguien, fíjate en si puedes discrepar o cambiar de opinión sin que te hagan sentir culpa.",
+   "career": "En el trabajo, el Diablo puede describir el apego a un cargo, a la aprobación de alguien o a la sensación de que no pueden prescindir de ti. La carta te pregunta cuánto te cuesta esa recompensa en tiempo o en libertad para decir que no. En temas de dinero, puede poner el foco en compras que haces para aliviar una preocupación, mostrar cierta imagen o darte el gusto de distraerte. Invertido, quizá estés empezando a notar qué pone en marcha el hábito. Identificar ese momento puede ser más útil que juzgarte después de comprar.",
+   "advice": "Pregúntate qué te aporta ese apego, además de lo que te cuesta. Busca una decisión que puedas tomar de otra manera sin fingir que ya no te atrae."
+  },
+  "the-tower": {
+   "summary": "La Torre describe la sacudida de darte cuenta de algo de golpe, cuando aquello con lo que contabas deja de tener el mismo sentido.",
+   "upright": "La Torre muestra una construcción alta a la que alcanza un rayo y de la que se desprenden varios pedazos. En una lectura, la imagen representa un cambio brusco en tu manera de entender algo, no una predicción de desastre. Al derecho, puede describir el momento en que un dato nuevo rompe la explicación en la que te apoyabas. Lo que antes tenía sentido quizá ya no encaje, o un problema que venías sorteando se vuelva demasiado evidente para seguir pasando por alto.\n\nEs posible que sientas presión por decidir deprisa, solo para recuperar cierta estabilidad. La Torre te invita a separar lo que sabes que ha cambiado de lo que temes que cambie después. Que una suposición no se sostenga no significa que te equivocaras en todo. Quizá necesites un acuerdo más sencillo o un límite más claro, pero no tienes por qué resolverlo todo con la noticia aún reciente.",
+   "reversed": "Invertida, la Torre puede reflejar algo de lo que te estás dando cuenta en privado, antes de saber qué hacer al respecto. Desde fuera, quizá nada parezca distinto, pero tú ya no puedes creer en la explicación que antes lo sostenía todo. La carta también puede señalar que mantienes un acuerdo a base de poner parches. A veces es útil mantener las cosas estables; otras, eso impide reconocer qué necesita atención. Pregúntate qué funciona de verdad y qué solo se sostiene porque tú sigues compensando lo que falla.",
+   "love": "Al derecho, la Torre puede describir una conversación que cambia tu forma de entender una relación. No te dice si te vas a quedar o te vas a ir: te pregunta qué significa la nueva información para los acuerdos que creías tener. Invertida, quizá ambos noten que algo no encaja, pero sigan dándole vueltas sin nombrarlo. Elige un problema concreto del que puedas hablar en lugar de empezar con un juicio sobre toda la relación.",
+   "career": "En el trabajo, la Torre puede reflejar un plan que hay que replantear porque partía de una idea equivocada. Ayuda distinguir el objetivo del método que elegiste al principio para alcanzarlo. En temas de dinero, la carta puede llevarte a notar dónde no coinciden tus previsiones y tus gastos reales. Invertida, los parches sucesivos pueden estar ocultando un problema a quienes podrían hacerse cargo. Describe qué sigue pasando y a quién afecta.",
+   "advice": "Parte de lo que sabes que cambió, no de todo lo que temes que cambie. Puedes darte tiempo para entender la nueva información antes de decidir qué hacer con ella."
+  },
+  "the-star": {
+   "summary": "La Estrella ofrece una esperanza tranquila y te invita a recuperarte a tu ritmo y a confiar en lo que te ayuda a empezar de nuevo.",
+   "upright": "La Estrella muestra a una figura vertiendo agua bajo un cielo nocturno abierto. No hay prisa en la escena: no hace falta forzar nada para demostrar que algo está cambiando. Al derecho, la carta habla de una esperanza que no depende de conocer el resultado. Quizá notes que vuelve a interesarte algo, que tienes ganas de hablar con franqueza otra vez o que una experiencia difícil ya no ocupa cada momento en que te quedas a solas con tus pensamientos.\n\nAquí, confiar puede significar probar algo pequeño en tu vida diaria y ver qué te aporta. Podrías retomar una rutina que te ayuda a sentirte más tú o conversar con alguien con quien puedes estar sin tener que hacer tanto esfuerzo. La Estrella no te pide que conviertas una etapa difícil en una lección. Te pide que notes qué te devuelve un poco de energía y le des importancia, aunque todavía no sepas qué viene después.",
+   "reversed": "Invertida, la Estrella puede describir la sensación de estar lejos de lo que antes te animaba. Quizá te canse oír que deberías mantener una actitud positiva, sobre todo cuando te lo dice gente que no ve el esfuerzo que ya te cuesta el día a día. Esta carta no te pide que sientas esperanza a voluntad. Te invita a notar qué te dificulta ver posibilidades, incluidas las comparaciones con personas cuyas circunstancias son distintas de las tuyas. En lugar de buscar pruebas de que todo mejora, fíjate en qué hace que una parte de tu día se sienta un poco más tuya.",
+   "love": "Al derecho, la Estrella favorece una sinceridad que permite a cada persona mostrarse como es. Quizá quieras contar algo con franqueza sin necesitar que la otra persona lo resuelva. Invertida, una decepción puede llevarte a restar valor a un gesto sincero o a esperar que alguien nuevo compense un daño del pasado. Fíjate en cómo te trata esa persona con el tiempo. Puedes darle una oportunidad al vínculo sin confiar antes de sentir que hay motivos para hacerlo.",
+   "career": "En el trabajo, la Estrella te pregunta qué sigue teniendo sentido para ti más allá de los plazos y las evaluaciones de desempeño. Tal vez lo encuentres en una habilidad que disfrutas usar o en saber a quién le sirve lo que haces. En temas de dinero, la carta puede ayudarte a pensar qué te gustaría hacer posible con tus recursos, más allá de dar una imagen de éxito. Invertida, comparar tu ritmo con el de otra persona puede impedirte ver lo que ya aprendiste o mejoraste.",
+   "advice": "Haz espacio para algo que te ayude a sentirte más tú. No necesitas tener esperanza en todo para que ese pequeño cambio importe."
+  },
+  "the-moon": {
+   "summary": "La Luna te invita a convivir con la incertidumbre, a notar qué despiertan tus sueños y emociones y a no confundir una impresión con un hecho.",
+   "upright": "La Luna muestra un sendero sinuoso en un paisaje en penumbra. Distingues lo suficiente para seguir mirando, pero no para saber qué es cada silueta. Al derecho, la carta describe un momento en que las impresiones pueden ser intensas y la información, incompleta. Un sueño, un recuerdo o una corazonada pueden decirte qué te ronda por la cabeza, sin decirte qué piensa otra persona ni qué va a pasar.\n\nLa Luna le da un lugar a la intuición sin pedirle que sustituya a las pruebas. Si algo te resulta extraño, puedes prestar atención a esa sensación y aun así hacer una pregunta sencilla. Si el silencio te lleva a dar por hecho lo peor, fíjate en si tu reacción tiene que ver, en parte, con una experiencia anterior. No necesitas despejar todas las dudas para dar un paso con cuidado.",
+   "reversed": "Invertida, la Luna puede señalar que un miedo empieza a ser más fácil de nombrar. Una conversación quizá revele que tú y otra persona partían de ideas distintas, o puede que notes cómo una preocupación conocida cambió tu manera de interpretar la situación. A veces, la carta describe una confusión que cuesta más deshacer cuanto más te empeñas en encontrar una explicación perfecta. Prueba a distinguir lo que observaste de lo que dedujiste. Si algo sigue sin cuadrar, puedes dejar la pregunta abierta en vez de sustituir una suposición por otra.",
+   "love": "Al derecho, la Luna pregunta qué das por hecho cuando no tienes una respuesta clara de alguien que te importa. Una respuesta tardía puede sentirse como un rechazo sin ser una prueba de ello. Invertida, quizá te resulte más fácil hablar de un miedo que te has guardado o te des cuenta de que sigues haciendo conjeturas. Pregunta por lo que notaste y cuenta cómo te afectó, en lugar de decirle a la otra persona qué quiso decir.",
+   "career": "En el trabajo, la Luna puede reflejar expectativas poco claras, mensajes contradictorios o un equipo que intenta decidir con información incompleta. Antes de actuar a partir de un rumor, pregunta quién puede aclarar qué se ha decidido realmente. En temas de dinero, fíjate en cuándo tu confianza o tu temor se deben sobre todo al tono con el que alguien te habló. Invertida, un detalle útil puede aclarar la situación, pero sigue valiendo la pena decir qué no sabes en vez de tomar una respuesta parcial por una explicación completa.",
+   "advice": "Tómate en serio lo que sientes sin pedirle a esa emoción que demuestre qué pasó. Si puedes comprobar un detalle o hacer una pregunta directa, empieza por ahí."
+  },
+  "the-sun": {
+   "summary": "El Sol habla de alegría, calidez y de la satisfacción de ver lo que funciona sin sentir la necesidad de quitarle importancia.",
+   "upright": "El Sol muestra a un niño a caballo bajo un sol brillante. La escena es abierta y fácil de interpretar. Al derecho, la carta apunta al placer de saber dónde estás, disfrutar de lo que hiciste o compartir una buena noticia sin añadirle un «pero». Un logro puede ser modesto y aun así darte alegría: terminaste una tarea que te importaba, tuviste una conversación que fluyó o te diste cuenta de que por fin sabes hacer algo que antes te frustraba.\n\nEsta carta también pregunta qué cambia cuando dejas de preocuparte tanto por la impresión que das. Quizá haya espacio para jugar, hablar con claridad o dejar que alguien vea cuánto disfrutas sin tener que hacer un espectáculo de ello. El Sol no promete que ese ánimo vaya a durar. Te permite disfrutar de un buen momento sin exigirle que compense todos los demás.",
+   "reversed": "Invertido, el Sol puede describir una alegría que está ahí, pero que te cuesta disfrutar. Quizá compares un logro real con el que imaginabas, esperes que otra persona se fije en él o sientas presión por parecer más feliz de lo que estás. La carta también puede apuntar a un entusiasmo que apenas deja espacio para ver lo que no funciona. Pregúntate qué disfrutarías si no tuvieras que impresionar a nadie ni hacer que el día fuera especial. No tienes que exagerar lo bueno ni quitarle valor por ser pequeño.",
+   "love": "Al derecho, el Sol favorece el cariño expresado sin reservas, las bromas compartidas y el alivio de decir lo que quieres decir. Si estás saliendo con alguien, fíjate en con quién te resulta fácil ser tú sin esforzarte por causar cierta impresión. Invertido, quizá sientas presión por mostrar una relación más feliz de lo que estás viviendo, o pases por alto gestos discretos de cariño porque esperabas otros más llamativos. Un buen momento puede ser sincero sin resolver todo lo que hay entre ustedes.",
+   "career": "En el trabajo, el Sol destaca los avances que puedes ver y la satisfacción de entender cuál fue tu aporte. Puede ser una invitación a compartir algo que te da orgullo y a reconocer a quienes te ayudaron. En temas de dinero, pregunta qué disfrutas de verdad, al margen de lo que pueda impresionar a los demás. Invertido, quizá le estés quitando importancia a tu trabajo o esperando elogios para saber si valió la pena. Nombra algo que hiciste bien y explica por qué funcionó.",
+   "advice": "Permítete disfrutar de lo que va bien sin exigirle que sea más grande ni más llamativo. Si te alegra algo que hiciste, pon en palabras por qué fue importante para ti."
+  },
+  "judgement": {
+   "summary": "El Juicio te invita a revisar el pasado con honestidad para escuchar lo que importa ahora y decidir cómo responder.",
+   "upright": "El Juicio muestra a varias figuras que se levantan al oír una trompeta. En una lectura, la imagen sugiere que tomas conciencia de algo que ya no puedes pasar por alto. Al derecho, la carta puede describir un momento en que varias experiencias que parecían separadas empiezan a cobrar sentido juntas. Quizá entiendas por qué vuelves una y otra vez a cierto tipo de trabajo o veas el efecto de una decisión que antes creías que solo te afectaba a ti.\n\nRevisar lo ocurrido no equivale a dictar sentencia sobre quién eres. Puedes hacerte cargo del daño que causaste, reconocer lo que te ayudó a crecer y elegir qué estás dispuesto a hacer de otra manera. Eso que te llama la atención puede ser discreto y concreto: una conversación que sabes que necesitas tener o un compromiso que sigues queriendo asumir aunque nadie te lo pida. Lo que importa es cómo respondes ahora.",
+   "reversed": "Invertido, el Juicio puede reflejar una voz interior tan dura que has empezado a confundirla con el buen criterio. Tal vez repases un error una y otra vez y lo llames hacerte responsable, aunque eso no cambie lo que haces hoy. La carta también puede señalar que las expectativas ajenas están tapando lo que elegirías por tu cuenta. Fíjate en si la crítica señala una acción concreta de la que puedes aprender o si hace una afirmación tajante sobre quién eres. Si hay una lección útil, quédate con ella. No hace falta que lo demás decida por ti.",
+   "love": "Al derecho, el Juicio favorece una conversación honesta sobre lo que pasó y lo que cada persona está dispuesta a cambiar. Una disculpa puede importar sin obligar a nadie a empezar de nuevo. Invertido, quizá saquen a relucir un desacuerdo antiguo para juzgar a la otra persona, en vez de tratarlo como un problema que sigue pendiente. Si estás saliendo con alguien, fíjate en si un error del pasado te ayuda a elegir con más claridad o te hace creer que no puedes elegir de otra manera.",
+   "career": "En el trabajo, el Juicio te invita a repasar varios puestos o proyectos y a notar qué responsabilidades buscas una y otra vez. Pueden decirte más sobre lo que te importa que el nombre de un cargo. En temas de dinero, la carta puede animarte a mirar con honestidad qué decisiones repetirías y cuáles tomarías de otra forma. Invertido, puede que estés haciendo balance según la idea de éxito de otra persona. Pregúntate con qué criterios te medirías tú.",
+   "advice": "Saca una lección concreta del pasado y decide qué te pide hacer ahora. Puedes asumir tu responsabilidad sin convertir un error en una etiqueta permanente."
+  },
+  "the-world": {
+   "summary": "El Mundo habla de plenitud y de una etapa que se completa. Te invita a reconocer cómo encajan para ti las distintas partes de una experiencia larga.",
+   "upright": "El Mundo muestra a una figura en movimiento dentro de una corona vegetal, con otras figuras que enmarcan la escena. La imagen reúne movimiento y cierre: una etapa puede terminar sin que tu vida se detenga. Al derecho, la carta te pide que notes qué ha cobrado forma. Quizá hayas terminado algo que los demás pueden ver, o tal vez simplemente te des cuenta de que una habilidad que antes tenías que pensar paso a paso ya forma parte de ti.\n\nQue una experiencia se sienta completa no quiere decir que todo haya salido bien o que hayas conseguido todos los resultados que buscabas. Significa que puedes entenderla como un todo, incluidas las partes que no repetirías. Date tiempo para reconocer lo que hiciste, quién te ayudó y qué quieres llevarte de ahí. No hace falta que te pongas otra meta para justificar la satisfacción por lo que ya lograste.",
+   "reversed": "Invertido, el Mundo puede describir la sensación de estar a punto de terminar sin tener claro qué le daría un cierre a la etapa. Quizá quede una tarea concreta, como entregar algo o tener una conversación que has ido posponiendo. O quizá el trabajo ya esté hecho y sigas esperando un reconocimiento que nunca llegó. Son situaciones que piden respuestas distintas. Ponle nombre a lo que queda pendiente. Si ya no hay nada por hacer, pregúntate si estás esperando que el cierre borre una decepción que no puede cambiar.",
+   "love": "Al derecho, el Mundo puede reflejar una relación en la que ambas personas reconocen lo que han construido, o la sensación de que un vínculo anterior ya no marca tus decisiones cotidianas. Invertido, algo puede sentirse inconcluso aunque la relación haya terminado. Pregúntate si hay una conversación que de verdad necesites tener o si esperas que la otra persona te haga más fácil aceptar un final imperfecto.",
+   "career": "En el trabajo, el Mundo te invita a reconocer que un proyecto ha terminado y a identificar las habilidades que te llevas de él. Dejar claro quién se hará cargo a partir de ahora o dedicar un momento a reconocer el aporte de cada persona puede darle un buen cierre al trabajo. En temas de dinero, puede invitarte a hacer una pausa para pensar qué cambió para ti al alcanzar una meta personal. Invertido, distingue entre el trabajo que de verdad queda por hacer y un listón que sube cada vez que estás a punto de alcanzarlo.",
+   "advice": "Ponle nombre a lo que terminaste y a lo que quieres llevarte de esa experiencia. Si no encuentras ninguna tarea pendiente, permítete dar la etapa por cerrada."
+  }
+ }
+}

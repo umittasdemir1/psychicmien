@@ -1,0 +1,35 @@
+---
+// Where the newsletter's confirm and unsubscribe links land (api/src/news.ts sends people here with ?s=on|off|bad):
+// the words for each are in the page, src/scripts/newsletter-page.js shows the one asked for. Not for search engines.
+import Base from "../../layouts/Base.astro";
+import { localePaths, type Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const states = [
+  ["on", t("news.onTitle"), t("news.onText")],
+  ["off", t("news.offTitle"), t("news.offText")],
+  ["bad", t("news.badTitle"), t("news.badText")],
+] as const;
+---
+
+<Base lang={lang} title={t("news.title")} description={t("footer.newsText")} path="newsletter">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="page-hero">
+    <div class="container" data-news-states>
+      {states.map(([id, h, p], i) => (
+        <div data-state={id} hidden={i > 0}>
+          <h1>{h}</h1>
+          <p class="lead">{p}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+<script>
+  const s = new URLSearchParams(location.search).get("s");
+  const want = ["on", "off", "bad"].includes(s ?? "") ? s : "on";
+  for (const el of document.querySelectorAll<HTMLElement>("[data-news-states] [data-state]")) el.hidden = el.dataset.state !== want;
+</script>

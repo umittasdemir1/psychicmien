@@ -1,7 +1,7 @@
 ---
 title: "Gizlilik politikası"
 description: "{site} neleri, neden topluyor, verileri bizim için kim işliyor, ne kadar saklıyoruz ve hakların neler. Reklam yok, verin satılmaz."
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 {site} ({domain}), kişiye özel tarot, medyumluk ve kahve falı okumaları sunar. Bu sayfa neleri topladığımızı, nedenini ve bu konuda neler yapabileceğini sade bir dille anlatır. [Kullanım şartları]({terms}), [Sorumluluk reddi]({disclaimer}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. **Verilerini satmayız ve reklam göstermeyiz.**
@@ -63,6 +63,8 @@ Lütfen yalnızca sorun için gereken bilgileri paylaş. Sorun başka biriyle il
 
 Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdiğimiz cevaplar. Bülten ya da kampanya e-postalarını **yalnızca sen istersen** göndeririz ve bu e-postaların her birinde onları hemen durdurmak için bir bağlantı bulunur. Hesabın varsa, istediğin giriş kodlarını ve hesabının güvenliğiyle ilgili mesajları da göndeririz. Bülten, sen açmadıkça kapalıdır; açtığında bunun ne zaman, hangi dilde ve hangi metinle olduğunun kaydını tutarız.
 
+**Hesapsız bülten.** Her sayfanın altındaki formdan yalnızca e-posta adresinle de abone olabilirsin. Bunun üzerine onaylaman için bir e-posta göndeririz; listeye ancak içindeki düğmeye dokununca girersin. E-posta adresini, abone olduğun site dilini, ne zaman abone olup onayladığını ve evet ya da hayır kararının kaydını saklarız. Her bültende anında abonelikten çıkma bağlantısı vardır.
+
 ## Verileri bizim için kim işliyor
 
 Az sayıda hizmet sağlayıcıyla çalışırız; her biri yalnızca kendi işi için:
@@ -82,6 +84,7 @@ Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere 
 - **Seninle yazışmalarımız:** son mesajımızdan 30 gün sonra silinir, çünkü sorunu ve okumanı içerebilir.
 - **Hesabın:** sen silene kadar. Giriş oturumları 30 gün sonra ya da çıkış yaptığında sona erer.
 - **Tarayıcı ayarları:** sen temizleyene kadar cihazında kalır.
+- **Hesapsız bülten:** e-posta adresin abonelikten çıkana kadar listede kalır; hiç onaylanmayan bir adres 30 gün sonra silinir. Abonelikten çıktıktan sonra yalnızca kararının kaydını saklarız ki ona uyulsun.
 
 ## Hakların
 

@@ -27,8 +27,8 @@ import { isCurrent, type NavLink } from "../../lib/nav";
 import { ACCOUNTS } from "../../config/site";
 import { cartOn } from "../../lib/whop";
 
-interface Props { lang: Locale; path: string; pages: NavLink[]; readingTypes: NavLink[] }
-const { lang, path, pages, readingTypes } = Astro.props;
+interface Props { lang: Locale; path: string; pages: NavLink[]; readingTypes: NavLink[]; guides: NavLink[]; guidesLabel: string }
+const { lang, path, pages, readingTypes, guides, guidesLabel } = Astro.props;
 const t = useT(lang);
 const meta = LOCALE_META[lang];
 const here = Astro.url.pathname.replace(/\/$/, "");
@@ -85,6 +85,16 @@ const off = !ACCOUNTS.enabled;
       <p class="menu-head pages" id="menu-pages">{t("menu.pages")}</p>
       <nav class="menu-nav" aria-labelledby="menu-pages">
         {pages.map((n) => (
+          <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>
+            <n.icon size={20} stroke-width={1.75} aria-hidden="true" />
+            <span>{n.label}</span>
+            <ChevronRight size={18} stroke-width={2} class="menu-chev flip" aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+      <p class="menu-head pages" id="menu-guides">{guidesLabel}</p>
+      <nav class="menu-nav" aria-labelledby="menu-guides">
+        {guides.map((n) => (
           <a href={n.href} aria-current={isCurrent(lang, here, n.href) ? "page" : undefined}>
             <n.icon size={20} stroke-width={1.75} aria-hidden="true" />
             <span>{n.label}</span>

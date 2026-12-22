@@ -11,6 +11,8 @@ import { popularListings, readingForSign } from "../../../lib/shop";
 import { daily, horoscopeFor } from "../../../lib/horoscopes";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../lib/zodiac";
+import { fill, guide, paras, type GuideUi } from "../../../lib/guides";
+import { ZODIAC_FACTS } from "../../../lib/guides-source";
 
 export function getStaticPaths() {
   return LOCALES.flatMap((lang) => SIGN_SLUGS.map((sign) => ({ params: { lang, sign } })));
@@ -25,6 +27,11 @@ const range = signDateRange(sign, tag);
 const text = horoscopeFor(lang, sign);
 // The shop's reading for this sign if it has one, otherwise its most popular tarot reading.
 const reading = readingForSign(SIGN_NAMES.en[sign]) ?? popularListings.find((l) => /tarot/i.test(l.title));
+// The sign's lasting profile (src/data/guides): element, quality, ruling planet, character, love, work, best matches.
+const g = guide(lang);
+const profile = g.sign(sign);
+const facts = ZODIAC_FACTS[sign]!;
+const word = (k: string) => g.ui[k as keyof GuideUi] ?? k;
 const dateLabel = daily.date
   ? new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${daily.date}T00:00:00Z`))
   : null;
@@ -81,6 +88,38 @@ const articleLd = text && daily.date ? {
     </div>
   </section>
   </div>
+
+  {profile && (
+    <section class="section">
+      <div class="container guide-body">
+        <article class="guide-part">
+          <h2>{fill(g.ui.about, { sign: name })}</h2>
+          <dl class="sign-facts">
+            <div><dt>{g.ui.element}</dt><dd>{word(facts.element)}</dd></div>
+            <div><dt>{g.ui.modality}</dt><dd>{word(facts.modality)}</dd></div>
+            <div><dt>{g.ui.planet}</dt><dd>{word(facts.planet)}</dd></div>
+          </dl>
+          {paras(profile.overview).map((p) => <p>{p}</p>)}
+        </article>
+        <article class="guide-part trait-lists">
+          <div><h3>{g.ui.strengths}</h3><ul class="tags">{profile.strengths.map((x) => <li>{x}</li>)}</ul></div>
+          <div><h3>{g.ui.challenges}</h3><ul class="tags">{profile.challenges.map((x) => <li>{x}</li>)}</ul></div>
+        </article>
+        <article class="guide-part">
+          <h2>{fill(g.ui.inLove, { sign: name })}</h2>
+          <p>{profile.love}</p>
+        </article>
+        <article class="guide-part">
+          <h2>{fill(g.ui.atWork, { sign: name })}</h2>
+          <p>{profile.work}</p>
+        </article>
+        <article class="guide-part">
+          <h2>{g.ui.matches}</h2>
+          <ul class="tags">{facts.matches.map((m) => <li><a href={localeUrl(lang, `horoscope/${m}`)}>{SIGN_NAMES[lang][m as SignSlug]}</a></li>)}</ul>
+        </article>
+      </div>
+    </section>
+  )}
 
   {reading && (
     <section class="section">

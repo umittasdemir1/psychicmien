@@ -1,0 +1,71 @@
+---
+// The coffee cup symbol dictionary: every symbol with its traditional meaning, and a box that narrows the list as
+// you type (src/scripts/symbols.js).
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../../../layouts/Base.astro";
+import Spot from "../../../components/Spot.astro";
+import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { guide } from "../../../lib/guides";
+import { breadcrumbLd, ldGraph } from "../../../lib/seo";
+
+export const getStaticPaths = localePaths;
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const g = guide(lang);
+const tag = LOCALE_META[lang].tag;
+const symbols = [...(g.coffee?.symbols ?? [])].sort((a, b) => a.name.localeCompare(b.name, tag));
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: g.ui.coffeeTitle, href: localeUrl(lang, "coffee-reading") },
+  { name: g.ui.symbolsTitle, href: localeUrl(lang, "coffee-reading/symbols") },
+]);
+const termsLd = {
+  "@type": "DefinedTermSet",
+  name: g.ui.symbolsTitle,
+  inLanguage: tag,
+  hasDefinedTerm: symbols.map((s) => ({ "@type": "DefinedTerm", name: s.name, description: s.meaning })),
+};
+---
+
+<Base lang={lang} title={g.ui.symbolsSeoTitle} description={g.ui.symbolsSeoDescription} path="coffee-reading/symbols">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(termsLd, crumbsLd)} />
+  <div class="screen">
+    <section class="page-hero">
+      <Spot name="olive-branch" side="end" at="14%" size={220} vw={15} tilt={6} />
+      <div class="container-wide crumbs-row">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
+          <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <a href={localeUrl(lang, "coffee-reading")}>{g.ui.coffeeTitle}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <span>{g.ui.symbolsTitle}</span>
+        </nav>
+      </div>
+      <div class="container">
+        <h1>{g.ui.symbolsTitle}</h1>
+        <p class="lead">{g.ui.symbolsLead}</p>
+      </div>
+    </section>
+    <section class="section" style="padding-block-start: 0.5rem">
+      <div class="container-wide" data-symbols>
+        <input class="symbol-find" type="search" placeholder={g.ui.symbolsFind} aria-label={g.ui.symbolsFind} autocomplete="off" />
+        <ul class="symbol-list">
+          {symbols.map((s) => <li data-name={s.name.toLocaleLowerCase(tag)}><strong>{s.name}</strong><p>{s.meaning}</p></li>)}
+        </ul>
+        <p class="symbol-none" hidden>{g.ui.symbolsNone}</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="guide-cta on-night">
+        <h2>{g.ui.coffeeCtaTitle}</h2>
+        <p class="lead">{g.ui.coffeeCtaText}</p>
+        <div class="guide-cta-actions"><a class="btn btn-primary" href={localeUrl(lang, "readings/coffee")}>{g.ui.coffeeCtaButton}</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>import "../../../scripts/symbols.js";</script>

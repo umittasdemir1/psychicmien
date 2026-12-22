@@ -578,7 +578,7 @@ main > .home-readings {
 .footer-grid {
   display: grid;
   gap: 2.5rem;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
 }
 
 .footer-grid h2 {
@@ -714,4 +714,61 @@ main > .home-readings {
   margin-block-start: 2.25rem;
   font-size: 0.85rem;
   text-align: center;
+}
+
+/* The footer's newsletter form (src/scripts/site/newsletter.js shows it to people without an account). */
+.footer-news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-block: 2rem 0;
+  padding-block: 1.75rem;
+  border-block-start: 1px solid rgb(255 255 255 / 12%);
+}
+
+.footer-news h2 {
+  margin-block-end: 0.35rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-news p { margin: 0; }
+
+.footer-news-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.footer-news-row input[type="email"] {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+  color: inherit;
+  font: inherit;
+}
+
+.footer-news-trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.footer-news-msg {
+  grid-column: 1 / -1;
+  min-block-size: 1.5em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.footer-news-msg.on { opacity: 1; }
+
+@media (max-width: 720px) {
+  .footer-news { grid-template-columns: 1fr; }
 }

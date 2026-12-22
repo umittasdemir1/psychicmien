@@ -143,8 +143,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** Sipariş e-postaları: müşteriye sipariş onayı, iade talebi alındı, iade yapıldı, iade talebi reddedildi (5 dilde);
       orders@wizyclub.com'a yeni sipariş, iade, itiraz, okuma yazılamadı, teslim sözü geçti. Her biri bir kez gider.
 - [ ] **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
-- [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi; yayınlanınca asistan kişisel
-      verileri de görür (panelde `WIZY_PERSONAL`).
+- [x] **[Ben]** (2026-12-22) Asistan WizyClub'ın kişisel verilerini de görüyor (`WIZY_PERSONAL` açık, panel D73; sahibin kararı).
+- [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 
@@ -159,14 +159,17 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 ## 5. İçerik (arama trafiği)
 
-- [ ] **[Ben]** Tarot kart anlamı sayfaları: 22 kart × 5 dil (resim, düz/ters, aşk, iş, evet/hayır; ücretsiz açılıma ve
-      uygun Etsy okumasına bağlantı). Önce sembol kontrolü: Ermiş'in fenerindeki yıldız, kart arkasındaki hilal-yıldız.
-- [ ] **[Ben]** Burç sayfalarına kalıcı bölüm: özellikler, element, yönetici gezegen, uyum.
-- [ ] **[Ben]** Türk kahvesi falı rehberi + sembol sözlüğü (önce tr, ar, ru).
-- [ ] **[Ben]** "Hangi okuma sana uygun" testi.
+- [x] **[Ben]** (2026-12-22) Tarot kart anlamları: `/tarot-cards/` ve 22 kart × 5 dil (düz/ters, aşk, iş, evet/hayır, öğüt;
+      ücretsiz tarota ve tarot okumalarına bağlantı). Sembol kontrolü: Ermiş'in fenerindeki ve kart arkasındaki altı köşeli
+      yıldız, destenin sade dört köşeli parıltısıyla değiştirildi.
+- [x] **[Ben]** (2026-12-22) Burç sayfalarına kalıcı bölüm: element, nitelik, yönetici gezegen, karakter, güçlü/zayıf yanlar,
+      aşkta, işte, en uyumlu burçlar.
+- [x] **[Ben]** (2026-12-22) Türk kahvesi falı rehberi (`/coffee-reading/`) + 60 sembollü, aranabilir sözlük, 5 dilde.
+- [x] **[Ben]** (2026-12-22) "Hangi okuma sana uygun" testi (`/which-reading/`), 3 soru.
+- [ ] **[Sen]** Rehber metinlerine göz at (özellikle Türkçe); değiştirmek istediğini yaz. Metinler `src/data/guides/`.
 - [ ] **[Ben]** Canlı medyum sayfası (Kasamba, Keen, Psychic Source ortaklık bağlantıları).
-- [ ] **[Ben]** Üye olmayanlar için e-posta listesi kaydı (üyeler bülteni hesaplarından açıp kapatıyor; aynı izin
-      kaydı kullanılır).
+- [x] **[Ben]** (2026-12-22) Üye olmayanlar için e-posta listesi: her sayfanın altında form, onay e-postası (5 dil),
+      çıkış bağlantısı, izin kaydı; gizlilik politikası (5 dil) güncellendi. Bülten gönderimi ve panelde liste: sonra.
 
 ## 6. Marka, sosyal, ölçüm
 

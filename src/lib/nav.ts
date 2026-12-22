@@ -12,6 +12,10 @@ import LayoutTemplate from "@lucide/astro/icons/layout-template";
 import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
 import ZodiacCancer from "@lucide/astro/icons/zodiac-cancer";
 import Regex from "@lucide/astro/icons/regex";
+import SwatchBook from "@lucide/astro/icons/swatch-book";
+import Coffee from "@lucide/astro/icons/coffee";
+import ListChecks from "@lucide/astro/icons/list-checks";
+import { guide } from "./guides";
 import Hearts from "../components/Hearts.astro";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
@@ -36,7 +40,14 @@ export function siteNav(lang: Locale) {
   ];
   // Reading types open their own pages (/readings/love/).
   const readingTypes: NavLink[] = readingCategories.map((c) => ({ href: localeUrl(lang, `readings/${c}`), label: t(`filter.${c}` as UiKey), icon: TYPE_ICONS[c] }));
-  return { readingsHref, pages, readingTypes };
+  // Guides: tarot card meanings, Turkish coffee reading, the "which reading" quiz.
+  const g = guide(lang).ui;
+  const guides: NavLink[] = [
+    { href: localeUrl(lang, "tarot-cards"), label: g.tarotTitle, icon: SwatchBook },
+    { href: localeUrl(lang, "coffee-reading"), label: g.coffeeTitle, icon: Coffee },
+    { href: localeUrl(lang, "which-reading"), label: g.quizTitle, icon: ListChecks },
+  ];
+  return { readingsHref, pages, readingTypes, guides, guidesLabel: g.guides };
 }
 
 /** Whether a link points at the page shown (`here`: its path without the trailing slash). The home link is only

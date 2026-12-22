@@ -15,7 +15,7 @@ import { cartOn } from "../../lib/whop";
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
 const t = useT(lang);
-const { readingsHref, pages, readingTypes } = siteNav(lang);
+const { readingsHref, pages, readingTypes, guides, guidesLabel } = siteNav(lang);
 const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
@@ -49,6 +49,6 @@ const here = Astro.url.pathname.replace(/\/$/, "");
       <img class="logo-on-light" src="/images/logo-light.svg" alt={SITE.name} width="192" height="48" />
       <img class="logo-on-dark" src="/images/logo-dark.svg" alt={SITE.name} width="192" height="48" />
     </a>
-    <Menu lang={lang} path={path} pages={pages} readingTypes={readingTypes} />
+    <Menu lang={lang} path={path} pages={pages} readingTypes={readingTypes} guides={guides} guidesLabel={guidesLabel} />
   </div>
 </header>

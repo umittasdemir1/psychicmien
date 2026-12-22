@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 description: "What {site} collects, why, who handles it for us, how long we keep it and your rights. No ads, no selling of your data."
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 {site} ({domain}) offers personal tarot, psychic and coffee cup readings. This page explains, in plain language, what we collect, why, and what you can do about it. It sits alongside our [Terms of service]({terms}), [Disclaimer]({disclaimer}) and [Refund policy]({refunds}). **We do not sell your data and we do not show ads.**
@@ -63,6 +63,8 @@ Payments are processed by our payment provider, which acts as the seller of reco
 
 We email you about your order: the confirmation, your reading and replies to your messages. We send newsletters or offers **only if you ask for them**, and every such email has a link to stop them at once. If you have an account, we also send you the sign-in codes you ask for and messages about your account's security. The newsletter is off unless you switch it on, and we keep a record of when you did, in which language and with which wording.
 
+**Newsletter without an account.** You can also sign up with only your email address in the form at the bottom of every page. We then send one email asking you to confirm; you are on the list only after you tap its button. We keep your email address, the site language you signed up in, when you signed up and confirmed, and a record of your yes or no. Every newsletter has a link to unsubscribe at once.
+
 ## Who handles the data for us
 
 We work with a small number of service providers, each only for its own task:
@@ -82,6 +84,7 @@ They may process data outside your country, including in the United States. Wher
 - **Emails with you:** deleted 30 days after our last message, as they may contain your question and your reading.
 - **Your account:** until you delete it. Sign-in sessions end after 30 days, or when you sign out.
 - **Browser settings:** they stay on your device until you clear them.
+- **Newsletter without an account:** your email address stays on the list until you unsubscribe; an address never confirmed is deleted after 30 days. After you unsubscribe we keep only the record of your choice, so that it is respected.
 
 ## Your rights
 

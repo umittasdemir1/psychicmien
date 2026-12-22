@@ -1,0 +1,901 @@
+{
+ "ui": {
+  "guides": "Rehberler",
+  "tarotTitle": "Tarot Kartlarının Anlamları",
+  "tarotLead": "Kendi resimli destemizden 22 Büyük Arkana kartı: Her kartın düz ve ters anlamı, aşk ve iş hayatındaki yorumu ve evet-hayır açılımında ne söylediği.",
+  "tarotSeoTitle": "Tarot Kartlarının Anlamları: 22 Büyük Arkana Kartı",
+  "tarotSeoDescription": "22 Büyük Arkana kartının düz ve ters anlamları, aşk, iş ve para yorumları ve evet-hayır cevapları. Sade, resimli ve ücretsiz bir rehber.",
+  "cardSeoTitle": "{card} Tarot Kartının Anlamı: Düz, Ters ve Aşk Yorumu",
+  "keywords": "Anahtar kelimeler",
+  "upright": "Düz",
+  "reversed": "Ters",
+  "love": "Aşk hayatında",
+  "career": "İş ve para",
+  "yesNo": "Evet-hayır yorumu",
+  "yes": "Evet",
+  "no": "Hayır",
+  "maybe": "Henüz belli değil",
+  "yesText": "Evet-hayır açılımında {card} daha çok evete işaret eder.",
+  "noText": "Evet-hayır açılımında {card} daha çok hayıra işaret eder.",
+  "maybeText": "Evet-hayır açılımında {card} cevabın henüz net olmadığını söyler.",
+  "advice": "Kartın tavsiyesi",
+  "prevCard": "Önceki kart",
+  "nextCard": "Sonraki kart",
+  "allCards": "Tüm kartlar",
+  "tarotCtaTitle": "Aklındaki soruyu kartlara sor",
+  "tarotCtaText": "Geçmişin, bugünün ve geleceğin için ücretsiz üç kart çek ya da Mien senin için kapsamlı bir açılım yapsın.",
+  "tarotCtaFree": "Ücretsiz tarot açılımı",
+  "tarotCtaReadings": "Tarot açılımları",
+  "about": "{sign} burcu hakkında",
+  "element": "Element",
+  "modality": "Nitelik",
+  "planet": "Yönetici gezegen",
+  "strengths": "Güçlü yönler",
+  "challenges": "Zorlandığı konular",
+  "inLove": "Aşk hayatında {sign}",
+  "atWork": "İş hayatında {sign}",
+  "matches": "En iyi anlaştığı burçlar",
+  "fire": "Ateş",
+  "earth": "Toprak",
+  "air": "Hava",
+  "water": "Su",
+  "cardinal": "Öncü",
+  "fixed": "Sabit",
+  "mutable": "Değişken",
+  "mars": "Mars",
+  "venus": "Venüs",
+  "mercury": "Merkür",
+  "moon": "Ay",
+  "sun": "Güneş",
+  "pluto": "Plüton",
+  "jupiter": "Jüpiter",
+  "saturn": "Satürn",
+  "uranus": "Uranüs",
+  "neptune": "Neptün",
+  "coffeeTitle": "Kahve Falı",
+  "coffeeLead": "Fincan nasıl hazırlanır, fala nasıl bakılır ve telvedeki şekiller geleneksel olarak nasıl yorumlanır?",
+  "coffeeSeoTitle": "Kahve Falı Nasıl Bakılır? Fincan Yorumlama Rehberi",
+  "coffeeSeoDescription": "Kahveyi pişirmekten fincanı kapatmaya, fincanın ağzına, dibine ve tabağına bakmaktan sık görülen şekilleri yorumlamaya kadar sade bir kahve falı rehberi.",
+  "prepareTitle": "Fincanı hazırlama",
+  "readTitle": "Fincanı yorumlama",
+  "tipsTitle": "Bilmekte fayda var",
+  "symbolsTitle": "Kahve Falı Sembolleri",
+  "symbolsLead": "Fincanın telvesinde en sık görülen şekiller ve bunların geleneksel yorumları.",
+  "symbolsSeoTitle": "Kahve Falı Sembolleri ve Anlamları",
+  "symbolsSeoDescription": "Kuş ve balıktan yol, yüzük ve kalbe kadar kahve falında sık görülen şekillerin ve geleneksel anlamlarının sözlüğü.",
+  "symbolsFind": "Sembol ara",
+  "symbolsNone": "Bu adla bir sembol bulunamadı. Başka bir kelime dene.",
+  "symbolsAll": "{n} sembolün tamamını gör",
+  "coffeeCtaTitle": "Mien senin için kahve falına baksın",
+  "coffeeCtaText": "Mien senin niyetine kahveyi pişirip içer, fincandaki şekilleri yorumlar ve sorularınla ilgili neler çağrıştırdığını sana yazar.",
+  "coffeeCtaButton": "Kahve falı",
+  "quizTitle": "Hangi Fal Sana Uygun?",
+  "quizLead": "Üç kısa soruyu yanıtla, aklındaki konuya uygun bir fal önerelim.",
+  "quizSeoTitle": "Hangi Fal Sana Uygun? Kısa Bir Test",
+  "quizSeoDescription": "Aklındaki konuyla ilgili üç kısa soruyu yanıtla; tarot, sezgisel yorum, aşk falı ve kahve falı arasından sana en uygun olanı bul.",
+  "quizStart": "Başla",
+  "quizStep": "Soru {n} / {total}",
+  "quizBack": "Geri",
+  "quizAgain": "Baştan başla",
+  "quizResult": "Sana önerdiğimiz fal",
+  "quizAlso": "Bunlar da sana uygun",
+  "quizSee": "Tüm falları gör",
+  "quiz": {
+   "questions": [
+    {
+     "q": "Şu sıralar aklını en çok ne meşgul ediyor?",
+     "answers": [
+      {
+       "id": "love",
+       "text": "Sevdiğim biri ya da bir ilişki"
+      },
+      {
+       "id": "soulmate",
+       "text": "Doğru kişiyle tanışıp tanışmayacağım"
+      },
+      {
+       "id": "work",
+       "text": "İş, para ya da atacağım büyük bir adım"
+      },
+      {
+       "id": "decision",
+       "text": "Vermem gereken bir karar"
+      },
+      {
+       "id": "dream",
+       "text": "Aklımdan çıkmayan bir rüya"
+      },
+      {
+       "id": "path",
+       "text": "Kim olduğum ve hayatımın nereye gittiği"
+      }
+     ]
+    },
+    {
+     "q": "Nasıl bir cevap sana daha çok yardımcı olur?",
+     "answers": [
+      {
+       "id": "yesno",
+       "text": "Net bir evet ya da hayır"
+      },
+      {
+       "id": "when",
+       "text": "Bir şeyin ne zaman olabileceğine dair bir fikir"
+      },
+      {
+       "id": "picture",
+       "text": "Konunun tamamını anlatan ayrıntılı bir yorum"
+      },
+      {
+       "id": "guidance",
+       "text": "Çok şey anlatmama gerek kalmadan, düşünmeme yardımcı olacak bir yorum"
+      }
+     ]
+    },
+    {
+     "q": "Hangi yorum biçimi sana daha yakın geliyor?",
+     "answers": [
+      {
+       "id": "cards",
+       "text": "Tarot kartları"
+      },
+      {
+       "id": "intuition",
+       "text": "Yalnızca sezgiye dayalı yorum"
+      },
+      {
+       "id": "coffee",
+       "text": "Kahve falı"
+      },
+      {
+       "id": "any",
+       "text": "Fark etmez, Mien seçsin"
+      }
+     ]
+    }
+   ],
+   "results": {
+    "love": "Aklında biri var ve aranızda olanları anlamaya çalışıyorsun. Aşk falı, o kişinin neler hissediyor olabileceğine, aranızdaki bağa ve ilişkinin nasıl ilerleyebileceğine bakar.",
+    "soulmate": "Sana uygun kişinin kim olabileceğini ve yollarınızın ne zaman kesişebileceğini merak ediyorsun. Ruh eşi yorumu, sana nasıl bir bağın iyi gelebileceğini ve yeni bir ilişkiye ne kadar açık olduğunu düşünmene yardımcı olur.",
+    "career": "Aklında iş ve para konuları var. Kariyer açılımı, bir sonraki adımını, onun için ne zaman hazır hissedebileceğini ve ilerlemene nelerin yardımcı olabileceğini düşünmene alan açar.",
+    "tarot": "Konuyu bütün yönleriyle görmek istiyorsun. Tarot açılımında Mien, sorun için kartları açar ve her birini senin için yorumlar.",
+    "blind": "Kendinle ilgili çok şey anlatmak istemiyorsun. Sorusuz açılım için adın ve birkaç temel bilgi yeterli. Soru sormana gerek yok; Mien kartlarda öne çıkanları sana anlatır.",
+    "psychic": "Sezgilere güveniyorsun. Sezgisel yorumda Mien, seninle ve sorunla ilgili hissettiklerini sade bir dille anlatır.",
+    "yesno": "Net bir cevap istiyorsun. Evet-hayır açılımı tek bir soruya odaklanır; cevabın hangi yöne ağır bastığını ve nedenini açıklar.",
+    "timing": "Ne zaman olabileceğini merak ediyorsun. Zamanlama açılımı, önümüzdeki aylara ve değişim ihtimalinin hangi dönemlerde öne çıktığına bakar.",
+    "dream": "Bir rüya aklından çıkmıyor. Rüya yorumu, rüyandaki sembollerin sende ne çağrıştırabileceğini ve neleri düşündürebileceğini ele alır.",
+    "akashic": "Hayatının yönünü ve iç dünyanı merak ediyorsun. Akaşik Kayıtlar yorumu, hayatında tekrar eden durumlara, onlardan neler öğrenebileceğine ve senin için neyin anlamlı olduğuna bakar.",
+    "coffee": "Kahve falı sana daha yakın geliyor. Mien senin niyetine kahveyi pişirip içer, sonra fincandaki telvenin bıraktığı şekilleri geleneksel usulle yorumlar."
+   }
+  }
+ },
+ "coffee": {
+  "intro": "Kahve falı, Türk kahvesi içildikten sonra fincanda kalan telvede tanıdık şekiller arama geleneğidir. Falı bakan kişi fincanı tabağına kapatır, telvenin yerleşmesini bekler, sonra gördüğü şekillerden kahveyi içen kişi için bir hikâye çıkarır.\n\nBu gelenek, Osmanlı döneminde şekillenen Türk kahvesi kültürünün bir parçasıdır. Çoğu zaman arkadaşlarla ya da aileyle içilen kahvenin ardından fal bakılır. Herkesin uyduğu tek bir kural yoktur: Yorumlar falı bakana göre değişir, aynı şekil başka bir fincanda bambaşka bir hikâye anlatabilir. Falın tadını çıkar; onu geleceği öğrenmenin değil, aklındakilere başka bir gözle bakmanın bir yolu olarak gör.",
+  "prepare": [
+   {
+    "title": "Kahveyi Cezvede Pişir",
+    "text": "Cezveye bir fincan soğuk su koy. İnce çekilmiş Türk kahvesini ve istersen şekeri ekle, ocağa almadan önce karıştır. Kısık ateşte köpük yükselene kadar ısıt, sonra ocaktan alıp telvesiyle birlikte fincana dök."
+   },
+   {
+    "title": "Kahveni Yudumla, Niyetini Tut",
+    "text": "Telvenin dibe çökmesi için biraz bekle, sonra kahveni yavaş yavaş iç. Dipteki koyu tabakaya gelince dur. Fincanı ters çevirdiğinde telvenin akabilmesi için dibinde biraz kahve bırak. İçinden bir dilek tutabilir ya da bir soru geçirebilirsin. Niyetini kimseye söylemek zorunda değilsin."
+   },
+   {
+    "title": "Fincanı Tabağına Kapat",
+    "text": "Tabağı ters çevirip fincanın ağzına yerleştir. Fincanla tabağı birlikte sıkıca tut ve tek hareketle ters çevir. Fincan, ağzı aşağı bakacak şekilde tabağın üzerinde kalsın. İkisini düz bir yere bırak. Dipte kalan kahve, telvenin bir kısmını fincanın iç duvarlarından aşağı taşıyacak."
+   },
+   {
+    "title": "Fincanın Soğumasını Bekle",
+    "text": "Fincana dokunduğunda soğuduğunu hissedene kadar onu kapalı bırak. Dakika tutmana gerek yok. Sen beklerken fazla kahve tabağa süzülür, telve de fincanda çizgiler ve lekeler bırakır. Merak etsen de fincan soğumadan kaldırıp bakmamaya çalış."
+   },
+   {
+    "title": "Fincanı Aç",
+    "text": "Fincanı tabağın üzerinden düz bir şekilde kaldır ve sarsmadan ağzı yukarı gelecek biçimde çevir. İç duvarları ve dibi rahatça görebileceğin bir açıdan tut. Önce hangi şeklin gözüne çarptığına dikkat et, sonra fincanı kulpundan tutup yavaşça döndür. Tabağa da bakmak istersen onu yanında tut."
+   }
+  ],
+  "read": [
+   {
+    "title": "Kulpun Çevresinden Başla",
+    "text": "Yaygın bir yoruma göre kulp, kahveyi içen kişiyi temsil eder. Önce kulpa en yakın telve izlerine bak. Buradaki şekiller o kişinin evini, günlük hayatını ya da yakın ilişkilerini çağrıştırabilir. Kulpun karşısındaki bir şekil ise fincanın geri kalanına bağlı olarak yakın çevresinin dışından birini ya da bir konuyu akla getirebilir."
+   },
+   {
+    "title": "Fincanın Ağız Kenarına Bak",
+    "text": "Fincanın ağız kenarı çoğu zaman yakın gelecekle veya olup bitmeye başlamış bir konuyla ilişkilendirilir. Örneğin kenara yakın bir kuş, aklındaki bir konuşmayı ya da haberi çağrıştırabilir. Kenarı, sana yakın gelen konuları düşünmek için bir ipucu olarak gör; oradan kesin tarih çıkarmaya çalışma."
+   },
+   {
+    "title": "Fincanın Dibini Yorumla",
+    "text": "Fincanın dibi herkese aynı şeyi anlatmaz. Kimi falcılar burada geçmişi, özellikle de etkisi hâlâ süren deneyimleri görür. Kimileri ise dibi uzak gelecekle ya da açığa çıkması zaman alabilecek bir konuyla ilişkilendirir. Başlamadan önce hangi yorumu benimseyeceğine karar ver ve her koyu lekeyi bir sorun sayma."
+   },
+   {
+    "title": "Tabağa da Bak",
+    "text": "Bazı falcılar, fincanı kapatmadan önce tutulan niyetle ilgili son bir ipucu için tabağa bakar. Dışa doğru uzanan bir iz, harekete geçmeyi ya da bir şeyi geride bırakmayı çağrıştırabilir. Telvenin tek bir yerde toplanması ise hâlâ aklını kurcalayan bir konuyu düşündürebilir. Her falcı tabağa bakmaz; tabaktaki izler de bir dileğin gerçekleşip gerçekleşmeyeceğini belirlemez."
+   },
+   {
+    "title": "Şekillere ve Ne Kadar Belirgin Olduklarına Dikkat Et",
+    "text": "İlk bakışta tanıyabildiğin şekillerle başla. Belirgin bir şekle genellikle silik olandan daha çok önem verilir; yanındaki izler de yorumu değiştirebilir. Örneğin yolun yanındaki bir kuş, yolculukla ilgili bir haberi çağrıştırabilir. Bir iz birkaç farklı şeye benziyorsa anlamını açık bırak; illa birini seçmek zorunda değilsin."
+   }
+  ],
+  "tips": [
+   "Telve izlerinin hatlarını rahatça görmek için desensiz, açık renkli bir fincan kullan.",
+   "Kendi yorumunu söylemeden önce kahveyi içen kişiye fincanda ne gördüğünü sor.",
+   "Sembollerin tek tek anlamına bakmadan önce yan yana duran iki şekli birlikte yorumla.",
+   "Falı sohbetin bir parçası olarak gör; önemli kararlarını ona dayandırma."
+  ],
+  "symbols": [
+   {
+    "id": "anchor",
+    "name": "Çapa",
+    "meaning": "Çapa geleneksel olarak istikrarı, bağlılığı ya da kendini yerleşmiş hissettiğin bir yeri simgeler. Bir yolun yanındaysa kalmanın rahatlığıyla gitme isteği arasında kaldığını düşündürebilir."
+   },
+   {
+    "id": "angel",
+    "name": "Melek",
+    "meaning": "Melek çoğu zaman iyilik, teselli ya da sana değer veren birinin desteği olarak yorumlanır. Her şeyin üstesinden tek başına gelmek zorunda olmadığını hatırlatabilir."
+   },
+   {
+    "id": "apple",
+    "name": "Elma",
+    "meaning": "Elma çoğu zaman öğrenmeyi, memnuniyeti ya da aklına yatan bir seçeneği simgeler. Bir kitabın yanındaysa yeni bir beceri edinmenin ya da merak ettiğin bir konunun peşine düşmenin keyfini çağrıştırabilir."
+   },
+   {
+    "id": "arrow",
+    "name": "Ok",
+    "meaning": "Ok geleneksel olarak yönü ya da hareketi simgeler. Okun ucunu takip edip sıradaki şekle bak. O şekil bir kararı, bir haberi ya da atacağın bir sonraki adımı akla getirebilir."
+   },
+   {
+    "id": "baby",
+    "name": "Bebek",
+    "meaning": "Bebek çoğu zaman ilgi isteyen yeni bir şeyi temsil eder: bir fikir, üstlendiğin yeni bir rol ya da bir ilişki gibi. Bu şekli hamilelik işareti olarak yorumlamak gerekmez."
+   },
+   {
+    "id": "bell",
+    "name": "Çan",
+    "meaning": "Çan geleneksel olarak bir duyuruyla, davetle ya da dikkatini çeken bir haberle ilişkilendirilir. Fincan veya çiçek şeklinin yanındaysa bir buluşmayı akla getirebilir."
+   },
+   {
+    "id": "bird",
+    "name": "Kuş",
+    "meaning": "Kuş genellikle haber, mesaj ya da uzaktaki biriyle iletişim olarak yorumlanır. Fincandaki yeri ve çevresindeki şekiller, haberin neyle ilgili olabileceğine dair bir çağrışım yaratabilir."
+   },
+   {
+    "id": "boat",
+    "name": "Tekne",
+    "meaning": "Tekne çoğu zaman kısa bir yolculuğu ya da ortam değişikliğini çağrıştırır. Acele etmeden bir durumun içinden sıyrılmanın yolunu bulmakla da ilişkilendirilebilir."
+   },
+   {
+    "id": "book",
+    "name": "Kitap",
+    "meaning": "Kitap öğrenmeyle, bilgiyle ya da henüz anlamadığın bir konuyla ilişkilendirilir. Açık bir kitap bilgi paylaşımını, kapalı bir kitap ise kendine saklamak istediğin bir şeyi çağrıştırabilir."
+   },
+   {
+    "id": "bridge",
+    "name": "Köprü",
+    "meaning": "Köprü geleneksel olarak insanlar, yerler ya da hayatın farklı dönemleri arasında kurulan bir bağı simgeler. Neleri birbirine bağladığını düşünmek için iki ucundaki izlere bak."
+   },
+   {
+    "id": "butterfly",
+    "name": "Kelebek",
+    "meaning": "Kelebek çoğu zaman değişim, iç ferahlığı ya da kısa süren bir sevinç olarak yorumlanır. Hangisine yoğunlaşacağına henüz karar vermediğin, gelip geçici ilgi alanlarını da çağrıştırabilir."
+   },
+   {
+    "id": "camel",
+    "name": "Deve",
+    "meaning": "Deve geleneksel olarak dayanıklılığı, sabrı ya da uzun bir yolculuğu simgeler. Özellikle bir hedefe varmak beklediğinden uzun sürüyorsa, ağır ama düzenli ilerlemeyi düşündürebilir."
+   },
+   {
+    "id": "candle",
+    "name": "Mum",
+    "meaning": "Mum çoğu zaman umudu, dikkatini bir konuya vermeyi ya da aklındaki bir sorunun biraz daha aydınlanmasını simgeler. Kitabın yanındaysa henüz bilmediklerini öğrenmeye zaman ayırmayı akla getirebilir."
+   },
+   {
+    "id": "cat",
+    "name": "Kedi",
+    "meaning": "Kedi bağımsızlığı, ketumluğu ya da bir arkadaşının çelişkili tavırlarını çağrıştırabilir. Birinin güvenilmez olduğunu varsaymak yerine, neleri bildiğini ve neleri tahmin ettiğini ayırmaya çalış."
+   },
+   {
+    "id": "circle",
+    "name": "Çember",
+    "meaning": "Çember çoğu zaman tamamlanmayı, birliği ya da tekrarlanan bir döngüyü simgeler. Belirgin ve kapalı bir çember, bir konunun senin için kapandığını düşündürebilir. Çemberde açıklık varsa hikâye de yoruma açık kalabilir."
+   },
+   {
+    "id": "cloud",
+    "name": "Bulut",
+    "meaning": "Bulut geleneksel olarak belirsizliği, dikkat dağınıklığını ya da geçici bir keyifsizliği çağrıştırır. Çevresindeki şekiller daha belirginse, bazı falcılar bunu bir kaygının hafiflemeye başlaması olarak yorumlar."
+   },
+   {
+    "id": "clover",
+    "name": "Yonca",
+    "meaning": "Yonca, özellikle de dört yapraklıysa, çoğu zaman şansla ya da karşına çıkan güzel bir fırsatla ilişkilendirilir. Normalde gözden kaçırabileceğin küçük bir fırsatı fark etmeyi çağrıştırabilir."
+   },
+   {
+    "id": "coin",
+    "name": "Madeni Para",
+    "meaning": "Madeni para geleneksel olarak parayı, alışverişi ya da emeğinin takdir görmesini çağrıştırır. Bunu para kazanacağının işareti olarak değil, senin için neyin değerli olduğunu düşünmek için bir vesile olarak gör."
+   },
+   {
+    "id": "cross",
+    "name": "Haç",
+    "meaning": "Haç ya da artı biçimindeki bir iz çoğu zaman bir zorluğu, bir sorumluluğu ya da iki farklı beklentinin kesişmesini çağrıştırır. Kahveyi içen kişinin kendi çağrışımlarına bağlı olarak manevi bir anlam da taşıyabilir."
+   },
+   {
+    "id": "crown",
+    "name": "Taç",
+    "meaning": "Taç çoğu zaman takdir görmeyi, yetkiyi ya da öne çıkmanın getirdiği sorumluluğu çağrıştırır. Başkalarının yol göstermen için sana baktığı bir rolü akla getirebilir."
+   },
+   {
+    "id": "cup",
+    "name": "Fincan",
+    "meaning": "Fincan geleneksel olarak misafirperverliği, birlikte geçirilen zamanı ya da bir daveti simgeler. Kalbin veya evin yanındaysa samimi bir ziyareti ya da birbirini iyi tanıyan insanların sohbetini çağrıştırabilir."
+   },
+   {
+    "id": "dog",
+    "name": "Köpek",
+    "meaning": "Köpek genellikle sadakati, dostluğu ya da güvenilir bir yol arkadaşını simgeler. Kulpa yakınsa desteğini günlük hayatında zaten hissettiğin birini aklına getirebilir."
+   },
+   {
+    "id": "door",
+    "name": "Kapı",
+    "meaning": "Kapı çoğu zaman bir yere adım atma imkânını, bir seçimi ya da koşulların değişmesini simgeler. Açık bir kapı davet olarak, kapalı bir kapı ise sınır olarak yorumlanabilir."
+   },
+   {
+    "id": "dove",
+    "name": "Güvercin",
+    "meaning": "Güvercin çoğu zaman barışı, iyi niyeti ya da arayı düzeltme çabasını simgeler. Bir mektubun yanındaysa gerginliği azaltmak için gönderilen bir mesajı çağrıştırabilir."
+   },
+   {
+    "id": "eagle",
+    "name": "Kartal",
+    "meaning": "Kartal geleneksel olarak hırsı, bağımsızlığı ya da bir duruma geniş açıdan bakmayı simgeler. Kendi kararlarını vermek için daha fazla alan istediğini düşündürebilir."
+   },
+   {
+    "id": "elephant",
+    "name": "Fil",
+    "meaning": "Fil çoğu zaman gücü, sabrı ve talihi simgeler. Bazı falcılar fili hafızayla ya da seni yıllardır tanıyan insanların gösterişsiz desteğiyle de ilişkilendirir."
+   },
+   {
+    "id": "eye",
+    "name": "Göz",
+    "meaning": "Göz çoğu zaman dikkat çekmekle, kıskançlıkla ya da izlendiğini hissetmekle ilişkilendirilir. Nazar inancını hatırlatabilir ama bu, birinin senin kötülüğünü istediği anlamına gelmez."
+   },
+   {
+    "id": "fish",
+    "name": "Balık",
+    "meaning": "Balık genellikle kısmetle, bereketle ya da bir fırsatla ilişkilendirilir. Falcılar bunu çoğu zaman kesin bir vaat olarak değil, iç açıcı bir şekil olarak görür."
+   },
+   {
+    "id": "flower",
+    "name": "Çiçek",
+    "meaning": "Çiçek çoğu zaman takdiri, sevgiyi ya da fark etmeye değer küçük bir sevinci çağrıştırır. Birkaç çiçek bir aradaysa bir kutlamayı, ziyareti ya da birkaç kişiden gördüğün iyiliği akla getirebilir."
+   },
+   {
+    "id": "fox",
+    "name": "Tilki",
+    "meaning": "Tilki geleneksel olarak zekâyla, incelikle ya da kolay anlaşılmayan niyetlerle ilişkilendirilir. Biri hakkında hemen sonuca varmadan önce onu dikkatlice dinlemeyi hatırlatabilir."
+   },
+   {
+    "id": "frog",
+    "name": "Kurbağa",
+    "meaning": "Kurbağa çoğu zaman bir değişimi, yeni bir başlangıcı ya da durgun bir dönemden sonra atılan ilk adımı çağrıştırır. Yakınındaki çizgiler bu hareketin hangi konuda başladığını düşündürebilir."
+   },
+   {
+    "id": "goat",
+    "name": "Keçi",
+    "meaning": "Keçi çoğu zaman azmi, bağımsızlığı ya da inadı çağrıştırır. Dağın yanındaysa zor bir durumda dengeni bulmak için sabırla çaba göstermeyi akla getirebilir."
+   },
+   {
+    "id": "hand",
+    "name": "El",
+    "meaning": "El geleneksel olarak yardımı, temas kurmayı ya da bir teklifi simgeler. Açık bir el cömertliği, kapalı bir el ise çekingenliği ya da isteksizliği çağrıştırabilir."
+   },
+   {
+    "id": "heart",
+    "name": "Kalp",
+    "meaning": "Kalp genellikle sevgiyi, yakınlığı ya da senin için değerli bir konuyu çağrıştırır. Yanındaki şekillere bakarak bunun romantik bir duyguyu mu, arkadaşlığı mı, aile bağlarını mı yoksa kendine gösterdiğin özeni mi akla getirdiğini düşünebilirsin."
+   },
+   {
+    "id": "horse",
+    "name": "At",
+    "meaning": "At çoğu zaman enerjiyi, özgürlüğü ya da ilerlemeyi çağrıştırır. Koşan bir at temponun hızlanmasını, duran bir at ise henüz kullanmadığın gücü düşündürebilir."
+   },
+   {
+    "id": "horseshoe",
+    "name": "At Nalı",
+    "meaning": "At nalı geleneksel olarak şansla ya da korunmayla ilişkilendirilir. Bazı falcılar açık ucunun hangi yöne baktığına dikkat eder ama bu yönün anlamı değiştirip değiştirmediği konusunda yorumlar farklıdır."
+   },
+   {
+    "id": "house",
+    "name": "Ev",
+    "meaning": "Ev genellikle yuvayı, aileyi ya da ait olma duygusunu temsil eder. Kulpa yakınsa şu an yaşadığın yeri, yanında bir yol varsa bir ziyareti ya da taşınma fikrini çağrıştırabilir."
+   },
+   {
+    "id": "key",
+    "name": "Anahtar",
+    "meaning": "Anahtar geleneksel olarak bir yere erişmekle, bir cevap bulmakla ya da önünü açacak bir yol görmekle ilişkilendirilir. Bir kapının yanındaysa fırsatın kendisi kadar ona nasıl ulaşacağının da önemli olduğunu düşündürebilir."
+   },
+   {
+    "id": "ladder",
+    "name": "Merdiven",
+    "meaning": "Merdiven çoğu zaman yavaş yavaş ilerlemeyi, yükselmeyi ya da adım adım öğrenmeyi çağrıştırır. Basamaklar, hedefin kendisi kadar oraya varmak için verdiğin emeği de hatırlatabilir."
+   },
+   {
+    "id": "letters_and_numbers",
+    "name": "Harfler ve Sayılar",
+    "meaning": "Harfler çoğu zaman birinin baş harfi olarak yorumlanır ya da bir adı veya yeri hatırlatır. Sayılar bir tarihi, bir adedi ya da bir zaman aralığını çağrıştırabilir ama ne zaman ne olacağını göstermez."
+   },
+   {
+    "id": "lion",
+    "name": "Aslan",
+    "meaning": "Aslan geleneksel olarak cesareti, gururu ya da liderliği simgeler. Güçlü bir kişiliği veya kendini daha güvenle ifade etmek istediğin bir durumu aklına getirebilir."
+   },
+   {
+    "id": "moon",
+    "name": "Ay",
+    "meaning": "Ay çoğu zaman duygularla, hayal gücüyle ya da değişen ruh hâlleriyle ilişkilendirilir. Hilal henüz şekillenmekte olan bir konuyu, dolunay ise duyguların belirginleşmesini çağrıştırabilir."
+   },
+   {
+    "id": "mountain",
+    "name": "Dağ",
+    "meaning": "Dağ çoğu zaman bir engeli, emek isteyen bir hedefi ya da zaman alan bir konuyu temsil eder. Yanındaki çizgi, zorluğu doğrudan aşmak yerine etrafından dolaşmanın bir yolunu düşündürebilir."
+   },
+   {
+    "id": "owl",
+    "name": "Baykuş",
+    "meaning": "Baykuş dikkati, ağırbaşlı bir değerlendirmeyi ya da bilgeliği simgeleyebilir. Bazı falcılar onu temkinli olma çağrısı olarak görür: Tepki vermeden önce bir süre daha gözlemlemek iyi olabilir."
+   },
+   {
+    "id": "peacock",
+    "name": "Tavus Kuşu",
+    "meaning": "Tavus kuşu çoğu zaman güzellikle, gururla ya da fark edilme isteğiyle ilişkilendirilir. Açılmış kuyruğu bir kutlamayı çağrıştırabilir ya da dış görünüşün senin için ne kadar önemli olduğunu düşündürebilir."
+   },
+   {
+    "id": "rabbit",
+    "name": "Tavşan",
+    "meaning": "Tavşan çoğu zaman hızı, hassasiyeti ya da bir anda fikir değiştirmeyi çağrıştırır. Bazı falcılar bu şekilde hazırlıksız yakalandığın bir fırsatı, bazılarıysa geri çekilme isteğini görür."
+   },
+   {
+    "id": "ring",
+    "name": "Yüzük",
+    "meaning": "Yüzük geleneksel olarak bir sözü, anlaşmayı ya da bağlılığı simgeler. Romantik bir ilişkiyi çağrıştırabileceği gibi bir dostluğu ya da paylaştığın bir sorumluluğu da akla getirebilir."
+   },
+   {
+    "id": "road",
+    "name": "Yol",
+    "meaning": "Yol genellikle bir yolculuk, bir yön ya da bir kararın ardından atılan adımlar olarak yorumlanır. Yol ayrımı farklı seçenekleri, bir viraj ise plan değişikliğini çağrıştırabilir."
+   },
+   {
+    "id": "rose",
+    "name": "Gül",
+    "meaning": "Gül çoğu zaman sevgiyi, hayranlığı ya da romantik duyguları simgeler. Dikenleri de görünüyorsa bazı falcılar bunu sevecen olmakla sınır koymanın bir arada olabileceğini hatırlatan bir işaret olarak görür."
+   },
+   {
+    "id": "scissors",
+    "name": "Makas",
+    "meaning": "Makas geleneksel olarak ayrılmayı, fazlalıkları ayıklamayı ya da bir şeye erken son verme kararını çağrıştırır. Bu, bir ilişkiyi bitirmekten çok bir planı sadeleştirmekle ilgili olabilir."
+   },
+   {
+    "id": "ship",
+    "name": "Gemi",
+    "meaning": "Gemi çoğu zaman uzun bir yolculuğu, uzak yerlerle kurulan bir bağı ya da daha büyük bir değişikliği çağrıştırır. Geminin baktığı yön, onu fincandaki başka bir şekle bağlayabilir."
+   },
+   {
+    "id": "snake",
+    "name": "Yılan",
+    "meaning": "Yılan geleneksel olarak temkinle, rekabetle ya da ne anlama geldiği kolay anlaşılmayan bir durumla ilişkilendirilir. Bazı falcılar deri değiştirmesini yenilenme olarak görür. Hangi yorumu seçersen seç, bu şekil bir ihanetin kanıtı değildir."
+   },
+   {
+    "id": "spider",
+    "name": "Örümcek",
+    "meaning": "Örümcek çoğu zaman sabrı, özenli çalışmayı ya da bir ilişkiler ağını simgeler. Çevresindeki izler birbirine dolanmışsa birkaç kişinin işin içinde olduğu bir durumu akla getirebilir."
+   },
+   {
+    "id": "square",
+    "name": "Kare",
+    "meaning": "Kare çoğu zaman düzeni, güveni ya da belirgin sınırları çağrıştırır. Alıştığın bir rutinin rahatlığını da, kendini biraz kısıtlanmış hissettiğin bir durumu da akla getirebilir."
+   },
+   {
+    "id": "star",
+    "name": "Yıldız",
+    "meaning": "Yıldız geleneksel olarak umudu, cesaret bulmayı ya da takdir görmeyi çağrıştırır. En yakınındaki şekil, bu cesareti nerede bulduğunu düşündürebilir: bir ilişkide, bir uğraşta ya da bir kararın eşiğinde."
+   },
+   {
+    "id": "sun",
+    "name": "Güneş",
+    "meaning": "Güneş genellikle sıcaklıkla, açıklıkla ya da daha neşeli bir ruh hâliyle ilişkilendirilir. Bulutun yanındaysa kafanı karıştıran bir konunun bir yanını artık daha net gördüğünü düşündürebilir."
+   },
+   {
+    "id": "tree",
+    "name": "Ağaç",
+    "meaning": "Ağaç çoğu zaman kökleri, aile bağlarını ya da yavaş yavaş büyümeyi simgeler. Kökler nereden geldiğini düşündürebilir, yayılan dallar ise kurduğun yeni bağları çağrıştırabilir."
+   },
+   {
+    "id": "triangle",
+    "name": "Üçgen",
+    "meaning": "Üçgen çoğu zaman bir fırsatla, bir gerilimle ya da aynı konudaki üç kişi veya öncelikle ilişkilendirilir. Köşelerinin yakınındaki şekiller, bu yorumlardan hangisinin fincana daha çok uyduğunu düşündürebilir."
+   },
+   {
+    "id": "umbrella",
+    "name": "Şemsiye",
+    "meaning": "Şemsiye çoğu zaman korunmayı, destek görmeyi ya da önceden biraz hazırlık yapmayı çağrıştırır. Bulutun yakınındaysa bir konu hâlâ belirsizken kendini daha güvende hissetmene neyin yardımcı olduğunu düşündürebilir."
+   },
+   {
+    "id": "wings",
+    "name": "Kanatlar",
+    "meaning": "Kanatlar çoğu zaman özgürlük, hareket ya da uzaktan gelen haberler olarak yorumlanır. Belirgin bir kuş şekli yoksa bir fikri keşfetmek ya da bir değişiklik yapmak için kendine daha fazla alan açma isteğini çağrıştırabilir."
+   }
+  ]
+ },
+ "zodiac": {
+  "aries": {
+   "overview": "Koç burcuysan, kendini en çok bir şeyin başında, kurallar henüz belli değilken bir fikri deneme fırsatı bulduğunda kendin gibi hissedebilirsin. Yaparak öğrenmek sana daha doğal gelebilir. Uzun uzun konuşulduğunda kulağa iyi gelenden çok, denediğinde ne olduğuna güvenirsin. Herkes birinin çıkıp ne düşündüğünü söylemesini beklerken açık sözlülüğün iyi gelebilir.\n\nHarekete geçmeye hazır olman, sen de hâlâ ne yapacağını anlamaya çalışırken dışarıdan özgüven gibi görünebilir. Beklemek bazen bir şans vermekten daha zor gelir. İçten gelen bir tepki de kastettiğinden daha sert çıkabilir. Kısa bir duraklama ataklığından bir şey eksiltmez. O enerjiyi daha iyi kullanmana yardımcı olur.",
+   "strengths": [
+    "Başlama cesareti",
+    "Açık ve dürüst konuşmak",
+    "Hızla harekete geçmek",
+    "Başkalarını denemeye teşvik etmek"
+   ],
+   "challenges": [
+    "Acele edip ayrıntıları atlamak",
+    "Düşünmeden konuşmak",
+    "Gecikmeler karşısında sabırsızlanmak"
+   ],
+   "love": "Hoşlandığında bunu açıkça belli edebilir, karşındakini tahminde bırakmak yerine birlikte bir plan yapmayı sevebilirsin. Kendi fikirleri ve ilgi alanları olan, seninle aynı düşünmediğinde bunu ilişki için bir tehdit saymayan biri sana çekici gelebilir. Duygular yoğunlaştığında her şeyi hemen çözmeye çalışmadan önce biraz durmak iyi gelebilir. Partnerin araya mesafe koymadan açıkça kısa bir mola istediğinde, konuşmaya dönüp onu dinlemek senin için daha kolay olabilir.",
+   "work": "İş hayatında, neyi çözmen gerektiği belliyse ve nasıl ilerleyeceğine karar verebiliyorsan iyi çalışabilirsin. Tıkanan bir projeyi yeniden harekete geçiren ya da umut veren bir fikri denemeye gönüllü olan kişi sen olabilirsin. İlk heyecan geçince, işin ne zaman bitmiş sayılacağını bilmek ve arada ilerlemeyi gözden geçirmek, son ayrıntılara da başlangıçtaki kadar özen göstermene yardımcı olabilir."
+  },
+  "taurus": {
+   "overview": "Boğa burcuysan, bir insanı, yeri ya da fikri tanımak için kendine zaman tanıyabilirsin. Rahat bir koltuk, dinlenmeye yer bırakan bir düzen ya da sözünü tutan bir arkadaş gibi, hayatında her gün olması sana iyi gelen şeyleri fark edersin. İlk izlenim ne kadar hoş olursa olsun, güvenin zaman içinde yaşadıklarınla oluşması sana daha doğal gelebilir.\n\nDeğer verdiğin bir şeyden vazgeçmek kolay olmayabilir. Bu tutarlılık, zor bir işte ilerleme görene kadar sabretmene yardım edebilir. Öte yandan, artık işine yaramayan bir alışkanlığı sürdürmene de yol açabilir. Yeni olana alışacak zamanı kendine tanıdığında değişim daha kolay gelebilir.",
+   "strengths": [
+    "Başladığı işin sonunu getirmek",
+    "Pratik yaparken sabırlı olmak",
+    "Gündelik hayatta somut destek vermek",
+    "Kaliteyi fark etmek"
+   ],
+   "challenges": [
+    "Bırakmakta gecikmek",
+    "Ani değişikliklere direnmek",
+    "Alışkanlıktan vazgeçememek"
+   ],
+   "love": "Sevgini, partnerinin güvenebileceği küçük şeylerle gösterebilirsin: onu düşünerek hazırladığın bir yemek, acele etmeden birlikte geçirdiğiniz bir akşam ya da haftalar sonra bile hatırladığın bir söz. Söylediğini içtenlikle söyleyen ve ağırdan almanı ilgisizlik sanmayan biriyle daha rahat hissedebilirsin. Alıştığınız küçük ritüeller yakınlık yaratabilir ama ikinize de hâlâ iyi gelip gelmediğine ara sıra bakmakta fayda var. Önceden konuştuğunuz küçük bir değişiklik, her şeyin bir anda değişmesinden daha iyi gelebilir.",
+   "work": "İş hayatında, düzenli emek verdikçe bir şeyin biçim aldığını görmek hoşuna gidebilir. Başkaları işi bir an önce teslim etmeye odaklanmışken sen neyin uzun süre işe yarayacağını fark edebilirsin. Yönün birden değişmesi can sıkıcı olabilir. Planın neden değiştiğini ve önceki çalışmanın hangi kısmını koruyabileceğini bilmek, emeğin boşa gitmiş gibi hissetmeden uyum sağlamana yardımcı olabilir."
+  },
+  "gemini": {
+   "overview": "İkizler burcuysan, bir konuyu konuşarak, soru sorarak ya da bir fikre başka bir açıdan bakarak daha iyi anlayabilirsin. Başkalarının ayrı ayrı ele aldığı iki konu arasındaki bağı sen fark edebilirsin. Seninle sohbet ederken konu hızla değişebilir ama bu geçişler her zaman rastgele değildir. Bazen laf arasında söylenen bir şey, anlatmak istediğin asıl noktayı bulmana yardımcı olur.\n\nBirden fazla ilgi alanın olması, farklı insanların nasıl düşündüğünü anlamanı kolaylaştırabilir. Ama bir iş bitmeden yenisi ilgini çektiğinde dikkatini nereye vereceğini seçmek zorlaşabilir. Merak edip biraz kurcalamaya değer bir fikirle, zaman ayırıp peşinden gitmeye değer bir fikri ayırt etmek işine yarayabilir.",
+   "strengths": [
+    "İşe yarayan sorular sormak",
+    "Beklenmedik bağlantılar kurmak",
+    "Fikirleri açıkça anlatmak",
+    "Yeni bilgiye uyum sağlamak"
+   ],
+   "challenges": [
+    "Dikkatin dağılması",
+    "İşleri yarım bırakmak",
+    "Duyguların etrafından dolaşmak"
+   ],
+   "love": "Bir şakayla başlayıp bir anda ciddileşebilen sohbetler ilişkide hoşuna gidebilir. Birlikte merak ettiğiniz şeyler kadar, ayrı ilgi alanlarına zaman ayırıp sonra birbirinize anlatacak yeni şeyler bulmak da önemli olabilir. Aklından geçen her fikri kesin görüşün sanmadan dinleyen biri, daha açık konuşmana yardımcı olabilir. Bir duyguyu dile getirmek zorsa, konuyu ilginç bir tartışmaya çevirmek yerine ne hissettiğini söylemeyi deneyebilirsin.",
+   "work": "İş hayatında, bir projenin başında işe yarayan sorular sorabilir ve farklı alanlardan gelen insanların birbirini anlamasına yardımcı olabilirsin. Öncelikler belli olduğu sürece farklı türde işlerle uğraşmak ilgini canlı tutabilir. Konuştuklarınız havada kalmasın diye neye karar verildiğini, sıradaki adımın kime ait olduğunu ve ne zamana kadar tamamlanacağını kısaca yazmak işe yarayabilir."
+  },
+  "cancer": {
+   "overview": "Yengeç burcuysan, bir yerde ya da bir ilişkide kendini rahat bırakabilmen için neye ihtiyaç duyduğunu fark edebilirsin. Birinin zor bir günün arifesinde söylediği sözü ya da eve geldiğinde nasıl karşılanmaktan hoşlandığını hatırlayabilirsin. Ses tonundaki ve ruh hâlindeki değişiklikleri sezebilirsin ama bir şeyin değiştiğini fark etmek, nedenini bildiğin anlamına gelmez.\n\nSenin için en önemli şeyleri paylaşman zaman alabilir. Kırıldığında karşındaki bir sorun olduğunu anlamadan içine çekilebilirsin. Sessizlik biraz soluklanmana yardımcı olsa da duygunu tek başına taşımana yol açabilir. Olan biteni sessizce çözmeye çalışmak yerine ne fark ettiğini söyleyip basit bir soru sormak daha çok işe yarayabilir.",
+   "strengths": [
+    "Kişisel ayrıntıları hatırlamak",
+    "Gündelik hayatta özen göstermek",
+    "İnsanları sıcak karşılamak",
+    "Duygulardaki değişimleri fark etmek"
+   ],
+   "challenges": [
+    "Başkalarının ruh hâlini üstüne almak",
+    "Kırılınca içine kapanmak",
+    "Kendi ihtiyaçlarını gözden kaçırmak"
+   ],
+   "love": "İlişkide sıcaklığın yalnızca özel günlere kalmaması senin için önemli olabilir. Küçük ritüeller, aranızdaki şakalar ya da konuşmak zorunda hissetmeden birlikte geçirdiğiniz zaman sana yakınlık verebilir. Gösterdiğin özeni fark eden ve ilişkiye aynı özenle karşılık veren birine ihtiyaç duyabilirsin. İçini rahatlatacak bir şey duymak istediğini açıkça söylemek başta zor gelebilir ama sana destek olmak isteyen birinin neye ihtiyacın olduğunu anlamasını kolaylaştırır.",
+   "work": "İş hayatında, bir kararın onu uygulayacak insanları nasıl etkileyeceğini fark edebilirsin. Yeni bir göreve başlayan birinin alışmasını kolaylaştırabilir ya da bir müşteri veya iş arkadaşı için önemli ayrıntıları takip edebilirsin. Sorumluluklar net olduğunda, destek olmakla aslında bütün ekibe ait bir sorunu sessizce üstlenmek arasındaki farkı görmek kolaylaşır."
+  },
+  "leo": {
+   "overview": "Aslan burcuysan, bir hikâyeyi anlatışına ya da odada kimseyi tanımayan birini karşılayışına kendi tarzını katmak hoşuna gidebilir. Heyecanını saklamadan gösterebilirsin. Fark edilmekten hoşlanman, başkalarının da fark edilmesini içtenlikle istemene engel değil. Özellikle birinin emeği gözden kaçacak gibiyse, bunu dile getiren sen olabilirsin.\n\nGururun, fikirlerini paylaşmaya değer görmeni sağlayabilir. Ama ilgisizlik ya da eleştiri de belli ettiğinden daha çok canını yakabilir. Birinin neyi iyi yaptığını ya da hangi emeğini fark ettiğini söylemesi, genel bir övgüden daha anlamlı gelebilir. Yaptığın her yeni işle değerini kanıtlamak zorunda hissetmediğinde, üretmek ve katkıda bulunmak sana daha rahat gelebilir.",
+   "strengths": [
+    "İnsanları başkalarının yanında içtenlikle cesaretlendirmek",
+    "Yaratıcı seçimlerle kendini ifade etmek",
+    "Öne çıkıp sorumluluk almak",
+    "Başkalarının emeğini takdir etmek"
+   ],
+   "challenges": [
+    "Eleştiriyi kişisel almak",
+    "Sürekli takdir beklemek",
+    "Kırıldığını saklamak"
+   ],
+   "love": "Sevginin belli edilmesi hoşuna gidebilir. Bunun için herkesin göreceği bir jest şart değil; mutfakta söylenen içten bir iltifat da yeterince anlamlı olabilir. Partnerine bütün dikkatini vermeyi sevebilir, onun da seni aynı hevesle seçtiğini hissetmek isteyebilirsin. Seni takdir ettiğini söyleyen ve bir şey yolunda gitmediğinde açık konuşabilen biri sana uygun gelebilir. İkinizin de hem takdir görmeye hem de sıradan bir gün geçirmeye yeri olması ilişkiye iyi gelebilir.",
+   "work": "İş hayatında bir sunuma, yaratıcı bir çalışmaya ya da birinin öne çıkıp sorumluluk almasını gerektiren bir projeye enerji katabilirsin. Bir iş arkadaşının katkısını adını anarak belirtmek de güçlü yanlarından biri olabilir. Geri bildirim, neyin değişebileceğini belirli bir örnekle anlattığında daha faydalı olabilir. Böylece bütün emeğinin boşa gidip gitmediğini düşünmek yerine neyin üzerinde çalışacağını bilirsin."
+  },
+  "virgo": {
+   "overview": "Başak burcuysan, büyük bir işi gereksiz yere zorlaştıran küçük ayrıntıyı fark edebilirsin. Bu, yeterince açık olmayan bir talimat, atlanmış bir adım ya da herkesin bir şekilde idare etmeyi öğrendiği aksak bir işleyiş olabilir. Özenini, ne kadar uğraştığını anlatmaktan çok dikkatini verip bir şeyi daha kullanışlı hâle getirerek gösterebilirsin.\n\nBir işin nasıl sonuçlanacağından kendini sorumlu hissettiğinde, o dikkatli göz kendine dönebilir. Herkes konuyu kapattıktan çok sonra bile değiştireceğin o tek ayrıntıyı hatırlayabilirsin. Gerçekten fark yaratacak bir iyileştirmeyle bir kez daha ince ayar yapmak arasındaki farkı görebilmek, hayatın bitmemiş işler listesi gibi gelmesini önleyebilir. Bazı şeyler kullanmak ve keyfini çıkarmak için zaten yeterince iyidir.",
+   "strengths": [
+    "Ayrıntılara dikkat etmek",
+    "Sorunlara pratik çözümler bulmak",
+    "Gündelik hayatta düşünceli bir şekilde yardım etmek",
+    "Açık ve işe yarar yönergeler vermek"
+   ],
+   "challenges": [
+    "Kendini sertçe eleştirmek",
+    "Küçük ayrıntılarla gereğinden fazla uğraşmak",
+    "İstenmeden çözüm önermek"
+   ],
+   "love": "Partnerinin gününü neyin kolaylaştıracağını hatırlayıp bunu büyütmeden yapmak, sevgini gösterme yollarından biri olabilir. Bu emeği gören ama duygular hakkında konuşmanın yerini tutmasını beklemeyen biri sana iyi gelebilir. Partnerin üzgünken bir çözüm isteyip istemediğini öğrenmeden çözüm aramaya başlayabilirsin. O anda dinlenmeye mi yoksa somut yardıma mı ihtiyacı olduğunu açıkça söylemesi, ikinizi de tahmin yürütmekten kurtarabilir. Senin de karşılığında bir şey yapmak zorunda kalmadan ilgi görmeye ihtiyacın olabilir.",
+   "work": "İş hayatında, belirsiz bir fikri birinin gerçekten izleyebileceği adımlara dönüştürmekte iyi olabilirsin. Bir taslağı gözden geçirmek, bir süreci düzenlemek ya da tekrar tekrar kafa karıştıran bir sorunu çözmek hoşuna gidebilir. Ölçütler net olduğunda, ayrıntının nerede gerçekten önemli olduğuna karar vermek kolaylaşır. İşin ne zaman bitmiş sayılacağına baştan karar vermek, yararlı bir son kontrolün bitmeyen bir düzeltmeye dönüşmesini önleyebilir."
+  },
+  "libra": {
+   "overview": "Terazi burcuysan, insanların bir arada daha rahat olmasını sağlayan şeyleri fark edebilirsin. Kimin henüz söz alamadığını görebilir ya da insanların birbirini utandırmadan farklı düşündüklerini söyleyebileceği bir ifade bulabilirsin. Bir seçimin farklı kişiler için ne anlama geleceğini düşünmek sana doğal gelebilir. Birlikte kullanılan bir yeri daha davetkâr yapan küçük renk, ses ya da düzen seçimleri de hoşuna gidebilir.\n\nBirden fazla makul seçenek gördüğünde, aslında hangisini istediğini söylemek zorlaşabilir. O an tatsızlık çıkmasın diye bir şeye razı olup sonradan kararın içine sinmediğini fark edebilirsin. Tercihini, henüz tam emin olmasan bile, erkenden söylemek başkalarının da seninle orta yolu bulmasını kolaylaştırabilir.",
+   "strengths": [
+    "Farklı bakış açılarını görebilmek",
+    "Başkalarına söz hakkı tanımak",
+    "Fikir ayrılıklarında incelikli olmak",
+    "Özenli bir tarz anlayışı"
+   ],
+   "challenges": [
+    "Kararları ertelemek",
+    "Zor konuşmalardan kaçınmak",
+    "Kendi tercihlerini geri plana atmak"
+   ],
+   "love": "İki ayrı hayatı ortak bir hayata dönüştüren küçük kararlar hoşuna gidebilir: kimin arkadaşlarını çağıracağınız, boş bir akşamı nasıl geçireceğiniz ya da birbirinize nasıl sessiz bir alan açacağınız gibi. Herkesi memnun etmeni beklemek yerine bu kararların sorumluluğunu paylaşan bir partner isteyebilirsin. Anlaşmazlığı incitmeden konuşmak, bütün akşam hiçbir şey olmamış gibi davranmaktan daha çok güven yaratabilir. Partnerinin ne istediğini sorup gerçekten yanıt verebilmen için sana zaman tanıması iyi gelebilir.",
+   "work": "İş hayatında, en yüksek sesle konuşan kişi tartışmanın yönünü tek başına belirlemeden grubun farklı fikirleri karşılaştırmasına yardımcı olabilirsin. Bir sunumu daha anlaşılır hâle getirmekte ya da karardan etkilenecek insanlara adil gelen bir dil bulmakta iyi olabilirsin. Kusursuz bir yanıtı olmayan kararlarda bir süre sınırı ve üzerinde uzlaşılmış birkaç ölçüt, görüş toplamayı bırakıp bir öneride bulunmanı kolaylaştırabilir."
+  },
+  "scorpio": {
+   "overview": "Akrep burcuysan, birinin verdiği ilk yanıtın ya da bir durumun en bariz açıklamasının altında ne olduğunu anlamak isteyebilirsin. Birinin söyledikleriyle yaptıklarının uyuşup uyuşmadığına, bazen uzun bir süre boyunca, dikkat edebilirsin. Nasıl karşılanacağını anlayana kadar düşüncelerini kendine saklayabilirsin. Bu her zaman mesafe koyduğun anlamına gelmez; bazen neyi paylaşırken rahat edeceğine karar verme biçimindir.\n\nBir soru ya da ilişki senin için önemliyse, başkaları çoktan konuyu bırakmışken bile ona dikkatini vermeyi sürdürebilirsin. Bu odak, zor konuşmalarda konudan kaçmadan kalmana yardımcı olabilir. Öte yandan, ucu açık bir sözün aklına takılmasına da neden olabilir. Yeni bir ipucu aramak yerine karşındakine ne demek istediğini sormak sana daha çok şey anlatabilir.",
+   "strengths": [
+    "Dikkatini uzun süre bir konuda tutmak",
+    "Sana anlatılan özel şeyleri saklamak",
+    "Zor konularla yüzleşmek",
+    "Bir sorunun peşini bırakmamak"
+   ],
+   "challenges": [
+    "Kırgınlığı uzun süre taşımak",
+    "Sessizliğe fazla anlam yüklemek",
+    "Kaygılarını kendine saklamak"
+   ],
+   "love": "Birine güvenin, zaman içinde yaptıklarını gördükçe gelişebilir. Özel konuları aranızda tutan, fikri değiştiğinde bunu söyleyen ve zor bir duyguyu kimin haklı çıkacağına çevirmeden konuşabilen birine değer verebilirsin. Kendi hızında açılmak için zamana ihtiyacın olabilir. Ama tamamen kendine sakladığın bir kaygıya partnerin karşılık veremez. O kaygıyı büyümeden paylaşmak, ikinize de onu daha iyi anlama fırsatı verebilir.",
+   "work": "İş hayatında, yoğun dikkat, gizlilik ya da cevabı henüz belli olmayan bir soruyla sabırla uğraşmayı gerektiren görevler sana uygun gelebilir. İlk heyecan geçtikten sonra da karmaşık bir projeyi sürdürebilirsin. Her ayrıntı netleşmeden kısa bir durum bilgisi vermek, iş arkadaşlarının nerede olduğunu anlamasını ve odağını bozmadan yararlı bilgiler paylaşmasını kolaylaştırabilir."
+  },
+  "sagittarius": {
+   "overview": "Yay burcuysan, hayatın başka bir yerden nasıl göründüğünü merak edebilirsin. Bu, bilmediğin bir yere gitmek, katılmadığın bir görüşü okumak ya da gündelik düzeni seninkinden farklı insanlarla zaman geçirmek anlamına gelebilir. Sonradan üzerine düşünmeye değer bir şey bırakan deneyimlerden hoşlanabilirsin. Öğrendiklerini paylaşırken biraz mizah, sohbetin fazla ağırlaşmamasına yardımcı olabilir.\n\nBaşkaları şu anki işi anlamaya çalışırken sen yeni bir ihtimali hemen görebilirsin. Bir grup tıkandığında bu iyi gelebilir ama daha önce söz verdiğin bir işte yardım bekleyen biri için can sıkıcı olabilir. Keşfe yer açarken mevcut sözlerin konusunda dürüst olmak, hem yeninin hem de elindekinin tadını çıkarmana yardımcı olabilir.",
+   "strengths": [
+    "Farklı olana merak duymak",
+    "Yeni bakış açıları bulmak",
+    "İçten bir mizah anlayışı",
+    "Bilmediğin şeyleri denemek"
+   ],
+   "challenges": [
+    "Yapabileceğinden fazlasına söz vermek",
+    "Fazla dobra konuşmak",
+    "Tekdüzelikten sıkılmak"
+   ],
+   "love": "Yeni şeylere açık bir partnerle olmak hoşuna gidebilir. Bazen yenilik, eve başka bir yoldan dönmek ya da eskiden beri savunduğunuz bir fikre yeniden bakmak kadar küçük olabilir. Kendi ilgi alanlarına zaman ayırmaya ihtiyaç duyabilir ve partnerine de aynı özgürlüğü tanıyabilirsin. Açık sözlülük, söylediklerinin karşındakine nasıl geldiğini de gözettiğinde işe yarar. Birlikte olmanın ve bağımsız kalmanın ikiniz için aynı şeyi ifade ettiğini varsaymak yerine, bağlılığın günlük hayatta ne anlama geldiğini konuşmak daha faydalı olabilir.",
+   "work": "İş hayatında, bir projenin önündeki görevin ötesinde neyi değiştirmeyi amaçladığını bilmek isteyebilirsin. Bir şey öğretmek, alışılmadık bir yöntem denemek ya da bir ortamda öğrendiğini başka bir yerde uygulamak hoşuna gidebilir. Tekrarlanan işlerin amacı belliyse onları sürdürmek daha kolay gelebilir. Yeni bir projeye gönüllü olmadan önce teslim etmeyi üstlendiğin işlere bakmak, tutabileceğin sözler vermene yardımcı olabilir."
+  },
+  "capricorn": {
+   "overview": "Oğlak burcuysan, bir hedefe bakıp oraya ulaşmak için yalnızca işlerin iyi gittiği günlerde değil, sıradan haftalarda da ne yapman gerektiğini düşünmeye başlayabilirsin. Her şeyin yolunda gitmesine bağlı, etkileyici bir plan yerine sürdürebileceğin daha sade bir planı tercih edebilirsin. Verdiğin sözleri ciddiye alabilir, sevgini ya da bağlılığını işlerin yürümesini sağlayan ama pek görünmeyen işleri yaparak gösterebilirsin.\n\nYapılmadan kalan her işi kendi sorumluluğun saydığında, güvenilir olmak yorucu hâle gelebilir. İş bitene kadar dinlenmeyi erteleyip tam bitti derken sırada başka bir iş bulabilirsin. Bütün yükümlülüklerin bitmeden de keyif aldığın şeylere yer açmak sana iyi gelebilir. Dinlenmek ve sevdiğin insanlarla zaman geçirmek, yeterince iş bitirdiğinde kazanacağın bir ödül olmak zorunda değil.",
+   "strengths": [
+    "Uzun vadeli plan yapmak",
+    "Verdiği sözleri tutmak",
+    "Yavaş ilerlemeye sabır göstermek",
+    "Tutarlı bir sorumluluk duygusu"
+   ],
+   "challenges": [
+    "Gereğinden fazla sorumluluk almak",
+    "Dinlenmeyi ertelemek",
+    "İlerlemeni fazla sert değerlendirmek"
+   ],
+   "love": "Bir ilişkide rahat hissetmen zaman alabilir. Bağlılığını dile getirecek sözleri bulmadan önce, güven veren davranışlarınla gösterebilirsin. Anlaştığınız şeylere uyan ve sessizliğini duygusuzluk sanmayan biriyle daha rahat hissedebilirsin. Her zaman her şeyi halleden kişi olmak zorunda olmadığını hatırlamak iyi gelebilir. Gündelik işleri paylaşan ve plansızca birlikte vakit geçirmeye de yer açan bir partnerle, sevginin yalnızca yaptığın işlere bağlı olmadığını hissetmek kolaylaşabilir.",
+   "work": "İş hayatında, sonucu hemen görünmeyecek projelerde sabırlı olabilirsin. İşleri gerçekçi bir sıraya koymak, neyin gecikmeye yol açabileceğini fark etmek ve yerine getirebileceğin sözler vermek güçlü yanların olabilir. Başkaları bu güvenilirliğine yaslandığında, kimsenin üstlenmediği işlerin sana kalması kolaylaşır. Sınırların net olması ve sorumluluğun paylaşılması, bu tempoyu sürdürmene yardımcı olabilir."
+  },
+  "aquarius": {
+   "overview": "Kova burcuysan, yazılı olmayan bir kuralı fark edip kimse ona uymasa ne olacağını merak edebilirsin. Bir grubun çalışma biçiminin kimin işine yaradığını ve kimin konuşmanın dışında kaldığını düşünmek ilgini çekebilir. Kendi fikrini oluşturmak senin için önemli olabilir ama bu, her şeyi tek başına yapmak istediğin anlamına gelmez. İnsanların aralarına kabul edilmek için aynı fikirde olmak zorunda olmadığı ortamlarda daha rahat hissedebilirsin.\n\nBazen karşındaki senden o anda bir tepki beklerken sen durumu çözümlemeye başlayabilirsin. Olanların nedenini anlatmak sana yararlı gelebilir ama karşındaki önce orada olmanın sana nasıl hissettirdiğini duymak isteyebilir. Kendi tepkini dile getirmek, bakış açından vazgeçmeden insanlarla yakın kalmana yardımcı olabilir.",
+   "strengths": [
+    "Eski varsayımları sorgulamak",
+    "Bağımsız düşünmek",
+    "Farklı görüşlere açık olmak",
+    "Grupların nasıl işlediğini görebilmek"
+   ],
+   "challenges": [
+    "Dinlemek yerine durumu çözümlemeye çalışmak",
+    "Kendi görüşünde inat etmek",
+    "Baskı altında geri çekilmek"
+   ],
+   "love": "İkinizin de farklı düşünmekte özgür olduğu ve hayatınızın bazı kısımlarını kendinize ayırabildiğiniz bir ilişki sana iyi gelebilir. Arkadaşlık romantizm kadar önemli olabilir. Fikir alışverişi yapmak ya da başkasının anlamayacağı bir şakaya birlikte gülmek hoşuna gidebilir. Yalnız kalma ihtiyacına saygı duyan ve daha fazla yakınlığa ihtiyaç duyduğunda bunu açıkça söyleyen biriyle daha rahat hissedebilirsin. Sen de o zamanı neden istediğini söylersen, partnerin bunu nedensiz bir uzaklaşma gibi görmeyebilir.",
+   "work": "İş hayatında, herkesin alıştığı için değiştirmeyi düşünmediği bir süreci sorgulayarak katkıda bulunabilirsin. İnsanların katılmasını ya da bildiklerini paylaşmasını kolaylaştıran projeler ilgini çekebilir. Yeni bir fikrin günlük işleyişte nasıl çalışacağını ve insanların neyi farklı yapması gerekeceğini gösterebildiğinde, iş arkadaşlarının o fikri desteklemesi kolaylaşabilir."
+  },
+  "pisces": {
+   "overview": "Balık burcuysan, bir yerin sende uyandırdığı duyguyu, o duygunun nereden geldiğini açıklayamadan önce fark edebilirsin. Bir müzik parçası, kulak misafiri olduğun bir söz ya da sıradan bir görüntü aklında kalıp daha sonra bir fikre dönüşebilir. Çelişkili duygulara yer açabilir, yaşadıklarını nasıl anlatacağını henüz bulamamış birini acele ettirmeden dinleyebilirsin.\n\nCanlı bir hayal gücü, bir başkasının neler yaşadığını düşünmene yardımcı olabilir ama bilmediğin ayrıntıları varsayımlarla doldurmana da yol açabilir. İzleniminin doğru olduğunu varsaymak yerine basit bir soru sormak daha nazik bir yol olabilir. Özellikle birkaç kişi birden senden destek istediğinde, düşünmeye zaman ayırmak ve neyi üstlenebileceğine dair net sınırlar koymak iyi gelebilir.",
+   "strengths": [
+    "Acele ettirmeden dinlemek",
+    "İmgelerle kendini ifade etmek",
+    "Duygulara yer açmak",
+    "Başkalarının yaşadıklarını hesaba katmak"
+   ],
+   "challenges": [
+    "Başkalarının ruh hâlinden fazla etkilenmek",
+    "Net sınırlar koymaktan kaçınmak",
+    "Sormadan varsayımda bulunmak"
+   ],
+   "love": "İlişkide şefkat ve partnerinin yalnızca kelimeleri değil, ne anlatmak istediğini de duymaya çalışması senin için değerli olabilir. Sevgini bir şarkıyla, küçük bir jestle ya da partnerin zor bir gün geçirdiğinde ona zaman ayırarak gösterebilirsin. Açıklamak zorunda kalmadan anlaşılmak güzel olsa da partnerinin seni doğru anlayıp anlamadığını sorması da önemli olabilir. Planları ve sınırları açıkça konuşmak, birbirinizin aklını okumaya çalışmadan daha anlayışlı olmanıza yer açabilir.",
+   "work": "İş hayatında, ortaya çıkan şeyi kullanacak kişilerin nasıl hissedeceğini düşünmek gereken işlere hayal gücünle katkıda bulunabilirsin. Soyut bir fikri anlaşılır kılan bir örnek verebilir ya da ifade biçiminde küçük bir değişiklik önerebilirsin. Aynı anda birkaç istek geldiğinde, teslim tarihlerinin net ve önceliklerin yazılı olması, önce neye bakacağını tahmin etmek zorunda kalmadan fikirlerini geliştirmene alan açabilir."
+  }
+ },
+ "tarotA": {
+  "the-fool": {
+   "summary": "Deli, yeni bir başlangıcı anlatır. Kendine güvenmeye ve her şeyi henüz çözememiş olmanın verdiği özgürlüğün tadını çıkarmaya çağırır.",
+   "upright": "Deli kartında bir yolcu, önünde ne olduğunu tam bilmeden, merakla yola çıkar. Kart düz geldiğinde, yeni başladığın bir şeyin seni nereye götüreceğini henüz kestiremediğin bir dönemi anlatabilir. Bir işi iyi yapmaya alışıksan acemi olmak tuhaf gelebilir. Ama yeni olmak, en temel soruları sormana ve eski bir yöntemi savunmak zorunda kalmadan farklı şeyler denemene de alan açar.\n\nBuradaki güven, her şeyin yolunda gideceğine değil, karşına çıkana karşılık verebileceğine duyduğun güvendir. Yolun tamamını bilmene gerek yok ama adımını nereye attığına bakmak iyi olur. Bir ihtimal ilgini çekiyorsa, yolun tamamına bağlanmadan sana gerçekten bir şey öğretecek ilk adımı ara.",
+   "reversed": "Deli ters geldiğinde şunu sorar: Bilerek mi risk alıyorsun, yoksa önüne bakmadan mı ilerliyorsun? Yeni bir başlangıç, seni rahatsız eden bir durumdan çıkardığı için cazip gelebilir. Ama her çıkış sana uygun değildir. Kart tam tersini de anlatabilir: Kimse hata yaptığını görmesin diye hazırlığı uzatıp duruyorsundur. Kararını gerçekten neyin değiştireceğini düşün. Yanıtını bulabileceğin bir soru varsa onu sor. Aradığın şey bir garantiyse, o garanti için ne zamandır beklediğine bak.",
+   "love": "Deli düz geldiğinde, birini tanımanın tadını, bu bağın neye dönüşeceğine hemen karar vermeden çıkarabileceğini hatırlatır. Bir ilişkin varsa, ikinizin de acemisi olduğu bir şeyi birlikte denemek iyi gelebilir. Kart ters geldiğinde, bir kişi özgürlüğünün tadını çıkarırken diğeri ilişkinin ne kadar ciddi olduğunu kestiremiyor olabilir. İşi ağırlaştırmadan da neye açık olduğunu netçe söyleyebilirsin.",
+   "career": "İş hayatında Deli, ilk görevini, yön değiştirmeyi ya da seni yeniden öğrenen konumuna getiren bir rolü anlatabilir. Yeni bir unvanın cazibesini bir kenara koyduğunda, işin hangi tarafını gerçekten merak ediyorsun? Kart ters geldiğinde, aceleyle evet demeye ya da kendini daha baştan eleme alışkanlığına dikkat çeker. İşin maddi bir yanı varsa, bir projenin ne getirebileceğini hesaba katmadan önce senden tam olarak ne istediğini netleştir.",
+   "advice": "Hikâyenin nasıl biteceğini şimdiden bilmene gerek yok. Etrafına bakmana ve gerekirse fikrini değiştirmene alan bırakan bir ilk adım seç."
+  },
+  "the-magician": {
+   "summary": "Büyücü, iradeyi beceriyle buluşturur. Elindekileri, gerçekten yapabileceğin bir iş için kullanmanı ister.",
+   "upright": "Büyücü, önündeki araçları kullanmaya hazırdır. Kart düz geldiğinde, iyi bir fikirle o fikri hayata geçirmek arasındaki mesafeye dikkat çeker. İşe yarayacak bir becerin, yardım isteyebileceğin biri ya da ilk deneme için yeterli vaktin zaten olabilir. Şimdi önemli olan, bunları belirli bir amaç için bir araya getirmek.\n\nİrade göstermek her zaman daha çok zorlamak demek değildir. Bazen umut vadeden beş işe birden dağılmak yerine birini seçip bitirmektir. Büyücü'nün pratik bir yanı da var: İsteğini dile getir, ilk taslağı hazırla ya da yaptığın şeyi birine göster. Ortada bakıp yorum yapılabilecek bir şey olduğunda, yalnızca plan yaparak edinebileceğinden daha çok şey öğrenirsin.",
+   "reversed": "Büyücü ters geldiğinde, anlatılanla yapılabilecek olan arasında bir fark olabilir. Ayrıntıları kontrol etmeden bir fikri övüyor ya da kendinden emin konuşan birine gereğinden fazla inanıyor olabilirsin. Kart daha sessiz bir sıkıntıyı da anlatabilir: İşe yarar becerilerin vardır ama hepsini birden kullanmaya çalıştığın için başladığın pek az şeyi bitirirsin. Lafla kalmayıp gösterebileceğin kısmı bul. Özenle yapılmış küçük bir iş, etkileyici bir sunumdan daha çok şey anlatabilir.",
+   "love": "Büyücü düz geldiğinde, açık davranıp ilk adımı atmayı destekler: Birini davet etmek, ne istediğini söylemek ya da ikinizin de ertelediği konuşmayı başlatmak gibi. Ters geldiğinde, birinin çekiciliği sözünü tutmamasını örtüyor olabilir. Belki de sen doğrudan konuşmak yerine söyleyeceğin kusursuz cümleyi düşünüp duruyorsundur. İkinizin de rahatça konuşup konuşamadığına ve günlük davranışların heyecan verici sözlerle uyuşup uyuşmadığına bak. Sesini duyurmak için kimseyi etkilemek zorunda değilsin.",
+   "career": "İş hayatında Büyücü, becerilerini sonucu görülecek şekilde kullanmanı önerir. Bir örnek hazırlayabilir, toplantıya net bir öneri götürebilir ya da tam olarak hangi işi üstlenebileceğini anlatabilirsin. Kart ters geldiğinde, işin kapsamının elindeki zamana ve araçlara uyup uymadığına bak. Para konusu açılırsa, üzerinde anlaşılmış olanla yalnızca sözü edileni birbirinden ayır. İkna edici bir sunum konuşmayı başlatabilir ama ayrıntıları tek başına çözmez.",
+   "advice": "Ulaşmak istediğin tek bir sonucu seç ve bunun için elinde neler olduğunu belirle. İlk adım olarak, birinin görüp sana dürüstçe yorum yapabileceği kadar somut bir şey ortaya koy."
+  },
+  "the-high-priestess": {
+   "summary": "Başrahibe, hikâyenin bir kısmı henüz görünmüyorsa iç sesine kulak vermeni ve kendine zaman tanımanı ister.",
+   "upright": "Başrahibe sessizce bir eşikte oturur. Bulunduğun yerden her şeyi göremeyebileceğini hatırlatır. Kart düz geldiğinde, nereden geldiğini tam açıklayamadığın ilk izlenime, yani sezgine yer açar. Küçük bir tutarsızlık fark etmiş, beklemediğin kadar rahat hissetmiş ya da mantıklı görünen bir seçeneğin içine sinmediğini anlamış olabilirsin. Bu izlenimleri dikkate almaya değer ama onları kanıt saymak zorunda değilsin.\n\nKart mahremiyetle de ilgilidir. Henüz kafanda şekillenmekte olan bir düşünceyi paylaşmak zorunda değilsin. Bir başkasının sessizliği de onun adına hikâyenin eksik yerlerini doldurman gerektiği anlamına gelmez. Ne düşündüğünü duyabilecek kadar sakin bir an bul. Sonra bir soru sormanın mı, biraz daha zaman tanımanın mı iyi olacağına bak.",
+   "reversed": "Başrahibe ters geldiğinde, kendi yargını çevrendeki seslerden ayırmak zorlaşmış olabilir. Dönüp dolaşıp vardığın cevap hoşuna gitmediği için tanıdığın herkese fikrini soruyor olabilirsin. Ya da benzer durumlarda daha önce de yaşadığın bir korkuyu sezgi sanıyor olabilirsin. Bir şeyi kendine saklamak da bazen gerekli bir konuşmadan kaçmanın yolu olur. Gözlemlediğin şeyi, hissettiğin şeyi ve varsaydığın şeyi ayrı ayrı söylemeyi dene. Üçünü de ciddiye alabilirsin; hepsine aynı ağırlığı vermen gerekmez.",
+   "love": "Başrahibe düz geldiğinde, işaret aramayı bıraktığın anlarda bu bağın sana nasıl hissettirdiğine bakmanı ister. Bir duyguyu paylaşmadan önce onu anlamak için zamana ihtiyacın olabilir. Kart ters geldiğinde, özellikle ikiniz de ilk sözü diğerinden bekliyorsanız, sessizlik tahminlere fazla yer bırakabilir. İçine bir huzursuzluk düşmesi, birinin senden bir şey sakladığını kanıtlamaz. Ama hangi soruyu sormak istediğini anlamana yardım edebilir.",
+   "career": "İş hayatında bu kart, özellikle konuyu yalnızca bir taraftan dinlediysen, fikrini söylemeden önce dikkatle dinlemeyi önerir. Sürekli durum bildirmek yerine sessizce odaklanmayı gerektiren bir işe de işaret edebilir. Ters geldiğinde, belirsiz beklentiler ya da kulaktan dolma bilgiler, işin kendisinden daha çok dikkatini çekiyor olabilir. Ücret ya da proje bütçesi belirsizse, bildiklerini ve hâlâ açık bir yanıt bekleyen konuları ayrı ayrı not et.",
+   "advice": "İlk dürüst tepkini duyabileceğin kadar sessiz bir an bul. Sonra kendine sor: Neyi biliyorum, neden şüpheleniyorum, daha neyi öğrenmem gerekiyor?"
+  },
+  "the-empress": {
+   "summary": "İmparatoriçe bereketi, özeni ve yaratıcılığı hatırlatır: Düzenli olarak zaman ayırsan ve ilgilensen, ne gelişip serpilebilir?",
+   "upright": "İmparatoriçe, her yanında büyüyen, gelişen şeylerin olduğu yemyeşil bir yerde oturur. Kart düz geldiğinde, bir şeyin gelişmesini sağlayan koşullara dikkat çeker: yeterli zaman, düzenli ilgi ve biraz deneme alanı. Bu, yaratıcı bir işle, içinde rahat etmek istediğin evinle ya da ayaküstü hâl hatır sormaktan daha fazlasına ihtiyaç duyan bir ilişkiyle ilgili olabilir. Burada özen, tekrar tekrar yaptığın gündelik şeylerle kendini gösterir.\n\nBu karttaki bereket, ille de daha fazlasına sahip olmak demek değildir. İhtiyaç duyduğunda el uzatan bir arkadaş ya da kimsenin senden yanıt beklemediği bir öğleden sonra gibi, sana zaten iyi gelen şeyleri fark etmek de olabilir. İmparatoriçe, gösterdiğin özenin kendini de kapsadığını hatırlatır. Hep veren taraf sensen, belki de bir başkasının senin için bir şey yapmasına izin vermenin zamanı gelmiştir.",
+   "reversed": "İmparatoriçe ters geldiğinde, başkalarına gösterdiğin özen artık sana iyi gelmiyor olabilir. İnsanlar daha istemeden onlar için bir şeyler yapıp sonra bunun sana neye mal olduğunu fark etmediklerinde kırılıyor olabilirsin. Yaratıcı bir işteyse, henüz ham bir fikri öyle çabuk yargılıyor olabilirsin ki gelişmeye fırsat bulamıyordur. Bu kart her zaman daha çok çaba istemez. Bazen farklı bir düzen ister: görünmeden yaptığın işlerin azalması, hak etmek zorunda olmadığın bir dinlenme zamanı ya da yaptığın şeyi hemen işe yarar hâle getirme baskısı olmadan üretmek.",
+   "love": "İmparatoriçe düz geldiğinde, günlük hayatta hissedebildiğin sevgiyi anlatır: sıcak karşılanmayı, dinlenmeyi ve senin için anlamlı şekillerde ilgi görmeyi. Ters geldiğinde, bir kişi kabul etmek istediğinden fazlasını veriyor olabilir. Ya da ötekinin tek istediği dinlenmekken hemen yardım etmeye çalışıyordur. İlginin iki yönlü olup olmadığına ve ihtiyaç duyduğun şeyi, buna ihtiyacın olduğu için özür dilemeden isteyip isteyemediğine bak.",
+   "career": "İmparatoriçe, düzenli ilgiyle gelişen işlere uyar. Bir şey üretiyor, birine yol gösteriyor ya da insanların ortak kullandığı bir yeri iyileştiriyor olabilirsin. Kart ters geldiğinde, ekibin işini yürütmesini sağlayan ama kimsenin görev listesinde görünmeyen işleri fark ettirebilir. Para söz konusuysa, hangi kaynakların işe gerçekten destek olduğunu ve kimse sormadığı için hangi masrafları sessizce üstlendiğini düşünmeye davet eder.",
+   "advice": "Gelişmesini istediğin bir şey seç ve bütün gücünü bir seferde harcamak yerine ona düzenli zaman ayır. Başkalarına gösterdiğin özenden sana da pay kalsın."
+  },
+  "the-emperor": {
+   "summary": "İmparator, düzenin, istikrarın ve yetkinin, gereğinden fazla kısıtlamadan nerede işleri daha anlaşılır kılabileceğini sorar.",
+   "upright": "İmparator tahtında sağlam bir duruşla oturur; kartta düzen ve kararlılık hissi vardır. Düz geldiğinde, herkesin başka bir varsayımla hareket ettiği ve birinin çıkıp işlerin nasıl yürüyeceğini netleştirmesi gereken durumları anlatabilir. Bu, bir sınır koymak, hangi görevi kimin üstleneceğini belirlemek ya da gerçekten uyabileceğin bir program yapmak olabilir. İyi bir düzen, her gün aynı soruyu baştan çözmek zorunda kalmanı önler.\n\nBurada yetki, sorumlulukla birlikte gelir. Kararı sen veriyorsan, onu açıklamak ve sonuçlarıyla ilgilenmek de sana düşer. Yetki bir başkasındaysa, onun söylediklerinin sana güvenle çalışabileceğin bir çerçeve verip vermediğine bak. İmparator'un anlattığı düzen, kurallar onları uygulayan insanların işine yaradığında ve artık işe yaramadığında değiştirilebildiğinde faydalıdır.",
+   "reversed": "İmparator ters geldiğinde, kontrol amacını aşmış olabilir. Kimse neden konduğunu hatırlamasa da bir kural hâlâ uygulanıyor olabilir. Ya da planı değiştirmek sana yanıldığını kabul etmek gibi geldiği için ona sıkı sıkıya tutunuyorsundur. Kart, kimsenin sorumluluk almak istemediği ve diğerlerinin nerede durduklarını tahmin etmek zorunda kaldığı durumları da gösterebilir. Asıl eksik olanı belirle: Daha net bir karar mı, kendi yargını kullanabileceğin bir alan mı, yoksa işi tartışmaya çevirmeden bir kuralı sorgulayabilmek mi?",
+   "love": "İmparator düz geldiğinde, anlaşmalara uyan ve gündelik sorumlulukları konuşmaya açık bir partnerin verdiği güveni anlatabilir. Ters geldiğinde, bu istikrar bir kişinin ikisi adına neyin makul olduğuna karar vermesine dönüşebilir. Bazen de tam tersi olur: Biri karar almaktan kaçındıkça bütün kararlar ötekine kalır. Gündelik düzeni kimin tercihleri şekillendiriyor? Bir şeyin değişmesi gerektiğinde ikinizin de gerçekten söz hakkı var mı?",
+   "career": "İş hayatında İmparator; net görevleri, gerçekçi teslim tarihlerini ve kimin karar verebileceğini bilmeyi öne çıkarır. Ters geldiğinde, her ayrıntının denetlenmesini ya da yön verme yetkin olmayan bir işten sorumlu tutulmanın sıkıntısını anlatabilir. Anlaşmazlık ücret ya da ortak masraflarla ilgiliyse, söylenenlerin açık olması, kendinden emin bir tondan daha önemlidir. Anlaşmayı kimin yaptığını, neleri kapsadığını ve işi yapanların söylenenden aynı şeyi anlayıp anlamadığını bilmek işe yarar.",
+   "advice": "Sürekli yeniden konuşmak zorunda kaldığın konuda net bir sınır koy ya da açık bir anlaşma yap. Kuralı sen koyuyorsan, neyi kolaylaştırdığını açıklayabildiğinden emin ol."
+  },
+  "the-hierophant": {
+   "summary": "Aziz, gelenek, rehberlik ve inanç üzerinden şunu sorar: Başkalarından ne öğrenmek istiyorsun, neye kendin karar vermen gerekiyor?",
+   "upright": "Aziz kartında, rehberliğinden yararlanmak için bir öğretmenin ya da töreni yöneten birinin çevresinde toplanmış insanlar vardır. Kart düz geldiğinde, ortak bir geleneğin içinde öğrenmeyi anlatır. Bir ustadan ders almak, bir eğitim programına başlamak ya da topluluğun için anlamlı bir uygulamaya katılmak buna örnek olabilir. Yerleşmiş bir yöntem, zaten sezdiğin şeylere ad koymana ve her adımı kendi başına keşfetmek zorunda kalmadan öğrenmene yardım edebilir.\n\nKart, bir yere ait olmanın senin için ne anlama geldiğini de sorar. Bir gelenek, insanların birbirinin yanında olmasını kolaylaştırdığı için sürdürmeye değer olabilir. Bir başkasıysa yalnızca kimse tepki göstermesin diye yaptığında anlamsız gelebilir. Bir geleneği, neden önemli olduğunu soracak kadar ciddiye alabilir ve yine de ne kadarını sürdürmek istediğine kendin karar verebilirsin.",
+   "reversed": "Aziz ters geldiğinde, herkesçe kabul gören yol artık içine sinmiyor olabilir. Bir zamanlar paylaştığın bir inançtan uzaklaşıyor ya da başka birinin hayatına uyan bir öğüdün seninkine uymadığını fark ediyor olabilirsin. Bir kuralı sorgulamak, ona uyan herkesi reddetmeni gerektirmez. Öte yandan, sırf beklenenin tersini yaparsan kararlarını yine eski kural belirlemiş olur. Geleneğin hangi tarafını hâlâ değerli bulduğuna ve nerede kendi deneyiminden öğrenmek istediğine bak.",
+   "love": "Aziz düz geldiğinde, bağlılık konusunda ortak bir anlayışı ya da birbirinize yakın hissetmenizi sağlayan küçük törenleri ve alışkanlıkları anlatabilir. Ters geldiğinde, aile beklentilerinin ilişkiyi ikinizin de istediğinden daha fazla şekillendirdiğini fark edebilirsin. Aynı dönüm noktasından farklı şeyler bekliyor da olabilirsiniz. Bağlılık deyince aynı şeyi anladığınızı varsaymak yerine, bunun birlikte yaşadığınız sıradan bir günde nasıl görüneceğini konuşun.",
+   "career": "İş hayatında Aziz, sana yalnızca bir süreci nasıl uygulayacağını gösteren değil, neden öyle işlediğini de anlatan insanlardan öğrenmeyi önerir. Ters geldiğinde, yerleşik bir yol, işe yarayan deneyimden çok diploma ya da kıdeme önem veriyor olabilir. Ücret ya da ilerleme konusu açıldığında, hangi beklentilerin resmî olduğunu, hangilerinin alışkanlıktan ibaret kaldığını öğren. Bu ayrım, kararların nasıl alındığıyla ilgili daha net bir soru sormana yardım edebilir.",
+   "advice": "Yargısına güvendiğin birinden bir şey öğren ama yönteminin neden işe yaradığını da sor. Sana faydası olanı alabilirsin; onunla birlikte gelen her inancı benimsemek zorunda değilsin."
+  },
+  "the-lovers": {
+   "summary": "Âşıklar, sevgiyi, seçimi ve birlikteliği yan yana getirir: Seni birine yaklaştıran bağ, senin için önemli olanı açıkça söylemene de yer bırakıyor mu?",
+   "upright": "Âşıklar kartında iki kişi açık bir alanda yan yana durur; üzerlerinde ikisinden de büyük bir figür vardır. Kart düz geldiğinde, açıklığa ve karşılıklı seçime dayanan bir yakınlığı anlatabilir. Çekim bunun bir parçası olabilir ama asıl soru, ikiniz de ne istediğinizi dürüstçe söylediğinizde ne olduğudur. Kimse ilişkide kalmak için kendinden önemli bir parçayı saklamak zorunda değilse, bağın gelişmesine daha çok yer kalır.\n\nAşk dışında Âşıklar, senden farklı şeyler isteyen iki cazip seçenek arasında kaldığında da karşına çıkabilir. Kâğıt üzerinde hangisinin daha iyi olduğu belli olmayabilir. Her seçimin günlük hayatına hangi sorumlulukları getireceğini düşün. Hangisini, içten içe öbür yolu seçmiş olmayı dilemeden sürdürebilirsin?",
+   "reversed": "Âşıklar ters geldiğinde, önemli olduğunu söylediğin şeylerle seçimlerinin yer açtığı şeyler arasında bir fark olabilir. İki kişi birbirini önemseyip yine de farklı şeyler isteyebilir. Ya da şimdilik huzur bozulmasın diye kabul ediyor, koşulların sonradan değişmesini umuyor olabilirsin. Kendi kararınla ilgiliyse kart, birbiriyle uyuşmayan seçenekleri açık tutmanın yarattığı sıkıntıyı anlatabilir. Bir farklılığı kimsenin hatası saymak zorunda değilsin. Önce farkın ne olduğunu açıkça söyle; ne yapacağına karar vermek o zaman kolaylaşabilir.",
+   "love": "Âşıklar düz geldiğinde, iki kişinin de seçtiği bir yakınlığı anlatır. Bu yakınlıkta çekime, dürüstlüğe ve bundan sonra ne olacağına birlikte karar vermeye yer vardır. Ters geldiğinde, beklentiler farklı olsa bile çekim güçlü olabilir. Ya da biri diğerini kaybetme korkusuyla evet diyordur. Kart kalman mı, gitmen mi gerektiğine karar vermez. Her birinizin neye ihtiyacı olduğunu söyleyip ötekinin yanıtını duyup duyamadığını sorar.",
+   "career": "İş hayatında Âşıklar, cazip görünen bir rolle çalışma biçimine uyan bir ortaklık ya da proje arasında bir seçimi gündeme getirebilir. Ters geldiğinde, teklif gururunu okşadığı ya da ücret cazip geldiği için değerleriniz arasındaki bir farkı görmezden geliyor olabilirsin. Bir projede para ya da sorumluluk paylaşıyorsan, herkesin neyi kabul ettiğini düşündüğünü konuş. İyi anlaşmanız, koşullardan aynı şeyi anladığınız anlamına gelmez.",
+   "advice": "Özellikle bir başkasının duymak istediği yanıtı vermeye yaklaştığında, seçim yaparken kendi değerlerini göz önünde tut. Birini önemseyebilir ve yine de kararını vermek için zamana ihtiyaç duyabilirsin."
+  },
+  "the-chariot": {
+   "summary": "Savaş Arabası, kararlılıkla yön duygusunu bir araya getirir. Buradaki zafer, seni farklı yönlere çeken taleplere rağmen hedefine doğru ilerleyebilmektir.",
+   "upright": "Savaş Arabası kartında bir sürücü, iki farklı canlının çektiği arabayı yönlendirmeye hazırdır. Kart düz geldiğinde, önceliklerin seni aynı yöne çekmese de ilerlemeye çalıştığın bir durumu anlatır. Bir işi hem çabuk bitirmek hem de özenli yapmak isteyebilirsin. Ya da sana güvenen insanları ihmal etmeden kendi hedefinde yol almak istiyorsundur. Önce nereye gittiğine ve yol boyunca nelerin dikkatini hak ettiğine karar ver.\n\nBu kartta zafer, önüne çıkan her tartışmaya ya da dikkat dağıtan şeye kapılmadan başladığın işi bitirmek kadar gündelik olabilir. Kararlılık, neye ne kadar güç vereceğini bildiğinde daha çok işe yarar. Planın her parçası aynı çabayı gerektirmez. Hedefinden vazgeçmeden de izlediğin yolu düzeltebilirsin.",
+   "reversed": "Savaş Arabası ters geldiğinde, çok çalıştığın hâlde gitmek istediğin yere pek yaklaşamadığını hissedebilirsin. Birbiriyle çelişen taleplere evet diyor, netleşmemiş bir kararı aceleyle telafi etmeye çalışıyor ya da işbirliği gerektiren bir durumu tek başına yönetmeye uğraşıyor olabilirsin. Bazen de hedef o kadar belirsizdir ki başarılı olsan bile bunu fark etmeyebilirsin. Yeniden yüklenmeden önce hangi hedefin gerçekten sana ait olduğunu ve bu hafta neyin ilerleme sayılacağını sor. Bunu adlandırmak, neyi sürdüreceğin kadar neyi bırakacağını da gösterebilir.",
+   "love": "Savaş Arabası düz geldiğinde, iki kişinin ortak bir hedef için çaba gösterip o hedefe nasıl ulaşacaklarını somutlaştırmasını anlatabilir. Ters geldiğinde, bir kişi hızı belirlerken öteki tartışma çıkmasın diye ona uyuyor olabilir. Anlaşmazlıkların, ikinizin de kaybetmek istemediği bir yarışa döndüğünü de fark edebilirsin. Bir sonraki planı yapmadan önce, ikinizin de aynı yere varmak isteyip istemediğine ve oraya nasıl gideceğiniz konusunda söz hakkınız olup olmadığına bak.",
+   "career": "İş hayatında Savaş Arabası, en önemli iş için zamanını koruman gereken yoğun bir döneme uyar. Ters geldiğinde, birkaç iş birden acil sayılıyor ama hangisinin önce yapılacağına kimse karar vermemiş olabilir. Bir işin ne zaman tamamlanmış sayılacağını netleştirmek, harcadığın çabanın işe yarayıp yaramadığını görmene yardım eder. Para da baskı yaratıyorsa, ilerleme gösterme telaşının gerçek maliyetleri konuşmanıza engel olup olmadığına bak.",
+   "advice": "Daha çok çaba harcamadan önce, bu çabanın seni nereye götürmesini istediğine karar ver. Bunu bildiğinde, o hedefe hizmet etmeyen talepleri bir kenara bırakmana izin ver."
+  },
+  "strength": {
+   "summary": "Güç, cesaretin, sabrın ve yumuşaklığın, yoğun duygulardan kaçmadan ama davranışlarını da onlara bırakmadan durabilmene nasıl yardım ettiğini gösterir.",
+   "upright": "Güç kartında bir kişi, bir aslanın gücüne zor kullanmadan, sakince karşılık verir. Kart düz geldiğinde, seni içten içe sarsan bir şey olduğunda ondan kaçmadan durabilmenin cesaretini anlatır. Öfkeli, mahcup ya da yanlış anlaşılmaktan korkuyor olabilirsin. İlk dürtünle hareket etmek durumu zorlaştıracak olsa bile, bu duygular sana işe yarar bir şey söyleyebilir.\n\nYumuşak olmak burada geri adım atmak demek değildir. Sesini yükseltmeden ya da karşındakini utandırmaya çalışmadan da neyi kabul etmeyeceğini söyleyebilirsin. Sabır bazen yanıt vermeden önce sakinleşmek, zorlandığın bir şeyi bir kez daha denemek ya da henüz doğal gelmeyen bir işi yaparken kendine fazla yüklenmemektir.",
+   "reversed": "Güç ters geldiğinde, pek destek görmeden kendini toparlamaya çalışmanın ne kadar yorucu olduğunu anlatabilir. Birikmiş sıkıntının çıkacak başka yer bulamaması yüzünden küçük bir şeye patlayabilirsin. Ya da kırıcı olmamaya o kadar dikkat ediyorsundur ki neye içerlediğini ancak tükendiğinde söylersin. Kart, kendinden gerçekte ne beklediğine bakmanı ister. Bir mola, daha net bir sınır ya da açıkça konuşma fırsatı, bir kez daha her şeyi içine atmaktan daha çok işe yarayabilir.",
+   "love": "Güç düz geldiğinde, özenle yürütülen dürüst konuşmaları destekler. Kırıldığını, bu kırgınlığı karşındakini cezalandırmak için kullanmadan söyleyebilirsin. Dinlemek de duyduğun her şeye katılmanı gerektirmez. Kart ters geldiğinde, huzuru korumak seni partnerinin fark ettiğinden daha çok yoruyor olabilir. Ya da açıkça dile getirmediğin bir istek, eleştiri olarak çıkıyordur. İhtiyacını küçültmeden ve karşındakini sınava çeker gibi konuşmadan söylediğinde ne olduğuna bak.",
+   "career": "İş hayatında Güç, geri bildirimden öğrenme sabrını, gergin bir toplantıda sakin kalmayı ya da bir konuyu geçiştirmek daha kolayken söz almayı anlatabilir. Ters geldiğinde, etkilenmemiş görünmek için gereğinden fazla enerji harcıyor olabilirsin. Konu iş yükü ya da ücretse, hem nazik hem de açık olabilirsin. Ne kadar baskıya dayanabildiğini kanıtlamaya çalışmak yerine hangi işleri üstlendiğini anlatmak daha yararlı olabilir.",
+   "advice": "Nasıl karşılık vereceğine karar vermeden önce ne hissettiğini fark etmek için kendine bir an tanı. İhtiyacın konusunda kararlı, onu dile getirirken yumuşak olabilirsin."
+  },
+  "the-hermit": {
+   "summary": "Ermiş, bir süre kendi başına kalıp düşünmeye çağırır. Böylece kendi yargını daha net duyabilir ve deneyimlerinden neler öğrendiğini fark edebilirsin.",
+   "upright": "Ermiş, diğerlerinden uzakta durur ve yalnızca birkaç adım ötesini aydınlatan bir fener taşır. Kart düz geldiğinde, düşünmek için yalnız kalmayı anlatır. Bir soruya cevap vermek, sırf çok fazla kişinin o konuda fikri olduğu için zorlaşmış olabilir. Bir süre geri çekilmek, hangi kaygıların sana ait olduğunu, hangilerini çevrendekilerden aldığını duymana yardım edebilir.\n\nBuradaki bilgelik, deneyimlerinden öğrendiğin ama üzerinde durmaya vakit bulamadığın bir şey olabilir. En son benzer bir seçimle karşılaştığında neler olduğuna, seni nelerin şaşırttığına bak. Ermiş, her şeyi tek başına yapmanı istemez. Biraz sessizlikten sonra, yargısına güvendiğin birine sorabileceğin daha iyi bir soruyla dönebilirsin.",
+   "reversed": "Ermiş ters geldiğinde, yalnız kalmanın düşünmene mi yaradığını, yoksa ne düşündüğünü söylemekten kaçınmayı mı kolaylaştırdığını sorar. Yeni bir şey fark etmeden aynı konuşmayı zihninde tekrar ediyor ya da nasıl geri döneceğini bilemediğin için daha çok zamana ihtiyacın olduğunu söylüyor olabilirsin. Kart tam tersini de anlatabilir: Haftalardır kendine ait sakin bir saatin olmamıştır ve dikkatin dağınıktır. Daha berrak düşünmene neyin yardım edeceğine bak. Bazen bu, bölünmeyeceğin bir süre; bazen de iyi dinleyen biriyle yapacağın sıradan bir konuşmadır.",
+   "love": "Ermiş düz geldiğinde, yakın bir ilişkide bile bir duyguyu anlatmadan önce anlamak için zamana ihtiyaç duyduğunu gösterebilir. Bunu açıkça söylemen, karşındaki kişinin neden ara vermek istediğini anlamasını kolaylaştırır. Ters geldiğinde, bu ara, birinin sürekli içine çekildiği ve diğerinin ne olduğunu tahmin etmeye çalıştığı bir alışkanlığa dönüşebilir. Bekârsan, kendi başına geçirdiğin zaman sana iyi mi geliyor, yoksa insanlarla görüşmek hoşuna gideceği hâlde buna yer açmayı mı bıraktın, diye düşün.",
+   "career": "İş hayatında Ermiş; araştırmaya, kendi başına öğrenmeye ve bir yön seçmeden önce öğrendiklerini gözden geçirmeye uygun bir karttır. Ters geldiğinde, tek başına çalışmak, işini kolaylaştıracak geri bildirimleri almana engel oluyor olabilir. İşin maddi yanı gündeme geldiğinde, bu rolün ücret dışında sana ne kattığına ve karşılığında senden ne istediğine sakince bakabilirsin. Başkalarının fikirleri kadar kendi deneyimini de hesaba katmaya değer.",
+   "advice": "Kendi fikrini duyacak kadar başkalarının görüşlerini bir kenara bırak. Sonrasında hâlâ aynı düşüncenin etrafında dönüp duruyorsan, güvendiğin biriyle konuşmak iyi gelebilir."
+  },
+  "wheel-of-fortune": {
+   "summary": "Kader Çarkı değişimi, döngüleri ve şansı anlatır. Nelerin değiştiğini fark etmeye ve buna nasıl karşılık vermek istediğini düşünmeye çağırır.",
+   "upright": "Kader Çarkı kartında figürler ve simgeler dönen bir çarkın çevresindedir. Sahnenin merkezinde hareket vardır. Kart düz geldiğinde, koşulların bütünüyle senin başlatmadığın nedenlerle değiştiği zamanları anlatabilir. Bir gecikme sona erebilir, alıştığın bir düzen değişebilir ya da bir fırsat senin seçeceğinden daha erken karşına çıkabilir. Çarkın her dönüşü, bir ödül ya da işleri ne kadar iyi yürüttüğüne dair bir hüküm değildir.\n\nDöngüler neye bakabileceğini de gösterir. Daha önce benzer bir durumda kaldıysan, o zaman ne yaptığını ve bu defa neyi farklı yapmak isteyeceğini düşün. Şans, hangi seçeneklerin karşına çıktığını etkileyebilir. Kart ise dikkatini hâlâ karar verebildiğin yere çeker: Karşına çıkan fırsat sana uyuyor mu ve buna nasıl karşılık vermek istiyorsun?",
+   "reversed": "Kader Çarkı ters geldiğinde, aynı sorunla yeniden karşılaşıyormuşsun ya da zamanlama makul bir planın önüne tekrar tekrar geçiyormuş gibi hissedebilirsin. Her gecikme için kendini suçlamak da her şeyi kötü şansa bağlamak da kolaydır. Tek başına ikisi de pek açıklayıcı değildir. Tekrarlayan şeylere bak: Elinde olmayan koşullar nelerdi, neleri varsaydın ve hangi noktada farklı davranma payın vardı? Kart yeni bir aksilik öngörmez; şimdiye dek gördüğün tekrarların sana ne öğretebileceğini sorar.",
+   "love": "Kader Çarkı düz geldiğinde, programlar, öncelikler ya da başka koşullar değiştiği için ilişkinin yeni bir döneme girmesini anlatabilir. Eski bir anlaşma hâlâ ikinize de uyuyor mu, bir bak. Ters geldiğinde, ayrıntılar her seferinde farklı olsa da hayat yoğunlaştığında aynı anlaşmazlık dönebilir. Buna iyi ya da kötü zamanlama demek yerine, planlar değiştiğinde ikinizin de nasıl tepki verdiğine ve o anlarda her birinizin neye ihtiyaç duyduğuna dikkat et.",
+   "career": "İş hayatında Kader Çarkı, önceliklerin, ekip planlarının ya da bir fırsatın zamanlamasının değişmesini anlatabilir. Düz geldiğinde, eski planın hâlâ geçerli olduğunu varsaymak yerine yeni açılan olanaklara bakmayı önerir. Ters geldiğinde, tekrarlanan gecikmeler, projenin nerede tek bir karara ya da kişiye fazla bağımlı olduğunu gösterebilir. Gelirin değişkenlik gösteriyorsa, kısa bir yoğunluk dönemini, gelen işin türünde ya da miktarında daha kalıcı bir değişimden ayırmak yararlı olabilir.",
+   "advice": "Eski planı yeniden yürütmeye çalışmadan önce neyin değiştiğine bak. Her şeyin zamanını sen seçemezsin ama şu anda neyin çabana değdiğine karar verebilirsin."
+  }
+ },
+ "tarotB": {
+  "justice": {
+   "summary": "Adalet, gerçekle yüzleşmeni, neyin adil olduğunu tartmanı ve kendi seçimlerinin sorumluluğunu almanı ister.",
+   "upright": "Adalet kartında oturan bir figür, bir elinde terazi, diğerinde kılıç tutar. Terazi, önemli olanı tartmayı; kılıç ise karar vermek için gereken açıklığı simgeler. Düz konumda bu kart, yaşananlara anlam vermeden önce ne olduğuna bakmanı ister. Hislerin de bu resmin bir parçası; ama gerçekler, etkilenen insanlar ve düşünmekten kaçındığın sonuçlar da öyle.\n\nAdalet, herkese aynı ölçüyü uygulaman gereken bir kararın eşiğinde karşına çıkabilir. Aynı şeyi başka biri yapsaydı farklı mı değerlendirirdin? Kart, kendi payının sorumluluğunu almakla bütün suçu üstlenmek arasındaki farkı da hatırlatır. Adil bir seçim bile birini hayal kırıklığına uğratabilir. Önemli olan, işine gelmeyen ayrıntıları atlamadan gerekçeni açıklayabilmen.",
+   "reversed": "Ters Adalet, çifte standarda, aceleyle verilmiş bir hükme ya da önemli bir ayrıntının atlandığı bir anlatıma işaret edebilir. Hata yaptığını kabul etmek sana pahalıya mal olacakmış gibi geldiği için bir kararını savunuyor olabilirsin. Ya da kendini anlatmana adil bir fırsat verilmemiş bir durumu anlamaya çalışıyor olabilirsin. Bunlar farklı meseleler; kart, ikisini birbirine karıştırmamayı hatırlatır. Bizzat bildiklerini, varsaydıklarını ve hâlâ eksik olan bilgileri ayır. Bir konuda gerçekten yanıldıysan, neyi yanlış yaptığını açıkça söylemek üstü kapalı bir özürden daha anlamlıdır.",
+   "love": "Düz Adalet, ilişkideki anlaşmaların ikinize de adil gelip gelmediğini sorar. Belki planların çoğunu biriniz yapıyor ya da bir sınır, esnetilebilir bir tercih gibi görülüyor. Ters konumda kart, kimin ne yaptığının hesabını tutmaya ya da iki tarafa farklı kurallar uygulanmasına dikkat çekebilir. Biriyle görüşüyorsan, rahatça hayır deyip diyemediğine bak. Adalet her şeyi yarı yarıya bölmek değil, iki kişinin de söz hakkı olması demek.",
+   "career": "İş hayatında Adalet, net beklentilere, emeğin karşılığının teslim edilmesine ve gerekçesini açıklayabildiğin kararlara dikkat çeker. Aldığın geri bildirimi değerlendiriyorsan, neye dayandığını ve aynı ölçülerin herkese uygulanıp uygulanmadığını sor. Para konusunda kart, rakamların sana anlattığıyla kendi kendine anlattığın hikâyenin nerede ayrıldığına bakmaya çağırır. Ters konumda belirsiz koşulları ya da dengesiz bir iş yükünü yansıtabilir. Niyetler üzerine tartışmak yerine somut farkı dile getirmeyi dene.",
+   "advice": "Karar vermeden önce kendine sor: Roller değişseydi aynı ölçüyü kullanır mıydın? Kendi payını üstlen ama başkasına ait olan yükü üzerine alma."
+  },
+  "the-hanged-man": {
+   "summary": "Asılan Adam, bir cevap bulmak için kendini zorlamayı bırakıp başka bir açıdan baktığında neyin değiştiğini görmeye çağırır.",
+   "upright": "Asılan Adam kartında baş aşağı asılı duran bir figür görürüz. İlerleyemese de sakin görünür. Önemli olan bu karşıtlık: Durum aynı kalır ama bakış açısı değişir. Düz konumdaki kart, şu anda ihtiyacın olan şeyin daha çok çaba olmayabileceğini söyler. Aynı soruyu sorup hep aynı cevabı alıyorsan, soruyu bir süre kenara bırakmak, neleri hesaba katmadığını görmene yardımcı olabilir.\n\nBurada bırakmak, ne olursa olsun katlanmak demek değil. Yalnızca kararlılıkla elde edemeyeceğin bir sonucu zorlamaktan vazgeçmek demek. Her sessizliği doldurmamayı deneyebilir, bir kararı biraz daha açık bırakabilir ya da nedenini sormadan benimsediğin bir kuralı yeniden düşünebilirsin. Bu duraklama, koşuşturmaktan fark etmediğin bir seçeneği görmene yardım ediyorsa işe yarıyordur.",
+   "reversed": "Ters Asılan Adam, beklemenin hâlâ işe yarayıp yaramadığını, yoksa karar vermekten kaçınmanın bir yoluna mı dönüştüğünü sorar. Her şeyden emin olmayı bekliyor, net bir cevap vermeyen birine kendini hep müsait tutuyor ya da hayır demek zor geldiği için kendi zamanından vazgeçiyor olabilirsin. Kart bunun tersini de anlatabilir: Sırf beklemenin verdiği huzursuzluktan kurtulmak için acele etmek. Biraz daha zamanın sana neyi göstereceğini düşünüyorsun? Aklına bir şey gelmiyorsa, küçük bir adım sana bir hafta daha düşünmekten fazlasını öğretebilir.",
+   "love": "Düz Asılan Adam, ilişkiyle ilgili bir soruya hemen cevap almakta ısrar etmeden önce ona biraz zaman tanımayı önerir. Karşındaki kişinin bir konuşmayı nasıl anladığını dinlemek, tartışmanın ne hakkında olduğuna dair fikrini değiştirebilir. Ters konumda bu ara, ucu açık bir bekleyişe ya da kendi ihtiyaçlarını hep sona bırakma alışkanlığına dönmüş olabilir. Biriyle görüşüyorsan, ağırdan almak ikinizin de tercihi mi, yoksa hızı yalnızca biriniz mi belirliyor, buna bak.",
+   "career": "İş hayatında Asılan Adam, durmuş bir projeyi ya da işi her gün yapanların gözünde farklı görünen bir sorunu anlatabilir. Daha çok zorlamadan önce işe onların açısından bakmayı dene. Para konusunda kart, sabırsızlığın bir kararı olduğundan daha acil gösterip göstermediğini fark etmeye çağırır. Ters konumda peş peşe ertelemeler, daha iyi bilgi sağlamadan zamanını ve dikkatini tüketiyor olabilir. Beklemeye neyin değeceğini ve bunun gerçekleşmesinin ne kadar mümkün olduğunu sor.",
+   "advice": "Seçeneğine başka bir açıdan bakabilmek için kendine biraz alan aç. Neden beklediğini söyleyemiyorsan, atmaya hazır olduğun küçük adımı belirle."
+  },
+  "death": {
+   "summary": "Ölüm kartı, yoluna nasıl devam edeceğini değiştiren bir bitişi anlatır. Yenilenmeye yer açmak için kaybı sevinçle karşılaman gerekmez.",
+   "upright": "Ölüm kartında, değişimin yaşandığı bir sahnenin içinden geçen iskelet bir atlı görürüz. Bu kart, fiziksel ölümü haber vermez; bir bitişi ya da dönüşümü simgeler. Düz konumda, alıştığın bir rolün, düzenin ya da eski hâlinin artık sana uymadığını fark ettiğin anı anlatır. Bir süredir bir şeylerin değiştiğini biliyor olabilirsin; belki de bunu ilk kez şimdi açıkça söylüyorsun.\n\nBu kart, rahatlama ve üzüntünün bir arada olmasına yer açar. Hayatının bir dönemini özlemek, o dönemi olduğu gibi geri istemek demek değildir. Yenilenmek için sırada ne olduğunu bilmen gerekmez. Bir şeyin bitmiş sayılması için de her şeyin tatlıya bağlanması şart değil. Şimdilik eski düzeni ayakta tutan tek bir alışkanlığı bırakmak yeterli olabilir.",
+   "reversed": "Ters Ölüm kartı, bir bitişin gerçekliğini yavaş yavaş kabullenmeyi anlatabilir. Bir zamanlar sana amaç verdiği için bir rutini sürdürüyor ya da seni daha az rahatsız edecek bir sonuca varmayı umarak eski bir kararı tekrar tekrar düşünüyor olabilirsin. Her gecikme direnç değildir; bazı değişiklikleri içine sindirmek zaman alır. Kendine alışmak için zaman tanımakla bir şeyi olduğu gibi tutmaya çalışmak arasındaki farkı görmek işe yarar. Eski düzene ait bir alışkanlık seç ve bugün sana ne kattığını sor.",
+   "love": "Düz Ölüm, ilişkinin kendisinden çok ilişkide tekrarlanan bir davranışın sona ermesini anlatabilir. Bir anlaşmazlığın önemsizmiş gibi davranmayı bırakabilir ya da artık ikinizin de istemediği bir beklentiden vazgeçebilirsin. Ters konumda kart, başka türlü ne yapacağını bilmediğin için tanıdık alışkanlıklara dönmeyi yansıtabilir. Yalnızsan, eski bir ilişkinin yeni tanıştığın birine kendini ne kadar açtığını hâlâ belirleyip belirlemediğine bak.",
+   "career": "İş hayatında Ölüm, sana artık uymayan bir rolü, projeyi ya da mesleki kimliği yansıtabilir. Eski düzen değişse bile hangi becerilerini ve ilişkilerini korumak istediğini düşünmek işe yarar. Para konusunda kart, artık yaşamadığın bir hayata ait bir harcama alışkanlığını fark ettirebilir. Ters konumda bir şeyi sürdürmeye değer bulmanın tek nedeni geçmişte verdiğin emek olabilir. Bugün hâlâ bir amaca hizmet ediyor mu, buna bak.",
+   "advice": "Neyin bittiğini açıkça söyle; sırada ne olduğuna hemen karar vermek zorunda değilsin. Eski düzeni sürdürmeden de öğrendiklerini yanında taşıyabilirsin."
+  },
+  "temperance": {
+   "summary": "Denge, sürdürebileceğin bir düzen kurmayı, küçük ayarlamalar yapmayı ve toparlanmana neyin iyi geldiğini görmek için kendine zaman tanımayı anlatır.",
+   "upright": "Denge kartında kanatlı bir figür, iki kupa arasında sıvı aktarır. Bu görüntü, dengenin durup beklemekle değil, ayar yapıp sonucu gözlemlemekle kurulduğunu anlatır. Düz konumdaki kart, hayatına sığacak kadar küçük değişiklikleri destekler. Her şeyi yapmakla hiçbir şey yapmamak arasında gidip geliyorsan, daha istikrarlı bir temponun yalnızca çok hevesli olduğun bir günde değil, sıradan bir günde nasıl görüneceğini düşün.\n\nDenge, yeniden güven duymak ya da kendinle yeniden rahat hissetmek anlamında toparlanmayı da anlatabilir. Bu süreç, iki ihtiyaçtan birini seçmek yerine ikisine de yer açmayı gerektirebilir. Hem dürüst hem düşünceli olabilir, hedeflerinin peşinden giderken kendi zamanını da koruyabilirsin. Sana uygun denge her zaman iki ucun tam ortasında değildir. Önemli olan, hayatında değer verdiğin şeylerin birinin bedelini hep diğeri ödemeden yan yana durabilmesi.",
+   "reversed": "Ters Denge, bir sıkışıklığı telafi etme biçiminin başka bir sıkışıklık yarattığı zamanlarda karşına çıkabilir. Bütün hafta her şeye evet deyip sonra bütün planlarını iptal etmek isteyebilir ya da ufak bir rahatsızlık çok daha büyük bir tartışmaya dönüşene kadar susabilirsin. Mesele her konuda ölçülü olmak değil; seni yoranın nerede bu gidip gelmeler olduğunu görmek. Aynı sorumluluk hep başka şeylere ayırdığın yeri daraltıyor mu, bir bak. Onu ne zaman ya da ne sıklıkta yaptığını değiştirmek, her şeyi baştan düzenlemekten daha çok işe yarayabilir.",
+   "love": "Düz Denge, iki kişinin de sürdürebileceği bir tempoya işaret eder. Farklı rutinlerinizi bir araya getirmeniz ya da hassas bir konuyu tek seferde çözmeye çalışmadan konuşmanız gerekebilir. Ters konumda uyum sağlama işi daha çok bir kişiye kalıyor olabilir. Her uzlaşmadan sonra içinde bir kırgınlık kalıyorsa, sürekli nelerden vazgeçtiğine dikkat et. İşleyen bir anlaşma, ikinizin de kendi tercihleri olmasına yer açar.",
+   "career": "İş hayatında Denge, gün içindeki işlerin nasıl dağıldığına bakmaya çağırır. Çalışma saatlerin kâğıt üzerinde makul görünse bile sürekli bölünmek, uzun süre ara vermeden çalışmak kadar yorucu olabilir. Para konusunda kart, günlük alışkanlıklarının önceliklerinle örtüşüp örtüşmediğini düşünmeni ister. Ters konumda, kendine katı kurallar koymakla bu kurallardan tamamen vazgeçmek arasında gidip geldiğini anlatabilir. Sıradan bir haftada neyi sürdürebileceğini düşün.",
+   "advice": "Bütün hayatını yeniden düzenlemeden deneyebileceğin tek bir değişiklik seç. İşleri daha dengeli hâle getirip getirmediğini görmek için kendine zaman tanı."
+  },
+  "the-devil": {
+   "summary": "Şeytan kartı, özellikle de utanç yüzünden sorgulamaktan kaçındığın bağlılıklara, karşı koymakta zorlandığın isteklere ve gizlediğin yanlarına dikkat çeker.",
+   "upright": "Şeytan kartında, zincirleri gevşek iki kişinin üzerinde onlara hükmeder gibi duran bir figür vardır. Görüntü, seçim yapmak kolay olmasa bile nerede bir hareket alanın olduğunu sorar. Düz konumdaki kart, çoğu zaman sana rahatlık, keyif ya da onay veren ama karşılığında vermek istediğinden fazlasını alan bir bağlılığı anlatır. Seni neyin çektiğini söyleyebilmek önemli. Kendine sadece bu alışkanlığın kötü olduğunu söylersen, ona neden dönüp durduğunu gözden kaçırırsın.\n\nBu kartın gölgede kalan yanı, daha çok ilgi istemek ya da kontrolün sende olmasını arzulamak gibi, itiraf etmekten utandığın sıradan bir istek olabilir. Bu isteği dürüstçe görmek, ona göre hareket etmen gerektiği anlamına gelmez. Özellikle de sürekli kendine gerekçeler bulduğun seçimleri bu isteğin nasıl etkilediğini görmene yardımcı olur.",
+   "reversed": "Ters Şeytan, seni eskiden beri çeken bir şeyin etkisinin azalmaya başladığı anı anlatabilir. Bir bahaneyi daha söylerken kendini yakalayabilir ya da bir alışkanlığın beklediğin rahatlamayı vermediğini fark edebilirsin. Ama kart, bir bağlılığı incelemek yerine onu daha iyi gizlediğine de işaret edebilir. Utanç, bu iki durumu ayırt etmeyi zorlaştırır. Bu döngünün artık tamamen bitip bitmediğini sormak yerine, nerede eskisinden biraz farklı davranabildiğine bak. İstek devam etse de yaptığın değişiklik önemlidir.",
+   "love": "Düz Şeytan, kıskançlık, gizlilik ya da sürekli güvence arayışıyla iç içe geçmiş güçlü bir çekimi anlatabilir. Bir bağın yoğun olması, iki kişinin de kendine saygı gösterildiğini hissettiği anlamına gelmez. Ters konumda, tekrarlanan bir davranışı fark ediyor ya da eskiden geçiştirdiğin bir sınırı daha rahat dile getiriyor olabilirsin. Biriyle görüşüyorsan, farklı düşündüğünde ya da fikrini değiştirdiğinde karşındaki kişinin seni suçlu hissettirip hissettirmediğine dikkat et.",
+   "career": "İş hayatında Şeytan, bir unvana, birinden aldığın onaya ya da vazgeçilmez olma hissine bağlılığı anlatabilir. Bunun sana ne kadar zamana mal olduğunu ya da hayır deme özgürlüğünü nasıl etkilediğini düşün. Para konusunda kart, rahatlamak, statü göstermek ya da yalnızca kafanı dağıtmanın keyfini yaşamak için yaptığın alışverişlere dikkat çekebilir. Ters konumda bu alışkanlığı neyin harekete geçirdiğini fark ediyor olabilirsin. Bunu adlandırmak, sonradan alışverişi yargılamaktan daha faydalı olabilir.",
+   "advice": "Bu bağlılığın sana neye mal olduğu kadar sana ne verdiğini de sor. Seni hâlâ çektiğini inkâr etmeden, bu kez farklı yapabileceğin bir seçim bul."
+  },
+  "the-tower": {
+   "summary": "Kule, güvendiğin bir şeyin artık eskisi gibi anlam taşımadığını bir anda fark etmenin yarattığı sarsıntıyı anlatır.",
+   "upright": "Kule kartında, yıldırım çarpan yüksek bir yapının parçaları kopup düşer. Açılımda bu görüntü bir felaket haberi değil, bir durumu anlayış biçimindeki ani değişimin simgesidir. Düz konumda kart, yeni bir bilginin şimdiye kadar dayandığın açıklamayı sarstığı anı anlatabilir. Eskiden mantıklı gelen bir açıklama artık olanlara uymayabilir ya da idare ederek geçiştirdiğin bir sorun görmezden gelemeyeceğin kadar belirginleşebilir.\n\nYeniden kendini sağlamda hissetmek için hemen karar verme baskısı duyabilirsin. Kule, değiştiğini bildiğin şeylerle bundan sonra değişmesinden korktuğun şeyleri ayırmanı ister. Bir varsayımının yanlış çıkması, her konuda yanıldığın anlamına gelmez. Daha sade bir anlaşmaya ya da daha net bir sınıra ihtiyaç duyabilirsin. Yine de haber bu kadar tazeyken ne yapacağını en ince ayrıntısına kadar belirlemek zorunda değilsin.",
+   "reversed": "Ters Kule, ne yapacağını henüz bilmeden kendi içinde vardığın bir farkındalığı anlatabilir. Dışarıdan her şey aynı görünürken sen artık bu düzeni ayakta tutan eski açıklamaya inanmıyor olabilirsin. Kart, sürekli geçici çözümlerle ayakta tuttuğun bir düzene de işaret edebilir. Bazen işleri olduğu gibi sürdürmek faydalıdır; bazen de ilgilenilmesi gereken bir sorun olduğunu kimsenin kabul etmemesine yol açar. Hangi kısmın gerçekten işlediğini, hangisinin sadece sen sürekli açığı kapattığın için ayakta kaldığını sor.",
+   "love": "Düz Kule, ilişkini anlama biçimini değiştiren bir konuşmayı anlatabilir. Kart, kalacağını ya da ayrılacağını söylemez; yeni öğrendiğin şeyin, aranızda var sandığın anlaşmalar açısından ne anlama geldiğini sorar. Ters konumda bir şeylerin yolunda gitmediğini ikiniz de seziyor ama konunun etrafında dolaşıyor olabilirsiniz. İlişkinin tamamı hakkında bir hükümle başlamak yerine, açıkça dile getirebileceğin somut bir konu seç.",
+   "career": "İş hayatında Kule, dayandığı bir varsayım yanlış çıktığı için yeniden düşünülmesi gereken bir planı anlatabilir. Hedefi, o hedefe ulaşmak için başta seçtiğin yöntemden ayırmak işe yarar. Para konusunda kart, harcama beklentilerinle gerçekte harcadıklarının nerede örtüşmediğini fark etmene yardımcı olabilir. Ters konumda sürekli bulunan geçici çözümler, sorunu çözebilecek kişilerin meseleyi görmesini engelliyor olabilir. Neyin tekrarlandığını ve bundan kimlerin etkilendiğini açıkça anlat.",
+   "advice": "Değişmesinden korktuğun her şeyle değil, değiştiğini bildiğin şeyle başla. Ne yapacağına karar vermeden önce yeni bilgiyi anlamak için kendine zaman verebilirsin."
+  },
+  "the-star": {
+   "summary": "Yıldız, sakin bir umut taşır; kendine uygun hızda toparlanmaya ve yeniden başlamana iyi gelen şeylere güvenmeye çağırır.",
+   "upright": "Yıldız kartında bir figür, açık bir gece göğünün altında su döker. Sahnede bir telaş yoktur; bir şeylerin değiştiğini kanıtlamak için hiçbir şeyi zorlamak gerekmez. Düz konumdaki kart, sonucun ne olacağını bilmene gerek kalmadan hissedebileceğin bir umudu anlatır. Eski bir ilginin geri döndüğünü, yeniden içtenlikle konuşmak istediğini ya da zor bir deneyimin artık aklın boş kalır kalmaz ilk düşündüğün şey olmadığını fark edebilirsin.\n\nBurada güven, günlük hayatta deneyip etkisini görebileceğin kadar küçük bir şeye dayanabilir. Kendin gibi hissetmene yardım eden bir rutine dönebilir ya da yanında çaba harcamadan rahat edebildiğin biriyle konuşabilirsin. Yıldız, zor bir dönemi mutlaka bir derse dönüştürmeni istemez. Sana biraz enerji veren şeyi fark etmeni ve sırada ne olduğunu bilmesen de onu önemsemeni ister.",
+   "reversed": "Ters Yıldız, eskiden içini açan şeylerden uzaklaştığını hissettiğin bir dönemi anlatabilir. Özellikle de günü geçirmenin sana ne kadar çabaya mal olduğunu görmeyen insanların olumlu düşünmeni söylemesinden yorulmuş olabilirsin. Bu kart, istendiği anda umutlu olmanı beklemez. Koşulları seninkinden farklı insanlarla yaptığın karşılaştırmalar da dahil, bakış açını nelerin daralttığına dikkat çekmek ister. Her şeyin düzeldiğine kanıt aramak yerine, günün bir bölümünü sana biraz daha ait hissettiren şeye bak.",
+   "love": "Düz Yıldız, insanların yanında kendileri olabilecek kadar güvende hissettikleri bir açıklığı anlatır. Karşındaki kişinin durumu düzeltmesine ihtiyaç duymadan, içinden geçen bir şeyi dürüstçe paylaşmak isteyebilirsin. Ters konumda, yaşadığın bir hayal kırıklığı içten bir davranışı küçümsemene ya da yeni bir bağın eski bir yarayı telafi etmesini beklemene neden olabilir. Karşındaki kişinin zaman içinde sana nasıl davrandığına dikkat et. Güven duymak için acele etmeden de açık olabilirsin.",
+   "career": "İş hayatında Yıldız, teslim tarihleri ve performans ölçülerinin ötesinde, yaptığın işte sana hâlâ neyin anlamlı geldiğini sorar. Cevap, kullanmaktan keyif aldığın bir beceride ya da işinin kimlere fayda sağladığını bilmekte olabilir. Para konusunda kart, başkalarına başarılı görünmenin ötesinde, elindeki imkânlarla neyi mümkün kılmak istediğini düşünmeye çağırır. Ters konumda, kendi hızını başkasınınkiyle karşılaştırmak, öğrendiğin ya da geliştirdiğin bir şeyi görmeni engelliyor olabilir.",
+   "advice": "Yeniden kendin gibi hissetmene yardım eden tek bir şeye yer aç. O küçük değişikliğin önem taşıması için her konuda umutlu hissetmen gerekmez."
+  },
+  "the-moon": {
+   "summary": "Ay, belirsizliğe biraz yer açmanı, rüyalarının ve duygularının sende neler uyandırdığını fark etmeni ve bir izlenimi gerçek sanmamayı hatırlatır.",
+   "upright": "Ay kartında loş bir manzaranın içinden kıvrılarak geçen bir yol görürüz. Bakmaya devam edecek kadarını seçebilirsin ama her şeklin ne olduğunu anlayacak kadar aydınlık yoktur. Düz konumdaki kart, izlenimlerin güçlü ama bilgilerin eksik olabileceği bir zamanı anlatır. Bir rüya, bir anı ya da içine doğan bir his, aklını neyin meşgul ettiğini gösterebilir. Ama bir başkasının ne düşündüğünü ya da sonra ne olacağını söylemez.\n\nAy, sezgilerine yer açar ama onları kanıt yerine koymaz. Bir şey içine sinmiyorsa, bu hissi ciddiye alıp yine de açık bir soru sorabilirsin. Bir sessizlik sana hemen en kötüsünü düşündürüyorsa, tepkinde eski bir deneyimin payı olup olmadığına bak. Dikkatli bir adım atmak için bütün belirsizliklerin ortadan kalkması gerekmez.",
+   "reversed": "Ters Ay, bir korkuyu adlandırmanın kolaylaştığına işaret edebilir. Bir konuşmada, senin ve karşındaki kişinin farklı varsayımlarla tepki verdiği ortaya çıkabilir. Ya da tanıdık bir kaygının durumu yorumlayışını nasıl etkilediğini görebilirsin. Bazen kart, tek ve kusursuz bir açıklama aradıkça kafa karışıklığının daha da içinden çıkılmaz hâle gelmesini anlatır. Gördüklerinle onlardan çıkardığın sonuçları ayırmayı dene. Bir şey hâlâ anlam kazanmıyorsa, bir tahmini başka bir tahminle değiştirmek yerine konuyu açık bırakabilirsin.",
+   "love": "Düz Ay, değer verdiğin birinden net bir cevap alamadığında boşlukları neyle doldurduğunu sorar. Geç gelen bir cevap reddedilmiş gibi hissettirebilir ama tek başına bunun kanıtı değildir. Ters konumda, kendine sakladığın bir korkuyu dile getirmek kolaylaşabilir ya da hâlâ tahminde bulunduğunu fark edebilirsin. Karşındaki kişiye neyi kastettiğini söylemek yerine, fark ettiğin davranışı sor ve bunun seni nasıl etkilediğini anlat.",
+   "career": "İş hayatında Ay, belirsiz beklentileri, çelişkili mesajları ya da eksik bilgiyle karar vermeye çalışan bir ekibi yansıtabilir. Bir söylentiye göre hareket etmeden önce gerçekte neye karar verildiğini kimin açıklığa kavuşturabileceğini sor. Para konusunda duyduğun güvenin ya da korkunun daha çok bir başkasının konuşma tarzından kaynaklanıp kaynaklanmadığına bak. Ters konumda bir ayrıntı meseleyi aydınlatabilir ama aldığın kısmi yanıtı resmin tamamı saymak yerine, neyi hâlâ bilmediğini söylemek faydalı olur.",
+   "advice": "Hislerini ciddiye al ama onlardan ne olduğunu kanıtlamalarını bekleme. Bir ayrıntıyı doğrulayabiliyor ya da doğrudan bir soru sorabiliyorsan oradan başla."
+  },
+  "the-sun": {
+   "summary": "Güneş, neşeyi, sıcaklığı ve iyi giden şeyleri gölge düşürmeden görebilmenin verdiği memnuniyeti anlatır.",
+   "upright": "Güneş kartında, parlak bir güneşin altında ata binen bir çocuk görürüz. Sahne açık ve anlaşılırdır. Düz konumda kart, durumunun ne olduğunu net görmenin, yaptığın işten keyif almanın ya da iyi bir haberi sonuna bir ‘ama’ eklemeden paylaşmanın verdiği mutluluğu anlatır. Başarının büyük olması gerekmez: Senin için önemli bir işi bitirmiş, rahatça bir konuşma yapmış ya da eskiden seni uğraştıran bir şeyi artık yapabildiğini fark etmiş olabilirsin.\n\nBu kart, nasıl göründüğünü düşünmekle daha az meşgul olduğunda neyin değiştiğini de sorar. Oyun oynamaya, doğrudan konuşmaya ya da keyfini gösteriye dönüştürmeden başkasına belli etmeye yer olabilir. Güneş, bu ruh hâlinin süreceğini vaat etmez. İyi bir ânın, diğer bütün anları telafi etmek zorunda kalmadan, kendi başına gerçek ve değerli olmasına izin verir.",
+   "reversed": "Ters Güneş, neşenin orada olduğu ama tadını çıkarmanın zor geldiği bir hâli anlatabilir. Gerçek bir başarıyı hayalindekiyle karşılaştırıyor, bir başkasının fark etmesini bekliyor ya da olduğundan daha mutlu görünme baskısı hissediyor olabilirsin. Kart, coşkunun yolunda gitmeyen şeylere bakmaya pek yer bırakmamasını da anlatabilir. Etkilemen gereken kimse olmasaydı ve günü özel kılmak zorunda hissetmeseydin neyden keyif alırdın? İyi bir şeyi ne abartman ne de küçük diye yok sayman gerekir.",
+   "love": "Düz Güneş, sevgiyi açıkça göstermeyi, birlikte gülmeyi ve ne demek istediğini rahatça söyleyebilmeyi anlatır. Biriyle görüşüyorsan, kimin yanında kendini olduğundan farklı göstermeden rahat edebildiğine bak. Ters konumda, ilişkini yaşadığından daha mutlu gösterme baskısı hissedebilir ya da daha büyük jestler beklediğin için küçük yakınlıkları gözden kaçırabilirsin. Güzel bir an, aranızdaki bütün meseleleri çözmeden de güzel olabilir.",
+   "career": "İş hayatında Güneş, görünür ilerlemeyi ve kendi katkını anlayabilmenin verdiği memnuniyeti öne çıkarır. Gurur duyduğun bir işi paylaşmaya ve katkısı olan kişilerin emeğini anmaya çağırabilir. Para konusunda kart, gösterişli görünenden ayrı olarak sana gerçekten neyin keyif verdiğini sorar. Ters konumda, yaptığın işi küçümsüyor ya da değerli olup olmadığına aldığın övgüye bakarak karar veriyor olabilirsin. İyi yaptığın bir şeyi ve neden işe yaradığını söyle.",
+   "advice": "İyi giden bir şeyin daha büyük ya da daha etkileyici olmasına gerek duymadan tadını çıkar. Yaptığın bir şeyden memnunsan, senin için neden önemli olduğunu söyle."
+  },
+  "judgement": {
+   "summary": "Mahkeme, geçmişe dürüstçe bakmaya, bugün senin için neyin önemli olduğunu duymaya ve buna nasıl karşılık vereceğini seçmeye çağırır.",
+   "upright": "Mahkeme kartında, bir boru sesine karşılık ayağa kalkan figürler görürüz. Açılımda bu görüntü, artık görmezden gelemeyeceğin bir şeyi fark etmeyi anlatır. Düz konumda kart, ayrı ayrı yaşadığın deneyimlerin bir arada anlam kazandığı bir döneme işaret edebilir. Neden hep belli bir tür işe döndüğünü anlayabilir ya da bir zamanlar yalnızca seni ilgilendirdiğini sandığın bir seçimin başkalarını nasıl etkilediğini görebilirsin.\n\nGeçmişle hesaplaşmak, karakterin hakkında hüküm vermek değildir. Verdiğin zararın sorumluluğunu alabilir, gelişmene neyin yardım ettiğini kabul edebilir ve bundan sonra neyi farklı yapmaya hazır olduğuna karar verebilirsin. İçinden gelen çağrı sessiz ve somut olabilir: Yapman gerektiğini bildiğin bir konuşma ya da kimse senden istemese de üstlenmek istediğin bir sorumluluk. Önemli olan, şimdi nasıl karşılık verdiğin.",
+   "reversed": "Ters Mahkeme, kulağına sağduyu gibi gelmeye başlayan sert bir iç sesi yansıtabilir. Bir hatayı zihninde tekrar tekrar yaşayıp buna sorumluluk almak diyebilirsin, oysa bu tekrar bugün yaptığın hiçbir şeyi değiştirmiyor olabilir. Kart, başkalarının beklentilerinin kendi sesini bastırmasına da işaret edebilir. Eleştiri, ders çıkarabileceğin somut bir davranışı mı anlatıyor, yoksa kim olduğuna dair toptan bir hüküm mü veriyor, buna bak. İşine yarayan bir ders varsa onu al. Geri kalanı bir sonraki kararını vermek zorunda değil.",
+   "love": "Düz Mahkeme, yaşananlar ve ikinizin de neyi değiştirmeye hazır olduğu üzerine dürüst bir konuşmayı destekler. Özür değerli olabilir ama kimseyi baştan başlamaya mecbur bırakmaz. Ters konumda eski bir anlaşmazlık, hâlâ ele almanız gereken bir sorun olarak değil, karşındaki kişi hakkında bir hüküm olarak gündeme geliyor olabilir. Biriyle görüşüyorsan, geçmişteki bir hatanın daha net seçimler yapmana mı yardım ettiğine, yoksa farklı bir seçim yapamayacağını mı düşündürdüğüne bak.",
+   "career": "İş hayatında Mahkeme, farklı görev ve projelerine dönüp hangi sorumluluklara tekrar tekrar yöneldiğini görmeye çağırır. Bunlar, senin için neyin önemli olduğunu bir unvandan daha iyi anlatabilir. Para konusunda kart, hangi seçimleri yine yapacağına ve hangilerini farklı ele alacağına dürüstçe bakmayı hatırlatır. Ters konumda, kendini bir başkasının başarı anlayışına göre değerlendiriyor olabilirsin. Kendin için hangi ölçüleri seçerdin, bir düşün.",
+   "advice": "Geçmişten somut bir ders çıkar ve bunun bugün senden ne istediğine karar ver. Bir hatayı kalıcı bir etikete çevirmeden de sorumluluk alabilirsin."
+  },
+  "the-world": {
+   "summary": "Dünya, tamamlanmayı ve doyumu anlatır; uzun bir deneyimin farklı parçalarının senin için nasıl bir araya geldiğini görmeye çağırır.",
+   "upright": "Dünya kartında bir çelengin içinde hareket eden bir figür görürüz; çevresinde de sahneyi çerçeveleyen başka figürler vardır. Görüntü, hareketle tamamlanmayı bir araya getirir: Hayat durmadan da bir bölüm sona erebilir. Düz konumda kart, neyin bir araya geldiğini görmeni ister. Görünür bir işi tamamlamış olabilirsin. Ya da bir zamanlar adım adım düşünerek kullandığın bir becerinin artık doğal bir parça gibi sende yer ettiğini fark edebilirsin.\n\nBir deneyimin bütünlük kazanması, her şeyin iyi gittiği ya da istediğin her sonucu aldığın anlamına gelmez. Bir daha tekrarlamak istemeyeceğin kısımlar da dahil, yaşadıklarının nasıl bir bütün oluşturduğunu görebilmektir. Ne yaptığını, sana kimlerin yardım ettiğini ve bundan sonra yanında ne taşımak istediğini fark etmek için kendine zaman ver. Bu hedeften memnun olmaya hakkın olduğunu kanıtlamak için hemen yeni bir hedef koyman gerekmez.",
+   "reversed": "Ters Dünya, sona yaklaştığın hâlde neyin bu bitişi tamamlanmış hissettireceğini bilmediğin bir durumu anlatabilir. Bir işi devretmek ya da ertelediğin bir konuşmayı yapmak gibi somut bir adım kalmış olabilir. Ya da iş çoktan bitmiştir ama gelmeyen bir takdiri bekliyorsundur. Bu iki durum aynı şeyi gerektirmez. Neyin yarım kaldığını somut olarak söyle. Yapacak bir şey kalmadıysa, bu kapanışın geçmişteki bir hayal kırıklığını silmesini bekleyip beklemediğine bak.",
+   "love": "Düz Dünya, iki kişinin birlikte kurdukları şeyin değerini gördüğü bir ilişkiyi ya da geçmişteki bir bağın artık günlük seçimlerini yönlendirmediğini fark etmeyi anlatabilir. Ters konumda ilişki bitmiş olsa bile bir şeyler yarım kalmış gibi gelebilir. Gerçekten yapman gereken bir konuşma mı var, yoksa karşındaki kişinin kusurlu bir bitişi kabullenmeni kolaylaştırmasını mı umuyorsun, kendine sor.",
+   "career": "İş hayatında Dünya, bitmiş bir projeyi ve ondan yanında götüreceğin becerileri fark etmeye çağırır. İşi açıkça devretmek ya da herkesin katkısını anmak için bir an ayırmak, projeyi gerektiği gibi kapatmana yardımcı olabilir. Para konusunda kart, kişisel bir hedefe ulaşmanın sende neyi değiştirdiğini düşünmek için durmayı anlatabilir. Ters konumda, gerçekten bitirilmesi gereken işle, her yaklaştığında yeniden yükselttiğin çıtayı birbirinden ayır.",
+   "advice": "Neyi tamamladığını ve bundan neyi yanında taşımak istediğini söyle. Hâlâ yapılması gereken somut bir iş gösteremiyorsan, bu bölümün bittiğini kabul etmene izin ver."
+  }
+ }
+}

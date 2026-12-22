@@ -5,13 +5,13 @@ import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { siteNav } from "../../lib/nav";
-import { SITE, ETSY_ATTRIBUTION } from "../../config/site";
+import { SITE, ETSY_ATTRIBUTION, ACCOUNTS } from "../../config/site";
 import { LEGAL_PAGES, legalLabel } from "../../lib/legal";
 
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
 const t = useT(lang);
-const { pages } = siteNav(lang);
+const { pages, guides, guidesLabel } = siteNav(lang);
 ---
 
 <footer class="site-footer">
@@ -28,6 +28,12 @@ const { pages } = siteNav(lang);
           {pages.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
         </ul>
       </nav>
+      <nav aria-labelledby="footer-guides">
+        <h2 id="footer-guides">{guidesLabel}</h2>
+        <ul>
+          {guides.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
       <nav aria-labelledby="footer-languages">
         <h2 id="footer-languages">{t("footer.languages")}</h2>
         <ul>
@@ -41,6 +47,18 @@ const { pages } = siteNav(lang);
         </ul>
       </nav>
     </div>
+    <form class="footer-news" data-news data-api={ACCOUNTS.api} data-lang={lang} hidden>
+      <div class="footer-news-copy">
+        <h2>{t("footer.newsTitle")}</h2>
+        <p>{t("footer.newsText")}</p>
+      </div>
+      <div class="footer-news-row">
+        <input type="email" name="email" required autocomplete="email" placeholder={t("footer.newsEmail")} aria-label={t("footer.newsEmail")} />
+        <input class="footer-news-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn-primary" type="submit">{t("footer.newsButton")}</button>
+      </div>
+      <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
+    </form>
     <div class="footer-legal">
       <p>{t("footer.note")}</p>
       <p lang="en" dir="ltr">{ETSY_ATTRIBUTION}</p>
@@ -48,3 +66,4 @@ const { pages } = siteNav(lang);
     </div>
   </div>
 </footer>
+<script>import "../../scripts/site/newsletter.js";</script>

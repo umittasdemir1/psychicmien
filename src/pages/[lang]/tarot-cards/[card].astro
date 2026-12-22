@@ -1,0 +1,117 @@
+---
+// One tarot card's meaning: the picture, keywords, upright and reversed, in love, at work, as a yes or no, its advice,
+// and the way to the free reading and the tarot readings.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { Image } from "astro:assets";
+import Base from "../../../layouts/Base.astro";
+import Spot from "../../../components/Spot.astro";
+import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { MAJOR_ARCANA, YES_NO, tarotPicture } from "../../../data/tarot";
+import { TAROT_SLUGS, cardSlug, fill, guide, paras, type TarotSlug } from "../../../lib/guides";
+import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => TAROT_SLUGS.map((card) => ({ params: { lang, card } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const slug = Astro.params.card as TarotSlug;
+const n = TAROT_SLUGS.indexOf(slug);
+const c = MAJOR_ARCANA.find((x) => x.n === n)!;
+const t = useT(lang);
+const g = guide(lang);
+const text = g.card(slug);
+const name = c.name[lang];
+const picture = tarotPicture(n);
+const answer = YES_NO[n] ?? "maybe";
+const prev = MAJOR_ARCANA.find((x) => x.n === (n + 21) % 22)!;
+const next = MAJOR_ARCANA.find((x) => x.n === (n + 1) % 22)!;
+const title = fill(g.ui.cardSeoTitle, { card: name });
+const description = text?.summary ?? c.meaning[lang];
+const pageUrl = new URL(localeUrl(lang, `tarot-cards/${slug}`), Astro.site).href;
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: g.ui.tarotTitle, href: localeUrl(lang, "tarot-cards") },
+  { name, href: localeUrl(lang, `tarot-cards/${slug}`) },
+]);
+const articleLd = {
+  "@type": "Article",
+  headline: title,
+  description,
+  inLanguage: LOCALE_META[lang].tag,
+  mainEntityOfPage: pageUrl,
+  author: { "@id": orgId(Astro.site) },
+  publisher: { "@id": orgId(Astro.site) },
+};
+const sections: [string, string | undefined][] = [
+  [g.ui.upright, text?.upright],
+  [g.ui.reversed, text?.reversed],
+  [g.ui.love, text?.love],
+  [g.ui.career, text?.career],
+];
+---
+
+<Base lang={lang} title={title} description={description} path={`tarot-cards/${slug}`}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
+  <div class="screen">
+    <section class="page-hero">
+      <div class="container-wide crumbs-row">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
+          <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <a href={localeUrl(lang, "tarot-cards")}>{g.ui.tarotTitle}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <span>{name}</span>
+        </nav>
+      </div>
+      <div class="container card-hero">
+        {picture && <Image class="card-hero-art" src={picture} alt={name} widths={[280, 560]} sizes="(max-width: 640px) 52vw, 280px" loading="eager" />}
+        <div class="card-hero-copy">
+          <h1>{name}</h1>
+          <p class="eyebrow">{g.ui.keywords}: {c.keys[lang].join(" · ")}</p>
+          <p class="lead">{description}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <Spot name="ink-stars" side="end" at="8%" size={200} vw={14} tilt={8} />
+    <div class="container guide-body">
+      {sections.filter(([, v]) => v).map(([h, v]) => (
+        <article class="guide-part">
+          <h2>{h}</h2>
+          {paras(v).map((p) => <p>{p}</p>)}
+        </article>
+      ))}
+      <article class="guide-part">
+        <h2>{g.ui.yesNo}</h2>
+        <p><strong>{g.ui[answer]}.</strong> {fill(g.ui[`${answer}Text`], { card: name })}</p>
+      </article>
+      {text?.advice && (
+        <aside class="guide-note">
+          <h2>{g.ui.advice}</h2>
+          <p>{text.advice}</p>
+        </aside>
+      )}
+      <nav class="card-steps" aria-label={g.ui.allCards}>
+        <a href={localeUrl(lang, `tarot-cards/${cardSlug(prev.n)}`)}><small>{g.ui.prevCard}</small><span>{prev.name[lang]}</span></a>
+        <a class="all" href={localeUrl(lang, "tarot-cards")}>{g.ui.allCards}</a>
+        <a href={localeUrl(lang, `tarot-cards/${cardSlug(next.n)}`)}><small>{g.ui.nextCard}</small><span>{next.name[lang]}</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="guide-cta on-night">
+        <h2>{g.ui.tarotCtaTitle}</h2>
+        <p class="lead">{g.ui.tarotCtaText}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary" href={localeUrl(lang, "free-tarot")}>{g.ui.tarotCtaFree}</a>
+          <a class="btn btn-ghost" href={localeUrl(lang, "readings/tarot")}>{g.ui.tarotCtaReadings}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

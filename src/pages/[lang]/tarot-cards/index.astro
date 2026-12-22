@@ -1,0 +1,57 @@
+---
+// Tarot card meanings: the 22 Major Arcana of our own deck, each opening its own page (/{lang}/tarot-cards/{card}/).
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { Image } from "astro:assets";
+import Base from "../../../layouts/Base.astro";
+import Spot from "../../../components/Spot.astro";
+import { localePaths, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { MAJOR_ARCANA, tarotPicture } from "../../../data/tarot";
+import { cardSlug, guide } from "../../../lib/guides";
+import { breadcrumbLd, ldGraph } from "../../../lib/seo";
+
+export const getStaticPaths = localePaths;
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const g = guide(lang);
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: g.ui.tarotTitle, href: localeUrl(lang, "tarot-cards") },
+]);
+---
+
+<Base lang={lang} title={g.ui.tarotSeoTitle} description={g.ui.tarotSeoDescription} path="tarot-cards">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
+  <div class="screen">
+    <section class="page-hero">
+      <Spot name="ink-stars" side="start" at="18%" size={240} vw={16} tilt={-4} />
+      <div class="container-wide crumbs-row">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{g.ui.tarotTitle}</span></nav>
+      </div>
+      <div class="container">
+        <h1>{g.ui.tarotTitle}</h1>
+        <p class="lead">{g.ui.tarotLead}</p>
+      </div>
+    </section>
+    <section class="section" style="padding-block-start: 0.5rem">
+      <div class="container-wide">
+        <ul class="card-grid">
+          {MAJOR_ARCANA.map((c) => {
+            const picture = tarotPicture(c.n);
+            return (
+              <li>
+                <a class="card-tile" href={localeUrl(lang, `tarot-cards/${cardSlug(c.n)}`)}>
+                  {picture && <Image class="card-tile-art" src={picture} alt="" widths={[220, 440]} sizes="(max-width: 640px) 42vw, 200px" loading="lazy" />}
+                  <strong>{c.name[lang]}</strong>
+                  <small>{c.keys[lang].join(" · ")}</small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>

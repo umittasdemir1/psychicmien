@@ -87,6 +87,15 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   (new order, refund, dispute; the panel: a reading not written, an order past the delivery promise). `api/src/mails.ts`
   and the panel's `src/lib/wizy/{delivery,mails}.ts`; the shared look is `frame()` in `api/src/email.ts`. A promise
   in an email must match the delivery and refund policies.
+- **Guides** (2026-12-22): tarot card meanings (`/{lang}/tarot-cards/`, `/{lang}/tarot-cards/{card}/`), the zodiac
+  profile on each sign page, the Turkish coffee guide and symbol dictionary (`/{lang}/coffee-reading/`, `…/symbols/`) and
+  the "which reading" quiz (`/{lang}/which-reading/`). Their words are in `src/data/guides/{lang}.json`, written once by
+  `npm run gen:guides` (English, then translated; a part already there is kept) and edited by hand since; what does not
+  change with the language (slugs, zodiac facts, quiz weights, the English page words) is in `src/lib/guides-source.ts`.
+- **Newsletter without an account** (2026-12-22): the footer form (hidden for members) → `POST /news/subscribe`
+  (`api/src/news.ts`, D1 `subscribers`, migration 0017): a confirmation email, then `GET /news/confirm`; `/news/leave`
+  (GET or one-click POST) deletes the address and keeps the choice in `consents`; unconfirmed addresses go after 30
+  days. Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to

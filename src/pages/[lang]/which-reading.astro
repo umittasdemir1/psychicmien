@@ -1,0 +1,85 @@
+---
+// "Which reading is right for you?": three questions, each answer adds points to reading types (QUIZ_WEIGHTS in
+// src/lib/guides-source.ts); the result is the type with the most points and two more, each opening its page.
+// The questions and results are in the page; src/scripts/quiz.js steps through them.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Spot from "../../components/Spot.astro";
+import { localePaths, type Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT, type UiKey } from "../../i18n/ui";
+import { fill, guide } from "../../lib/guides";
+import { QUIZ_WEIGHTS } from "../../lib/guides-source";
+import { readingCategories } from "../../lib/shop";
+import { breadcrumbLd, ldGraph } from "../../lib/seo";
+
+export const getStaticPaths = localePaths;
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const g = guide(lang);
+const q = g.quiz;
+const medallions = import.meta.glob<{ default: ImageMetadata }>("/src/assets/medallions/*.webp", { eager: true });
+const results = await Promise.all(
+  readingCategories.map(async (c) => {
+    const m = medallions[`/src/assets/medallions/${c}.webp`]?.default;
+    return {
+      id: c,
+      name: t(`filter.${c}` as UiKey),
+      text: q.results[c] ?? "",
+      href: localeUrl(lang, `readings/${c}`),
+      img: m ? (await getImage({ src: m, width: 240, format: "webp" })).src : null,
+    };
+  }),
+);
+const data = { weights: QUIZ_WEIGHTS, order: readingCategories, results };
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: g.ui.quizTitle, href: localeUrl(lang, "which-reading") },
+]);
+---
+
+<Base lang={lang} title={g.ui.quizSeoTitle} description={g.ui.quizSeoDescription} path="which-reading">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
+  <div class="screen">
+    <section class="page-hero">
+      <Spot name="pendulum" side="start" at="12%" size={200} vw={14} tilt={-6} />
+      <div class="container-wide crumbs-row">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{g.ui.quizTitle}</span></nav>
+      </div>
+      <div class="container">
+        <h1>{g.ui.quizTitle}</h1>
+        <p class="lead">{g.ui.quizLead}</p>
+      </div>
+    </section>
+    <section class="section" style="padding-block-start: 0.5rem">
+      <div class="container">
+        <div class="quiz" data-quiz>
+          {q.questions.map((x, i) => (
+            <div class="quiz-step" data-step={i} hidden={i > 0}>
+              <p class="quiz-count">{fill(g.ui.quizStep, { n: i + 1, total: q.questions.length })}</p>
+              <h2>{x.q}</h2>
+              <div class="quiz-answers">
+                {x.answers.map((a) => <button type="button" data-answer={a.id}>{a.text}</button>)}
+              </div>
+              {i > 0 && <button class="quiz-back" type="button" data-back>{g.ui.quizBack}</button>}
+            </div>
+          ))}
+          <div class="quiz-step quiz-result" data-result hidden aria-live="polite">
+            <p class="eyebrow">{g.ui.quizResult}</p>
+            <img src="" alt="" width="120" height="120" data-r-img />
+            <h3 data-r-name></h3>
+            <p data-r-text></p>
+            <a class="btn btn-primary" href="" data-r-link>{g.ui.quizSee}</a>
+            <p class="quiz-count" data-r-also-head>{g.ui.quizAlso}</p>
+            <ul class="tags" data-r-also></ul>
+            <button class="quiz-back" type="button" data-again style="justify-self:center">{g.ui.quizAgain}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="quiz-data" set:html={JSON.stringify(data)} />
+</Base>
+<script>import "../../scripts/quiz.js";</script>

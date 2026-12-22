@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
 description: "Qué recoge {site}, por qué, quién trata los datos por nosotros, cuánto tiempo los guardamos y tus derechos. Sin anuncios y sin vender tus datos."
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 {site} ({domain}) ofrece lecturas personales de tarot, videncia y taza de café. Esta página explica, con palabras sencillas, qué datos recogemos, por qué y qué puedes hacer al respecto. Va junto con nuestras [Condiciones del servicio]({terms}), nuestro [Aviso legal]({disclaimer}) y nuestra [Política de reembolso]({refunds}). **No vendemos tus datos ni mostramos anuncios.**
@@ -63,6 +63,8 @@ Los pagos los procesa nuestro proveedor de pagos, que actúa como vendedor regis
 
 Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a tus mensajes. Enviamos boletines u ofertas **solo si nos los pides**, y cada uno de esos correos tiene un enlace para dejar de recibirlos al instante. Si tienes una cuenta, también te enviamos los códigos de acceso que pidas y mensajes sobre la seguridad de tu cuenta. El boletín está desactivado salvo que lo actives, y guardamos constancia de cuándo lo hiciste, en qué idioma y con qué texto.
 
+**Boletín sin cuenta.** También puedes suscribirte solo con tu correo en el formulario al final de cada página. Te enviamos un correo para que lo confirmes; solo entras en la lista después de tocar su botón. Guardamos tu correo, el idioma del sitio en que te suscribiste, cuándo te suscribiste y confirmaste, y un registro de tu sí o tu no. Cada boletín tiene un enlace para darte de baja al momento.
+
 ## Quién trata los datos por nosotros
 
 Trabajamos con pocos proveedores de servicios, cada uno solo para su tarea:
@@ -82,6 +84,7 @@ Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley
 - **Correos contigo:** se borran 30 días después de nuestro último mensaje, porque pueden contener tu pregunta y tu lectura.
 - **Tu cuenta:** hasta que la elimines. Las sesiones terminan a los 30 días o cuando cierras sesión.
 - **Ajustes del navegador:** se quedan en tu dispositivo hasta que los borres.
+- **Boletín sin cuenta:** tu correo sigue en la lista hasta que te des de baja; una dirección que nunca se confirma se borra a los 30 días. Después de darte de baja solo guardamos el registro de tu decisión, para respetarla.
 
 ## Tus derechos
 

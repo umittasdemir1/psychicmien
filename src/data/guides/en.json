@@ -1,0 +1,901 @@
+{
+ "ui": {
+  "guides": "Guides",
+  "tarotTitle": "Tarot Card Meanings",
+  "tarotLead": "The 22 cards of the Major Arcana, from our own illustrated deck: what each one means upright and reversed, in love, at work and as a yes or no.",
+  "tarotSeoTitle": "Tarot Card Meanings: All 22 Major Arcana Cards",
+  "tarotSeoDescription": "What every Major Arcana tarot card means upright and reversed, in love, in work and money, and as a yes or no answer. Illustrated, plain and free.",
+  "cardSeoTitle": "{card} Tarot Card Meaning: Upright, Reversed, Love",
+  "keywords": "Keywords",
+  "upright": "Upright",
+  "reversed": "Reversed",
+  "love": "In love",
+  "career": "Work and money",
+  "yesNo": "As a yes or no",
+  "yes": "Yes",
+  "no": "No",
+  "maybe": "Not yet clear",
+  "yesText": "In a yes or no reading, {card} leans towards yes.",
+  "noText": "In a yes or no reading, {card} leans towards no.",
+  "maybeText": "In a yes or no reading, {card} says the answer is not clear yet.",
+  "advice": "The card's advice",
+  "prevCard": "Previous card",
+  "nextCard": "Next card",
+  "allCards": "All cards",
+  "tarotCtaTitle": "Ask the cards your own question",
+  "tarotCtaText": "Draw three free cards for your past, present and future, or have Mien lay out a full spread for you.",
+  "tarotCtaFree": "Free tarot reading",
+  "tarotCtaReadings": "Tarot readings",
+  "about": "About {sign}",
+  "element": "Element",
+  "modality": "Quality",
+  "planet": "Ruling planet",
+  "strengths": "Strengths",
+  "challenges": "Challenges",
+  "inLove": "{sign} in love",
+  "atWork": "{sign} at work",
+  "matches": "Best matches",
+  "fire": "Fire",
+  "earth": "Earth",
+  "air": "Air",
+  "water": "Water",
+  "cardinal": "Cardinal",
+  "fixed": "Fixed",
+  "mutable": "Mutable",
+  "mars": "Mars",
+  "venus": "Venus",
+  "mercury": "Mercury",
+  "moon": "Moon",
+  "sun": "Sun",
+  "pluto": "Pluto",
+  "jupiter": "Jupiter",
+  "saturn": "Saturn",
+  "uranus": "Uranus",
+  "neptune": "Neptune",
+  "coffeeTitle": "Turkish Coffee Reading",
+  "coffeeLead": "How the cup is prepared, how it is read, and what the shapes in it are said to mean.",
+  "coffeeSeoTitle": "Turkish Coffee Reading: How to Read a Coffee Cup",
+  "coffeeSeoDescription": "A plain guide to Turkish coffee cup reading: making the coffee, turning the cup, reading the rim, the bottom and the saucer, and the common symbols.",
+  "prepareTitle": "Preparing the cup",
+  "readTitle": "Reading the cup",
+  "tipsTitle": "Good to know",
+  "symbolsTitle": "Coffee Cup Symbols",
+  "symbolsLead": "The shapes readers meet most often in a coffee cup and what they are traditionally read as.",
+  "symbolsSeoTitle": "Turkish Coffee Cup Symbols and Their Meanings",
+  "symbolsSeoDescription": "A dictionary of common Turkish coffee cup symbols, from birds and fish to roads, rings and hearts, and what each one is traditionally read as.",
+  "symbolsFind": "Find a symbol",
+  "symbolsNone": "No symbol by that name. Try another word.",
+  "symbolsAll": "See all {n} symbols",
+  "coffeeCtaTitle": "Have Mien read your cup",
+  "coffeeCtaText": "Mien brews and drinks the coffee for you, reads the shapes in the cup and writes to you what they suggest about your questions.",
+  "coffeeCtaButton": "Coffee cup reading",
+  "quizTitle": "Which Reading Is Right for You?",
+  "quizLead": "Three short questions, and we suggest the reading that fits what is on your mind.",
+  "quizSeoTitle": "Which Reading Is Right for You? A Short Quiz",
+  "quizSeoDescription": "Answer three short questions about what is on your mind and find the tarot, psychic, love or coffee reading that fits you best.",
+  "quizStart": "Start",
+  "quizStep": "Question {n} of {total}",
+  "quizBack": "Back",
+  "quizAgain": "Start again",
+  "quizResult": "Your reading",
+  "quizAlso": "Also good for you",
+  "quizSee": "See the readings",
+  "quiz": {
+   "questions": [
+    {
+     "q": "What is on your mind the most right now?",
+     "answers": [
+      {
+       "id": "love",
+       "text": "Someone I love, or a relationship"
+      },
+      {
+       "id": "soulmate",
+       "text": "Whether I will meet the right person"
+      },
+      {
+       "id": "work",
+       "text": "Work, money or a big step"
+      },
+      {
+       "id": "decision",
+       "text": "A decision I have to make"
+      },
+      {
+       "id": "dream",
+       "text": "A dream that stays with me"
+      },
+      {
+       "id": "path",
+       "text": "Who I am and where my life is going"
+      }
+     ]
+    },
+    {
+     "q": "What kind of answer would help you most?",
+     "answers": [
+      {
+       "id": "yesno",
+       "text": "A clear yes or no"
+      },
+      {
+       "id": "when",
+       "text": "When something is likely to happen"
+      },
+      {
+       "id": "picture",
+       "text": "The whole picture, in detail"
+      },
+      {
+       "id": "guidance",
+       "text": "Gentle guidance, without explaining much"
+      }
+     ]
+    },
+    {
+     "q": "Which way of reading draws you?",
+     "answers": [
+      {
+       "id": "cards",
+       "text": "Tarot cards"
+      },
+      {
+       "id": "intuition",
+       "text": "Pure intuition"
+      },
+      {
+       "id": "coffee",
+       "text": "A Turkish coffee cup"
+      },
+      {
+       "id": "any",
+       "text": "Any, let the reader choose"
+      }
+     ]
+    }
+   ],
+   "results": {
+    "love": "You are thinking about a person and what lies between you. A love reading looks at their feelings, the bond and where it is heading.",
+    "soulmate": "You are asking about the right person and when the paths may meet. A soulmate reading looks at the love that is meant to find you.",
+    "career": "Work and money are on your mind. A career reading looks at your next step, the timing and what helps you move forward.",
+    "tarot": "You want the full picture. A tarot reading lays out the cards around your question and explains each one for you.",
+    "blind": "You would rather not explain much. A blind reading needs only your name and a few basic details, no questions, and tells you what the cards bring forward.",
+    "psychic": "You trust intuition. A psychic reading follows what Mien senses about you and your question, in plain words.",
+    "yesno": "You want a clear answer. A yes or no reading answers one question directly, with the reason behind it.",
+    "timing": "You want to know when. A timing reading looks at the months ahead and when change is most likely to come.",
+    "dream": "A dream keeps coming back to you. A dream interpretation explains its symbols and what they may be telling you.",
+    "akashic": "You are asking about your path and your soul. An Akashic Records reading looks at your patterns, lessons and purpose.",
+    "coffee": "The coffee cup calls you. In a Turkish coffee reading Mien brews and drinks the coffee for you, then reads the shapes in the cup, the old way."
+   }
+  }
+ },
+ "coffee": {
+  "intro": "Turkish coffee reading, or kahve falı, is the practice of looking for familiar shapes in the grounds left after a cup of Turkish coffee. A reader turns the cup onto its saucer, lets the grounds settle, then uses the patterns to tell a story about the person who drank it.\n\nThe custom is part of Turkish coffee culture, which took shape in the Ottoman era. It is often shared after coffee with friends or family. There is no single rulebook: meanings vary from one reader to another, and the same shape can tell a different story in a different cup. Enjoy it as a way to reflect, not as a forecast.",
+  "prepare": [
+   {
+    "title": "Brew in a Cezve",
+    "text": "Measure a small cup of cold water into a cezve, the long-handled pot used to make Turkish coffee. Add finely ground Turkish coffee and sugar if you like, then stir before heating. Warm it gently until the foam rises, take it off the heat, and pour it into the cup without filtering out the grounds."
+   },
+   {
+    "title": "Sip and Make a Wish",
+    "text": "Give the grounds a moment to settle, then sip slowly. Stop when you reach the thick layer at the bottom, leaving the grounds and a small splash of coffee so they can flow when you turn the cup. Think of a wish or a question. You can keep it to yourself."
+   },
+   {
+    "title": "Turn the Cup Over",
+    "text": "Place the saucer upside down over the cup. Hold the cup and saucer firmly together, then turn them over in one smooth motion so the cup rests upside down on the saucer. Set both down on a level surface. The remaining coffee will carry some of the grounds down the inside walls."
+   },
+   {
+    "title": "Let the Cup Cool",
+    "text": "Leave the cup upside down until it feels cool to the touch. There is no need to time it exactly. While you wait, the excess coffee drains onto the saucer and the grounds settle into streaks and patches. Try not to lift the cup for a peek before it has cooled."
+   },
+   {
+    "title": "Open the Cup",
+    "text": "Lift the cup straight up from the saucer and turn it upright without shaking it. Hold it where you can see the inside walls and the bottom clearly. Notice which shape catches your eye first, then turn the cup slowly by its handle. Keep the saucer nearby if you want to read it too."
+   }
+  ],
+  "read": [
+   {
+    "title": "Start at the Handle",
+    "text": "In one common approach, the handle marks the person who drank the coffee. Begin with the grounds closest to it and look for shapes that might relate to their home, daily life, or close relationships. A shape on the far side might suggest someone or something outside their immediate circle, depending on the rest of the cup."
+   },
+   {
+    "title": "Look Along the Rim",
+    "text": "The rim is often read as the near future or as something already unfolding. A bird near the top, for example, might bring to mind a conversation or a piece of news on your mind. Use the rim as a rough guide to what feels close, not as a calendar for specific dates."
+   },
+   {
+    "title": "Read the Bottom",
+    "text": "Readers differ on what the bottom means. Some treat it as the past, especially experiences that still carry weight. Others see it as the distant future or as a matter that may take longer to unfold. Choose one approach before you start, and don't make every dark patch stand for a problem."
+   },
+   {
+    "title": "Check the Saucer",
+    "text": "Some readers look at the saucer for a final note about the wish made before turning the cup. A trail flowing outward might suggest movement or letting go, while grounds gathered in one spot might suggest something still on your mind. Not every reader uses the saucer, and its marks don't decide whether a wish comes true."
+   },
+   {
+    "title": "Notice Shape and Clarity",
+    "text": "Start with outlines you recognize without much effort. A clear shape usually gets more weight than a faint one, and nearby marks can change the reading. A bird beside a road might suggest news about a trip, for instance. If a mark could be three different things, leave it open rather than forcing a meaning."
+   }
+  ],
+  "tips": [
+   "Use a plain, light-colored cup so you can see the edges of the grounds clearly.",
+   "Ask what the drinker sees before sharing your own interpretation.",
+   "Read two nearby shapes together before reaching for a dictionary meaning.",
+   "Treat the reading as a conversation, not a reason to make a major decision."
+  ],
+  "symbols": [
+   {
+    "id": "anchor",
+    "name": "Anchor",
+    "meaning": "An anchor traditionally points to stability, commitment, or a place where you feel settled. Beside a road, it can suggest weighing the comfort of staying against the pull of leaving."
+   },
+   {
+    "id": "angel",
+    "name": "Angel",
+    "meaning": "An angel is often read as kindness, comfort, or support from someone who cares. It can be a reminder that you don't have to handle everything alone."
+   },
+   {
+    "id": "apple",
+    "name": "Apple",
+    "meaning": "An apple often stands for learning, satisfaction, or an appealing choice. Near a book, it can suggest the pleasure of picking up a skill or following a curiosity."
+   },
+   {
+    "id": "arrow",
+    "name": "Arrow",
+    "meaning": "An arrow traditionally points to direction or movement. Follow its tip toward the next mark to see what the reader might connect with a decision, a message, or a next step."
+   },
+   {
+    "id": "baby",
+    "name": "Baby",
+    "meaning": "A baby often represents something new that needs care, such as an idea, a role, or a relationship. It need not be read as a sign of pregnancy."
+   },
+   {
+    "id": "bell",
+    "name": "Bell",
+    "meaning": "A bell is traditionally linked with an announcement, an invitation, or news that catches your attention. Near a cup or flower, it may bring a gathering to mind."
+   },
+   {
+    "id": "bird",
+    "name": "Bird",
+    "meaning": "A bird is commonly read as news, a message, or contact with someone at a distance. Its position and neighboring shapes can suggest what the message might concern."
+   },
+   {
+    "id": "boat",
+    "name": "Boat",
+    "meaning": "A boat often suggests a short journey or a change of scene. Readers may also connect it with finding a way through a situation without rushing."
+   },
+   {
+    "id": "book",
+    "name": "Book",
+    "meaning": "A book is associated with study, knowledge, or something yet to be understood. An open book can suggest sharing information, while a closed one may point to privacy."
+   },
+   {
+    "id": "bridge",
+    "name": "Bridge",
+    "meaning": "A bridge traditionally suggests a connection across a gap, whether between people, places, or stages of life. Look at the marks on either side for a clue to what it links."
+   },
+   {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "meaning": "A butterfly is often read as change, a lighter mood, or a brief pleasure. It can also suggest interests that come and go before you're ready to settle on one."
+   },
+   {
+    "id": "camel",
+    "name": "Camel",
+    "meaning": "A camel traditionally suggests endurance, patience, or a long journey. It can point to steady progress, especially when a goal takes longer to reach than you first expected."
+   },
+   {
+    "id": "candle",
+    "name": "Candle",
+    "meaning": "A candle often represents hope, attention, or a little more clarity about a question. Beside a book, it might suggest taking time to learn what you don't yet know."
+   },
+   {
+    "id": "cat",
+    "name": "Cat",
+    "meaning": "A cat may be read as independence, discretion, or mixed signals in a friendship. Rather than assuming someone is untrustworthy, consider what you know and what you're guessing."
+   },
+   {
+    "id": "circle",
+    "name": "Circle",
+    "meaning": "A circle often stands for completion, unity, or a recurring pattern. A clear, closed outline may suggest a matter feels settled, while a gap can leave the story open."
+   },
+   {
+    "id": "cloud",
+    "name": "Cloud",
+    "meaning": "A cloud traditionally suggests uncertainty, distraction, or a passing low mood. When the marks around it are clearer, readers may take it as a concern beginning to lift."
+   },
+   {
+    "id": "clover",
+    "name": "Clover",
+    "meaning": "A clover, especially one with four leaves, is often read as luck or a welcome opening. It may suggest noticing a small chance you would usually pass by."
+   },
+   {
+    "id": "coin",
+    "name": "Coin",
+    "meaning": "A coin traditionally suggests money, exchange, or recognition for effort. Treat it as a prompt to think about what feels worthwhile, not as a forecast of financial gain."
+   },
+   {
+    "id": "cross",
+    "name": "Cross",
+    "meaning": "A cross is often read as a difficulty, a duty, or two demands meeting. For some readers it carries a spiritual meaning, depending on the drinker's own associations."
+   },
+   {
+    "id": "crown",
+    "name": "Crown",
+    "meaning": "A crown often points to recognition, authority, or the responsibility that comes with being noticed. It might bring to mind a role in which others look to you."
+   },
+   {
+    "id": "cup",
+    "name": "Cup",
+    "meaning": "A cup traditionally suggests hospitality, shared time, or an invitation. Near a heart or a house, it can evoke a comfortable visit or a conversation among people who know each other well."
+   },
+   {
+    "id": "dog",
+    "name": "Dog",
+    "meaning": "A dog usually stands for loyalty, friendship, or dependable company. Close to the handle, it might bring to mind someone whose support is already part of your daily life."
+   },
+   {
+    "id": "door",
+    "name": "Door",
+    "meaning": "A door often represents access, a choice, or a change in circumstances. Readers may see an open door as an invitation and a closed one as a boundary."
+   },
+   {
+    "id": "dove",
+    "name": "Dove",
+    "meaning": "A dove is often read as peace, goodwill, or an attempt to make amends. Near a letter, it can suggest a message meant to ease tension."
+   },
+   {
+    "id": "eagle",
+    "name": "Eagle",
+    "meaning": "An eagle traditionally suggests ambition, independence, or a broad view of a situation. It can point to a wish for more room to make your own decisions."
+   },
+   {
+    "id": "elephant",
+    "name": "Elephant",
+    "meaning": "An elephant often represents strength, patience, and good fortune. Some readers also connect it with memory or with the quiet support of people who have known you for years."
+   },
+   {
+    "id": "eye",
+    "name": "Eye",
+    "meaning": "An eye is often associated with attention, envy, or feeling watched. It may recall the Turkish idea of nazar, the evil eye, without implying that anyone wishes you harm."
+   },
+   {
+    "id": "fish",
+    "name": "Fish",
+    "meaning": "A fish is commonly linked with kısmet, a share of good fortune, and with abundance or opportunity. Readers often take it as an encouraging image rather than a specific promise."
+   },
+   {
+    "id": "flower",
+    "name": "Flower",
+    "meaning": "A flower often suggests appreciation, affection, or a small pleasure worth noticing. A cluster may bring to mind a celebration, a visit, or kindness from several people."
+   },
+   {
+    "id": "fox",
+    "name": "Fox",
+    "meaning": "A fox is traditionally linked with cleverness, tact, or motives that aren't easy to read. It can suggest listening closely without jumping to conclusions about someone."
+   },
+   {
+    "id": "frog",
+    "name": "Frog",
+    "meaning": "A frog is often read as a change, a fresh start, or a first move after a quiet period. Nearby lines may suggest where that movement is taking shape."
+   },
+   {
+    "id": "goat",
+    "name": "Goat",
+    "meaning": "A goat often suggests persistence, independence, or stubbornness. Near a mountain, it may point to the patient work of finding your footing in a demanding situation."
+   },
+   {
+    "id": "hand",
+    "name": "Hand",
+    "meaning": "A hand traditionally stands for help, contact, or an offer. An open hand may suggest generosity, while a closed one can bring to mind reserve or reluctance."
+   },
+   {
+    "id": "heart",
+    "name": "Heart",
+    "meaning": "A heart is commonly read as love, affection, or a matter close to you. Its neighbors can help distinguish romance from friendship, family ties, or care for yourself."
+   },
+   {
+    "id": "horse",
+    "name": "Horse",
+    "meaning": "A horse often suggests energy, freedom, or progress. A running shape can point to a quickening pace, while a still one might suggest strength held in reserve."
+   },
+   {
+    "id": "horseshoe",
+    "name": "Horseshoe",
+    "meaning": "A horseshoe is traditionally read as good luck or protection. Some readers notice which way the opening faces, though customs differ on whether its direction changes the meaning."
+   },
+   {
+    "id": "house",
+    "name": "House",
+    "meaning": "A house usually represents home, family, or belonging. Near the handle it can suggest your present surroundings, while a road alongside it may bring a visit or move to mind."
+   },
+   {
+    "id": "key",
+    "name": "Key",
+    "meaning": "A key is traditionally associated with access, an answer, or a way forward. Near a door, it can suggest that the way in matters as much as the opening itself."
+   },
+   {
+    "id": "ladder",
+    "name": "Ladder",
+    "meaning": "A ladder often suggests gradual progress, advancement, or learning one step at a time. The rungs can draw attention to the work involved rather than just the destination."
+   },
+   {
+    "id": "letters_and_numbers",
+    "name": "Letters and Numbers",
+    "meaning": "Letters are often read as initials or reminders of names and places. Numbers may suggest a date, a count, or an interval, but they aren't reliable deadlines."
+   },
+   {
+    "id": "lion",
+    "name": "Lion",
+    "meaning": "A lion traditionally represents courage, pride, or leadership. It may bring to mind a strong personality or a situation where you want to speak with more confidence."
+   },
+   {
+    "id": "moon",
+    "name": "Moon",
+    "meaning": "The moon is often linked with feelings, imagination, or changing moods. A crescent may suggest something still taking shape, while a full outline can suggest feelings coming into focus."
+   },
+   {
+    "id": "mountain",
+    "name": "Mountain",
+    "meaning": "A mountain often represents an obstacle, a demanding goal, or something that takes time. A line beside it may suggest a way around the difficulty rather than straight over it."
+   },
+   {
+    "id": "owl",
+    "name": "Owl",
+    "meaning": "An owl can represent watchfulness, quiet judgment, or wisdom. Some readers take it as a note of caution, suggesting it may be worth observing a little longer before reacting."
+   },
+   {
+    "id": "peacock",
+    "name": "Peacock",
+    "meaning": "A peacock is often read as beauty, pride, or a wish to be seen. Its open tail may suggest celebration or raise a question about how much appearances matter."
+   },
+   {
+    "id": "rabbit",
+    "name": "Rabbit",
+    "meaning": "A rabbit often suggests speed, sensitivity, or a quick change of mind. Some readers see a chance that catches you by surprise; others see a wish to step back."
+   },
+   {
+    "id": "ring",
+    "name": "Ring",
+    "meaning": "A ring traditionally stands for a promise, an agreement, or commitment. It can suggest romance, but it may just as readily bring to mind a friendship or a shared responsibility."
+   },
+   {
+    "id": "road",
+    "name": "Road",
+    "meaning": "A road is commonly read as a journey, a direction, or a choice in motion. A fork may suggest alternatives, while a bend can point to a change of plan."
+   },
+   {
+    "id": "rose",
+    "name": "Rose",
+    "meaning": "A rose often symbolizes affection, admiration, or romance. If thorns are visible, some readers take them as a reminder that tenderness and boundaries can sit together."
+   },
+   {
+    "id": "scissors",
+    "name": "Scissors",
+    "meaning": "Scissors are traditionally read as separation, editing, or a decision to cut something short. This might be about simplifying a plan rather than ending a relationship."
+   },
+   {
+    "id": "ship",
+    "name": "Ship",
+    "meaning": "A ship often suggests a longer journey, contact with faraway places, or a change on a larger scale. Its direction may link it to another shape in the cup."
+   },
+   {
+    "id": "snake",
+    "name": "Snake",
+    "meaning": "A snake is traditionally linked with caution, rivalry, or something difficult to read. Some readers see renewal in its shedding skin; either way, it isn't proof of betrayal."
+   },
+   {
+    "id": "spider",
+    "name": "Spider",
+    "meaning": "A spider often stands for patience, careful work, or a web of connections. A tangled shape around it may bring to mind a situation with several people involved."
+   },
+   {
+    "id": "square",
+    "name": "Square",
+    "meaning": "A square is often read as structure, security, or clear limits. It can suggest the comfort of a predictable routine or a situation that feels a little boxed in."
+   },
+   {
+    "id": "star",
+    "name": "Star",
+    "meaning": "A star traditionally suggests hope, encouragement, or recognition. Its nearest shape may help show where the reader sees that encouragement, whether in a relationship, a project, or a choice."
+   },
+   {
+    "id": "sun",
+    "name": "Sun",
+    "meaning": "The sun is commonly read as warmth, clarity, or a brighter mood. Beside a cloud, it may suggest that one part of a confusing matter is becoming easier to see."
+   },
+   {
+    "id": "tree",
+    "name": "Tree",
+    "meaning": "A tree often symbolizes roots, family ties, or slow growth. Roots may draw attention to where you come from, while spreading branches can suggest new connections."
+   },
+   {
+    "id": "triangle",
+    "name": "Triangle",
+    "meaning": "A triangle is often associated with opportunity, tension, or three people or priorities in one situation. The shapes by its corners can help a reader choose among those meanings."
+   },
+   {
+    "id": "umbrella",
+    "name": "Umbrella",
+    "meaning": "An umbrella often suggests shelter, support, or a little preparation. Near a cloud, it can point to something that helps you feel steadier while a question remains open."
+   },
+   {
+    "id": "wings",
+    "name": "Wings",
+    "meaning": "Wings are often read as freedom, movement, or news from a distance. Without a clear bird shape, they may suggest wanting more room to explore an idea or make a change."
+   }
+  ]
+ },
+ "zodiac": {
+  "aries": {
+   "overview": "Aries often feels most like itself at the beginning of something, when there's room to try an idea before anyone has worked out all the rules. This sign tends to learn by doing and may trust what happens in practice more than what sounds good in a long discussion. Its directness can be refreshing, especially when everyone else is waiting for someone to say what they think.\n\nThat willingness to act can look like confidence even when Aries is still figuring things out. Waiting may feel harder than taking a chance, and an honest reaction can come out sharper than intended. Aries often finds that a brief pause doesn't take away its edge. It gives that energy somewhere better to go.",
+   "strengths": [
+    "Courage to begin",
+    "Clear honest speech",
+    "Quick practical action",
+    "Encouraging others to try"
+   ],
+   "challenges": [
+    "Rushing past details",
+    "Speaking before thinking",
+    "Impatience with delays"
+   ],
+   "love": "In love, Aries often shows interest openly and enjoys making plans rather than leaving someone to guess. It may be drawn to a partner who has opinions and interests of their own and can disagree without treating a difference as a threat. When feelings run hot, Aries can benefit from taking a moment before trying to settle everything. A partner who asks for that pause plainly, without withdrawing affection, may make it easier to come back and listen.",
+   "work": "At work, Aries often does well with a clear problem and enough freedom to tackle it. It may be the person who gets a stalled project moving or volunteers to test a promising idea. Once the novelty wears off, a clear finish line and a few checkpoints can help Aries give the final details the same attention it gave the start."
+  },
+  "taurus": {
+   "overview": "Taurus often takes its time getting to know a person, a place, or an idea. It may notice what feels good to live with day after day: a comfortable chair, a routine that leaves room for rest, or a friend who does what they said they would. This sign tends to build trust through repeated experience rather than a first impression, however charming that impression might be.\n\nHaving found something it values, Taurus may be reluctant to give it up. That steadiness can help it stay with a difficult task long enough to see progress, though it can also keep an old habit in place after it stops helping. Change often feels more manageable when Taurus can make it at a pace that lets the new thing become familiar.",
+   "strengths": [
+    "Steady follow through",
+    "Patience with practice",
+    "Practical everyday care",
+    "Eye for quality"
+   ],
+   "challenges": [
+    "Holding on too long",
+    "Resisting sudden changes",
+    "Staying with habit"
+   ],
+   "love": "Taurus often expresses affection through things a partner can count on: a meal made with them in mind, an unhurried evening together, or a promise remembered weeks later. It may want a partner who means what they say and doesn't mistake a slower pace for a lack of interest. Familiar routines can be intimate for Taurus, but it's worth checking that they still suit both people. A small, clearly discussed change may feel more welcome than a surprise overhaul.",
+   "work": "At work, Taurus often enjoys seeing something take shape through steady effort. It may be good at noticing what will hold up over time, especially when others are focused on getting the job out the door. Sudden changes in direction can be frustrating. Knowing why a plan has changed and what's still worth keeping may help Taurus adapt without feeling that earlier work was wasted."
+  },
+  "gemini": {
+   "overview": "Gemini often makes sense of things by talking them through, asking a question, or seeing how an idea sounds from another angle. It may notice a link between two topics other people have kept separate. A conversation with Gemini can move quickly, but the changes of subject aren't always random. Sometimes a passing remark is what helps this sign get to the point it was looking for.\n\nHaving more than one interest can give Gemini a good feel for how different people think. It can also make choosing where to put its attention harder, particularly when something new comes along before the last thing is finished. Gemini may find it useful to distinguish between an idea worth exploring and one worth committing to.",
+   "strengths": [
+    "Asking useful questions",
+    "Making unexpected connections",
+    "Explaining ideas clearly",
+    "Adapting to new information"
+   ],
+   "challenges": [
+    "Divided attention",
+    "Leaving things unfinished",
+    "Talking around feelings"
+   ],
+   "love": "Gemini often enjoys a relationship where conversation can move from silly to serious without warning. Shared curiosity matters, but so can room to have separate interests and bring something new back to the conversation. A partner who listens without assuming every idea is a settled opinion may help Gemini speak honestly. When a feeling is hard to put into words, Gemini may need to resist the urge to turn it into an interesting discussion instead of saying how it feels.",
+   "work": "At work, Gemini often brings useful questions to the early stages of a project and can help people with different kinds of knowledge understand one another. A mix of tasks may keep it engaged, provided priorities stay clear. A written note about what was decided, who owns the next step, and when it's due can keep a lively discussion from trailing off."
+  },
+  "cancer": {
+   "overview": "Cancer often pays attention to what makes a place or a relationship feel safe enough to relax in. It may remember the small details others forget, such as what someone said before a difficult day or how they like to be welcomed home. This sign tends to notice changes in tone and mood, though noticing that something feels different isn't the same as knowing why.\n\nCancer may take time to show what matters most to it. When hurt, it can pull back before the other person realizes anything is wrong. That quiet can provide some breathing room, but it can also leave Cancer carrying a feeling alone. Saying what it noticed and asking a simple question may be more helpful than trying to read the whole situation in silence.",
+   "strengths": [
+    "Remembering personal details",
+    "Attentive everyday care",
+    "Making people welcome",
+    "Noticing emotional shifts"
+   ],
+   "challenges": [
+    "Taking moods personally",
+    "Withdrawing when hurt",
+    "Overlooking personal needs"
+   ],
+   "love": "In love, Cancer often values warmth that shows up outside special occasions. It may feel close to someone through small rituals, private jokes, or time together that doesn't have to be filled with talk. Cancer tends to need a partner who notices its care and offers some in return, rather than leaving it to look after the relationship alone. It may find that asking directly for reassurance feels vulnerable at first but gives a willing partner a clearer way to respond.",
+   "work": "At work, Cancer often notices how a decision will affect the people expected to carry it out. It may be good at easing someone into a new role or keeping track of details that matter to a client or colleague. Clear responsibilities can help Cancer tell the difference between being supportive and quietly taking on a problem that belongs to the whole team."
+  },
+  "leo": {
+   "overview": "Leo often enjoys putting a personal stamp on things, whether that's the way it tells a story or how it welcomes someone who doesn't know anyone in the room. This sign tends to show enthusiasm openly. Its pleasure in being noticed can sit alongside a generous desire to make other people feel seen, especially when their effort might otherwise go unremarked.\n\nPride can help Leo take its own ideas seriously enough to share them. It can also make indifference or criticism sting more than Leo lets on. Being praised for a specific choice or effort may mean more than broad admiration. Leo often feels freer to create and contribute when it doesn't have to keep proving its value with every new thing it does.",
+   "strengths": [
+    "Warm public encouragement",
+    "Expressive creative choices",
+    "Taking visible responsibility",
+    "Celebrating others' efforts"
+   ],
+   "challenges": [
+    "Taking criticism personally",
+    "Seeking constant recognition",
+    "Hiding hurt feelings"
+   ],
+   "love": "Leo often likes affection to be visible in some way, though that might mean a sincere compliment in the kitchen rather than a public gesture. It tends to enjoy giving a partner its full attention and may want to feel chosen with the same enthusiasm. A partner who can appreciate Leo openly and speak frankly when something isn't working may be a good fit. It helps when both people have space to be celebrated and to have an ordinary, unremarkable day.",
+   "work": "At work, Leo often brings energy to a presentation, a creative brief, or a project that needs someone to take responsibility in public. It may be especially good at pointing out a colleague's contribution by name. Feedback tends to land better when it names a specific choice and what could change, rather than leaving Leo to wonder whether the whole effort missed the mark."
+  },
+  "virgo": {
+   "overview": "Virgo often notices the small thing that makes a larger task harder than it needs to be. It may spot the unclear instruction, the missing step, or the awkward routine everyone else has learned to work around. This sign tends to show care by paying close attention and making something more useful, rather than announcing how much effort it has put in.\n\nThat careful eye can turn inward, especially when Virgo feels responsible for how something goes. It may remember the one thing it would change long after other people have moved on. Learning to tell the difference between a meaningful improvement and another round of polishing can make life feel less like a list of unfinished tasks. Some things may already be good enough to use and enjoy.",
+   "strengths": [
+    "Attention to detail",
+    "Practical problem solving",
+    "Thoughtful everyday help",
+    "Clear useful instructions"
+   ],
+   "challenges": [
+    "Harsh self criticism",
+    "Overworking small details",
+    "Offering unsolicited fixes"
+   ],
+   "love": "Virgo often shows love by remembering what would make a partner's day easier and doing it without a fuss. It may appreciate someone who sees that effort but doesn't expect it to take the place of talking about feelings. When a partner is upset, Virgo may look for a solution before finding out whether one is wanted. A clear request for listening or practical help can spare both people some guessing. Virgo also tends to need room to receive care without earning it.",
+   "work": "At work, Virgo often excels at turning a vague idea into instructions someone can actually follow. It may enjoy reviewing a draft, organizing a process, or fixing a recurring source of confusion. Clear standards help Virgo decide where precision matters most. Agreeing in advance on what counts as finished can keep a useful final review from becoming an endless revision."
+  },
+  "libra": {
+   "overview": "Libra often notices what makes it easier for people to be together. It may see who hasn't had a chance to speak, or find wording that lets people disagree without embarrassing each other. This sign tends to consider how a choice will feel from more than one side. It may also take pleasure in small choices about color, sound, or arrangement that make a shared space more inviting.\n\nSeeing several reasonable options can make it harder for Libra to name the one it actually wants. It may agree to something for the sake of an easy moment and discover later that the decision doesn't sit well. Offering a preference early, even a tentative one, can give other people a fairer chance to meet Libra halfway.",
+   "strengths": [
+    "Seeing different viewpoints",
+    "Making space for others",
+    "Tact in disagreement",
+    "Thoughtful sense of style"
+   ],
+   "challenges": [
+    "Putting off decisions",
+    "Avoiding awkward conversations",
+    "Downplaying personal preferences"
+   ],
+   "love": "Libra often enjoys the small negotiations that make two separate lives feel shared: whose friends to invite, what to do with a free evening, or how to give each other quiet time. It tends to want a partner who treats those choices as shared work rather than expecting Libra to keep everyone happy. A disagreement handled kindly may build more trust than an evening spent pretending nothing is wrong. It can help when a partner asks what Libra wants and leaves time for a real answer.",
+   "work": "At work, Libra often helps a group compare ideas without letting the loudest person set the terms. It may be good at refining a presentation or choosing language that feels fair to the people affected. On decisions without a perfect answer, a deadline and a few agreed criteria can make it easier to stop gathering opinions and make a recommendation."
+  },
+  "scorpio": {
+   "overview": "Scorpio often wants to understand what matters beneath a person's first answer or a situation's obvious explanation. It tends to pay attention to whether words and actions match, sometimes over a long stretch of time. This sign may keep its own thoughts private until it knows how they will be treated. That reserve isn't necessarily distance; it can be a way of deciding what it feels comfortable sharing.\n\nWhen Scorpio cares about a question or a relationship, it may give it sustained attention long after others would leave it alone. That focus can help it stay present through difficult conversations. It can also make an ambiguous remark hard to let go. Asking directly what someone meant may tell Scorpio more than watching for another clue.",
+   "strengths": [
+    "Sustained focused attention",
+    "Discretion with confidences",
+    "Facing difficult subjects",
+    "Following questions through"
+   ],
+   "challenges": [
+    "Holding on to hurt",
+    "Reading into silence",
+    "Keeping concerns private"
+   ],
+   "love": "Scorpio often prefers to let trust grow through what a partner does over time. It may value someone who keeps private matters private, admits a change of mind, and can talk about a difficult feeling without making it a contest. Scorpio tends to need room to open up at its own pace. At the same time, a partner can't respond to a worry kept entirely out of sight. Sharing the worry early may give both people a better chance to understand it.",
+   "work": "At work, Scorpio often suits tasks that call for concentration, discretion, or patience with an unresolved question. It may stick with a complicated project after the initial excitement has worn off. Sharing a short update before every detail is settled can help colleagues see where things stand and offer useful information without interrupting Scorpio's deeper work."
+  },
+  "sagittarius": {
+   "overview": "Sagittarius often gets curious about how life looks from somewhere else. That might mean visiting an unfamiliar place, reading an argument it doesn't agree with, or spending time with people whose routines are different from its own. It tends to enjoy experiences that give it something worth thinking about afterward. Humor can be part of how this sign shares what it's learning without making the conversation too solemn.\n\nSagittarius may be quick to see a new possibility when others are still sorting out the current one. That can be welcome when a group is stuck, though it can be frustrating for someone who needs help with what's already been promised. Leaving room for discovery while being honest about existing commitments may give this sign more freedom to enjoy both.",
+   "strengths": [
+    "Curiosity about differences",
+    "Finding fresh perspectives",
+    "Openhearted sense of humor",
+    "Trying unfamiliar things"
+   ],
+   "challenges": [
+    "Promising too much",
+    "Sounding overly blunt",
+    "Restlessness with routine"
+   ],
+   "love": "Sagittarius often enjoys a partner who is willing to try new things, even if that means taking a different route home or revisiting an old opinion. It may need time for its own interests and tend to offer the same freedom in return. Frankness can help, provided it comes with attention to how words land. Discussing what commitment means in daily life may be more useful than assuming both people agree on what togetherness and independence should look like.",
+   "work": "At work, Sagittarius often likes to know what a project is meant to change beyond the immediate task. It may enjoy teaching, trying an unfamiliar approach, or bringing lessons from one setting into another. Repeated tasks can feel easier to stay with when their purpose is clear. Before volunteering for another project, checking what's already due may help Sagittarius make promises it can keep."
+  },
+  "capricorn": {
+   "overview": "Capricorn often looks at a goal and starts thinking about what it would take to get there in ordinary weeks, not just on a good day. It may prefer a modest plan that can be kept to an impressive one that depends on everything going right. This sign tends to take commitments seriously and may show affection or loyalty by doing the less visible work that helps things keep going.\n\nBeing dependable can become tiring when Capricorn assumes that anything left undone is its responsibility. It may postpone a break until the work feels finished, only to find another task waiting. Capricorn often benefits from making room for enjoyment before every obligation is met. Rest and company can matter in their own right, not just as rewards for getting enough done.",
+   "strengths": [
+    "Planning for the long term",
+    "Keeping practical commitments",
+    "Patience with slow progress",
+    "Steady sense of responsibility"
+   ],
+   "challenges": [
+    "Taking on too much",
+    "Postponing time off",
+    "Judging progress harshly"
+   ],
+   "love": "Capricorn often takes time to feel at ease in love, and it may communicate commitment through reliable actions before it finds the words. It tends to appreciate a partner who keeps agreements and doesn't assume a quiet mood means a lack of feeling. Capricorn may need reminders that it doesn't have to be the capable one all the time. A partner who shares the practical load and makes room for unplanned time together may help affection feel less tied to what gets done.",
+   "work": "At work, Capricorn often brings patience to projects that won't show results right away. It may be good at setting a realistic sequence, noticing what could hold up the work, and keeping promises manageable. When others rely on that steadiness, it can be easy to inherit work nobody has claimed. Clear limits and shared responsibilities help make that effort sustainable."
+  },
+  "aquarius": {
+   "overview": "Aquarius often notices an unwritten rule and wonders what would happen if people stopped following it. It may be interested in who benefits from the way a group works and who has been left out of the discussion. This sign tends to value independent thought, but that doesn't mean it wants to do everything alone. It may enjoy company most when people don't have to agree in order to belong.\n\nAquarius can sometimes move into analysis when another person is looking for a more immediate response. Explaining why a situation happened may feel helpful, though the other person might first want to know how it felt to be there. Naming its own reaction can help Aquarius stay close to people without giving up the perspective it brings.",
+   "strengths": [
+    "Questioning old assumptions",
+    "Thinking independently",
+    "Welcoming different viewpoints",
+    "Seeing how groups work"
+   ],
+   "challenges": [
+    "Analyzing instead of listening",
+    "Digging into an opinion",
+    "Pulling back under pressure"
+   ],
+   "love": "Aquarius often appreciates a relationship that leaves both people free to think differently and keep parts of their lives their own. Friendship may matter as much as romance: it can be a pleasure to exchange ideas or share a joke nobody else would understand. Aquarius tends to need a partner who respects time alone and can say directly when more closeness would help. In return, letting a partner know what that space is for can make it feel less like unexplained distance.",
+   "work": "At work, Aquarius often contributes by questioning a process that has become so familiar nobody thinks to change it. It may enjoy projects that give people more ways to participate or share what they know. A new idea tends to be easier for colleagues to support when Aquarius can show how it would work in practice, including what people would need to do differently."
+  },
+  "pisces": {
+   "overview": "Pisces often notices the feeling of a place before it could explain what gave it that impression. A piece of music, an overheard phrase, or an ordinary scene may stay with this sign and turn into an idea later. Pisces tends to make room for mixed feelings and may be comfortable listening to someone who hasn't yet found a neat way to tell their story.\n\nAn active imagination can help Pisces consider what another person is going through, but it can also fill in information that isn't there. Checking an impression with a simple question may be kinder than assuming it is right. Pisces often does well with time to reflect and a few clear limits around what it takes on, especially when several people are asking for support.",
+   "strengths": [
+    "Listening without rushing",
+    "Expressive use of imagery",
+    "Making room for feelings",
+    "Considering others' experiences"
+   ],
+   "challenges": [
+    "Absorbing others' moods",
+    "Avoiding firm limits",
+    "Assuming without checking"
+   ],
+   "love": "Pisces often values tenderness and the feeling that a partner is listening for more than the literal words. It may show affection through a song, a small gesture, or time set aside when the other person has had a hard day. Being understood without explanation can feel lovely, but Pisces tends to need someone who is willing to check their understanding, too. Plain conversations about plans and limits can give both people more room to be kind without trying to read each other's minds.",
+   "work": "At work, Pisces often brings imagination to tasks that call for understanding how something will feel to the people using it. It may offer an example or a change in wording that makes an abstract idea easier to grasp. Clear deadlines and written priorities can be useful when several requests arrive at once, giving Pisces room to explore without having to guess what matters first."
+  }
+ },
+ "tarotA": {
+  "the-fool": {
+   "summary": "The Fool marks a new start, inviting you to trust yourself and enjoy the freedom of not having everything figured out.",
+   "upright": "The Fool shows a traveler setting out, looking ahead with more curiosity than certainty. Upright, the card often appears when you're new to something and can't yet tell where it will lead. That can feel awkward if you're used to being competent, but being a beginner also gives you room to ask basic questions and try things without defending an old way of doing them.\n\nThe trust here is trust in your ability to respond, not a guarantee that everything will go smoothly. You don't need a complete map, but it helps to notice where you're putting your feet. If a possibility interests you, look for a first step that lets you learn something real without asking you to commit to the whole journey.",
+   "reversed": "Reversed, The Fool asks whether you're taking a chance or simply failing to look. A fresh start may be appealing because it gets you out of an uncomfortable situation, but that doesn't make every exit a good fit. The reverse can also describe the opposite problem: you keep preparing because you don't want anyone to see you getting it wrong. Think about what would actually change your decision. If there's a real question you can answer, ask it. If what you want is a guarantee, notice how long you've already been waiting.",
+   "love": "Upright, The Fool can reflect the pleasure of getting to know someone without deciding what the connection has to become. In an established relationship, it might point to doing something together that neither of you is already good at. Reversed, one person may be enjoying the freedom while the other is left guessing about the commitment. You can keep things light and still be clear about what you're available for.",
+   "career": "At work, The Fool often fits a first assignment, a change of direction, or a role that puts you back in learning mode. Notice which parts of the work you're genuinely curious about, separate from the appeal of a new title. Reversed, the card can flag a rushed yes or the habit of ruling yourself out too early. When money is part of the picture, clarify what a project actually requires before counting on what it might bring.",
+   "advice": "You don't need to know how the whole thing ends. Choose a first step that leaves you room to look around and change your mind."
+  },
+  "the-magician": {
+   "summary": "The Magician connects willpower with skill, asking you to put what you already have to work on something you can actually do.",
+   "upright": "The Magician stands before a set of tools, ready to use what is within reach. Upright, the card brings your attention to the gap between having a good idea and doing something with it. You may already have a useful skill, a person you can ask, or enough time for a first attempt. What matters now is bringing those pieces together around a clear purpose.\n\nWillpower doesn't have to mean pushing harder. It can mean picking one thing to finish instead of spreading your effort across five promising directions. The Magician also has a practical side: make the request, draft the first version, or show someone what you've made. Once there's something to respond to, you'll have better information than you could get by planning alone.",
+   "reversed": "Reversed, The Magician can point to a mismatch between what is being presented and what can actually be done. You might be talking up an idea before you've checked the details, or giving too much weight to someone who sounds certain. It can also reflect a quieter kind of frustration: you have useful abilities, but you're trying to use all of them at once and finishing very little. Look for the part that can be demonstrated. A small piece of honest work may tell you more than an impressive pitch.",
+   "love": "Upright, The Magician favors taking an honest initiative: making an invitation, naming what you want, or starting a conversation you've both been putting off. Reversed, charm may be doing more work than follow-through, or you may be rehearsing the perfect thing to say instead of being direct. Notice whether both people can speak freely and whether ordinary actions match the more exciting promises. You don't have to win anyone over to be heard.",
+   "career": "At work, The Magician points to using your skills where people can see the result. You might make a sample, bring a clear proposal to a meeting, or explain exactly what you can take on. Reversed, check whether the scope matches the time and tools available. If money comes up, separate what has been agreed from what has only been mentioned. A convincing presentation can start a conversation, but it doesn't settle the details.",
+   "advice": "Pick one result you want and name the tools you already have. You can start by making something concrete enough to get an honest response."
+  },
+  "the-high-priestess": {
+   "summary": "The High Priestess asks you to listen to your inner voice and give yourself time when part of the story remains hidden.",
+   "upright": "The High Priestess sits quietly at a threshold, suggesting that not everything can be seen from where you stand. Upright, the card makes space for intuition: the impression you have before you can explain exactly where it came from. You may have noticed a small inconsistency, felt unusually at ease, or realized that a sensible choice doesn't feel right for you. Those impressions are worth paying attention to without treating them as proof.\n\nThe card can also speak to privacy. You don't have to share a thought while you're still forming it, and someone else's silence isn't an invitation to fill in their side of the story. Give yourself enough quiet to hear what you think, then decide whether the situation calls for a question or simply more time.",
+   "reversed": "Reversed, The High Priestess can suggest that it has become hard to tell your own judgment from the noise around you. You may be polling everyone you know because you don't like the answer you keep coming back to. Or you may be calling something intuition when it's a fear you've had in similar situations before. Secrecy can also become a way to avoid a needed conversation. Try naming the difference between what you observed, what you felt, and what you assumed. You can respect all three without giving them equal weight.",
+   "love": "Upright, The High Priestess asks you to notice how a connection feels when you aren't busy looking for signs. You might need time to understand a feeling before you share it. Reversed, silence can leave too much room for guesses, especially if both people are waiting for the other to speak. An uneasy feeling doesn't prove that someone is hiding something, but it can help you find the question you want to ask.",
+   "career": "At work, this card favors listening carefully before weighing in, especially if you have only heard one version of a situation. It can also fit a project that needs quiet concentration rather than constant updates. Reversed, unclear expectations or secondhand information may be taking up more attention than the work itself. If compensation or a project's budget is unclear, make a note of what's known and what still needs a direct answer.",
+   "advice": "Give yourself enough quiet to hear your first honest response. Then ask yourself what you know, what you suspect, and what you still need to find out."
+  },
+  "the-empress": {
+   "summary": "The Empress brings attention to abundance, care, and creativity, asking what could grow if you gave it regular time and attention.",
+   "upright": "The Empress sits in a lush setting, surrounded by signs of growth. Upright, she points to the conditions that let something develop: enough time, steady attention, and a bit of room to experiment. This may be about a creative project, a home you want to feel comfortable in, or a relationship that needs more than a hurried check-in. Care becomes meaningful here through the ordinary things you do repeatedly.\n\nAbundance on this card doesn't have to mean having more. It can mean noticing what already helps you feel well supplied, such as a friend who offers practical help or an afternoon when no one needs an answer. The Empress includes you in that picture of care. If you're always the one providing it, it may be time to let someone give something back.",
+   "reversed": "Reversed, The Empress can reflect care that has stopped being nourishing. You might be doing things for others before they ask, then feeling resentful when they don't notice how much it costs you. In creative work, you may be judging a rough idea so quickly that it never gets a chance to develop. This card doesn't necessarily ask for more effort. It may ask for a different arrangement: less work that goes unseen, time you don't have to earn, or room to make something without immediately making it useful.",
+   "love": "Upright, The Empress speaks to affection you can feel in daily life: being welcomed, listened to, and cared for in ways that matter to you. Reversed, one person may be giving more than they want to admit, or offering help when what the other person wants is to be heard. Notice whether care travels in both directions and whether you can ask for what you need without apologizing for needing it.",
+   "career": "The Empress suits work that develops through steady attention, whether you're making something, mentoring someone, or improving a space people share. Reversed, it may draw attention to support work that keeps a team going but never makes it onto anyone's task list. Where money is concerned, the card can prompt you to consider which resources genuinely support the work and which costs you've been quietly absorbing because nobody thought to ask.",
+   "advice": "Choose something you want to grow and give it regular attention instead of one burst of effort. Make sure you receive some of the care you keep offering."
+  },
+  "the-emperor": {
+   "summary": "The Emperor asks where structure, stability, and authority can make things clearer without taking away more freedom than the situation requires.",
+   "upright": "The Emperor sits firmly on a throne, giving an impression of order and resolve. Upright, the card often comes up when people are relying on different assumptions and someone needs to make the arrangement clear. That might mean setting a boundary, deciding who handles which task, or making a schedule you can actually keep. A useful structure saves you from having to settle the same question every day.\n\nAuthority here is tied to responsibility. If you make the decision, you're also responsible for explaining it and dealing with its effects. If someone else is in charge, notice whether their direction gives you something reliable to work with. The Emperor is most helpful when rules serve the people using them and can be revised when they stop doing that.",
+   "reversed": "Reversed, The Emperor can point to control that has outgrown its purpose. A rule may still be enforced long after anyone can say why it exists, or you may be holding tightly to a plan because changing it feels like admitting you were wrong. The card can also show what happens when nobody wants to take responsibility and other people have to guess where they stand. Identify what's actually missing: a clearer decision, room to use your judgment, or a way to question a rule without turning it into a fight.",
+   "love": "Upright, The Emperor can reflect the steadiness of a partner who keeps agreements and is willing to talk through practical responsibilities. Reversed, steadiness can turn into one person deciding what counts as reasonable for both. It can also show up as avoiding decisions until one partner is left to make them all. Notice whose preferences shape the everyday routine, and whether both people have a real say when something needs to change.",
+   "career": "At work, The Emperor highlights clear roles, realistic deadlines, and knowing who can make a decision. Reversed, it can describe micromanagement or the frustration of being held responsible for work you aren't allowed to direct. If a disagreement involves pay or shared costs, clarity matters more than a confident tone. It helps to know who made an agreement, what was included, and whether the people doing the work heard the same thing.",
+   "advice": "Set one clear boundary or agreement around the thing you keep renegotiating. If you're the one setting the rule, make sure you can explain what it helps with."
+  },
+  "the-hierophant": {
+   "summary": "The Hierophant explores tradition, guidance, and belief, asking what you want to learn from others and what you need to decide for yourself.",
+   "upright": "The Hierophant shows a teacher or ceremonial figure with people gathered to receive guidance. Upright, the card speaks to learning within a shared tradition, whether that means studying with a mentor, entering a formal program, or taking part in a practice that matters to your community. An established method can give you language for things you already sense and help you learn without having to invent every step on your own.\n\nThe card also asks what belonging means to you. A custom may be worth keeping because it gives people a way to show up for one another. Another may feel hollow if you're doing it only to avoid disapproval. You can take a tradition seriously enough to ask why it matters and still decide how much of it you want to carry forward.",
+   "reversed": "Reversed, The Hierophant often appears when the accepted way of doing things no longer sits well with you. You may be outgrowing a belief you once shared, or noticing that advice suited to someone else's life doesn't suit yours. Questioning a rule doesn't mean you have to reject everyone who follows it. Likewise, doing the opposite of what's expected can leave the old rule in charge of your choices. Ask which part of the tradition still has value and where you'd rather learn by trying something for yourself.",
+   "love": "Upright, The Hierophant can point to a shared understanding of commitment or to rituals that help a couple feel connected. Reversed, you may find that family expectations are shaping the relationship more than either of you intended. It can also reflect two people wanting different things from the same milestone. Instead of assuming you mean the same thing by commitment, talk about what it would look like in your ordinary life together.",
+   "career": "At work, The Hierophant favors learning from people who can explain the reasons behind a process, not just show you how to follow it. Reversed, an established path may emphasize credentials or seniority at the expense of useful experience. When pay or advancement comes up, find out which expectations are formal and which are just customary. That distinction can help you ask a more specific question about how decisions are made.",
+   "advice": "Learn from someone whose judgment you respect, but ask why their approach works. You can keep what helps without taking on every belief that came with it."
+  },
+  "the-lovers": {
+   "summary": "The Lovers links love, choice, and union, asking whether what brings you together also lets you be honest about what matters.",
+   "upright": "The Lovers shows two people together in an open setting, with a larger presence above them. Upright, the card can point to intimacy built on openness and mutual choice. Attraction may be part of it, but the deeper question is what happens when you're both honest about what you want. A connection has more room to grow when neither person has to edit out an important part of themselves to stay in it.\n\nOutside romance, The Lovers can appear when two appealing options ask different things of you. It may not be obvious which one is better on paper. Think about the commitments each choice would bring into your daily life, and which of those you could keep without quietly wishing you had chosen otherwise.",
+   "reversed": "Reversed, The Lovers can point to a gap between what you say matters and what your choices are making room for. Two people may care about each other and still want different things, or you may be agreeing to keep the peace while hoping the terms will change later. In a personal decision, the card can reflect the strain of trying to keep incompatible options open. You don't have to treat a difference as anyone's failure. Start by putting it into words plainly enough that you can decide what to do with it.",
+   "love": "Upright, The Lovers reflects closeness that both people choose, with room for attraction, honesty, and a shared say in what happens next. Reversed, chemistry may be strong even when expectations differ, or one person may be saying yes out of fear of losing the other. The card doesn't settle whether you should stay or leave. It asks whether each of you can name what you need and hear the other person's answer.",
+   "career": "In work, The Lovers can bring up a choice between a role that looks appealing and a partnership or project that fits how you want to work. Reversed, you may be overlooking a difference in values because the offer is flattering or the pay is attractive. If you're sharing money or responsibilities on a project, talk through what each person believes they're agreeing to. Good rapport doesn't always mean you've understood the terms the same way.",
+   "advice": "Choose with your values in view, especially if you're tempted to give the answer someone else wants. You can care about a person and still need time to make up your own mind."
+  },
+  "the-chariot": {
+   "summary": "The Chariot brings drive and direction together, presenting victory as progress you make by keeping competing demands pointed toward the same goal.",
+   "upright": "The Chariot shows a driver poised to guide a vehicle pulled by two different creatures. Upright, it points to the work of moving forward when your priorities aren't all pulling in the same direction. You may want to finish quickly and do the job carefully, or make headway on a goal without neglecting the people who depend on you. The first task is deciding where you're going and what deserves your attention along the way.\n\nVictory on this card can be as ordinary as finishing what you set out to do without getting pulled into every dispute or distraction. Drive helps most when it's paired with judgment. You don't have to give every part of the plan equal effort, and you can correct your course without giving up the goal.",
+   "reversed": "Reversed, The Chariot can describe the feeling of working hard without getting much closer to where you meant to go. You may be saying yes to conflicting demands, hurrying to make up for an unclear decision, or trying to control a situation that needs cooperation. Sometimes the problem is that success was never defined clearly enough to recognize. Before you push again, ask which goal is actually yours and what would count as progress this week. Naming that may show you what to stop doing as well as what to keep.",
+   "love": "Upright, The Chariot can reflect two people working toward a shared goal and getting specific about how they'll make it happen. Reversed, one person may be setting the pace while the other goes along to avoid an argument. You might also notice that disagreements have become contests neither of you wants to lose. Before making the next plan, check whether you both want the destination and have a say in how you get there.",
+   "career": "At work, The Chariot suits a busy period when you need to protect time for the priority that matters most. Reversed, urgency may be coming from several directions, with no agreement on which job should take precedence. Clarifying what counts as done can help you see whether the effort is paying off. If money is part of the pressure, notice whether the rush to show progress is keeping people from talking about the real costs.",
+   "advice": "Decide where you want your effort to take you before you put more of it in. Once you know, give yourself permission to set aside demands that don't help you get there."
+  },
+  "strength": {
+   "summary": "Strength shows how courage, patience, and gentleness can help you stay present with strong feelings without letting them decide how you act.",
+   "upright": "Strength shows a person calmly attending to a lion, close to its power without meeting it with force. Upright, the card speaks to the courage it takes to stay present when something stirs you up. You might be angry, embarrassed, or afraid of being misunderstood. Those feelings can tell you something useful, even if your first impulse would make the situation harder to handle.\n\nGentleness here isn't the same as giving in. You can be firm about what you won't accept without raising your voice or trying to shame the other person. Patience might mean letting yourself settle before replying, giving a difficult skill another try, or staying kind to yourself while you do something that doesn't come naturally yet.",
+   "reversed": "Reversed, Strength can reflect how tiring it is to keep your composure when you haven't had much support. You might snap at a small thing because it's the first place your frustration has found to go. Or you may be so concerned about being kind that you don't say what's bothering you until you're worn out. The card invites you to notice what you're actually asking of yourself. A break, a clearer boundary, or a chance to speak plainly may do more than another effort to hold it all in.",
+   "love": "Upright, Strength favors honest conversations held with care. You can acknowledge hurt without using it to punish someone, and you can listen without agreeing to everything you hear. Reversed, keeping the peace may be taking more out of you than your partner realizes, or criticism may be replacing a request you haven't made directly. Notice what happens when you say what you need without shrinking it or making it sound like a test.",
+   "career": "At work, Strength can reflect the patience to learn through feedback, stay steady in a tense meeting, or speak up when it would be easier to let something pass. Reversed, you may be using up too much energy trying to look unbothered. If the subject is workload or pay, you can be polite and still be specific. Describing the work you've taken on may be more useful than trying to prove how much pressure you can handle.",
+   "advice": "Give yourself a moment to notice what you're feeling before you choose how to respond. You can be gentle in your delivery and firm about what you need."
+  },
+  "the-hermit": {
+   "summary": "The Hermit invites you to use solitude and reflection to hear your own judgment more clearly and recognize the wisdom you've gained.",
+   "upright": "The Hermit stands apart from others, holding a light that reaches only a little way ahead. Upright, the card points to solitude with a purpose. A question may have become harder to answer simply because so many people have opinions about it. Stepping back for a while can help you hear which concerns are yours and which ones you've picked up from the people around you.\n\nThe wisdom here may be something you already know from experience but haven't had time to consider. Look back at what happened the last time you faced a similar choice, including what surprised you. The Hermit doesn't require you to do everything alone. You might come back from a quiet stretch with a better question for someone whose judgment you trust.",
+   "reversed": "Reversed, The Hermit asks whether time alone is helping you think or making it easier to avoid being heard. You might be going over the same conversation without noticing anything new, or saying you need more time because you're unsure how to return. The card can also point to the opposite problem: you haven't had a quiet hour in weeks and your attention feels scattered. Notice what would change the quality of your thinking. It may be some protected time alone, or one ordinary conversation with a person who listens well.",
+   "love": "Upright, The Hermit can mean you need time to understand a feeling before trying to explain it, even in a close relationship. Saying that clearly makes the pause easier for someone else to understand. Reversed, a pause can become a pattern where one person withdraws and the other is left guessing. If you're single, consider whether time on your own feels satisfying or whether you'd enjoy contact but have stopped making room for it.",
+   "career": "At work, The Hermit is well suited to research, independent study, and reviewing what you've learned before choosing a direction. Reversed, working alone may be keeping you from getting feedback that would make the task easier. When money enters the picture, the card can prompt a quiet look at what a role gives you besides pay, and what it asks of you in return. Your own experience is worth weighing alongside other people's opinions.",
+   "advice": "Put other people's opinions aside long enough to hear your own. If you're still circling the same thought afterward, you might benefit from talking it through with someone you trust."
+  },
+  "wheel-of-fortune": {
+   "summary": "The Wheel of Fortune speaks to change, cycles, and luck, inviting you to notice what is shifting and decide how you want to respond.",
+   "upright": "The Wheel of Fortune shows a turning wheel surrounded by figures and symbols, placing movement at the center of the scene. Upright, it often appears when circumstances are shifting for reasons you didn't entirely set in motion. A delay might lift, a familiar arrangement might change, or a chance might come up sooner than you would have chosen. Not every turn is a reward or a judgment on how well you've handled things.\n\nCycles also give you something to observe. If you've been in a similar position before, think about what you did then and what you'd like to do differently now. Luck may affect which options are available, but the card puts your attention on the part you can still decide: whether an opening suits you and how you want to respond.",
+   "reversed": "Reversed, the Wheel of Fortune can feel like meeting the same problem again, or finding that the timing keeps getting in the way of a reasonable plan. It's tempting to blame yourself for every delay, just as it's tempting to call everything bad luck. Neither explanation tells you much on its own. Look for what repeats: the circumstances you couldn't choose, the assumptions you made, and the point where you still had room to respond differently. The card doesn't predict another setback. It asks what you can learn from the pattern you've already seen.",
+   "love": "Upright, the Wheel can describe a relationship entering a different phase because schedules, priorities, or other circumstances have changed. Check whether an old agreement still works for both of you. Reversed, the same disagreement may return whenever life gets busy, even if the details look different each time. Rather than calling it good or bad timing, notice how the two of you respond when plans change and what each person needs in those moments.",
+   "career": "At work, the Wheel can reflect a change in priorities, team plans, or the timing of an opportunity. Upright, it favors paying attention to what's newly possible rather than assuming the old plan still fits. Reversed, repeated delays may show where a project depends too heavily on one decision or person. If income varies, it may be helpful to distinguish a short busy spell from a lasting change in the kind or amount of work available.",
+   "advice": "Notice what has changed before you try to make the old plan work again. You can't choose the timing of everything, but you can decide what deserves your effort now."
+  }
+ },
+ "tarotB": {
+  "justice": {
+   "summary": "Justice asks you to face the truth, weigh what is fair, and take responsibility for the choices you can make.",
+   "upright": "Justice shows a seated figure holding scales and a sword. The scales suggest weighing what matters, while the sword points to the clarity needed to make a decision. Upright, this card asks you to look at what happened before deciding what it means. Your feelings belong in that picture, but so do the facts, the people affected, and the consequences you might rather not think about.\n\nJustice can come up when a decision calls for consistent standards. Would you judge the same action differently if someone else had done it? It also draws a line between taking responsibility for your part and taking the blame for everything. A fair choice may still disappoint someone. What matters is whether you can explain your reasons without leaving out the inconvenient parts.",
+   "reversed": "Reversed, Justice can point to a double standard, a rushed judgment, or an account that leaves out something important. You might be defending a choice because admitting a mistake feels costly. You could also be trying to make sense of a situation where you were never given a fair hearing. Those are different problems, and this card asks you not to confuse them. Notice what you know firsthand, what you assume, and what is still missing. If you did get something wrong, a specific acknowledgment is worth more than a broad apology.",
+   "love": "Upright, Justice asks whether the agreements in a relationship feel fair to both people. Maybe one of you is doing most of the planning, or a boundary is being treated as a preference. Reversed, the card can highlight scorekeeping or different rules for each partner. If you are dating, notice whether you feel free to say no. Fairness does not require dividing everything evenly; it does require both people having a say.",
+   "career": "At work, Justice points to clear expectations, fair credit, and decisions you can explain. If you are reviewing feedback, ask what it is based on and whether the same standards apply to everyone. In money matters, the card invites you to notice where the numbers tell a different story from the one you have been telling yourself. Reversed, it can reflect unclear terms or an uneven workload. Try naming the discrepancy rather than arguing about motives.",
+   "advice": "Before you decide, ask whether you would use the same standard if the roles were reversed. Own your part without taking on what belongs to someone else."
+  },
+  "the-hanged-man": {
+   "summary": "The Hanged Man invites you to stop pushing for an answer and see what changes when you look from another angle.",
+   "upright": "The Hanged Man shows a figure hanging upside down who seems calm despite being unable to move forward. That contrast matters: the situation is still, but the viewpoint has changed. Upright, the card suggests that more effort may not be what this moment needs. If you keep asking the same question and getting the same answer, setting it aside may help you notice what the question itself leaves out.\n\nSurrender here does not mean putting up with whatever happens. It means loosening your grip on an outcome you cannot produce by determination alone. You might stop filling every silence, leave a decision open a little longer, or reconsider a rule you accepted without asking why. The pause has a purpose when it helps you see an option you had been too busy to consider.",
+   "reversed": "Reversed, the Hanged Man asks whether a pause is still helping or has become a way to avoid a choice. You may be waiting for perfect certainty, staying available for someone who offers no clear answer, or giving up your own time because saying no feels awkward. The reversal can also describe the opposite problem: rushing simply to escape the discomfort of waiting. Ask what you expect more time to reveal. If you cannot name anything, a small step may teach you more than another week of thinking.",
+   "love": "Upright, the Hanged Man suggests giving a relationship question room before insisting on an answer. Listening to how the other person understood a conversation can change what you thought the argument was about. Reversed, a pause may have turned into indefinite waiting or a habit of putting your needs last. If you are dating, notice whether taking things slowly feels mutual, or whether only one person gets to set the pace.",
+   "career": "At work, the Hanged Man can reflect a stalled project or a problem that looks different to the people doing the daily work. Before pushing harder, try looking at the task from their side. With money, it can prompt you to notice when impatience is making a decision feel urgent. Reversed, repeated delays may be costing time and attention without producing better information. Ask what would make waiting worthwhile and whether that condition is realistic.",
+   "advice": "Give yourself enough space to see the choice differently. If you are waiting without a reason you can name, decide what small step you are ready to take."
+  },
+  "death": {
+   "summary": "Death marks an ending that changes how you move forward, making room for renewal without asking you to welcome the loss.",
+   "upright": "The Death card shows a skeletal rider moving through a scene of change. In a reading, it represents an ending or transformation, not a prediction of physical death. Upright, it often describes the point when you recognize that a familiar role, arrangement, or version of yourself no longer fits. You may have known something was changing for a while, even if this is the first time you have said it plainly.\n\nThis card leaves room for relief and sadness to exist together. You can miss a part of your life without wanting it back as it was. Renewal does not require a plan for what comes next, and the ending does not need to feel tidy before it counts. For now, it may be enough to stop doing one thing that keeps an old arrangement going.",
+   "reversed": "Reversed, Death can describe the slow work of letting an ending feel real. You might keep a routine because it once gave you a sense of purpose, or revisit an old decision hoping to arrive at a less uncomfortable answer. Not every delay is resistance; some changes take time to absorb. The useful distinction is whether you are giving yourself room to adjust or spending energy trying to keep something the way it was. Look for one habit that still belongs to the old arrangement and ask what it does for you now.",
+   "love": "Upright, Death can mean the end of a relationship pattern rather than the relationship itself. You might stop pretending a disagreement does not matter or give up an expectation that neither person wants anymore. Reversed, the card can reflect a return to familiar habits because the alternative is unclear. If you are single, ask whether an old relationship is still setting the rules for how much you let someone new see.",
+   "career": "At work, Death can reflect a role, project, or professional identity that no longer fits. The useful question is which skills and relationships you want to keep, even if the old structure changes. With money, the card can bring attention to a spending habit tied to a life you no longer live. Reversed, past effort may be the only reason something feels worth continuing. Notice whether it still serves a purpose today.",
+   "advice": "Name what is over without making yourself settle what comes next. You can keep what you learned without keeping the old arrangement in place."
+  },
+  "temperance": {
+   "summary": "Temperance is about finding a workable balance, making small adjustments, and giving yourself enough time to see what helps you heal.",
+   "upright": "Temperance shows a winged figure pouring liquid between two cups. The image suggests an active kind of balance: you adjust the mix, then notice how it settles. Upright, the card favors changes small enough to live with. If you have been swinging between doing everything and doing nothing, it asks what a steadier pace would look like on an ordinary day, not just on a day when you feel especially motivated.\n\nTemperance can also speak to healing in the sense of recovering trust or getting comfortable with yourself again. That process may involve holding two needs together rather than choosing one over the other. You can be honest and considerate, or ambitious and protective of your time. The right balance is not necessarily halfway between two extremes. It is what lets the important parts of your life coexist without one always paying for the other.",
+   "reversed": "Reversed, Temperance can show up when your way of compensating for a strain is creating another one. You might say yes all week and then need to cancel everything, or stay quiet until a small irritation becomes a much bigger conversation. The point is not to be moderate in everything. It is to notice where the swing itself is wearing you out. Check whether the same commitment keeps crowding out everything around it. A change to when or how often you do it may help more than a complete overhaul.",
+   "love": "Upright, Temperance favors a pace both people can live with. You may need to blend different routines or find a way to talk about a tender subject without trying to resolve it all at once. Reversed, one partner may be doing most of the adjusting. If you feel resentful after each compromise, pay attention to what you keep giving up. A workable agreement leaves room for both people to have preferences.",
+   "career": "At work, Temperance invites you to look at the mix of tasks in your day. Constant interruptions can be as tiring as a long stretch without a break, even when the hours look reasonable on paper. With money, the card is a prompt to think about whether your everyday habits match your priorities. Reversed, it may describe alternating between strict rules and giving up on them. Consider what would feel manageable in an ordinary week.",
+   "advice": "Choose one adjustment you can try without rearranging your whole life. Give yourself enough time to notice whether it makes things steadier."
+  },
+  "the-devil": {
+   "summary": "The Devil brings attention to attachments, temptations, and parts of yourself you may hide, especially when shame keeps you from asking questions.",
+   "upright": "The Devil shows a commanding figure above two people wearing loose chains. The image asks where you have some room to choose, even if the choice is not simple. Upright, the card often points to an attachment that brings comfort, pleasure, or approval while also asking more of you than you want to give. Naming the appeal matters: if you only tell yourself the habit is bad, you miss the reason it keeps drawing you back.\n\nThe shadow side of this card can be an ordinary desire you are embarrassed to admit, such as wanting more attention or wanting to be the one in control. Seeing the desire honestly does not mean acting on it. It helps you notice when it is already shaping your choices, especially the ones you keep explaining away.",
+   "reversed": "Reversed, the Devil can describe the moment a familiar pull loses some of its grip. You might catch an excuse as you are making it or notice that a habit does not give you the relief you expect. The reversal can also point to hiding an attachment more carefully rather than examining it. Shame often makes those two experiences hard to tell apart. Instead of asking whether you are finally done with the pattern, notice where you have a little more room to respond differently. A change counts even if the temptation has not gone away.",
+   "love": "Upright, the Devil can point to strong attraction tangled up with jealousy, secrecy, or a need for reassurance. The intensity of a connection does not tell you whether both people feel respected. Reversed, you may be recognizing a pattern or finding it easier to state a limit you used to explain away. If you are dating, pay attention to whether you can disagree or change your mind without being made to feel guilty.",
+   "career": "At work, the Devil can describe being attached to a title, a source of approval, or the feeling of being indispensable. The card asks what that reward costs you in time or freedom to say no. With money, it can bring attention to purchases made for relief, status, or the simple pleasure of a distraction. Reversed, you may be noticing what sets the habit in motion. Naming the trigger can be more useful than judging the purchase afterward.",
+   "advice": "Ask yourself what the attachment gives you as well as what it costs you. Look for one choice you can make differently without pretending the pull is gone."
+  },
+  "the-tower": {
+   "summary": "The Tower describes the upheaval of a sudden realization, when something you counted on no longer makes sense in the same way.",
+   "upright": "The Tower shows a tall structure struck by lightning, with pieces breaking away. In a reading, the image represents a sharp change in understanding, not a prediction of disaster. Upright, it can describe the moment a piece of information interrupts the story you have been relying on. An explanation that once made sense may no longer fit, or a weakness you had been working around may become too obvious to ignore.\n\nThere can be pressure to make a quick decision just to feel steady again. The Tower asks you to separate what you know has changed from what you are afraid might change next. One broken assumption does not mean you were wrong about everything. You may need a simpler agreement or a clearer boundary, but you do not have to work out the entire response while the news is still fresh.",
+   "reversed": "Reversed, the Tower can reflect a realization you are having privately before you know what to do with it. From the outside things may seem unchanged, while on your side you can no longer believe the explanation that used to hold them together. The card can also point to keeping an arrangement intact through constant workarounds. Sometimes holding things steady is useful; sometimes it keeps everyone from admitting what needs attention. Ask which part genuinely works and which part survives only because you keep making up for it.",
+   "love": "Upright, the Tower can describe a conversation that changes how you understand a relationship. It does not say whether you will stay or leave; it asks what the new information means for the agreements you thought you had. Reversed, you may both sense that something is off but keep talking around it. Choose one concrete issue you can name rather than opening with a verdict about the whole relationship.",
+   "career": "At work, the Tower can reflect a plan that needs rethinking because an assumption turned out to be wrong. It helps to distinguish the goal from the method you first chose to reach it. With money, the card can prompt you to notice where expectations and actual spending do not match. Reversed, repeated workarounds may be hiding a problem from the people who could address it. Describe what keeps happening and who is affected.",
+   "advice": "Start with what you know changed, not with everything you fear might change. You can give yourself time to understand the new information before deciding what to do with it."
+  },
+  "the-star": {
+   "summary": "The Star offers a quiet kind of hope, inviting you to heal at your own pace and trust what helps you begin again.",
+   "upright": "The Star shows a figure pouring water beneath an open night sky. There is an unhurried quality to the scene: nothing needs to be forced to prove that something is changing. Upright, the card speaks to hope that does not depend on knowing the outcome. You might notice that an interest returns, that you want to talk honestly again, or that a difficult experience no longer occupies every spare thought.\n\nFaith here can mean trusting something small enough to test in daily life. You could return to a routine that helps you feel like yourself or speak to somebody whose company asks little of you. The Star does not ask you to turn a hard time into a lesson. It asks you to notice what gives you a little energy back and let that matter, even if you are not sure what comes next.",
+   "reversed": "Reversed, the Star can describe feeling distant from things that used to encourage you. You may be tired of hearing that you should stay positive, especially from people who do not see how much effort the day already takes. This card does not ask you to produce hope on demand. It invites you to notice what makes your outlook feel smaller, including comparisons with people whose circumstances are not yours. Instead of looking for proof that everything is improving, pay attention to what makes one part of today feel a little more like your own.",
+   "love": "Upright, the Star favors the kind of openness that makes people feel safe enough to be themselves. You may want to share something honestly without needing the other person to fix it. Reversed, disappointment can make you dismiss a sincere gesture or expect a new connection to make up for an old hurt. Notice how someone treats you over time. You can stay open without giving trust before it feels earned.",
+   "career": "At work, the Star asks what still feels meaningful beneath the deadlines and performance measures. You may find it in a skill you enjoy using or in knowing who benefits from your work. With money, the card can help you reflect on what you want your resources to make possible, beyond looking successful. Reversed, comparing your pace with someone else's may be obscuring evidence that you have already learned or improved something.",
+   "advice": "Make room for one thing that helps you feel like yourself again. You do not need to feel hopeful about everything for that small change to matter."
+  },
+  "the-moon": {
+   "summary": "The Moon asks you to sit with uncertainty, notice what dreams and feelings bring up, and avoid mistaking an impression for a fact.",
+   "upright": "The Moon shows a winding path through a dim landscape. You can make out enough to keep looking, but not enough to know what every shape means. Upright, this card describes a time when impressions may be vivid and information incomplete. A dream, a memory, or a gut feeling can tell you what is on your mind without telling you what another person thinks or what will happen next.\n\nThe Moon gives intuition a place without asking it to do the work of evidence. If something feels off, you can pay attention to that feeling and still ask a plain question. If silence makes you assume the worst, notice whether that reaction belongs partly to an earlier experience. You do not need to solve every uncertainty to take a careful next step.",
+   "reversed": "Reversed, the Moon can point to a fear becoming easier to name. A conversation may reveal that you and someone else were reacting to different assumptions, or you may see how a familiar worry changed the way you read a situation. Sometimes the reversal describes confusion that gets harder to untangle because you keep looking for one perfect explanation. Try distinguishing what you observed from what you inferred. If something still does not make sense after that, it is fine to leave it open rather than replacing one guess with another.",
+   "love": "Upright, the Moon asks what you are filling in when you do not have a clear answer from someone you care about. A slow reply can feel like rejection without being evidence of it. Reversed, a fear you have kept private may become easier to talk about, or you may realize you are still guessing. Ask about the behavior you noticed and how it affected you, rather than telling the other person what they meant.",
+   "career": "At work, the Moon can reflect vague expectations, mixed messages, or a team trying to make decisions on incomplete information. Before acting on a rumor, ask who can clarify what has actually been decided. With money, notice when confidence or fear is based mainly on someone else's tone. Reversed, a useful detail may make the issue clearer, but it is still worth saying what you do not know instead of treating a partial answer as the whole picture.",
+   "advice": "Take your feelings seriously without asking them to prove what happened. If you can check one detail or ask one direct question, start there."
+  },
+  "the-sun": {
+   "summary": "The Sun points to joy, warmth, and the satisfaction of seeing what is working without feeling the need to explain it away.",
+   "upright": "The Sun shows a child riding beneath a bright sun. The scene feels open and easy to read. Upright, this card points to the pleasure of being able to see where you stand, enjoy what you have done, or share good news without qualifying it. Success here can be modest and still feel good: you finished a task that mattered, had a conversation that felt easy, or realized you finally know how to do something that used to frustrate you.\n\nThis card also asks what changes when you are less busy managing how you come across. There may be room to play, be direct, or let somebody see your enjoyment without turning it into a performance. The Sun is not a promise that the mood will last. It lets a good moment be real without making it answer for all the other ones.",
+   "reversed": "Reversed, the Sun can describe joy that is present but hard to take in. You may be comparing a real achievement with the version you imagined, waiting for someone else to notice, or feeling pressure to look happier than you are. The card can also point to enthusiasm that leaves little room for what is not working. Ask what you would enjoy if there were nobody to impress and no need to make the day feel special. You do not have to exaggerate a good thing or dismiss it because it is small.",
+   "love": "Upright, the Sun favors open affection, shared jokes, and the relief of saying what you mean. If you are dating, notice who makes it easy to be yourself without putting on a show. Reversed, you may feel pressure to present a happier relationship than the one you are experiencing, or overlook quiet forms of warmth because you expected bigger gestures. A good moment can be real without settling every issue between you.",
+   "career": "At work, the Sun highlights visible progress and the satisfaction of understanding your contribution. It can be a prompt to share something you are proud of and give credit to the people who helped. With money, it asks what actually brings you enjoyment, apart from what looks impressive. Reversed, you might be playing down your work or relying on praise to tell you whether it mattered. Name one thing you did well and why it worked.",
+   "advice": "Let yourself enjoy what is going well without needing it to be bigger or more impressive. If you are pleased with something you did, say what made it matter to you."
+  },
+  "judgement": {
+   "summary": "Judgement invites an honest reckoning with the past so you can hear what matters now and decide how to answer it.",
+   "upright": "Judgement shows figures rising in response to a trumpet call. In a reading, the image suggests waking up to something you can no longer dismiss. Upright, the card may describe a point when separate experiences start to make sense together. You might recognize why you keep returning to a certain kind of work, or see the effect of a choice you used to think only concerned you.\n\nA reckoning is not the same as a verdict on your character. You can take responsibility for harm, acknowledge what helped you grow, and choose what you are willing to do differently. A calling can be quiet and specific: a conversation you know you need to have, or a commitment you keep wanting to make even when nobody is asking you to. What matters is how you respond now.",
+   "reversed": "Reversed, Judgement can reflect a harsh inner voice that has started to sound like good judgment. You might replay a mistake and call it accountability, even though the replay does not change what you do today. The card can also point to letting other people's expectations drown out something you would choose for yourself. See whether the criticism names a specific action you can learn from or makes a sweeping claim about who you are. If there is a useful lesson, keep it; the rest does not need to make your next decision.",
+   "love": "Upright, Judgement supports an honest conversation about what happened and what each of you is prepared to change. An apology can matter without obliging anyone to start over. Reversed, an old disagreement may be getting brought up as a verdict on the other person rather than a problem you still need to address. If you are dating, notice whether a past mistake is helping you make clearer choices or making you assume you cannot choose differently.",
+   "career": "At work, Judgement invites you to look across several roles or projects and notice the responsibilities you keep seeking out. They may tell you more about what matters to you than a job title does. With money, the card can prompt an honest look at choices you would repeat and choices you would handle differently. Reversed, someone else's definition of success may be shaping your review. Ask which standards you would choose for yourself.",
+   "advice": "Take one clear lesson from the past and decide what it asks of you now. You can be accountable without turning a mistake into a permanent label."
+  },
+  "the-world": {
+   "summary": "The World marks completion and fulfilment, asking you to recognize how the pieces of a long experience have come together for you.",
+   "upright": "The World shows a figure moving within a wreath, with other figures framing the scene. The image brings movement and completion together: a chapter can be finished without your life standing still. Upright, the card asks you to notice what has come together. You may have completed something visible, or you may simply realize that a skill you once had to think through step by step now feels like part of you.\n\nWholeness does not mean everything went well or that you got every result you wanted. It means the experience has a shape you can recognize, including the parts you would not repeat. Give yourself time to notice what you did, who helped, and what you want to carry forward. You do not have to set another goal just to justify feeling satisfied with this one.",
+   "reversed": "Reversed, the World can describe being nearly finished but unsure what would make the ending feel complete. There may be a practical task left, such as handing something over or having a conversation you have been postponing. Or the work may already be done and you are waiting for recognition that never came. Those situations call for different responses. Name what is unfinished in concrete terms. If there is nothing left to do, consider whether you are asking the ending to erase a disappointment it cannot change.",
+   "love": "Upright, the World can reflect a relationship in which both people recognize what they have built, or the sense that a past connection is no longer shaping your daily choices. Reversed, something can feel unfinished even when the relationship itself has ended. Ask whether there is an actual conversation you still need to have or whether you are hoping the other person will make an imperfect ending feel easier to accept.",
+   "career": "At work, the World is a prompt to recognize a finished project and the skills you can take from it. A clear handover or a moment to name everyone's contribution can give the work a proper ending. With money, it can mean pausing to consider what reaching a personal goal changed for you. Reversed, make a distinction between work that truly needs finishing and a standard that keeps moving whenever you get close.",
+   "advice": "Name what you completed and what you want to take with you. If you cannot point to a task that still needs doing, allow yourself to call this chapter finished."
+  }
+ }
+}

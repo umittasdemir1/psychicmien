@@ -16,6 +16,7 @@ import { forgetAnswers, getOrder, requestRefund } from "./orders.ts";
 import { deleteFav, favPath, getStore, hideCoupon, mergeStore, putFav, setCart } from "./store.ts";
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
+import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
 const ROUTES: Record<string, Handler> = {
@@ -52,6 +53,9 @@ const ROUTES: Record<string, Handler> = {
   "POST /store/merge": mergeStore,
   "PUT /cart": setCart,
   "POST /coupons/hide": hideCoupon,
+  "POST /news/subscribe": subscribe,
+  "GET /news/confirm": confirm,
+  "GET /news/leave": leave,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];
@@ -76,6 +80,8 @@ async function route(c: Ctx): Promise<Response> {
   if (c.req.method === "GET" && c.url.pathname.startsWith("/avatar/")) return avatarPhoto(c);
   // Whop's server, not a browser: no origin; it proves itself with its signature (webhook.ts)
   if (c.req.method === "POST" && c.url.pathname === "/webhooks/whop") return whopWebhook(c);
+  // a mail app's one-click unsubscribe (RFC 8058): no origin, the token in the link is the proof
+  if (c.req.method === "POST" && c.url.pathname === "/news/leave") return leave(c);
   const path = c.url.pathname.replace(/\/+$/, "");
   // one reading on or off the favourites: /favorites/{product code}
   const fn = ROUTES[`${c.req.method} ${path}`] ?? (favPath(path) ? { PUT: putFav, DELETE: deleteFav }[c.req.method] : undefined);
@@ -103,8 +109,10 @@ export default {
     for (const [k, v] of Object.entries(h)) res.headers.set(k, v);
     return res;
   },
-  // each night (api/wrangler.jsonc triggers): the answers of orders older than 30 days are emptied
+  // each night (api/wrangler.jsonc triggers): the answers of orders older than 30 days are emptied; unconfirmed
+  // newsletter addresses older than 30 days are deleted
   async scheduled(_event, env, ctx) {
     ctx.waitUntil(forgetAnswers(env));
+    ctx.waitUntil(forgetUnconfirmed(env).catch((e) => console.error("forgetUnconfirmed", e instanceof Error ? e.message : String(e))));
   },
 } satisfies ExportedHandler<Env>;
