@@ -1,6 +1,25 @@
 {
   "promos": [
     {
+      "hash": "4b3e3d8de238cddd9ab4671a72cd16836d44162e5179da35d986ec95efe0fe28",
+      "type": "flat",
+      "amount": 2,
+      "currency": "usd",
+      "product": "prod_FraXoD3XLy643",
+      "expires": "2027-01-05T20:59:59.000Z",
+      "newOnly": false,
+      "full": true
+    },
+    {
+      "hash": "83fadc6ed0642ccb36c9c653066cb7acaf4ba50c74287533b2163986df208c49",
+      "type": "percent",
+      "amount": 35,
+      "currency": "usd",
+      "product": null,
+      "expires": "2027-01-05T20:59:59.000Z",
+      "newOnly": false
+    },
+    {
       "hash": "bcff49dc127112a33957419f88b5862ab415e980d214139ba06ced3c5e953af2",
       "type": "percent",
       "amount": 25,
