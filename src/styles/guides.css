@@ -691,8 +691,8 @@ main > .guide-page {
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     background: var(--bg);
-    box-shadow: 0 6px 12px -10px rgb(0 0 0 / 0.25);
     transform: none;
+    transition: box-shadow 0.25s;
     opacity: 1;
     visibility: visible;
   }
@@ -713,6 +713,14 @@ main > .guide-page {
   }
 
   .symbol-list li { scroll-margin-block-start: calc(var(--bar, 2rem) + 4rem); }
+
+  /* a shadow only while the row is held at the top over the cards (src/scripts/az-rail.js) */
+  .az.stuck { box-shadow: 0 6px 12px -10px rgb(0 0 0 / 0.25); }
+
+  /* the row stands halfway between the heading's text and the list: the same room above and below it */
+  .guide-page:has(> .symbols) > .page-hero { padding-block-end: 0; }
+  .symbols-main { padding-block-start: clamp(1.5rem, 4vw, 2.5rem); }
+  .symbols-main > :first-child { margin-block-start: 0; }
 }
 
 /* Phones: a full-width square would be mostly empty, so there the cards are as tall as the tallest text (all one
