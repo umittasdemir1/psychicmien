@@ -5,6 +5,7 @@
 // character, so the two never meet.
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
+import DreamAsk from "../../../components/guides/DreamAsk.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -79,6 +80,7 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
           <h2>{u.questionsTitle}</h2>
           <ul>{page.questions.map((q) => <li>{q}</li>)}</ul>
         </aside>
+        <DreamAsk lang={lang} u={u} />
         <section class="guide-part">
           <h2>{u.relatedTitle}</h2>
           <ul class="tags dream-popular">{related.map((d) => <li><a href={dreamHref(book, d, base)}>{d.name}</a></li>)}</ul>
@@ -115,4 +117,5 @@ const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", ye
     </div>
   </div>
 </Base>
-<script>import "../../../scripts/az-rail.js";</script>
+<script>import "../../../scripts/az-rail.js";
+import "../../../scripts/dream-ask.js";</script>

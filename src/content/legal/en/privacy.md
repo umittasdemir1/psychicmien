@@ -55,6 +55,10 @@ We use these only to prepare and send your reading, to answer your messages abou
 
 Please only share what is needed for your question. If your question is about another person, share only what you are entitled to share.
 
+## Free dream reading for members
+
+Members can have one short dream reading a day on our dream pages, written by an AI. The dream you write is sent to our AI provider only to write that answer, and the answer is shown to you once: **we do not save your dream or the answer.** We note only that you used that day's reading, and delete that note after 2 days. The AI provider processes the text under its own terms, does not use it to train its models and may keep it for a short time to prevent abuse. Please leave out names and other details about other people.
+
 ## Payments
 
 Payments are processed by our payment provider, which acts as the seller of record for the transaction. **Your card or other payment details go straight to the payment provider; we never see or store them.** The payment provider also handles sales tax, fraud checks and refunds, and processes your data under its own privacy policy. From the payment provider we receive your name, email address, country and the status of your payment.
@@ -73,6 +77,7 @@ We work with a small number of service providers, each only for its own task:
 - **Payments:** the payment provider described above.
 - **Email:** the provider that delivers our emails and our email inbox.
 - **Sign in with Google:** Google, only if you choose to use it.
+- **AI:** the provider that writes the free dream readings, only for the dream you send.
 
 They may process data outside your country, including in the United States. Where the law requires, they do so under safeguards such as the European Commission's standard contractual clauses. We do not give your data to anyone else unless the law requires us to.
 
@@ -85,6 +90,7 @@ They may process data outside your country, including in the United States. Wher
 - **Your account:** until you delete it. Sign-in sessions end after 30 days, or when you sign out.
 - **Browser settings:** they stay on your device until you clear them.
 - **Newsletter without an account:** your email address stays on the list until you unsubscribe; an address never confirmed is deleted after 30 days. After you unsubscribe we keep only the record of your choice, so that it is respected.
+- **Free dream reading:** we do not save your dream or its answer; the note that you used the day's reading is deleted after 2 days.
 
 ## Your rights
 

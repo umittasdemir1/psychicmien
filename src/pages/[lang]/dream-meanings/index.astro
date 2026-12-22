@@ -5,6 +5,7 @@
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Search from "@lucide/astro/icons/search";
 import Base from "../../../layouts/Base.astro";
+import DreamAsk from "../../../components/guides/DreamAsk.astro";
 import Banner from "../../../components/Banner.astro";
 import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -75,6 +76,7 @@ const articleLd = {
         <h2>{u.tipsTitle}</h2>
         {u.tips.split("|").map((x) => <p>{x}</p>)}
       </aside>
+      <DreamAsk lang={lang} u={u} />
     </div>
 
     <div class="container">
@@ -87,4 +89,5 @@ const articleLd = {
   </div>
 </Base>
 <script>import "../../../scripts/dream-find.js";
+import "../../../scripts/dream-ask.js";
 import "../../../scripts/more-pills.js";</script>

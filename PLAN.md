@@ -180,11 +180,14 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       sayfaları, arama kutusu; en çok aranan 178 rüyaya ayrı sayfa. Liste: Miller 1901 (CC0, yalnızca konu listesi) ve
       Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
 - [ ] **[Sen]** Rüya metinlerine göz at (özellikle Türkçe); `src/data/dreams/`.
+- [x] **[Ben]** (2026-12-22) Üyelere ücretsiz rüya yorumu: rüya sayfalarında kutu, günde bir kez, 4–5 cümle (yapay
+      zekâ, `DREAM_MODEL`), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
+      Gizlilik politikası (5 dil) güncellendi. **[Sen]** Üye olarak bir rüya yazıp dene.
 - [ ] **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:
       Google seri üretim yapay zekâ içeriğini bütün siteye ceza olarak yansıtabilir). Search Console'da sitemize arama
       getiren ya da aranıp sayfası olmayan rüyalara ayda 50–100 yeni sayfa (`list.json` → `featured`).
-- [ ] **[Ben]** Rüya sayfaları, dış SEO değerlendirmesinden (2026-12-22): konuca ilgili rüyalar, "ne anlama gelir"
+- [x] **[Ben]** (2026-12-22) Rüya sayfaları, dış SEO değerlendirmesinden: konuca ilgili rüyalar, "ne anlama gelir"
       başlık ve açıklama, 8 durum (bekâr/evli, ikiz, korkmak/sevinmek gibi aranan haller), güncelleme tarihi.
       Yapılmayacak: "Mien inceledi" yazmak (metinleri okumadıkça), dile göre adresler (getirisi küçük).
 - [x] **[Ben]** (2026-12-22) Üye olmayanlar için e-posta listesi: her sayfanın altında form, onay e-postası (5 dil),

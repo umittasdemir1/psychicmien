@@ -55,6 +55,10 @@ Los usamos solo para preparar y enviar tu lectura, responder a tus mensajes sobr
 
 Comparte solo lo necesario para tu pregunta. Si tu pregunta trata de otra persona, comparte solo lo que tengas derecho a compartir.
 
+## Interpretación de sueños gratis para miembros
+
+Los miembros pueden recibir en nuestras páginas de sueños una breve interpretación al día, escrita por una IA. El sueño que escribes se envía a nuestro proveedor de IA solo para escribir esa respuesta, y la respuesta se te muestra una vez: **no guardamos tu sueño ni la respuesta.** Solo anotamos que usaste la interpretación del día y borramos esa nota a los 2 días. El proveedor de IA trata el texto según sus propias condiciones, no lo usa para entrenar sus modelos y puede conservarlo poco tiempo para evitar abusos. Por favor, no incluyas nombres ni otros datos de otras personas.
+
 ## Pagos
 
 Los pagos los procesa nuestro proveedor de pagos, que actúa como vendedor registrado de la operación. **Los datos de tu tarjeta u otro medio de pago van directamente al proveedor de pagos; nosotros nunca los vemos ni los guardamos.** El proveedor de pagos también se ocupa de los impuestos sobre las ventas, los controles antifraude y los reembolsos, y trata tus datos según su propia política de privacidad. Del proveedor de pagos recibimos tu nombre, tu correo electrónico, tu país y el estado de tu pago.
@@ -73,6 +77,7 @@ Trabajamos con pocos proveedores de servicios, cada uno solo para su tarea:
 - **Pagos:** el proveedor de pagos descrito arriba.
 - **Correo electrónico:** el proveedor que entrega nuestros correos y aloja nuestra bandeja de entrada.
 - **Inicio de sesión con Google:** Google, solo si eliges usarlo.
+- **IA:** el proveedor que escribe las interpretaciones de sueños gratuitas, solo para el sueño que envías.
 
 Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley lo exige, lo hacen con garantías como las cláusulas contractuales tipo de la Comisión Europea. No damos tus datos a nadie más, salvo que la ley nos obligue.
 
@@ -85,6 +90,7 @@ Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley
 - **Tu cuenta:** hasta que la elimines. Las sesiones terminan a los 30 días o cuando cierras sesión.
 - **Ajustes del navegador:** se quedan en tu dispositivo hasta que los borres.
 - **Boletín sin cuenta:** tu correo sigue en la lista hasta que te des de baja; una dirección que nunca se confirma se borra a los 30 días. Después de darte de baja solo guardamos el registro de tu decisión, para respetarla.
+- **Interpretación de sueños gratis:** no guardamos tu sueño ni su respuesta; la nota de que usaste la interpretación del día se borra a los 2 días.
 
 ## Tus derechos
 

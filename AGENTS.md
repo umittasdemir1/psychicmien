@@ -98,6 +98,10 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   subjects only) and Google's search suggestions in the five languages; every text is our own, in
   `src/data/dreams/{lang}.json`, written by `npm run gen:dreams` and edited by hand since (page words in
   `src/lib/dreams-source.ts`). Letters and order: `src/lib/alpha.ts`, shared with the coffee symbols.
+  Members' free dream reading (2026-12-22): the box on the dream pages (`DreamAsk.astro`, `src/scripts/dream-ask.js`)
+  → `POST /dream` on the members API (`api/src/dream.ts`): once a day per member (KV marker, 2 days), 4-5 sentences by
+  OpenAI (`DREAM_MODEL` in `api/wrangler.jsonc`, secret `OPENAI_API_KEY`), no follow-up; the dream and the answer are
+  never stored or logged (privacy policy, "Free dream reading"). A guest is told it is for members (free).
 - **Newsletter without an account** (2026-12-22): the footer form (hidden for members) → `POST /news/subscribe`
   (`api/src/news.ts`, D1 `subscribers`, migration 0017): a confirmation email, then `GET /news/confirm`; `/news/leave`
   (GET or one-click POST) deletes the address and keeps the choice in `consents`; unconfirmed addresses go after 30

@@ -18,6 +18,8 @@
   "vars": {
     "SITE_ORIGIN": "https://wizyclub.com",
     "MAIL_FROM": "noreply@mail.wizyclub.com",
+    // the model of the members' free dream reading (src/dream.ts)
+    "DREAM_MODEL": "gpt-6.2-sol",
     "MAIL_NAME": "WizyClub",
     // where a member's refund request is told (orders.ts)
     "ORDERS_EMAIL": "orders@wizyclub.com"
@@ -27,5 +29,5 @@
   // Set in Cloudflare (local copies in .env.local; for `npm run api:dev` in the git-ignored .dev.vars, with Turnstile's
   // always-passing test secret). Named here so the
   // types are the same everywhere, also in CI where there is no .dev.vars.
-  "secrets": { "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "WHOP_API_KEY", "WHOP_WEBHOOK_SECRET"] }
+  "secrets": { "required": ["SESSION_SECRET", "TURNSTILE_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "WHOP_API_KEY", "WHOP_WEBHOOK_SECRET", "OPENAI_API_KEY"] }
 }

@@ -55,6 +55,10 @@ Bunları yalnızca okumanı hazırlayıp göndermek, okumayla ilgili mesajların
 
 Lütfen yalnızca sorun için gereken bilgileri paylaş. Sorun başka biriyle ilgiliyse, yalnızca paylaşmaya hakkın olan bilgileri paylaş.
 
+## Üyelere ücretsiz rüya yorumu
+
+Üyeler rüya sayfalarımızda günde bir kez, yapay zekânın yazdığı kısa bir rüya yorumu alabilir. Yazdığın rüya yalnızca bu cevabın yazılması için yapay zekâ sağlayıcımıza gönderilir ve cevap sana bir kez gösterilir: **rüyanı da cevabı da kaydetmeyiz.** Yalnızca o günün yorumunu kullandığını not ederiz ve bu notu 2 gün sonra sileriz. Yapay zekâ sağlayıcısı metni kendi şartlarına göre işler, modellerini eğitmekte kullanmaz ve kötüye kullanımı önlemek için kısa bir süre saklayabilir. Lütfen başka kişilerin adlarını ve onlarla ilgili ayrıntıları yazma.
+
 ## Ödemeler
 
 Ödemeler, işlemde satıcı sıfatını taşıyan ödeme sağlayıcımız tarafından işlenir. **Kartının ya da diğer ödeme yönteminin bilgileri doğrudan ödeme sağlayıcısına gider; biz bunları asla görmeyiz ve saklamayız.** Satış vergisini, dolandırıcılık kontrollerini ve iadeleri de ödeme sağlayıcısı yürütür ve verilerini kendi gizlilik politikasına göre işler. Ödeme sağlayıcısından adını, e-posta adresini, ülkeni ve ödemenin durumunu alırız.
@@ -73,6 +77,7 @@ Az sayıda hizmet sağlayıcıyla çalışırız; her biri yalnızca kendi işi 
 - **Ödemeler:** yukarıda anlatılan ödeme sağlayıcısı.
 - **E-posta:** e-postalarımızı ileten ve gelen kutumuzu barındıran sağlayıcı.
 - **Google ile giriş:** Google, yalnızca kullanmayı seçersen.
+- **Yapay zekâ:** ücretsiz rüya yorumlarını yazan sağlayıcı, yalnızca gönderdiğin rüya için.
 
 Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere senin ülken dışında işleyebilir. Kanunun gerektirdiği yerlerde bunu Avrupa Komisyonu'nun standart sözleşme maddeleri gibi güvencelerle yaparlar. Kanun zorunlu kılmadıkça verilerini başka hiç kimseye vermeyiz.
 
@@ -85,6 +90,7 @@ Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere 
 - **Hesabın:** sen silene kadar. Giriş oturumları 30 gün sonra ya da çıkış yaptığında sona erer.
 - **Tarayıcı ayarları:** sen temizleyene kadar cihazında kalır.
 - **Hesapsız bülten:** e-posta adresin abonelikten çıkana kadar listede kalır; hiç onaylanmayan bir adres 30 gün sonra silinir. Abonelikten çıktıktan sonra yalnızca kararının kaydını saklarız ki ona uyulsun.
+- **Ücretsiz rüya yorumu:** rüyanı ve cevabını kaydetmeyiz; o günün yorumunu kullandığına dair not 2 gün sonra silinir.
 
 ## Hakların
 
