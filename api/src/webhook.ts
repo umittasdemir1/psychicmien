@@ -158,10 +158,10 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   }
   // a coupon of the member's that this order used is spent (a coupon for every member gets its row here)
   if (userId && p.promo_code_id) {
-    const coupon = await c.env.DB.prepare("SELECT code FROM coupons WHERE whop_id = ?").bind(p.promo_code_id).first<{ code: string }>();
+    const coupon = await c.env.DB.prepare("SELECT whop_id FROM coupons WHERE whop_id = ?").bind(p.promo_code_id).first<{ whop_id: string }>();
     if (coupon) {
-      stmts.push(c.env.DB.prepare(`INSERT INTO member_coupons (user_id, code, given_at, used_at) VALUES (?1, ?2, ?3, ?3)
-        ON CONFLICT (user_id, code) DO UPDATE SET used_at = COALESCE(member_coupons.used_at, excluded.used_at)`).bind(userId, coupon.code, paidAt));
+      stmts.push(c.env.DB.prepare(`INSERT INTO member_coupons (user_id, whop_id, given_at, used_at) VALUES (?1, ?2, ?3, ?3)
+        ON CONFLICT (user_id, whop_id) DO UPDATE SET used_at = COALESCE(member_coupons.used_at, excluded.used_at)`).bind(userId, coupon.whop_id, paidAt));
     }
   }
   await c.env.DB.batch(stmts);

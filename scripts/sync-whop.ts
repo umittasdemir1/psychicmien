@@ -251,6 +251,7 @@ if (DRY) {
 
 // Promo codes: the active ones that can still be used, as hashes (see the top of this file).
 interface PromoCode {
+  id: string;
   code: string | null;
   promo_type: "percentage" | "flat_amount";
   amount_off: number;
@@ -266,11 +267,12 @@ interface PromoCode {
 const promos: { hash: string; type: "percent" | "flat"; amount: number; currency: string; product: string | null; expires: string | null; newOnly: boolean; full?: true }[] = [];
 // Codes made in the panel to be taken off the full price (coupons.stack = 0 in WizyClub's D1). Without the database
 // every code counts as on top of the sale, as Whop applies it to the plan the form is opened with.
+// Known by Whop's promo id (each code's own serial, migration 0014): an ended code's name may be made again.
 const fullCodes = new Set(
-  ((await d1Query<{ code: string }>(D1.wizyclub, "SELECT code FROM coupons WHERE stack = 0", []).catch((e: unknown) => {
+  ((await d1Query<{ whop_id: string }>(D1.wizyclub, "SELECT whop_id FROM coupons WHERE stack = 0", []).catch((e: unknown) => {
     console.warn(`Coupon kinds not read (${e instanceof Error ? e.message : e})`);
     return null;
-  })) ?? []).map((r) => r.code.trim().toLowerCase()),
+  })) ?? []).map((r) => r.whop_id),
 );
 for (let after: string | null = null; ; ) {
   const page: { data: PromoCode[]; page_info: { has_next_page: boolean; end_cursor: string | null } } = await whop(
@@ -290,7 +292,7 @@ for (let after: string | null = null; ; ) {
       product: p.product?.id ?? null,
       expires: p.expires_at,
       newOnly: p.new_users_only,
-      ...(fullCodes.has(p.code.trim().toLowerCase()) ? { full: true as const } : {}),
+      ...(fullCodes.has(p.id) ? { full: true as const } : {}),
     });
   }
   if (!page.page_info.has_next_page || !page.page_info.end_cursor) break;

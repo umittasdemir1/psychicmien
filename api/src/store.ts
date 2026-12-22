@@ -113,8 +113,8 @@ type Coupon = { code: string; type: string; amount: number; currency: string | n
 type CouponRow = { code: string; type: string; amount: number; currency: string | null; product_id: number | null; expires_at: number | null; used_at: number | null; stack: number };
 const couponsQuery = (c: Ctx, userId: string) =>
   c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.product_id, c.expires_at, c.stack, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
-    FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
-    WHERE (c.everyone = 1 OR mc.user_id IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM coupon_hidden h WHERE h.user_id = ?1 AND h.code = c.code)
+    FROM coupons c LEFT JOIN member_coupons mc ON mc.whop_id = c.whop_id AND mc.user_id = ?1
+    WHERE (c.everyone = 1 OR mc.user_id IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM coupon_hidden h WHERE h.user_id = ?1 AND h.whop_id = c.whop_id)
     ORDER BY given DESC`).bind(userId);
 const couponsFrom = (rows: CouponRow[]): Coupon[] =>
   rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, product: r.product_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
@@ -127,8 +127,9 @@ export const hideCoupon = signedIn(async (c, u, b) => {
   const code = typeof b.code === "string" ? b.code.trim().toUpperCase().slice(0, 40) : "";
   if (!code) return fail("BAD_REQUEST", "Request refused.", 400);
   const at = now();
-  await c.env.DB.prepare(`INSERT OR IGNORE INTO coupon_hidden (user_id, code, hidden_at)
-    SELECT ?1, c.code, ?3 FROM coupons c LEFT JOIN member_coupons mc ON mc.code = c.code AND mc.user_id = ?1
+  // rows are known by their serial (migration 0014): every used or ended row of the member's with this code
+  await c.env.DB.prepare(`INSERT OR IGNORE INTO coupon_hidden (user_id, whop_id, hidden_at)
+    SELECT ?1, c.whop_id, ?3 FROM coupons c LEFT JOIN member_coupons mc ON mc.whop_id = c.whop_id AND mc.user_id = ?1
     WHERE c.code = ?2 AND (c.everyone = 1 OR mc.user_id IS NOT NULL) AND (mc.used_at IS NOT NULL OR c.expires_at <= ?3)`).bind(u.id, code, at).run();
   return json({ coupons: couponsFrom((await couponsQuery(c, u.id).all<CouponRow>()).results) });
 });

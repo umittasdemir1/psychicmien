@@ -58,6 +58,9 @@ const fontPreload = [
     <meta name="theme-color" content="#ffffff" />
     <!-- The swirl: black, white when the device is in dark mode (whatever the site's own theme). -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Installable as an app (Chrome "Install app", Android home screen); the iPhone uses the touch icon. -->
+    <link rel="manifest" href={`/${lang}/manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <script is:inline>
       // The theme, set before the page paints so the other one never flashes: the one chosen here before, else the
       // device's (and while it follows the device, its changes too). The menu's switch (src/scripts/site/theme.js) saves a choice.

@@ -89,7 +89,7 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   A sale has a name and is a percent or a flat USD amount off each reading (`SALE.type`, `saleCut()` in `site.ts`, used by
   the site and the Whop prices alike). Every price shows the full price struck through and the sale price beside it; the
   announcement text uses `{off}`. Checkout refuses a code that would leave less than $1 (Whop cannot charge it).
-  A coupon is on top of the sale or off the full price (`coupons.stack`, migration 0009): each reading also has a
+  A coupon row is known by its Whop promo id (`coupons.whop_id`, migration 0014), not its code: an ended code's name can be made again, never two live ones. A coupon is on top of the sale or off the full price (`coupons.stack`, migration 0009): each reading also has a
   full-price Whop plan (`fullPlan` in plans.json, `fp` in the reading data), paid only with such a code and only when it
   beats the sale price.
   The site's sale is separate from the Etsy shop's (user's choice, 2026-12-21). Coupons: public codes, or a unique
