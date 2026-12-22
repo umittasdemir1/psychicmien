@@ -187,7 +187,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       zekâ, `DREAM_MODEL` = gpt-6-luna, kullanıcının seçimi), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
       Gizlilik politikası (5 dil) güncellendi. **[Sen]** Üye olarak bir rüya yazıp dene.
 - [x] **[Ben]** (2026-12-22) Rüya sohbeti artık **Wizy**: "nasılsın" gibi mesajlara doğal cevap (günlük hakkı harcamaz), her
-      mesajdan önce "…", uzun cevap birkaç balonda; üyeye adıyla hitap, üye olmayana adını sorar (günde 10 mesaj). Alttaki
+      mesajdan önce "…", uzun cevap birkaç balonda; üyeye adıyla hitap, üye olmayana adını sorar (günde 100 mesaj). Alttaki
       sabit not kalktı, Wizy kendisi yazar. **[Sen]** Üye olarak ve üye olmadan dene.
 - [x] **[Ben]** (2026-12-22) Rehber sayfaları: tarot kartları tek boy, adları resmin üstünde; kahve falı sembollerinde harf kutuları;
       harfler ve en çok aranan rüyalar tek satır (oklu); iç sayfalarda eşit aralık; harf sayfalarında 30'ar 30'ar rüya.

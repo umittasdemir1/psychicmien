@@ -14,8 +14,8 @@ if (root) {
   const form = root.querySelector(".dream-form");
   const area = form.querySelector("textarea");
   const send = form.querySelector(".dream-send");
-  const GUEST_MESSAGES = 10; // a day, in this browser
-  const talk = []; // { role, text }
+  const GUEST_MESSAGES = 100; // a day, in this browser
+  const talk = []; // { role, text, kind }
   let busy = false;
   let round = 0; // one talk; the cross starts another
 
@@ -51,7 +51,7 @@ if (root) {
   }));
   const writing = (text) => Math.min(3000, 900 + text.length * 16);
   /** Wizy's lines, one bubble each; `extra` stands under the last. `since`: when the dots (`shown`) already began. */
-  const say = (lines, { extra, shown, since } = {}, mine = round) => (line = line.then(async () => {
+  const say = (lines, { extra, shown, since, kind } = {}, mine = round) => (line = line.then(async () => {
     for (const [i, text] of lines.entries()) {
       if (i) await wait(450);
       if (mine !== round) return;
@@ -60,7 +60,7 @@ if (root) {
       typing.remove();
       if (mine !== round) return;
       bubble("bot", text, i === lines.length - 1 ? extra : undefined);
-      talk.push({ role: "assistant", text });
+      talk.push({ role: "assistant", text, kind }); // the kind tells the API that a guest has been told about joining
     }
   }));
 
@@ -178,7 +178,7 @@ if (root) {
       if (mine !== round) return;
       if (r?.ok && a.text) {
         const extra = a.kind === "join" ? joinBtn() : a.kind === "used" ? moreLink() : undefined;
-        await say(a.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), { shown, since, extra });
+        await say(a.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean), { shown, since, extra, kind: a.kind });
         if (a.kind === "reading" && mine === round) await say([d.done], { extra: moreLink() });
       } else if (a.error?.code === "DAILY_LIMIT") {
         await say([member.on ? d.limit : d.guestLimit], { shown, since, extra: member.on ? undefined : joinBtn() });

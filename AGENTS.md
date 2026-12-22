@@ -101,13 +101,15 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   **Wizy, the dream chat** (2026-12-22): a round WizyClub button at the bottom end corner of every page but bare ones,
   opening a chat window (`src/components/site/DreamChat.astro`, `src/scripts/site/dream-chat.js`, `dream-chat.css`;
   `[data-dream-chat-open]` opens it; on the dream pages it opens by itself on wide screens, a bubble invites on phones,
-  once per visit) → `POST /dream` on the members API (`api/src/dream.ts`, `DREAM_MODEL` in `api/wrangler.jsonc`, secret
+  once per visit) → `POST /dream` on the members API (`api/src/dream.ts`; who Wizy is and how it talks: `api/src/wizy.ts`, checked with long simulated talks before a change goes out; `DREAM_MODEL` in `api/wrangler.jsonc`, secret
   `OPENAI_API_KEY`). The name is only "Wizy", nothing under it; it greets as "Wizy, WizyClub's AI
   assistant" (user's choice, 2026-12-22). The minus shrinks the window and keeps the talk, the cross ends it, a click on the page does
   neither. It answers small talk naturally, writes with "…" first and long answers in a few bubbles,
   greets a member by first name and asks a guest theirs. One dream read a day per member (KV marker, 2 days; small talk
-  does not use it), after it Wizy talks on but reads nothing more; 40 messages a day. A guest gets 10 messages a day (counted in the
-  browser; 100 per IP in the API) and is told readings are for members, free. The talk lives only in the open page, sent
+  does not use it), after it Wizy talks on but reads nothing more; 200 messages a day. A guest gets 100 messages a day (counted in the
+  browser; 400 per IP in the API) and the same free talk; when a dream comes up it says at once that it
+  cannot read it, why (terms of use and privacy policy: members only, a dream is personal) and that joining is free
+  (user's rule); it never brings up membership otherwise. The talk lives only in the open page, sent
   along with each message (last 24), never stored or logged.
 - **Newsletter without an account** (2026-12-22): the footer form (hidden for members) → `POST /news/subscribe`
   (`api/src/news.ts`, D1 `subscribers`, migration 0017): a confirmation email, then `GET /news/confirm`; `/news/leave`
