@@ -1,0 +1,117 @@
+---
+// Two kinds of page under /{lang}/dream-meanings/: a letter's page (/a/), every dream starting with that letter and
+// its short meaning, with the letters at the start edge; and a dream's own page (/snake/) for the most searched
+// dreams, with the common versions of the dream and questions to ask yourself. Ids are words and letters are one
+// character, so the two never meet.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../../../layouts/Base.astro";
+import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { fill, paras } from "../../../lib/guides";
+import { dreamBook, type Dream } from "../../../lib/dreams";
+import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => {
+    const book = dreamBook(lang);
+    return [
+      ...book.letters.map((l) => ({ params: { lang, slug: l.slug }, props: { letter: l.letter } })),
+      ...book.featured.map((d) => ({ params: { lang, slug: d.id }, props: { id: d.id } })),
+    ];
+  });
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const { letter, id } = Astro.props as { letter?: string; id?: string };
+const t = useT(lang);
+const book = dreamBook(lang);
+const u = book.ui;
+const base = localeUrl(lang, "dream-meanings");
+const tag = LOCALE_META[lang].tag;
+
+const group = letter ? book.letters.find((l) => l.letter === letter)! : book.letterOf(id!)!;
+const dream = id ? book.dream(id)! : undefined;
+const page = id ? book.page(id)! : undefined;
+const path = `dream-meanings/${letter ? group.slug : id}`;
+const letterTitle = fill(u.letterTitle, { letter: group.letter });
+const title = page ? page.title : fill(u.letterMetaTitle, { letter: group.letter });
+const description = page ? page.lead : fill(u.letterMetaDescription, { letter: group.letter, examples: group.dreams.slice(0, 3).map((d) => d.name).join(", ") });
+const crumbs = [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: u.title, href: base },
+  { name: letterTitle, href: `${base}${group.slug}/` },
+  ...(dream ? [{ name: dream.name, href: `${base}${dream.id}/` }] : []),
+];
+const ld = page
+  ? { "@type": "Article", headline: page.title, description: page.lead, inLanguage: tag, mainEntityOfPage: new URL(`${base}${id}/`, Astro.site).href, author: { "@id": orgId(Astro.site) }, publisher: { "@id": orgId(Astro.site) } }
+  : { "@type": "DefinedTermSet", name: letterTitle, inLanguage: tag, hasDefinedTerm: group.dreams.map((d) => ({ "@type": "DefinedTerm", name: d.name, description: d.meaning })) };
+// on a dream's page: more of the most searched dreams, the ones after it first
+const at = dream ? book.featured.findIndex((d) => d.id === dream.id) : -1;
+const more: Dream[] = dream ? [...book.featured.slice(at + 1), ...book.featured.slice(0, at)].slice(0, 12) : [];
+---
+
+<Base lang={lang} title={title} description={description} path={path}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(ld, breadcrumbLd(Astro.site, crumbs))} />
+  <div class="screen guide-page">
+    <section class="page-hero">
+      <div class="container-wide crumbs-row">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
+          <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <a href={base}>{u.title}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          {dream ? <><a href={`${base}${group.slug}/`}>{group.letter}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{dream.name}</span></> : <span>{group.letter}</span>}
+        </nav>
+      </div>
+      <div class="container">
+        <h1>{page ? page.title : letterTitle}</h1>
+        {page && <p class="lead">{page.lead}</p>}
+      </div>
+    </section>
+
+    {page ? (
+      <div class="container guide-body">
+        <section class="guide-part">{paras(page.intro).map((p) => <p>{p}</p>)}</section>
+        <section class="guide-part">
+          <h2>{u.casesTitle}</h2>
+          {page.cases.map((c) => <><h3>{c.title}</h3><p>{c.text}</p></>)}
+        </section>
+        <aside class="guide-note">
+          <h2>{u.questionsTitle}</h2>
+          <ul>{page.questions.map((q) => <li>{q}</li>)}</ul>
+        </aside>
+        <section class="guide-part">
+          <h2>{u.popularTitle}</h2>
+          <ul class="tags dream-popular">{more.map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+          <p class="dream-back"><a href={`${base}${group.slug}/`}>{letterTitle}</a> · <a href={base}>{u.backToDictionary}</a></p>
+        </section>
+      </div>
+    ) : (
+      <div class="container-wide symbols">
+        <!-- Every letter, this one marked; each opens its own page. -->
+        <nav class="az" aria-label={u.lettersLabel}>
+          {book.letters.map((l) => <a href={`${base}${l.slug}/`} class={l.letter === group.letter ? "on" : undefined} aria-current={l.letter === group.letter ? "page" : undefined}>{l.letter}</a>)}
+        </nav>
+        <div class="symbols-main">
+          <ul class="symbol-list dream-cards">
+            {group.dreams.map((d) => (
+              <li id={d.id}>
+                <strong>{d.page ? <a href={`${base}${d.id}/`}>{d.name}</a> : d.name}</strong>
+                <p>{d.meaning}</p>
+                {d.page && <a class="dream-more" href={`${base}${d.id}/`}>{u.readMore}</a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
+
+    <div class="container">
+      <div class="guide-cta on-night">
+        <h2>{u.ctaTitle}</h2>
+        <p class="lead">{u.ctaText}</p>
+        <div class="guide-cta-actions"><a class="btn btn-primary" href={localeUrl(lang, "readings/dream")}>{u.ctaButton}</a></div>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>import "../../../scripts/az-rail.js";</script>

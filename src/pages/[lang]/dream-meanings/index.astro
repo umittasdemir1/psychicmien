@@ -1,0 +1,89 @@
+---
+// The dream dictionary's front page: how to read a dream, the most searched dreams (each with its own page), the
+// letters (each with its own page), a box that finds any dream by name (src/scripts/dream-find.js) and the way to
+// Mien's dream reading.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Search from "@lucide/astro/icons/search";
+import Base from "../../../layouts/Base.astro";
+import Banner from "../../../components/Banner.astro";
+import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { paras } from "../../../lib/guides";
+import { dreamBook } from "../../../lib/dreams";
+import { dreamIndexUrl } from "../../../lib/dream-data";
+import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
+
+export const getStaticPaths = localePaths;
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const book = dreamBook(lang);
+const u = book.ui;
+const base = localeUrl(lang, "dream-meanings");
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: u.title, href: base },
+]);
+const articleLd = {
+  "@type": "Article",
+  headline: u.metaTitle,
+  description: u.metaDescription,
+  inLanguage: LOCALE_META[lang].tag,
+  mainEntityOfPage: new URL(base, Astro.site).href,
+  author: { "@id": orgId(Astro.site) },
+  publisher: { "@id": orgId(Astro.site) },
+};
+---
+
+<Base lang={lang} title={u.metaTitle} description={u.metaDescription} path="dream-meanings">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
+  <div class="screen guide-page">
+    <section class="type-hero">
+      <div class="container">
+        <Banner name="dream" sizes="(max-width: 640px) 90vw, 42rem" />
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{u.title}</span></nav>
+        <h1>{u.title}</h1>
+        <p class="lead">{u.lead}</p>
+        <!-- Finds any dream by name: the names come from /data/dreams-{lang}.json, loaded at the first keystroke. -->
+        <div class="dream-find" data-dream-find data-src={dreamIndexUrl(lang)} data-none={u.noResults}>
+          <label class="dream-find-box">
+            <Search size={18} stroke-width={1.75} aria-hidden="true" />
+            <input type="search" placeholder={u.searchPlaceholder} aria-label={u.searchLabel} autocomplete="off" />
+          </label>
+          <ul class="dream-find-list" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-wide">
+      <nav class="dream-letters" aria-label={u.lettersLabel}>
+        {book.letters.map((l) => <a href={`${base}${l.slug}/`}><span>{l.letter}</span><small>{l.dreams.length}</small></a>)}
+      </nav>
+    </div>
+
+    <div class="container guide-body">
+      <section class="guide-part">
+        <h2>{u.popularTitle}</h2>
+        <ul class="tags dream-popular">{book.featured.slice(0, 40).map((d) => <li><a href={`${base}${d.id}/`}>{d.name}</a></li>)}</ul>
+      </section>
+      <section class="guide-part">
+        <h2>{u.introTitle}</h2>
+        {paras(u.intro).map((p) => <p>{p}</p>)}
+      </section>
+      <aside class="guide-note">
+        <h2>{u.tipsTitle}</h2>
+        {u.tips.split("|").map((x) => <p>{x}</p>)}
+      </aside>
+    </div>
+
+    <div class="container">
+      <div class="guide-cta on-night">
+        <h2>{u.ctaTitle}</h2>
+        <p class="lead">{u.ctaText}</p>
+        <div class="guide-cta-actions"><a class="btn btn-primary" href={localeUrl(lang, "readings/dream")}>{u.ctaButton}</a></div>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>import "../../../scripts/dream-find.js";</script>

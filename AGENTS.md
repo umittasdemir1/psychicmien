@@ -91,6 +91,13 @@ own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next
   the "which reading" quiz (`/{lang}/which-reading/`). Their words are in `src/data/guides/{lang}.json`, written once by
   `npm run gen:guides` (English, then translated; a part already there is kept) and edited by hand since; what does not
   change with the language (slugs, zodiac facts, quiz weights, the English page words) is in `src/lib/guides-source.ts`.
+- **Dream dictionary** (2026-12-22): `/{lang}/dream-meanings/` (search box over every dream, `/data/dreams-{lang}.json`),
+  a page per first letter (`/{lang}/dream-meanings/{letter}/`, the letter in lower case in that language) and a page of
+  its own for each of the most searched dreams (`/{lang}/dream-meanings/{id}/`). The list (`src/data/dreams/list.json`:
+  ~1,200 dreams, English ids, `featured` in order) was chosen from Miller's 1901 dream book (CC0 copy, as a list of
+  subjects only) and Google's search suggestions in the five languages; every text is our own, in
+  `src/data/dreams/{lang}.json`, written by `npm run gen:dreams` and edited by hand since (page words in
+  `src/lib/dreams-source.ts`). Letters and order: `src/lib/alpha.ts`, shared with the coffee symbols.
 - **Newsletter without an account** (2026-12-22): the footer form (hidden for members) → `POST /news/subscribe`
   (`api/src/news.ts`, D1 `subscribers`, migration 0017): a confirmation email, then `GET /news/confirm`; `/news/leave`
   (GET or one-click POST) deletes the address and keeps the choice in `consents`; unconfirmed addresses go after 30

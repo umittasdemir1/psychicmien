@@ -176,8 +176,10 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       toplu veri seti olarak dağıtılamaz (5.5: indirilebilir dosya ya da API olarak sunmayız), model eğitiminde
       kullanılamaz. Ödeme iade edilmez. Sitede metinleri olduğu gibi değil, kendi sözlerimizle yeniden yazarak
       kullanırız (aynı metni gösteren başka siteler var; Google özgün metni öne çıkarır).
-- [ ] **[Ben]** Rüya tabirleri sözlüğü (5 dil): ~1.000 rüya kısa anlamıyla, harf harf; en çok aranan 150–200 rüyaya
-      ayrı sayfa. Kaynaklar: Google arama önerileri (5 dil, 2026-12-22'de toplandı), Miller 1901 (CC0), RoxyAPI.
+- [x] **[Ben]** (2026-12-22) Rüya tabirleri sözlüğü (`/dream-meanings/`, 5 dil): ~1.200 rüya kısa anlamıyla, harf
+      sayfaları, arama kutusu; en çok aranan 178 rüyaya ayrı sayfa. Liste: Miller 1901 (CC0, yalnızca konu listesi) ve
+      Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
+- [ ] **[Sen]** Rüya metinlerine göz at (özellikle Türkçe); `src/data/dreams/`.
 - [x] **[Ben]** (2026-12-22) Üye olmayanlar için e-posta listesi: her sayfanın altında form, onay e-postası (5 dil),
       çıkış bağlantısı, izin kaydı; gizlilik politikası (5 dil) güncellendi. Bülten gönderimi ve panelde liste: sonra.
 

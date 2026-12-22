@@ -2,6 +2,7 @@
 // A reading type's own page (/{lang}/readings/{type}/: love, soulmate, career, tarot, blind, psychic, yesno, timing, dream, akashic, coffee): the breadcrumb
 // "All categories / <type>", the type's title and short text, then its readings. The header's Readings list and the
 // menu's reading types open these. Reading ids are numbers, so these paths never meet [id].astro's.
+import { dreamBook } from "../../../lib/dreams";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import { guide } from "../../../lib/guides";
 import Base from "../../../layouts/Base.astro";
@@ -40,7 +41,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
 ]);
 // A guide that goes with this type (Turkish coffee, tarot), linked under its text.
 const guideUi = guide(lang).ui;
-const guideLink = type === "coffee" ? { href: localeUrl(lang, "coffee-reading"), label: guideUi.coffeeTitle } : type === "tarot" ? { href: localeUrl(lang, "tarot-cards"), label: guideUi.tarotTitle } : null;
+const guideLink = type === "dream" ? { href: localeUrl(lang, "dream-meanings"), label: dreamBook(lang).ui.title } : type === "coffee" ? { href: localeUrl(lang, "coffee-reading"), label: guideUi.coffeeTitle } : type === "tarot" ? { href: localeUrl(lang, "tarot-cards"), label: guideUi.tarotTitle } : null;
 ---
 
 <Base lang={lang} title={title} description={text} path={`readings/${type}`}>

@@ -21,6 +21,7 @@
     "api:types": "wrangler types -c api/wrangler.jsonc api/worker-configuration.d.ts",
     "api:check": "npm run api:types && tsc -p api",
     "api:dev": "wrangler dev -c api/wrangler.jsonc --var DEV:1",
+    "gen:dreams": "node --experimental-strip-types scripts/write-dreams.ts",
     "gen:guides": "node --experimental-strip-types scripts/write-guides.ts"
   },
   "dependencies": {
