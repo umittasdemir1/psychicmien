@@ -164,7 +164,10 @@ caching. Remaining:
 - [x] P1 Trust pages (2026-12-18/19, 5 languages): Privacy (accounts added 2026-12-20), Terms, Disclaimer (with the
   affiliate disclosure), Refunds, Delivery; "for entertainment" note in the footer; Meet Mien on the home page;
   contact by hello@ and legal@ (no contact form)
-- [ ] P1 Tarot card meanings (22 × 5), coffee reading guide, sign evergreen sections (free tarot draw done)
+- [x] P1 Tarot card meanings (22 × 5), coffee reading guide and symbols, sign profiles, "which reading" quiz (2026-12-22)
+- [x] P1 Dream dictionary (2026-12-22): ~1,200 dreams, letter pages, 178 dreams × 5 languages with their own page
+  ("… what does it mean?" titles, descriptions ≤ 160 characters, 8 versions, related dreams, update day in the page,
+  Article data and sitemap); grows from Search Console demand, 50–100 pages a month (PLAN.md)
 - [ ] P1 Pinterest + social profiles, `sameAs`
 - [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic); shared saved data
   file (2026-12-18). Open: CWV check (PLAN.md 6)

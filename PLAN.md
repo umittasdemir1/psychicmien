@@ -145,6 +145,9 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [ ] **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
 - [x] **[Ben]** (2026-12-22) Asistan WizyClub'ın kişisel verilerini de görüyor (`WIZY_PERSONAL` açık, panel D73; sahibin kararı).
 - [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
+      Acil: politika şu an "sorunu, fotoğraflarını, okumanı veri sağlayıcılara vermeyiz, otomatik sistemleri eğitmekte
+      kullanmayız" diyor, oysa paneldeki okuma taslakları (D71) ve asistan bunları yapay zekâ hizmetine gönderiyor.
+      Rüya yorumu için madde 2026-12-22'de eklendi; okumalar için eklenecek.
 
 ## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
 
@@ -187,7 +190,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:
       Google seri üretim yapay zekâ içeriğini bütün siteye ceza olarak yansıtabilir). Search Console'da sitemize arama
       getiren ya da aranıp sayfası olmayan rüyalara ayda 50–100 yeni sayfa (`list.json` → `featured`).
-- [x] **[Ben]** (2026-12-22) Rüya sayfaları, dış SEO değerlendirmesinden: konuca ilgili rüyalar, "ne anlama gelir"
+- [x] **[Ben]** (2026-12-22) Rüya sayfaları, dış SEO değerlendirmesinden: konuya göre ilgili rüyalar, "ne anlama gelir"
       başlık ve açıklama, 8 durum (bekâr/evli, ikiz, korkmak/sevinmek gibi aranan haller), güncelleme tarihi.
       Yapılmayacak: "Mien inceledi" yazmak (metinleri okumadıkça), dile göre adresler (getirisi küçük).
 - [x] **[Ben]** (2026-12-22) Üye olmayanlar için e-posta listesi: her sayfanın altında form, onay e-postası (5 dil),
@@ -197,6 +200,9 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 - [ ] **[Sen]** Pinterest (önce) ve diğer sosyal hesaplar. **[Ben]** `SITE.profiles` (schema.org sameAs).
 - [ ] **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
+- [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
+      bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası
+      rüya sayfalarına gerçek güncelleme günü (`list.json` "updated") verir. Kod tarafında eksik yok.
 - [ ] **[Ben]** ~23 Aralık: Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okunur.
 - [x] **[Ben]** (2026-12-22) Core Web Vitals (Lighthouse, telefon): ana sayfa 92, okumalar 98, burç 100, tarot kartı 99, kahve
       rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO-GEO P2]

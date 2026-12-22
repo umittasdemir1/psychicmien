@@ -151,6 +151,11 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       the free plan's daily D1 limits were shared with the panel, which went over them twice, D29, D34). Adds
       `api.wizyclub.com` (its own Worker, D1 `wizyclub` and KV). Still open: the panel link (members beside Etsy
       customers, stage 5), "download your data", automated API tests, Facebook/Microsoft sign-in.
+   8e. Done 2026-12-22: guides (tarot cards, zodiac profiles, coffee guide and symbols, quiz), dream dictionary
+      (`/dream-meanings/`), newsletter without an account, and the members' dream reader (round WizyClub button on
+      every page, chat window, one AI reading a day on gpt-6-luna, nothing stored; it opens by itself on dream pages on
+      wide screens, a bubble invites on phones). Open: the privacy policy still says readings' questions never go to
+      automated systems, though the panel's AI drafts send them (PLAN.md).
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
    invitation like the home H1.
