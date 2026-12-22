@@ -21,7 +21,7 @@ export const DREAM_UI_EN = {
   letterMetaDescription: "What dreams starting with {letter} may mean: {examples} and more, from the WizyClub dream dictionary.",
   casesTitle: "Common versions of this dream",
   questionsTitle: "Ask yourself",
-  pageMetaTitle: "{title}: What Does It Mean?",
+  pageMetaTitle: "{title}: what does it mean?",
   pageMetaDescription: "{lead} Also: {cases} and more.",
   relatedTitle: "Related dreams",
   updated: "Updated {date}",

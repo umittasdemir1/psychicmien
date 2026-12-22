@@ -36,8 +36,21 @@ const dream = id ? book.dream(id)! : undefined;
 const page = id ? book.page(id)! : undefined;
 const path = `dream-meanings/${letter ? group.slug : id}`;
 const letterTitle = fill(u.letterTitle, { letter: group.letter });
+// a dream page's description, at most 160 characters (what a search result shows): its lead, then as many of the dream's
+// versions as fit; a lead too long alone is cut at a word
+const MAX = 160;
+function pageDescription(p: NonNullable<typeof page>) {
+  let best = "";
+  for (let n = 1; n <= p.cases.length; n++) {
+    const s = fill(u.pageMetaDescription, { lead: p.lead, cases: p.cases.slice(0, n).map((c) => c.title).join(", ") });
+    if (s.length > MAX) break;
+    best = s;
+  }
+  if (best) return best;
+  return p.lead.length <= MAX ? p.lead : `${p.lead.slice(0, MAX - 1).replace(/\s+\S*$/, "")}…`;
+}
 const title = page ? fill(u.pageMetaTitle, { title: page.title }) : fill(u.letterMetaTitle, { letter: group.letter });
-const description = page ? fill(u.pageMetaDescription, { lead: page.lead, cases: page.cases.slice(0, 2).map((c) => c.title).join(", ") }) : fill(u.letterMetaDescription, { letter: group.letter, examples: group.dreams.slice(0, 3).map((d) => d.name).join(", ") });
+const description = page ? pageDescription(page) : fill(u.letterMetaDescription, { letter: group.letter, examples: group.dreams.slice(0, 3).map((d) => d.name).join(", ") });
 const crumbs = [
   { name: t("nav.home"), href: localeUrl(lang) },
   { name: u.title, href: base },
