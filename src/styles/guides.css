@@ -541,3 +541,183 @@ main > .guide-page {
 
 /* the letters are fixed (out of the grid): the cards keep the second column, beside the letters' room */
 .symbols-main { grid-column: 2; }
+
+/* ---------- Dream dictionary ---------- */
+/* The search box under the front page's heading, and the dreams it finds under it. */
+.dream-find {
+  position: relative;
+  inline-size: min(100%, 26rem);
+  margin: 1.25rem auto 0;
+  text-align: start;
+}
+
+.dream-find-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.dream-find-box input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.dream-find-box:focus-within { border-color: var(--ink); }
+
+.dream-find-list {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 0.4rem);
+  z-index: 6;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+  max-block-size: min(22rem, 60svh);
+  overflow-y: auto;
+  animation: dream-find-in 0.2s ease;
+}
+
+@keyframes dream-find-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.dream-find-list a,
+.dream-find-none {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-radius: calc(var(--radius) - 6px);
+  color: var(--text);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.dream-find-list a:hover,
+.dream-find-list a:focus-visible { background: var(--bg-soft); }
+.dream-find-none { color: var(--muted); }
+
+/* The letters, each opening its page, with how many dreams it holds. */
+.dream-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+  gap: 0.5rem;
+  max-inline-size: 52rem;
+  margin: 2rem auto 0;
+}
+
+.dream-letters a {
+  display: grid;
+  place-items: center;
+  gap: 0.1rem;
+  padding-block: 0.6rem;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.dream-letters a:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.dream-letters span { font-family: var(--font-head); font-size: 1.5rem; line-height: 1.25; }
+.dream-letters small { color: var(--muted); font-size: 0.75rem; line-height: 1.3; }
+
+/* A letter's dreams: cards of one size (every row as tall as the tallest), text from the top. */
+.symbol-list.dream-cards { grid-auto-rows: 1fr; }
+
+.dream-cards li {
+  aspect-ratio: auto;
+  justify-content: flex-start;
+}
+
+.dream-cards strong a { color: inherit; text-decoration: none; }
+.dream-cards strong a:hover { color: var(--ink); }
+
+.dream-more {
+  margin-block-start: auto;
+  padding-block-start: 0.7rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-underline-offset: 0.2em;
+}
+
+.guide-part h3 {
+  margin-block: 1.4rem 0.35rem;
+  font-size: 1.12rem;
+  color: var(--text);
+}
+
+.dream-back {
+  margin-block-start: 1.25rem;
+  color: var(--muted);
+}
+
+.dream-back a { color: inherit; text-underline-offset: 0.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-find-list { animation: none; }
+  .dream-letters a { transition: none; }
+}
+
+/* Phones: the letters as one row over the list, kept under the top bar while the list scrolls (sticky inside the
+   dictionary, so they leave with it); the row scrolls sideways and keeps the letter on screen in view. */
+@media (max-width: 640px) {
+  .symbols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .symbols-main { grid-column: 1; }
+
+  .az {
+    position: sticky;
+    inset-block-start: var(--bar, 0px);
+    inset-inline-start: auto;
+    inline-size: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.1rem;
+    margin-inline: calc(-1 * var(--gutter-wide));
+    padding: 0.35rem var(--gutter-wide);
+    min-block-size: 3.1rem;
+    max-block-size: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    background: var(--bg);
+    box-shadow: 0 6px 12px -10px rgb(0 0 0 / 0.25);
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .az a {
+    flex: none;
+    inline-size: auto;
+    min-inline-size: 1.75rem;
+    min-block-size: 2.2rem;
+    font-size: 0.95rem;
+  }
+
+  .az a.on {
+    min-inline-size: 2.4rem;
+    min-block-size: 2.2rem;
+    font-size: 1.6rem;
+    line-height: 1.35;
+  }
+
+  .symbol-list li { scroll-margin-block-start: calc(var(--bar, 2rem) + 4rem); }
+}
+
+/* Phones: a full-width square would be mostly empty, so there the cards are as tall as the tallest text (all one
+   size still), not square. */
+@media (max-width: 640px) {
+  .symbol-list { grid-auto-rows: 1fr; }
+  .symbol-list li { aspect-ratio: auto; }
+}

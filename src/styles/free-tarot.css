@@ -736,13 +736,17 @@ main > .home-readings {
 
 .footer-news p { margin: 0; }
 
+/* the button goes under the box when both do not fit (a long word, a narrow phone) */
 .footer-news-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
+.footer-news-row .btn { flex: none; }
+
 .footer-news-row input[type="email"] {
-  flex: 1;
+  flex: 1 1 11rem;
   min-inline-size: 0;
   padding: 0.75rem 1.1rem;
   border: 1px solid rgb(255 255 255 / 22%);
@@ -770,5 +774,5 @@ main > .home-readings {
 .footer-news-msg.on { opacity: 1; }
 
 @media (max-width: 720px) {
-  .footer-news { grid-template-columns: 1fr; }
+  .footer-news { grid-template-columns: minmax(0, 1fr); }
 }

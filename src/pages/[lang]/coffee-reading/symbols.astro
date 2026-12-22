@@ -7,6 +7,7 @@ import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { guide } from "../../../lib/guides";
+import { alphabet } from "../../../lib/alpha";
 import { breadcrumbLd, ldGraph } from "../../../lib/seo";
 
 export const getStaticPaths = localePaths;
@@ -15,10 +16,8 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const g = guide(lang);
 const tag = LOCALE_META[lang].tag;
-// Sorted and indexed by first letter in the page's language; in Arabic the article "ال" and the hamza forms are not
-// what a reader looks a word up by, so they are left out of the letter.
-const keyOf = (name: string) => (lang === "ar" ? name.replace(/^ال/, "").replace(/^[أإآ]/, "ا") : name);
-const letterOf = (name: string) => keyOf(name).charAt(0).toLocaleUpperCase(tag);
+// sorted and indexed by first letter in the page's language (src/lib/alpha.ts)
+const { keyOf, letterOf } = alphabet(lang);
 const symbols = [...(g.coffee?.symbols ?? [])].sort((a, b) => keyOf(a.name).localeCompare(keyOf(b.name), tag));
 const letters = [...new Set(symbols.map((s) => letterOf(s.name)))];
 const crumbsLd = breadcrumbLd(Astro.site, [
