@@ -19,7 +19,7 @@
     "SITE_ORIGIN": "https://wizyclub.com",
     "MAIL_FROM": "noreply@mail.wizyclub.com",
     // the model of the members' free dream reading (src/dream.ts)
-    "DREAM_MODEL": "gpt-6.2-sol",
+    "DREAM_MODEL": "gpt-6-luna",
     "MAIL_NAME": "WizyClub",
     // where a member's refund request is told (orders.ts)
     "ORDERS_EMAIL": "orders@wizyclub.com"

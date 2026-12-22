@@ -181,7 +181,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
 - [ ] **[Sen]** Rüya metinlerine göz at (özellikle Türkçe); `src/data/dreams/`.
 - [x] **[Ben]** (2026-12-22) Üyelere ücretsiz rüya yorumu: rüya sayfalarında kutu, günde bir kez, 4–5 cümle (yapay
-      zekâ, `DREAM_MODEL`), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
+      zekâ, `DREAM_MODEL` = gpt-6-luna, kullanıcının seçimi), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
       Gizlilik politikası (5 dil) güncellendi. **[Sen]** Üye olarak bir rüya yazıp dene.
 - [ ] **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:
