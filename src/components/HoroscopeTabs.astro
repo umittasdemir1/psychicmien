@@ -9,6 +9,6 @@ const { lang, sign, ahead = 0 } = Astro.props as { lang: Locale; sign: SignSlug;
 const t = useT(lang);
 ---
 <nav class="day-tabs" aria-label={t("horoscope.title")}>
-  <a class="chip" href={localeUrl(lang, `horoscope/${sign}`)} aria-current={ahead ? undefined : "page"}>{t("horoscope.tab.today")}</a>
-  <a class="chip" href={localeUrl(lang, `horoscope/${sign}/tomorrow`)} aria-current={ahead ? "page" : undefined}>{t("horoscope.tab.tomorrow")}</a>
+  <a href={localeUrl(lang, `horoscope/${sign}`)} aria-current={ahead ? undefined : "page"}>{t("horoscope.tab.today")}</a>
+  <a href={localeUrl(lang, `horoscope/${sign}/tomorrow`)} aria-current={ahead ? "page" : undefined}>{t("horoscope.tab.tomorrow")}</a>
 </nav>

@@ -285,19 +285,29 @@ a.sign-tile:hover strong {
   }
 }
 
+/* Today and Tomorrow: two plain words, the page's own one underlined. */
 .day-tabs {
   display: flex;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 1.5rem;
 }
 
 .day-tabs a {
+  padding-block: 0.4rem;
+  color: var(--muted);
   text-decoration: none;
 }
 
+.day-tabs a:hover,
 .day-tabs a[aria-current] {
-  background: var(--btn-gradient);
-  color: #fff;
+  color: var(--text);
+}
+
+.day-tabs a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 .upsell {
