@@ -1,41 +1,53 @@
 {
- "made": "2026-12-22",
+ "made": "2026-12-23",
  "langs": {
   "en": {
    "readings": [
     310012,
-    120011,
     330003,
+    120011,
     320013,
     510003,
     120010,
+    110010,
     120012,
-    610004,
     210003,
     320010,
     310003,
-    110010
+    110008
    ],
    "signs": [],
-   "explore": []
+   "explore": [
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "dream-meanings/t"
+   ]
   },
   "es": {
    "readings": [
     310012,
-    120011,
     330003,
+    120011,
     320013,
     510003,
     120010,
+    110010,
     120012,
-    610004,
     210003,
     320010,
     310003,
-    110010
+    440001
    ],
    "signs": [],
-   "explore": []
+   "explore": [
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "dream-meanings/t"
+   ]
   },
   "tr": {
    "readings": [
@@ -43,53 +55,71 @@
     120011,
     330003,
     320013,
-    610004,
     510003,
     120010,
+    440001,
+    110010,
     120012,
     210003,
     320010,
-    310003,
-    110010
+    310003
    ],
    "signs": [],
-   "explore": []
+   "explore": [
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/t",
+    "dream-meanings/c"
+   ]
   },
   "ar": {
    "readings": [
     310012,
-    120011,
     330003,
+    120011,
     320013,
     510003,
     120010,
+    110010,
     120012,
-    610004,
     210003,
     320010,
     310003,
-    110010
+    440001
    ],
    "signs": [],
-   "explore": []
+   "explore": [
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "dream-meanings/t"
+   ]
   },
   "ru": {
    "readings": [
     310012,
-    120011,
     330003,
+    120011,
     320013,
+    110010,
     510003,
     120010,
     120012,
-    610004,
     210003,
     320010,
     310003,
-    110010
+    440001
    ],
    "signs": [],
-   "explore": []
+   "explore": [
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "dream-meanings/t"
+   ]
   }
  }
 }
