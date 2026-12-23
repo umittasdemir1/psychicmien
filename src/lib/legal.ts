@@ -27,7 +27,8 @@ const fill = (text: string, lang: Locale) => {
     legal: SITE.email.legal,
     ...Object.fromEntries(LEGAL_PAGES.map((p) => [p, localeUrl(lang, p)])),
   };
-  return text.replace(/\{(\w+)\}/g, (all, k: string) => values[k] ?? all);
+  // Inside a link's address Markdown writes the braces as %7B and %7D.
+  return text.replace(/(?:\{|%7B)(\w+)(?:\}|%7D)/gi, (all, k: string) => values[k] ?? all);
 };
 
 /** A legal page in `lang` (or in English, with `translated: false`), with its placeholders filled. */

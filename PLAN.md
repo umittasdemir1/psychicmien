@@ -115,7 +115,8 @@ kalktı (kullanıcının kararı, 2026-12-22).
       anahtarları); iş `sync-shop.yml` oldu (panelin "Siteye gönder"i de). `products.etsy_listing_id` / `etsy_url` silindi.
 - [x] **[Ben]** Kod ve metin: `src/lib/shop.ts`, `imageSized`; 26 okumanın açıklaması 5 dilde "Etsy mesajları" yerine
       "e-postayla"; teslimat politikasından pazaryeri maddesi çıktı; Etsy'ye ait arayüz metinleri kalktı.
-- [ ] #17 **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (aşağıdaki ~23 Aralık kontrolüyle birlikte).
+- [ ] #17 **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (2026-12-23'te bakıldı: dizin raporu
+      hâlâ 18 Aralık'a ait, adresler 22'sinde değişti; ~30 Aralık'ta yeniden). Eski adresler 301 ile yenilerine gidiyor.
 - [ ] #34 **[Ben]** Kendi yorumlarımız gelince arama motoru için yıldız (aggregateRating) eklenir.
 
 ## 3d. Telegram botu: WizyClub'ı da yönetir — öncelikli (kullanıcının kararı, 2026-12-22; panelde D70)
@@ -231,7 +232,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
       bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası
       rüya sayfalarına gerçek güncelleme günü (`list.json` "updated") verir. Kod tarafında eksik yok.
-- [ ] #16 **[Ben]** ~23 Aralık: Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okunur.
+- [x] #16 **[Ben]** (2026-12-23) Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okundu: sonuçlar
+      `docs/SEO-GEO.md`, "First read". Bulunan hata düzeltildi: yasal sayfaların metin içi bağlantıları `{refunds}` gibi kalıyordu.
 - [x] **[Ben]** (2026-12-22) Core Web Vitals (Lighthouse, telefon): ana sayfa 92, okumalar 98, burç 100, tarot kartı 99, kahve
       rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO-GEO P2]
 - [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).

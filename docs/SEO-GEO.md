@@ -171,7 +171,24 @@ caching. Remaining:
 - [ ] P1 Pinterest + social profiles, `sameAs`
 - [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic); shared saved data
   file (2026-12-18). Open: CWV check (PLAN.md 6)
-- [ ] P1 First read of Search Console, Bing AI Performance and Web Analytics together (~2026-12-23, PLAN.md 6)
+- [x] P1 First read of Search Console, Bing AI Performance and Web Analytics together (2026-12-23, below)
+
+## First read (2026-12-23)
+
+- **Google, 15–21 December:** 35 clicks, 7,120 impressions, CTR 0.5%, average position 11.9; 0 clicks on 16 December, 13
+  on the 20th, 11 on the 21st. Nearly all of it is the Arabic daily horoscopes: aquarius 3,334 impressions / 2 clicks
+  (position 9.2), virgo 1,306 / 5 (9.6), gemini 571 / 6 (11.5), scorpio 484 / 5 (11.1). Countries by impressions: Iraq
+  2,191, Egypt 2,150, Lebanon 279, Yemen 226, Turkey 175.
+- **Biggest query:** "برج الدلو حظك اليوم", 2,172 impressions at position 8.8, no click. The Arabic sign titles say
+  "برج الدلو اليوم" and do not have the words "حظك اليوم".
+- **Index (as of 18 December):** 215 in, 45 out (21 alternates with a canonical, 5 noindex, 18 crawled but not indexed yet,
+  1 not found). Sitemap read on 22 December: 1,459 pages. The report is older than the new reading addresses.
+- **The page not found** was `/ru/disclaimer/{refunds}`: the links inside all 25 legal pages were never filled in
+  (Markdown writes the braces as %7B/%7D). Fixed the same day in `src/lib/legal.ts`.
+- **Google's generative AI features:** 3 impressions, 0 clicks. **Bing:** 0 clicks, 0 impressions, 0 AI citations; its
+  sitemap read on 22 December counted 295 pages.
+- **Cloudflare, 15–23 December:** about 1,200 page views, sampled, most from Turkey (our own testing is in it and cannot
+  be told apart). About 39 visits came from Google.
 
 ## Sources
 

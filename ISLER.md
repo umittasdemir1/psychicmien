@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 43 · Sıradaki yeni numara: 44
+Son güncelleme: 2026-12-23 · Açık iş: 42 · Sıradaki yeni numara: 44
 
 ## Senin işlerin
 
@@ -26,8 +26,7 @@ Son güncelleme: 2026-12-23 · Açık iş: 43 · Sıradaki yeni numara: 44
 
 ## Claude'un işleri
 
-- [ ] **16. Arama ve ziyaret raporu:** Search Console, Bing ve Cloudflare birlikte okunur (~23 Aralık).
-- [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. 16 ile birlikte.
+- [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
 - [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
@@ -63,4 +62,6 @@ Son güncelleme: 2026-12-23 · Açık iş: 43 · Sıradaki yeni numara: 44
 
 ## Bitenler
 
-Henüz yok (liste 2026-12-23'te başladı; öncekiler PLAN.md'de).
+Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
+
+- [x] **16. Arama ve ziyaret raporu** (2026-12-23): Google ilgisi Arapça burç sayfalarında; yasal sayfalardaki kırık bağlantılar bulundu, düzeltildi.
