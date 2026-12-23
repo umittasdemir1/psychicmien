@@ -21,16 +21,16 @@ HOW TO WORK
 1. Make every image with your image generation tool. Do not draw with code (SVG, canvas, Python) and do not take
    pictures from the internet. Use code only to rename, resize and zip the finished pictures.
 2. Each image is a separate, single picture: one subject per picture, never several in one picture or a collage.
-3. Start with sign-leo, sign-virgo, element-water and planet-saturn and compare them with the reference cards. If the
-   style is off, make them again before going on. Then make the rest in the order of the list. Do not ask me between
-   images.
+3. FIRST ONLY 3 SAMPLES: sign-leo, sign-virgo and planet-saturn, each as its own picture. Then stop and wait for me.
+   If I ask for a correction, make the samples again and wait again. When I write "onay", make the other 26 in the
+   order of the list, in the style of the approved samples, without asking me between images.
 4. For every image follow the whole STYLE section and that image's lines in the list, and keep to the reference cards.
    All 29 must look like one set: same drawing style, same grain, same size of subject.
 5. Look at each result: right subject and nothing extra, no text, everything inside the safe circle, faces and hands
    drawn properly, still clear when shrunk to 56 x 56 pixels. If something is wrong, make it again.
-6. If you have to stop before all 29 are done (a limit, or the answer gets too long), tell me how many are done. When I
+6. If, after "onay", you have to stop before all 29 are done (a limit, or the answer gets too long), tell me how many are done. When I
    write "devam", go on with the first missing one. Do not start again from the beginning.
-7. When all 29 are done, check that none is missing, put them in the ZIP and give me the download link. If a picture
+7. When all 29 are done (the 3 approved samples and the other 26), check that none is missing, put them in the ZIP and give me the download link. If a picture
    cannot be put in the ZIP, tell me which one; never put an empty or a replacement picture in its place.
 
 
