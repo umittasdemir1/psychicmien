@@ -4,40 +4,27 @@ TASK: MAKE 29 SMALL ROUND ILLUSTRATIONS FOR THE HOROSCOPE PAGES OF MY SITE
 
 12 zodiac signs, 4 elements, 3 qualities, 10 planets. Write to me in Turkish.
 
-PATHS
-- This file:         BurcGorselleri\TALIMAT.txt
-- Reference images:  BurcGorselleri\ornekler   (6 finished tarot cards of my brand; read only)
-- Save the images in BurcGorselleri\sonuc      (exists, empty)
-- Work only inside this folder. Do not change, move or delete anything anywhere else.
-
-BEFORE THE FIRST IMAGE
-1. Read this whole file and look at all 6 reference images:
+I have uploaded this file and 6 finished tarot cards of my brand as reference images:
    08-strength.png   the lion: how animals are drawn
    11-justice.png    the scales
    17-star.png       night blue ground, water poured from jars
    18-moon.png       the moon's face, animals, water
    19-sun.png        the sun's face, an animal, flowers
    21-world.png      a figure, small animal heads in the corners
-2. If you cannot see them, generate images or save files here, stop and tell me which. Do not draw with code (SVG,
-   canvas, Python) and do not take pictures from the internet.
+Read this whole file and look at all 6 cards before the first image. If you cannot see one of them, tell me and stop.
 
-FIRST FOUR, THEN WAIT
-Make sign-leo, sign-virgo, element-water and planet-saturn first. Put them side by side in sonuc\00-ilk-dort.jpg,
-show me and wait. Go on with the other 25 only when I write "devam".
-
-FOR EACH IMAGE
-1. If its file is already in sonuc, skip it. This way the work can stop and go on later.
-2. Generate one image. Send the whole STYLE section plus that image's lines, with the reference images as input.
-3. Check it: right subject and nothing extra, no text, everything inside the safe circle, faces and hands drawn
-   properly, colours and paper grain as in the references. Shrink it to 56 x 56 pixels: it must still be clear at once
-   what it is. If not, make it simpler and bigger.
-4. If something is wrong, generate it again. At most 4 tries; then keep the best one.
-5. Save as PNG, 1024 x 1024, under exactly the file name in the list.
-6. Add a line to sonuc\durum.txt: file name, number of tries, "ok" or what is still wrong.
-
-AT THE END
-Put all 29 side by side in sonuc\00-kontrol.jpg. Redo any that stands out: busier, smaller or in another style.
-If you reach a limit, stop and tell me the last finished one. When I write "devam", continue with the first missing one.
+HOW WE WORK
+1. Make every image with your image generation tool, never with code (SVG, canvas, Python) or from the internet.
+2. Each image is a separate, single picture: one subject per picture, never several in one picture or a collage.
+3. First make these four, one after another: sign-leo, sign-virgo, element-water, planet-saturn. Then stop and wait.
+4. When I write "devam", make the next images in the order of the list, skipping those already made. Make as many as
+   you can in one answer, each as its own picture; then stop. I write "devam" again until all 29 are done.
+5. Above each picture write its number and name from the list, for example "5. sign-leo (Aslan)".
+6. For every image follow the whole STYLE section and that image's lines in the list, and keep to the reference cards.
+   All 29 must look like one set: same drawing style, same grain, same size of subject.
+7. Look at each result: right subject and nothing extra, no text, everything inside the safe circle, faces and hands
+   drawn properly, still clear when shrunk to 56 x 56 pixels. If something is wrong, say so and make it again.
+8. If you reach a limit, tell me the last finished one and when I can go on.
 
 
 ==============================================================================
