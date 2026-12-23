@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 54
+Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 54
 
 ## Senin işlerin
 
@@ -48,7 +48,6 @@ Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 54
 - [ ] **35. Aboneliği kur:** 2 numaradaki karardan sonra: plan, sayfa (5 dil), haftalık soru akışı.
 - [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
-- [ ] **53. Kalan metinleri gerçekçi yaz:** 78 kartın sayfaları, burç özellikleri, kahve falı sembolleri ve Wizy de yeni açık dile geçsin. Yaklaşık 4 $, onayını bekliyor.
 
 ## Birlikte
 
@@ -75,3 +74,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **50. Burç resimleri** (2026-12-23): 12 burç, 4 element, 3 nitelik ve 10 gezegen tarot tarzında yuvarlak resimlerle sitede.
 - [x] **51. Ücretsiz çekimde ters kartlar** (2026-12-23): Kartların yaklaşık üçte biri ters geliyor; adı kartın boş yerine düz yazılıyor, ters anlamı beş dilde.
 - [x] **52. Ücretsiz çekim ve burçlar gerçekçi** (2026-12-23): Olumluya çeken kurallar kalktı; her kartın düştüğü yere göre kendi yorumu var, burçlarda zor gün zor diye yazılıyor.
+- [x] **53. Kalan metinler de gerçekçi** (2026-12-24): 78 kart sayfası, burç özellikleri, kahve sembolleri beş dilde yeniden yazıldı; Wizy rüyayı açık yorumluyor; ücretli okumalar net cevap veriyor.

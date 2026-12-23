@@ -400,7 +400,7 @@ main > .screen:has(.tarot-table) {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* a long word never widens its card */
   justify-items: center;
-  align-content: start;
+  grid-template-rows: auto auto 1fr; /* the texts end together, so the three links under them stand in one line */
   gap: 0.75rem;
   text-align: center;
 }
@@ -446,7 +446,8 @@ main > .screen:has(.tarot-table) {
 }
 
 .slot-text {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.35rem;
   max-inline-size: 22rem;
   transition: opacity 0.4s, visibility 0.4s;
@@ -468,7 +469,8 @@ main > .screen:has(.tarot-table) {
 }
 
 .slot-more {
-  justify-self: center;
+  align-self: center;
+  margin-block-start: auto;
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -605,7 +607,7 @@ main > .home-readings {
   }
 
   .slot-more {
-    justify-self: start;
+    align-self: start;
   }
 }
 
