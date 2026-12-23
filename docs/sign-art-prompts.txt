@@ -13,18 +13,25 @@ I have uploaded this file and 6 finished tarot cards of my brand as reference im
    21-world.png      a figure, small animal heads in the corners
 Read this whole file and look at all 6 cards before the first image. If you cannot see one of them, tell me and stop.
 
-HOW WE WORK
-1. Make every image with your image generation tool, never with code (SVG, canvas, Python) or from the internet.
+THE RESULT I WANT
+One ZIP file to download, burc-gorselleri.zip, with all 29 pictures in it: PNG, 1024 x 1024, each under exactly its file
+name in the list (sign-aries.png, sign-taurus.png, ...). No folders and no other files in the ZIP.
+
+HOW TO WORK
+1. Make every image with your image generation tool. Do not draw with code (SVG, canvas, Python) and do not take
+   pictures from the internet. Use code only to rename, resize and zip the finished pictures.
 2. Each image is a separate, single picture: one subject per picture, never several in one picture or a collage.
-3. First make these four, one after another: sign-leo, sign-virgo, element-water, planet-saturn. Then stop and wait.
-4. When I write "devam", make the next images in the order of the list, skipping those already made. Make as many as
-   you can in one answer, each as its own picture; then stop. I write "devam" again until all 29 are done.
-5. Above each picture write its number and name from the list, for example "5. sign-leo (Aslan)".
-6. For every image follow the whole STYLE section and that image's lines in the list, and keep to the reference cards.
+3. Start with sign-leo, sign-virgo, element-water and planet-saturn and compare them with the reference cards. If the
+   style is off, make them again before going on. Then make the rest in the order of the list. Do not ask me between
+   images.
+4. For every image follow the whole STYLE section and that image's lines in the list, and keep to the reference cards.
    All 29 must look like one set: same drawing style, same grain, same size of subject.
-7. Look at each result: right subject and nothing extra, no text, everything inside the safe circle, faces and hands
-   drawn properly, still clear when shrunk to 56 x 56 pixels. If something is wrong, say so and make it again.
-8. If you reach a limit, tell me the last finished one and when I can go on.
+5. Look at each result: right subject and nothing extra, no text, everything inside the safe circle, faces and hands
+   drawn properly, still clear when shrunk to 56 x 56 pixels. If something is wrong, make it again.
+6. If you have to stop before all 29 are done (a limit, or the answer gets too long), tell me how many are done. When I
+   write "devam", go on with the first missing one. Do not start again from the beginning.
+7. When all 29 are done, check that none is missing, put them in the ZIP and give me the download link. If a picture
+   cannot be put in the ZIP, tell me which one; never put an empty or a replacement picture in its place.
 
 
 ==============================================================================
