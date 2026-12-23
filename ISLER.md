@@ -24,7 +24,7 @@ Son güncelleme: 2026-12-23 · Açık iş: 45 · Sıradaki yeni numara: 51
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
-- [ ] **50. Burç sayfasına 17 küçük görsel:** Masaüstündeki BurcGorselleri klasörünü ChatGPT'ye ver; bitince Claude siteye ekler.
+- [ ] **50. Burçlara yeni çizimler:** 12 burç ile element, nitelik ve gezegenler, toplam 29 görsel, tarot kartlarının tarzında. Masaüstündeki BurcGorselleri klasörünü ChatGPT'ye ver; bitince Claude siteye ekler.
 
 ## Claude'un işleri
 

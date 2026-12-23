@@ -1,0 +1,203 @@
+==============================================================================
+TASK: MAKE 29 SMALL ROUND ILLUSTRATIONS FOR THE HOROSCOPE PAGES OF MY SITE
+==============================================================================
+
+12 zodiac signs, 4 elements, 3 qualities, 10 planets. Write to me in Turkish.
+
+PATHS
+- This file:         BurcGorselleri\TALIMAT.txt
+- Reference images:  BurcGorselleri\ornekler   (6 finished tarot cards of my brand; read only)
+- Save the images in BurcGorselleri\sonuc      (exists, empty)
+- Work only inside this folder. Do not change, move or delete anything anywhere else.
+
+BEFORE THE FIRST IMAGE
+1. Read this whole file and look at all 6 reference images:
+   08-strength.png   the lion: how animals are drawn
+   11-justice.png    the scales
+   17-star.png       night blue ground, water poured from jars
+   18-moon.png       the moon's face, animals, water
+   19-sun.png        the sun's face, an animal, flowers
+   21-world.png      a figure, small animal heads in the corners
+2. If you cannot see them, generate images or save files here, stop and tell me which. Do not draw with code (SVG,
+   canvas, Python) and do not take pictures from the internet.
+
+FIRST FOUR, THEN WAIT
+Make sign-leo, sign-virgo, element-water and planet-saturn first. Put them side by side in sonuc\00-ilk-dort.jpg,
+show me and wait. Go on with the other 25 only when I write "devam".
+
+FOR EACH IMAGE
+1. If its file is already in sonuc, skip it. This way the work can stop and go on later.
+2. Generate one image. Send the whole STYLE section plus that image's lines, with the reference images as input.
+3. Check it: right subject and nothing extra, no text, everything inside the safe circle, faces and hands drawn
+   properly, colours and paper grain as in the references. Shrink it to 56 x 56 pixels: it must still be clear at once
+   what it is. If not, make it simpler and bigger.
+4. If something is wrong, generate it again. At most 4 tries; then keep the best one.
+5. Save as PNG, 1024 x 1024, under exactly the file name in the list.
+6. Add a line to sonuc\durum.txt: file name, number of tries, "ok" or what is still wrong.
+
+AT THE END
+Put all 29 side by side in sonuc\00-kontrol.jpg. Redo any that stands out: busier, smaller or in another style.
+If you reach a limit, stop and tell me the last finished one. When I write "devam", continue with the first missing one.
+
+
+==============================================================================
+STYLE (use with every image)
+==============================================================================
+
+These belong to the same world as the six tarot cards in the reference images: same drawing style, faces, colours and
+paper grain. Use the cards as a style reference only; every image is a new, much simpler drawing.
+
+FORMAT
+- Square, 1024 x 1024. My site cuts each image into a circle, so do not draw a circle, frame, border or badge.
+- The background colour fills the whole square to every edge, flat, with only the paper grain.
+- SAFE CIRCLE: the subject and every star sit inside a centred circle 820 px wide. Outside it there is only background.
+- One subject, centred, large: about 650 px at its longest side.
+
+STYLE
+- Contemporary flat illustration with a folk-art feeling, like a hand-printed poster: bold simple shapes, clean edges,
+  no outlines or only very thin dark-brown ones, no gradients, no 3D, no photorealism, no glossy light.
+- A fine, even paper grain / risograph texture over the whole image, slightly visible.
+- Faces: small dot eyes or calmly closed eyes, a gentle expression, round rosy cheek spots. Warm terracotta, brick-red
+  and sand skin tones, different from one person to the next. Modest clothing.
+- Few, big shapes. It is shown only 56 to 100 pixels wide: no small patterns, no scenery, no thin lines.
+- Around the subject at most three small four-pointed stars and three dots, in ochre or cream.
+- The subject stands out clearly from its background: light on dark grounds, dark on light grounds.
+
+COLOURS (use only these, plus white)
+- Brick red #C23A2C, deep wine #722F37, sand / cream #FEFAF4, warm paper #F1E4D3, ochre gold #D9A441,
+  dark cocoa brown #3A1D14, dusty teal #3E7C7B, night blue #243B5E
+
+NEVER
+- Text, letters, numbers, zodiac or planet symbols (glyphs).
+- Six-pointed stars, crosses, a star inside a crescent, or any other religious sign. Stars are always four-pointed.
+- Loose or unfinished parts, extra limbs, a second subject. Nothing scary.
+
+
+==============================================================================
+THE LIST
+==============================================================================
+The signs of one element share a background: fire brick red, earth ochre, air teal, water night blue.
+
+THE 12 SIGNS
+
+1. sign-aries.png (Koç)
+   Background: brick red #C23A2C
+   Subject: a proud ram's head in three-quarter view with two big curled cream horns, rosy cheeks, one small flame-shaped tuft on its forehead.
+
+2. sign-taurus.png (Boğa)
+   Background: ochre gold #D9A441
+   Subject: a gentle cocoa-brown bull's head from the front, wide cream horns, a wreath of small flowers and leaves around its neck.
+
+3. sign-gemini.png (İkizler)
+   Background: dusty teal #3E7C7B
+   Subject: twin young people shown to the shoulders, side by side, heads touching, one with dark hair and one with red hair, same cream clothes with a collar.
+
+4. sign-cancer.png (Yengeç)
+   Background: night blue #243B5E
+   Subject: a friendly brick-red crab from the front, both claws raised, a small wave under it.
+
+5. sign-leo.png (Aslan)
+   Background: brick red #C23A2C
+   Subject: a lion's face from the front, a large ochre mane shaped like sun rays, calm smile, rosy cheeks.
+
+6. sign-virgo.png (Başak)
+   Background: ochre gold #D9A441
+   Subject: a young woman shown to the shoulders, long dark hair, cream dress, a crown of wheat ears, one hand holding a single ear of wheat.
+
+7. sign-libra.png (Terazi)
+   Background: dusty teal #3E7C7B
+   Subject: one ochre-gold pair of scales with two equal, level pans, a small flower in each pan.
+
+8. sign-scorpio.png (Akrep)
+   Background: night blue #243B5E
+   Subject: a deep wine-red scorpion seen from above, tail curled up over its back in one clear curve, two claws.
+
+9. sign-sagittarius.png (Yay)
+   Background: brick red #C23A2C
+   Subject: a young archer shown to the waist, drawing one bow with one arrow pointing up to the right, cream tunic.
+
+10. sign-capricorn.png (Oğlak)
+   Background: ochre gold #D9A441
+   Subject: a white mountain goat standing on a rock in side view, long curved horns, small beard, four legs.
+
+11. sign-aquarius.png (Kova)
+   Background: dusty teal #3E7C7B
+   Subject: a young person shown to the waist, pouring one stream of cream water from a tilted ochre jar.
+
+12. sign-pisces.png (Balık)
+   Background: night blue #243B5E
+   Subject: two fish, one brick red and one cream, swimming in a circle nose to tail.
+
+THE 4 ELEMENTS
+
+13. element-fire.png (Ateş)
+   Background: brick red #C23A2C
+   Subject: one large flame of three layered tongues in wine red, ochre and cream.
+
+14. element-earth.png (Toprak)
+   Background: ochre gold #D9A441
+   Subject: two round cocoa hills with one big teal sprout of two leaves in front.
+
+15. element-air.png (Hava)
+   Background: dusty teal #3E7C7B
+   Subject: two large cream curls of wind and one feather carried by them.
+
+16. element-water.png (Su)
+   Background: night blue #243B5E
+   Subject: one large cream and teal water drop above two rounded waves.
+
+THE 3 QUALITIES
+
+17. quality-cardinal.png (Öncü)
+   Background: warm paper #F1E4D3
+   Subject: a round ochre compass, its brick-red needle pointing straight up, no letters on it.
+
+18. quality-fixed.png (Sabit)
+   Background: warm paper #F1E4D3
+   Subject: one old tree with a thick cocoa trunk, a round teal crown and strong roots.
+
+19. quality-mutable.png (Değişken)
+   Background: warm paper #F1E4D3
+   Subject: one butterfly with open brick-red and ochre wings, seen from above.
+
+THE 10 PLANETS
+
+20. planet-sun.png (Güneş)
+   Background: warm paper #F1E4D3
+   Subject: a round ochre sun with a calm smiling face, rosy cheeks and wavy rays, as on the reference card 19-sun.
+
+21. planet-moon.png (Ay)
+   Background: night blue #243B5E
+   Subject: one large ochre crescent moon with a sleeping face in profile, as on the reference card 18-moon.
+
+22. planet-mercury.png (Merkür)
+   Background: dusty teal #3E7C7B
+   Subject: one ochre sandal in side view with one large cream wing at the heel.
+
+23. planet-venus.png (Venüs)
+   Background: brick red #C23A2C
+   Subject: one oval ochre hand mirror with a cream rose lying across its handle.
+
+24. planet-mars.png (Mars)
+   Background: ochre gold #D9A441
+   Subject: one ancient helmet in side view, wine red with a brick-red crest, empty, no face.
+
+25. planet-jupiter.png (Jüpiter)
+   Background: night blue #243B5E
+   Subject: one thick ochre lightning bolt coming out of one round cream cloud.
+
+26. planet-saturn.png (Satürn)
+   Background: warm paper #F1E4D3
+   Subject: one ochre planet with two soft bands and one wide wine-red ring, tilted.
+
+27. planet-uranus.png (Uranüs)
+   Background: brick red #C23A2C
+   Subject: one teal planet with one thin cream ring standing almost upright.
+
+28. planet-neptune.png (Neptün)
+   Background: dusty teal #3E7C7B
+   Subject: one ochre trident with three prongs rising from two cream waves.
+
+29. planet-pluto.png (Plüton)
+   Background: night blue #243B5E
+   Subject: one small wine-red planet with a large cream heart-shaped area on it, and one tiny cream moon beside it.
