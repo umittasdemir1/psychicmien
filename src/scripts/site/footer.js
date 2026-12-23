@@ -4,7 +4,7 @@ import { holder } from "./hold.js";
 
 const heads = [...document.querySelectorAll(".footer-head button")];
 const phone = matchMedia("(max-width: 720px)");
-const grid = holder(document.querySelector(".footer-grid"));
+const grid = holder(document.querySelector(".site-footer"));
 const sync = () => { heads.forEach((b) => { b.disabled = !phone.matches; }); grid.free(); };
 phone.addEventListener("change", sync);
 sync();

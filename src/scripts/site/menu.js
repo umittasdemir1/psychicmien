@@ -30,7 +30,7 @@ document.addEventListener("keydown", (e) => {
 
 const home = menu.querySelector(".menu-home"), prefs = menu.querySelector(".menu-prefs");
 const pages = [...menu.querySelectorAll(".menu-page")];
-const room = holder(home, menu.querySelector(".menu-sheet"));
+const room = holder(home.querySelector(".menu-nav"), home); // only the list scrolls; language and currency stand still under it
 const show = (name, focus = true) => {
   room.free();
   home.hidden = prefs.hidden = !!name;

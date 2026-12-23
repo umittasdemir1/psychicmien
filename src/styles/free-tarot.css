@@ -816,7 +816,6 @@ main > .home-readings {
 @media (max-width: 720px) {
   .footer-grid:is(*, :has(> .footer-end:not(:has(.footer-social)):has(.footer-news[hidden]))) {
     grid-template-columns: minmax(0, 1fr);
-    align-content: start; /* held taller for a moment as a list closes (footer.js) */
     gap: 0;
   }
 

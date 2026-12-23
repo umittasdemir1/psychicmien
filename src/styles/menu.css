@@ -357,12 +357,14 @@
 /* No bar is drawn in the sheet or the panel: on phones too it took room, so a list that opened and made them scroll
    pushed every row and chevron sideways. */
 .menu-sheet,
+.menu-home,
 .prefs-pop {
   scrollbar-width: none;
   overflow-anchor: none;
 }
 
 .menu-sheet::-webkit-scrollbar,
+.menu-home::-webkit-scrollbar,
 .prefs-pop::-webkit-scrollbar {
   display: none;
 }
@@ -536,6 +538,22 @@
     background: var(--bg);
     color: var(--text);
     animation: menu-in 0.25s ease;
+  }
+
+  /* The account, the lists and the menus scroll on their own, fading out at the foot; the language and currency cards
+     under them never move, however many menus are open. */
+  .menu-home {
+    flex: 1 1 0;
+    min-block-size: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+  }
+
+  .menu-prefs {
+    flex: none;
+    touch-action: none;
   }
 
   /* The page behind stays still without locking its scrolling (on phones, overflow: hidden on the page sent it back
