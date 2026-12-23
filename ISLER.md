@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 45 · Sıradaki yeni numara: 48
+Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 48
 
 ## Senin işlerin
 
@@ -24,7 +24,6 @@ Son güncelleme: 2026-12-23 · Açık iş: 45 · Sıradaki yeni numara: 48
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
-- [ ] **47. Google izni:** Search Console bağlantısı kuruldu; Google'da bir kez izin ver, rakamları Claude doğrudan okusun.
 
 ## Claude'un işleri
 
@@ -69,3 +68,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
 - [x] **16. Arama ve ziyaret raporu** (2026-12-23): Google ilgisi Arapça burç sayfalarında; yasal sayfalardaki kırık bağlantılar bulundu, düzeltildi.
 - [x] **44. SEO taraması ve düzeltmeler** (2026-12-23): 1.472 sayfa tarandı; başlıklar, dil bağlantıları, site haritası ve Bing bildirimi düzeltildi.
+- [x] **47. Search Console bağlantısı** (2026-12-23): Claude Google rakamlarını artık doğrudan okuyor (yalnızca okuma).

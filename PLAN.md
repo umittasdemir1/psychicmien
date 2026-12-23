@@ -241,8 +241,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/SEO-GEO.md`, "Full check").
 - [ ] #45 **[Ben]** Bing'in IndexNow'da yeni anahtarı kabul ettiğini gör (deploy günlüğü; 403 ise uyarı çıkar), sonra Bing raporu.
 - [ ] #46 **[Sen]** WZ120005 ile WZ120010'un İngilizce ve Rusça adı + alt satırı aynı: panelde birini değiştir.
-- [ ] #47 **[Sen]** Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
-      Search Console API'yi aç, ilk kullanımda Google izni ver.
+- [x] #47 **[Sen + Ben]** (2026-12-23) Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
+      Search Console API açıldı, umit@wizyclub.com mülke sahip olarak eklendi; izin `D:\mcp-gsc\izin.py` ile verilir.
 - [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
 
 ## 7. Sonra (ayrıca karar)
