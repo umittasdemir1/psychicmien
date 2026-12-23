@@ -1,0 +1,338 @@
+﻿==============================================================================
+TASK: MAKE 56 MINOR ARCANA TAROT CARDS, ON YOUR OWN, FROM START TO FINISH
+==============================================================================
+
+You are working on my computer. Make all 56 images described in this file and save them. Work through the whole list
+without asking me between cards. Write to me in Turkish.
+
+PATHS
+- This file:         D:\TarotMinor\TALIMAT.txt
+- Reference images:  D:\TarotMinor\ornekler   (5 finished cards of the same deck; read only)
+- Save the cards in: D:\TarotMinor\kartlar    (exists, empty)
+- Work only inside D:\TarotMinor. Do not change, move or delete anything anywhere else.
+
+BEFORE THE FIRST CARD
+1. Read this whole file.
+2. Open and look at all 5 reference images:
+   01-magician.png   how the cup, coin, sword and wand look
+   04-emperor.png    seated figures: queens and kings
+   13-death.png      riders: knights
+   17-star.png       night scenes
+   20-judgement.png  several people, water
+3. If you cannot see these images, generate images, or save files in the folder above, stop and tell me which one.
+   Do not replace the images with drawings made by code (SVG, canvas, Python) or with pictures from the internet.
+
+FOR EACH CARD, IN THE ORDER OF THE LIST
+1. If its file is already in kartlar, skip it. This way the work can stop and go on later.
+2. Generate one image with your image generation tool. Send the whole STYLE section below plus that card's paragraph,
+   and give the reference images as input every time.
+3. Open the result and check it:
+   - the number of suit objects is exactly the number asked for (count them one by one)
+   - no text, numbers, border or frame
+   - the scene is in the upper 70%, the lowest 30% is empty sand paper
+   - faces, colours and paper grain match the reference images
+   - hands and faces are drawn properly
+4. If something is wrong, generate it again and say what to correct. At most 4 tries per card; then keep the best one.
+5. Save it as PNG, portrait 2:3, 1024 x 1536, under exactly the file name in the card's heading. Do not stretch it.
+6. Add a line to D:\TarotMinor\durum.txt: file name, number of tries, "ok" or what is still wrong.
+
+Make the four aces first (22, 36, 50, 64) and compare them with the reference images side by side. If their style is
+off, correct your approach and redo them before going on with the rest in order.
+
+IF YOU REACH A LIMIT
+Stop, and tell me the last finished card and when you can go on. When I write "devam", continue with the first card
+that is missing from kartlar.
+
+AT THE END
+1. Check that kartlar holds exactly 56 PNG files with the names in the list.
+2. Look at the cards of each suit together; redo any that stands out from the others.
+3. Tell me in Turkish how many are done and which ones in durum.txt still have a problem.
+
+
+==============================================================================
+STYLE (use with every card)
+==============================================================================
+
+I am making the 56 Minor Arcana cards of a tarot deck for my brand. The 22 Major Arcana are finished: the five images in
+D:\TarotMinor\ornekler are from that deck. Match them exactly: same drawing style, faces, proportions, colours, paper grain and layout.
+Use them only as a style reference; every new card is a new scene.
+
+FORMAT
+- Portrait 2:3 (1024 x 1536 px), one single full-bleed illustration. No card frame, no border, no rounded corners.
+- No text, letters, numbers, roman numerals or card names anywhere in the image (I add them myself).
+- As in the reference images: the whole scene, with every counted object, stays in the upper 70% of the image. The lowest
+  30% is empty, plain warm sand paper, with at most a tiny tuft of grass.
+
+STYLE
+- Contemporary flat illustration with a folk-art feeling, like a hand-printed poster: bold simple shapes, clean edges,
+  no outlines or only very thin dark-brown ones, no gradients, no 3D, no photorealism, no glossy light.
+- A fine, even paper grain / risograph texture over the whole image, slightly visible.
+- Figures are stylised and friendly: simple faces with small dot eyes, a calm or gentle expression, round rosy cheek
+  spots, elongated graceful limbs, warm terracotta / brick-red / sand skin tones (vary them between cards).
+- Decorative, balanced, poster-like compositions: wavy line clouds, simple four- and eight-point stars, small dots and
+  sparkles, stylised leaves, flowers and grasses, gentle hills. Modest clothing on every figure.
+
+COLOURS (use only these, plus white; each card leans on 3-4 of them)
+- Brick red #C23A2C
+- Deep wine #722F37
+- Sand / cream #FEFAF4 and warm paper #F1E4D3
+- Ochre gold #D9A441
+- Dark cocoa brown #3A1D14 (shadows, hair, details)
+- Cool accents: dusty teal #3E7C7B or night blue #243B5E
+
+THE FOUR SUITS (each object looks the same on every card, as on the table in the reference Magician card)
+- Wands: a straight dark cocoa wooden staff with a few small leaves. Suit colours: brick red and ochre, teal leaves.
+- Cups: a rounded ochre-gold goblet with a simple cream leaf pattern. Suit colours: teal, cream and gold.
+- Swords: a straight cream blade, ochre-gold hilt, cocoa grip. Suit colours: night blue, cream and wine red.
+- Pentacles: a round ochre-gold coin with one plain wine-red five-point star. Suit colours: ochre, cocoa and teal green.
+
+COUNTING IS CRITICAL
+- Show exactly the number of suit objects I ask for: no more, no fewer. Every one is fully visible, separate and easy to
+  count, never hidden or cut off. Do not add the suit's object as decoration anywhere else.
+
+MOOD
+- Warm, hopeful, a little mystical, never scary or gory. Even the hard cards are symbolic and calm.
+
+
+==============================================================================
+WANDS  22-35
+==============================================================================
+
+--- 22 · 22-ace-of-wands.png ---
+
+Card: Ace of Wands. One large wooden wand stands upright in the centre, held from below by a single hand coming out of a curling cloud. Fresh leaves sprout from the wand and golden sparks spread around its tip. Gentle hills and a small distant castle behind. Exactly one wand. Mood: a spark, inspiration, a new passion.
+
+--- 23 · 23-two-of-wands.png ---
+
+Card: Two of Wands. A figure in a brick-red cloak stands on a castle terrace, holding a small globe in one hand and looking out over sea and hills. One wand in their other hand, one wand fixed upright to the wall on the opposite side. Exactly two wands. Mood: planning, choosing a direction.
+
+--- 24 · 24-three-of-wands.png ---
+
+Card: Three of Wands. A figure seen from behind stands on a hilltop, looking at three small sailing boats on a golden sea. Three tall wands are planted in the ground: one on the left, two on the right. Exactly three wands. Mood: expansion, looking ahead.
+
+--- 25 · 25-four-of-wands.png ---
+
+Card: Four of Wands. Four tall wands stand in a row and carry a rich garland of flowers and fruit, like a festive gate. Two happy figures dance under it with raised bouquets, a small castle behind. Exactly four wands. Mood: celebration, home, harmony.
+
+--- 26 · 26-five-of-wands.png ---
+
+Card: Five of Wands. Five young people in differently coloured clothes playfully cross their wands in the air, as in a lively game. Each holds one wand, the five wands clearly separate. Energetic, no one is hurt. Exactly five wands. Mood: competition, lively disagreement.
+
+--- 27 · 27-six-of-wands.png ---
+
+Card: Six of Wands. A rider with a laurel wreath sits on a cream horse, holding one wand with a wreath tied to it. Behind them five more wands stand upright in an even row, carried by a cheering crowd shown as simple small heads. Exactly six wands. Mood: victory, recognition.
+
+--- 28 · 28-seven-of-wands.png ---
+
+Card: Seven of Wands. A determined figure stands on a green hilltop, holding one wand across the body with both hands. Six wands rise from below the hill, evenly spaced in a row. Exactly seven wands. Mood: standing your ground, courage.
+
+--- 29 · 29-eight-of-wands.png ---
+
+Card: Eight of Wands. Eight wands with small leaves fly through an open sky, all parallel on the same diagonal, evenly spaced. Wavy clouds and small stars around them, a river and hills below. No people. Exactly eight wands. Mood: speed, news, movement.
+
+--- 30 · 30-nine-of-wands.png ---
+
+Card: Nine of Wands. A tired but steady figure with a simple cloth band around the head leans on one wand. Behind them eight wands stand upright like a fence, four on each side. Exactly nine wands. Mood: resilience, the last effort.
+
+--- 31 · 31-ten-of-wands.png ---
+
+Card: Ten of Wands. A figure walks toward a small village carrying a large bundle of ten wands in both arms, the wands fanned out at the top so each one can be counted. The figure leans forward slightly. Exactly ten wands. Mood: burden, responsibility, nearly there.
+
+--- 32 · 32-page-of-wands.png ---
+
+Card: Page of Wands. A curious young person in an ochre tunic with a small flame pattern and a feathered hat stands in a sunny land, holding one tall wand with both hands and looking up at its sprouting leaves. A small salamander at their feet. Exactly one wand. Mood: enthusiasm, discovery, good news.
+
+--- 33 · 33-knight-of-wands.png ---
+
+Card: Knight of Wands. A bold rider in a flame-patterned brick-red cloak sits on a rearing chestnut horse, one wand raised high. Ochre dunes behind. Exactly one wand. Mood: action, adventure, passion.
+
+--- 34 · 34-queen-of-wands.png ---
+
+Card: Queen of Wands. A warm, confident queen with a golden crown sits on a throne decorated with sunflowers and carved lions. One wand in one hand, one sunflower in the other, a small black cat sits at her feet. Exactly one wand. Mood: warmth, confidence, charisma.
+
+--- 35 · 35-king-of-wands.png ---
+
+Card: King of Wands. A confident king with a flame-shaped golden crown and a brick-red robe sits on a throne decorated with lions and salamanders, holding one sprouting wand upright. A small salamander beside the throne. Exactly one wand. Mood: vision, leadership, boldness.
+
+
+==============================================================================
+CUPS  36-49
+==============================================================================
+
+--- 36 · 36-ace-of-cups.png ---
+
+Card: Ace of Cups. One large golden cup rests on an open hand coming out of a curling cloud. Five thin streams of water flow over its rim into a teal pool with water lilies, a white dove flies down above it. Exactly one cup. Mood: new love, an open heart.
+
+--- 37 · 37-two-of-cups.png ---
+
+Card: Two of Cups. Two figures face each other and gently raise one golden cup each, as in a promise. Between them, above the cups, a small winged lion head and a flower garland. Exactly two cups. Mood: partnership, attraction, mutual care.
+
+--- 38 · 38-three-of-cups.png ---
+
+Card: Three of Cups. Three friends dance in a circle in a garden, each raising one golden cup so the three cups meet in the middle at the top. Pumpkins, grapes and flowers at their feet. Exactly three cups. Mood: friendship, celebration.
+
+--- 39 · 39-four-of-cups.png ---
+
+Card: Four of Cups. A thoughtful figure sits cross-legged under a leafy tree with folded arms. Three golden cups stand in a row on the grass in front of them; a small cloud with a hand offers a fourth cup from the side. Exactly four cups. Mood: contemplation, an offer not yet seen.
+
+--- 40 · 40-five-of-cups.png ---
+
+Card: Five of Cups. A figure in a dark cocoa cloak looks down at three tipped-over golden cups on the ground in front of them; two cups stand upright behind them. A river, a small bridge and a little house in the distance. Exactly five cups. Mood: regret, and what still remains.
+
+--- 41 · 41-six-of-cups.png ---
+
+Card: Six of Cups. In an old courtyard garden, an older child hands a golden cup filled with white flowers to a younger child. Five more flower-filled cups stand around them: one on a stone pedestal, four in a row in front. Innocent and tender. Exactly six cups. Mood: childhood memories, kindness.
+
+--- 42 · 42-seven-of-cups.png ---
+
+Card: Seven of Cups. A figure seen from behind looks up in wonder at seven golden cups floating on clouds, three in the upper row and four in the lower row. Each cup holds one thing: a small castle, jewels, a laurel wreath, a friendly dragon, a snake, a glowing veiled figure, a smiling mask. Exactly seven cups. Mood: choices, daydreams, imagination.
+
+--- 43 · 43-eight-of-cups.png ---
+
+Card: Eight of Cups. At night a cloaked figure with a walking staff walks away toward mountains along a river. In the foreground eight golden cups are stacked in two rows, five below and three above, with a gap in the upper row. A calm moon with a sleeping face above. Exactly eight cups. Mood: leaving, seeking something deeper.
+
+--- 44 · 44-nine-of-cups.png ---
+
+Card: Nine of Cups. A content, round-cheeked figure sits on a wooden bench with folded arms and a happy smile. Behind them, on a high curved shelf with a teal cloth, nine golden cups stand in one row. Exactly nine cups. Mood: a wish come true, satisfaction.
+
+--- 45 · 45-ten-of-cups.png ---
+
+Card: Ten of Cups. Ten golden cups form an arch across the sky, like a rainbow. Under it a couple stand with their arms around each other and raise their free hands, two children dance beside them; a small house, trees and a stream behind. Exactly ten cups. Mood: family happiness, lasting joy.
+
+--- 46 · 46-page-of-cups.png ---
+
+Card: Page of Cups. A dreamy young person in a flower-patterned tunic and a soft teal hat stands by the sea, holding one golden cup with a small fish peeking out of it, and they look at each other. Exactly one cup. Mood: imagination, a gentle message.
+
+--- 47 · 47-knight-of-cups.png ---
+
+Card: Knight of Cups. A graceful rider with small wings on the helmet sits on a calm, slowly walking cream horse, holding one golden cup out in front. A river winds through soft hills. Exactly one cup. Mood: romance, an invitation.
+
+--- 48 · 48-queen-of-cups.png ---
+
+Card: Queen of Cups. A tender queen in flowing teal and cream robes sits on a shell-shaped throne at the edge of the sea, looking at one ornate golden cup with a lid held in both hands. Small pebbles and waves around. Exactly one cup. Mood: compassion, intuition.
+
+--- 49 · 49-king-of-cups.png ---
+
+Card: King of Cups. A calm king in a teal and wine-red robe sits on a stone throne that floats on gentle waves, one golden cup in one hand and a short sceptre in the other. A small fish leaps on one side, a small sailing boat on the other. Exactly one cup. Mood: emotional balance, wisdom.
+
+
+==============================================================================
+SWORDS  50-63
+==============================================================================
+
+--- 50 · 50-ace-of-swords.png ---
+
+Card: Ace of Swords. One large upright sword is held by a hand coming out of a curling cloud. A golden crown circles its tip, with an olive branch and a palm branch hanging from it. Ochre mountains below. Exactly one sword. Mood: clarity, truth, a breakthrough.
+
+--- 51 · 51-two-of-swords.png ---
+
+Card: Two of Swords. A seated figure in a cream robe wears a simple cloth blindfold and holds two long swords crossed over the chest, one in each hand, pointing up and outward. A calm sea with small rocks and a thin moon behind. Exactly two swords. Mood: a difficult choice, a pause.
+
+--- 52 · 52-three-of-swords.png ---
+
+Card: Three of Swords. A large brick-red heart floats in the centre of the sky, three swords pass through it and meet in the middle: one straight from above, two crossed. Soft grey-blue clouds and fine rain lines around. Symbolic, no blood. No people. Exactly three swords. Mood: heartache, honest release.
+
+--- 53 · 53-four-of-swords.png ---
+
+Card: Four of Swords. A figure rests peacefully on a long cushioned bench with closed eyes and hands folded, clearly asleep. Three swords hang point down on the wall above in a row, one sword lies along the side of the bench. A small colourful stained-glass window with leaves and stars. Exactly four swords. Mood: rest, recovery.
+
+--- 54 · 54-five-of-swords.png ---
+
+Card: Five of Swords. A figure with a slight smirk stands in front, holding three swords in their arms; two more swords lie on the ground. Two small figures walk away toward the sea with lowered heads, jagged clouds above. No one is hurt. Exactly five swords. Mood: conflict, a hollow win.
+
+--- 55 · 55-six-of-swords.png ---
+
+Card: Six of Swords. A ferryman pushes a simple wooden boat across calm water with a pole; a cloaked adult and a small child sit in it, seen from behind. Six swords stand upright in a row at the front of the boat. A quiet far shore. Exactly six swords. Mood: transition, moving to calmer waters.
+
+--- 56 · 56-seven-of-swords.png ---
+
+Card: Seven of Swords. A figure tiptoes away from a camp of striped tents, looking back over the shoulder, carrying five swords in their arms. Two more swords stay standing in the ground behind them. Exactly seven swords. Mood: strategy, secrecy.
+
+--- 57 · 57-eight-of-swords.png ---
+
+Card: Eight of Swords. A standing figure in a wine-red dress wears a loose cloth blindfold and a loose ribbon around the arms. Eight swords stand in the ground around them, four on each side, with a clear open path in front. A castle on a hill behind. Gentle, not frightening. Exactly eight swords. Mood: feeling stuck, a way out not yet seen.
+
+--- 58 · 58-nine-of-swords.png ---
+
+Card: Nine of Swords. At night a figure sits up in bed with their face in their hands. Nine swords hang horizontally on the dark wall behind, one above the other, evenly spaced. The quilt is patterned with flowers and stars. Exactly nine swords. Mood: worry, sleepless thoughts.
+
+--- 59 · 59-ten-of-swords.png ---
+
+Card: Ten of Swords. A figure lies on the ground by a calm lake, covered by a long brick-red cloak, as if in a deep sleep. Ten swords stand upright in the ground in one even row behind them, none touching the figure. A golden sunrise under a dark sky. Symbolic, no blood, no injury. Exactly ten swords. Mood: an ending, and the first light after it.
+
+--- 60 · 60-page-of-swords.png ---
+
+Card: Page of Swords. An alert young person stands on a windy hill, holding one sword upright with both hands and looking to the side. Hair and scarf blow in the wind, wavy clouds and a few birds in the sky. Exactly one sword. Mood: curiosity, a quick mind.
+
+--- 61 · 61-knight-of-swords.png ---
+
+Card: Knight of Swords. A rider in light armour and a flying cloak gallops forward on a cream horse, one sword raised ahead. Wind-bent trees and fast, wavy clouds. Exactly one sword. Mood: ambition, speed, directness.
+
+--- 62 · 62-queen-of-swords.png ---
+
+Card: Queen of Swords. A clear-eyed, dignified queen sits upright on a stone throne carved with butterflies, one sword held straight up in one hand, the other hand open in welcome. Clouds low behind her, one bird above. Exactly one sword. Mood: honesty, independence, clear judgement.
+
+--- 63 · 63-king-of-swords.png ---
+
+Card: King of Swords. A serious, fair king in a night-blue robe sits facing the viewer on a high-backed throne carved with butterflies, one upright sword in his hand. Tall trees and calm clouds behind. Exactly one sword. Mood: reason, authority, fairness.
+
+
+==============================================================================
+PENTACLES  64-77
+==============================================================================
+
+--- 64 · 64-ace-of-pentacles.png ---
+
+Card: Ace of Pentacles. One large golden coin with a wine-red five-point star rests on an open hand coming out of a curling cloud. Below, a garden with white lilies and an arch of roses opening to distant mountains. Exactly one coin. Mood: a new opportunity, prosperity.
+
+--- 65 · 65-two-of-pentacles.png ---
+
+Card: Two of Pentacles. A playful figure in a tall hat dances on one foot, juggling two large golden coins joined by a ribbon in the shape of an infinity loop. Two small boats ride big waves behind. Exactly two coins. Mood: balance, flexibility.
+
+--- 66 · 66-three-of-pentacles.png ---
+
+Card: Three of Pentacles. A young craftsperson on a low bench carves a stone arch, while two people beside them hold an open plan. Three golden coins are set into the arch above in a triangle. Exactly three coins. Mood: teamwork, skill.
+
+--- 67 · 67-four-of-pentacles.png ---
+
+Card: Four of Pentacles. A crowned figure sits on a square stone seat hugging one large golden coin to the chest. One coin balances on the crown, one lies under each foot. A town behind. Exactly four coins. Mood: holding on, security, control.
+
+--- 68 · 68-five-of-pentacles.png ---
+
+Card: Five of Pentacles. Two figures wrapped in patched cloaks walk close together through gentle snow, one leaning on a crutch. Behind them glows a warm arched window with five golden coins in its pattern, arranged like a small tree. Exactly five coins. Mood: hardship, help that is near.
+
+--- 69 · 69-six-of-pentacles.png ---
+
+Card: Six of Pentacles. A well-dressed figure holds balanced scales in one hand and drops small plain grains of gold into the open hands of two kneeling people. Six large golden star coins float in the sky, three on each side. Exactly six star coins. Mood: generosity, fairness.
+
+--- 70 · 70-seven-of-pentacles.png ---
+
+Card: Seven of Pentacles. A gardener leans on a hoe and looks thoughtfully at a tall leafy bush. Six golden coins grow on the bush like fruit, one coin lies on the ground at their feet. Exactly seven coins. Mood: patience, waiting for the harvest.
+
+--- 71 · 71-eight-of-pentacles.png ---
+
+Card: Eight of Pentacles. A focused craftsperson sits at a workbench, carving the star into one golden coin with a small hammer and chisel. Six finished coins hang in a column on a wooden post, one more leans against the bench. Exactly eight coins. Mood: practice, dedication, craft.
+
+--- 72 · 72-nine-of-pentacles.png ---
+
+Card: Nine of Pentacles. An elegant figure in a flower-patterned ochre robe stands in a lush vineyard, a small falcon on their gloved hand and a snail on the ground. Nine golden coins sit among the vines, five on the left and four on the right. Exactly nine coins. Mood: independence, comfort, self-reliance.
+
+--- 73 · 73-ten-of-pentacles.png ---
+
+Card: Ten of Pentacles. A white-haired elder in a grape-patterned robe sits by an archway with two cream dogs; a couple and a small child stand under the arch, a family house behind. Ten golden coins are spread evenly over the scene, five down the left side and five down the right side. Exactly ten coins. Mood: legacy, family, lasting wealth.
+
+--- 74 · 74-page-of-pentacles.png ---
+
+Card: Page of Pentacles. A studious young person stands in a flowering meadow, holding one large golden coin up with both hands and looking at it in wonder. A ploughed field and small trees behind. Exactly one coin. Mood: learning, a promising start.
+
+--- 75 · 75-knight-of-pentacles.png ---
+
+Card: Knight of Pentacles. A patient rider sits on a sturdy dark cocoa horse that stands completely still, holding one golden coin and looking at it. Ploughed ochre fields behind, oak leaves on the helmet. Exactly one coin. Mood: reliability, steady work.
+
+--- 76 · 76-queen-of-pentacles.png ---
+
+Card: Queen of Pentacles. A nurturing queen sits on a throne carved with fruit and goats under an arch of roses, holding one large golden coin in her lap. A small rabbit in the grass beside her. Exactly one coin. Mood: care, practical wisdom, abundance.
+
+--- 77 · 77-king-of-pentacles.png ---
+
+Card: King of Pentacles. A prosperous king in a grape-patterned wine-red robe sits on a throne carved with bull heads, surrounded by vines, one golden coin resting on his knee and a sceptre in his other hand. A castle behind. Exactly one coin. Mood: success, stability, generosity.
