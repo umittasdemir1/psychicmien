@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 50
+Son güncelleme: 2026-12-23 · Açık iş: 45 · Sıradaki yeni numara: 51
 
 ## Senin işlerin
 
@@ -24,6 +24,7 @@ Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 50
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
+- [ ] **50. Burç sayfasına 17 küçük görsel:** Masaüstündeki BurcGorselleri klasörünü ChatGPT'ye ver; bitince Claude siteye ekler.
 
 ## Claude'un işleri
 
@@ -51,7 +52,7 @@ Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 50
 
 ## Birlikte
 
-- [ ] **37. 56 minör tarot kartı:** 55'i tamam; Beşli Değnek'te altı değnek var, ChatGPT düzeltecek. Sonra kartların anlamları yazılıp siteye eklenir.
+- [ ] **37. 56 minör tarot kartı:** Resimlerin 56'sı da tamam. Sırada kartların anlamlarını yazıp siteye eklemek var; kimin yazacağına sen karar vereceksin.
 - [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
