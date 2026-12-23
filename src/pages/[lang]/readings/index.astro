@@ -6,6 +6,7 @@ import Banner from "../../../components/Banner.astro";
 import { Image } from "astro:assets";
 import { localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
+import { breadcrumbLd, ldGraph } from "../../../lib/seo";
 import { useT, type UiKey } from "../../../i18n/ui";
 import { popularListings, readingCategories } from "../../../lib/shop";
 
@@ -21,9 +22,14 @@ const picks = [
   { id: "", label: t("filter.all"), art: art("all") },
   ...readingCategories.map((c) => ({ id: c as string, label: t(`filter.${c}` as UiKey), art: art(c) })),
 ];
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: t("nav.allTypes"), href: localeUrl(lang, "readings") },
+]);
 ---
 
 <Base lang={lang} title={t("seo.readings.title")} description={t("seo.readings.description")} path="readings">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
   <div class="screen">
   <!-- As a reading type's page: the picture of all the types, under it the breadcrumb, the title and the text. -->
   <section class="type-hero">

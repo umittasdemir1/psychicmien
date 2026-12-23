@@ -35,6 +35,7 @@ const group = letter ? book.letters.find((l) => l.letter === letter)! : book.let
 const dream = id ? book.dream(id)! : undefined;
 const page = id ? book.page(id)! : undefined;
 const path = `dream-meanings/${letter ? group.slug : id}`;
+// A letter's page has no counterpart in another language (each has its own alphabet and dream names).
 const letterTitle = fill(u.letterTitle, { letter: group.letter });
 // a dream page's description, at most 160 characters (what a search result shows): its lead, then as many of the dream's
 // versions as fit; a lead too long alone is cut at a word
@@ -65,7 +66,7 @@ const related: Dream[] = dream ? book.related(dream.id) : [];
 const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${book.updated}T00:00:00Z`));
 ---
 
-<Base lang={lang} title={title} description={description} path={path}>
+<Base lang={lang} title={title} description={description} path={path} alternates={letter ? [lang] : LOCALES} switchPath={letter ? "dream-meanings" : path}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(ld, breadcrumbLd(Astro.site, crumbs))} />
   <div class="screen guide-page">
     <section class="page-hero">

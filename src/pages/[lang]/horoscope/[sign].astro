@@ -9,7 +9,7 @@ import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { popularListings, readingForSign } from "../../../lib/shop";
 import { daily, horoscopeFor } from "../../../lib/horoscopes";
-import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
+import { breadcrumbLd, fitDescription, ldGraph, orgId } from "../../../lib/seo";
 import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../lib/zodiac";
 import { fill, guide, paras, type GuideUi } from "../../../lib/guides";
 import { ZODIAC_FACTS } from "../../../lib/guides-source";
@@ -35,7 +35,9 @@ const word = (k: string) => g.ui[k as keyof GuideUi] ?? k;
 const dateLabel = daily.date
   ? new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${daily.date}T00:00:00Z`))
   : null;
-const description = text ? `${name} (${range}): ${text.slice(0, 140).replace(/\s+\S*$/, "")}…` : `${name} ${range} · ${t("horoscope.today")}`;
+// "Aquarius horoscope today", as people search for it: the heading over the day's text and the start of the description.
+const signToday = t("horoscope.signToday", { sign: name });
+const description = fitDescription(text ? `${signToday} (${range}): ${text}` : `${signToday} (${range})`);
 const pageUrl = new URL(localeUrl(lang, `horoscope/${sign}`), Astro.site).href;
 const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("nav.home"), href: localeUrl(lang) },
@@ -45,7 +47,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
 // Today's text as an article, dated with the day it was written for (it changes every day at the same address).
 const articleLd = text && daily.date ? {
   "@type": "Article",
-  headline: `${name} · ${t("horoscope.today")}${dateLabel ? ` · ${dateLabel}` : ""}`,
+  headline: `${signToday}${dateLabel ? ` · ${dateLabel}` : ""}`,
   description,
   inLanguage: tag,
   datePublished: daily.generatedAt ?? `${daily.date}T00:00:00Z`,
@@ -80,7 +82,7 @@ const articleLd = text && daily.date ? {
     <div class="container">
       <article class="reading-text">
         <header>
-          <h2>{t("horoscope.today")}</h2>
+          <h2>{signToday}</h2>
           {dateLabel && <time class="muted" datetime={daily.date}>{dateLabel}</time>}
         </header>
         <p>{text ?? t("horoscope.pending")}</p>

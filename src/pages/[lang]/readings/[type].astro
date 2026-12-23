@@ -44,7 +44,7 @@ const guideUi = guide(lang).ui;
 const guideLink = type === "dream" ? { href: localeUrl(lang, "dream-meanings"), label: dreamBook(lang).ui.title } : type === "coffee" ? { href: localeUrl(lang, "coffee-reading"), label: guideUi.coffeeTitle } : type === "tarot" ? { href: localeUrl(lang, "tarot-cards"), label: guideUi.tarotTitle } : null;
 ---
 
-<Base lang={lang} title={title} description={text} path={`readings/${type}`}>
+<Base lang={lang} title={t(`seo.type.${type}` as UiKey)} description={`${text} ${t("seo.type.tail")}`} path={`readings/${type}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
   <div class="screen">
     <section class="type-hero">

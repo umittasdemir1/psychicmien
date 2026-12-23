@@ -18,6 +18,7 @@ import { savedDataUrl } from "../lib/saved-data";
 import fx from "../data/fx/rates.json";
 import { SITE, SALE } from "../config/site";
 import { BUILD } from "../lib/build";
+import { fitDescription, pageTitle } from "../lib/seo";
 
 interface Props {
   lang: Locale;
@@ -25,6 +26,8 @@ interface Props {
   description: string;
   /** The page's path without the locale prefix ("" for home), used for hreflang links and the language switcher. */
   path: string;
+  /** Where the language switcher leads, when the page itself has no counterpart in the other languages (default: path). */
+  switchPath?: string;
   /** Absolute URL of the social preview image, if the page has a better one than the default. */
   image?: string | null;
   /** The languages this page really exists in, for hreflang (default: all). A reading not yet translated into a
@@ -35,10 +38,11 @@ interface Props {
   bare?: boolean;
 }
 
-const { lang, title, description, path, image, alternates = LOCALES, bare = false } = Astro.props;
+const { lang, title, path, switchPath = path, image, alternates = LOCALES, bare = false } = Astro.props;
+const description = fitDescription(Astro.props.description);
 const t = useT(lang);
 const meta = LOCALE_META[lang];
-const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const fullTitle = pageTitle(title);
 const canonical = new URL(localeUrl(lang, path), Astro.site);
 // The page's own preview picture, else the site's (public/images/og.jpg, made by scripts/make-og-image.mjs).
 const shareImage = image ?? new URL("/images/og.jpg", Astro.site).href;
@@ -95,7 +99,7 @@ const fontPreload = [
     </script>
     <link rel="canonical" href={canonical} />
     {alternates.includes(lang) && alternates.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].tag} href={new URL(localeUrl(l, path), Astro.site)} />)}
-    {alternates.includes(lang) && <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />}
+    {alternates.includes(lang) && alternates.includes("en") && <link rel="alternate" hreflang="x-default" href={new URL(localeUrl("en", path), Astro.site)} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -120,7 +124,7 @@ const fontPreload = [
     <StarSymbol />
     <a class="skip-link" href="#main">{t("a11y.skip")}</a>
     <Announcement lang={lang} />
-    <Header lang={lang} path={path} />
+    <Header lang={lang} path={switchPath} />
     <script is:inline>
       // Every section is at least one screen tall (src/styles/sections.css): the first one the screen less
       // the announcement bar and the header (--chrome), the others the screen less the bar alone (--bar), which stays
@@ -161,7 +165,7 @@ const fontPreload = [
     <main id="main">
       <slot />
     </main>
-    {!bare && <Footer lang={lang} path={path} />}
+    {!bare && <Footer lang={lang} path={switchPath} />}
     <SavedDialog lang={lang} />
     <AccountKit lang={lang} />
     {cartOn && <CartDrawer lang={lang} />}

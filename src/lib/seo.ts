@@ -10,6 +10,21 @@ import { localeUrl } from "../i18n/url";
 
 const abs = (site: URL | undefined, path: string) => new URL(path, site).href;
 
+/** A search result shows about this much of a title and a description. */
+const TITLE_MAX = 60, DESCRIPTION_MAX = 160;
+
+/** The <title>: with the brand after it when both fit, else the title alone. */
+export const pageTitle = (title: string) => {
+  const full = `${title} | ${SITE.name}`;
+  return title === SITE.name || [...full].length > TITLE_MAX ? title : full;
+};
+
+/** A description cut at a word where a search result would cut it. */
+export const fitDescription = (text: string, max = DESCRIPTION_MAX) => {
+  const chars = [...text];
+  return chars.length <= max ? text : `${chars.slice(0, max - 1).join("").replace(/\s+\S*$/, "").replace(/[\s,;:.–-]+$/, "")}…`;
+};
+
 /** The site's owner, one id everywhere so every page's markup points at the same entity. */
 export const orgId = (site: URL | undefined) => `${abs(site, "/")}#organization`;
 

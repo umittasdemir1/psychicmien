@@ -7,6 +7,7 @@ import Spot from "../../components/Spot.astro";
 import FreeTarot from "../../components/FreeTarot.astro";
 import { localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
+import { breadcrumbLd, ldGraph } from "../../lib/seo";
 import { useT } from "../../i18n/ui";
 import { guide } from "../../lib/guides";
 
@@ -14,9 +15,14 @@ export const getStaticPaths = localePaths;
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: t("tarot.title"), href: localeUrl(lang, "free-tarot") },
+]);
 ---
 
 <Base lang={lang} title={t("seo.tarot.title")} description={t("seo.tarot.description")} path="free-tarot">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
   <div class="screen">
   <section class="page-hero">
     <Spot name="ink-stars" side="start" at="45%" size={260} vw={17} tilt={-4} />

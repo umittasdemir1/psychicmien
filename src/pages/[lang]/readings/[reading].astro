@@ -20,7 +20,7 @@ import { useT, type UiKey } from "../../../i18n/ui";
 import { SALE, SITE, saleOffText } from "../../../config/site";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
-  categoriesOf, imageSized, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
+  categoriesOf, imageSized, listingSeoTitle, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
   type Listing,
 } from "../../../lib/shop";
 import { cartPlan, maxQuantity } from "../../../lib/whop";
@@ -123,7 +123,7 @@ const srcsetOf = (full: string) => (["570xN", "794xN", "1140xN"] as const).map((
 const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
 ---
 
-<Base lang={lang} title={name} description={description} path={`readings/${readingPath(listing)}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? imageSized(mainImg.full, "1140xN") : null}>
+<Base lang={lang} title={listingSeoTitle(listing, lang)} description={description} path={`readings/${readingPath(listing)}`} alternates={LOCALES.filter((l) => l === "en" || listingText(listing, l).lang === l)} image={mainImg ? imageSized(mainImg.full, "1140xN") : null}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(productLd, crumbsLd)} />
   {mainImg && <link slot="head" rel="preconnect" href={new URL(mainImg.full).origin} />}
   {untranslated && <meta slot="head" name="robots" content="noindex" />}

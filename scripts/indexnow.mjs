@@ -8,7 +8,7 @@
 // Never fails the deploy: errors are printed and the script exits 0.
 import { readFile } from "node:fs/promises";
 
-const KEY = "b58213d1ba4c67d725bf645799e87a8d";
+const KEY = "9f3d69fed40de67c35c5500c99fa55c6";
 const HOST = "wizyclub.com";
 
 try {
@@ -19,13 +19,22 @@ try {
   if (!urls.length) {
     console.log("IndexNow: nothing to send");
   } else {
-    const res = await fetch("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls.slice(0, 10000) }),
-      signal: AbortSignal.timeout(30_000),
-    });
-    console.log(`IndexNow: ${urls.length} URLs, HTTP ${res.status}`);
+    // Each engine is told by itself: they answer for themselves (Bing refused the first key while Yandex took it).
+    await Promise.all(["www.bing.com", "yandex.com"].map(async (engine) => {
+      try {
+        const res = await fetch(`https://${engine}/indexnow`, {
+          method: "POST",
+          headers: { "content-type": "application/json; charset=utf-8" },
+          body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls.slice(0, 10000) }),
+          signal: AbortSignal.timeout(30_000),
+        });
+        const line = `IndexNow, ${engine}: ${urls.length} URLs, HTTP ${res.status}`;
+        // "::warning::" shows on the run's page in GitHub, so a refusal does not go unseen
+        console.log(res.ok ? line : `::warning::${line} ${(await res.text()).slice(0, 200)}`);
+      } catch (e) {
+        console.log(`::warning::IndexNow, ${engine}: ${e instanceof Error ? e.message : e}`);
+      }
+    }));
   }
 } catch (e) {
   console.error(`IndexNow skipped: ${e instanceof Error ? e.message : e}`);

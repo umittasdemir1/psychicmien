@@ -155,6 +155,24 @@ export const mainCategory = (listing: Listing): Category | undefined => {
 /** The reading types that have at least one listing, in CATEGORIES order (menu and filter chips). */
 export const readingCategories: Category[] = CATEGORIES.filter((c) => listings.some((l) => categoriesOf(l).includes(c)));
 
+/**
+ * A reading's <title>: its name; when others share it, the line under the name after it, as much of it as fits a search
+ * result and still tells them apart.
+ */
+export function listingSeoTitle(listing: Listing, lang: Locale): string {
+  const key = (s: string) => s.toLocaleLowerCase(lang);
+  const { name, detail } = listingText(listing, lang);
+  const same = listings.filter((l) => l.id !== listing.id).map((l) => listingText(l, lang)).filter((x) => key(x.name) === key(name));
+  if (!same.length || !detail) return name;
+  const parts = detail.split(/(?=[,،·])/);
+  for (let n = 1; n < parts.length; n++) {
+    const some = parts.slice(0, n).join("").trim();
+    const longer = `${name}: ${some}${parts[n]}`;
+    if ([...longer].length > 60 && !same.some((x) => x.detail && key(x.detail).startsWith(key(some)))) return `${name}: ${some}`;
+  }
+  return `${name}: ${detail}`;
+}
+
 /** All readings, most popular first: the order set in the panel. */
 export const popularListings: Listing[] = listings;
 
