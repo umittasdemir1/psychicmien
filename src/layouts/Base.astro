@@ -135,15 +135,26 @@ const fontPreload = [
         measure();
         addEventListener("resize", measure);
         // A section's content sits in the middle of its screen, so a question that opens (the FAQ) would grow its section
-        // both ways and lift the question out from under the pointer. The page is scrolled back by as much: the question
-        // stays where it was pressed (+ becomes − under the pointer) and its answer opens downward. The header's menus
-        // (details.dropdown) float over the page and are left alone.
+        // both ways and lift the question out from under the pointer. Before the first one opens, the content is pinned
+        // where it stands, so everything opens downward only. The header's menus (details.dropdown) float over the page
+        // and are left alone. A new width centres the content again.
+        const pinned = new Set();
         document.addEventListener("click", (e) => {
           const summary = e.target.closest?.("main details:not(.dropdown) > summary");
-          if (!summary) return;
+          const box = summary?.closest("main > section, main > .screen");
+          if (!box || pinned.has(box) || getComputedStyle(box).justifyContent !== "center") return;
           const before = summary.getBoundingClientRect().top;
-          // at once ("instant"), not with the page's smooth scrolling, so the question never seems to move
-          requestAnimationFrame(() => scrollBy({ top: summary.getBoundingClientRect().top - before, behavior: "instant" }));
+          pinned.add(box);
+          box.style.justifyContent = "flex-start";
+          const room = before - summary.getBoundingClientRect().top;
+          if (room > 0) box.style.paddingBlockStart = `${parseFloat(getComputedStyle(box).paddingBlockStart) + room}px`;
+        });
+        let width = innerWidth;
+        addEventListener("resize", () => {
+          if (innerWidth === width) return; // a phone's address bar coming and going
+          width = innerWidth;
+          pinned.forEach((box) => { box.style.justifyContent = box.style.paddingBlockStart = ""; });
+          pinned.clear();
         });
       })();
     </script>

@@ -354,6 +354,19 @@
   font-size: 15px;
 }
 
+/* No bar is drawn in the sheet or the panel: on phones too it took room, so a list that opened and made them scroll
+   pushed every row and chevron sideways. */
+.menu-sheet,
+.prefs-pop {
+  scrollbar-width: none;
+  overflow-anchor: none;
+}
+
+.menu-sheet::-webkit-scrollbar,
+.prefs-pop::-webkit-scrollbar {
+  display: none;
+}
+
 /* Wide screens: the settings panel. */
 .prefs-pop {
   position: absolute;

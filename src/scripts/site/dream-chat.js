@@ -99,7 +99,8 @@ if (root) {
     root.classList.add("open");
     if (!greeted) { greeted = true; greet(); }
     toEnd();
-    area.focus();
+    // only with a mouse: on touch screens this brought the keyboard up before the visitor tapped the box
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) area.focus();
   };
   /** The window shrinks to its button; the talk stays and goes on. */
   const shrink = () => {

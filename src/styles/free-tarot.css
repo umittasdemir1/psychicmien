@@ -548,6 +548,37 @@ main > .home-readings {
   flex: none;
 }
 
+/* Every fold in a page (the questions, a reading's rows, the checkout's answers) opens and closes softly, downward
+   (browsers that cannot do it yet open it at once). flow-root: the text's margin stays inside, so nothing jumps. */
+@supports (interpolate-size: allow-keywords) {
+  main details:not(.dropdown) {
+    interpolate-size: allow-keywords;
+  }
+
+  main details:not(.dropdown)::details-content {
+    display: flow-root;
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition: block-size 0.32s ease, opacity 0.32s ease, content-visibility 0.32s allow-discrete;
+  }
+
+  main details:not(.dropdown)[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  main details.fold-now:not(.dropdown)::details-content {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main details:not(.dropdown)::details-content {
+      transition: none;
+    }
+  }
+}
+
 .faq-minus,
 .faq details[open] .faq-plus {
   display: none;
@@ -573,6 +604,7 @@ main > .home-readings {
   background: var(--footer-gradient);
   color: #ffffff;
   font-size: 0.925rem;
+  overflow-anchor: none; /* a list opening here never scrolls the page */
 }
 
 .footer-grid {
@@ -784,6 +816,7 @@ main > .home-readings {
 @media (max-width: 720px) {
   .footer-grid:is(*, :has(> .footer-end:not(:has(.footer-social)):has(.footer-news[hidden]))) {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start; /* held taller for a moment as a list closes (footer.js) */
     gap: 0;
   }
 

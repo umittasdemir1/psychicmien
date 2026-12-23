@@ -3,6 +3,7 @@
 // language and currency cards at its foot each open their own page, with a way back. Wide screens: a settings panel
 // whose Language and Currency fold open under their heads.
 import { menu, root } from "./dom.js";
+import { holder } from "./hold.js";
 import { syncTheme } from "./theme.js";
 import { drawSaved } from "./saved.js";
 
@@ -29,7 +30,9 @@ document.addEventListener("keydown", (e) => {
 
 const home = menu.querySelector(".menu-home"), prefs = menu.querySelector(".menu-prefs");
 const pages = [...menu.querySelectorAll(".menu-page")];
+const room = holder(home, menu.querySelector(".menu-sheet"));
 const show = (name, focus = true) => {
+  room.free();
   home.hidden = prefs.hidden = !!name;
   pages.forEach((p) => { p.hidden = p.dataset.page !== name; });
   if (focus) (name ? menu.querySelector(`[data-page="${name}"] .menu-back`) : menu.querySelector(`[data-open="${focus}"]`))?.focus({ focusVisible: false });
@@ -42,7 +45,7 @@ const fold = (head, open) => { head.setAttribute("aria-expanded", String(open));
 // Phones: Readings, Astrology and Explore fold their links open under them.
 const groups = [...menu.querySelectorAll(".menu-group > button")];
 const group = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.inert = !open; };
-groups.forEach((g) => g.addEventListener("click", () => group(g, g.getAttribute("aria-expanded") !== "true")));
+groups.forEach((g) => g.addEventListener("click", () => { room.hold(); group(g, g.getAttribute("aria-expanded") !== "true"); }));
 // Inter (the menu's font) is fetched once the page has loaded, so the menu opens in it without a swap.
 const loadMenuFont = () => setTimeout(() => {
   const family = getComputedStyle(menu).fontFamily;

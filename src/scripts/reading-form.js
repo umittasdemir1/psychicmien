@@ -66,8 +66,11 @@ if (form) {
       const before = button.getBoundingClientRect().top;
       form.reset();
       form.querySelectorAll("textarea").forEach((ta) => ta.dispatchEvent(new Event("input")));
-      form.querySelector("details")?.removeAttribute("open");
+      const fold = form.querySelector("details");
+      fold?.classList.add("fold-now"); // at once, not softly, so the scroll below is right
+      fold?.removeAttribute("open");
       scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+      requestAnimationFrame(() => requestAnimationFrame(() => fold?.classList.remove("fold-now")));
     }
     openCart(!added);
   });
