@@ -182,7 +182,14 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Rüya tabirleri sözlüğü (`/dream-meanings/`, 5 dil): ~1.200 rüya kısa anlamıyla, harf
       sayfaları, arama kutusu; en çok aranan 178 rüyaya ayrı sayfa. Liste: Miller 1901 (CC0, yalnızca konu listesi) ve
       Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
-- [ ] **[Sen]** Rüya metinlerine göz at (özellikle Türkçe); `src/data/dreams/`.
+- [ ] **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
+      başlat deyince): şimdikiler psikolojik yorum ("yansıtabilir, olabilir"), insanların aradığı tabir değil. Yazım
+      talimatı: [docs/DREAM-TEXTS.md](docs/DREAM-TEXTS.md) (net hüküm, iyi ya da kötü olduğu gibi, akan tek paragraf; 5 dilin
+      her biri kendi geleneğinden, çeviri değil). Önce harf sayfalarındaki 1.029 kısa rüya: küçük bir deneme, kullanıcı
+      onaylayınca kalanı; sonra ayrı sayfası olan 178 rüya. Rüya listesi, adlar ve sayfalar aynı kalır.
+      `scripts/write-dreams.ts` kullanılacaksa önce içindeki eski kurallar (`RULES`) bu talimatla değişir.
+      **[Sen]** Kim yazsın: Claude (ek ücret yok) ya da OpenAI (bir kerelik kullanım ücreti).
+- [ ] **[Sen]** Rüya metinlerine yeniden yazılınca göz at (özellikle Türkçe); `src/data/dreams/`.
 - [x] **[Ben]** (2026-12-22) Üyelere ücretsiz rüya yorumu: her sayfada sağ altta WizyClub düğmesi, sohbet penceresi (rüya sayfalarında kendiliğinden açılır; telefonda küçük bir davet balonu), günde bir kez, 4–5 cümle (yapay
       zekâ, `DREAM_MODEL` = gpt-6-luna, kullanıcının seçimi), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
       Gizlilik politikası (5 dil) güncellendi. **[Sen]** Üye olarak bir rüya yazıp dene.
