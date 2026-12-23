@@ -1,0 +1,66 @@
+# WizyClub: iş listesi
+
+Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen yeter** ("16'yı yap", "39'u kapat").
+Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
+Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
+
+Son güncelleme: 2026-12-23 · Açık iş: 43 · Sıradaki yeni numara: 44
+
+## Senin işlerin
+
+- [ ] **1. Sepet denemesi:** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı kodla küçük gerçek ödeme, sonra iade. Whop tarafına Claude bakar.
+- [ ] **2. Abonelik kararı:** Fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi, sorular e-postayla mı sitede formla mı.
+- [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
+- [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
+- [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın).
+- [ ] **6. Sipariş e-postaları kontrolü:** Gerçek ödemede orders@ adresine ve müşteriye e-posta geliyor mu. 1 numarayla birlikte bakılır.
+- [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
+- [ ] **8. Ürün düzenlemeyi dene:** Bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"e bas.
+- [ ] **9. Okumaların kapanış metni:** Panel → Okumalar → WizyClub; istersen kupon ve site önerisi ekle.
+- [ ] **10. Rehber metinlerine göz at:** Tarot kartları, burçlar, kahve falı; özellikle Türkçesi.
+- [ ] **11. Wizy'yi dene:** Üye olarak (bir rüya da yaz) ve üye olmadan sohbet et; gördüğünü yaz.
+- [ ] **12. Bülten kutusunu dene:** Tarayıcı kayıtlı e-postanı doldurunca kutu koyu kalıyor mu.
+- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
+- [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
+- [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
+
+## Claude'un işleri
+
+- [ ] **16. Arama ve ziyaret raporu:** Search Console, Bing ve Cloudflare birlikte okunur (~23 Aralık).
+- [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. 16 ile birlikte.
+- [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
+- [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.
+- [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
+- [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
+- [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlk ödeme Whop'ta görülsün ya da Whop Destek'e sorulsun.
+- [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
+- [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
+- [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
+- [ ] **26. Bülten gönderimi:** Panelde abone listesi ve gönderim.
+- [ ] **27. Otomatik kuponlar:** Bekleyen sepet, doğum günü, uzun süredir gelmeyen üyeye kendiliğinden kod ve e-posta.
+- [ ] **28. Okumaya özel form ve indirim:** Her okumanın kendi soruları ve kendi indirimi.
+- [ ] **29. Panelde ödemeler ekranı:** Reddedilenler, itirazlar, kesinti; WizyClub siparişleri Etsy'ninkilerin yanında.
+- [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
+- [ ] **31. "Verini indir" özelliği:** Üye kendi verisini hesabından indirir.
+- [ ] **32. Üyelik için otomatik testler:** Giriş kodu, deneme sınırı, Google girişi, silinen hesap.
+- [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
+- [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
+- [ ] **35. Aboneliği kur:** 2 numaradaki karardan sonra: plan, sayfa (5 dil), haftalık soru akışı.
+- [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
+
+## Birlikte
+
+- [ ] **37. 56 minör tarot kartı:** Resimleri ChatGPT yapıyor; bitince Claude kontrol edip siteye ekler. Talimat: docs/tarot-art-prompts-minor.txt.
+- [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
+- [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
+- [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
+- [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
+
+## Sonra karar verilecekler
+
+- [ ] **42. Hesapta "Okumalarım":** Gönderilen okumalar üyenin hesabında dursun mu.
+- [ ] **43. Burca göre e-posta:** İzin verenlere günlük ya da haftalık burç.
+
+## Bitenler
+
+Henüz yok (liste 2026-12-23'te başladı; öncekiler PLAN.md'de).

@@ -3,6 +3,12 @@
 Static, multilingual site that sells Mien's (PsychicMien's) readings itself, paid on the site (Whop). It stands on its
 own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next: live-psychic affiliates and an email list. The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: tick what is done, add what is agreed). Decisions and current state: `docs/STATUS.md` (read both first).
 
+**`ISLER.md`** (repo root, Turkish; user's choice, 2026-12-23) is the user's own short, numbered list of the same open
+tasks; they ask for work by its number ("16'yı yap"). Every open item in `PLAN.md` carries that number (`#16`). Change both
+files in the same commit: a finished task is ticked in `PLAN.md` and moved to "Bitenler" with its date in `ISLER.md`; a new
+one takes the next free number in both; the date, open count and next number at the top are kept right. A number never
+changes and is never used again. In `ISLER.md` one plain sentence per task, no technical words.
+
 ## Stack and rules
 
 - **Astro 7, `output: "static"`.** Every page is built ahead of time. No server code, no database. Check

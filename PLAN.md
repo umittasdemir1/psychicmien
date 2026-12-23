@@ -3,6 +3,7 @@
 Son güncelleme: 2026-12-23. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
 en alttaki "Bitenler" bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/STATUS.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
+**#numara** = işin [ISLER.md](ISLER.md)'deki numarası (kısa liste, kullanıcı oradan takip eder); iki dosya birlikte güncellenir.
 
 Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıradakiler](docs/WHOP-NEXT-PLAN.md) ·
 [Üyelik](docs/UYELIK-PLAN.md) · [SEO / GEO](docs/SEO-GEO.md) · [Durum ve kararlar](docs/STATUS.md)
@@ -11,10 +12,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ## 1. Şimdi: senin kararların
 
-- [ ] **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
+- [ ] #2 **[Sen]** Abonelik: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
-- [ ] **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
-- [ ] **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
+- [ ] #3 **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
+- [ ] #4 **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
 
 ## 2. Ödeme: sepeti doğrulamak (önce bu)
 
@@ -22,22 +23,22 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Ben]** Whop'ta satırlar okunaklı (2026-12-21): her satır okumanın adı, adedi, ara toplamı ve indirimi; yanıtlar
       metadata'da numaralı (`1_name`, `1_questions`…). Ama ödenmiş **iki farklı okumalı** sepet yok: WS5ZFBGP tek okuma
       (×1); ×3'lük deneme ödenmemiş (open). [0b.1]
-- [ ] **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
+- [ ] #1 **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
       **[Ben]** Whop'ta satırlar ve kodun karışık sepette nasıl uygulandığı. [0b.1, 0b.2]
-- [ ] **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
-- [ ] **[Sen]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
+- [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
+- [ ] #5 **[Sen]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
-- [ ] **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
+- [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 
 ## 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
 
 - [x] **[Sen]** (2026-12-22) Canlıda gerçek telefonlarla dene, uygulama olarak yükleme dahil (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
       Arapça); gördüğünü yaz. [Üyelik 6.3]
-- [ ] **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
+- [ ] #21 **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
       engellediği istekler; kod e-postalarının Outlook/Hotmail'de spama düşmesine yeniden bakış. [Üyelik 6.5]
-- [ ] **[Ben]** "Verini indir" (`GET /me/export`); şimdilik istek legal@ adresine e-postayla. [Üyelik 3.5]
-- [ ] **[Ben]** API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap). [Üyelik 3.7]
-- [ ] **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
+- [ ] #31 **[Ben]** "Verini indir" (`GET /me/export`); şimdilik istek legal@ adresine e-postayla. [Üyelik 3.5]
+- [ ] #32 **[Ben]** API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap). [Üyelik 3.7]
+- [ ] #33 **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
 - [x] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında (2026-12-20): Whop webhook'u (tüm olay
       türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
       eski test ödemesi siparişlere yazıldı.
@@ -47,7 +48,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       bilgileri ve ödeme yöntemini D1'e yazar; bilgiler her gece, ödemeden 30 gün sonra silinir (cron). "İade talep et":
       neden + not → D1 `refund_requests` + `orders@wizyclub.com`'a e-posta; iade gelince talep kendiliğinden kapanır.
       Menüdeki Siparişler satırı bu sayfaya gider. Yerel önizleme: `?demo=1`.
-- [ ] **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
+- [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
 
@@ -61,7 +62,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       bekleyen iade, üyeler), Siparişler (filtre, arama; tek sipariş: okumalar, gönderilen bilgiler, ödeme), İade
       talepleri (iki dokunuşla tek tuşla iade Whop'tan, reddet), Üyeler (sipariş, harcama). Test + build geçti.
 - [x] **[Ben]** 1. aşama yayında (2026-12-21): panele `WHOP_API_KEY` secret'ı, `npm run cf:deploy` (sürüm 1d237d71).
-- [ ] **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene.
+- [ ] #7 **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene.
 - [x] **[Ben]** İndirimler ve kuponlar (2026-12-21, panel D67): mağaza indirimi tek yerden (panel → `sales` → eşitleme
       `sale.json` + Whop fiyatları birlikte; Etsy'den ayrı); kupon kampanyaları: herkese açık kod ya da gruptaki her üyeye
       tek kullanımlık kendi kodu (sepet, favori, yeniden gel, hoş geldin, doğum günü, teşekkür, özür, pazarlama), yüzde ya
@@ -73,7 +74,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       `npm run coupon` kaldırıldı. Whop eşitlemesinin 20 Aralık'tan beri sessizce çöktüğü bulundu ve düzeldi.
 - [x] **[Sen + Ben]** "Siteye gönder" anahtarı (2026-12-21): `GITHUB_SYNC_TOKEN` (yalnız psychicmien, Actions) `.env.local`'da
       ve panelde; ilk çalıştırma başarılı (indirim %20 aynı, Whop eşitlemesi artık çökmüyor, süresi dolmuş kodlar listeden çıktı).
-- [ ] **[Ben]** Otomatik kampanyalar: kural olarak (ör. sepette 24 saat bekleyen, 60 gündür gelmeyen, doğum günü) her
+- [ ] #27 **[Ben]** Otomatik kampanyalar: kural olarak (ör. sepette 24 saat bekleyen, 60 gündür gelmeyen, doğum günü) her
       gün kendiliğinden kod verilir ve üyeye 5 dilde e-posta gider (WizyClub API'nin cron'u ve e-postası).
 - [x] **[Ben]** Ürünler, 1. aşama (2026-12-22, panel D68): `wizyclub` D1'inde `products`, `product_texts` (5 dil),
       `product_images` (migration 0011); Etsy'deki 26 okuma bir kez aktarıldı (aynı id'lerle: sayfalar, sepetler, favoriler,
@@ -84,17 +85,17 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       PM düzeni, aktarılanlar aynı rakamlarla: PM110008 → WZ110008), rakamları okumanın kodu (110008): D1, sepet, favori,
       sipariş, kupon, Whop. Sayfa adresi `/readings/love-tarot-reading-110008/`; eski adresler 301 ile yeniye. Etsy
       numarası yalnız yorumları bağlamak için gizli. Panelde adın altında SKU; yeni okumada konu + yöntem seçilir.
-- [ ] **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
+- [ ] #8 **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
 - [x] **[Ben]** Ürünler, 2. aşama (2026-12-22): resim yükleme. R2 kovası `wizyclub-products`, img.wizyclub.com; panelde
       "Resim yükle" (tarayıcı 1140/794/570 ve 300 kare boyutları yapar), Sola / Sağa / Sil, ilki kapak. Aktarılan 26 okumanın
       104 resmi de R2'ye taşındı (2026-12-22); artık hiçbir resim Etsy'den gelmiyor.
 - [x] **[Ben]** Ürünler → "Hızlı düzenle" (2026-12-22): listede ad ve fiyat yerinde düzenlenir, satırdan çıkınca kendiliğinden
       kaydedilir (dönen halka, sonra tik); her kayıt siteyi eşitler.
-- [ ] **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
+- [ ] #28 **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
 - [x] **[Ben]** (2026-12-22) Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
-- [ ] **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
+- [ ] #29 **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
       siparişlerinin yanında (Genel bakış, Analiz).
-- [ ] **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
+- [ ] #30 **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
       ortak e-posta çıkış listesi.
 
 ## 3c. Etsy bağımlılığını sıfırlamak — bitti (kullanıcının kararı, 2026-12-22)
@@ -114,8 +115,8 @@ kalktı (kullanıcının kararı, 2026-12-22).
       anahtarları); iş `sync-shop.yml` oldu (panelin "Siteye gönder"i de). `products.etsy_listing_id` / `etsy_url` silindi.
 - [x] **[Ben]** Kod ve metin: `src/lib/shop.ts`, `imageSized`; 26 okumanın açıklaması 5 dilde "Etsy mesajları" yerine
       "e-postayla"; teslimat politikasından pazaryeri maddesi çıktı; Etsy'ye ait arayüz metinleri kalktı.
-- [ ] **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (aşağıdaki ~23 Aralık kontrolüyle birlikte).
-- [ ] **[Ben]** Kendi yorumlarımız gelince arama motoru için yıldız (aggregateRating) eklenir.
+- [ ] #17 **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (aşağıdaki ~23 Aralık kontrolüyle birlikte).
+- [ ] #34 **[Ben]** Kendi yorumlarımız gelince arama motoru için yıldız (aggregateRating) eklenir.
 
 ## 3d. Telegram botu: WizyClub'ı da yönetir — öncelikli (kullanıcının kararı, 2026-12-22; panelde D70)
 
@@ -135,16 +136,16 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       Türkçesi, PDF, "Müşteriye gönderdim", "Yeniden yazdır", nota göre yeniden yazma, hatırlatma; WizyClub sipariş
       sayfasında okuma bölümü. Okuma müşterinin sitedeki dilinde gider (PDF yalnız İngilizce ve İspanyolcada).
       22 Aralık'tan önceki siparişler kendiliğinden yazılmaz, sipariş sayfasında "Okuma yaz" ile yazılır.
-- [ ] **[Sen]** Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
+- [ ] #9 **[Sen]** Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
 - [x] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (panelde D72): Telegram'da "📧 Müşteriye gönder" (ikinci
       dokunuşla), panelde "E-postayla gönder"; okuma müşterinin dilinde e-postanın içinde, İngilizce ve İspanyolcada PDF ekli.
       Hepsi gidince sipariş sitede "Teslim edildi".
 - [x] **[Sen]** (2026-12-22) Test siparişiyle okuma e-postası denendi: orders@ ve Hotmail'e geldi (Hotmail birkaç dakika geç).
 - [x] **[Ben]** Sipariş e-postaları: müşteriye sipariş onayı, iade talebi alındı, iade yapıldı, iade talebi reddedildi (5 dilde);
       orders@wizyclub.com'a yeni sipariş, iade, itiraz, okuma yazılamadı, teslim sözü geçti. Her biri bir kez gider.
-- [ ] **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
+- [ ] #6 **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
 - [x] **[Ben]** (2026-12-22) Asistan WizyClub'ın kişisel verilerini de görüyor (`WIZY_PERSONAL` açık, panel D73; sahibin kararı).
-- [ ] **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
+- [ ] #40 **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
       Acil: politika şu an "sorunu, fotoğraflarını, okumanı veri sağlayıcılara vermeyiz, otomatik sistemleri eğitmekte
       kullanmayız" diyor, oysa paneldeki okuma taslakları (D71) ve asistan bunları yapay zekâ hizmetine gönderiyor.
       Rüya yorumu için madde 2026-12-22'de eklendi; okumalar için eklenecek.
@@ -153,12 +154,12 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
-- [ ] Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
+- [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
 - [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
-- [ ] Abonelik (haftalık okuma): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
+- [ ] #35 Abonelik (haftalık okuma): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
-- [ ] Sonra: makbuz tamamen WizyClub'ın, Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
+- [ ] #36 Sonra: makbuz tamamen WizyClub'ın, Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
 
 ## 5. İçerik (arama trafiği)
 
@@ -169,9 +170,9 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       aşkta, işte, en uyumlu burçlar.
 - [x] **[Ben]** (2026-12-22) Türk kahvesi falı rehberi (`/coffee-reading/`) + 60 sembollü, aranabilir sözlük, 5 dilde.
 - [x] **[Ben]** (2026-12-22) "Hangi okuma sana uygun" testi (`/which-reading/`), 3 soru.
-- [ ] **[Sen]** Rehber metinlerine göz at (özellikle Türkçe); değiştirmek istediğini yaz. Metinler `src/data/guides/`.
-- [ ] **[Ben]** Canlı medyum sayfası (Kasamba, Keen, Psychic Source ortaklık bağlantıları).
-- [ ] **[Sen + Ben]** RoxyAPI (roxyapi.com), bir kerelik (kullanıcının kararı, 2026-12-22): **[Sen]** bir ay Starter
+- [ ] #10 **[Sen]** Rehber metinlerine göz at (özellikle Türkçe); değiştirmek istediğini yaz. Metinler `src/data/guides/`.
+- [ ] #25 **[Ben]** Canlı medyum sayfası (Kasamba, Keen, Psychic Source ortaklık bağlantıları).
+- [ ] #39 **[Sen + Ben]** RoxyAPI (roxyapi.com), bir kerelik (kullanıcının kararı, 2026-12-22): **[Sen]** bir ay Starter
       (39 $, 50.000 istek); **[Ben]** o ay içinde işimize yarayan her şeyi (önce 2.200+ rüya sembolü, dillerinde; sonra melek
       sayıları, kristaller, numeroloji anlamları vb.) WizyClub'ın kendi veritabanına kaydederim; **[Sen]** ay bitmeden
       üyeliği iptal edersin. Şartları (18 Aralık 2026): ücretli dönemde alınan sonuçlar kalıcı ve geri alınamaz lisansla
@@ -182,14 +183,14 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Rüya tabirleri sözlüğü (`/dream-meanings/`, 5 dil): ~1.200 rüya kısa anlamıyla, harf
       sayfaları, arama kutusu; en çok aranan 178 rüyaya ayrı sayfa. Liste: Miller 1901 (CC0, yalnızca konu listesi) ve
       Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
-- [ ] **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
+- [ ] #23 **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
       başlat deyince): şimdikiler psikolojik yorum ("yansıtabilir, olabilir"), insanların aradığı tabir değil. Yazım
       talimatı: [docs/DREAM-TEXTS.md](docs/DREAM-TEXTS.md) (net hüküm, iyi ya da kötü olduğu gibi, akan tek paragraf; 5 dilin
       her biri kendi geleneğinden, çeviri değil). Önce harf sayfalarındaki 1.029 kısa rüya: küçük bir deneme, kullanıcı
       onaylayınca kalanı; sonra ayrı sayfası olan 178 rüya. Rüya listesi, adlar ve sayfalar aynı kalır.
       `scripts/write-dreams.ts` kullanılacaksa önce içindeki eski kurallar (`RULES`) bu talimatla değişir.
       **[Sen]** Kim yazsın: Claude (ek ücret yok) ya da OpenAI (bir kerelik kullanım ücreti).
-- [ ] **[Sen]** Rüya metinlerine yeniden yazılınca göz at (özellikle Türkçe); `src/data/dreams/`.
+- [ ] #15 **[Sen]** Rüya metinlerine yeniden yazılınca göz at (özellikle Türkçe); `src/data/dreams/`.
 - [x] **[Ben]** (2026-12-22) Üyelere ücretsiz rüya yorumu: her sayfada sağ altta WizyClub düğmesi, sohbet penceresi (rüya sayfalarında kendiliğinden açılır; telefonda küçük bir davet balonu), günde bir kez, 4–5 cümle (yapay
       zekâ, `DREAM_MODEL` = gpt-6-luna, kullanıcının seçimi), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
       Gizlilik politikası (5 dil) güncellendi. **[Sen]** Üye olarak bir rüya yazıp dene.
@@ -198,8 +199,11 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       sabit not kalktı, Wizy kendisi yazar. **[Sen]** Üye olarak ve üye olmadan dene.
 - [x] **[Ben]** (2026-12-22) Rehber sayfaları: tarot kartları tek boy, adları resmin üstünde; kahve falı sembollerinde harf kutuları;
       harfler ve en çok aranan rüyalar tek satır (oklu); iç sayfalarda eşit aralık; harf sayfalarında 30'ar 30'ar rüya.
-- [ ] **[Sen]** Kahve falı sayfasına fincanlı çizim (`src/assets/banners/coffee.webp`).
-- [ ] **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
+- [ ] #11 **[Sen]** Wizy'yi dene: üye olarak (bir rüya da yaz) ve üye olmadan.
+- [ ] #37 **[Sen + Ben]** 56 minör tarot kartı: resimleri ChatGPT yapıyor (talimat `docs/tarot-art-prompts-minor.txt`);
+      **[Ben]** bitince kontrol edip `src/assets/tarot/`'a ve siteye eklemek (numaralar 22–77, majörlerin devamı).
+- [ ] #14 **[Sen]** Kahve falı sayfasına fincanlı çizim (`src/assets/banners/coffee.webp`).
+- [ ] #24 **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:
       Google seri üretim yapay zekâ içeriğini bütün siteye ceza olarak yansıtabilir). Search Console'da sitemize arama
       getiren ya da aranıp sayfası olmayan rüyalara ayda 50–100 yeni sayfa (`list.json` → `featured`).
@@ -210,8 +214,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       çıkış bağlantısı, izin kaydı; gizlilik politikası (5 dil) güncellendi.
 - [x] **[Ben]** (2026-12-22) Bülten tek liste: alttaki form, üyenin menüdeki anahtarı, üyelik, e-postadaki çıkış bağlantısı
       ve hesap silme aynı kaydı değiştirir (migration 0018); abone olana form bir daha gösterilmez.
-- [ ] **[Ben]** Bülten gönderimi ve panelde abone listesi (her bültende çıkış bağlantısı).
-- [ ] **[Sen]** Bülten kutusuna tarayıcının kayıtlı e-postasını doldurt: kutu koyu kalıyor mu.
+- [ ] #26 **[Ben]** Bülten gönderimi ve panelde abone listesi (her bültende çıkış bağlantısı).
+- [ ] #12 **[Sen]** Bülten kutusuna tarayıcının kayıtlı e-postasını doldurt: kutu koyu kalıyor mu.
 - [x] **[Ben]** (2026-12-22) Wizy'nin tanımı baştan yazıldı (karakter, sohbet, durumlar, 5 dilde örnekler: `api/src/wizy.ts`);
       sınır üye olmayana günde 100, üyeye 200 mesaj.
 
@@ -221,21 +225,21 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       oklu. Alt bilgi yeniden: yasal sayfalar logonun altında, en çok açılan okumalar, burçlar ve Keşfet (sıra Cloudflare
       Web Analytics'ten, günde bir), bülten, 8 sosyal ikon, yukarı açılan diller; telefonda listeler açılıp kapanır.
 - [x] **[Ben]** (2026-12-22) Ana sayfada fazla boşluklar kapandı; Mien'in metninden restorasyon mezuniyeti çıktı (5 dil).
-- [ ] **[Sen]** Sosyal hesaplar, dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
+- [ ] #13 **[Sen]** Sosyal hesaplar, dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
       TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
-- [ ] **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
+- [ ] #18 **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
 - [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
       bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası
       rüya sayfalarına gerçek güncelleme günü (`list.json` "updated") verir. Kod tarafında eksik yok.
-- [ ] **[Ben]** ~23 Aralık: Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okunur.
+- [ ] #16 **[Ben]** ~23 Aralık: Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okunur.
 - [x] **[Ben]** (2026-12-22) Core Web Vitals (Lighthouse, telefon): ana sayfa 92, okumalar 98, burç 100, tarot kartı 99, kahve
       rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO-GEO P2]
-- [ ] **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
+- [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
 
 ## 7. Sonra (ayrıca karar)
 
-- [ ] "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar).
-- [ ] Burca göre günlük/haftalık burç e-postası (sadece izin verenlere).
+- [ ] #42 "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar).
+- [ ] #43 Burca göre günlük/haftalık burç e-postası (sadece izin verenlere).
 
 ---
 
