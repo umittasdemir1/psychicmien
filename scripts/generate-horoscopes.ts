@@ -84,11 +84,11 @@ function complete(raw: Record<string, unknown>, what: string): Texts {
 interface Day { date: string; generatedAt: string; texts: Partial<Record<Locale, Texts>> }
 
 /** Writes what a day still misses: the English texts, then every translation not there yet. */
-async function write(date: string, had?: Day): Promise<Day> {
+async function write(date: string, had?: Day, before: Day[] = []): Promise<Day> {
   const weekday = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
   const signs = SIGN_SLUGS.map((s) => `"${s}" (${SIGN_NAMES.en[s]})`).join(", ");
   const en = had?.texts.en ?? complete(
-    await ask(SYSTEM, `Write the horoscopes for ${weekday}, ${date}. Return a JSON object whose keys are exactly: ${signs}. Each value is an object with the four parts: ${PARTS.map((p) => `"${p}"`).join(", ")}.`),
+    await ask(SYSTEM, `Write the horoscopes for ${weekday}, ${date}. Return a JSON object whose keys are exactly: ${signs}. Each value is an object with the four parts: ${PARTS.map((p) => `"${p}"`).join(", ")}.${before.length ? `\nThe days before, as each sign's opening; today must bring that sign something different in kind, and open differently:\n${before.map((d) => SIGN_SLUGS.map((s) => `${d.date} ${s}: ${d.texts.en?.[s]?.general.split(/(?<=[.!?]) /).slice(0, 2).join(" ")}`).join("\n")).join("\n")}` : ""}`),
     "English",
   );
 
@@ -126,7 +126,7 @@ async function main() {
   for (const date of forced ? [forced] : [day(0), day(1), day(2)]) {
     const had = forced ? undefined : kept.get(date);
     if (had && LOCALES.every((l) => had.texts[l])) { console.log(`Horoscopes for ${date}: already written`); continue; }
-    kept.set(date, await write(date, had));
+    kept.set(date, await write(date, had, [...kept.values()].filter((d) => d.date < date)));
     await save();
   }
 }
