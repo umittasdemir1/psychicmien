@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 42 · Sıradaki yeni numara: 44
+Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 47
 
 ## Senin işlerin
 
@@ -23,6 +23,7 @@ Son güncelleme: 2026-12-23 · Açık iş: 42 · Sıradaki yeni numara: 44
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
+- [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
 
 ## Claude'un işleri
 
@@ -46,6 +47,7 @@ Son güncelleme: 2026-12-23 · Açık iş: 42 · Sıradaki yeni numara: 44
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
 - [ ] **35. Aboneliği kur:** 2 numaradaki karardan sonra: plan, sayfa (5 dil), haftalık soru akışı.
 - [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
+- [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
 ## Birlikte
 
@@ -65,3 +67,4 @@ Son güncelleme: 2026-12-23 · Açık iş: 42 · Sıradaki yeni numara: 44
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
 - [x] **16. Arama ve ziyaret raporu** (2026-12-23): Google ilgisi Arapça burç sayfalarında; yasal sayfalardaki kırık bağlantılar bulundu, düzeltildi.
+- [x] **44. SEO taraması ve düzeltmeler** (2026-12-23): 1.472 sayfa tarandı; başlıklar, dil bağlantıları, site haritası ve Bing bildirimi düzeltildi.

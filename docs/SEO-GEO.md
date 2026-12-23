@@ -190,6 +190,19 @@ caching. Remaining:
 - **Cloudflare, 15–23 December:** about 1,200 page views, sampled, most from Turkey (our own testing is in it and cannot
   be told apart). About 39 visits came from Google.
 
+## Full check (2026-12-23)
+
+Every built page (1,472) read by a script: titles, descriptions, headings, canonical, hreflang, links, JSON-LD, sitemap.
+
+- Fixed: 398 language links and 459 hreflang tags of the dream letter pages led to pages that do not exist; 10 noindex pages
+  (orders, newsletter) were in the sitemap; 27 of 29 shared titles; titles over 60 characters drop the brand and
+  descriptions are cut at 160 (`pageTitle`, `fitDescription` in `src/lib/seo.ts`); reading types have search titles
+  (`seo.type.*`); breadcrumbs marked up on the horoscope, readings and free tarot pages.
+- IndexNow: Bing had answered 403 in every deploy log looked at (22–23 December) while Yandex took the same key. New key; right
+  after it Bing answered "SiteVerificationNotCompleted, wait". A refusal now shows as a warning on the run.
+- Left: two readings with the same name and line (WZ120005, WZ120010; renamed in the panel); http:// opens without going to
+  https:// (Cloudflare "Always Use HTTPS" is off).
+
 ## Sources
 
 - Google, AI optimization guide (AI features in Search): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

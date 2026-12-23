@@ -236,6 +236,10 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       `docs/SEO-GEO.md`, "First read". Bulunan hata düzeltildi: yasal sayfaların metin içi bağlantıları `{refunds}` gibi kalıyordu.
 - [x] **[Ben]** (2026-12-22) Core Web Vitals (Lighthouse, telefon): ana sayfa 92, okumalar 98, burç 100, tarot kartı 99, kahve
       rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO-GEO P2]
+- [x] #44 **[Ben]** (2026-12-23) SEO taraması, 1.472 sayfanın hepsi: Arapça burç başlıklarına "حظك اليوم", tekrarlayan başlıklar,
+      harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/SEO-GEO.md`, "Full check").
+- [ ] #45 **[Ben]** Bing'in IndexNow'da yeni anahtarı kabul ettiğini gör (deploy günlüğü; 403 ise uyarı çıkar), sonra Bing raporu.
+- [ ] #46 **[Sen]** WZ120005 ile WZ120010'un İngilizce ve Rusça adı + alt satırı aynı: panelde birini değiştir.
 - [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
 
 ## 7. Sonra (ayrıca karar)
