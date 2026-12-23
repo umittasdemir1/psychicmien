@@ -216,3 +216,10 @@ Every built page (1,472) read by a script: titles, descriptions, headings, canon
 - Bing, AI Performance in Webmaster Tools: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
 - Bing, AI visibility insights (2026-06): https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare
 - Third-party GEO overviews (treated as unverified): https://en.wikipedia.org/wiki/Generative_engine_optimization, https://devtoollab.com/blog/generative-engine-optimization-guide
+
+## Indexing requests by hand (2026-12-23)
+
+Google took 11 requests, then "quota exceeded" (daily). Sent: ar horoscope aquarius, virgo, libra, capricorn, gemini,
+scorpio, cancer, taurus, aries; tr aries; ru taurus. The last four were unknown to Google.
+Next, in this order: ar leo, ar sagittarius, en/readings/love (unknown), tr/readings/love and ru/tarot-cards (crawled,
+not indexed), ar pisces. State of the 60 sign pages: 56 indexed; of the 50 main pages: 47 indexed.
