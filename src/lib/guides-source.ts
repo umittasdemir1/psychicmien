@@ -149,6 +149,7 @@ export const GUIDE_UI_EN = {
   yesText: "In a yes or no reading, {card} leans towards yes.",
   noText: "In a yes or no reading, {card} leans towards no.",
   maybeText: "In a yes or no reading, {card} says the answer is not clear yet.",
+  reversedNoText: "When it comes reversed, the answer is read as no.",
   advice: "The card's advice",
   prevCard: "Previous card",
   nextCard: "Next card",

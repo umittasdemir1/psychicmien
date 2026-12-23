@@ -93,7 +93,7 @@ const sections: [string, string | undefined][] = [
       ))}
       <section class="guide-part">
         <h2>{g.ui.yesNo}</h2>
-        <p><strong>{g.ui[answer]}.</strong> {fill(g.ui[`${answer}Text`], { card: name })}</p>
+        <p><strong>{g.ui[answer]}.</strong> {fill(g.ui[`${answer}Text`], { card: name })} {g.ui.reversedNoText}</p>
       </section>
       {text?.advice && (
         <aside class="guide-note">

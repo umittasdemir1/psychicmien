@@ -98,11 +98,8 @@
   };
 
   const isReversed = (card) => card.classList.contains("reversed");
-  // A reversed yes is no longer certain; a no and a maybe stay as they are.
-  const answerOf = (card) => {
-    const { answer } = texts[card.dataset.n];
-    return isReversed(card) && answer === "yes" ? "maybe" : answer;
-  };
+  // The common rule (docs/yes-no-tarot.md): a reversed card is a no.
+  const answerOf = (card) => (isReversed(card) ? "no" : texts[card.dataset.n].answer);
 
   // A picked card's name and keywords take one or two lines each; give every caption the height of the tallest, so
   // the names start at the same height (a reversed card's stands at the top of the card, so it needs none of this).
@@ -140,8 +137,8 @@
     });
     if (!yesno) return;
     const count = (a) => picked.filter((card) => answerOf(card) === a).length;
-    const yes = count("yes"), no = count("no");
-    verdict.textContent = yes === no ? words.unclear : words.verdict.replace("{answer}", words[yes > no ? "yes" : "no"]);
+    const most = ["yes", "no"].find((a) => count(a) >= 2);
+    verdict.textContent = most ? words.verdict.replace("{answer}", words[most]) : words.unclear;
   };
 
   // The three are picked: the room for the reading opens under the deck, they fly in, then turn over in turn.

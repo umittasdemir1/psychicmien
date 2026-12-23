@@ -27,21 +27,21 @@ export const tarotPicture = (n: number): ImageMetadata | undefined =>
   Object.entries(pictures).find(([path]) => path.split("/").pop()!.startsWith(`${String(n).padStart(2, "0")}-`))?.[1].default;
 
 /**
- * What each card answers in the yes-or-no reading (upright, as the cards are commonly read): the Sun, the Star, the
- * World and the like say yes; Death, the Devil and the Tower say no; the cards of waiting and hidden things say maybe.
- * Three cards are drawn: more yes than no is yes, more no than yes is no, otherwise not yet clear.
+ * What each card answers upright in the yes-or-no reading: never our own opinion but what most published lists say
+ * (user's rule, 2026-12-23), counted card by card in docs/yes-no-tarot.md; where they split evenly, maybe. A reversed
+ * card is a no (the common rule). Of three cards two or more yes are a yes, two or more no a no, otherwise not clear.
  */
 export type TarotAnswer = "yes" | "no" | "maybe";
 export const YES_NO: Record<number, TarotAnswer> = {
   0: "yes", 1: "yes", 2: "maybe", 3: "yes", 4: "yes", 5: "yes", 6: "yes", 7: "yes", 8: "yes", 9: "maybe", 10: "yes",
-  11: "maybe", 12: "maybe", 13: "no", 14: "yes", 15: "no", 16: "no", 17: "yes", 18: "maybe", 19: "yes", 20: "yes",
+  11: "maybe", 12: "maybe", 13: "no", 14: "yes", 15: "no", 16: "no", 17: "yes", 18: "no", 19: "yes", 20: "yes",
   21: "yes",
   ...Object.fromEntries([
     //          ace    two     three  four    five   six     seven    eight  nine     ten    page     knight   queen    king
-    /* wands */ "yes", "maybe", "yes", "yes", "no", "yes", "yes", "yes", "maybe", "no", "yes", "yes", "yes", "yes",
-    /* cups */ "yes", "yes", "yes", "maybe", "no", "yes", "maybe", "no", "yes", "yes", "yes", "yes", "yes", "yes",
-    /* swords */ "yes", "maybe", "no", "maybe", "no", "maybe", "no", "no", "no", "no", "maybe", "maybe", "maybe", "maybe",
-    /* pentacles */ "yes", "maybe", "yes", "maybe", "no", "yes", "maybe", "yes", "yes", "yes", "yes", "yes", "yes", "yes",
+    /* wands */ "yes", "yes", "yes", "yes", "no", "yes", "no", "yes", "maybe", "no", "yes", "yes", "yes", "yes",
+    /* cups */ "yes", "yes", "yes", "no", "no", "yes", "maybe", "no", "yes", "yes", "yes", "yes", "yes", "yes",
+    /* swords */ "yes", "maybe", "no", "maybe", "no", "yes", "no", "no", "no", "no", "maybe", "yes", "yes", "yes",
+    /* pentacles */ "yes", "maybe", "yes", "no", "no", "yes", "maybe", "yes", "yes", "yes", "yes", "yes", "yes", "yes",
   ].map((a, i) => [22 + i, a as TarotAnswer])),
 };
 

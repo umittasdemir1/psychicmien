@@ -28,6 +28,7 @@
   "yesText": "Evet-hayır açılımında {card} daha çok evete işaret eder.",
   "noText": "Evet-hayır açılımında {card} daha çok hayıra işaret eder.",
   "maybeText": "Evet-hayır açılımında {card} cevabın henüz net olmadığını söyler.",
+  "reversedNoText": "Kart ters gelirse cevap hayır sayılır.",
   "advice": "Kartın tavsiyesi",
   "prevCard": "Önceki kart",
   "nextCard": "Sonraki kart",

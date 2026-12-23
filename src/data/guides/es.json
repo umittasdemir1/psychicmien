@@ -28,6 +28,7 @@
   "yesText": "En una tirada de sí o no, {card} se inclina por el sí.",
   "noText": "En una tirada de sí o no, {card} se inclina por el no.",
   "maybeText": "En una tirada de sí o no, {card} sugiere que la respuesta aún no está clara.",
+  "reversedNoText": "Si sale al revés, la respuesta se lee como un no.",
   "advice": "El consejo de la carta",
   "prevCard": "Carta anterior",
   "nextCard": "Carta siguiente",
