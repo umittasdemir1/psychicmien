@@ -41,8 +41,8 @@ const crumbsLd = breadcrumbLd(Astro.site, [
   <section class="section type-list">
     <div class="container sign-cards">
       {SIGN_SLUGS.map((s) => {
-        const text = now?.texts[lang]?.[s];
-        const nextText = next?.texts[lang]?.[s];
+        const text = now?.texts[lang]?.[s]?.general;
+        const nextText = next?.texts[lang]?.[s]?.general;
         return (
           <a class="sign-card" href={localeUrl(lang, `horoscope/${s}`)}>
             <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>

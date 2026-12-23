@@ -7,14 +7,16 @@ interface Props {
   lang: Locale;
   /** The sign whose page this is, marked as current. */
   current?: SignSlug;
+  /** The page under each sign to link to ("tomorrow"). */
+  sub?: string;
 }
-const { lang, current } = Astro.props;
+const { lang, current, sub } = Astro.props;
 const tag = LOCALE_META[lang].tag;
 ---
 
 <div class="signs">
   {SIGN_SLUGS.map((s) => (
-    <a class="sign" href={localeUrl(lang, `horoscope/${s}`)} aria-current={s === current ? "page" : undefined}>
+    <a class="sign" href={localeUrl(lang, `horoscope/${s}${sub ? `/${sub}` : ""}`)} aria-current={s === current ? "page" : undefined}>
       <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>
       <strong>{SIGN_NAMES[lang][s]}</strong>
       <small>{signDateRange(s, tag)}</small>

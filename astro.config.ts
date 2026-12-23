@@ -154,7 +154,7 @@ export default defineConfig({
       },
       // The horoscope pages change every day: tell crawlers when. So do the dream pages, rewritten on a known day. Other pages get no lastmod rather than a made-up one.
       serialize(item) {
-        if (/\/horoscope\/[a-z]+\/?$/.test(new URL(item.url).pathname) && horoscopeDay) item.lastmod = horoscopeDay;
+        if (/\/horoscope\/[a-z]+\/(tomorrow\/)?$/.test(new URL(item.url).pathname) && horoscopeDay) item.lastmod = horoscopeDay;
         if (/\/dream-meanings\//.test(new URL(item.url).pathname) && dreamsDay) item.lastmod = dreamsDay;
         // a dream letter's page is no translation of the same letter elsewhere
         if (/\/dream-meanings\/.\/$/u.test(decodeURI(new URL(item.url).pathname))) item.links = undefined;

@@ -40,9 +40,10 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
     sale); never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
   - `scripts/sync-fx.ts` → `src/data/fx/rates.json` (USD → menu currencies, keyless currency-api), in the same job.
     Prices stay in USD in the HTML (`data-usd`); the menu's currency choice converts them in the browser.
-  - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI), a day ahead: the file holds
-    today and tomorrow, and each page turns to the new day by itself at midnight (`NextDay.astro`), as GitHub starts
-    scheduled jobs hours late (2026-12-23).
+  - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI), ahead: the file holds
+    today and the two days after, and each page turns to the new day by itself at midnight (`NextDay.astro`), as GitHub
+    starts scheduled jobs hours late (2026-12-23). A sign's day has four parts (overall, love, work and money, mood) and
+    the day's best matches (`matchesOfDay()`, worked out, not written); each sign also has `/horoscope/{sign}/tomorrow/`.
   After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
 - **No Etsy** (user's rule, 2026-12-22): the site never calls Etsy's API, links to Etsy, loads Etsy's pictures or names a
   marketplace in its words, and nothing reads the panel's Etsy data (its D1 or OAuth token). Every picture is on

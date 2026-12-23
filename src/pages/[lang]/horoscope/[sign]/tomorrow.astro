@@ -1,0 +1,90 @@
+---
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../../../../layouts/Base.astro";
+import Spot from "../../../../components/Spot.astro";
+import SignGrid from "../../../../components/SignGrid.astro";
+import HoroscopeArticle from "../../../../components/HoroscopeArticle.astro";
+import HoroscopeTabs from "../../../../components/HoroscopeTabs.astro";
+import NextDay from "../../../../components/NextDay.astro";
+import { LOCALES, LOCALE_META, type Locale } from "../../../../i18n/locales";
+import { localeUrl } from "../../../../i18n/url";
+import { useT } from "../../../../i18n/ui";
+import { horoscopeDays } from "../../../../lib/horoscopes";
+import { breadcrumbLd, fitDescription, ldGraph, orgId } from "../../../../lib/seo";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../../lib/zodiac";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => SIGN_SLUGS.map((sign) => ({ params: { lang, sign } })));
+}
+
+const lang = Astro.params.lang as Locale;
+const sign = Astro.params.sign as SignSlug;
+const t = useT(lang);
+const tag = LOCALE_META[lang].tag;
+const name = SIGN_NAMES[lang][sign];
+const range = signDateRange(sign, tag);
+const path = `horoscope/${sign}/tomorrow`;
+const { now, next } = horoscopeDays(lang, 1);
+const text = now?.texts[lang]?.[sign]?.general;
+const heading = t("horoscope.signTomorrow", { sign: name });
+const description = fitDescription(text ? `${heading} (${range}): ${text}` : `${heading} (${range})`);
+const crumbsLd = breadcrumbLd(Astro.site, [
+  { name: t("nav.home"), href: localeUrl(lang) },
+  { name: t("horoscope.title"), href: localeUrl(lang, "horoscope") },
+  { name, href: localeUrl(lang, `horoscope/${sign}`) },
+  { name: t("horoscope.tab.tomorrow"), href: localeUrl(lang, path) },
+]);
+const articleLd = text && now ? {
+  "@type": "Article",
+  headline: heading,
+  description,
+  inLanguage: tag,
+  datePublished: now.generatedAt,
+  dateModified: now.generatedAt,
+  mainEntityOfPage: new URL(localeUrl(lang, path), Astro.site).href,
+  image: new URL("/images/og.jpg", Astro.site).href,
+  author: { "@id": orgId(Astro.site) },
+  publisher: { "@id": orgId(Astro.site) },
+} : null;
+---
+
+<Base lang={lang} title={t("seo.signTomorrow.title", { sign: name })} description={description} path={path}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
+  <div class="screen guide-page">
+  <section class="page-hero">
+    <div class="container-wide crumbs-row">
+      <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
+        <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+        <a href={localeUrl(lang, "horoscope")}>{t("horoscope.title")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+        <a href={localeUrl(lang, `horoscope/${sign}`)}>{name}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+        <span>{t("horoscope.tab.tomorrow")}</span>
+      </nav>
+    </div>
+    <div class="container">
+      <span class="sign-hero-icon"><img src={signIcon(sign)} alt="" width="72" height="72" /></span>
+      <h1 class="sign-name">{name}</h1>
+      <p class="eyebrow">{range}</p>
+      <HoroscopeTabs lang={lang} sign={sign} ahead={1} />
+    </div>
+  </section>
+
+  <section class="section">
+    <Spot name="calendar-pages" side="start" at="4%" size={260} vw={17} tilt={-6} />
+    <div class="container guide-body">
+      <HoroscopeArticle lang={lang} sign={sign} day={now} ahead={1} />
+      <template data-next-day><HoroscopeArticle lang={lang} sign={sign} day={next} ahead={1} /></template>
+      <NextDay lang={lang} ahead={1} />
+    </div>
+  </section>
+  </div>
+
+  <section class="section">
+    <Spot name="pendulum" side="end" at="34%" size={180} vw={14} tilt={10} />
+    <div class="container">
+      <div class="section-head">
+        <h2>{t("horoscope.others")}</h2>
+      </div>
+      <SignGrid lang={lang} current={sign} sub="tomorrow" />
+    </div>
+  </section>
+</Base>

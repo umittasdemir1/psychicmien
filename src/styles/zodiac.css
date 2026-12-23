@@ -180,32 +180,124 @@
   block-size: 70%;
 }
 
-.reading-text {
-  max-inline-size: 44rem;
-  margin-inline: auto;
-  padding: clamp(1.6rem, 4vw, 2.75rem);
+/* A sign's page: the day's horoscope and the profile under it read as one text, plain on the page. One size for
+   headings, sub-headings and lines; every part one --rhythm from the next, a heading close to its own text. */
+.sign-text > * {
+  margin: 0;
+}
+
+.sign-text h2 {
+  font-size: clamp(1.45rem, 3vw, 1.7rem);
+  color: var(--text);
+}
+
+.sign-text h3 {
+  margin-block: var(--rhythm) 0.4rem;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.sign-text time {
+  display: block;
+  margin-block-start: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.sign-text p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.sign-text header + p,
+.sign-text p + p,
+.sign-text .sign-tiles + p {
+  margin-block-start: 0.9rem;
+}
+
+.sign-text h2 + .sign-tiles,
+.sign-text h3 + .sign-tiles {
+  margin-block-start: 0.75rem;
+}
+
+.sign-traits {
+  padding-inline-start: 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.sign-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sign-tile {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.2rem;
+  color: var(--text);
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.sign-tile:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* the sign in a white circle, as at the top of the page */
+.sign-tile .sign-icon {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  margin-block-end: 0.5rem;
   background: var(--surface);
-  border-radius: var(--radius-l);
   box-shadow: var(--shadow-float);
 }
 
-.reading-text header {
+.sign-tile small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sign-tile strong {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+@media (max-width: 520px) {
+  .sign-tiles {
+    gap: 0.5rem;
+  }
+
+  .sign-tile small {
+    font-size: 0.74rem;
+  }
+
+  .sign-tile strong {
+    font-size: 0.95rem;
+  }
+}
+
+.day-tabs {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-block-end: 1.1rem;
-  padding-block-end: 1rem;
-  border-block-end: 1px solid var(--line);
+  justify-content: center;
+  gap: 0.6rem;
 }
 
-.reading-text header h2 {
-  font-size: 1.4rem;
+.day-tabs a {
+  text-decoration: none;
 }
 
-.reading-text p {
-  font-size: 1.15rem;
-  line-height: 1.75;
+.day-tabs a[aria-current] {
+  background: var(--btn-gradient);
+  color: #fff;
 }
 
 .upsell {

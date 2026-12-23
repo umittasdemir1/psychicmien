@@ -4,11 +4,11 @@
 import { DAY_ZONE, horoscopeDays } from "../lib/horoscopes";
 import type { Locale } from "../i18n/locales";
 
-const { lang } = Astro.props as { lang: Locale };
-const { next } = horoscopeDays(lang);
+const { lang, ahead = 0 } = Astro.props as { lang: Locale; ahead?: 0 | 1 };
+const { turn } = horoscopeDays(lang, ahead);
 ---
-{next && (
-  <script is:inline define:vars={{ day: next.date, zone: DAY_ZONE[lang] }}>
+{turn && (
+  <script is:inline define:vars={{ day: turn, zone: DAY_ZONE[lang] }}>
     if (new Intl.DateTimeFormat("sv-SE", { timeZone: zone }).format(new Date()) >= day)
       document.querySelectorAll("template[data-next-day]").forEach((t) => t.previousElementSibling.replaceWith(t.content));
   </script>

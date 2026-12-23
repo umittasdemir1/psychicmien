@@ -23,7 +23,6 @@ main > .guide-page { gap: var(--rhythm); }
 /* a guide's parts */
 .guide-part h2,
 .guide-note,
-.guide-body .trait-lists,
 .guide-more,
 .card-deck { margin-block-start: var(--rhythm); }
 .guide-body > :first-child,

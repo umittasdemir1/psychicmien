@@ -1,10 +1,10 @@
-# Write the next day's horoscopes in every site language, a day ahead, and commit them (then deploys the site). GitHub
+# Write the horoscopes in every site language, two days ahead (each sign has a page for today and one for tomorrow), and commit them (then deploys the site). GitHub
 # starts scheduled jobs up to six hours late, so nothing here waits for midnight: the pages turn to the new day by
 # themselves (src/components/NextDay.astro).
 name: Daily horoscopes
 on:
   schedule:
-    # tomorrow's texts, early enough to be there by midnight in Türkiye (21:00 UTC) even when late; then a second try,
+    # the day after tomorrow's texts, early enough to be there by midnight in Türkiye (21:00 UTC) even when late; then a second try,
     # which writes only what is missing
     - cron: "5 8 * * *"
     - cron: "35 14 * * *"
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Date (YYYY-MM-DD) to write again, empty for what is missing of today and tomorrow"
+        description: "Date (YYYY-MM-DD) to write again, empty for what is missing of the next days"
         required: false
 permissions:
   contents: write

@@ -1,5 +1,5 @@
 /**
- * Writes the horoscopes of today and tomorrow (Türkiye's days) in every site language to src/data/horoscopes/daily.json.
+ * Writes the horoscopes of today and the two days after it (Türkiye's days) in every site language to src/data/horoscopes/daily.json.
  *
  * Runs in GitHub Actions a few times a day; a day already written is left alone, so a second run costs nothing. One
  * OpenAI request writes the English texts, then one request per other language translates them (5 requests a day). A
@@ -17,12 +17,18 @@ const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", es: "Spanish", t
 
 const SYSTEM = `You write the daily horoscopes for a psychic and tarot reading website.
 Voice: warm, specific, encouraging, like a trusted reader talking to one person. Plain words, no clichés like "the stars align".
-Each horoscope: 70 to 100 words, one paragraph, about love, work or inner life for that day.
-Never predict death, illness, accidents or disasters. No medical, legal or financial advice. No guarantees.
+Each horoscope has four parts, each one flowing paragraph:
+- "general": 90 to 110 words. The day as a whole: what it is likely to bring and how to meet it.
+- "love": 60 to 75 words. Love that day, with something for a reader in a relationship and something for a single one.
+- "work": 60 to 75 words. Work and money that day.
+- "mood": 45 to 60 words. The reader's mood and energy that day, and what lifts it.
+Say plainly what the day is likely to bring, then what to do with it. The parts do not repeat one another, and no two signs open the same way.
+Never predict death, illness, accidents or disasters. No medical, legal or investment advice. No guarantees.
 Do not mention the website, products, tarot cards or that the text is generated.
 Answer with a JSON object only.`;
 
-type Texts = Partial<Record<SignSlug, string>>;
+const PARTS = ["general", "love", "work", "mood"] as const;
+type Texts = Partial<Record<SignSlug, Record<(typeof PARTS)[number], string>>>;
 
 function arg(name: string): string | undefined {
   return process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
@@ -60,13 +66,16 @@ async function ask(instructions: string, input: string): Promise<Record<string, 
   return JSON.parse(text) as Record<string, unknown>;
 }
 
-/** Keeps only the 12 sign keys with non-empty strings; throws when any sign is missing. */
+/** Keeps only the 12 sign keys with their four parts; throws when any is missing. */
 function complete(raw: Record<string, unknown>, what: string): Texts {
   const out: Texts = {};
   for (const s of SIGN_SLUGS) {
-    const v = raw[s];
-    if (typeof v !== "string" || v.trim().length < 40) throw new Error(`${what}: missing or too short text for ${s}`);
-    out[s] = v.trim();
+    const v = raw[s] as Record<string, unknown> | undefined;
+    out[s] = Object.fromEntries(PARTS.map((p) => {
+      const text = v?.[p];
+      if (typeof text !== "string" || text.trim().length < 40) throw new Error(`${what}: missing or too short text for ${s}, ${p}`);
+      return [p, text.trim()];
+    })) as Texts[SignSlug];
   }
   return out;
 }
@@ -78,13 +87,13 @@ async function write(date: string, had?: Day): Promise<Day> {
   const weekday = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
   const signs = SIGN_SLUGS.map((s) => `"${s}" (${SIGN_NAMES.en[s]})`).join(", ");
   const en = had?.texts.en ?? complete(
-    await ask(SYSTEM, `Write the horoscopes for ${weekday}, ${date}. Return a JSON object whose keys are exactly: ${signs}. Each value is that sign's horoscope text.`),
+    await ask(SYSTEM, `Write the horoscopes for ${weekday}, ${date}. Return a JSON object whose keys are exactly: ${signs}. Each value is an object with the four parts: ${PARTS.map((p) => `"${p}"`).join(", ")}.`),
     "English",
   );
 
   const texts: Day["texts"] = { ...had?.texts, en };
-  for (const lang of LOCALES) {
-    if (texts[lang]) continue;
+  await Promise.all(LOCALES.map(async (lang) => {
+    if (texts[lang]) return;
     try {
       const raw = await ask(
         `You are a professional translator for a psychic and tarot website. Translate naturally for native ${LANGUAGE_NAMES[lang]} readers, keeping the warm, personal tone. Keep the same JSON keys. Answer with a JSON object only.`,
@@ -95,7 +104,7 @@ async function write(date: string, had?: Day): Promise<Day> {
     } catch (e) {
       console.error(`${LANGUAGE_NAMES[lang]} skipped: ${e instanceof Error ? e.message : e}`);
     }
-  }
+  }));
   console.log(`Horoscopes for ${date}: ${Object.keys(texts).join(", ")}`);
   return { date, generatedAt: new Date().toISOString(), texts };
 }
@@ -109,10 +118,11 @@ async function main() {
 
   // Yesterday stays: west of Türkiye it is still that day for a while.
   const { days } = JSON.parse(await readFile(OUT, "utf8")) as { days: Day[] };
-  const kept = new Map(days.filter((d) => d.date >= day(-1)).map((d) => [d.date, d]));
+  // (a day in the old form, one text a sign, is written again)
+  const kept = new Map(days.filter((d) => d.date >= day(-1) && d.texts.en?.aries?.general).map((d) => [d.date, d]));
   const save = () => writeFile(OUT, JSON.stringify({ days: [...kept.values()].sort((a, b) => a.date.localeCompare(b.date)) }, null, 1) + "\n");
   await save();
-  for (const date of forced ? [forced] : [day(0), day(1)]) {
+  for (const date of forced ? [forced] : [day(0), day(1), day(2)]) {
     const had = forced ? undefined : kept.get(date);
     if (had && LOCALES.every((l) => had.texts[l])) { console.log(`Horoscopes for ${date}: already written`); continue; }
     kept.set(date, await write(date, had));

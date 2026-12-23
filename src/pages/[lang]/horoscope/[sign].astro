@@ -3,11 +3,14 @@ import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
+import SignTiles from "../../../components/SignTiles.astro";
 import SignGrid from "../../../components/SignGrid.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { popularListings, readingForSign } from "../../../lib/shop";
+import HoroscopeArticle from "../../../components/HoroscopeArticle.astro";
+import HoroscopeTabs from "../../../components/HoroscopeTabs.astro";
 import NextDay from "../../../components/NextDay.astro";
 import { dayStart, horoscopeDays, type HoroscopeDay } from "../../../lib/horoscopes";
 import { breadcrumbLd, fitDescription, ldGraph, orgId } from "../../../lib/seo";
@@ -26,8 +29,7 @@ const tag = LOCALE_META[lang].tag;
 const name = SIGN_NAMES[lang][sign];
 const range = signDateRange(sign, tag);
 const { now, next } = horoscopeDays(lang);
-const text = now?.texts[lang]?.[sign];
-const nextText = next?.texts[lang]?.[sign];
+const text = now?.texts[lang]?.[sign]?.general;
 // The shop's reading for this sign if it has one, otherwise its most popular tarot reading.
 const reading = readingForSign(SIGN_NAMES.en[sign]) ?? popularListings.find((l) => /tarot/i.test(l.title));
 // The sign's lasting profile (src/data/guides): element, quality, ruling planet, character, love, work, best matches.
@@ -76,52 +78,44 @@ const articleLd = text && now ? {
       <span class="sign-hero-icon"><img src={signIcon(sign)} alt="" width="72" height="72" /></span>
       <h1 class="sign-name">{name}</h1>
       <p class="eyebrow">{range}</p>
+      <HoroscopeTabs lang={lang} sign={sign} />
     </div>
   </section>
 
   <section class="section">
     <Spot name="calendar-pages" side="start" at="4%" size={260} vw={17} tilt={-6} />
-    <div class="container">
-      <article class="reading-text">
-        <header>
-          <h2>{signToday}</h2>
-          {now && <time class="muted" datetime={now.date}>{dateLabel}</time>}
-          {now && next && nextText && <template data-next-day><time class="muted" datetime={next.date}>{dayLabel(next)}</time></template>}
-        </header>
-        <p>{text ?? t("horoscope.pending")}</p>
-        {nextText && <template data-next-day><p>{nextText}</p></template>}
-        <NextDay lang={lang} />
-      </article>
+    <div class="container guide-body">
+      <HoroscopeArticle lang={lang} sign={sign} day={now} />
+      {next && <template data-next-day><HoroscopeArticle lang={lang} sign={sign} day={next} /></template>}
+      <NextDay lang={lang} />
     </div>
   </section>
   {profile && (
-      <div class="container guide-body sign-profile">
-        <section class="guide-part">
+    <section class="section">
+      <div class="container guide-body">
+        <div class="sign-text">
           <h2>{fill(g.ui.about, { sign: name })}</h2>
-          <dl class="sign-facts">
-            <div><dt>{g.ui.element}</dt><dd>{word(facts.element)}</dd></div>
-            <div><dt>{g.ui.modality}</dt><dd>{word(facts.modality)}</dd></div>
-            <div><dt>{g.ui.planet}</dt><dd>{word(facts.planet)}</dd></div>
-          </dl>
+          <SignTiles items={[
+            { label: g.ui.element, value: word(facts.element) },
+            { label: g.ui.modality, value: word(facts.modality) },
+            { label: g.ui.planet, value: word(facts.planet) },
+          ]} />
           {paras(profile.overview).map((p) => <p>{p}</p>)}
-        </section>
-        <section class="guide-part trait-lists">
-          <div><h3>{g.ui.strengths}</h3><ul class="tags">{profile.strengths.map((x) => <li>{x}</li>)}</ul></div>
-          <div><h3>{g.ui.challenges}</h3><ul class="tags">{profile.challenges.map((x) => <li>{x}</li>)}</ul></div>
-        </section>
-        <section class="guide-part">
-          <h2>{fill(g.ui.inLove, { sign: name })}</h2>
+          <h3>{g.ui.strengths}</h3>
+          <ul class="sign-traits">{profile.strengths.map((x) => <li>{x}</li>)}</ul>
+          <h3>{g.ui.challenges}</h3>
+          <ul class="sign-traits">{profile.challenges.map((x) => <li>{x}</li>)}</ul>
+          <h3>{fill(g.ui.inLove, { sign: name })}</h3>
           <p>{profile.love}</p>
-        </section>
-        <section class="guide-part">
-          <h2>{fill(g.ui.atWork, { sign: name })}</h2>
+          <h3>{fill(g.ui.atWork, { sign: name })}</h3>
           <p>{profile.work}</p>
-        </section>
-        <section class="guide-part">
-          <h2>{g.ui.matches}</h2>
-          <ul class="tags">{facts.matches.map((m) => <li><a href={localeUrl(lang, `horoscope/${m}`)}>{SIGN_NAMES[lang][m as SignSlug]}</a></li>)}</ul>
-        </section>
+          <h3>{g.ui.matches}</h3>
+          <SignTiles items={(facts.matches as SignSlug[]).map((m) => ({
+            label: signDateRange(m, tag), value: SIGN_NAMES[lang][m], href: localeUrl(lang, `horoscope/${m}`), icon: signIcon(m),
+          }))} />
+        </div>
       </div>
+    </section>
   )}
   </div>
 

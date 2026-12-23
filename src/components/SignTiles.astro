@@ -1,0 +1,19 @@
+---
+// Three equal tiles in a row on a sign's page: its facts, the day's matches, its lasting matches. One look for all, no boxes (user's choice, 2026-12-23).
+interface Props { items: { label: string; value: string; href?: string; icon?: string }[] }
+const { items } = Astro.props;
+---
+<ul class="sign-tiles">
+  {items.map(({ label, value, href, icon }) => {
+    const Tag = href ? "a" : "div";
+    return (
+      <li>
+        <Tag class="sign-tile" href={href}>
+          {icon && <span class="sign-icon"><img src={icon} alt="" width="40" height="40" loading="lazy" /></span>}
+          <small>{label}</small>
+          <strong>{value}</strong>
+        </Tag>
+      </li>
+    );
+  })}
+</ul>

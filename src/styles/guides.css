@@ -260,34 +260,6 @@ main > .guide-page {
   gap: 0.75rem;
 }
 
-/* ---------- A sign's lasting profile (horoscope sign pages) ---------- */
-.sign-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0 0 1.2rem;
-}
-
-.sign-facts div {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: var(--radius);
-  background: var(--bg-soft);
-  text-align: center;
-}
-
-.sign-facts dt { color: var(--muted); font-size: 0.8rem; }
-.sign-facts dd { margin: 0; font-family: var(--font-head); font-size: 1.1rem; }
-
-.trait-lists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
-}
-
-.trait-lists h3 { margin-block-end: 0.5rem; font-size: 1.1rem; }
-
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -358,10 +330,6 @@ main > .guide-page {
 /* a long list of pills in one row (the most searched dreams) */
 .guide-part ul.pill-row { flex-wrap: nowrap; }
 .pill-row li { flex: none; }
-
-@media (max-width: 520px) {
-  .sign-facts, .trait-lists { grid-template-columns: 1fr; }
-}
 
 /* ---------- Coffee cup symbols ---------- */
 .symbol-find {
@@ -574,8 +542,6 @@ main > .guide-page {
   text-underline-offset: 0.2em;
 }
 
-.trait-lists { margin-block-start: 2rem; }
-.sign-facts { margin-block-start: 0.4rem; }
 
 /* ---------- Dream dictionary ---------- */
 /* The search box under the front page's heading, and the dreams it finds under it. */

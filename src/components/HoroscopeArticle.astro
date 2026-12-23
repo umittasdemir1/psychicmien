@@ -1,0 +1,35 @@
+---
+// One day's horoscope for one sign: the overall text, love, work and money, mood, and the day's best matches.
+import SignTiles from "./SignTiles.astro";
+import { LOCALE_META, type Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+import { HOROSCOPE_PARTS, matchesOfDay, type HoroscopeDay } from "../lib/horoscopes";
+import { SIGN_NAMES, signIcon, type SignSlug } from "../lib/zodiac";
+
+interface Props { lang: Locale; sign: SignSlug; day?: HoroscopeDay; ahead?: 0 | 1 }
+const { lang, sign, day, ahead = 0 } = Astro.props;
+const t = useT(lang);
+const text = day?.texts[lang]?.[sign];
+const matches = day && matchesOfDay(sign, day.date);
+---
+<article class="sign-text">
+  <header>
+    <h2>{t(ahead ? "horoscope.signTomorrow" : "horoscope.signToday", { sign: SIGN_NAMES[lang][sign] })}</h2>
+    {day && <time class="muted" datetime={day.date}>{new Intl.DateTimeFormat(LOCALE_META[lang].tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${day.date}T00:00:00Z`))}</time>}
+  </header>
+  {text ? HOROSCOPE_PARTS.map((part) => (
+    <>
+    <h3>{t(`horoscope.part.${part}`)}</h3>
+    <p>{text[part]}</p>
+    </>
+  )) : <p>{t(ahead ? "horoscope.pendingTomorrow" : "horoscope.pending")}</p>}
+  {text && matches && (
+    <>
+    <h3>{t("horoscope.matches")}</h3>
+    <SignTiles items={(["love", "friendship", "work"] as const).map((k) => ({
+      label: t(`horoscope.match.${k}`), value: SIGN_NAMES[lang][matches[k]], href: localeUrl(lang, `horoscope/${matches[k]}`), icon: signIcon(matches[k]),
+    }))} />
+    </>
+  )}
+</article>

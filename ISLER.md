@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 49
+Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 50
 
 ## Senin işlerin
 
@@ -70,3 +70,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **44. SEO taraması ve düzeltmeler** (2026-12-23): 1.472 sayfa tarandı; başlıklar, dil bağlantıları, site haritası ve Bing bildirimi düzeltildi.
 - [x] **47. Search Console bağlantısı** (2026-12-23): Claude Google rakamlarını artık doğrudan okuyor (yalnızca okuma).
 - [x] **48. Burç yorumları gece yarısı yayında** (2026-12-23): Yarının yorumu bir gün önceden yazılıyor, sayfa gece yarısı kendiliğinden yeni güne geçiyor.
+- [x] **49. Burç yorumları uzadı** (2026-12-23): Her gün Genel, Aşk, İş ve para, Ruh hali; günün uyumlu burçları; yarının yorumu ayrı sayfada; sayfa kutusuz, tek düzen.
