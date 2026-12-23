@@ -2,9 +2,19 @@
  "ui": {
   "guides": "Guides",
   "tarotTitle": "Tarot Card Meanings",
-  "tarotLead": "The 22 cards of the Major Arcana, from our own illustrated deck: what each one means upright and reversed, in love, at work and as a yes or no.",
-  "tarotSeoTitle": "Tarot Card Meanings: All 22 Major Arcana Cards",
-  "tarotSeoDescription": "What every Major Arcana tarot card means upright and reversed, in love, in work and money, and as a yes or no answer. Illustrated, plain and free.",
+  "tarotLead": "All 78 cards of our own illustrated deck: what each one means upright and reversed, in love, at work and as a yes or no.",
+  "tarotSeoTitle": "Tarot Card Meanings: All 78 Cards, Illustrated",
+  "tarotSeoDescription": "What each of the 78 tarot cards means upright and reversed, in love, in work and money, and as a yes or no answer. Illustrated, plain and free.",
+  "major": "Major Arcana",
+  "majorText": "The big turning points and lessons of a life.",
+  "wands": "Wands",
+  "wandsText": "Energy, ideas and the will to act.",
+  "cups": "Cups",
+  "cupsText": "Feelings, love and relationships.",
+  "swords": "Swords",
+  "swordsText": "Thoughts, words and hard decisions.",
+  "pentacles": "Pentacles",
+  "pentaclesText": "Work, money and everyday life.",
   "cardSeoTitle": "{card} Tarot Card Meaning: Upright, Reversed, Love",
   "keywords": "Keywords",
   "upright": "Upright",
@@ -896,6 +906,750 @@
    "love": "Upright, the World can reflect a relationship in which both people recognize what they have built, or the sense that a past connection is no longer shaping your daily choices. Reversed, something can feel unfinished even when the relationship itself has ended. Ask whether there is an actual conversation you still need to have or whether you are hoping the other person will make an imperfect ending feel easier to accept.",
    "career": "At work, the World is a prompt to recognize a finished project and the skills you can take from it. A clear handover or a moment to name everyone's contribution can give the work a proper ending. With money, it can mean pausing to consider what reaching a personal goal changed for you. Reversed, make a distinction between work that truly needs finishing and a standard that keeps moving whenever you get close.",
    "advice": "Name what you completed and what you want to take with you. If you cannot point to a task that still needs doing, allow yourself to call this chapter finished."
+  }
+ },
+ "tarot-cups-2": {
+  "eight-of-cups": {
+   "keys": [
+    "leaving behind",
+    "deeper meaning",
+    "moving on"
+   ],
+   "summary": "The Eight of Cups is about recognizing when something you once cared for no longer gives you a reason to stay.",
+   "upright": "You can be grateful for an experience and still be ready to leave it. In the drawing, a cloaked figure with a walking staff follows a river toward the mountains at night. Eight cups sit in two rows behind the traveler, with a gap in the upper row. Nothing has been smashed or thrown away. That makes the departure feel deliberate: what was built still matters, even if it no longer feels like enough.\n\nYou might notice this after another evening with a club you helped start. You still like the people, but lately you go because everyone expects you to open the room. The Eight of Cups asks what you would make room for if you stopped giving your time to something out of habit.",
+   "reversed": "The reversed Eight of Cups often appears when leaving and staying both feel uncomfortable. You may keep announcing to yourself that you're done, then find one more reason to put off the conversation. Or you may be tempted to walk away because the next honest discussion feels harder than starting over. Consider whether you've named what's missing and given it a fair chance to change. Going back isn't necessarily a mistake, but it helps to know what you're returning to besides the comfort of knowing how things work.",
+   "love": "Upright, this card brings attention to needs you've learned to talk yourself out of. You might want more affection or more room to be yourself, and admitting that doesn't automatically mean ending a relationship. Reversed, you may be holding on to an old attachment because you miss being known, or pulling away before a new partner can know you at all. Ask yourself whether distance would solve the problem you've actually named.",
+   "career": "A job can be perfectly respectable and still feel like somewhere you've stopped learning. The Eight of Cups might describe a role you once wanted that now consists mostly of tasks you can do without thinking. When you weigh a change, notice whether you want more responsibility, a different kind of work, or simply an end to duties that have piled up. A new title may not address the part that's wearing you down.",
+   "advice": "You don't need to prove that something was a mistake before you let it go. Name what you want more of so that leaving gives you a direction, not just a way out."
+  },
+  "nine-of-cups": {
+   "keys": [
+    "satisfaction",
+    "pleasure",
+    "wish fulfilled"
+   ],
+   "summary": "The Nine of Cups gives you a chance to enjoy something you wanted without immediately asking what you should aim for next.",
+   "upright": "Before you set another goal, give yourself a minute to enjoy the one you reached. A smiling figure sits on a bench with their arms folded, nine cups lined up on a curved shelf behind them. They aren't busy showing how much effort it took to fill the shelf. What stands out is how comfortable they look sitting in front of it.\n\nMaybe you finally have a Saturday you can spend exactly as you like, and you take your breakfast outside instead of using the free hour to get ahead on chores. The Nine of Cups has a reputation as a wish card, but it doesn't guarantee that a wish will come true. It's an invitation to notice what already pleases you, whether you worked for it or simply got to enjoy it.",
+   "reversed": "Getting what you wanted can reveal that you wanted it for a different reason than you thought. Perhaps you imagined a purchase would make you feel more settled, only to find that the excitement wore off as soon as you brought it home. The reversed Nine of Cups can also describe withholding pleasure from yourself until you feel you've earned it. Pay attention to the difference between something that lifts your mood for an hour and something you still feel glad about the next morning. Both can have a place.",
+   "love": "Upright, the Nine of Cups makes room for pleasure that doesn't have to prove anything. A date can be good because you laughed and felt at ease, not because it settled where things are going. Reversed, you might be asking a partner to make your whole life feel satisfying, or assuming that being single means putting enjoyment on hold. Notice which parts of your happiness you'd like to share and which are yours to cultivate.",
+   "career": "This card suits the moment when you send off a finished piece of work and realize you're genuinely pleased with it. Maybe you handled a difficult client call or finally got a process running the way you wanted. Let that satisfaction tell you something about the work you like doing. With money, it brings up what feels worth paying for: an impressive upgrade and a small comfort you use every day can offer very different kinds of enjoyment.",
+   "advice": "Let yourself savor what pleased you today before you start looking for the next thing. You're allowed to enjoy it without making it evidence of success."
+  },
+  "ten-of-cups": {
+   "keys": [
+    "belonging",
+    "shared joy",
+    "emotional home"
+   ],
+   "summary": "The Ten of Cups speaks to the quiet happiness of belonging somewhere and helping make that place welcoming for others.",
+   "upright": "Some of the best moments at home barely register as occasions. In the drawing, ten cups arch across the sky over a couple who hold each other and lift their free hands. Two children dance beside them, with a house and stream behind. Everyone has their own way of joining in, which is part of what makes the scene feel so easy.\n\nYou might recognize it at a crowded lunch where a longtime friend knows which cupboard the glasses are in and a newcomer is asked to stay for another helping. The Ten of Cups speaks to the kind of happiness people build together. It can describe relatives, chosen family, or neighbors who reliably look in on each other. The shape of the household matters less than how it feels to be there.",
+   "reversed": "A family photo can look warm even if everyone spent the drive there arguing. Reversed, the Ten of Cups asks how much energy goes into keeping up a picture of harmony, and whose feelings rarely make it into the conversation. It can also come up when people care about each other but disagree about how often to gather or what they owe one another. An honest disagreement doesn't cancel the good between you. There may be more room for connection when people can say what they need without being told they're spoiling the day.",
+   "love": "Upright, this card asks what a shared life feels like on an ordinary evening. Can you both unwind? Can you welcome the people who matter to you without one person doing all the hosting? Reversed, an inherited idea of what a couple should look like may be crowding out a more honest agreement. Discuss whose traditions you want to keep and which ones neither of you would miss.",
+   "career": "The Ten of Cups highlights the way work fits into the rest of your life. A team may feel supportive because people cover for one another without turning every favor into a debt. Or you may be noticing that a schedule that looks manageable on paper leaves little time with people you care about. Money enters the picture through shared expectations: two people can agree on a big household goal and still picture very different lives along the way.",
+   "advice": "Make one small gathering or daily routine easier for the people you want close. You can build belonging without asking everyone to show up in the same way."
+  },
+  "page-of-cups": {
+   "keys": [
+    "imagination",
+    "gentle message",
+    "curiosity"
+   ],
+   "summary": "The Page of Cups welcomes an unexpected feeling, a small creative impulse, or a message you hadn't quite known how to put into words.",
+   "upright": "What if the first idea that strikes you as silly is the one worth trying? By the sea, a young person holds a cup and meets the gaze of a fish peeking out of it. They seem interested rather than alarmed. The Page of Cups brings that kind of curiosity to a feeling or idea before anyone has decided whether it makes sense.\n\nYou might catch yourself drawing scenes from a half remembered dream in the margin of a notebook. They don't need to turn into a finished piece; exploring them can remind you what it's like to make something for fun. The same openness can help when a shy compliment catches you off guard. You can be touched by it without needing to figure out what it means yet.",
+   "reversed": "Reversed, the Page of Cups can show up when embarrassment gets a vote too early. You might delete a sweet message because it sounds earnest, or abandon a first draft because it doesn't resemble the thing you imagined. The opposite can happen too: a pleasant daydream takes up so much space that you're barely listening to what's being said. Treat imagination as a place to explore rather than a report on what's happening. A small experiment or a simple question can give you more to work with than another hour of guessing.",
+   "love": "Upright, a shy confession or an unpolished apology may matter precisely because it sounds like the person who said it. This card makes room for affection that's still learning how to speak. Reversed, you might spend more time decoding a message than getting to know the person who sent it. If a joke left you unsure whether someone was flirting, it's fine to enjoy the exchange without treating it as a declaration.",
+   "career": "The Page of Cups favors rough sketches and early conversations. If an unusual idea occurs to you while you're sorting out a routine task, giving it ten minutes may tell you more than debating whether it's worth a whole afternoon. As for money, the excitement of a new interest can make the supplies feel like part of the fun. It may be useful to separate what you enjoy making from the appeal of buying things for it.",
+   "advice": "Give your odd little idea a low-pressure try before you decide what it's worth. You can also say something kind without rehearsing it until it sounds formal."
+  },
+  "knight-of-cups": {
+   "keys": [
+    "invitation",
+    "romance",
+    "heartfelt pursuit"
+   ],
+   "summary": "The Knight of Cups turns a feeling into a gesture, asking what you mean to offer and whether you can follow through.",
+   "upright": "An invitation can say more than a long explanation. A rider holds a cup out in front as their horse walks calmly through a landscape with a winding river and hills. There's movement in the scene, but no rush. The cup is offered where it can be seen; whoever receives the gesture still gets to decide how to answer.\n\nThe Knight of Cups can describe asking someone to a concert because you remembered a song they love. It can also describe pursuing an idea because it moves you enough to make a case for it. What distinguishes this Knight from the Page is the willingness to take a step toward someone or something. Sincerity matters here, and the part that comes after the gesture tells you at least as much as the gesture itself.",
+   "reversed": "A lovely invitation is less convincing when the person who made it keeps forgetting to pick a day. Reversed, the Knight of Cups draws attention to the gap between charm and dependability. You may be carried away by how a proposal sounds, or tempted to make a grand offer before checking what it would take to keep it. It can also mark a change of heart that you've been slow to admit. Saying plainly what you can offer now is kinder than leaving someone to rely on what you said in a more hopeful moment.",
+   "love": "Upright, this is a card of courtship and thoughtful gestures, including between people who've been together for years. Making an evening feel special can be as simple as remembering what helps your partner relax. Reversed, notice if tender words come easily but basic arrangements are always yours to make. You can enjoy being wooed and still care about whether someone does what they said they would.",
+   "career": "At work, the Knight of Cups often sounds like a pitch from someone who cares about the project. You may have a chance to explain why a proposal would matter to the people using it, not merely why it meets the brief. If the conversation turns to pay or resources, notice which parts of the offer are still vague. Enthusiasm can make a meeting feel promising while leaving important details unspoken.",
+   "advice": "Offer something you actually have the time and desire to give. Once you've made the invitation, let the other person answer at their own pace."
+  },
+  "queen-of-cups": {
+   "keys": [
+    "compassion",
+    "intuition",
+    "patient listening"
+   ],
+   "summary": "The Queen of Cups brings a listening kind of care, with room for what you sense and what you don't yet know.",
+   "upright": "There are conversations that go better once you stop trying to fix them. The queen sits on a shell-shaped throne by the sea, holding an ornate, lidded cup in both hands and looking at it. The lid suggests that not everything needs to be opened or explained at once. Her attention is steady even with the water close by.\n\nWhen a friend goes quiet after telling you about a falling-out, you might feel the urge to fill the pause with suggestions. The Queen of Cups would let the pause stand long enough to hear what your friend says next. She also asks you to give your own reactions that same patience. Intuition can tell you there's something worth noticing without telling you exactly what happened or what another person meant.",
+   "reversed": "Caring can become exhausting when you feel responsible for every mood in the room. The reversed Queen of Cups might describe agreeing to another late phone call because you know a friend is lonely, even though you're starting to resent the sound of your phone. It can also show how easy it is to mistake your own worry for a signal that someone else is upset. Before taking on more, notice what has actually been asked of you. You may be able to stay kind while offering less than the other person hoped for.",
+   "love": "Upright, the Queen of Cups values the feeling of being heard without having to defend every reaction. You might ask your partner whether they want help or just company before you launch into suggestions. Reversed, anticipating someone's needs may have become a way of avoiding your own. If you've been hoping they'll notice you're tired, telling them directly gives them a fairer chance to respond.",
+   "career": "Reading a room can be part of doing good work, especially when a colleague has stopped speaking up and nobody has asked why. The Queen of Cups values a considerate question more than a confident guess. She also draws attention to support work that goes unnamed because you're good at it. If you're regularly calming frustrated customers or helping coworkers settle in, it's worth noticing how much of your day that takes and whether it figures in conversations about your role or pay.",
+   "advice": "You can listen carefully without taking responsibility for how the conversation ends. Leave yourself some of the patience you're ready to give everyone else."
+  },
+  "king-of-cups": {
+   "keys": [
+    "emotional balance",
+    "composure",
+    "considered judgment"
+   ],
+   "summary": "The King of Cups shows how to take your feelings seriously without letting the strongest one decide how you respond.",
+   "upright": "Being calm doesn't mean nothing gets to you. The king sits on a stone throne floating on the waves, a cup in one hand and a short sceptre in the other. A boat sails nearby. The water hasn't stopped moving to make his seat easier to hold. His composure matters because there is still movement around him.\n\nPicture a volunteer meeting where two people disagree about how to deal with a missed deadline. You might be annoyed too, but you can ask what got missed and make a workable decision without turning the meeting into a judgment of someone's character. The King of Cups joins care with the authority to act. He points to the difference between giving feelings a place in a decision and expecting them to make it for you.",
+   "reversed": "Looking unbothered isn't the same as handling what bothers you. Reversed, the King of Cups can describe someone who keeps their voice even but makes displeasure known through clipped replies or distant behavior. It can also reflect the strain of being the person everyone expects to stay composed. You may need to admit you're angry before you can speak about it fairly. If you have more authority in the room, consider whether people feel free to disagree with you, or whether they spend their energy working out what mood you're in.",
+   "love": "Upright, the King of Cups can take a complaint seriously without making their partner take it back to preserve the peace. That steadiness is especially useful when you disagree about something that matters to both of you. Reversed, one person may control when feelings can be discussed by shutting down whenever a subject gets uncomfortable. Staying polite is helpful, but it isn't a substitute for giving each other a real answer.",
+   "career": "A last-minute change to a project can leave everyone looking to the person who has to make the call. The King of Cups favors acknowledging the frustration, then explaining what you decided and why. If a discussion about pay gets tense, the same quality helps you hear disappointment without treating it as a personal attack. Keep in view both the limits of what you can agree to and the effect your decision has on the people doing the work.",
+   "advice": "Give yourself a moment to notice what you're feeling before you answer. Then say what you've decided in words that don't make someone else pay for your frustration."
+  }
+ },
+ "tarot-wands-1": {
+  "ace-of-wands": {
+   "keys": [
+    "inspiration",
+    "initiative",
+    "creative energy"
+   ],
+   "summary": "A fresh interest gives you energy before you know where it will lead, making a small experiment more useful than a detailed plan.",
+   "upright": "An idea can feel worth pursuing long before you have the words to explain why. In the drawing, a hand reaches out of a cloud to hold a sprouting wand upright, with sparks around its tip. The Ace of Wands catches that first rush of interest, when curiosity is strong enough to get you moving even though you haven't made a plan.\n\nMaybe you hear someone read a personal essay and go home wanting to write a page of your own. You don't have to decide whether you're writing a book. Give the idea twenty minutes and notice whether working on it feels as good as imagining it. This card is about the pleasure of beginning, not a promise that every beginning has to become something bigger.",
+   "reversed": "The thought of starting may be more exciting than the thing itself. Perhaps you keep collecting supplies for a hobby but rarely want to sit down and use them, or you genuinely want to begin and don't have the energy right now. The reversed Ace of Wands asks you to tell the difference between a passing interest and a real desire that's had no room. Try making the first attempt easier. If the interest still isn't there, you can let the idea go without treating it as a failure.",
+   "love": "Upright, this Ace can reflect a sudden attraction or a welcome return of playfulness between people who know each other well. Enjoy the chemistry without asking it to tell you how compatible you are. Reversed, the pace may feel wrong: one person wants more contact while the other needs breathing room. An honest conversation about what feels good now is kinder than trying to recreate an earlier rush.",
+   "career": "A problem at work might look more interesting once you see a different way to tackle it. For instance, sketching a simpler sign-up form could teach you more than another meeting about why people abandon the old one. The Ace favors a manageable trial over an elaborate pitch. If the idea carries a cost, distinguish what you need to learn from what would merely make the experiment look polished.",
+   "advice": "Give the idea that keeps catching your attention a short stretch of uninterrupted time. You can decide what it means after you've tried it."
+  },
+  "two-of-wands": {
+   "keys": [
+    "planning",
+    "choice",
+    "perspective"
+   ],
+   "summary": "Two believable futures are in view, and comparing the lives they would ask you to lead helps you choose a direction.",
+   "upright": "What would an ordinary Tuesday look like if you took the other path? The Two of Wands makes that question useful. From a castle terrace, a figure with a globe looks out over sea and hills. They hold one wand while another is fixed to the wall. There is a place to stand and a wider world to consider; neither makes the choice for them.\n\nPerhaps you're weighing an evening course against keeping that night free for people you rarely see. The decision gets clearer when you compare the actual weeks each option would create, rather than the person you imagine becoming. Gather the information that matters to you, including what you'd miss. Planning is helpful here because it lets you choose with your eyes open.",
+   "reversed": "Looking at every available route can become a way of putting off the moment you pick one. The reversed Two of Wands may show up when you've asked three people for opinions and feel less certain than before. It can also speak to a plan that sounded appealing until you understood its demands. Changing your mind on that basis is not the same as backing away out of fear. Name the detail that could genuinely affect your decision; if you already know it, another round of comparison may not help.",
+   "love": "Upright, the Two invites you to discuss what a future together would look like in practice: where you'd spend your time, how often you'd see each other, and what each person wants to keep independent. Reversed, plans may stay vague because you want different things or because neither of you wants to speak first. You don't need to settle the entire future to say what you're ready for.",
+   "career": "Before choosing between two roles, picture the tasks you'd repeat in each one. A more impressive title might come with less time doing the work you enjoy; a familiar role might still offer room to learn. This card also suits conversations about how a change would affect your routine expenses and the time you have outside work. Those practical differences may matter more to you than which option sounds bolder.",
+   "advice": "Compare the choices by what you'd actually do and give up, not just by how they sound. Then decide which trade-off you're more comfortable living with."
+  },
+  "three-of-wands": {
+   "keys": [
+    "expansion",
+    "foresight",
+    "early progress"
+   ],
+   "summary": "Something you've set in motion is starting to reach beyond you, with early responses showing where it might go next.",
+   "upright": "By now, someone else has had a chance to see what you've made or respond to what you've offered. On the card, a figure stands on a hilltop among three planted wands, looking out at sailing boats. They're watching something already in motion. The Three of Wands shifts your attention from getting a venture started to seeing how it fares beyond familiar ground.\n\nSay you've been running a neighborhood book swap and a library in another district asks how it works. Before you offer to organize a second one, find out what they liked and what they can handle themselves. Expansion doesn't have to mean doing twice as much. Sometimes it means finding a way for an idea to travel without you carrying every part of it.",
+   "reversed": "A response is taking longer than you expected, or interest hasn't turned into the kind of participation you counted on. The reversed Three of Wands draws attention to the distance between sending something out and seeing what comes of it. You may have misunderstood someone's availability, or the next stage might require support you didn't factor in. Check which part of the delay you can actually address. A clear follow-up can tell you whether to allow more time, change the scope, or stop holding space for a reply.",
+   "love": "Upright, the Three often suits a relationship growing beyond its usual routine, perhaps as you get to know each other's friends or figure out how to stay close across distance. Reversed, the next stage may depend on arrangements nobody has made. If one person is always organizing visits or making introductions, talk about that imbalance rather than assuming you both understand how much work it takes.",
+   "career": "When your work reaches people outside your usual circle, pay attention to what they find useful without your explanation. A workshop you ran for one department might be adapted by another, revealing which parts can stand on their own. More interest can also mean more preparation or follow-up than you counted on. Notice those demands before treating a wider audience as an uncomplicated measure of progress.",
+   "advice": "Look at what has happened since you put your work out there. Let the responses you actually received inform the next move."
+  },
+  "four-of-wands": {
+   "keys": [
+    "celebration",
+    "belonging",
+    "shared milestone"
+   ],
+   "summary": "A shared milestone deserves time and company, even if the life you're building together is still a work in progress.",
+   "upright": "Some occasions matter because you can look around and see who helped you get there. Four wands carry a garland like a festive gate, and two figures dance beneath it with a castle behind them. The Four of Wands is about enjoying a stretch of ease and company, especially after the effort of making a place or a group feel like home.\n\nYour first meal in a flat you share might be eaten around a borrowed table while half the boxes are still unpacked. That doesn't make it any less of an occasion. You can mark the moment without waiting for everything to look finished. What makes it worth celebrating is the feeling that you have somewhere to be and people who are glad you're there.",
+   "reversed": "Being invited isn't always the same as feeling welcome. The reversed Four of Wands can describe a gathering that looks cheerful while someone is doing most of the hosting or working hard to avoid a sore subject. It can also be much simpler: the occasion matters to you, but the usual way of marking it doesn't suit you. Consider what would make the moment feel more comfortable and genuine. A private toast or an afternoon with one good friend may mean more than keeping up a tradition out of obligation.",
+   "love": "Upright, this card points to the comfort of making room for each other in ordinary life. You might introduce a partner to people who matter to you or start a tradition that's just yours. Reversed, differences about family involvement or what counts as quality time may become noticeable. Ask what makes your partner feel welcome instead of assuming they'll feel at home in the same settings you do.",
+   "career": "Finishing a demanding stretch of work is worth marking, particularly when people have covered for one another in ways that aren't visible in the final result. A brief get-together can make room for that appreciation. If you're organizing it, remember that an expensive outing isn't everyone's idea of a thank-you. Something accessible and easy to attend can reflect the team's contribution better than a grand gesture.",
+   "advice": "Mark what matters in a way you can enjoy. You don't have to put on a big event to show that the occasion means something to you."
+  },
+  "five-of-wands": {
+   "keys": [
+    "competition",
+    "friction",
+    "different approaches"
+   ],
+   "summary": "Clashing approaches can sharpen everyone's thinking, provided the contest stays fair and there is room for quieter voices to be heard.",
+   "upright": "Not every disagreement needs smoothing over. In the drawing, five young people each hold a wand, crossing them in the air as if playing a spirited game. Nobody is being hurt. The Five of Wands describes the kind of friction that comes from several people trying different things at once, especially when the rules or the goal haven't been made clear.\n\nImagine a group trying to arrange a day out. One person wants to see as much as possible, another wants a long lunch, and someone keeps suggesting places without saying what they like about them. The conversation can sound more hostile than it is. Once each person explains what would make the day enjoyable, the competing suggestions become useful information instead of just more noise.",
+   "reversed": "The room may be quieter because people have reached an understanding, or because they've decided it's not worth speaking. The reversed Five of Wands asks which kind of quiet you're dealing with. It can describe giving up a rivalry that was taking too much energy, but it can also point to a dispute that's moved into side conversations. If you keep revisiting the same irritation afterward, it may deserve a calm airing. You can raise one specific issue without inviting everyone to reargue the whole thing.",
+   "love": "Upright, this card can describe lively teasing or two people who approach the same problem in very different ways. The distinction is whether both of you still feel respected when you disagree. Reversed, you might stop bickering because you've found a better way to talk, or agree too quickly to avoid an awkward evening. If something keeps bothering you, bring up the particular incident rather than making it about who always wins.",
+   "career": "Several capable people can disagree about what a good result looks like. In a meeting about a limited budget, one team may prize speed while another cares more about work that won't need redoing. Give people a chance to explain their reasoning before voting on a proposal. If discussion keeps going in circles, it may be because nobody has said who makes the final call or what criteria they'll use.",
+   "advice": "Before you push harder for your idea, ask what the other person is trying to protect or achieve. You may be arguing from different starting points."
+  },
+  "six-of-wands": {
+   "keys": [
+    "recognition",
+    "achievement",
+    "public praise"
+   ],
+   "summary": "Your effort is being noticed, and taking in that recognition can help you understand what you've achieved and who helped you.",
+   "upright": "A compliment is easier to take in when you know exactly what someone valued. The Six of Wands shows a rider wearing a laurel wreath and carrying a wand with another wreath attached. A cheering crowd carries five more wands behind them. This is recognition in public view, when other people get to see the result even if they didn't see all the work.\n\nPerhaps you read aloud at a community event after weeks of practicing, and someone tells you which passage stayed with them. You can enjoy being noticed without making the applause the sole test of how well you did. Remember what you improved and who gave you useful feedback. Taking credit for your part doesn't mean taking credit for everything.",
+   "reversed": "Praise can miss its mark. You might be thanked for the most visible part of a joint effort while the work you're proudest of goes unmentioned. Or a result you cared about may pass with little acknowledgment, leaving you wondering if you judged it too generously. The reversed Six of Wands separates what you did from how it was received. If feedback would help, ask a person who actually saw the work. A specific observation may be more useful than either broad approval or silence.",
+   "love": "Upright, the Six highlights the pleasure of feeling appreciated by someone close to you. A partner might tell you what they admire about how you handled a tricky conversation, making you feel seen in a way a general compliment wouldn't. Reversed, attention in public can hide a lack of appreciation in private. Consider which gestures make you feel valued when nobody else is there to notice them.",
+   "career": "Being singled out for good work can clarify what others trust you to do. If you're thanked for a smooth handover, for example, find out whether people valued the clear notes, your availability, or something else. That tells you more about your contribution than the praise alone. When an achievement comes up in a pay or performance conversation, you can describe your part accurately without leaving out the people who helped.",
+   "advice": "Let yourself accept a compliment without immediately explaining it away. You can name what you did well and still acknowledge the help you had."
+  },
+  "seven-of-wands": {
+   "keys": [
+    "resolve",
+    "boundaries",
+    "courage"
+   ],
+   "summary": "When others push against your position, courage means holding to what matters without making every objection a test of your resolve.",
+   "upright": "Being outnumbered doesn't settle whether you're right. On the Seven of Wands, a figure stands on a hilltop with a wand held across their body as six more rise from below. The position takes effort to maintain. The card is about staying present under pressure while deciding which challenges deserve a response and which don't need any more of your attention.\n\nSuppose relatives keep asking you to take on the organizing for a gathering after you've already said you can't. You might feel pulled to offer a better excuse each time. A direct answer can be enough. You can listen if someone brings you new information without treating their disappointment as proof that your limit was unreasonable.",
+   "reversed": "After a while, defending the same position can become more tiring than the original disagreement. The reversed Seven of Wands may point to giving in for some immediate relief, even though the issue still matters to you. It can also describe the opposite habit: staying braced after the pressure has passed and hearing ordinary questions as objections. Pay attention to what is happening now, not only to what you've had to deal with before. You might need support, a narrower commitment, or permission to drop an argument you no longer believe in.",
+   "love": "Upright, the Seven speaks to keeping a limit without withdrawing affection. You can want closeness and still need time alone that isn't subject to negotiation every weekend. Reversed, you might be saying yes to avoid tension or getting defensive before your partner has finished asking a question. Separate the request from what you fear it implies, then explain what you can agree to and what you can't.",
+   "career": "Pressure at work can make everything sound equally urgent. If several people want their requests handled first, point to the commitments already on your schedule and explain which deadlines would have to move. The same clarity can help when someone asks for unpaid extras on a project: distinguish what was agreed from what is being added. A limit is easier to understand when people can see the trade-off involved.",
+   "advice": "Say what you can offer and where your limit is. Save your energy for the points that matter to you rather than answering every objection."
+  }
+ },
+ "tarot-pentacles-1": {
+  "ace-of-pentacles": {
+   "keys": [
+    "opportunity",
+    "prosperity",
+    "solid beginnings"
+   ],
+   "summary": "A practical opening gives you somewhere to begin, with the possibility of building something that supports you over time.",
+   "upright": "Sometimes a new chapter starts with something you can hold in your hand: a key to a rented studio, for instance. In the drawing, a hand reaches from a cloud to offer a coin above a garden. An arch opens toward distant mountains. The coin is already within reach, while the path beyond the garden leaves room for you to decide what to do with it.\n\nUpright, the Ace of Pentacles points to a beginning with practical substance. You might have access to a space, a tool, or a bit of time you didn't have before. That won't do the work for you, but it can make the work possible. Consider what would turn this opening into a regular part of your life.",
+   "reversed": "The reversed Ace can describe an opening that looks good on paper but is awkward to use. A course might sound perfect until you learn that getting there would take most of your evening. It can also reflect hesitation when an option suits you but feels too modest to get excited about. Before calling it a missed chance, work out what's giving you pause. A real obstacle deserves a different response from the disappointment that comes when a useful beginning looks less impressive than the one you imagined.",
+   "love": "Upright, the Ace brings attention to the ordinary ways a connection takes root. Someone makes room for you on a busy Saturday, and you find that you enjoy running errands together as much as going out. Reversed, there may be real affection without enough room in either person's life to act on it. It can help to talk about what you can actually offer each other instead of making plans around a future that's still uncertain.",
+   "career": "Think of the Ace as your first chance to try a kind of work you've only heard about, perhaps through a short assignment that introduces you to a new tool. The title may be unremarkable; what matters is what the experience lets you learn and show. With money, this card draws your attention to the resources that make a project possible at all, from access to equipment to having a place to work.",
+   "advice": "Try the smallest version of what you want to begin. You'll learn more from making something usable than from waiting until you can do it on a grand scale."
+  },
+  "two-of-pentacles": {
+   "keys": [
+    "balance",
+    "flexibility",
+    "competing demands"
+   ],
+   "summary": "When several demands need your attention, a flexible rhythm can serve you better than trying to give everything equal time.",
+   "upright": "Balance doesn't always look like standing still. Here, a figure dances on one foot while juggling two coins linked in a loop. Behind them, boats ride the waves. The scene feels playful even though nothing in it is steady, which is part of what makes this card so useful: you can adjust to changing conditions without treating every change as an emergency.\n\nMaybe you're covering school pickup this week while a colleague is away and your work hours keep shifting. An arrangement that worked on Monday might not suit Thursday. The Two of Pentacles speaks to that kind of live adjustment. It favors knowing what needs your attention now and what can wait, rather than expecting yourself to keep every commitment in perfect order.",
+   "reversed": "When the Two turns over, keeping up can take more effort than any one task is worth. You might be switching between messages and chores so often that you reach the end of the day with half of each still to do. Sometimes the problem is sheer volume; sometimes it's that nobody knows which request takes priority. Look for the point where your routine keeps snagging. If you're forever moving the same obligation from one day to the next, it may need to be dropped or shared rather than rescheduled again.",
+   "love": "Upright, this card often fits a couple whose schedules rarely line up. A short breakfast together may make more sense than insisting on a whole evening neither person can spare. Reversed, the effort of staying in touch may fall mostly to one person, or someone may feel like plans with them are always the easiest to cancel. The conversation is less about how busy you are and more about how you make time for each other.",
+   "career": "On a workday with two deadlines, the question may be which task is holding up someone else's work. That can tell you more than the order in which the requests arrived. Where money is concerned, the Two may reflect the effort of keeping track when income and bills follow different schedules. A busy month and a difficult month aren't necessarily the same thing; notice which part is creating the strain.",
+   "advice": "Give yourself permission to change the plan when the day changes. If you have to rush everything to fit it in, decide what can come off your list."
+  },
+  "three-of-pentacles": {
+   "keys": [
+    "teamwork",
+    "craft",
+    "shared standards"
+   ],
+   "summary": "Good work takes shape when people who know different parts of the job can compare notes and learn from one another.",
+   "upright": "The craftsperson in this card is already at work, carving a stone arch from a low bench. Beside them, two people hold an open plan, and three coins sit in the arch above. The drawing makes room for both kinds of knowledge: what people can see in the plan and what the person working with the stone can feel through their tools.\n\nSay you're putting on a neighborhood play. The person building the set may spot a problem that isn't obvious to the director, while the stage manager knows how much time the crew has between scenes. The Three of Pentacles values the moment those people listen to one another. Your own contribution doesn't have to cover every part of the project for it to matter.",
+   "reversed": "A project can go sideways even when everyone involved knows what they're doing. One person thinks the draft is ready to use; another thought it was only a sketch. Reversed, the Three of Pentacles often brings mismatched expectations or poorly shared feedback into view. It can also speak to being asked to deliver good work without the time or instruction needed to do it. Rather than arguing over who's competent, find out where people's understanding of the job split. That may explain why their efforts aren't adding up the way they expected.",
+   "love": "Upright, the Three shows the value of figuring something out side by side. If you're moving in together, you may learn as much from deciding how to share the chores as from talking about your hopes for the relationship. Reversed, one person may feel like a supervisor while the other feels constantly corrected. It helps to notice whether both of you had a say in what a fair arrangement would look like.",
+   "career": "This card suits work where you can see your skill improve because somebody gives you specific feedback. A colleague looking over your first layout might show you why a reader keeps missing the most important line. It also brings up how joint projects recognize people's input, including the work that happens away from the finished product. Questions about pay or credit may reflect different ideas of what each person was brought in to do.",
+   "advice": "Show someone your work while there's still room to change it. Ask a specific question so you can hear something more useful than whether they like it."
+  },
+  "four-of-pentacles": {
+   "keys": [
+    "security",
+    "control",
+    "holding on"
+   ],
+   "summary": "Protecting what you have can bring peace of mind, but a tight grip can also leave little room for anything new.",
+   "upright": "Look at where the figure has put the coins. A crowned person sits with a town behind them, clutching one coin to their chest, balancing another on their crown, and pinning the other two beneath their feet. They've found a way to keep every coin close. The posture also makes it hard to imagine them getting up without letting one go.\n\nThe Four of Pentacles respects the wish to protect what took effort to build. If you've just got used to having a quiet evening to yourself, it's understandable to guard it when invitations start coming in. The question is whether holding firm gives you the life you want or keeps you from taking part in it. You can value what you have without treating every change as a loss.",
+   "reversed": "The grip begins to change when this card is reversed. You might lend out something you've kept tucked away and discover that you like seeing it used. On the other hand, you may be worn out from saying no and give in before deciding what you're comfortable with. Loosening up is different from ignoring a limit you still need. Pay attention to how you feel after letting something go: relief and resentment tell different stories about whether the choice was genuinely yours or simply the quickest way to end a difficult conversation.",
+   "love": "Upright, the Four may describe someone who values closeness but keeps their feelings private, especially when they can't tell how the other person will respond. Familiar routines can be comforting without revealing much about what's going on underneath. Reversed, a reserved partner might share something they've been keeping to themselves. It can also mark the realization that knowing where someone is at all times isn't what makes a relationship feel secure.",
+   "career": "At work, the Four can describe the comfort of being the person who knows how everything runs. Keeping control of every approval, though, may leave you answering questions on your day off. In money matters, the card looks at what a sense of security does for you. Having enough to feel settled is one thing; feeling that you must justify even a small purchase you planned for is another.",
+   "advice": "Ask yourself what holding on is doing for you now, rather than what it did for you when you first needed it. You don't have to give up a boundary to make it less rigid."
+  },
+  "five-of-pentacles": {
+   "keys": [
+    "hardship",
+    "isolation",
+    "nearby support"
+   ],
+   "summary": "A period of hardship can make you feel shut out, even when there may be somewhere nearby to turn.",
+   "upright": "Two figures in worn cloaks walk through snow, one leaning on a crutch. Behind them, a window glows, with five coins worked into its pattern. The brightness doesn't erase the cold or tell us whether the people can get inside. It does put the hardship and the possibility of shelter in the same scene.\n\nThe Five of Pentacles is frank about how it feels to go without. If you can no longer afford the outings your friends suggest, you may start declining altogether rather than explaining why. The loss then includes the company you used to enjoy, not just the outing itself. This card leaves room for that hurt and asks whether anyone close to you knows enough about the situation to respond.",
+   "reversed": "Reversed, the Five can point to a first easing of isolation rather than an end to the difficulty. A friend who hears what happened might offer to come over, so you don't have to spend another evening dealing with it alone. Sometimes the reversal shows why it has been hard to accept what's offered: the last time you asked, you felt dismissed or had to explain more than you wanted to. You don't have to call the situation better before it feels better. Being able to name what would help is already a change worth noticing.",
+   "love": "Upright, the Five can describe feeling lonely next to someone you care about. Perhaps you've both been so occupied with getting through the week that neither of you has asked how the other is doing. Reversed, one honest reply to an ordinary question may make it easier to talk again. If you're single, it can mean noticing who includes you in their life without making you feel you have to earn the invitation.",
+   "career": "Fewer shifts or a gap between jobs can change the rhythm of your days as much as your income. This card acknowledges how awkward it can feel to answer questions about work when you don't know what comes next. It also brings attention to conversations you may be avoiding out of embarrassment. A former coworker may understand the situation better than someone who only knows how things looked from the outside.",
+   "advice": "If there's someone you feel comfortable with, tell them which part has been hardest. You can ask for company or a listening ear without asking them to fix the whole situation."
+  },
+  "six-of-pentacles": {
+   "keys": [
+    "generosity",
+    "fair exchange",
+    "receiving"
+   ],
+   "summary": "Giving and receiving both deserve care, especially when the person offering help has more say than the person accepting it.",
+   "upright": "Who gets to decide what counts as enough? In this drawing, a well-dressed figure holds balanced scales and gives grains of gold to two kneeling people. Six coins hang overhead. The scene shows something useful being shared, but the scales stay in the giver's hand, which makes it worth noticing who sets the terms.\n\nThe Six of Pentacles can be as ordinary as a neighbor with a spare bike offering it to someone who has been walking to work. From one side, it's a thing that isn't being used; from the other, it could make the morning easier. The gesture works best if the person receiving it can say whether it's useful, ask a question about it, or turn it down without causing offense.",
+   "reversed": "An offer can feel less generous once you learn what accepting it is supposed to cost you. Someone might volunteer to help with a party, then assume that means they get to decide whom you invite. The reversed Six of Pentacles brings those unspoken terms out into the open. It can also describe giving more than you comfortably can because you want to be seen as helpful. In either position, you're allowed to clarify what's being offered and what's expected in return. The exchange may look different once both people get to speak.",
+   "love": "Upright, giving can be uneven from one week to the next without being unfair. One partner might handle meals during the other's exams, knowing their own needs get taken seriously too. Reversed, a kind gesture may keep coming up later as evidence that someone is owed agreement or attention. Look at how each person responds to a refusal; that often says more about the exchange than the size of the gesture.",
+   "career": "A manager who shares access to training or puts someone forward for a stretch assignment is giving more than encouragement. They're sharing opportunities that aren't available to everyone by default. Around pay or workplace perks, the Six can make you curious about how those decisions are made and whether people understand the criteria. It also gives weight to the informal help coworkers offer one another when their job descriptions don't require it.",
+   "advice": "Be clear about what you're offering or accepting, particularly if a favor could turn into an obligation. Leave enough room for either of you to decline without having to defend the decision."
+  },
+  "seven-of-pentacles": {
+   "keys": [
+    "patience",
+    "assessment",
+    "gradual progress"
+   ],
+   "summary": "A pause gives you time to see what your effort has produced and decide whether the pace still suits you.",
+   "upright": "The gardener has stopped digging. Leaning on a hoe, they study a leafy bush bearing six coins, while another coin lies at their feet. There is something to show for the work already, though the gardener is still looking, as if the sight of fruit alone doesn't settle what should happen next.\n\nYou might be a few months into learning a language and still have to ask people to repeat themselves, even though a conversation no longer feels quite as fast as it used to. The Seven of Pentacles is about noticing that sort of change before you judge the whole effort. Patience here includes checking what's developing, what needs more attention, and whether you still want what you set out to grow.",
+   "reversed": "The reversed Seven asks how long you've been waiting for something you can point to. A podcast may take an entire Sunday to edit, and after several months you might realize that the part you enjoy is interviewing people, not producing an episode every week. Slow progress isn't always a reason to stop, but time already spent isn't a reason to keep the same routine either. Before you write off the work, consider whether the results are truly thin or whether you've been measuring something that doesn't reflect what you care about anymore.",
+   "love": "Upright, the Seven fits a relationship that's developing quietly. You may notice that an awkward subject has become easier to bring up, even if the two of you haven't changed how you describe the relationship. Reversed, waiting can become a way of putting off a question you need answered. If you've been giving each other time, it matters whether you both understand what that time is meant to make possible.",
+   "career": "Some work is easiest to assess after it has been used for a while. A new onboarding guide, for example, might seem like a minor project until you hear what new starters no longer have to ask. Where money is involved, this card invites reflection on which results matter to you. A project can bring in income and still take more time than you expected, which changes how you feel about carrying it on.",
+   "advice": "Pick a time to review what you've been working on so you don't have to judge it afresh every day. When you get there, compare what has changed with what you were actually hoping for."
+  }
+ },
+ "tarot-cups-1": {
+  "ace-of-cups": {
+   "keys": [
+    "emotional renewal",
+    "new affection",
+    "openness"
+   ],
+   "summary": "The Ace of Cups marks the first stirrings of affection, creative feeling, or a renewed willingness to let yourself be moved.",
+   "upright": "Something touches you before you know what to call it. The Ace shows a hand emerging from a cloud to hold an overflowing cup, with a dove descending above it and water spilling into a pool. The image speaks to a feeling that arrives on its own, rather than one you have to talk yourself into. It might be attraction, relief, or the pleasure of caring about something again.\n\nYou could sit down at a piano you haven't played in years and find yourself staying long after you meant to stop. The point isn't whether you play well or keep it up. It's that you enjoyed being there. This card gives that first response some weight without asking you to turn it into a plan.",
+   "reversed": "A feeling can be real even when you don't know how to express it. Reversed, the Ace of Cups often comes up when you're holding back tenderness, brushing off praise, or giving so much attention to other people that you barely hear yourself think. It can also describe the pressure to feel excited about something simply because it looks like good news. You don't have to produce the right reaction on cue. Start by noticing which feeling is actually there, even if it's quieter or more complicated than you expected.",
+   "love": "Upright, affection feels fresh: a first date might leave you curious, or a partner might say something that lets you see them with new tenderness. Enjoy the feeling without making it stand in for everything you don't yet know. Reversed, you may want closeness while finding it hard to receive it. Instead of saying you're fine when a kind gesture catches you off guard, you could tell the other person what it meant to you.",
+   "career": "A task that lets you write, design, teach, or look after someone may remind you what you enjoy about working. Take note of the part you liked: it may be the quiet concentration rather than the finished result, or the conversation rather than the presentation. If a purchase appeals because it represents a fresh start, notice what you're hoping to feel once you have it. The feeling itself may tell you more than the item does.",
+   "advice": "Give yourself a little time with whatever moves you. You don't have to explain it or decide where it leads."
+  },
+  "two-of-cups": {
+   "keys": [
+    "partnership",
+    "reciprocity",
+    "mutual attraction"
+   ],
+   "summary": "The Two of Cups is about meeting someone halfway and finding that they are willing to do the same.",
+   "upright": "The important part of a promise is that both people get to make it. Here, two figures face each other and raise a cup apiece, with a winged lion's head and a garland above them. Neither is doing all the reaching. The Two of Cups points to the pleasure of being met, whether that happens through attraction, friendship, or a truce after a disagreement.\n\nThink of two neighbors who share a garden and finally sit down to work out who can water it on which days. A workable arrangement begins with each person saying what they can offer, not with one guessing what the other needs. The card favors that kind of exchange: direct enough to be useful and warm enough that both people want to keep showing up.",
+   "reversed": "When conversations keep ending in a quick agreement and the same argument returns a week later, you may not be agreeing on the same thing. The reversed Two of Cups can describe mismatched expectations, uneven effort, or a bond in which one person keeps the peace by making themselves easy to please. It isn't automatically a sign that the connection is over. A useful place to look is the moment you say yes: are you choosing what was offered, or hoping your agreement will eventually earn you something neither of you has named?",
+   "love": "In its upright position, this card describes interest you don't have to infer from every text. Each person checks in, makes time, and takes the other's preferences seriously. In reverse, you might realize that you always change your plans while the other person rarely changes theirs. Talk about the specific arrangement rather than trying to settle who cares more. Their willingness to discuss it is worth noticing alongside their words.",
+   "career": "On a shared assignment, the best fit may be a colleague whose approach is different from yours and whose commitments you can count on. One of you might enjoy interviewing customers while the other likes sorting through what they said. For a paid collaboration, compare what each of you means by a fair share, including time spent on tasks no one sees. You may discover that the disagreement is about the workload, not the amount.",
+   "advice": "Say what you can offer and ask what the other person wants. Leave enough space for their answer to differ from yours."
+  },
+  "three-of-cups": {
+   "keys": [
+    "friendship",
+    "shared joy",
+    "celebration"
+   ],
+   "summary": "The Three of Cups celebrates the friends who make room for your good news and give you somewhere to belong.",
+   "upright": "Good news feels different when you can tell it to people who know what it took to get there. In the garden on this card, three friends dance in a circle and bring their raised cups together, with fruit and flowers at their feet. Nobody is standing apart to watch. The Three of Cups is about joining in and letting other people enjoy the moment with you.\n\nMaybe you finished an evening class, and the people who heard you complain about the homework turn up for pizza afterward. The achievement matters, but so does having someone remember how nervous you were on the first night. This card also leaves room for fun with no occasion at all. Seeing your friends doesn't have to wait until there's something to announce.",
+   "reversed": "After an evening with a group, you might come home more lonely than when you left. The Three of Cups reversed can point to feeling sidelined, getting tired of gossip, or keeping up with invitations out of habit. Sometimes nothing is wrong with the friendship itself; a loud gathering just doesn't give you the kind of company you miss. Meeting one friend for a quiet breakfast may feel different. If the discomfort follows you into smaller settings too, pay attention to whose company allows you to speak without editing every sentence.",
+   "love": "Upright, a relationship benefits from play and from having friends you can enjoy separately as well as together. Watching someone relax around people they trust may tell you more than another formal date. Reversed, the group can get too involved: friends may weigh in on a private disagreement, or you may feel pressed to attend every gathering as a couple. Decide together what you'd rather keep between you.",
+   "career": "A team that has spent weeks fixing a difficult problem may need an afternoon to recognize the work instead of jumping straight to the next task. Name the contributions that were easy to miss, including the person who kept everyone informed. If social spending at work starts to feel like a condition of belonging, consider whether a walk at lunch or a shared break at the office would give you the connection you're looking for.",
+   "advice": "Invite someone you genuinely enjoy to do something simple with you. A short visit can be enough when you aren't trying to impress each other."
+  },
+  "four-of-cups": {
+   "keys": [
+    "contemplation",
+    "disinterest",
+    "unseen offer"
+   ],
+   "summary": "The Four of Cups asks whether you need more time to yourself or simply haven't noticed an option worth considering.",
+   "upright": "A pause can help you tell the difference between what you want and what you're expected to want. The seated figure on the Four of Cups folds their arms beneath a tree. Three cups stand in front of them, while another floats beside them on a cloud. Their attention hasn't turned toward it. The picture doesn't tell you whether they'd welcome the cup if they saw it.\n\nSuppose you've spent several Saturdays looking at apartments that all feel wrong, and a friend mentions a neighborhood you haven't considered. It's reasonable not to want another viewing. It may also be worth checking whether you're uninterested in that neighborhood or just tired of searching. This card respects the need to pause while leaving open the possibility that something outside your usual view deserves a look.",
+   "reversed": "There can be a small but noticeable shift when something finally interests you after a dull stretch. The Four of Cups reversed can mark that return of curiosity: you read the whole invitation this time, or ask a follow-up question instead of declining by reflex. It can also show impatience with your own quiet spell, especially if you're signing up for things just to feel busy. Notice whether a choice appeals on its own or merely keeps you occupied. A preference is more useful than a packed calendar.",
+   "love": "Upright, you may have little interest in dating or feel unmoved by gestures a partner assumes you'll enjoy. You can be honest about that without treating it as a verdict on the relationship. Reversed, interest may return once you change a routine that has gone stale. If dinner conversation always comes back to chores, for instance, try spending time together somewhere neither of you has to manage anything.",
+   "career": "When another version of the same assignment lands on your desk, it's easy to skim past the one part that differs. Read closely enough to see whether it offers a say in how the work is done. If the role has felt flat for a while, consider whether boredom comes from the tasks or from having no input. Those are different problems, even when they both leave you watching the clock.",
+   "advice": "Before you dismiss an offer, check whether you know enough about it to say no. If you do, you don't owe it more attention."
+  },
+  "five-of-cups": {
+   "keys": [
+    "regret",
+    "sadness",
+    "remaining support"
+   ],
+   "summary": "The Five of Cups makes room for disappointment without asking you to forget the people or possibilities still beside you.",
+   "upright": "When something goes wrong, the mind can keep returning to the exact moment it wishes it could change. On this card, a cloaked figure looks down at three overturned cups, with two upright behind them. A bridge crosses the river in the distance. The standing cups don't undo the spill, and the figure doesn't have to turn around before they're ready.\n\nYou might have missed a sibling's performance because you wrote down the wrong time. An apology may be possible even though another chance to be in the audience isn't. The Five of Cups makes space for that distinction. Let the disappointment be about what actually happened, rather than treating it as proof that you always let people down. There may still be a relationship to care for once you've said what you regret.",
+   "reversed": "Regret may be loosening its hold when you can remember what happened without spending the rest of the day rewriting it in your head. With the Five of Cups reversed, you could be ready to accept an apology, make one, or admit that there is no conversation left to have. Sometimes the reversal points to the opposite: you're rushing to say it doesn't matter because you feel awkward still caring. You can tell the difference by whether the next step feels like something you want or something you think you're overdue to do.",
+   "love": "Upright, an old disappointment can take up so much room that a small misunderstanding feels like a repeat of the whole story. If you're hurt, try naming this incident before bringing in every other one. Reversed, you might be able to hear an apology without feeling obliged to reconcile, or enjoy a new person's company without measuring it against a past bond. Forgiveness and renewed access to your life are separate decisions.",
+   "career": "A proposal can be turned down even when the work that went into it was sound. Once the disappointment settles enough to look at the feedback, separate what was rejected from what simply wasn't needed this time. The research may still be useful, and a colleague may be glad to work with you again. If you regret what a project cost in time or money, describe that cost plainly before deciding what the experience says about your judgment.",
+   "advice": "Let yourself name what you wish had gone differently. Then notice one thing you still have a say in, even if you aren't ready to act on it today."
+  },
+  "six-of-cups": {
+   "keys": [
+    "childhood memories",
+    "kindness",
+    "familiar comforts"
+   ],
+   "summary": "The Six of Cups brings an earlier time to mind and asks what kindness or pleasure from it still suits you.",
+   "upright": "An old recipe can bring back not just a meal but the feeling of being expected at someone's table. In the courtyard garden of the Six of Cups, an older child hands a younger child a cup filled with flowers, with five more flower-filled cups nearby. The gift is small enough to offer freely. The memory it evokes may be less about the flowers than about how it felt to be thought of.\n\nThis card can come up when you revisit a childhood pastime or recognize a kindness you learned from someone long ago. It doesn't require you to declare the past better than the present. Perhaps you miss making things with your hands, not the house you grew up in. Keeping the part that still feels good can be enough.",
+   "reversed": "A visit home can make you feel like the person you were at fourteen, even when nobody says anything unkind. Reversed, the Six of Cups notices how easily familiar places and people can bring back roles you've outgrown. It can also challenge a fond memory that leaves out how much effort a situation cost you. You don't have to choose between cherishing the good parts and admitting what was hard. If an old friend or custom returns, see how it fits your life now rather than trying to recreate the conditions in which you first loved it.",
+   "love": "Upright, a familiar gesture can make affection easy to give: a partner remembers how you take your tea, or someone shares a school story they rarely tell. Reversed, familiarity can tempt you to overlook how much has changed, especially if a former partner gets in touch. Ask yourself what you like about being with them today. Missing who you were together is an honest feeling, but it's different from wanting the relationship back.",
+   "career": "A skill you learned before it mattered to your résumé may be useful again. Perhaps years of helping at a community fair taught you how to keep volunteers organized without making them feel bossed around. Notice what you still enjoy doing well, even if you never thought to call it experience. If an old employer approaches you, compare the actual role with what you remember fondly; it might be the coworkers you miss rather than the job.",
+   "advice": "Bring back one old pleasure in a form that fits who you are now. You can enjoy it without trying to make everything feel the way it used to."
+  },
+  "seven-of-cups": {
+   "keys": [
+    "choices",
+    "daydreams",
+    "discernment"
+   ],
+   "summary": "The Seven of Cups lets imagination open several doors, then asks you to look closely at what's behind each one.",
+   "upright": "When every possible life looks interesting from a distance, choosing can feel like giving up six good futures at once. The figure on the Seven of Cups looks up at seven cups floating on clouds. Each holds a different sight, some inviting and others harder to read. From where the figure stands, there's plenty to look at and little to go on.\n\nImagine browsing courses in ceramics, astronomy, and a language you've always wanted to learn. You may have real curiosity about all three, but the pleasure of picturing yourself at each class is different from wanting to spend Tuesday evenings there. This card isn't against daydreaming; it asks you to give a favorite idea enough detail to see how it would feel on an ordinary day.",
+   "reversed": "The Seven of Cups reversed often describes the relief of taking a few options off the table. Once you know what matters most, a smaller list can feel less like a concession and more like a fair choice. The reversal can also show the strain of choosing too soon just to end the uncertainty. If you keep reopening the same decision, check for a missing fact before concluding you're indecisive. One conversation with someone who has tried the thing you're considering may help more than another evening spent comparing possibilities.",
+   "love": "Upright, texting someone new can give you plenty to imagine and surprisingly little to know. Enjoy the flirtation if it feels good, but notice how the person responds when you suggest a real plan or express a preference. Reversed, you may realize you've been more drawn to one imagined version of the relationship than to the time you actually spend together. That realization can make a direct conversation easier.",
+   "career": "Several opportunities may sound appealing for different reasons: one comes with a title you like, another looks flexible, and a third promises more varied work. Descriptions rarely capture how the week feels to someone doing the job. Ask what takes up most of a typical morning and which parts people find tedious. When pay is part of the appeal, distinguish what's stated from what you've assumed; a possibility and a confirmed term aren't the same thing.",
+   "advice": "Choose one idea that keeps drawing your attention and find out what it would ask of you in practice. You can be curious without committing."
+  }
+ },
+ "tarot-swords-2": {
+  "eight-of-swords": {
+   "keys": [
+    "restriction",
+    "self-doubt",
+    "unseen options"
+   ],
+   "summary": "The Eight of Swords describes the feeling of having no choice, even when one workable option is still open.",
+   "upright": "A blindfolded figure stands with a loose ribbon around their arms. Eight swords flank them, leaving a clear path ahead, while a castle sits on the hill behind. The figure cannot see what the drawing lets you see: the swords do not close off every direction. That difference matters when uncertainty makes an assumption feel as solid as a fact.\n\nPerhaps you've stopped speaking up at a community group because one suggestion went down badly. Nobody has asked you to stay quiet, but it may feel safer to act as though they have. The Eight of Swords doesn't dismiss the discomfort or assume every obstacle is imagined. It asks you to tell the difference between limits you have to respect and limits you haven't checked.",
+   "reversed": "Reversed, the Eight of Swords can mark the moment you notice that a rule you've been following was never actually set. Maybe you've avoided rearranging a shared room because you were sure your housemate would object, only to find they're open to talking about it. Even after an option appears, taking it may feel awkward. The reversal can also show you holding yourself responsible for a restriction that isn't yours to fix. Before asking why you haven't done more, consider whether you need permission, practical assistance, or simply better information.",
+   "love": "In a relationship, the upright Eight can show you editing what you say because you've already imagined your partner's response. If you're dating, a past rejection might be influencing what feels possible with someone new. Reversed, you may be ready to voice a preference you've kept hidden, such as wanting more time between dates. If being honest still feels out of reach, notice whether you're expecting disapproval or responding to how the other person actually treats you.",
+   "career": "You might assume a task is yours alone because you've always been the one who does it. At work, this card invites you to find out whether that's an agreed responsibility or a habit everyone has fallen into. Around money, it can show up when an expense feels unavoidable simply because it's been part of your routine for years. Naming what's fixed and what's open to discussion can make the situation easier to think about.",
+   "advice": "You don't have to solve the whole problem to see it more clearly. Find one constraint you can check instead of guessing."
+  },
+  "nine-of-swords": {
+   "keys": [
+    "worry",
+    "rumination",
+    "sleeplessness"
+   ],
+   "summary": "The Nine of Swords reflects the hours when a worry keeps returning, even though thinking harder hasn't brought relief.",
+   "upright": "At night, a figure sits up in bed with their face in their hands, nine swords hanging across the wall behind them. The stillness of the room makes the distress feel private. This card recognizes how exhausting it is to keep meeting the same thought when there is nothing new to learn from it just now.\n\nYou might have made an offhand joke at dinner and spent the journey home wondering if it sounded unkind. By bedtime, you're reviewing everyone's expressions as if the memory could give you a definite answer. The Nine of Swords doesn't say that the concern is silly or that your worst reading is right. It makes room for a simpler truth: you're upset, and you may not be able to settle the question tonight.",
+   "reversed": "Turning this card over shifts attention to what happens when worry is no longer entirely private. Telling a trusted friend you're dreading a family visit might be more useful than spending another evening rehearsing every conversation. Your friend needn't solve anything for the exchange to matter. The reversal can also describe pulling back because you feel embarrassed that something still bothers you. In that reading, it asks whether hiding your concern is costing more effort than admitting it. You get to choose how much of the story you share.",
+   "love": "A quieter-than-usual text can feel loaded when you're afraid of growing apart. Upright, the Nine of Swords gives that fear a place without treating it as a reliable reading of the other person's feelings. Reversed, you may be able to name the insecurity without making your partner answer for every uneasy thought. If you're single, the shift might be admitting that a disappointing date hurt, rather than putting the whole evening on trial.",
+   "career": "After a presentation, you may remember the one question you stumbled over and forget the parts that went well. At work, the Nine catches that uneven accounting of your own performance. With money, it can describe thinking about a forgotten receipt so often that the worry begins to feel bigger than the purchase. What would help you understand the situation: actual feedback, a record of what happened, or time away from the mental replay?",
+   "advice": "If you keep returning to the same thought, write down the question you want answered. You can leave it there until there's something new to go on."
+  },
+  "ten-of-swords": {
+   "keys": [
+    "ending",
+    "finality",
+    "renewal"
+   ],
+   "summary": "The Ten of Swords makes room for the pain of a definite ending and the first quiet moments that follow it.",
+   "upright": "By a calm lake, a cloaked figure lies as still as if asleep. Ten swords stand in a row behind them without touching them, and dawn is breaking beneath a dark sky. It's a quiet image for a difficult point: something has gone as far as it can go, and there's no need to pretend that another push will revive it.\n\nThink of a project you've worked on for months that finally gets shelved. You can be disappointed about the result and relieved that you no longer have to keep it going. The first light in the drawing doesn't make the loss worthwhile or promise a better project. It leaves space for the ordinary life that continues when this particular effort is over.",
+   "reversed": "Once an ending has happened, it can take a while for your habits to catch up. You may still open the group chat for an activity that's disbanded, expecting to see next week's plans. Reversed, the Ten can describe that in-between period, when the facts are settled but your attention keeps returning to the old arrangement. It can also point to reluctance to call something finished because that would mean admitting how much you wanted it to work. Getting used to an ending doesn't require you to be glad it happened.",
+   "love": "In love, the upright Ten may name the end of a relationship or the point when an old pattern can no longer continue as it has. It doesn't tell you which ending you're facing. Reversed, the focus can move toward getting used to life after a breakup or recognizing that brief relief after an argument isn't the same as repairing what hurt. The distinction is whether anything between you has actually changed.",
+   "career": "When a contract runs its course or a team closes a service, there's usually work left that has little to do with keeping it alive. This card fits the handoff, the last records, and the mixed feelings that come with them. In money matters, it can reflect how strange it feels to stop paying for something tied to an old ambition. There's a difference between regretting what you spent and wanting to spend more.",
+   "advice": "You can stop putting effort into something that's already finished. Give yourself time to feel the ending before you ask what comes next."
+  },
+  "page-of-swords": {
+   "keys": [
+    "curiosity",
+    "alertness",
+    "new ideas"
+   ],
+   "summary": "The Page of Swords brings an eager mind to unfamiliar ground, where a well-placed question can be more useful than a quick answer.",
+   "upright": "On a windy hill, a young person holds a sword upright and looks to the side. Their attention seems to have gone ahead of their body, drawn by something we can't see. The Page of Swords has that lively readiness to notice an opening in a conversation or a detail that doesn't fit the explanation you've been given.\n\nSay you're learning how to repair a bicycle and two people give you different reasons for the same rattle. You're interested enough to ask each of them what they'd look at first. That's the Page at their best: willing to sound inexperienced in order to learn something specific. The card also has a restless edge. Following every interesting lead can get in the way of giving one question your full attention.",
+   "reversed": "Not every interesting scrap of information deserves to be passed along. Reversed, the Page might read a few messages about a local dispute and repeat the most striking claim before finding out where it came from. The mistake isn't being interested; it's losing track of the difference between hearing and knowing. At other times, this reversal looks like biting back every question because you don't want to seem inexperienced. Both reactions put appearances ahead of learning. You can admit what you don't know without either going silent or filling in the blanks.",
+   "love": "Upright, this Page enjoys finding out how someone thinks. A question about what makes a good weekend can tell you more about a new date than trying to read their choice of words. Reversed, interest can tip into scrutiny: you start looking for hidden meanings instead of getting to know the person. In an established relationship, it can be refreshing to ask about a preference you last checked years ago.",
+   "career": "The Page suits your first week with an unfamiliar tool, when asking why a process works a certain way may teach you more than memorizing the steps. It's also a good image for the small, unglamorous research that clears up confusion. If money is the subject, the card might speak to encountering a term you recognize but couldn't explain. There is no need to nod along just because everyone else seems to understand.",
+   "advice": "Ask the question you'd want answered if you weren't worried about sounding new. Then give yourself enough time to listen to the reply."
+  },
+  "knight-of-swords": {
+   "keys": [
+    "drive",
+    "urgency",
+    "direct action"
+   ],
+   "summary": "The Knight of Swords puts conviction into motion, showing both the usefulness of speed and what can get missed along the way.",
+   "upright": "A rider gallops into the wind with a sword raised ahead, passing trees bent by the gusts. There's no hesitation in the picture. The Knight of Swords is often the part of you that's had enough of talking around an issue and wants to get something under way, even if the conditions aren't ideal.\n\nPicture a neighborhood event with a room booked and nobody willing to settle the schedule. You offer a plan instead of letting the next meeting wander over the same ground. That sort of initiative can be welcome. The snag is that the Knight may hear a pause as agreement and keep going while someone is trying to raise a concern. The card values decisive action, but a fast decision still needs to answer the right question.",
+   "reversed": "Reversed, the Knight can describe moving so quickly that you create the delay you hoped to avoid. Think of firing off a sharp reply to a delivery complaint before reading the part that says it has already been resolved. Now there's a second issue to clear up. Sometimes the reversal goes the other way: you have plenty of energy, but scattered priorities keep sending you in different directions. In either case, the useful question is what all that effort is meant to accomplish. Not every interruption needs the force of your full attention.",
+   "love": "The upright Knight may show a strong impulse to say how you feel instead of leaving someone to guess. Directness can be welcome, especially when you've both been skirting a subject that matters. Reversed, it can feel as though you've decided how the conversation must end before the other person has spoken. Wanting to define a new relationship is understandable; needing a reply on the spot leaves less room for an honest one.",
+   "career": "At work, the Knight feels at home when a firm deadline calls for a clear decision and there's enough information to make it. The same speed is less useful when a colleague's objection could save a round of rework. In spending, the card can reflect how a countdown on an offer makes a choice feel more pressing than it is. It helps distinguish an actual time limit from the excitement of acting fast.",
+   "advice": "Before you press ahead, check what would genuinely be lost by waiting long enough to hear one objection. If you do act, say plainly what you're trying to accomplish."
+  },
+  "queen-of-swords": {
+   "keys": [
+    "discernment",
+    "honesty",
+    "independence"
+   ],
+   "summary": "The Queen of Swords joins clear judgment with an open manner, making it possible to speak honestly without shutting someone out.",
+   "upright": "The Queen sits upright on a stone throne, holding her sword straight up while extending her free hand in welcome. Both gestures belong in the picture. She can hear someone out without surrendering her judgment, and she doesn't need to sound cold to make herself understood.\n\nImagine a friend asking you to host another get-together because it was easy for everyone last time. It wasn't easy for you. Instead of inventing a scheduling conflict, you can tell them the evening took more work than you want to take on again. The Queen of Swords is comfortable with that kind of plain answer. Her independence isn't about refusing help or company; it's about being able to speak from your own experience without asking someone else to approve it first.",
+   "reversed": "A good ear for excuses can become a habit of hearing excuses everywhere. Reversed, the Queen may show you dismissing an apology before the person has a chance to explain what they intend to do differently. Your caution may have a good reason, and you're not obliged to trust the apology. Still, there's a difference between taking your experience seriously and deciding it already tells you everything. The reversal can also describe swallowing a fair criticism until it comes out as a cutting remark. Saying it earlier might have given both of you more to work with.",
+   "love": "Upright, the Queen of Swords supports being close without giving up the parts of life you like having to yourself. You can enjoy a partner's company and still want a weekly evening alone. Reversed, protecting your independence may mean revealing so little that the other person doesn't know what matters to you. There's also room for the opposite reading: you've softened a request so much that it's no longer clear you're asking for anything.",
+   "career": "This Queen is useful when a coworker asks for feedback and you can point to the exact paragraph that confused you without judging their ability. Her clarity makes a revision easier to discuss. In a shared expense conversation, she might represent the willingness to say which part of the arrangement doesn't sit right with you. You can bring up the difference without guessing at anyone's motives or treating the subject as too awkward to name.",
+   "advice": "You can be warm and still give a definite answer. Say what you mean in words the other person won't have to interpret."
+  },
+  "king-of-swords": {
+   "keys": [
+    "reason",
+    "authority",
+    "fairness"
+   ],
+   "summary": "The King of Swords calls for a decision you can explain and a standard you are willing to apply to yourself.",
+   "upright": "Facing forward on a high-backed throne, the King holds one sword upright. The trees and clouds behind him are calm. The steadiness suits a card concerned with judgment: not who can make the strongest impression, but who can give sound reasons for a choice that affects other people.\n\nSuppose you're helping assign rehearsal times and one of the groups includes a close friend. It would be easy to make an exception and call it harmless. The King of Swords asks what rule would make sense if you didn't know anyone on the list. That doesn't mean overlooking differences in people's circumstances. It means being able to explain which differences matter and why. Authority here comes with the responsibility to make your reasoning available to the people who live with the decision.",
+   "reversed": "A tidy argument can hide an unfair starting point. Reversed, the King might be the committee chair who quotes a rule to end a discussion but ignores it when it inconveniences their own side. Whether you're facing that behavior or recognizing a smaller version in yourself, notice who is allowed to challenge the reasoning. This card can also describe relying so heavily on what's measurable that someone's experience gets treated as irrelevant. A decision may follow the stated procedure and still deserve a closer look at whose concerns the procedure leaves out.",
+   "love": "Upright, the King favors agreements both people can understand, such as deciding together how you'll handle visits from family. Thinking it through can be an act of care. Reversed, discussion may turn into a contest over whose argument is neater, with one person feeling corrected instead of heard. If you're getting to know someone, notice how they respond to a difference in values that neither of you can settle by proving a point.",
+   "career": "For work, this is a card of accountable decisions: you can explain why a proposal met the brief without leaning on the reputation of the person who submitted it. It also invites a look at who has the authority to make a call and who carries the consequences. Where money is involved, the theme is consistent reasoning, whether you're discussing how a club records expenses or wondering why two similar requests were treated differently.",
+   "advice": "Before you make the call, name the standard you're using. Ask whether you'd still consider it fair if someone applied it to you."
+  }
+ },
+ "tarot-swords-1": {
+  "ace-of-swords": {
+   "keys": [
+    "clarity",
+    "truth",
+    "breakthrough"
+   ],
+   "summary": "A fresh insight cuts through confusion and gives you the words to name what you know or ask what you need.",
+   "upright": "There it is: the sentence you've been trying to find. A hand reaches out of a cloud and holds a crowned sword upright above the mountains. The image captures the moment a thought comes into focus. You may finally see why a plan feels wrong, find the question nobody has asked, or notice that two things you've been treating as one are actually separate.\n\nImagine trying to make a weekly class fit your schedule and realising it's the commute, not the class, that's wearing you out. Once you name the real problem, different options become visible. The Ace can mark the beginning of a good idea or a frank conversation. It gives you a clearer place to start, even if you still have to work out what follows.",
+   "reversed": "A strong opinion can feel like clarity when you're tired of not knowing. Reversed, this Ace asks where you might be filling in gaps or taking a badly worded comment more literally than it was meant. Perhaps a neighbour's brief reply sounded dismissive, when all you really know is that they answered in a hurry. There can also be a perfectly good idea here that needs a second draft before anybody else can follow it. Try saying what you mean in one plain sentence, then check which parts you can actually back up.",
+   "love": "Upright, the Ace favours saying the thing you've been expecting someone to guess. If you want more time together, that's clearer and kinder than testing whether they'll make plans first. It can also describe the relief of finding out you both want the same kind of relationship. Reversed, tone may be getting more attention than meaning. If you're composing a reply to a message that stung, consider asking what they meant before responding to what you imagined.",
+   "career": "A useful idea may start with a better definition of the job. If a brief asks you to make a form easier to use, find out where people actually get stuck before you redesign it. The Ace is good for drafting a proposal, asking a focused question, or explaining an estimate in terms everyone can follow. If the wording around a cost is vague, make a note of the exact point you'd like someone to clarify.",
+   "advice": "Put the main point into words you'd use out loud. Before you act on it, check that it's something you know rather than something you suspect."
+  },
+  "two-of-swords": {
+   "keys": [
+    "indecision",
+    "stalemate",
+    "measured pause"
+   ],
+   "summary": "Two options feel evenly matched, and a deliberate pause can help you understand what makes choosing between them so difficult.",
+   "upright": "For now, neither option feels easy to put down. A blindfolded figure sits before a calm sea with two swords crossed over their chest. There's effort in holding that position, even if the scene looks quiet. You might be trying to keep the peace, give yourself time, or avoid committing before you know enough. The pause can be useful as long as you know what you're waiting for.\n\nSay you've been invited to spend the same holiday with two different groups, and each expects you to come. You could compare travel times all evening without touching the harder question of whose disappointment you're trying to avoid. This card invites you to notice the feeling underneath the practical arguments. You don't need to be completely comfortable with a choice to understand why you'd make it.",
+   "reversed": "Keeping both possibilities open may be starting to cost more energy than choosing. In reverse, the Two can show a stalemate loosening as someone finally says what they prefer. It can also point to the opposite: so much input that you can no longer hear your own preference. If you've asked several friends whether to take on a volunteer role and each gave you a different answer, another opinion may not help. Ask yourself what would make the commitment manageable, and notice whether you'd even want it under those conditions.",
+   "love": "In its upright position, this card can describe two people being polite around a subject that matters, such as how much time they want to spend with each other's families. A pause is fair if you agree to come back to it. Read reversed, the Two suggests that the silence may be harder to live with than the conversation. You can share what you're unsure about without asking either person for an immediate answer.",
+   "career": "You're asked to choose between two meeting schedules, and both leave someone with awkward hours. Rather than going over the same pros and cons, decide what the schedule most needs to protect: coverage, focus time, or a fair rotation. A similar question can help when comparing everyday expenses that look equally worthwhile. If more information would genuinely change your view, name what's missing and when you'll revisit the choice.",
+   "advice": "Give yourself a time to come back to the decision. Use the pause to find out what matters to you, rather than to wait for the discomfort to go away."
+  },
+  "three-of-swords": {
+   "keys": [
+    "heartache",
+    "disappointment",
+    "emotional release"
+   ],
+   "summary": "Something hurts enough to deserve your attention, and admitting that can be more useful than trying to find a bright side.",
+   "upright": "Some disappointments leave you with nothing clever to say. Three swords pierce a heart suspended in a rainy sky. There's no person in the picture to explain what happened or to tell you whose fault it was. The feeling gets the whole scene. This card can speak to rejection, grief, or a truth that hurts even when you're glad you heard it plainly.\n\nMaybe an old friend comes to town and you learn they made plans with people you both know but didn't think to call you. You may never know exactly why, yet you can still admit that it hurt. The Three doesn't ask you to draw a lesson from it right away. A small, honest acknowledgment can give you more room than another evening spent pretending it didn't matter.",
+   "reversed": "The hurt may be less sharp now, or you may be getting better at keeping it out of sight. The reversed Three leaves room for both possibilities. Perhaps you can tell the story without getting caught up in every detail, yet a passing remark still touches the sore spot. That doesn't cancel the progress you've made. On the other hand, if you keep making a joke out of something that hurt, notice who you're trying to reassure. You can let a trusted person know how it feels today without having to tell the whole story.",
+   "love": "Upright here, the Three may speak to a breakup, a letdown, or the sting of hearing that someone wants something different. In an ongoing relationship, it can help to talk about the particular thing that hurt instead of putting the whole relationship on trial. The reversal can describe an apology beginning to register or pain you'd rather skip over. Accepting that someone is sorry doesn't require you to feel better on their timetable.",
+   "career": "Being left out of a project you helped get started can hurt even if the explanation makes sense. Give yourself room to acknowledge the disappointment before deciding what the decision says about your work. If a setback has a money side, like an event that didn't cover its costs, you might prefer to look at the figures when the news feels less raw. The practical review and the emotional one don't have to happen at the same time.",
+   "advice": "Let yourself name what hurt without defending why it mattered. You can decide later whether you want to do anything about it."
+  },
+  "four-of-swords": {
+   "keys": [
+    "rest",
+    "recovery",
+    "quiet time"
+   ],
+   "summary": "Time away from demands lets you stop responding for a while and notice how much effort you've been putting in.",
+   "upright": "The person on the bench is asleep, not waiting for the next thing to happen. Three swords hang on the wall and a fourth rests alongside the bench. What usually takes effort has been set aside. The Four describes a break with nothing to prove. You aren't required to use the quiet to come up with answers, catch up on messages, or make a better plan for tomorrow.\n\nThink of the afternoon after you've hosted houseguests. The place could use a tidy, and there are messages you haven't answered, but neither needs you this minute. An hour on the sofa might feel unfamiliar when you've been keeping track of everyone's needs. The card makes room for that adjustment. The break is worthwhile even if you get up with the same list you had before.",
+   "reversed": "When the Four turns over, the break may be ending, or you may be finding it hard to stop at all. Pay attention to the difference between wanting to join in again and feeling guilty because you haven't. If your first free morning becomes a rush to return library books and tackle three errands, you might still be running on habit. If quiet time has started to feel lonely instead of restorative, a gentle return to ordinary activity could suit you better. You don't have to go from doing very little to saying yes to everything.",
+   "love": "Sometimes the kindest upright reading is to let an awkward evening end without trying to resolve it before bed. A little space can help if you say when you'll check in, so it doesn't feel like a punishment. In reverse, a breather may have stretched into distance, or one of you may be attempting to reconnect before the other is ready. Ask what kind of contact would feel comfortable today rather than guessing.",
+   "career": "After a string of deadline-heavy days, you may not need a new way to organise your inbox so much as a stretch of time away from it. The Four favours using the breaks you already have and keeping lunch free of tasks when you can. If looking over your monthly spending feels like one more late-night chore, consider whether it would be easier to give it your attention on a less crowded day.",
+   "advice": "Choose one block of time you can leave genuinely empty. If you find yourself planning how to make the break productive, you're allowed to drop that plan too."
+  },
+  "five-of-swords": {
+   "keys": [
+    "conflict",
+    "hollow victory",
+    "resentment"
+   ],
+   "summary": "You may have proved your point, but the way the argument ended could matter more than who had the better case.",
+   "upright": "Look at who's still there when the argument is over. One figure holds three swords, two lie on the ground, and the other people are already walking toward the sea. Nobody is hurt, yet there's little sense of satisfaction in the scene. The Five draws attention to the difference between getting your way and getting something you'd still want once you saw what it cost.\n\nIn a building group chat, you might correct a neighbour about the shared laundry rules and add a dig that gets a few laughs. You were right about the rules, but now the next conversation may be tougher than it needed to be. The card doesn't tell you to concede. It asks whether another jab serves a purpose, and whether stepping out of the exchange would leave you with less to regret.",
+   "reversed": "The exchange has stopped, but you're still having it in your head. Reversed, the Five can point to resentment simmering away from view or to a sincere wish to put things right. One distinction is whether you want to acknowledge what happened or simply have everyone forget it. If you spoke over someone at a club meeting, you might let them finish later without first explaining why you interrupted. If the other person keeps trying to draw you back into the same fight, making peace doesn't have to mean rejoining the argument.",
+   "love": "Being quick with a comeback can feel satisfying until you see your partner stop telling you what's wrong. Upright, the Five asks whether teasing or scorekeeping is getting in the way of a real disagreement. Reversed, there may be room to own a remark you regret without adding a list of the other person's faults. You can also ask for a different way of talking and step away when the conversation turns mean.",
+   "career": "Someone may win a dispute about who deserves credit and still make the next handover harder. If a colleague corrects you in front of a group, consider whether a private conversation would address the issue better than a public rebuttal. This card can also bring up tension over shared costs, especially when the terms weren't spelled out. Focus on what was actually agreed and what needs to be clearer next time.",
+   "advice": "Before you have the last word, ask what you want the next conversation with this person to be like. You can hold your ground without making them feel small."
+  },
+  "six-of-swords": {
+   "keys": [
+    "transition",
+    "passage",
+    "support"
+   ],
+   "summary": "Moving toward steadier conditions can be the right choice even when you still care about what you're leaving behind.",
+   "upright": "The boat is already on the water. A ferryman guides it toward a quiet shore while an adult and child sit behind six upright swords. The passengers haven't left everything behind, and they don't have to steer the boat themselves. The Six often appears in the middle of a change, after you've made the first move but before the new situation feels like yours.\n\nYou might move out of a busy shared house because you need more quiet, then find yourself missing the noise of people making dinner together. That fondness doesn't make the move a mistake. You're allowed to prefer where you're going and still feel attached to where you've been. Letting someone help with an ordinary part of the change may matter more than trying to feel settled right away.",
+   "reversed": "Part of you may be ready for a change while your everyday habits are still arranged around the old situation. You could leave a committee and find yourself checking its messages every evening because that used to be your job. Sometimes the hold-up is more practical: a departure depends on a timetable you can't control or on help you haven't arranged. The reversed Six asks you to tell those kinds of delays apart. If something is unfinished, give it a name. If what you miss is familiarity, you may just need more time with the new routine.",
+   "love": "Upright, this card can describe learning how to be together after a demanding period, or getting used to ordinary life after a separation. The familiar Sunday routine may be the part you miss most, even if the change is welcome. In reverse, you may be asking a new connection to answer for something an earlier partner did. Notice what belongs to this person and what you're still carrying from before.",
+   "career": "During a handover or a move to a different team, it's natural for familiar tasks to feel easier than the ones you've come to learn. Accepting a walkthrough could save you from having to piece together an unwritten process. A shift in working hours might also change small expenses, like what you spend getting to work or picking up lunch. Give yourself a little time to see which parts of the new routine are likely to stick.",
+   "advice": "Let someone help with a part of the transition you don't have to manage alone. You can miss the old routine without treating that feeling as an instruction to go back."
+  },
+  "seven-of-swords": {
+   "keys": [
+    "strategy",
+    "secrecy",
+    "discretion"
+   ],
+   "summary": "A discreet approach may give you room to think, but notice when keeping something private starts to become misleading.",
+   "upright": "Not every plan needs an audience while it's taking shape. A figure tiptoes away from a camp carrying five swords, glancing back at the two left standing. The scene leaves a question open: is the person being resourceful, or avoiding a conversation they ought to have? Both belong to the Seven. What matters is who's affected by the plan and what they have reason to expect you to tell them.\n\nYou might browse for a different flat without announcing every viewing to your housemate. Taking a look is one thing; letting them make plans on the assumption that you'll renew together is another. The card makes room for strategy without treating cleverness as the only measure. A plan that depends on nobody ever asking a direct question may be creating the very problem it was meant to avoid.",
+   "reversed": "Keeping track of what you told which person can start to take more effort than explaining yourself. Reversed, the Seven may show an indirect approach losing its usefulness or a detail coming to light that changes how you read someone's actions. If you've kept declining a regular invitation with a different excuse each time, it might be a relief to say it no longer suits you. The reversal isn't proof that anybody has lied. It's a reason to notice the difference between evidence, suspicion, and a question you haven't yet asked.",
+   "love": "Upright, the Seven respects the privacy you might want when you're getting to know somebody. You can take time to share a personal story without being evasive about what you want from dating. Reversed, the uncertainty may concern an agreement you've allowed the other person to assume, or one you've assumed yourself. Ask about it directly. An uneasy feeling is worth listening to, but it doesn't tell you on its own what someone else has done.",
+   "career": "It's reasonable to prepare for a conversation about changing roles before bringing it up with your team. The Seven asks you to consider where discretion helps and where it leaves others making plans without something they need to know. With a shared purchase, for example, an optional charge matters if other people will be expected to cover it. You can keep your early thinking private while being straightforward about commitments that affect the group.",
+   "advice": "Decide what you're entitled to keep private and what someone reasonably needs to know. If your plan only works while they misunderstand it, rethink the plan."
+  }
+ },
+ "tarot-pentacles-2": {
+  "eight-of-pentacles": {
+   "keys": [
+    "practice",
+    "dedication",
+    "craft"
+   ],
+   "summary": "The Eight of Pentacles is about getting better through attentive practice and taking pride in progress that few people see.",
+   "upright": "There's a point in learning when you can finally hear what's off in a piece of music, even if you can't play it cleanly yet. The Eight of Pentacles values that kind of progress. In the drawing, a craftsperson works at a bench, carving a star into a coin while finished pieces hang nearby. The work already done doesn't make the next cut less deserving of care.\n\nUpright, this card suggests giving a skill enough time for the lessons to sink in. You might repeat one awkward passage instead of playing the whole song again, or ask someone to show you what your hands are doing. The satisfaction here is specific: something that used to take all your attention is starting to feel familiar.",
+   "reversed": "More hours aren't always the answer. Reversed, the Eight of Pentacles can point to repeating a method that no longer teaches you anything, or polishing details because you're uneasy about letting someone see the finished work. It can also show up when you rush through the basics and wonder why the same mistakes keep returning. If you're discouraged, look at the conditions you're practising in. A tired evening session may tell you less about your ability than a rested attempt with clear feedback. Change the exercise before you decide you're not good at the skill.",
+   "love": "In a relationship, the upright Eight of Pentacles favours learning what actually helps. Coming back to a conversation after you've both cooled down may do more good than making another sweeping promise. If you're dating, notice whether someone responds to what they learn about you. Reversed, the card can suggest treating the relationship like a project, or taking on all the work of repairing it. Effort matters, but it needs somewhere to go.",
+   "career": "On the job, this card highlights the work that builds competence: learning to use a tool well, getting feedback on a draft, or catching an error before someone else has to. You may be ready for more demanding work precisely because you've paid attention to the ordinary tasks. Around money, the card invites you to consider whether your pay or recognition reflects the skill you bring, rather than just the time a task takes.",
+   "advice": "Pick one part of the work you want to improve, then give yourself a clear way to notice what changes."
+  },
+  "nine-of-pentacles": {
+   "keys": [
+    "independence",
+    "comfort",
+    "self-reliance"
+   ],
+   "summary": "The Nine of Pentacles celebrates having room to make your own choices and to enjoy the comfort you've worked for.",
+   "upright": "Imagine having a Saturday with no one else's plans pencilled into it. What would you choose if the day were really yours? The Nine of Pentacles gets at that quiet pleasure. An elegant figure stands in a vineyard with a falcon on their gloved hand, surrounded by coins among the vines. It's a picture of plenty, but also of someone at ease in their own company.\n\nUpright, this card can reflect the freedom you gain by knowing how to look after yourself. That freedom might be as simple as making your home suit your tastes or turning down an invitation without offering a long explanation. Self-reliance doesn't mean doing everything alone. It means you can accept company or help without giving up your say in how you live.",
+   "reversed": "Looking comfortable and feeling free aren't necessarily the same thing. Reversed, the Nine of Pentacles may describe a life that looks impressive but leaves you little say over your time. Perhaps you keep accepting obligations that come with a certain lifestyle, or feel guilty whenever you enjoy something you worked for. The reverse can also point to defending your independence so firmly that even a sincere offer of help feels like a threat. Notice which comforts make your life feel more like your own and which ones ask you to keep up appearances.",
+   "love": "Upright, the Nine of Pentacles makes space for a full life alongside romance. An evening spent on your own interests can be a pleasure, not a sign that something is missing. If you're single, you don't have to put those pleasures on hold while you date. Reversed, the card may bring up a fear of losing yourself in a partnership, or reluctance to let someone in when you'd genuinely like more closeness.",
+   "career": "Professionally, the Nine of Pentacles draws attention to what competence lets you choose. You might have enough experience to organise your day around when you think best, or enough confidence to be selective about the projects you take on. In money questions, it asks what comfort feels like in practice. A routine that gives you room to breathe may be worth more to you than an impressive job title.",
+   "advice": "Give yourself time to enjoy something you chose simply because you like it. You don't need to make that time productive."
+  },
+  "ten-of-pentacles": {
+   "keys": [
+    "legacy",
+    "family ties",
+    "lasting security"
+   ],
+   "summary": "The Ten of Pentacles looks at what a household or community builds together and what it chooses to pass on.",
+   "upright": "Some things take more than one lifetime to make: a family business, a well-loved house, even a tradition that gives everyone a reason to come back. The Ten of Pentacles shows an elder with two dogs beside an archway, where a couple and child stand with a family home behind them. The coins are spread across the scene rather than belonging to any one figure.\n\nUpright, this card is about security that people share and maintain. It might show up when relatives gather to sort old photographs and finally write down the names, or when a community makes sure newer members learn how things are done. Wealth here can include property, but also knowledge, dependable ties and a place where you're expected and welcome.",
+   "reversed": "Not everything passed down is worth keeping. The reversed Ten of Pentacles can bring up a family expectation that once made sense but now asks too much of the people carrying it. There may be disagreement about who gets a say in a shared home, or an unspoken rule that support comes with obedience. Sometimes the issue is simply that everyone assumes someone else knows how an arrangement works. This card invites an honest look at what your group calls security, who benefits from it, and where belonging could come with fewer conditions.",
+   "love": "For partners, the upright Ten of Pentacles turns attention to the life that surrounds the couple: family ties, shared traditions and the people you'd want around your table. While dating, you may be looking for someone whose idea of home makes sense to you. Reversed, relatives' expectations can crowd out what the two of you want, or one person may assume that commitment means following the arrangements they grew up with.",
+   "career": "At work, this card takes the long view. It can bring a family enterprise into focus, or a team whose experience is valuable but lives mostly in people's heads. Showing a new colleague why a process works is one way to keep that knowledge from disappearing. In money matters, the card offers a lens on shared resources: what they're meant to sustain, who maintains them, and whether everyone understands the arrangement.",
+   "advice": "Ask yourself what you'd be proud to hand on and what you'd be relieved not to repeat."
+  },
+  "page-of-pentacles": {
+   "keys": [
+    "curiosity",
+    "study",
+    "fresh opportunity"
+   ],
+   "summary": "The Page of Pentacles brings the pleasure of being a beginner and finding a practical way to explore what interests you.",
+   "upright": "What would it be like to try this for real? That question belongs to the Page of Pentacles. A young person in a meadow holds up a coin with both hands and studies it, with a ploughed field in the distance. The figure hasn't put the coin to use yet; for now, the interest itself is worth paying attention to.\n\nThis upright Page can arrive when an idea starts to look like something you could learn. If you've spent weeks admiring other people's pottery, perhaps you finally sign up for a taster class and get your hands on some clay. You don't have to know whether it will become a serious pursuit. The point of being new is that trying it teaches you things you couldn't know from watching.",
+   "reversed": "It's easy to spend an evening comparing courses and still be no closer to learning anything. Reversed, the Page of Pentacles can describe interest that keeps getting diverted into preparation, or a first attempt abandoned because it didn't feel natural. A real obstacle may be involved, too: perhaps the class meets when you're working, or the instructions assume knowledge you don't yet have. Rather than reading the delay as proof that you lack commitment, identify what's in the way. The right starting point may be smaller or less formal than you imagined.",
+   "love": "Upright, this Page is interested in getting to know someone through ordinary time together. A trip to the market can tell you things a carefully planned date doesn't, like how easily the conversation starts up again after a lull. In an established bond, the card can reflect learning something new about a familiar person. Reversed, curiosity may stop at messages and possibilities, with little willingness to make an actual plan.",
+   "career": "An introductory assignment, a shadowing day or a short course fits the Page of Pentacles well. It's useful to find out what the work feels like before making it part of your identity. Questions that seem basic may be the ones that help you understand how the whole process works. For money, the Page is about becoming familiar with what you're looking at, such as understanding the terms on your payslip.",
+   "advice": "Choose one small way you can try what interests you. Let the experience tell you whether you want to go further."
+  },
+  "knight-of-pentacles": {
+   "keys": [
+    "reliability",
+    "patience",
+    "follow-through"
+   ],
+   "summary": "The Knight of Pentacles represents the steady attention that keeps commitments from being forgotten once the initial excitement wears off.",
+   "upright": "This is the person you'd trust to open the hall every Thursday, even on the weeks when only three people come. The Knight of Pentacles sits on a sturdy, motionless horse, looking at the coin in their hand, with ploughed fields behind them. Nothing about the scene is hurried. The rider's attention is on what's in front of them, not on making an impressive entrance.\n\nWhen the Knight arrives upright, reliability matters more than speed. You may be in a stretch of work where the decisions are already made and the job is to keep turning up. There can be real satisfaction in a routine that does what it's supposed to do. This card respects a manageable promise kept repeatedly over a grand promise made once.",
+   "reversed": "A routine can outlast the reason you started it. The reversed Knight of Pentacles asks whether you're protecting something useful or sticking with a schedule because changing it feels like letting someone down. Perhaps you keep making a long trip to run an errand that no longer needs doing in person. At the other extreme, obligations may be piling up because the dull tasks always go to the bottom of the list. Look for the commitment underneath the habit. You may be able to honour it without doing things exactly as before.",
+   "love": "With the Knight upright, affection can look like remembering when your partner has a difficult day coming up and making time to be there afterwards. In dating, notice whether someone keeps their word between the more exciting occasions. Reversed, dependability can turn into going through the motions: you're good at coordinating the week but rarely ask what each other is looking forward to. Familiarity needn't mean you already know the answer.",
+   "career": "The Knight suits work whose value becomes obvious when someone stops doing it: checking inventory, keeping records current, or handing over a shift clearly. If you're carrying those duties, the card recognises the concentration they take. It can also prompt you to notice whether the setup supports reliable work or simply relies on you to catch everything. Around money, the emphasis is on recurring obligations that rarely get much attention until they're missed.",
+   "advice": "Make the promise you can keep on an ordinary week, not the one you can only manage when everything goes right."
+  },
+  "queen-of-pentacles": {
+   "keys": [
+    "practical care",
+    "resourcefulness",
+    "nurturing"
+   ],
+   "summary": "The Queen of Pentacles understands care as something concrete, from making a place welcoming to noticing when you need rest.",
+   "upright": "A meal left ready for someone who gets home late can be a better kindness than asking them to explain their whole day. The Queen of Pentacles understands care on that level. She sits on a carved throne beneath an arch of roses, holding a coin in her lap. The coin is close at hand, ready to be put to use where it can make a difference.\n\nIn an upright reading, this Queen often speaks to the practical knowledge that makes life easier to live. You may know how to make a room feel welcoming or how to offer help without taking over. What matters is being attentive to the person, rather than performing the part of a good host or helper. That same attention belongs to you, too.",
+   "reversed": "When you're the one who always notices what's needed, other people may stop noticing what the work costs you. The reversed Queen of Pentacles can reflect giving while running short of time and patience yourself, or feeling that you must be useful to deserve a place in someone's life. Care can also become control when you decide what will make another person comfortable without asking. If your kindness is starting to feel like a duty, name the part that's wearing you down. It may be a responsibility that never needed to belong to you alone.",
+   "love": "The Queen upright favours affection that makes the other person feel known. If someone needs quiet after a crowded day, giving them that space may be more loving than planning a surprise. While dating, notice whether you can express a need without automatically apologising for it. Reversed, one partner may end up organising all the practical details of both lives, leaving little room to feel looked after in return.",
+   "career": "This Queen notices where working conditions shape the work itself. A new starter does better with a proper handover than with vague encouragement to ask if they get stuck. If you're often the person who provides that support, consider whether it's recognised as part of your role. In money questions, the card brings attention to the everyday resources that make life feel workable, including the ones that support your own comfort.",
+   "advice": "Give yourself the same practical consideration you'd offer someone you care about. If you're asking for help, say what would actually make your day easier."
+  },
+  "king-of-pentacles": {
+   "keys": [
+    "stability",
+    "stewardship",
+    "generosity"
+   ],
+   "summary": "The King of Pentacles asks what you do with the security you've gained and how generously you handle responsibility.",
+   "upright": "Having the final say changes what a decision asks of you. The King of Pentacles knows that a small inconvenience for the person in charge may be a daily burden for everyone else. In the drawing, the king sits on a carved throne among vines, with a coin on his knee, a sceptre in hand and a castle behind him. He has resources as well as authority.\n\nUpright, this King reflects the confidence to use what you have without needing to show it off. Think of a shop owner who sets a fair rota before adding more opening hours, because they understand what the extra work would mean for staff. The strength of this card lies in making decisions that hold up after the immediate praise or profit has passed.",
+   "reversed": "Security becomes a narrower thing when the person holding the resources uses them to get the last word. The reversed King of Pentacles may describe generosity with strings attached, or a reluctance to hear advice from anyone with less status. It can also reflect the pressure you put on yourself to appear successful long after the effort of keeping up that image stops feeling worthwhile. If every change looks like a threat to what you've built, consider whose judgment you're afraid of. Protecting a position is not always the same as taking good care of it.",
+   "love": "Upright, the King of Pentacles describes commitment that feels secure without asking either person to become smaller. A partner might offer practical support and still respect your right to decide what you need. If you're dating, pay attention to how someone handles a difference in income or influence. Reversed, a gift or favour may begin to feel like leverage, or being the provider may be used as a reason to make decisions alone.",
+   "career": "In a leadership role, the King of Pentacles directs attention to decisions that still make sense when business is quiet, not just when the orders are coming in. If you report to someone else, think about which parts of their judgment you would want to borrow and which you wouldn't. For money reflection, the card distinguishes between resources that give you useful options and possessions whose main purpose is to signal success.",
+   "advice": "If you have more say or more resources than someone else, use that position without making their choices for them."
+  }
+ },
+ "tarot-wands-2": {
+  "eight-of-wands": {
+   "keys": [
+    "momentum",
+    "swift news",
+    "movement"
+   ],
+   "summary": "The Eight of Wands marks a quickening pace, when news, decisions, or plans begin moving after a period of waiting.",
+   "upright": "The waiting may be over before you've put your phone down. Eight wands fly in parallel across an open sky, with a river and hills below. There's nobody in the picture pushing them along. They're already in motion. Upright, this card often describes the stretch when a reply comes through and several things that depended on it can finally happen.\n\nSay the venue confirms your booking after a week of silence. Now the invitations can go out, people can settle their travel plans, and you can stop keeping three dates open. The Eight of Wands favors a direct response over another round of deliberation. The useful question is which action will keep things moving without creating confusion. Sometimes one clear message does more than an afternoon of catching up.",
+   "reversed": "A fast exchange can still leave everyone unclear about what was decided. Reversed, the Eight of Wands can show crossed messages, a delayed answer, or a pace that makes it hard to notice what's missing. You might send a correction while someone is already acting on the first version. Other times, nothing is moving because a single person hasn't been brought into the conversation. Before sending another reminder, check where the information stopped. A brief pause to confirm who knows what can save more time than trying to make everyone answer faster.",
+   "love": "Upright, the Eight of Wands can feel like the pleasure of a conversation that goes somewhere: you both reply, make a plan, and make time to meet. In an established relationship, something you've been discussing for weeks may finally get settled in one sitting. Reversed, quick contact isn't necessarily clear contact. If a string of texts leaves you guessing about someone's tone, a straightforward question may tell you more than another reread.",
+   "career": "A completed approval can set several jobs in motion at once, especially when coworkers have been waiting to start their parts. This card highlights the value of a good handoff: who needs the update, and what can they do with it? Where money is concerned, you might notice how a simple delay, such as a missing invoice detail, changes your sense of how things are going even when the amount itself hasn't changed.",
+   "advice": "When you get the answer you've been waiting for, use it to take the next step. You can move promptly without treating every new message as urgent."
+  },
+  "nine-of-wands": {
+   "keys": [
+    "resilience",
+    "boundaries",
+    "last effort"
+   ],
+   "summary": "The Nine of Wands speaks to the endurance it takes to finish something when experience has made you tired and watchful.",
+   "upright": "You can be tired and still know exactly what you're doing. A figure with a band around their head leans on one wand while eight others stand upright behind them like a fence. The stance is steady, not relaxed. The Nine of Wands recognizes the effort it takes to stay with something when you've already had to recover from a setback or two.\n\nImagine preparing for a final driving lesson after a few sessions that shook your confidence. You know which turns still need practice, and you also know far more than you did at the start. This card gives that experience its due. It also asks whether your caution is useful in the present situation or left over from a difficult day. The last effort may call for a firmer boundary, a breather, or one more try with better support.",
+   "reversed": "There's a point at which staying ready for trouble becomes a job of its own. The reversed Nine of Wands can show exhaustion, a boundary that's hard to maintain, or a defense you're keeping up long after you needed it. Perhaps you still check every detail of a shared task because someone let you down once, even though they've been dependable since. Or perhaps your tiredness is telling you that the arrangement really hasn't improved. The distinction matters: rebuilding trust and stepping back from an unfair demand are two different responses.",
+   "love": "After a difficult patch, it can take time for a kind gesture to feel believable again. Upright, the Nine of Wands respects that caution and looks for trust built through consistent behavior. Reversed, it asks what the guardedness is doing now. You may be keeping a caring person at a distance, or wearing yourself out defending a limit that keeps getting ignored. Notice how the other person responds when you state that limit plainly.",
+   "career": "Near the end of a demanding assignment, you may have enough experience to spot the snags without having much energy left to deal with them. The Nine of Wands values that judgment, including knowing when to ask someone else to cover a shift or review a draft. Around money, the card may reflect how an earlier stretch of uncertainty still shapes your reactions. An old worry can feel current even when the circumstances have changed.",
+   "advice": "You're allowed to protect your energy before it runs out. Decide what genuinely needs one more effort from you and what you're only watching out of habit."
+  },
+  "ten-of-wands": {
+   "keys": [
+    "burden",
+    "responsibility",
+    "overcommitment"
+   ],
+   "summary": "The Ten of Wands describes the heavy stretch near a goal, when doing everything yourself can make the finish harder than necessary.",
+   "upright": "How much of the load did you actually agree to carry? A figure leans forward under a bundle of ten wands, holding them in both arms as they walk toward a village. The destination is close, but that doesn't make the bundle lighter. Upright, the Ten of Wands often appears when a worthwhile commitment has accumulated obligations you didn't see at the outset.\n\nThink of offering to host a family gathering and somehow becoming the person who buys the food, arranges the rides, and finds somewhere for everyone to sleep. Each request made sense on its own. Together, they leave you too busy to enjoy the gathering. This card acknowledges that you may be close to finishing, while asking whether every part of the task still belongs to you. Letting someone else do their share doesn't diminish what you've already done.",
+   "reversed": "Putting a burden down can bring relief or make it obvious how much others relied on you to carry. The Ten of Wands reversed can describe a deliberate handover, but it can also reflect an overload you've been trying to conceal. If you silently stop doing something nobody knew you handled, the problem may come back to you anyway. Naming the work is part of changing the arrangement. There's a real difference between abandoning a responsibility you want to honor and refusing to keep doing three people's share of it.",
+   "love": "A relationship can feel heavier when one person remembers every appointment, starts every difficult conversation, or organizes all the time spent together. Upright, the Ten of Wands makes that everyday work visible. Reversed, it can point to the relief of dividing it more fairly, or to the resentment that surfaces when one person finally stops compensating. It may help to name one recurring task and talk about who actually takes responsibility for it.",
+   "career": "The workday may be full because your role has quietly expanded without anyone deciding what should come off your list. The Ten of Wands invites you to distinguish the main assignment from all the extras attached to it. With money, it reflects the pressure of commitments that seem modest individually but take up a great deal of attention together. The strain may come as much from having to track everything as from any single expense.",
+   "advice": "You don't need to finish in the most tiring way available. Identify one part of the load you can share, simplify, or leave out."
+  },
+  "page-of-wands": {
+   "keys": [
+    "curiosity",
+    "discovery",
+    "fresh enthusiasm"
+   ],
+   "summary": "The Page of Wands brings the pleasure of a new interest, an encouraging message, or a first attempt made out of curiosity.",
+   "upright": "Something recently caught your interest, and you'd like to see where it goes. In the drawing, a young person holds a tall wand with both hands and looks up at its fresh growth. Their attention is on what's beginning. Upright, the Page of Wands can be an encouraging invitation, good news that opens a possibility, or an idea you want to try simply because it sounds fun.\n\nMaybe you see a poster for a beginner's pottery class and find yourself thinking about what you'd make. You don't need to be good with clay or decide whether this is your new hobby. Showing up once would tell you more than trying to imagine how you'll feel six months from now. This Page values the early questions, the awkward first attempts, and the enjoyment of discovering what interests you firsthand.",
+   "reversed": "It's easy to collect ideas when trying one means being a beginner in public. The Page of Wands reversed can reflect self-consciousness, enthusiasm that fades as soon as practice begins, or an invitation that never quite becomes a plan. You might save instructions for half a dozen projects and still feel you haven't found the right one. Consider whether you're genuinely losing interest or just disappointed that the first try didn't resemble the picture in your head. You're free to change your mind, but a little experience can make that choice more honest.",
+   "love": "Flirting can remind you that getting to know someone is allowed to be enjoyable. Upright, the Page of Wands favors playful questions and a willingness to try something new together, even if you've been a couple for years. Reversed, you may see teasing that's hard to read or interest that doesn't translate into making time. It's worth being curious about what's actually on offer rather than filling in the blanks for someone.",
+   "career": "A short workshop or a chance to help another team could reveal a part of the job you hadn't considered. The Page of Wands is more interested in what you learn from taking part than in whether the experience belongs on your résumé. When money is part of the picture, the card invites reflection on the thrill of gearing up for an interest. Buying the supplies and enjoying the activity are two separate pleasures.",
+   "advice": "Give yourself one low-pressure way to try the thing you keep wondering about. You can decide what it means after you've had a go."
+  },
+  "knight-of-wands": {
+   "keys": [
+    "bold action",
+    "adventure",
+    "passion"
+   ],
+   "summary": "The Knight of Wands brings the nerve to act on desire, along with the challenge of following through once the excitement wears off.",
+   "upright": "There's a particular kind of courage in being the first to say, \"I'll do it.\" A rider raises a wand high on a rearing horse, with dunes behind them. Everything about the posture suggests a readiness to act. The Knight of Wands is the part of you that's willing to leave familiar ground for an experience you can't fully rehearse.\n\nYou might volunteer to perform a song at a local show instead of keeping it to yourself for another year. The rush of saying yes can get you past a hesitation that no amount of thinking has solved. The Knight also asks whether you want the work that comes after that bold moment. Practice, coordination, and showing up on the night are where the initial excitement becomes a commitment you can take pride in.",
+   "reversed": "Impatience can pass for conviction, especially when the slower option feels dull. Reversed, the Knight of Wands may show a hurried decision, a temper that flares when plans change, or a pattern of throwing yourself into something and leaving before others can count on you. The same card can appear when you're restless but don't know what you want to do with that energy. It may help to identify the specific thing you're craving: room to move, a fair challenge, or a break from sameness. Not all of those needs call for a dramatic exit.",
+   "love": "The Knight of Wands upright can describe strong attraction and the willingness to make it known. For a couple, it may look like taking turns planning dates neither of you would usually suggest. Reversed, the intensity of a date may tell you little about how present someone will be the following week. Enjoyment and dependability are separate questions. You can be drawn to someone and still notice whether their actions make room for what you want.",
+   "career": "An assignment with travel, a live presentation, or a chance to speak up for an idea may make you feel more engaged than another week of routine. The Knight of Wands values the nerve to take on a visible challenge, but the work still needs attention after the exciting part. In money matters, notice the story you tell yourself when an opportunity feels urgent. The feeling of having to act now isn't the same as knowing why it matters.",
+   "advice": "If you're ready to make a bold move, ask yourself what you're willing to do once the novelty wears off. You'll understand your own yes better."
+  },
+  "queen-of-wands": {
+   "keys": [
+    "warm confidence",
+    "charisma",
+    "self-expression"
+   ],
+   "summary": "The Queen of Wands represents a generous confidence that lets you be seen without needing to be the center of every room.",
+   "upright": "Notice who makes it easier for other people to speak up. The Queen of Wands sits on a throne decorated with sunflowers and lions, holding a wand and a sunflower, with a cat at her feet. She looks comfortable where she is. Her confidence isn't a performance; it's being able to give others your attention without becoming less sure of yourself.\n\nMaybe a friend asks what you think of a plan that everyone else has gone along with. You can give your real opinion kindly without apologizing for having one or expecting the room to agree. That's the Queen's warmth in practice. She can also point to the enjoyment of being visible for something you care about, whether that means showing your artwork or being openly proud of a skill you've worked hard to develop.",
+   "reversed": "Being the person who usually brings warmth to a room can feel lonely when nobody notices you're having an off day. The Queen of Wands reversed may reflect comparison, jealousy, or the strain of acting more confident than you feel. You might downplay an achievement to avoid seeming boastful, then resent how quickly others move past it. There's no need to turn a difficult feeling into a verdict on your character. It can be more useful to ask whose approval you've been working for and what kind of recognition would actually feel good.",
+   "love": "Feeling desirable and feeling free to be yourself don't always come together. Upright, this Queen values affection that leaves room for your opinions, interests, and friendships. She can point to expressing desire openly instead of waiting to be chosen. Reversed, comparison may pull your attention toward how you measure up, or you may feel expected to keep things pleasant at your own expense. A close bond should have room for you when you're not especially charming, too.",
+   "career": "The Queen of Wands may describe the coworker who makes a new hire feel included, or the moment you speak about your own contribution instead of letting it go unmentioned. Her strength is making work visible without turning it into a contest. When money comes up, this card can bring attention to what feels embarrassing about discussing recognition or pay. That discomfort may have more to do with how you were taught to talk about yourself than with your actual contribution.",
+   "advice": "Let people see what you care about without making their response the measure of its worth. You can be welcoming without agreeing to please everyone."
+  },
+  "king-of-wands": {
+   "keys": [
+    "vision",
+    "leadership",
+    "bold direction"
+   ],
+   "summary": "The King of Wands asks how you turn a strong vision into a direction others can understand and choose to support.",
+   "upright": "A big idea changes once other people are asked to help carry it out. The King of Wands sits on a throne decorated with lions and salamanders, holding a sprouting wand upright. He's settled in his seat, but the living wand suggests there's still room for growth. This King brings the confidence to choose a direction and the responsibility to make that choice understandable to others.\n\nSuppose you want to turn a vacant lot into a neighborhood garden. A convincing picture of what it could become might get people to the first meeting, but you'll also need to listen to the people who will use it and leave them room to shape it. Upright, the King of Wands connects ambition with that kind of leadership. You can hold a clear purpose without insisting that every good idea be yours.",
+   "reversed": "The trouble may not be a lack of vision but an unwillingness to let anyone question it. Reversed, the King of Wands can describe someone who sets demanding goals, brushes aside practical concerns, and treats disagreement as a lack of commitment. It can also point to backing away from a decision after telling everyone else to get behind it. If this is your role, notice what people are reluctant to tell you. If you're following someone else's lead, pay attention to whether their confidence is matched by a willingness to answer for the decisions they make.",
+   "love": "It can feel reassuring when someone knows what they want and is willing to talk about a shared future. Upright, the King of Wands brings that kind of directness while leaving space for two people to shape the plan. Reversed, initiative can become control: one person makes arrangements and calls them mutual decisions afterward. The telling detail is how much room there is for a genuine disagreement, not how confidently the plan was presented.",
+   "career": "When a team is pulled between competing goals, the King of Wands emphasizes choosing a priority and explaining why it matters. Clear leadership also gives people enough room to use their own judgment about how to do the work. Where money enters the conversation, the card highlights the distinction between believing in an idea and knowing what it would demand. A compelling proposal still has to make sense to the people who will take responsibility for it.",
+   "advice": "Say what you want to build and why it matters to you. Then give the people affected by your decision a real chance to change your mind."
   }
  }
 }

@@ -1,5 +1,6 @@
 /**
- * Writes the site's guide content once (2026-12-22; run again only to rewrite it): the 22 tarot card meanings, the
+ * Writes the site's guide content once (2026-12-22; run again only to rewrite it): the 78 tarot card meanings (the 56
+ * Minor Arcana added 2026-12-23, seven to a request, each with the scene of our own drawing), the
  * 12 zodiac sign profiles, the Turkish coffee reading guide with its symbol dictionary, the "which reading suits you"
  * quiz and the words of those pages, in every site language, to src/data/guides/{lang}.json. The files are committed
  * and edited by hand afterwards when needed; the build only reads them.
@@ -12,7 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { LOCALES, type Locale } from "../src/i18n/locales.ts";
 import { SIGN_NAMES, SIGN_SLUGS } from "../src/lib/zodiac.ts";
-import { GUIDE_UI_EN, QUIZ_EN, TAROT_EN, TAROT_SLUGS } from "../src/lib/guides-source.ts";
+import { GUIDE_UI_EN, QUIZ_EN, SUITS, TAROT_EN, TAROT_SLUGS } from "../src/lib/guides-source.ts";
 
 const DIR = new URL("../src/data/guides/", import.meta.url);
 const LANGUAGE: Record<Locale, string> = { en: "English", es: "Spanish", tr: "Turkish", ar: "Arabic", ru: "Russian" };
@@ -71,7 +72,18 @@ const cards = (from: number, to: number) =>
 
 const TAROT_SHAPE = `{ "<slug>": { "summary": "one sentence, 15-25 words", "upright": "the card upright, 110-150 words, two short paragraphs separated by \\n\\n", "reversed": "the card reversed, 80-110 words", "love": "in love and relationships, upright and reversed, 60-90 words", "career": "in work and money, 60-90 words", "advice": "the card's advice in 1-2 sentences, said to the reader as 'you'" } }`;
 
+// The Minor Arcana: what our own drawing of each card shows, from the instructions it was drawn from.
+const ART = new Map([...readFileSync(new URL("../docs/tarot-art-prompts-minor.txt", import.meta.url), "utf8").matchAll(/^--- (\d\d) · .*---\s+Card: ([^.]+)\. (.*?)\s*(?:Exactly [^.]*\.\s*)?Mood: (.*)$/gm)]
+  .map((m) => [Number(m[1]), { name: m[2]!, scene: m[3]!.replace(/\s*Exactly [^.]*\./g, ""), mood: m[4]! }] as const));
+const MINOR_SHAPE = TAROT_SHAPE.replace('{ "summary"', '{ "keys": ["3 keywords, 1-3 words each, lower case"], "summary"');
+const minorParts = SUITS.flatMap((suit, s) => [0, 7].map((k) => {
+  const from = 22 + s * 14 + k;
+  const list = Array.from({ length: 7 }, (_, i) => from + i).map((n) => { const a = ART.get(n)!; return `"${TAROT_SLUGS[n]}" (${a.name}). Our drawing: ${a.scene} Mood: ${a.mood}`; }).join("\n");
+  return [`tarot-${suit}-${k ? 2 : 1}`, () => ask(RULES, `Write the meanings of these Minor Arcana tarot cards for a card-meaning page (Rider-Waite tradition, in our own words). Each page shows our own drawing of the card: when you say what the card shows, it must match the drawing described here, in general terms, without colours or small details. Every card must read differently from the others: different openings, different everyday situations, no repeated phrases. Use exactly these keys (the slugs):\n${list}\nShape: ${MINOR_SHAPE}`)] as const;
+}));
+
 const PARTS: Record<string, () => Promise<Json>> = {
+  ...Object.fromEntries(minorParts),
   tarotA: () => ask(RULES, `Write the meanings of these Major Arcana tarot cards for a card-meaning page (Rider-Waite tradition, in our own words). Describe what the card shows only in general terms. Use exactly these keys (the slugs):\n${cards(0, 10)}\nShape: ${TAROT_SHAPE}`),
   tarotB: () => ask(RULES, `Write the meanings of these Major Arcana tarot cards for a card-meaning page (Rider-Waite tradition, in our own words). Describe what the card shows only in general terms. Use exactly these keys (the slugs):\n${cards(11, 21)}\nShape: ${TAROT_SHAPE}`),
   zodiac: () => ask(RULES, `Write a lasting profile of each zodiac sign for its page (the page also shows a daily horoscope; this part does not change). Keys: ${SIGN_SLUGS.map((s) => `"${s}" (${SIGN_NAMES.en[s]})`).join(", ")}.
@@ -90,11 +102,18 @@ Shape: {
 
 // ---------------------------------------------------------------- translation
 
+const MINOR_NAMES: Partial<Record<Locale, string>> = {
+  es: " Minor Arcana: As, Dos … Diez, Sota (Page), Caballero, Reina, Rey de Bastos, Copas, Espadas, Oros.",
+  tr: " Minor Arcana: Değnek Ası, Değnek İkilisi … Onlusu, Değnek Prensi (Page), Şövalyesi, Kraliçesi, Kralı; suits Değnek, Kupa, Kılıç, Tılsım.",
+  ar: " Minor Arcana: آس العصي، اثنان من العصي … عشرة من العصي، غلام (Page)، فارس، ملكة، ملك العصي; suits العصي، الكؤوس، السيوف، الخماسيات.",
+  ru: " Minor Arcana: Туз, Двойка … Десятка, Паж, Рыцарь, Королева, Король Жезлов, Кубков, Мечей, Пентаклей.",
+};
+
 const TRANSLATE = (lang: Locale) => `${RULES}
 Translate the JSON you are given from English into ${LANGUAGE[lang]}, as a native writer of ${LANGUAGE[lang]} would write it for this site: natural, warm and clear, not word for word.
 Keep every key, every "id" value, every array length and the JSON structure exactly; translate only the string values. Keep {placeholders} like {sign} or {card} unchanged.
 ${lang === "tr" ? "Turkish: address the reader as 'sen'. Turkish coffee reading is 'kahve falı'; use the words Turkish readers use (fincan, telve, tabak, kulp, niyet)." : ""}${lang === "ar" ? "Arabic: Modern Standard Arabic, addressing the reader in a way that suits any gender where you can." : ""}${lang === "ru" ? "Russian: address the reader as 'вы', and avoid gendered past-tense forms for the reader where you can." : ""}${lang === "es" ? "Spanish: neutral Spanish for Spain and Latin America, address the reader as 'tú'." : ""}
-Tarot card names: use the names readers of ${LANGUAGE[lang]} know. Zodiac sign names likewise.`;
+Tarot card names: use the names readers of ${LANGUAGE[lang]} know.${MINOR_NAMES[lang] ?? ""} Zodiac sign names likewise.`;
 
 const read = (lang: Locale): Json => (existsSync(new URL(`${lang}.json`, DIR)) ? (JSON.parse(readFileSync(new URL(`${lang}.json`, DIR), "utf8")) as Json) : {});
 const write = (lang: Locale, data: Json) => writeFileSync(new URL(`${lang}.json`, DIR), `${JSON.stringify(data, null, 1)}\n`);
@@ -117,7 +136,7 @@ async function main() {
     write("en", en);
     console.log(`en ${p} ${Math.round((Date.now() - t0) / 1000)} s`);
   }));
-  const shapeErr = (p: string, v: Json) => (p === "tarotA" || p === "tarotB" ? Object.keys(v).length === 11 : p === "zodiac" ? Object.keys(v).length === 12 : p === "coffee" ? Array.isArray(v.symbols) && v.symbols.length >= 50 : true);
+  const shapeErr = (p: string, v: Json) => (p.startsWith("tarot-") ? Object.keys(v).length === 7 : p === "tarotA" || p === "tarotB" ? Object.keys(v).length === 11 : p === "zodiac" ? Object.keys(v).length === 12 : p === "coffee" ? Array.isArray(v.symbols) && v.symbols.length >= 50 : true);
   for (const p of Object.keys(PARTS)) if (!shapeErr(p, en[p] as Json)) throw new Error(`en ${p}: wrong size`);
 
   const langs = LOCALES.filter((l) => l !== "en" && (!only || only === l));
@@ -136,7 +155,7 @@ async function main() {
         console.error(`${lang} ${p}: FAILED`);
       }),
   );
-  await pool(jobs, 8);
+  await pool(jobs, 12);
 }
 
 main().catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });

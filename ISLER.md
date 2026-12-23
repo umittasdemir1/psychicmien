@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 45 · Sıradaki yeni numara: 51
+Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 51
 
 ## Senin işlerin
 
@@ -52,7 +52,6 @@ Son güncelleme: 2026-12-23 · Açık iş: 45 · Sıradaki yeni numara: 51
 
 ## Birlikte
 
-- [ ] **37. 56 minör tarot kartı:** Resimlerin 56'sı da tamam. Sırada kartların anlamlarını yazıp siteye eklemek var; kimin yazacağına sen karar vereceksin.
 - [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
@@ -72,3 +71,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **47. Search Console bağlantısı** (2026-12-23): Claude Google rakamlarını artık doğrudan okuyor (yalnızca okuma).
 - [x] **48. Burç yorumları gece yarısı yayında** (2026-12-23): Yarının yorumu bir gün önceden yazılıyor, sayfa gece yarısı kendiliğinden yeni güne geçiyor.
 - [x] **49. Burç yorumları uzadı** (2026-12-23): Her gün Genel, Aşk, İş ve para, Ruh hali; günün uyumlu burçları; yarının yorumu ayrı sayfada; sayfa kutusuz, tek düzen.
+- [x] **37. 56 minör tarot kartı** (2026-12-23): Resimleri ve beş dilde anlamlarıyla sitede; kartlar sayfasında artık 78 kart var.

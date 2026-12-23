@@ -4,9 +4,11 @@
  * back to English.
  */
 import type { Locale } from "../i18n/locales";
-import { GUIDE_UI_EN, QUIZ_EN, TAROT_SLUGS, type TarotSlug } from "./guides-source";
+import { MAJOR_ARCANA, tarotName } from "../data/tarot";
+import { GUIDE_UI_EN, QUIZ_EN, SUITS, TAROT_SLUGS, type TarotSlug } from "./guides-source";
 
-export interface CardText { summary: string; upright: string; reversed: string; love: string; career: string; advice: string }
+/** The Minor Arcana also carry their three keywords; the Major Arcana have theirs in src/data/tarot.ts. */
+export interface CardText { keys?: string[]; summary: string; upright: string; reversed: string; love: string; career: string; advice: string }
 export interface SignText { overview: string; strengths: string[]; challenges: string[]; love: string; work: string }
 export interface Step { title: string; text: string }
 export interface CoffeeSymbol { id: string; name: string; meaning: string }
@@ -18,6 +20,8 @@ interface File {
   ui?: GuideUi & { quiz?: Quiz };
   tarotA?: Record<string, CardText>;
   tarotB?: Record<string, CardText>;
+  /** The Minor Arcana, seven cards a part: "tarot-wands-1", … */
+  [part: `tarot-${string}`]: Record<string, CardText> | undefined;
   zodiac?: Record<string, SignText>;
   coffee?: CoffeeText;
 }
@@ -29,7 +33,11 @@ export function guide(lang: Locale) {
   const f = fileOf(lang);
   const en = fileOf("en");
   const { quiz, ...ui } = f.ui ?? en.ui ?? { ...GUIDE_UI_EN, quiz: QUIZ_EN };
-  const cards = { ...(en.tarotA ?? {}), ...(en.tarotB ?? {}), ...(f.tarotA ?? {}), ...(f.tarotB ?? {}) };
+  const cards: Record<string, CardText> = {};
+  for (const file of [en, f]) {
+    Object.assign(cards, file.tarotA, file.tarotB);
+    for (const s of SUITS) Object.assign(cards, file[`tarot-${s}-1`], file[`tarot-${s}-2`]);
+  }
   return {
     ui: { ...GUIDE_UI_EN, ...ui } as GuideUi,
     quiz: quiz ?? en.ui?.quiz ?? QUIZ_EN,
@@ -43,4 +51,9 @@ export const fill = (s: string, v: Record<string, string | number>) => s.replace
 /** Paragraphs of a text written with blank lines between them. */
 export const paras = (s: string | undefined) => (s ?? "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
 export const cardSlug = (n: number) => TAROT_SLUGS[n]!;
-export { TAROT_SLUGS, type TarotSlug };
+/** A card of the 78 by its number: its name, three keywords and one-sentence summary in a language. */
+export function tarotCard(n: number, lang: Locale) {
+  const major = MAJOR_ARCANA.find((c) => c.n === n), text = guide(lang).card(cardSlug(n));
+  return { n, slug: cardSlug(n), name: tarotName(n, lang), keys: major?.keys[lang] ?? text?.keys ?? [], summary: text?.summary ?? major?.meaning[lang] ?? "" };
+}
+export { SUITS, TAROT_SLUGS, type TarotSlug };

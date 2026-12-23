@@ -4,7 +4,7 @@
  * visits are filled up: readings by the panel's order, signs from the sun's sign on, the free pages by DEFAULTS.
  */
 import file from "../data/popular.json";
-import { MAJOR_ARCANA } from "../data/tarot";
+import { tarotName } from "../data/tarot";
 import type { Locale } from "../i18n/locales";
 import { localeUrl, readingUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
@@ -54,8 +54,8 @@ export function popularLinks(lang: Locale, n = 5) {
     if (page === "coffee-reading/symbols") return g.symbolsTitle;
     if (part === "dream-meanings") return book.dream(id)?.page ? book.page(id)?.title : undefined;
     if (part === "tarot-cards") {
-      const card = MAJOR_ARCANA.find((c) => TAROT_SLUGS[c.n] === id);
-      return card && fill(g.cardSeoTitle, { card: card.name[lang] }).split(":")[0]; // "The Fool Tarot Card Meaning"
+      const n = (TAROT_SLUGS as readonly string[]).indexOf(id);
+      return n < 0 ? undefined : fill(g.cardSeoTitle, { card: tarotName(n, lang) }).split(":")[0]; // "The Fool Tarot Card Meaning"
     }
   };
   const explore: Link[] = [...new Set([...(own?.explore ?? []), ...DEFAULTS, ...book.featured.map((d) => `dream-meanings/${d.id}`)])]

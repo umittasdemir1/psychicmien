@@ -2,9 +2,19 @@
  "ui": {
   "guides": "Rehberler",
   "tarotTitle": "Tarot Kartlarının Anlamları",
-  "tarotLead": "Kendi resimli destemizden 22 Büyük Arkana kartı: Her kartın düz ve ters anlamı, aşk ve iş hayatındaki yorumu ve evet-hayır açılımında ne söylediği.",
-  "tarotSeoTitle": "Tarot Kartlarının Anlamları: 22 Büyük Arkana Kartı",
-  "tarotSeoDescription": "22 Büyük Arkana kartının düz ve ters anlamları, aşk, iş ve para yorumları ve evet-hayır cevapları. Sade, resimli ve ücretsiz bir rehber.",
+  "tarotLead": "Kendi resimli destemizin 78 kartı: Her kartın düz ve ters anlamı, aşk ve iş hayatındaki yorumu ve evet-hayır açılımında ne söylediği.",
+  "tarotSeoTitle": "Tarot Kartlarının Anlamları: 78 Kartın Tamamı",
+  "tarotSeoDescription": "78 tarot kartının düz ve ters anlamları, aşk, iş ve para yorumları ve evet-hayır cevapları. Sade, resimli ve ücretsiz bir rehber.",
+  "major": "Büyük Arkana",
+  "majorText": "Hayatın büyük dönüm noktaları ve dersleri.",
+  "wands": "Değnek",
+  "wandsText": "Enerji, fikirler ve harekete geçme isteği.",
+  "cups": "Kupa",
+  "cupsText": "Duygular, aşk ve ilişkiler.",
+  "swords": "Kılıç",
+  "swordsText": "Düşünceler, sözler ve zor kararlar.",
+  "pentacles": "Tılsım",
+  "pentaclesText": "İş, para ve günlük hayat.",
   "cardSeoTitle": "{card} Tarot Kartının Anlamı: Düz, Ters ve Aşk Yorumu",
   "keywords": "Anahtar kelimeler",
   "upright": "Düz",
@@ -896,6 +906,750 @@
    "love": "Düz Dünya, iki kişinin birlikte kurdukları şeyin değerini gördüğü bir ilişkiyi ya da geçmişteki bir bağın artık günlük seçimlerini yönlendirmediğini fark etmeyi anlatabilir. Ters konumda ilişki bitmiş olsa bile bir şeyler yarım kalmış gibi gelebilir. Gerçekten yapman gereken bir konuşma mı var, yoksa karşındaki kişinin kusurlu bir bitişi kabullenmeni kolaylaştırmasını mı umuyorsun, kendine sor.",
    "career": "İş hayatında Dünya, bitmiş bir projeyi ve ondan yanında götüreceğin becerileri fark etmeye çağırır. İşi açıkça devretmek ya da herkesin katkısını anmak için bir an ayırmak, projeyi gerektiği gibi kapatmana yardımcı olabilir. Para konusunda kart, kişisel bir hedefe ulaşmanın sende neyi değiştirdiğini düşünmek için durmayı anlatabilir. Ters konumda, gerçekten bitirilmesi gereken işle, her yaklaştığında yeniden yükselttiğin çıtayı birbirinden ayır.",
    "advice": "Neyi tamamladığını ve bundan neyi yanında taşımak istediğini söyle. Hâlâ yapılması gereken somut bir iş gösteremiyorsan, bu bölümün bittiğini kabul etmene izin ver."
+  }
+ },
+ "tarot-wands-1": {
+  "ace-of-wands": {
+   "keys": [
+    "ilham",
+    "ilk adım",
+    "yaratıcı enerji"
+   ],
+   "summary": "Yeni bir merak, seni nereye götüreceğini bilmeden de sana enerji verebilir. Böyle bir anda küçük bir deneme, ayrıntılı bir plandan daha çok işe yarar.",
+   "upright": "Bir fikrin neden peşinden gitmeye değer olduğunu anlatamadan da bunu hissedebilirsin. Kartta bulutun içinden uzanan bir el, filizlenmiş bir değneği dik tutar. Değneğin ucunda kıvılcımlar vardır. Değnek Ası, henüz bir planın olmasa da merakının seni harekete geçirmeye yettiği o ilk anı anlatır.\n\nDiyelim ki biri kendi hayatından yola çıkarak yazdığı bir denemeyi okuyor ve sen eve dönünce bir sayfa da kendin yazmak istiyorsun. Kitap yazıp yazmayacağına karar vermen gerekmiyor. Fikre yirmi dakika ayır ve yazmanın da yazmayı hayal etmek kadar keyifli olup olmadığına bak. Bu kart başlamanın keyfiyle ilgili. Her başlangıcın daha büyük bir şeye dönüşmesi gerekmiyor.",
+   "reversed": "Başlama düşüncesi, yapacağın şeyin kendisinden daha heyecan verici olabilir. Belki bir hobi için sürekli malzeme alıyor ama oturup onları kullanmak pek içinden gelmiyor. Belki de gerçekten başlamak istiyorsun ama şu sıralar buna enerjin yok. Ters Değnek Ası, geçici bir hevesle bir türlü yer açamadığın gerçek bir isteği ayırt etmeye çağırır. İlk denemeyi kolaylaştırmayı dene. Hâlâ içinden gelmiyorsa fikri bırakabilirsin; bu, başarısız olduğun anlamına gelmez.",
+   "love": "Değnek Ası düz geldiğinde aniden hissettiğin bir çekimi ya da birbirini uzun zamandır tanıyan iki kişinin yeniden birlikte eğlenmeye başlamasını anlatabilir. Çekimin tadını çıkar ama ne kadar uyumlu olduğunuzu yalnızca buna bakarak anlamaya çalışma. Ters geldiğinde ilişkinin temposu ikinize birden uymayabilir: Biriniz daha sık görüşmek isterken diğeriniz biraz alana ihtiyaç duyabilir. Eski heyecanı geri getirmeye çalışmaktansa şu anda neyin iyi geldiğini açıkça konuşmak daha anlayışlı bir yaklaşım olur.",
+   "career": "İş yerindeki bir sorun, ona başka türlü yaklaşabileceğini fark ettiğinde daha ilgi çekici gelebilir. Örneğin eski kayıt formunu insanların neden yarıda bıraktığına dair bir toplantı daha yapmaktansa daha basit bir form taslağı hazırlayıp denemek sana daha çok şey öğretebilir. Değnek Ası, ayrıntılı bir sunum yerine altından kalkabileceğin küçük bir denemeyi öne çıkarır. Fikri denemenin bir maliyeti varsa neyi öğrenmen gerektiğiyle denemeyi yalnızca daha gösterişli kılacak ayrıntıları birbirinden ayır.",
+   "advice": "Aklına takılıp duran fikre, bölünmeden ilgilenebileceğin kısa bir zaman ayır. Senin için ne ifade ettiğine denedikten sonra karar verebilirsin."
+  },
+  "two-of-wands": {
+   "keys": [
+    "planlama",
+    "seçim",
+    "bakış açısı"
+   ],
+   "summary": "Önünde gerçekleşmesi mümkün iki seçenek var. Her birinin günlük hayatını nasıl değiştireceğini düşünmek, yönünü seçmene yardımcı olabilir.",
+   "upright": "Diğer yolu seçseydin sıradan bir salı günün nasıl geçerdi? Değnek İkilisi, bu soruyla seçimini daha somut düşünmene yardımcı olur. Kartta bir kalenin terasından denize ve tepelere bakan bir figür var. Elinde bir dünya küresiyle bir değnek tutuyor; diğer değnek duvara sabitlenmiş. Ayaklarının altında sağlam bir zemin, önünde daha geniş bir dünya var. Ama ikisi de onun yerine karar vermiyor.\n\nBelki bir akşam kursuna yazılmakla o akşamı az görüşebildiğin insanlara ayırmak arasında kalmışsındır. Her seçenekte nasıl biri olacağını hayal etmek yerine haftalarının gerçekte nasıl geçeceğini düşününce karar netleşebilir. Özleyeceğin şeyler de dahil olmak üzere, senin için önemli ayrıntıları öğren. Burada plan yapmak, neyi seçtiğini bilerek karar vermeni sağlar.",
+   "reversed": "Bütün seçenekleri incelemek, karar anını ertelemenin bir yoluna dönüşebilir. Ters Değnek İkilisi, üç kişiye fikrini sorduktan sonra baştakinden daha kararsız kaldığın bir durumu anlatabilir. İlk başta kulağa hoş gelen bir planın, senden ne isteyeceğini anlayınca cazibesini yitirmesiyle de ilgili olabilir. Bu yüzden fikrini değiştirmek, korkudan geri adım atmakla aynı şey değil. Kararını gerçekten değiştirebilecek ayrıntının ne olduğunu düşün. Onu zaten biliyorsan seçenekleri bir kez daha karşılaştırmak pek işe yaramayabilir.",
+   "love": "Değnek İkilisi düz geldiğinde birlikte geçireceğiniz bir geleceğin günlük hayatta nasıl görüneceğini konuşmaya çağırır: Nerelerde vakit geçirirsiniz, ne sıklıkta görüşürsünüz, hanginiz hayatının hangi kısmını kendine ayırmak ister? Ters geldiğinde planlar belirsiz kalabilir; belki farklı şeyler istiyorsunuz, belki de ikiniz de söze ilk giren olmak istemiyorsunuz. Neye hazır olduğunu söylemek için geleceğin tamamını karara bağlaman gerekmiyor.",
+   "career": "İki görev arasında seçim yapmadan önce her birinde düzenli olarak neler yapacağını gözünde canlandır. Daha etkileyici bir unvan, sevdiğin işe daha az vakit ayırman anlamına gelebilir. Bildiğin bir görevdeyse hâlâ öğrenebileceğin şeyler olabilir. Bu kart, değişikliğin düzenli giderlerini ve iş dışında kalan vaktini nasıl etkileyeceğini konuşmaya da alan açar. Bu günlük farklar, hangi seçeneğin kulağa daha cesur geldiğinden daha önemli olabilir.",
+   "advice": "Seçenekleri yalnızca kulağa nasıl geldiklerine göre değil, neler yapacağını ve nelerden vazgeçeceğini düşünerek karşılaştır. Sonra hangi seçimin getirdikleriyle ve götürdükleriyle yaşamayı daha kolay bulduğuna bak."
+  },
+  "three-of-wands": {
+   "keys": [
+    "genişleme",
+    "ileriyi düşünme",
+    "ilk ilerleme işaretleri"
+   ],
+   "summary": "Başlattığın bir şey artık alıştığın çevrenin dışına ulaşıyor. Aldığın ilk karşılıklar, buradan nereye gidebileceğine dair fikir verebilir.",
+   "upright": "Artık başka biri de yaptığın şeyi gördü ya da sunduğun şeye karşılık verme fırsatı buldu. Kartta bir figür, tepeye dikilmiş üç değneğin arasında durup yelkenlileri izliyor. Baktığı şey çoktan yola çıkmış. Değnek Üçlüsü, dikkatini bir işe başlamaktan o işin alıştığın çevrenin dışında nasıl karşılık bulduğuna çevirir.\n\nDiyelim ki mahallede bir kitap takası düzenliyorsun ve başka bir semtteki kütüphane bunun nasıl işlediğini soruyor. İkincisini de düzenlemeyi teklif etmeden önce neyi beğendiklerini ve hangi işleri kendilerinin üstlenebileceğini öğren. Bir fikrin yayılması, mutlaka iki kat iş yapman demek değil. Bazen önemli olan, her ayrıntıyı sen üstlenmeden de fikrin başka bir yerde uygulanabilmesi.",
+   "reversed": "Beklediğin yanıt gecikiyor ya da gördüğün ilgi, umduğun katılıma dönüşmemiş olabilir. Ters Değnek Üçlüsü, bir şeyi paylaştığın anla ondan ne çıkacağını gördüğün an arasındaki süreye dikkat çeker. Belki birinin ne kadar vakit ayırabileceğini yanlış anlamışsındır. Belki de bir sonraki aşama, hesaba katmadığın bir destek gerektiriyordur. Gecikmenin hangi kısmına müdahale edebileceğine bak. Açık bir takip mesajı, daha fazla zaman tanımak mı, planın kapsamını değiştirmek mi yoksa artık cevap beklememek mi gerektiğini anlamana yardımcı olabilir.",
+   "love": "Değnek Üçlüsü düz geldiğinde ilişkinin alıştığınız düzenin dışına çıkmasını anlatabilir. Birbirinizin arkadaşlarını tanıyor ya da uzaktayken yakın kalmanın yollarını arıyor olabilirsiniz. Ters geldiğinde bir sonraki adım, henüz kimsenin yapmadığı düzenlemelere bağlı olabilir. Buluşmaları hep aynı kişi ayarlıyor ya da arkadaş çevrelerini bir araya getirme işi hep ona kalıyorsa bu dengesizliği konuşun. Ne kadar emek istediğini ikinizin de zaten bildiğini varsaymayın.",
+   "career": "Yaptığın iş alıştığın çevrenin dışına ulaştığında insanların sen açıklamadan neleri yararlı bulduğuna dikkat et. Bir bölüm için düzenlediğin atölyeyi başka bir bölüm kendine uyarlayabilir. Böylece hangi kısımların senin katkın olmadan da işe yaradığını görebilirsin. İlginin artması, beklediğinden daha fazla hazırlık ve takip işi de getirebilir. Daha geniş bir kitleye ulaşmayı doğrudan ilerleme saymadan önce bu işin senden neler isteyeceğine bak.",
+   "advice": "Yaptığın işi paylaştığından beri neler olduğuna bak. Bir sonraki adımını, almayı umduğun değil, gerçekten aldığın karşılıklara göre düşün."
+  },
+  "four-of-wands": {
+   "keys": [
+    "kutlama",
+    "aidiyet",
+    "birlikte atılan önemli adım"
+   ],
+   "summary": "Birlikte kurduğunuz hayat henüz tam oturmamış olsa bile, beraber attığınız önemli bir adımı kutlamak için birbirinize zaman ayırabilirsiniz.",
+   "upright": "Bazı anlar, etrafına baktığında oraya gelmene kimlerin yardım ettiğini gördüğün için önemlidir. Kartta dört değneğe asılmış çelenkli bir süs, bir kutlama takı gibi durur. Arkalarında bir kale olan iki figür, bu süsün altında dans eder. Değnek Dörtlüsü, özellikle bir yere ya da topluluğa ait hissetmek için emek verdikten sonra, sevdiklerinle rahatça vakit geçirmenin keyfini anlatır.\n\nBirlikte yaşamaya başladığınız evde ilk yemeğinizi ödünç bir masada yerken kolilerin yarısı hâlâ kapalı olabilir. Bu, o anı daha az özel kılmaz. Kutlamak için her şeyin tamamlanmasını beklemene gerek yok. O anı değerli kılan, kendini ait hissettiğin bir yerin ve orada olmandan mutluluk duyan insanların olmasıdır.",
+   "reversed": "Davet edilmiş olmak, her zaman kendini oraya ait hissetmek anlamına gelmez. Ters Değnek Dörtlüsü, dışarıdan neşeli görünen ama ev sahipliğinin yükünü çoğunlukla birinin taşıdığı ya da birinin tatsız bir konuyu açmamak için uğraştığı bir buluşmayı anlatabilir. Bazen durum daha basittir: O gün senin için önemlidir ama alışıldık kutlama biçimi sana uymaz. O anı nasıl daha rahat ve içinden geldiği gibi yaşayabileceğini düşün. Baş başa kadeh kaldırmak ya da yakın bir arkadaşınla bir öğleden sonra geçirmek, sırf âdet yerini bulsun diye yapılan bir kutlamadan daha anlamlı gelebilir.",
+   "love": "Değnek Dörtlüsü düz geldiğinde, günlük hayatınızda birbirinize yer açmanın verdiği rahatlığı anlatır. Partnerini senin için önemli insanlarla tanıştırabilir ya da yalnızca ikinize ait bir gelenek başlatabilirsiniz. Ters geldiğinde ailelerin ilişkinize ne kadar dahil olacağı ya da birlikte nasıl vakit geçirmekten hoşlandığınız konusunda farklı düşündüğünüz ortaya çıkabilir. Partnerinin de senin rahat ettiğin ortamlarda rahat edeceğini varsaymak yerine nerede ve nasıl kendini iyi hissedeceğini sor.",
+   "career": "Yoğun bir çalışma dönemini bitirmek kutlamaya değer. Özellikle de sonuca bakınca görünmeyen pek çok işte birbirinizin açığını kapattıysanız. Kısa bir buluşma, bu emeğin fark edildiğini göstermenin bir yolu olabilir. Buluşmayı sen düzenliyorsan pahalı bir etkinliğin herkes için iyi bir teşekkür olmadığını unutma. Herkesin kolayca katılabileceği bir buluşma, ekibin emeğine verilen değeri büyük bir organizasyondan daha iyi gösterebilir.",
+   "advice": "Senin için önemli olan anı, keyif alacağın bir biçimde kutla. O günün senin için anlamlı olduğunu göstermek için büyük bir etkinlik düzenlemen gerekmiyor."
+  },
+  "five-of-wands": {
+   "keys": [
+    "rekabet",
+    "sürtüşme",
+    "farklı yaklaşımlar"
+   ],
+   "summary": "Farklı yaklaşımların karşı karşıya gelmesi herkesin daha iyi düşünmesine yardımcı olabilir. Bunun için rekabetin adil kalması ve söze daha az girenlerin de duyulması gerekir.",
+   "upright": "Her anlaşmazlığı yatıştırmak gerekmez. Kartta beş genç, hareketli bir oyun oynar gibi değneklerini havada birbirine çapraz tutuyor. Kimse zarar görmüyor. Değnek Beşlisi, özellikle kurallar ya da amaç net değilken birkaç kişinin aynı anda farklı yollar denemesinden doğan sürtüşmeyi anlatır.\n\nBir grubun günübirlik bir gezi planladığını düşün. Biri olabildiğince çok yer görmek, diğeri uzun bir öğle yemeği yemek istiyor. Bir başkasıysa nelerini sevdiğini söylemeden durmadan yeni yerler öneriyor. Konuşma, aslında olduğundan daha sert duyulabilir. Herkes günü kendisi için neyin keyifli kılacağını anlattığında, birbiriyle yarışan öneriler kafa karıştırmak yerine işe yarar hâle gelir.",
+   "reversed": "Ortam sakinleşmiş olabilir; insanlar ya anlaşmıştır ya da artık konuşmaya değmeyeceğini düşünüyordur. Ters Değnek Beşlisi, bu iki sessizlikten hangisiyle karşı karşıya olduğunu sorar. Çok fazla enerjini alan bir rekabeti bırakmakla ilgili olabilir. Bir anlaşmazlığın açıkça konuşulmaktan çıkıp ikili sohbetlere taşındığını da gösterebilir. Sonradan dönüp dönüp aynı şeye takılıyorsan o konuyu sakin bir şekilde açmaya değer. Herkesi bütün tartışmaya baştan sokmadan tek bir noktayı gündeme getirebilirsin.",
+   "love": "Değnek Beşlisi düz geldiğinde tatlı atışmaları ya da aynı soruna çok farklı yaklaşan iki kişiyi anlatabilir. Önemli olan, aynı fikirde olmadığınızda da ikinizin saygı gördüğünü hissetmesi. Ters geldiğinde daha iyi konuşmanın bir yolunu bulduğunuz için tartışmayı bırakmış olabilirsiniz. Ya da akşamın tadı kaçmasın diye çabucak razı geliyor olabilirsin. Bir şey seni rahatsız etmeye devam ediyorsa meseleyi kimin hep haklı çıktığına getirmek yerine, seni rahatsız eden olayı anlat.",
+   "career": "İşini iyi bilen birkaç kişi, iyi sonucun neye benzediği konusunda farklı düşünebilir. Kısıtlı bir bütçenin konuşulduğu toplantıda bir ekip hıza önem verirken diğeri işin baştan düzgün yapılıp tekrar uğraştırmamasını öncelik sayabilir. Bir öneriyi oylamadan önce herkese neden öyle düşündüğünü anlatma fırsatı ver. Konuşma sürekli aynı yere dönüyorsa belki de son kararı kimin ve hangi ölçütlere göre vereceği henüz belli değildir.",
+   "advice": "Kendi fikrini daha güçlü savunmadan önce karşındaki kişinin neyi korumaya ya da neyi başarmaya çalıştığını sor. Aynı konuyu farklı önceliklerle tartışıyor olabilirsiniz."
+  },
+  "six-of-wands": {
+   "keys": [
+    "takdir",
+    "başarı",
+    "başkalarının önünde övgü"
+   ],
+   "summary": "Emeğin fark ediliyor. Bu takdiri kabul etmek, neler başardığını ve kimlerin sana destek olduğunu daha iyi görmene yardımcı olabilir.",
+   "upright": "Karşındaki kişinin tam olarak neyi beğendiğini bilirsen bir iltifatı kabul etmek kolaylaşır. Değnek Altılısı'nda başında defne çelengi olan bir binici, ucuna bir çelenk daha takılmış bir değnek taşır. Ardındaki neşeli kalabalığın elinde beş değnek daha vardır. Kart, insanlar emeğin tamamını görmemiş olsalar bile ortaya çıkan sonucu görüp takdir ettiklerinde yaşanan o anı anlatır.\n\nBelki haftalarca prova ettikten sonra bir etkinlikte bir metni sesli okursun ve biri sana hangi bölümün aklında kaldığını söyler. Alkışın keyfini çıkarabilirsin ama ne kadar iyi yaptığını anlamanın tek yolu bu değil. Neyi geliştirdiğini ve kimin söylediklerinin sana yardımcı olduğunu hatırla. Kendi payını kabul etmek, bütün başarıyı üstlenmek demek değil.",
+   "reversed": "Övgü her zaman senin önem verdiğin yere değmez. Ortak bir işin en görünür kısmı için teşekkür alabilirsin ama asıl gurur duyduğun emekten hiç söz edilmeyebilir. Ya da önemsediğin bir sonuç pek fark edilmez ve sen de onu gözünde büyütüp büyütmediğini düşünürsün. Ters Değnek Altılısı, yaptığın işle işin nasıl karşılandığını birbirinden ayırır. Dışarıdan bir görüş işine yarayacaksa çalışmanı gerçekten görmüş birine sor. Somut bir gözlem, genel bir övgüden de sessizlikten de daha yararlı olabilir.",
+   "love": "Değnek Altılısı düz geldiğinde, yakın olduğun biri tarafından takdir edilmenin verdiği mutluluğu öne çıkarır. Partnerin, zor bir konuşmayı ele alış biçiminde neyi beğendiğini söyleyebilir. Bu, genel bir iltifattan daha çok anlaşıldığını hissettirebilir. Ters geldiğinde başkalarının yanında gördüğün ilgi, baş başayken eksik kalan takdiri örtebilir. Etrafta bunu görecek kimse yokken hangi davranışların sana değerli hissettirdiğini düşün.",
+   "career": "İyi yaptığın bir iş için özellikle takdir edilmek, insanların hangi konuda sana güvendiğini anlamana yardımcı olabilir. Örneğin bir görevi sorunsuz devrettiğin için teşekkür alırsan insanların açık notlarını mı, gerektiğinde sana ulaşabilmelerini mi, yoksa başka bir şeyi mi takdir ettiğini öğren. Bu ayrıntı, katkın hakkında övgünün kendisinden daha çok şey söyler. Bir başarın ücret ya da performans görüşmesinde gündeme geldiğinde, sana destek olanları unutmadan kendi payını olduğu gibi anlatabilirsin.",
+   "advice": "Bir iltifat aldığında hemen yaptığın şeyi küçümsemeden teşekkür etmeyi dene. Neyi iyi yaptığını söylemek, aldığın desteği yok saymak anlamına gelmez."
+  },
+  "seven-of-wands": {
+   "keys": [
+    "kararlılık",
+    "sınırlar",
+    "cesaret"
+   ],
+   "summary": "Başkaları sana geri adım attırmaya çalıştığında cesaret, her itirazı kararlılığının sınavı saymadan senin için önemli olanı savunabilmektir.",
+   "upright": "Karşında daha çok insan olması, haklı olup olmadığını belirlemez. Değnek Yedilisi'nde bir figür tepenin üzerinde, değneğini önünde enlemesine tutuyor. Aşağıdan altı değnek daha yükseliyor. Bulunduğu yeri korumak çaba istiyor. Kart, baskı altındayken hangi itirazlara karşılık vermeye değer olduğunu, hangilerine daha fazla zaman ayırman gerekmediğini anlatır.\n\nDiyelim ki aile buluşmasını düzenleyemeyeceğini söyledin ama akrabaların hâlâ bu işi üstlenmeni istiyor. Her seferinde daha ikna edici bir gerekçe bulman gerektiğini hissedebilirsin. Oysa açık bir cevap yeterli olabilir. Biri yeni bir bilgi verirse onu dinleyebilirsin. Hayal kırıklığına uğramalarıysa koyduğun sınırın yersiz olduğunu göstermez.",
+   "reversed": "Bir süre sonra aynı tutumu savunmak, ilk anlaşmazlıktan daha yorucu hâle gelebilir. Ters Değnek Yedilisi, konu senin için hâlâ önemliyken sırf biraz rahatlamak için geri adım atmayı anlatabilir. Bunun tam tersine de işaret edebilir: Baskı geçmiş olsa bile tetikte kalmak ve sıradan soruları birer itiraz gibi duymak. Yalnızca daha önce yaşadıklarına değil, şu anda neler olduğuna da dikkat et. Belki desteğe ihtiyacın var, belki daha azını üstlenmen gerekiyor, belki de artık savunmak istemediğin bir tartışmayı bırakabilirsin.",
+   "love": "Değnek Yedilisi düz geldiğinde, sevgini esirgemeden de sınır koyabileceğini hatırlatır. Yakın olmak isterken her hafta sonu yeniden pazarlık konusu olmayan, kendine ait bir zamana da ihtiyaç duyabilirsin. Ters geldiğinde gerginlik çıkmasın diye istemediğin bir şeye evet diyor ya da partnerin sorusunu bitirmeden savunmaya geçiyor olabilirsin. Senden istenenle, bu isteğin altında yatmasından korktuğun şeyi ayır. Sonra neye evet diyebileceğini, neye diyemeyeceğini anlat.",
+   "career": "İş yerinde baskı arttığında her şey aynı derecede acil görünebilir. Birkaç kişi kendi işinin önce yapılmasını istiyorsa programındaki mevcut işleri göster ve hangilerinin teslim tarihini değiştirmen gerekeceğini açıkla. Aynı açıklık, bir projeye ücretsiz ek iş yapman istendiğinde de işe yarar: Başta üzerinde anlaşılanla sonradan ekleneni ayır. İnsanlar bir isteğe evet demenin hangi işi aksatacağını gördüklerinde sınırını daha kolay anlayabilir.",
+   "advice": "Ne yapabileceğini ve sınırının nerede olduğunu söyle. Her itiraza yanıt vermek yerine enerjini senin için önemli olan noktalara ayır."
+  }
+ },
+ "tarot-cups-2": {
+  "eight-of-cups": {
+   "keys": [
+    "geride bırakmak",
+    "daha derin bir anlam aramak",
+    "yoluna devam etmek"
+   ],
+   "summary": "Kupa Sekizlisi, bir zamanlar önemsediğin bir şeyin artık sana kalmak için bir neden vermediğini fark etmekle ilgilidir.",
+   "upright": "Bir deneyim için minnet duyabilir, yine de onu geride bırakmaya hazır olabilirsin. Kartta, pelerinli ve elinde asa olan bir yolcu, gece vakti nehir boyunca dağlara doğru ilerliyor. Arkasında iki sıra hâlinde sekiz kupa var; üst sırada bir boşluk göze çarpıyor. Hiçbir kupa kırılmamış ya da bir kenara fırlatılmamış. Bu yüzden gidişi düşünülmüş bir karar gibi geliyor: Emek verdiğin şey hâlâ değerli, artık sana yetmese bile.\n\nBunu, kurulmasına yardım ettiğin kulüpte geçirdiğin bir akşamın sonunda fark edebilirsin. Oradaki insanları hâlâ seviyorsun ama son zamanlarda sırf herkes salonu senin açmanı beklediği için gidiyorsun. Kupa Sekizlisi şunu sorar: Sırf alışkanlıktan zaman ayırdığın bir şeyi bıraksan, hayatında neye yer açarsın?",
+   "reversed": "Ters Kupa Sekizlisi, kalmak da gitmek de içine sinmediğinde karşına çıkabilir. Kendi kendine defalarca \"Artık yeter\" deyip konuşmayı ertelemek için her seferinde yeni bir neden bulabilirsin. Ya da dürüstçe konuşmak, baştan başlamaktan daha zor geldiği için çekip gitmek isteyebilirsin. Neyin eksik olduğunu açıkça söyleyip söylemediğini ve bunun değişmesi için bir fırsat verip vermediğini düşün. Geri dönmek illa hata değildir. Yine de neye döndüğünü bilmek iyi olur: Orada seni çeken bir şey mi var, yoksa her şeyin nasıl işlediğini bilmek mi içini rahatlatıyor?",
+   "love": "Düz konumda bu kart, kendini vazgeçmeye alıştırdığın ihtiyaçlarına dikkat çeker. Daha çok yakınlık ya da kendin olabileceğin daha geniş bir alan istiyor olabilirsin. Bunu kabul etmek, ilişkiyi bitirmen gerektiği anlamına gelmez. Ters konumda, birinin seni yakından tanımasını özlediğin için eski bir bağa tutunuyor ya da yeni partnerin seni tanıyamadan geri çekiliyor olabilirsin. Araya mesafe koymak, adını koyduğun sorunu gerçekten çözer mi?",
+   "career": "Bir iş gayet saygın olabilir ama orada artık bir şey öğrenmediğini hissedebilirsin. Kupa Sekizlisi, bir zamanlar istediğin ama şimdi çoğunlukla düşünmeden yapabildiğin görevlerden oluşan bir işi anlatabilir. Değişikliği düşünürken ne istediğine bak: Daha fazla sorumluluk mu, başka tür bir iş mi, yoksa zamanla üstüne yığılan görevlerin azalması mı? Yeni bir unvan, seni asıl yoran şeyi değiştirmeyebilir.",
+   "advice": "Bir şeyi bırakmak için en başından beri yanlış olduğunu kanıtlaman gerekmez. Hayatında neyin daha çok olmasını istediğini söyleyebilirsen, ayrılmak sana yalnızca bir çıkış değil, bir yön de verir."
+  },
+  "nine-of-cups": {
+   "keys": [
+    "tatmin",
+    "keyif",
+    "dileğin gerçekleşmesi"
+   ],
+   "summary": "Kupa Dokuzlusu, istediğin bir şeyin tadını, hemen bir sonraki hedefi düşünmeden çıkarmaya çağırır.",
+   "upright": "Yeni bir hedef koymadan önce, ulaştığın hedefin tadını çıkarmak için kendine biraz zaman ver. Kartta gülümseyen bir figür, kollarını kavuşturmuş bir bankta oturuyor. Arkasındaki kavisli rafa dokuz kupa dizilmiş. Rafı doldurmak için ne kadar uğraştığını göstermeye çalışmıyor. Göze çarpan şey, orada ne kadar rahat oturduğu.\n\nBelki sonunda cumartesini dilediğin gibi geçirebiliyorsun. Boş vaktini ev işlerini aradan çıkarmak için kullanmak yerine kahvaltını açık havada yapıyorsun. Kupa Dokuzlusu dilek kartı olarak bilinir ama bir dileğin gerçekleşeceğini garanti etmez. Emek vererek elde etmiş olsan da tesadüfen karşına çıkmış olsa da, şimdiden sana keyif veren şeyi fark etmeye çağırır.",
+   "reversed": "İstediğin bir şeyi elde edince, onu sandığından başka bir nedenle istediğini fark edebilirsin. Belki bir şey satın almanın içini rahatlatacağını düşündün ama eve getirir getirmez hevesin söndü. Ters Kupa Dokuzlusu, keyif almayı hak ettiğine inanana kadar kendine izin vermemeni de anlatabilir. Bir saatliğine moralini yükselten şeyle ertesi sabah da \"İyi ki\" dediğin şey arasındaki farkı fark et. İkisinin de hayatında yeri olabilir.",
+   "love": "Düz konumda Kupa Dokuzlusu, bir şey kanıtlaması gerekmeyen keyfe yer açar. Bir buluşma, ilişkinin nereye gittiğini netleştirdiği için değil, güldüğün ve rahat hissettiğin için güzel olabilir. Ters konumda, partnerinden hayatının her alanında seni mutlu etmesini bekliyor ya da yalnızsan keyif almayı ertelemen gerektiğini düşünüyor olabilirsin. Mutluluğunun hangi yanlarını paylaşmak istediğine, hangilerini kendi başına besleyebileceğine bak.",
+   "career": "Bu kart, bitirdiğin bir işi gönderip sonuçtan gerçekten memnun kaldığını fark ettiğin ana yakışır. Belki bir müşteriyle zor bir görüşmeyi iyi yürüttün ya da bir süreci sonunda istediğin gibi işler hâle getirdin. Bu memnuniyet, nasıl bir iş yapmaktan hoşlandığını anlamana yardımcı olabilir. Para söz konusu olduğunda kart, neye para vermenin sana değdiğini düşündürür: Gösterişli bir yenilikle her gün kullandığın küçük bir rahatlık, birbirinden çok farklı keyifler verebilir.",
+   "advice": "Bir sonrakini aramaya başlamadan önce bugün seni neyin memnun ettiğinin tadını çıkar. Keyif aldığın şeyin, başarılı olduğunun kanıtı olması gerekmiyor."
+  },
+  "ten-of-cups": {
+   "keys": [
+    "aidiyet",
+    "paylaşılan sevinç",
+    "yuva hissi"
+   ],
+   "summary": "Kupa Onlusu, bir yere ait olmanın ve orayı başkalarının da kendini evinde hissedeceği bir yer hâline getirmenin sakin mutluluğunu anlatır.",
+   "upright": "Evdeki en güzel anların bazıları özel bir gün gibi bile görünmez. Kartta on kupa, birbirine sarılıp boşta kalan ellerini havaya kaldıran bir çiftin üzerinde yay çiziyor. Yanlarında iki çocuk dans ediyor; arkada bir ev ve bir dere var. Herkes sevince kendi tarzında katılıyor. Sahneyi bu kadar rahat hissettiren de biraz bu.\n\nBu duyguyu kalabalık bir öğle yemeğinde tanıyabilirsin: Eski bir dost bardakların hangi dolapta olduğunu bilir, sofraya yeni katılan birine de \"Dur, bir tabak daha ye\" denir. Kupa Onlusu, insanların birlikte kurduğu mutluluğu anlatır. Bu insanlar akrabaların, aile bildiğin dostların ya da birbirini düzenli olarak yoklayan komşuların olabilir. Aynı çatı altında kimin olduğundan çok, orada olmanın nasıl hissettirdiği önemlidir.",
+   "reversed": "Herkes oraya giderken yol boyunca tartışmış olsa bile aile fotoğrafı sıcacık görünebilir. Ters Kupa Onlusu, her şey yolundaymış gibi görünmesi için ne kadar çaba harcandığını ve kimin duygularının pek konuşulmadığını sorar. Bazen insanlar birbirini önemser ama ne sıklıkla bir araya gelmeleri ya da birbirlerine karşı ne gibi sorumlulukları olduğu konusunda anlaşamaz. Dürüstçe dile getirilen bir anlaşmazlık, aranızdaki güzel şeyleri silmez. Kimseye \"Günün tadını kaçırıyorsun\" denmeden herkes neye ihtiyacı olduğunu söyleyebilirse, yakınlaşmak daha kolay olabilir.",
+   "love": "Düz konumda bu kart, sıradan bir akşamda birlikte yaşamanın nasıl hissettirdiğini sorar. İkiniz de rahatlayabiliyor musunuz? Sizin için önemli insanları ağırlarken bütün iş birinizin üstüne kalıyor mu? Ters konumda, bir çiftin nasıl olması gerektiğine dair aileden ya da çevreden öğrendiğin bir kalıp, ikinize de uyan bir düzen kurmanızı zorlaştırıyor olabilir. Kimin hangi geleneğini sürdürmek istediğinizi ve hangilerini hiçbirinizin özlemeyeceğini konuşun.",
+   "career": "Kupa Onlusu, işin hayatının geri kalanına nasıl uyduğuna dikkat çeker. Bir ekipte insanlar, her yardımı bir borca çevirmeden birbirinin işini üstlenebildiği için destek gördüğünü hissedebilirsin. Ya da kâğıt üzerinde idare edilebilir görünen bir programın, sevdiklerine pek zaman bırakmadığını fark edebilirsin. Para konusunda ortak beklentiler öne çıkar: İki kişi evle ilgili büyük bir hedefte anlaşsa bile o hedefe giderken nasıl bir hayat yaşayacaklarını çok farklı hayal edebilir.",
+   "advice": "Yakınında olmasını istediğin insanların küçük bir buluşmaya ya da günlük bir rutine katılmasını kolaylaştır. Herkesten aynı şekilde katılmasını istemeden de bir aidiyet duygusu oluşturabilirsin."
+  },
+  "page-of-cups": {
+   "keys": [
+    "hayal gücü",
+    "içten mesaj",
+    "merak"
+   ],
+   "summary": "Kupa Prensi, beklenmedik bir duyguya, küçük bir yaratıcı hevesine ya da bir türlü kelimelere dökemediğin bir mesaja yer açar.",
+   "upright": "Ya ilk anda saçma bulduğun fikir, denemeye değer olan fikirse? Deniz kıyısında genç biri elinde bir kupa tutuyor ve içinden başını uzatan balıkla göz göze geliyor. Telaşlanmaktan çok meraklanmış gibi. Kupa Prensi, mantıklı olup olmadığına karar vermeden önce bir duyguya ya da fikre böyle bir merakla bakar.\n\nBir defterin kenarına, yarım yamalak hatırladığın bir rüyadan sahneler çizerken bulabilirsin kendini. Bunların bitmiş bir çalışmaya dönüşmesi gerekmez. Öylesine çizmek bile sırf keyif için bir şeyler yapmanın nasıl hissettirdiğini hatırlatabilir. Aynı açıklık, çekinerek söylenmiş bir iltifat seni hazırlıksız yakaladığında da işe yarar. Ne anlama geldiğini hemen çözmeden de o sözden etkilenebilirsin.",
+   "reversed": "Ters Kupa Prensi, utanma duygusu seni daha baştan durdurduğunda karşına çıkabilir. Fazla açık bulduğun içten bir mesajı silebilir ya da kafandakine benzemediği için ilk taslağı çöpe atabilirsin. Tersi de olabilir: Güzel bir hayale öyle dalarsın ki karşındaki insanın söylediklerini duymamaya başlarsın. Hayal gücün sana keşfedecek bir alan açabilir ama gerçekte olup biteni tek başına anlatmaz. Küçük bir deneme ya da basit bir soru, bir saat daha tahmin yürütmekten daha çok şey gösterebilir.",
+   "love": "Düz konumda, çekinerek yapılan bir itiraf ya da kusursuz olmayan bir özür, tam da söyleyen kişinin ağzından çıktığı gibi olduğu için anlamlı gelebilir. Bu kart, kendini ifade etmeyi henüz öğrenen sevgiye yer açar. Ters konumda, bir mesajı çözmeye, onu gönderen kişiyi tanımaktan daha çok vakit ayırıyor olabilirsin. Bir şakadan sonra seninle flört edip etmediğini kestiremediysen, bunu bir ilan saymadan da sohbetin tadını çıkarabilirsin.",
+   "career": "Kupa Prensi, kaba taslaklara ve bir fikri daha başındayken konuşmaya alan açar. Sıradan bir işi yaparken aklına alışılmadık bir fikir gelirse, onu on dakika denemek, yarım gün ayırmaya değip değmeyeceğini tartışmaktan daha çok şey gösterebilir. Para söz konusu olduğunda yeni bir uğraşın heyecanı, malzeme alışverişini de eğlencenin bir parçası hâline getirebilir. Bir şey üretmenin verdiği keyifle o iş için alışveriş yapmanın cazibesini birbirinden ayırmak faydalı olabilir.",
+   "advice": "Küçük, tuhaf fikrin hakkında karar vermeden önce onu kendine baskı kurmadan bir dene. Birine güzel bir şey söylemek istiyorsan da prova ede ede sözünü resmîleştirmen gerekmiyor."
+  },
+  "knight-of-cups": {
+   "keys": [
+    "davet",
+    "romantizm",
+    "içten bir adım"
+   ],
+   "summary": "Kupa Şövalyesi bir duyguyu harekete dönüştürür: Ne sunmak istiyorsun ve sonrasında bunun arkasında durabilir misin?",
+   "upright": "Bir davet bazen uzun bir açıklamadan daha çok şey söyler. Kartta bir binici, kıvrılan bir nehrin ve tepelerin arasından ağır ağır ilerleyen atının üzerinde kupasını öne uzatıyor. Sahnede hareket var ama acele yok. Kupa görülebilecek şekilde uzatılıyor; karşısındaki kişi davete nasıl yanıt vereceğine kendisi karar verebilir.\n\nKupa Şövalyesi, sevdiği bir şarkıyı hatırladığın için birini konsere davet etmeyi anlatabilir. Bir fikre, onu başkalarına anlatmak için emek verecek kadar gönül vermek de olabilir. Şövalye’yi Prens’ten ayıran şey, birine ya da bir şeye doğru adım atmaya hazır olmasıdır. İçtenlik burada önemli ama o adımdan sonra yaptıkların da en az ilk adım kadar şey söyler.",
+   "reversed": "Daveti yapan kişi gün belirlemeyi sürekli unutuyorsa, ne kadar güzel söylenmiş olursa olsun o davet inandırıcılığını yitirir. Ters Kupa Şövalyesi, etkileyici konuşmakla güvenilir olmak arasındaki farka dikkat çeker. Kulağa hoş gelen bir teklife kapılabilir ya da yerine getirmek için ne gerektiğine bakmadan büyük bir söz verebilirsin. Bazen de fikrin değişmiştir ama bunu kabul etmekte gecikmişsindir. Şu anda ne sunabileceğini açıkça söylemek, birini daha umutlu bir anda verdiğin söze güvenmeye bırakmaktan daha nazikçe olur.",
+   "love": "Düz konumda bu kart flörtü ve düşünceli jestleri anlatır; yıllardır birlikte olanlar için de geçerlidir. Bir akşamı özel kılmak, partnerini neyin rahatlattığını hatırlamak kadar basit olabilir. Ters konumda, güzel sözler kolayca söylenirken en basit planları yapmak hep sana mı kalıyor, buna bak. İlgi görmekten hoşlanabilir ve yine de karşındaki kişinin sözünü tutmasını önemseyebilirsin.",
+   "career": "İş hayatında Kupa Şövalyesi, bir projeyi gerçekten önemseyen birinin sunumunu andırır. Bir önerinin yalnızca istenen koşulları nasıl karşıladığını değil, onu kullanacak insanlar için neden önemli olduğunu da anlatma fırsatın olabilir. Konu ücrete ya da kaynaklara gelirse, teklifin hangi kısımlarının hâlâ belirsiz olduğuna dikkat et. Heyecan, önemli ayrıntılar konuşulmadan da bir görüşmenin umut verici geçmesini sağlayabilir.",
+   "advice": "Gerçekten zaman ayırabileceğin ve içinden gelen bir teklifte bulun. Davetini yaptıktan sonra karşındaki kişiye kendi zamanında yanıt verme fırsatı tanı."
+  },
+  "queen-of-cups": {
+   "keys": [
+    "şefkat",
+    "sezgi",
+    "sabırla dinlemek"
+   ],
+   "summary": "Kupa Kraliçesi, hem sezdiğin şeylere hem de henüz bilmediklerine yer bırakarak dinlemeyi anlatır.",
+   "upright": "Bazı konuşmalar, karşındakinin sorununu çözmeye çalışmayı bıraktığında daha iyi gider. Kraliçe deniz kıyısında, deniz kabuğunu andıran bir tahtta oturuyor. İki eliyle tuttuğu işlemeli, kapaklı kupaya bakıyor. Kapağı, her şeyi hemen açığa çıkarmanın ya da açıklamanın gerekmediğini düşündürüyor. Su hemen yanı başında olsa da dikkati dağılmıyor.\n\nBir arkadaşın biriyle arasının bozulduğunu anlatıp sustuğunda, o boşluğu önerilerle doldurmak isteyebilirsin. Kupa Kraliçesi ise arkadaşının sonra ne söyleyeceğini duymak için o sessizliğe biraz zaman tanırdı. Senden de kendi duygularına aynı sabırla yaklaşmanı ister. Sezgin, dikkat etmeye değer bir şey olduğunu hissettirebilir ama tam olarak ne olduğunu ya da birinin ne demek istediğini söylemez.",
+   "reversed": "Odada herkesin ruh hâlinden kendini sorumlu hissettiğinde, başkalarını gözetmek yorucu olabilir. Ters Kupa Kraliçesi, bir arkadaşının yalnız olduğunu bildiğin için gece geç saatte yine konuşmayı kabul ettiğin, ama artık telefonun çaldığında içinin sıkıldığı bir durumu anlatabilir. Kendi kaygını, başkasının canının sıkkın olduğuna dair bir işaret sanmanın ne kadar kolay olduğunu da gösterebilir. Daha fazlasını üstlenmeden önce senden gerçekten ne istendiğine bak. Karşındaki kişinin umduğundan daha azını yapıp yine de nazik kalabilirsin.",
+   "love": "Düz konumda Kupa Kraliçesi, her tepkini savunmak zorunda kalmadan dinlenmenin değerini hatırlatır. Hemen öneri sıralamak yerine partnerine yardım mı istediğini, yoksa sadece yanında olmanın yeterli mi olduğunu sorabilirsin. Ters konumda, karşındaki kişinin ihtiyaçlarını önceden anlamaya çalışmak, kendi ihtiyaçlarına bakmamanın bir yolu hâline gelmiş olabilir. Yorgunluğunu fark etmesini bekliyorsan, bunu doğrudan söylemek ona karşılık verme fırsatı tanır.",
+   "career": "Ortamdaki havayı sezmek de işini iyi yapmanın bir parçası olabilir. Özellikle de bir iş arkadaşın artık toplantılarda konuşmuyorsa ve kimse nedenini sormadıysa. Kupa Kraliçesi, kendinden emin bir tahmin yerine düşünceli bir soruyu tercih eder. İyi yaptığın için göze batmayan destek işlerine de dikkat çeker. Sık sık öfkeli müşterileri sakinleştiriyor ya da yeni iş arkadaşlarının ortama alışmasına yardım ediyorsan, bunun gününün ne kadarını aldığını ve görevin ya da ücretin konuşulurken hesaba katılıp katılmadığını fark etmek iyi olabilir.",
+   "advice": "Bir konuşmayı dikkatle dinleyebilirsin; nasıl biteceğinden sorumlu olmak zorunda değilsin. Başkalarına göstermeye hazır olduğun sabrın birazını da kendine ayır."
+  },
+  "king-of-cups": {
+   "keys": [
+    "duygusal denge",
+    "soğukkanlılık",
+    "ölçülü karar"
+   ],
+   "summary": "Kupa Kralı, hislerini ciddiye almayı ama nasıl karşılık vereceğine o anki en güçlü duygunun karar vermesine izin vermemeyi anlatır.",
+   "upright": "Sakin olmak, hiçbir şeyin seni etkilemediği anlamına gelmez. Kral, dalgaların üzerinde duran taş bir tahtta oturuyor. Bir elinde kupa, diğerinde kısa bir asa var. Yakınından bir tekne geçiyor. Kral rahat otursun diye deniz durulmuş değil. Sakinliği, tam da etrafındaki hareket sürerken önem kazanıyor.\n\nBir gönüllü toplantısında iki kişinin, zamanında bitmeyen bir iş konusunda anlaşamadığını düşün. Sen de sinirlenmiş olabilirsin ama neyin aksadığını sorup toplantıyı birinin kişiliğini yargılamaya çevirmeden işe yarar bir karar alabilirsin. Kupa Kralı, insanları gözetmekle karar alma sorumluluğunu bir araya getirir. Duygularına karar verirken yer açmakla kararı onlara bırakmak arasındaki farkı gösterir.",
+   "reversed": "Hiç etkilenmemiş gibi görünmek, seni rahatsız eden şeyle başa çıkmakla aynı değil. Ters Kupa Kralı, sesini yükseltmeden kısa, kesik yanıtlarla ya da mesafeli davranarak hoşnutsuzluğunu belli eden birini anlatabilir. Herkesin sakin kalmasını beklediği kişi olmak da yorucu olabilir. Öfkeni kırıp dökmeden dile getirebilmek için önce kızdığını kendine itiraf etmen gerekebilir. Sözünün daha çok ağırlığı varsa, insanlar sana rahatça karşı çıkabiliyor mu, yoksa enerjilerini senin ne havada olduğunu anlamaya mı harcıyor, bir düşün.",
+   "love": "Düz konumda Kupa Kralı, partnerinin bir şikâyetini, sırf huzur bozulmasın diye söylediklerini geri almasını beklemeden ciddiye alabilir. Bu sakinlik, özellikle ikiniz için de önemli bir konuda anlaşamadığınızda işe yarar. Ters konumda, biriniz konu ne zaman rahatsız edici hâle gelse içine kapanarak duyguların ne zaman konuşulabileceğini belirliyor olabilir. Nazik kalmak iyi ama birbirinize gerçek bir yanıt vermenin yerini tutmaz.",
+   "career": "Bir projede son dakikada değişiklik olursa herkes karar verecek kişiye dönebilir. Kupa Kralı, önce insanların neden canının sıkıldığını kabul etmeyi, sonra da neye ve neden karar verdiğini açıklamayı öne çıkarır. Ücret görüşmesi gerildiğinde de aynı sakinlik, karşındaki kişinin hayal kırıklığını kişisel bir saldırı saymadan duymana yardımcı olabilir. Hem neye onay verebileceğinin sınırlarını hem de kararının işi yapan insanları nasıl etkileyeceğini aklında tut.",
+   "advice": "Yanıt vermeden önce ne hissettiğini fark etmek için kendine bir an tanı. Sonra kararını, can sıkıntını başkasından çıkarmadan anlat."
+  }
+ },
+ "tarot-cups-1": {
+  "ace-of-cups": {
+   "keys": [
+    "duygusal yenilenme",
+    "yeni duygular",
+    "açıklık"
+   ],
+   "summary": "Kupa Ası, birine karşı içinin ısınmaya başladığı, yaratma isteğinin kıpırdandığı ya da bir şeyin seni etkilemesine yeniden izin verdiğin o ilk anı anlatır.",
+   "upright": "Daha adını koyamadan bir şey sana dokunur. Kupa Ası’nda bulutun içinden uzanan bir el, ağzına kadar dolu bir kupa tutar. Yukarıdan bir güvercin süzülürken kupadan taşan su aşağıdaki gölete dökülür. Bu görüntü, kendini ikna ederek değil, kendiliğinden gelen bir duyguyu anlatır. Bu, birine duyduğun çekim, bir rahatlama ya da bir şeyi yeniden önemsemenin verdiği sevinç olabilir.\n\nYıllardır çalmadığın piyanonun başına oturup kalkmayı düşündüğünden çok daha uzun süre orada kaldığını fark edebilirsin. Önemli olan iyi çalıp çalmadığın ya da bundan sonra düzenli çalıp çalmayacağın değil. Orada olmak hoşuna gitti. Bu kart, o ilk hissi ciddiye alır ama onu hemen bir plana dönüştürmeni istemez.",
+   "reversed": "Bir duyguyu nasıl ifade edeceğini bilmemen, onu hissetmediğin anlamına gelmez. Kupa Ası ters geldiğinde şefkatini belli etmekten çekiniyor, bir iltifatı geçiştiriyor ya da başkalarıyla ilgilenmekten kendi düşüncelerini duymaya fırsat bulamıyor olabilirsin. Bazen de sırf iyi haber gibi görünüyor diye bir şeye sevinmen gerektiğini hissettiğinde çıkar. Senden beklenen tepkiyi tam o anda vermek zorunda değilsin. Gerçekte ne hissettiğini fark etmekle başla. Hissettiğin şey beklediğinden daha hafif ya da daha karmaşık olabilir.",
+   "love": "Düz geldiğinde duygulara bir tazelik gelir. İlk buluşmadan karşındaki kişiyi daha çok merak ederek ayrılabilirsin ya da partnerinin söylediği bir şey ona daha şefkatle bakmanı sağlayabilir. Bu duygunun tadını çıkar ama henüz bilmediğin şeylerin yerine onu koyma. Ters geldiğinde yakınlık istesen de sana gösterilen ilgiyi karşılamakta zorlanabilirsin. Güzel bir jest seni hazırlıksız yakaladığında \"İyiyim\" deyip geçmek yerine, bunun senin için ne ifade ettiğini söyleyebilirsin.",
+   "career": "Yazmana, tasarlamana, bir şey öğretmene ya da biriyle ilgilenmene olanak veren bir iş, çalışmanın hangi yanından keyif aldığını hatırlatabilir. En çok neyi sevdiğine dikkat et: Belki ortaya çıkan sonuçtan çok sessizce odaklanmak, sunumdan çok öncesindeki sohbet hoşuna gitti. Bir şeyi satın alma fikri sana yeni bir başlangıç gibi geldiği için cazipse, onu alınca nasıl hissetmeyi umduğuna bak. O duygu, eşyanın kendisinden daha çok şey anlatabilir.",
+   "advice": "Sana dokunan şeye biraz zaman ayır. Onu açıklamak ya da seni nereye götüreceğine hemen karar vermek zorunda değilsin."
+  },
+  "two-of-cups": {
+   "keys": [
+    "ortaklık",
+    "karşılıklılık",
+    "karşılıklı çekim"
+   ],
+   "summary": "Kupa İkilisi, ortak bir noktada buluşmak için adım attığında karşındaki kişinin de buna istekli olduğunu görmeyi anlatır.",
+   "upright": "Bir sözün en önemli yanı, iki kişinin de o sözü kendi isteğiyle verebilmesidir. Kartta iki kişi yüz yüze durup birer kupa kaldırır. Üstlerinde bir çelenk ve kanatlı bir aslan başı vardır. Adım atan yalnızca biri değildir. Kupa İkilisi, ister bir yakınlaşmada, ister bir dostlukta, ister bir tartışma sonrası barışırken olsun, attığın adıma karşılık bulmanın verdiği sevinci anlatır.\n\nOrtak bir bahçeyi kullanan iki komşunun sonunda oturup kimin hangi gün sulama yapabileceğini konuştuğunu düşün. Yürüyebilecek bir düzen, birinin ötekinin neye ihtiyacı olduğunu tahmin etmesiyle değil, ikisinin de elinden ne geldiğini söylemesiyle kurulur. Kartın işaret ettiği alışveriş budur: Ne yapılacağı belli olacak kadar açık, ikinizin de sürdürmek isteyeceği kadar sıcak.",
+   "reversed": "Konuşmalar çabucak tatlıya bağlanıyor ama bir hafta sonra aynı tartışma yeniden çıkıyorsa, aslında aynı konuda anlaşmamış olabilirsiniz. Ters Kupa İkilisi, farklı beklentileri, eşit dağılmayan çabayı ya da bir tarafın tartışma çıkmasın diye kendi isteklerini geri plana attığı bir ilişkiyi anlatabilir. Bu, bağın mutlaka sona erdiği anlamına gelmez. \"Evet\" dediğin ana bakmak işe yarayabilir: Gerçekten önündeki teklifi mi kabul ediyorsun, yoksa kabul etmenin sonunda sana ikinizin de adını koymadığı bir şeyi getireceğini mi umuyorsun?",
+   "love": "Düz geldiğinde bu kart, her mesajın altından anlam çıkarmana gerek bırakmayan bir ilgiyi anlatır. İki taraf da birbirinin halini sorar, zaman ayırır ve diğerinin tercihlerini ciddiye alır. Ters geldiğinde, planlarını hep senin değiştirdiğini, karşındaki kişininse bunu pek yapmadığını fark edebilirsin. Kimin daha çok önemsediğini tartışmak yerine, değiştirmek istediğin düzeni açıkça konuş. Ne söylediği kadar, konuyu konuşmaya ne kadar istekli olduğuna da dikkat et.",
+   "career": "Ortak bir işte en iyi uyumu, senden farklı çalışan ama verdiği sözleri tutan biriyle yakalayabilirsin. Biriniz müşterilerle görüşmekten hoşlanırken diğeriniz anlatılanları derleyip düzenlemeyi sevebilir. Ücretli bir işbirliğinde, görünmeyen işlere harcanan zamanı da hesaba katarak adil paydan ne anladığınızı konuşun. Anlaşmazlığın paranın miktarından değil, iş yükünün nasıl bölündüğünden kaynaklandığını görebilirsin.",
+   "advice": "Ne sunabileceğini söyle ve karşındaki kişinin ne istediğini sor. Cevabının seninkinden farklı olabileceğini de hesaba kat."
+  },
+  "three-of-cups": {
+   "keys": [
+    "dostluk",
+    "paylaşılan sevinç",
+    "kutlama"
+   ],
+   "summary": "Kupa Üçlüsü, iyi haberlerine seninle birlikte sevinen ve yanında kendini ait hissettiğin dostları anlatır.",
+   "upright": "İyi bir haberi, oraya gelene kadar neler yaşadığını bilen insanlara anlatmanın tadı başkadır. Karttaki bahçede üç arkadaş halka olup dans ederken kupalarını havada buluşturur. Ayaklarının dibinde meyveler ve çiçekler vardır. Kimse bir kenara çekilip seyretmez. Kupa Üçlüsü, aralarına katılmayı ve sevincini paylaşmalarına izin vermeyi anlatır.\n\nDiyelim ki bir akşam kursunu bitirdin ve ödevlerden yakındığını defalarca dinleyen arkadaşların kutlamak için pizza yemeye geliyor. Kursu bitirmiş olman önemli, ama ilk akşam ne kadar heyecanlandığını birinin hatırlaması da öyle. Bu kart, özel bir sebep olmadan eğlenmeye de yer açar. Arkadaşlarını görmek için bir haberinin olmasını beklemek zorunda değilsin.",
+   "reversed": "Bir grupla geçirdiğin akşamın sonunda eve döndüğünde kendini çıkarken olduğundan daha yalnız hissedebilirsin. Ters Kupa Üçlüsü, kendini dışarıda kalmış hissetmene, dedikodudan yorulmana ya da sırf alışkanlıktan davetlere gitmene işaret edebilir. Bazen dostlukta bir sorun yoktur; gürültülü bir buluşma sadece özlediğin sohbeti sana vermez. Bir arkadaşınla sakin bir kahvaltıda buluşmak farklı gelebilir. O huzursuzluk daha küçük buluşmalarda da sürüyorsa, kimin yanında her cümleni tartmadan konuşabildiğine dikkat et.",
+   "love": "Düz geldiğinde, birlikte eğlenmek ve arkadaşlarınla hem ayrı ayrı hem de birlikte vakit geçirebilmek ilişkiye iyi gelebilir. Birini güvendiği insanların yanında rahatlamış görmek, bir buluşma daha ayarlamaktan daha çok şey anlatabilir. Ters geldiğinde arkadaş çevresi ilişkinize fazla karışabilir. Arkadaşlar özel bir tartışma hakkında fikir yürütmeye başlayabilir ya da her buluşmaya çift olarak gitmeniz bekleniyormuş gibi hissedebilirsin. Nelerin aranızda kalmasını istediğinize birlikte karar verin.",
+   "career": "Haftalarca zor bir sorunu çözmekle uğraşan bir ekibin, hemen sıradaki işe geçmek yerine bir öğleden sonrayı yapılan işi takdir etmeye ayırması iyi gelebilir. Herkesi gelişmelerden haberdar eden kişi de dahil, gözden kaçması kolay katkıları dile getir. İş arkadaşlarınla kaynaşmanın şartı para harcamakmış gibi gelmeye başlarsa, öğle arasında bir yürüyüşün ya da ofiste birlikte verilen bir molanın aradığın yakınlığı sağlayıp sağlamayacağını düşün.",
+   "advice": "Yanında olmaktan gerçekten hoşlandığın birini, birlikte basit bir şey yapmaya davet et. Birbirinizi etkilemeye çalışmadığınızda kısa bir buluşma bile yetebilir."
+  },
+  "four-of-cups": {
+   "keys": [
+    "düşünüp tartma",
+    "ilgisizlik",
+    "gözden kaçan teklif"
+   ],
+   "summary": "Kupa Dörtlüsü, kendine biraz daha zaman ayırmaya mı ihtiyacın olduğunu, yoksa değerlendirmeye değer bir seçeneği henüz fark etmediğini mi sorar.",
+   "upright": "Biraz durmak, kendi istediğinle istemen beklenen şey arasındaki farkı görmene yardımcı olabilir. Kupa Dörtlüsü’nde ağacın altında oturan kişi kollarını kavuşturmuş. Önünde üç kupa dururken bir diğeri yanı başında bir bulutun üzerinde süzülüyor. Bakışları henüz o kupaya dönmemiş. Kart, onu görse isteyip istemeyeceğini söylemiyor.\n\nBirkaç cumartesini içine sinmeyen daireleri gezerek geçirdiğini düşün. Bir arkadaşın da hiç bakmadığın bir semtten söz ediyor. Bir ev daha gezmek istememen anlaşılır. Yine de o semt gerçekten ilgini çekmiyor mu, yoksa ev aramaktan mı yoruldun, diye bakmaya değer. Bu kart, durup dinlenme ihtiyacını göz ardı etmez ama şimdiye kadar aklına gelmemiş bir seçeneğe bakma ihtimalini de açık bırakır.",
+   "reversed": "Durgun bir dönemin ardından bir şey yeniden ilgini çektiğinde küçük ama fark edilir bir değişim olur. Ters Kupa Dörtlüsü, merakın böyle geri dönmesini anlatabilir: Bu kez daveti sonuna kadar okur ya da düşünmeden geri çevirmek yerine bir soru daha sorarsın. Kart, kendi durgunluğuna sabredemeyip sırf meşgul olmak için bir sürü şeye yazıldığın zamanları da anlatabilir. Bir seçeneğin gerçekten hoşuna mı gittiğine, yoksa sadece vaktini mi doldurduğuna dikkat et. Ne istediğini bilmek, dolu bir takvimden daha çok işine yarar.",
+   "love": "Düz geldiğinde, yeni biriyle görüşmeye pek hevesin olmayabilir ya da partnerinin hoşuna gideceğini sandığı bir jest sende pek bir şey uyandırmayabilir. Bunu ilişki hakkında kesin bir yargıya dönüştürmeden de dürüstçe söyleyebilirsin. Ters geldiğinde, tekdüzeleşen bir alışkanlığı değiştirmek ilgini canlandırabilir. Örneğin akşam yemeğinde konu hep ev işlerine dönüyorsa, ikinizin de bir şeyleri çekip çevirmek zorunda kalmadığı bir yerde vakit geçirmeyi dene.",
+   "career": "Aynı işin bir başka sürümü önüne geldiğinde, değişen tek kısmı gözden kaçırmak kolaydır. İşin nasıl yapılacağı konusunda sana söz hakkı tanıyıp tanımadığına bak. Bir süredir işinden keyif almıyorsan, seni sıkanın görevlerin kendisi mi, yoksa hiçbir karara katkıda bulunamamak mı olduğunu düşün. İkisi de gözünü saate diktirebilir ama aynı sorun değiller.",
+   "advice": "Bir teklifi geri çevirmeden önce, hayır demek için yeterince bilgi sahibi olup olmadığına bak. Yeterince biliyorsan, ona daha fazla zaman ayırmak zorunda değilsin."
+  },
+  "five-of-cups": {
+   "keys": [
+    "pişmanlık",
+    "üzüntü",
+    "hâlâ yanında olan destek"
+   ],
+   "summary": "Kupa Beşlisi, hayal kırıklığına yer açarken hâlâ yanında olan insanları ve önündeki ihtimalleri de hatırlatır.",
+   "upright": "Bir şey ters gittiğinde, insan değiştirebilmeyi dilediği o ana tekrar tekrar dönebilir. Kartta pelerinli bir kişi yere devrilmiş üç kupaya bakar. Arkasında iki kupa hâlâ ayaktadır. Uzakta bir köprü nehrin iki yakasını birleştirir. Ayakta kalan kupalar döküleni geri getirmez. Karttaki kişi de hazır olmadan arkasını dönmek zorunda değildir.\n\nSaatini yanlış not ettiğin için kardeşinin sahneye çıktığı bir gösteriyi kaçırmış olabilirsin. Özür dilemek mümkün olabilir ama o gün seyirciler arasında olma fırsatı geri gelmez. Kupa Beşlisi bu farkı görür. Üzüntünün, insanları hep yüzüstü bıraktığının kanıtına dönüşmesine gerek yok; o gün ne olduysa onunla ilgili kalabilir. Pişmanlığını dile getirdikten sonra hâlâ özen gösterebileceğin bir ilişki olabilir.",
+   "reversed": "Olanı hatırladığında günün geri kalanını zihninde yeniden yazmakla geçirmiyorsan, pişmanlık biraz hafifliyor olabilir. Kupa Beşlisi ters geldiğinde bir özrü kabul etmeye, özür dilemeye ya da artık konuşacak bir şey kalmadığını kabul etmeye hazır olabilirsin. Bazen kart bunun tersini gösterir: Hâlâ önemsiyor olmaktan rahatsızlık duyduğun için aceleyle \"Önemli değil\" diyorsundur. Aradaki farkı anlamak için bir sonraki adımı gerçekten atmak mı istediğine, yoksa çoktan atmış olman gerektiğini mi düşündüğüne bak.",
+   "love": "Düz geldiğinde, eski bir hayal kırıklığı o kadar çok yer kaplayabilir ki küçük bir yanlış anlaşılma sana bütün hikâye baştan yaşanıyormuş gibi gelir. Kırıldıysan, geçmişteki her şeyi konuşmaya katmadan önce bu kez neyin canını acıttığını söylemeyi dene. Ters geldiğinde, barışmak zorunda hissetmeden bir özrü dinleyebilir ya da yeni tanıştığın birinin yanında, onu eski bir ilişkinle kıyaslamadan keyifli vakit geçirebilirsin. Birini affetmekle onu yeniden hayatına almak ayrı kararlar.",
+   "career": "Üzerinde iyi çalışılmış bir teklif de geri çevrilebilir. Hayal kırıklığın geri bildirime bakabilecek kadar yatıştığında, neyin reddedildiğini, neye sadece bu kez ihtiyaç duyulmadığını ayır. Yaptığın araştırma hâlâ işe yarayabilir ve birlikte çalıştığın biri seninle yeniden çalışmak isteyebilir. Bir projenin aldığı zamana ya da harcanan paraya üzülüyorsan, bu deneyimden kendi kararların hakkında bir sonuç çıkarmadan önce sana neye mal olduğunu açıkça ifade et.",
+   "advice": "Neyin farklı olmasını dilediğini söylemene izin ver. Sonra, bugün harekete geçmeye hazır olmasan bile, hâlâ söz sahibi olduğun bir şeyi fark et."
+  },
+  "six-of-cups": {
+   "keys": [
+    "çocukluk anıları",
+    "incelik",
+    "tanıdık şeylerin verdiği huzur"
+   ],
+   "summary": "Kupa Altılısı geçmişten bir zamanı hatırlatır ve o günlerin hangi inceliğinin ya da keyfinin bugünkü hayatına hâlâ uyduğunu sorar.",
+   "upright": "Eski bir tarif, yalnızca bir yemeği değil, birinin sofrasında seni beklediği hissini de geri getirebilir. Kupa Altılısı’nın avlusunda büyükçe bir çocuk, kendisinden küçük bir çocuğa çiçek dolu bir kupa uzatır. Yakınlarında yine çiçeklerle dolu beş kupa daha vardır. Karşılık beklemeden verilebilecek küçük bir hediyedir bu. Uyandırdığı anı, çiçeklerden çok birinin seni düşünmüş olmasının nasıl hissettirdiğiyle ilgili olabilir.\n\nBu kart, çocukken sevdiğin bir uğraşa döndüğünde ya da yıllar önce birinden öğrendiğin bir inceliği kendinde fark ettiğinde çıkabilir. Geçmişin bugünden daha iyi olduğunu söylemeni istemez. Belki büyüdüğün evi değil, ellerinle bir şeyler yapmayı özlüyorsun. Sana hâlâ iyi gelen kısmını yanında tutmak yeterli olabilir.",
+   "reversed": "Büyüdüğün eve bir ziyaret, kimse kırıcı bir şey söylemese bile kendini yeniden on dört yaşındaymış gibi hissettirebilir. Ters Kupa Altılısı, tanıdık yerlerin ve insanların seni artık sana uymayan rollere ne kolay döndürebildiğini gösterir. Bazen de güzel bir anıyı yeniden düşünmeye çağırır; hatırlarken o dönemin seni ne kadar yorduğunu unutuyor olabilirsin. Güzel yanları sevgiyle anmakla zor olanı kabul etmek arasında seçim yapmak zorunda değilsin. Eski bir arkadaş ya da alışkanlık hayatına dönerse, onu ilk sevdiğin zamanki koşulları yeniden kurmaya çalışmak yerine bugünkü hayatına nasıl uyduğuna bak.",
+   "love": "Düz geldiğinde, tanıdık bir jest sevgiyi göstermeyi kolaylaştırır. Partnerin çayını nasıl içtiğini hatırlayabilir ya da biri okul yıllarından pek anlatmadığı bir anısını paylaşabilir. Ters geldiğinde, özellikle eski bir partner sana ulaşırsa, tanıdıklık hissi aradan geçen zamanda ne kadar çok şeyin değiştiğini gözden kaçırmana yol açabilir. Bugün onun yanında olmanın hangi yanını sevdiğini kendine sor. Birlikteyken olduğun kişiyi özlemek gerçek bir duygu, ama ilişkiyi geri istemekle aynı şey değil.",
+   "career": "Özgeçmişinde yer tutacağını hiç düşünmeden öğrendiğin bir beceri yeniden işine yarayabilir. Belki yıllarca mahalle şenliğine yardım ederken gönüllülere emir verir gibi konuşmadan işleri nasıl düzenleyeceğini öğrendin. Adına hiç deneyim dememiş olsan bile, hem iyi yaptığın hem de yapmaktan hâlâ hoşlandığın şeylere dikkat et. Eski işverenin sana ulaşırsa, söz konusu işi özlemle hatırladıklarınla karşılaştır. Belki de özlediğin iş değil, birlikte çalıştığın insanlardır.",
+   "advice": "Eskiden sevdiğin bir şeyi, bugünkü sana uyan bir biçimde yeniden hayatına kat. Her şeyi eskisi gibi yapmadan da onun tadını çıkarabilirsin."
+  },
+  "seven-of-cups": {
+   "keys": [
+    "seçenekler",
+    "hayaller",
+    "ayırt etme"
+   ],
+   "summary": "Kupa Yedilisi, hayal gücünün önüne serdiği seçeneklerin her birine biraz daha yakından bakmanı ister.",
+   "upright": "Uzaktan bakınca yaşayabileceğin her hayat ilginç görünüyorsa, birini seçmek altı güzel gelecekten birden vazgeçmek gibi gelebilir. Kupa Yedilisi’ndeki kişi, bulutların üzerinde süzülen yedi kupaya bakar. Her kupada başka bir görüntü vardır; bazıları çekici, bazılarına ise anlam vermek daha zordur. Durduğu yerden görecek çok şey var ama karar vermeye yetecek kadar bilgi yok.\n\nSeramik, astronomi ve hep öğrenmek istediğin bir dil için açılan kurslara baktığını düşün. Üçünü de gerçekten merak ediyor olabilirsin. Ama kendini o derslerin her birinde hayal etmekten hoşlanmakla salı akşamlarını orada geçirmek istemek aynı şey değil. Bu kart hayal kurmaya karşı değil; en sevdiğin fikri biraz daha ayrıntılı düşünmeni, sıradan bir günde nasıl hissettireceğine bakmanı istiyor.",
+   "reversed": "Ters Kupa Yedilisi çoğu zaman birkaç seçeneği elemenin verdiği rahatlığı anlatır. Senin için asıl önemli olanı bildiğinde, listenin kısalması bir şeylerden vazgeçmekten çok, içine sinen bir seçim yapmak gibi gelebilir. Kart bazen de sırf belirsizlik bitsin diye aceleyle karar vermenin sıkıntısını gösterir. Aynı kararı tekrar tekrar önüne alıyorsan, kendine kararsız demeden önce bilmediğin önemli bir ayrıntı olup olmadığına bak. Düşündüğün şeyi daha önce denemiş biriyle konuşmak, bir akşamı daha seçenekleri kıyaslayarak geçirmekten daha çok işine yarayabilir.",
+   "love": "Düz geldiğinde, yeni tanıştığın biriyle mesajlaşmak hayal kurmak için bolca malzeme verir ama o kişi hakkında şaşırtıcı derecede az şey söyleyebilir. Hoşuna gidiyorsa flörtün tadını çıkar. Bir buluşma önerdiğinde ya da kendi tercihini söylediğinde nasıl karşılık verdiğine de dikkat et. Ters geldiğinde, ilişkinin zihninde canlandırdığın haline, gerçekte birlikte geçirdiğiniz zamandan daha çok kapıldığını fark edebilirsin. Bunu görmek, açıkça konuşmayı kolaylaştırabilir.",
+   "career": "Birkaç iş fırsatı farklı nedenlerle ilgini çekebilir: Birinin unvanı hoşuna gider, biri esnek görünür, diğeri ise daha çeşitli işler sunar. İlanlar, o işi yapan biri için haftanın nasıl geçtiğini pek anlatmaz. Sıradan bir sabahın çoğunun neye ayrıldığını ve işin hangi yanlarını sıkıcı bulduklarını sorabilirsin. Ücret de ilgini çeken şeylerden biriyse, açıkça söylenenle kendi varsayımını birbirinden ayır. Bir ihtimalle kesinleşmiş bir koşul aynı şey değil.",
+   "advice": "Aklına tekrar tekrar gelen bir fikri seç ve uygulamaya koyduğunda senden ne isteyeceğini öğren. Merak etmek, kararını vermiş olmanı gerektirmez."
+  }
+ },
+ "tarot-wands-2": {
+  "eight-of-wands": {
+   "keys": [
+    "hız kazanma",
+    "çabuk gelen haber",
+    "hareket"
+   ],
+   "summary": "Değnek Sekizlisi, bir süre bekledikten sonra haberlerin geldiği, kararların alındığı ve planların hız kazandığı bir dönemi anlatır.",
+   "upright": "Daha telefonu elinden bırakmadan bekleyiş bitebilir. Sekiz değnek açık gökyüzünde birbirine paralel uçuyor; aşağıda bir nehir ve tepeler var. Resimde onları ileri iten kimse yok. Zaten harekete geçmişler. Düz konumda bu kart, çoğu zaman bir yanıtın gelmesiyle ona bağlı birkaç işin birden ilerleyebildiği anı anlatır.\n\nDiyelim ki bir haftalık sessizlikten sonra mekân rezervasyonunu onayladılar. Artık davetiyeler gönderilebilir, herkes yolculuk planını yapabilir ve sen de üç ayrı tarihi boş tutmak zorunda kalmazsın. Değnek Sekizlisi, konuyu bir kez daha enine boyuna düşünmek yerine doğrudan yanıt vermenin işe yarayabileceğini söyler. Asıl soru şu: Hangi adım ortalığı karıştırmadan işin ilerlemesini sağlar? Bazen tek bir açık mesaj, bütün öğleden sonrayı herkesi gelişmelerden haberdar etmeye ayırmaktan daha çok işe yarar.",
+   "reversed": "Mesajlar hızla gidip gelse de kimse neye karar verildiğini tam anlamamış olabilir. Ters Değnek Sekizlisi, birbirine karışan mesajlara, geciken bir yanıta ya da eksikleri fark etmeyi zorlaştıran bir tempoya işaret edebilir. Sen düzeltme mesajını gönderirken biri çoktan ilk mesaja göre harekete geçmiş olabilir. Bazen de haberdar olması gereken bir kişi konuşmaya dahil edilmediği için hiçbir şey ilerlemez. Bir hatırlatma daha göndermeden önce bilginin nerede takıldığına bak. Kimin ne bildiğini doğrulamak için kısa bir ara vermek, herkesten daha hızlı yanıt almaya çalışmaktan daha çok zaman kazandırabilir.",
+   "love": "Düz konumda Değnek Sekizlisi, bir sohbetin gerçekten bir yere varmasının keyfini anlatabilir: İkiniz de cevap verirsiniz, plan yaparsınız ve buluşmaya vakit ayırırsınız. Uzun süredir devam eden bir ilişkide haftalardır konuştuğunuz bir konu tek oturuşta netleşebilir. Ters konumda yazışmanın hızlı olması, anlaşılır olduğu anlamına gelmez. Bir dizi mesajdan sonra karşındakinin neyi hangi tonla söylediğini hâlâ kestiremiyorsan, açıkça sormak mesajları bir kez daha okumaktan daha çok şey söyleyebilir.",
+   "career": "Beklenen bir onay çıkınca, özellikle de iş arkadaşların kendi paylarına düşen işe başlamak için bekliyorsa, birkaç iş birden ilerleyebilir. Bu kart, işi düzgün devretmenin değerini hatırlatır: Gelişmeyi kimin bilmesi gerekiyor ve bu bilgiyle ne yapabilir? Para söz konusu olduğunda, faturadaki eksik bir bilgi gibi basit bir gecikmenin, tutar hiç değişmediği hâlde işlerin nasıl gittiğine dair hissini değiştirdiğini fark edebilirsin.",
+   "advice": "Beklediğin yanıt geldiğinde bir sonraki adımı at. Her yeni mesajı acil saymadan da hızlı davranabilirsin."
+  },
+  "nine-of-wands": {
+   "keys": [
+    "dayanıklılık",
+    "sınırlar",
+    "son bir çaba"
+   ],
+   "summary": "Değnek Dokuzlusu, yaşadıkların seni yormuş ve daha temkinli kılmışken bir işi bitirmek için gereken dayanıklılığı anlatır.",
+   "upright": "Yorgun olman, ne yaptığını bilmediğin anlamına gelmez. Başında sargı olan bir figür bir değneğe yaslanıyor; arkasındaki sekiz değnek çit gibi dikilmiş. Sağlam duruyor ama rahat değil. Değnek Dokuzlusu, bir iki aksilikten sonra toparlanmak zorunda kaldığın bir işe devam etmenin ne kadar çaba istediğini görür.\n\nGüvenini sarsan birkaç dersin ardından son direksiyon dersine hazırlandığını düşün. Hangi dönüşlerde daha fazla alıştırmaya ihtiyacın olduğunu biliyorsun. Başladığın günden çok daha fazlasını bildiğinin de farkındasın. Bu kart, edindiğin deneyimin hakkını verir. Bir yandan da temkinli davranmanın şu anda işine yarayıp yaramadığını, yoksa zor bir günden kalma bir alışkanlık mı olduğunu sorar. Son bir hamle için sınırını daha net çizmen, biraz soluklanman ya da daha iyi bir destekle yeniden denemen gerekebilir.",
+   "reversed": "Bir noktadan sonra sürekli bir sorun çıkacakmış gibi tetikte durmak başlı başına bir işe dönüşür. Ters Değnek Dokuzlusu, tükenmişliği, korumakta zorlandığın bir sınırı ya da artık gerek kalmadığı hâlde sürdürdüğün bir savunmayı anlatabilir. Belki biri seni bir kez yarı yolda bıraktığı için ortak bir işin her ayrıntısını hâlâ kontrol ediyorsun, oysa o günden beri üzerine düşeni yapıyor. Ya da yorgunluğun sana iş bölümünün aslında hiç düzelmediğini söylüyor. Aradaki fark önemli: Güveni yeniden kurmak başka, adil olmayan bir talepten geri çekilmek başka.",
+   "love": "Zor bir dönemden sonra nazik bir davranışa yeniden güvenebilmek zaman alabilir. Düz konumda Değnek Dokuzlusu bu temkini anlayışla karşılar ve güvenin tutarlı davranışlarla kurulmasına dikkat çeker. Ters konumda ise kendini koruma çabanın bugün neye yaradığını sorar. Sana özen gösteren birini uzakta tutuyor olabilirsin. Ya da tekrar tekrar yok sayılan bir sınırı savunmaktan yorulmuş olabilirsin. Sınırını açıkça söylediğinde karşındaki kişinin nasıl karşılık verdiğine dikkat et.",
+   "career": "Zorlu bir işin sonuna yaklaşırken nerede sorun çıkabileceğini görecek deneyimin olabilir ama bunlarla uğraşacak enerjin azalmış olabilir. Değnek Dokuzlusu bu muhakemeye değer verir; vardiyanı birinden devralmasını ya da taslağına bir göz atmasını ne zaman isteyeceğini bilmek de buna dahil. Para konusunda bu kart, geçmişteki bir belirsizlik döneminin bugünkü tepkilerini hâlâ nasıl etkilediğini gösterebilir. Koşullar değişmiş olsa bile eski bir kaygı hâlâ güncelmiş gibi gelebilir.",
+   "advice": "Enerjini korumak için tamamen tükenmeyi beklemek zorunda değilsin. Neyin gerçekten bir çaba daha istediğini, neyi ise sadece alışkanlıktan gözünün önünde tuttuğunu ayırt et."
+  },
+  "ten-of-wands": {
+   "keys": [
+    "yük",
+    "sorumluluk",
+    "gereğinden fazlasını üstlenme"
+   ],
+   "summary": "Değnek Onlusu, hedefine yaklaşmışken her şeyi tek başına yapmanın işi gereksiz yere zorlaştırdığı o ağır dönemi anlatır.",
+   "upright": "Bu yükün ne kadarını gerçekten üstlenmeyi kabul ettin? Bir figür, iki koluyla kavradığı on değneğin ağırlığıyla öne eğilmiş, bir köye doğru yürüyor. Gideceği yer yakın ama bu, yükünü hafifletmiyor. Düz konumda Değnek Onlusu, içine sinerek üstlendiğin bir işin zamanla başta görmediğin sorumluluklar getirdiği durumları anlatır.\n\nBir aile buluşmasına ev sahipliği yapmayı teklif ettiğini düşün. Bir de bakmışsın ki yiyecekleri almak, herkesin ulaşımını ayarlamak ve kalacak yer bulmak da sana kalmış. Her istek tek başına makul görünüyordu. Hepsi birleşince buluşmanın tadını çıkaracak vaktin kalmıyor. Bu kart, işi bitirmeye yaklaşmış olabileceğini görürken her parçasının hâlâ senin sorumluluğunda olup olmadığını da sorar. Başkasının kendi payına düşeni yapması, senin şimdiye kadar yaptıklarının değerini azaltmaz.",
+   "reversed": "Bir yükü bırakmak seni rahatlatabilir ya da başkalarının o yükü taşımana ne kadar bel bağladığını ortaya çıkarabilir. Ters Değnek Onlusu, işi düşünerek birine devretmeyi de fazla yük altında olduğunu saklamaya çalışmayı da anlatabilir. Yaptığını kimsenin bilmediği bir işi sessizce bırakırsan, sorun yine dönüp dolaşıp sana gelebilir. Düzeni değiştirmenin bir parçası da ne yaptığını açıkça söylemektir. Yerine getirmek istediğin bir sorumluluğu bırakmakla üç kişilik işi tek başına yapmayı reddetmek aynı şey değil.",
+   "love": "Randevuları hep bir kişi hatırlıyor, zor konuşmaları hep o başlatıyor ya da birlikte geçireceğiniz bütün zamanı o planlıyorsa ilişki ağır gelebilir. Düz konumda Değnek Onlusu, gündelik hayattaki bu emeği görünür kılar. Ters konumda işleri daha adil bölüşmenin getirdiği rahatlamaya ya da bir kişi açıkları kapatmaktan vazgeçtiğinde ortaya çıkan kırgınlığa işaret edebilir. Sürekli tekrarlanan bir işi örnek verip onun sorumluluğunu gerçekte kimin üstlendiğini konuşmak işe yarayabilir.",
+   "career": "Görev alanın sessizce genişlerken listenden neyin çıkacağına kimse karar vermediyse iş günün dolup taşabilir. Değnek Onlusu, asıl görevi ona eklenen işlerden ayırmaya çağırır. Para konusunda ise tek tek küçük görünen ama bir araya geldiğinde zihnini epey meşgul eden yükümlülüklerin baskısını yansıtabilir. Seni yoran, tek bir masraftan çok hepsinin takibini yapmak da olabilir.",
+   "advice": "İşi bitirmek için en yorucu yolu seçmek zorunda değilsin. Yükün içinden paylaşabileceğin, sadeleştirebileceğin ya da tamamen çıkarabileceğin bir parça belirle."
+  },
+  "page-of-wands": {
+   "keys": [
+    "merak",
+    "keşif",
+    "yeni bir heves"
+   ],
+   "summary": "Değnek Prensi, yeni bir ilginin, cesaret veren bir haberin ya da sırf meraktan yaptığın ilk denemenin keyfini anlatır.",
+   "upright": "Son zamanlarda bir şey ilgini çekti ve seni nereye götüreceğini merak ediyorsun. Resimde genç bir figür uzun bir değneği iki eliyle tutuyor ve ucundaki taze filizlere bakıyor. Dikkati yeni başlayanda. Düz konumda Değnek Prensi, heves uyandıran bir daveti, yeni bir ihtimal açan güzel bir haberi ya da sırf eğlenceli göründüğü için denemek istediğin bir fikri anlatabilir.\n\nBelki başlangıç seviyesinde bir seramik kursunun ilanını görüp ne yapmak isteyeceğini düşünmeye başladın. Kille çalışmakta iyi olman ya da bunun yeni hobin olup olmayacağına şimdiden karar vermen gerekmiyor. Bir kez gidip denemek, altı ay sonra nasıl hissedeceğini hayal etmeye çalışmaktan daha çok şey söyler. Değnek Prensi, ilk sorulara, acemi denemelere ve neyi sevdiğini bizzat keşfetmenin keyfine değer verir.",
+   "reversed": "Bir şeyi denemek başkalarının önünde acemi olmayı gerektiriyorsa fikir biriktirmek daha kolay gelebilir. Ters Değnek Prensi, acemiliğinden çekinmeyi, alıştırmaya başlar başlamaz sönen hevesi ya da bir türlü plana dönüşmeyen bir daveti yansıtabilir. Bir sürü projenin yapılışını kaydedip hâlâ sana göre olanı bulamadığını düşünebilirsin. İlgin gerçekten azalıyor mu, yoksa ilk denemen kafandaki resme benzemediği için mi hayal kırıklığına uğradın? Fikrini değiştirmekte özgürsün; biraz deneyim kazanmak, bu kararı kendine karşı daha dürüstçe vermeni sağlayabilir.",
+   "love": "Flört etmek, birini tanımanın keyifli de olabileceğini hatırlatabilir. Düz konumda Değnek Prensi, yıllardır birlikte olsanız bile eğlenceli sorular sormaya ve beraber yeni bir şey denemeye açık olmayı destekler. Ters konumda, ne anlama geldiğini kestiremediğin takılmalarla ya da buluşmaya vakit ayırmaya dönüşmeyen bir ilgiyle karşılaşabilirsin. Karşındakinin bıraktığı boşlukları kendi tahminlerinle doldurmak yerine aranızda gerçekten ne olduğuna merakla bakmaya değer.",
+   "career": "Kısa bir atölye ya da başka bir ekibe yardım etme fırsatı, işin daha önce düşünmediğin bir yönünü gösterebilir. Değnek Prensi için bu deneyimin özgeçmişine girip girmeyeceğinden çok, katılarak ne öğrendiğin önemli. İşin içine para girdiğinde bu kart, yeni bir uğraş için hazırlık yapmanın heyecanına dikkat çeker. Malzemeleri almak bir keyif, o uğraşın kendisinden zevk almak başka bir keyif.",
+   "advice": "Aklını kurcalayan şeyi, kendine baskı kurmadan bir kez denemenin yolunu bul. Bunun senin için ne ifade ettiğine denedikten sonra karar verebilirsin."
+  },
+  "knight-of-wands": {
+   "keys": [
+    "cesur adım",
+    "macera",
+    "tutku"
+   ],
+   "summary": "Değnek Şövalyesi, istediğin şey için harekete geçme cesaretini ve ilk heyecan dindikten sonra başladığını sürdürmenin zorluğunu anlatır.",
+   "upright": "İlk senin çıkıp “Ben yaparım” demende ayrı bir cesaret var. Bir binici, şaha kalkmış atının üstünde değneğini havaya kaldırıyor; arkasında kum tepeleri var. Duruşundan her an harekete geçmeye hazır olduğu belli. Değnek Şövalyesi, önceden her ayrıntısına hazırlanamayacağın bir deneyim için bildiğin yerden ayrılmaya istekli yanını anlatır.\n\nBir şarkıyı bir yıl daha kendine saklamak yerine yakınındaki bir etkinlikte söylemeye gönüllü olabilirsin. Evet demenin heyecanı, ne kadar düşünsen de aşamadığın tereddüdü geride bırakmana yardım edebilir. Şövalye, o cesur anın ardından gelen işi de isteyip istemediğini sorar. Prova yapmak, diğerleriyle hazırlıkları yürütmek ve gösteri akşamı orada olmak, ilk heyecanı gurur duyabileceğin bir çabaya dönüştürür.",
+   "reversed": "Özellikle daha yavaş olan seçenek sıkıcı geldiğinde sabırsızlığı kararlılıkla karıştırmak kolaydır. Ters Değnek Şövalyesi, aceleyle verilmiş bir kararı, planlar değişince bir anda parlamayı ya da bir işe hevesle atılıp başkaları sana güvenemeden çekip gitme alışkanlığını gösterebilir. Bazen de içinin kıpır kıpır olduğu ama bu enerjiyi nereye yönelteceğini bilmediğin bir dönemi anlatır. Neyi özlediğini açıkça söylemek işe yarayabilir: Daha fazla hareket alanı mı, seni gerektiği kadar zorlayacak bir iş mi, yoksa tekdüzeliğe biraz ara vermek mi? Bunların hepsi köklü bir kopuş gerektirmez.",
+   "love": "Düz konumda Değnek Şövalyesi, güçlü bir çekimi ve bunu belli etme isteğini anlatabilir. Bir ilişkide bu, sırayla ikinizin de normalde önermeyeceği buluşmalar planlamak gibi görünebilir. Ters konumda, bir buluşmanın ne kadar yoğun geçtiği, karşındaki kişinin ertesi hafta sana ne kadar vakit ayıracağı hakkında pek bir şey söylemeyebilir. Birlikte eğlenmek başka, birbirine güvenebilmek başka. Birinden hoşlanırken davranışlarının senin isteklerine de yer açıp açmadığını fark edebilirsin.",
+   "career": "Seyahat gerektiren bir görev, canlı bir sunum ya da bir fikri savunma fırsatı, sıradan bir haftadan daha çok ilgini çekebilir. Değnek Şövalyesi, göz önünde olacağın zorlu bir işi üstlenme cesaretine değer verir ama heyecanlı bölüm geçtikten sonra da işin ilgiye ihtiyacı vardır. Para söz konusu olduğunda, bir fırsat acilmiş gibi geldiğinde kendine ne söylediğine dikkat et. Hemen harekete geçmen gerektiğini hissetmek, o fırsatın neden önemli olduğunu bilmekle aynı şey değil.",
+   "advice": "Cesur bir adım atmaya hazırsan, yenilik hissi geçince ne yapmaya istekli olacağını kendine sor. Böylece neye evet dediğini daha iyi anlarsın."
+  },
+  "queen-of-wands": {
+   "keys": [
+    "sıcak bir özgüven",
+    "karizma",
+    "kendini ifade etme"
+   ],
+   "summary": "Değnek Kraliçesi, her ortamda ilgi odağı olman gerekmeden kendini göstermene ve başkalarına da yer açmana izin veren bir özgüveni anlatır.",
+   "upright": "Başkalarının söz almasını kimin kolaylaştırdığına dikkat et. Değnek Kraliçesi, ayçiçekleri ve aslanlarla süslü bir tahtta oturuyor. Elinde bir değnek ve bir ayçiçeği, ayaklarının dibinde bir kedi var. Oturduğu yerde rahat görünüyor. Onun özgüveni bir gösteri değil; kendinden şüpheye düşmeden dikkatini başkalarına verebilmesinde belli oluyor.\n\nBelki bir arkadaşın, herkesin kabul ettiği bir plan hakkında ne düşündüğünü sorar. Farklı bir fikrin olduğu için özür dilemeden, herkesin sana katılmasını da beklemeden, ne düşündüğünü nazikçe söyleyebilirsin. Kraliçe’nin sıcaklığı böyle anlarda kendini gösterir. Bu kart, önemsediğin bir şeyle görünür olmanın keyfini de anlatabilir: Yaptığın bir resmi göstermek ya da çok emek verdiğin bir becerinle açıkça gurur duymak gibi.",
+   "reversed": "Bir ortama genellikle sıcaklık katan kişi sensen, keyifsiz bir gününde bunu kimsenin fark etmemesi seni yalnız hissettirebilir. Ters Değnek Kraliçesi, kendini başkalarıyla kıyaslamayı, kıskançlığı ya da hissettiğinden daha özgüvenli görünmeye çalışmanın yorgunluğunu yansıtabilir. Övünüyormuş gibi görünmemek için bir başarını küçümsersin, sonra da başkaları konuyu çabucak kapatınca kırılabilirsin. Zor bir duygu yaşaman, nasıl biri olduğuna dair bir hüküm vermeni gerektirmez. Kimin onayını kazanmaya çalıştığını ve nasıl bir takdirin sana gerçekten iyi geleceğini sormak daha yararlı olabilir.",
+   "love": "Arzulandığını hissetmekle kendin olmakta özgür hissetmek her zaman bir arada gelmez. Düz konumda Değnek Kraliçesi, fikirlerine, ilgi alanlarına ve arkadaşlıklarına yer bırakan bir yakınlığa değer verir. Seçilmeyi beklemek yerine arzunu açıkça dile getirmeye de işaret edebilir. Ters konumda, kendini başkalarıyla kıyaslamaya fazla takılabilir ya da kendi ihtiyaçların pahasına ortamı hep hoş tutmanın senden beklendiğini hissedebilirsin. Yakın bir ilişkide, pek de neşeli ya da cazibeli hissetmediğin hâline de yer olmalı.",
+   "career": "Değnek Kraliçesi, işe yeni giren birinin kendini ekibe ait hissetmesini sağlayan iş arkadaşını da sessiz kalmayıp kendi katkından söz ettiğin anı da anlatabilir. Onun gücü, emeği bir yarışa çevirmeden görünür kılmaktır. Konu paraya geldiğinde bu kart, takdir görmekten ya da aldığın ücretten söz etmenin seni neden utandırdığını düşündürebilir. Bu rahatsızlığın, ortaya koyduğun katkıdan çok kendin hakkında nasıl konuşmayı öğrendiğinle ilgisi olabilir.",
+   "advice": "Önemsediğin şeyi insanların görmesine izin ver ama değerini onların tepkisiyle ölçme. Herkesi memnun etmeye çalışmadan da sıcak davranabilirsin."
+  },
+  "king-of-wands": {
+   "keys": [
+    "vizyon",
+    "liderlik",
+    "cesur bir yön çizme"
+   ],
+   "summary": "Değnek Kralı, güçlü bir fikri başkalarının anlayabileceği ve kendi isteğiyle destekleyebileceği bir yöne nasıl dönüştürdüğünü sorar.",
+   "upright": "Büyük bir fikir, başkalarından onu hayata geçirmek için yardım istediğinde değişir. Değnek Kralı, aslanlar ve semenderlerle süslü bir tahtta oturuyor ve filiz veren bir değneği dik tutuyor. Yerine sağlamca oturmuş ama değnekteki filizler hâlâ gelişecek yer olduğunu düşündürüyor. Bu kral, bir yön seçme cesaretini ve o seçimi başkalarına anlaşılır kılma sorumluluğunu bir araya getirir.\n\nBoş bir arsayı mahalle bahçesine dönüştürmek istediğini düşün. Oranın nasıl bir yere dönüşebileceğini iyi anlatman insanları ilk toplantıya getirebilir. Ama bahçeyi kullanacak kişileri dinlemen ve onlara da bahçeyi şekillendirme fırsatı vermen gerekir. Düz konumda Değnek Kralı, büyük hedefleri böyle bir liderlikle bağdaştırır. Her iyi fikrin senden çıkmasında ısrar etmeden de amacını net tutabilirsin.",
+   "reversed": "Sorun bir fikrinin olmaması değil, o fikri kimsenin sorgulamasına izin vermemen olabilir. Ters Değnek Kralı, zorlayıcı hedefler koyan, işin nasıl yapılacağına dair kaygıları geçiştiren ve itirazı yeterince istekli olmamakla bir tutan birini anlatabilir. Herkesten bir kararı desteklemesini istedikten sonra o karardan geri adım atmaya da işaret edebilir. Bu rolde sen varsan, insanların sana neleri söylemekten çekindiğine dikkat et. Başka birinin yönlendirmesiyle ilerliyorsan, o kişinin kendinden emin tavrının yanında aldığı kararların sorumluluğunu da üstlenip üstlenmediğine bak.",
+   "love": "Birinin ne istediğini bilmesi ve ortak bir gelecek üzerine konuşmaya açık olması insana güven verebilir. Düz konumda Değnek Kralı bu açıklığı anlatırken planı iki kişinin birlikte şekillendirmesine de yer bırakır. Ters konumda inisiyatif almak, kontrol etmeye dönüşebilir: Biri her şeyi ayarlayıp sonra bunları ortak karar diye sunar. Burada belirleyici olan, planın ne kadar kendinden emin bir tavırla anlatıldığı değil, gerçekten itiraz etmeye ne kadar alan olduğudur.",
+   "career": "Bir ekip birbiriyle yarışan hedefler arasında kaldığında Değnek Kralı, bir öncelik seçmenin ve neden önemli olduğunu anlatmanın değerini vurgular. Açık bir liderlik, insanlara işi nasıl yapacakları konusunda kendi muhakemelerini kullanabilecekleri alanı da verir. Konu paraya geldiğinde kart, bir fikre inanmakla onu hayata geçirmenin ne gerektirdiğini bilmek arasındaki farka dikkat çeker. Bir teklif ne kadar etkileyici olursa olsun, sorumluluğu üstlenecek insanların da aklına yatması gerekir.",
+   "advice": "Neyi hayata geçirmek istediğini ve bunun senin için neden önemli olduğunu söyle. Sonra kararından etkilenecek insanlara fikrini gerçekten değiştirebilecekleri kadar söz hakkı ver."
+  }
+ },
+ "tarot-swords-2": {
+  "eight-of-swords": {
+   "keys": [
+    "kısıtlanmışlık",
+    "kendinden şüphe duyma",
+    "gözden kaçan seçenekler"
+   ],
+   "summary": "Kılıç Sekizlisi, hâlâ işine yarayabilecek bir seçenek varken bile kendini seçeneksiz hissetmeni anlatır.",
+   "upright": "Gözleri bağlı birinin kollarına gevşekçe bir kurdele dolanmış. İki yanında sekiz kılıç var ama önü açık. Arkasındaki tepede bir kale görünüyor. Resme bakınca senin görebildiğin bir şeyi o göremiyor: Kılıçlar her yolu kapatmıyor. Belirsizlik yüzünden bir varsayım sana gerçek kadar kesin geldiğinde bu ayrım önem kazanır.\n\nBelki bir mahalle toplantısında önerin iyi karşılanmadı diye o günden beri söz almıyorsun. Kimse sana susmanı söylemedi ama sanki söylemişler gibi davranmak daha güvenli gelebilir. Kılıç Sekizlisi ne bu huzursuzluğu hafife alır ne de bütün engellerin kafanda olduğunu söyler. Senden, uyman gereken sınırlarla gerçekten var olup olmadığını henüz araştırmadığın sınırları birbirinden ayırmanı ister.",
+   "reversed": "Ters gelen Kılıç Sekizlisi, uyduğun bir kuralı aslında kimsenin koymadığını fark ettiğin anı anlatabilir. Belki ev arkadaşının karşı çıkacağından emin olduğun için ortak odanın düzenine dokunmadın, sonra da onun bunu konuşmaya açık olduğunu öğrendin. Bir seçenek belirdiğinde bile onu değerlendirmek başta tuhaf gelebilir. Kartın ters gelişi, ortadan kaldırmak senin elinde olmayan bir engelden kendini sorumlu tuttuğunu da gösterebilir. Kendine neden daha fazlasını yapmadığını sormadan önce neye ihtiyacın olduğunu düşün: izin mi, pratik bir yardım mı, yoksa sadece daha net bilgi mi?",
+   "love": "Bir ilişkin varsa Kılıç Sekizlisi düz geldiğinde, partnerinin nasıl tepki vereceğini kafanda çoktan kurduğun için söyleyeceklerini değiştirdiğini gösterebilir. Yeni biriyle görüşüyorsan geçmişte reddedilmiş olman, bu kez neyin mümkün olduğunu düşündüğünü etkileyebilir. Ters geldiğinde, buluşmalar arasında daha çok zamana ihtiyacın olması gibi, şimdiye kadar sakladığın bir isteği dile getirmeye hazır olabilirsin. Açık konuşmak hâlâ mümkün görünmüyorsa şuna dikkat et: Olumsuz bir tepki mi bekliyorsun, yoksa karşındaki kişinin sana gerçekten nasıl davrandığına mı karşılık veriyorsun?",
+   "career": "Bir işi hep sen yaptığın için yalnızca senin sorumluluğunda olduğunu düşünebilirsin. İş hayatında bu kart, bunun üzerinde anlaşılmış bir görev mi yoksa herkesin alıştığı bir düzen mi olduğunu öğrenmeye çağırır. Para konularında ise yıllardır düzenli yaptığın bir harcamanın sırf alışkanlıktan kaçınılmaz görünmesini anlatabilir. Neyin sabit, neyin konuşulabilir olduğunu adlandırmak, durumu daha rahat düşünmeni sağlayabilir.",
+   "advice": "Durumu daha net görmek için bütün sorunu çözmen gerekmiyor. Varlığını varsaymak yerine gerçekten var olup olmadığını öğrenebileceğin tek bir engel seç."
+  },
+  "nine-of-swords": {
+   "keys": [
+    "kaygı",
+    "aynı düşünceye takılma",
+    "uykusuzluk"
+   ],
+   "summary": "Kılıç Dokuzlusu, ne kadar düşünsen de rahatlayamadığın ve aynı kaygıya dönüp durduğun saatleri anlatır.",
+   "upright": "Gecenin bir vakti, biri yatağında doğrulmuş, yüzünü ellerinin arasına almış. Arkasındaki duvarda dokuz kılıç asılı. Odanın sessizliği, bu sıkıntının ne kadar yalnız yaşandığını hissettiriyor. Kılıç Dokuzlusu, o anda sana yeni bir şey söylemeyecek bir düşünceye tekrar tekrar dönmenin ne kadar yorucu olduğunu bilir.\n\nAkşam yemeğinde öylesine bir şaka yapmış, eve dönerken de kaba kaçıp kaçmadığını düşünmüş olabilirsin. Yatağa girdiğinde, sanki anılardan kesin bir cevap çıkarabilecekmişsin gibi herkesin yüz ifadesini tek tek hatırlamaya çalışırsın. Kılıç Dokuzlusu ne kaygının yersiz olduğunu söyler ne de aklına gelen en kötü yorumun doğru olduğunu. Daha basit bir gerçeğe yer açar: Canın sıkılıyor ve bu sorunun cevabını bu gece bulamayabilirsin.",
+   "reversed": "Kart ters geldiğinde, kaygını artık tek başına taşımadığında neyin değiştiğine bakabilirsin. Yaklaşan bir aile ziyaretinin seni gerdiğini güvendiğin bir arkadaşına söylemek, bir akşamı daha bütün konuşmaları kafanda prova ederek geçirmekten daha yararlı olabilir. Konuşmanın sana iyi gelmesi için arkadaşının bir çözüm bulması gerekmez. Kartın ters gelişi, bir konunun seni hâlâ üzdüğünü söylemeye utandığın için içine kapanmanı da anlatabilir. Öyleyse kendine şunu sor: Kaygını saklamak, onu dile getirmekten daha mı çok çaba istiyor? Ne kadarını anlatacağını sen seçersin.",
+   "love": "Aranızın açılmasından korkuyorsan her zamankinden kısa bir mesajın altında başka bir anlam arayabilirsin. Düz gelen Kılıç Dokuzlusu bu korkuyu ciddiye alır ama onu karşındaki kişinin ne hissettiğine dair kanıt saymaz. Kart ters geldiğinde, aklına gelen her kaygılı düşüncenin hesabını partnerinden sormadan da kendini güvensiz hissettiğini söyleyebilirsin. Bir ilişkin yoksa bu değişim, hayal kırıklığına uğradığın bir buluşmayı baştan sona sorgulamak yerine incindiğini kabul etmek kadar sade olabilir.",
+   "career": "Bir sunumdan sonra iyi giden kısımları unutup cevap verirken takıldığın tek soruyu hatırlayabilirsin. İş hayatında Kılıç Dokuzlusu, kendi performansını değerlendirirken terazinin nasıl bir yana kayabildiğini gösterir. Para konularında ise unuttuğun bir fişi o kadar çok düşünmeni anlatabilir ki kaygın harcamanın kendisinden daha büyük görünmeye başlar. Durumu anlamana ne yardımcı olurdu: doğrudan geri bildirim, olan bitenin kaydı, yoksa düşünceyi bir süreliğine kenara bırakmak mı?",
+   "advice": "Aynı düşünceye dönüp duruyorsan cevabını aradığın soruyu yaz. Eline yeni bir bilgi geçene kadar onu orada bırakabilirsin."
+  },
+  "ten-of-swords": {
+   "keys": [
+    "bitiş",
+    "kesinlik",
+    "yenilenme"
+   ],
+   "summary": "Kılıç Onlusu, kesin bir bitişin acısına ve ardından gelen ilk sakin anlara yer açar.",
+   "upright": "Durgun bir gölün kıyısında pelerinli biri uyur gibi hareketsiz yatıyor. Arkasında, ona değmeden sıra sıra duran on kılıç var. Karanlık göğün altında gün ağarıyor. Resim, zor bir anı sessizce anlatıyor: Bir şey gidebileceği yere kadar gitmiş ve biraz daha çabayla onu ayakta tutabilecekmişsin gibi davranman gerekmiyor.\n\nAylarca uğraştığın bir projenin sonunda rafa kaldırıldığını düşün. Sonuca üzülürken artık o işi sürdürmek zorunda olmadığın için rahatlayabilirsin. Resimde beliren ilk ışık, kaybın buna değdiğini söylemez ya da daha iyi bir proje vaat etmez. Yalnızca bu çaba sona erdiğinde gündelik hayatın devam ettiğini hatırlatır.",
+   "reversed": "Bir şey sona erdiğinde alışkanlıklarının buna ayak uydurması zaman alabilir. Artık bir araya gelmeyen bir grubun sohbetini açıp hâlâ gelecek haftanın planını görmeyi bekleyebilirsin. Ters gelen Kılıç Onlusu, durum netleştiği hâlde aklının eski düzene dönüp durduğu bu ara dönemi anlatabilir. Bir şeye bitti demekte zorlandığını da gösterebilir; çünkü bunu söylemek, onun yürümesini ne kadar istediğini kabul etmek anlamına gelir. Bir bitişe alışmak için onun olduğuna sevinmen gerekmez.",
+   "love": "Düz gelen Kılıç Onlusu, bir ilişkinin bitişini ya da aranızdaki eski bir düzenin artık eskisi gibi süremeyeceği noktayı anlatabilir. Hangisiyle karşı karşıya olduğunu kart söylemez. Ters geldiğinde konu, ayrılıktan sonraki hayata alışmak ya da bir tartışmanın ardından gelen kısa rahatlamanın, canını acıtan şeyi onarmakla aynı olmadığını görmek olabilir. Burada önemli olan, aranızda gerçekten bir şeyin değişip değişmediği.",
+   "career": "Bir sözleşme sona erdiğinde ya da bir ekip verdiği hizmeti sonlandırdığında genellikle geriye yapılacak işler kalır. Bunlar işi sürdürmek için değil, kapatmak içindir. Kılıç Onlusu, devir teslimi, son kayıtları ve bunların uyandırdığı karışık duyguları anlatır. Para konularında, eski bir hedefe bağlı bir harcamayı kesmenin ne kadar tuhaf hissettirdiğini gösterebilir. Harcadığına pişman olmakla daha fazlasını harcamak istemek aynı şey değildir.",
+   "advice": "Çoktan bitmiş bir şeye emek vermeyi bırakabilirsin. Sırada ne olduğunu sormadan önce bu bitişin sende uyandırdıklarına zaman tanı."
+  },
+  "page-of-swords": {
+   "keys": [
+    "merak",
+    "dikkat",
+    "yeni fikirler"
+   ],
+   "summary": "Kılıç Prensi, bilmediğin bir konuyu öğrenme hevesini anlatır. Bazen yerinde bir soru, aceleyle verilen bir cevaptan daha işe yarar.",
+   "upright": "Rüzgârlı bir tepede genç biri kılıcını dik tutmuş, yana bakıyor. Sanki dikkati bedeninden önce davranmış da bizim göremediğimiz bir şeye yönelmiş. Kılıç Prensi, bir konuşmada ne zaman soru sorabileceğini ya da sana sunulan açıklamaya uymayan bir ayrıntıyı çabucak fark eden o canlı merakı taşır.\n\nDiyelim ki bisiklet tamirini öğreniyorsun ve iki kişi aynı tıkırtıya farklı açıklamalar getiriyor. Merak edip ikisine de önce nereye bakacaklarını soruyorsun. Kılıç Prensi en iyi hâliyle böyle: Belirli bir şeyi öğrenmek için acemi görünmekten çekinmez. Ama kartın huzursuz bir yanı da var. İlgini çeken her ayrıntının peşine düşmek, tek bir soruya hakkını vererek odaklanmanı zorlaştırabilir.",
+   "reversed": "İlginç bulduğun her bilgiyi başkalarına aktarman gerekmez. Kılıç Prensi ters geldiğinde, mahalledeki bir anlaşmazlıkla ilgili birkaç mesaj okuyup en çarpıcı iddiayı nereden çıktığını öğrenmeden başkasına anlatmanı gösterebilir. Sorun merak etmen değil; duyduğun şeyle bildiğin şeyi birbirine karıştırman. Bazen de bu kart, acemi görünmek istemediğin için bütün sorularını içine atmanı anlatır. Her iki durumda da nasıl göründüğün, öğrenmenin önüne geçer. Ne bilmediğini söylemek için ne susman ne de boşlukları tahminle doldurman gerekir.",
+   "love": "Düz gelen Kılıç Prensi, karşındaki kişinin nasıl düşündüğünü öğrenmekten keyif alır. Yeni tanıştığın birine güzel bir hafta sonunun onun için nasıl geçtiğini sormak, seçtiği kelimeleri yorumlamaya çalışmaktan daha çok şey anlatabilir. Kart ters geldiğinde merak, didiklemeye dönüşebilir: Karşındakini tanımak yerine söylediklerinde gizli anlamlar ararsın. Uzun süredir birlikteyseniz yıllar önce konuştuğunuz bir tercihin hâlâ aynı olup olmadığını sormak, sohbete tazelik katabilir.",
+   "career": "Kılıç Prensi, yeni bir araçla geçirdiğin ilk haftaya yakışır: Bir işin neden öyle yapıldığını sormak, adımları ezberlemekten daha çok şey öğretebilir. Kafa karışıklığını gideren, gösterişsiz ama işe yarayan küçük araştırmaları da anlatır. Konu paraysa bu kart, kulağına tanıdık gelen ama açıklayamayacağın bir terimle karşılaşmanı yansıtabilir. Herkes anlıyor gibi görünüyor diye sen de başını sallamak zorunda değilsin.",
+   "advice": "Acemi görünmekten çekinmesen hangi soruyu sorardın? Onu sor, sonra cevabı dinlemek için kendine zaman ver."
+  },
+  "knight-of-swords": {
+   "keys": [
+    "ataklık",
+    "acele",
+    "doğrudan harekete geçme"
+   ],
+   "summary": "Kılıç Şövalyesi kararlılıkla harekete geçer. Hızın nerede işe yaradığını, ilerlerken neleri gözden kaçırabileceğini gösterir.",
+   "upright": "Bir atlı, kılıcını öne kaldırmış, rüzgâra karşı dörtnala gidiyor. Yanından geçtiği ağaçlar rüzgârla eğilmiş. Resimde tereddüde yer yok. Kılıç Şövalyesi çoğu zaman, bir konunun etrafında dönüp durmaktan bıkan ve koşullar kusursuz olmasa da işe koyulmak isteyen yanını anlatır.\n\nBir mahalle etkinliği için salon tutulmuş ama kimse programı netleştirmeye yanaşmıyor diyelim. Bir toplantı daha aynı konularla geçmesin diye ortaya bir plan koyuyorsun. Böyle bir girişim memnuniyetle karşılanabilir. Ama Kılıç Şövalyesi bazen sessizliği onay sanıp birisi kaygısını dile getirmeye çalışırken yoluna devam eder. Kart kararlı davranmanın değerini bilir ama hızlı bir kararın da doğru soruya cevap vermesi gerekir.",
+   "reversed": "Ters gelen Kılıç Şövalyesi, gecikme olmasın diye öyle hızlı davranmanı anlatabilir ki sonunda işi kendin uzatırsın. Bir teslimat şikâyetini okurken, sorunun zaten çözüldüğünü belirten kısmı görmeden sert bir cevap yazdığını düşün. Şimdi açıklığa kavuşturman gereken ikinci bir konu var. Bazen kartın ters gelişi başka bir durumu gösterir: Enerjin var ama aynı anda çok fazla şeye öncelik verince bir o yana bir bu yana koşuyorsun. Her iki durumda da sormaya değer: Bunca çabayla neyi başarmaya çalışıyorsun? Araya giren her iş bütün dikkatini hak etmez.",
+   "love": "Düz gelen Kılıç Şövalyesi, karşındaki kişiyi tahminde bırakmak yerine ne hissettiğini hemen söyleme isteğini gösterebilir. Özellikle ikiniz de önemli bir konuyu açmaktan kaçınıyorsanız açık sözlülük iyi karşılanabilir. Kart ters geldiğinde ise karşındaki daha konuşmadan sohbetin nasıl bitmesi gerektiğine karar vermiş olabilirsin. Yeni bir ilişkinin adını koymak istemen anlaşılır. Ama hemen cevap beklemek, dürüst bir cevaba daha az yer bırakır.",
+   "career": "İş hayatında Kılıç Şövalyesi, kesin bir teslim tarihi varken ve karar vermek için yeterince bilgiye sahipken yerini bulur. Bir iş arkadaşının itirazı işi baştan yapmanı önleyebilecekse aynı hız pek işe yaramaz. Harcamalarda bu kart, bir teklif için geri sayım başladığında kararın gerçekte olduğundan daha acil görünmesini anlatabilir. Gerçek bir süre sınırıyla hemen harekete geçmenin heyecanını birbirinden ayırmana yardımcı olur.",
+   "advice": "İlerlemeden önce bir itirazı dinleyecek kadar beklersen gerçekten ne kaybedeceğine bak. Harekete geçeceksen neyi amaçladığını açıkça söyle."
+  },
+  "queen-of-swords": {
+   "keys": [
+    "sağduyu",
+    "dürüstlük",
+    "bağımsızlık"
+   ],
+   "summary": "Kılıç Kraliçesi, sağduyuyla açıklığı bir araya getirir. Karşındakiyle arana duvar örmeden de dürüstçe konuşabileceğini gösterir.",
+   "upright": "Kraliçe taş tahtında dimdik oturuyor. Bir elinde kılıcını dik tutarken öbür elini selam verir gibi uzatıyor. İki hareket de önemli. Birini dinlerken kendi değerlendirmesinden vazgeçmesi gerekmiyor; kendini anlatmak için de soğuk konuşmasına gerek yok.\n\nBir arkadaşının, geçen sefer herkes için kolay oldu diye yine evinde bir buluşma düzenlemeni istediğini düşün. Senin için kolay değildi. O güne başka bir planın varmış gibi yapmak yerine, o akşamın tahmin edilenden daha çok emek istediğini ve bunu yeniden üstlenmek istemediğini söyleyebilirsin. Kılıç Kraliçesi böyle açık bir cevap vermekten çekinmez. Onun bağımsızlığı, yardımı ya da yakınlığı geri çevirmek değil; kendi yaşadıklarını anlatmak için önce başkasının onayını beklememektir.",
+   "reversed": "Bahaneleri çabuk fark etmek, zamanla her sözün altında bir bahane aramaya dönüşebilir. Ters gelen Kılıç Kraliçesi, biri bundan sonra neyi farklı yapacağını anlatmaya fırsat bulamadan özrünü geri çevirdiğini gösterebilir. Temkinli olmanın iyi bir nedeni olabilir ve özre inanmak zorunda değilsin. Yine de yaşadıklarını ciddiye almakla, yaşadıklarının sana her şeyi anlattığını düşünmek aynı değil. Kartın ters gelişi, haklı bir eleştiriyi içine atıp sonunda kırıcı bir söz olarak dışarı çıkarmanı da anlatabilir. Daha önce söyleseydin ikinizin de konuyu ele alması daha kolay olabilirdi.",
+   "love": "Düz gelen Kılıç Kraliçesi, yakınlık kurarken hayatının kendine ayırmaktan hoşlandığın yanlarını koruyabileceğini hatırlatır. Partnerinle vakit geçirmekten keyif alıp yine de haftada bir akşamı yalnız geçirmek isteyebilirsin. Kart ters geldiğinde, bağımsızlığını korumaya çalışırken kendinden o kadar az söz ediyor olabilirsin ki karşındaki senin için neyin önemli olduğunu bilemez. Bunun tam tersi de mümkün: Bir isteğini o kadar yumuşatmışsındır ki bir şey istediğin bile anlaşılmaz.",
+   "career": "Bir iş arkadaşın görüşünü sorduğunda, onun becerisi hakkında yargıya varmadan tam olarak hangi paragrafta takıldığını söyleyebilirsin. Kılıç Kraliçesi'nin açıklığı, metinde neyin değişebileceğini konuşmayı kolaylaştırır. Ortak bir masraf gündeme geldiğinde bu kart, düzenlemenin hangi kısmının içine sinmediğini dile getirmeyi anlatabilir. Kimsenin niyetini tahmin etmeye çalışmadan ve konuyu açılmayacak kadar tuhaf görmeden, sana neyin uymadığını söyleyebilirsin.",
+   "advice": "Sıcak bir üslupla da net bir cevap verebilirsin. Ne demek istediğini, karşındaki tahmin etmek zorunda kalmayacak şekilde söyle."
+  },
+  "king-of-swords": {
+   "keys": [
+    "akıl",
+    "yetki",
+    "hakkaniyet"
+   ],
+   "summary": "Kılıç Kralı, gerekçesini açıklayabileceğin bir karar vermeni ve kendine de uygulamaya hazır olduğun bir ölçüt kullanmanı ister.",
+   "upright": "Kral, yüksek arkalıklı tahtında karşıya bakıyor ve kılıcını dik tutuyor. Arkasındaki ağaçlar ve bulutlar durgun. Bu sakinlik, isabetli karar vermekle ilgili bir karta yakışıyor. Mesele kimin daha güçlü bir izlenim bıraktığı değil, başkalarını etkileyen bir kararın sağlam gerekçelerini kimin ortaya koyabildiği.\n\nProva saatlerini belirlemeye yardım ettiğini ve gruplardan birinde yakın bir arkadaşının olduğunu düşün. Ona bir istisna tanıyıp bunda sakınca görmemek kolay olurdu. Kılıç Kralı sorar: Listedeki kimseyi tanımasan hangi kural sana makul gelirdi? Bu, insanların koşulları arasındaki farkları görmezden gelmek demek değil. Hangi farkların önemli olduğunu ve nedenini açıklayabilmek demek. Burada yetki sahibi olmak, kararının gerekçesini ondan etkilenen insanlara anlatma sorumluluğunu da getirir.",
+   "reversed": "Kulağa tutarlı gelen bir gerekçe, en baştaki haksızlığı gizleyebilir. Ters gelen Kılıç Kralı, bir tartışmayı bitirmek için kuralı hatırlatan ama aynı kural kendi grubunun işine gelmediğinde onu görmezden gelen bir kurul başkanını anlatabilir. İster böyle bir davranışla karşılaş ister bunun daha küçük bir örneğini kendinde fark et, gerekçeye kimin itiraz edebildiğine bak. Bu kart, ölçülebilen şeylere o kadar ağırlık vermeni de anlatabilir ki birinin yaşadıkları önemsiz sayılır. Bir karar belirlenen usule uygun olabilir ama yine de o usulün kimin kaygılarını dışarıda bıraktığına bakmaya değer.",
+   "love": "Düz gelen Kılıç Kralı, aile ziyaretlerini nasıl düzenleyeceğinizi birlikte kararlaştırmak gibi, ikinizin de ne anlama geldiğini bildiği anlaşmaları destekler. Bir konuyu etraflıca düşünmek de özen göstermenin bir yolu olabilir. Kart ters geldiğinde konuşma, kimin daha tutarlı konuştuğunu gösterme yarışına dönebilir. O zaman biriniz kendini dinlenmiş değil, düzeltilmiş hisseder. Yeni tanışıyorsanız tartışmayı kazanmanın çözemeyeceği bir değer farkına karşındaki kişinin nasıl yaklaştığına dikkat et.",
+   "career": "Kılıç Kralı iş hayatında, hesabını verebildiğin kararları anlatır. Örneğin bir önerinin istenen koşulları neden karşıladığını, öneriyi sunanın itibarına yaslanmadan açıklayabilirsin. Kart ayrıca karar verme yetkisinin kimde olduğuna ve sonuçlarına kimin katlandığına bakmaya çağırır. Para söz konusu olduğunda tema tutarlılıktır: İster bir kulübün masrafları nasıl kayda geçirdiğini konuş, ister birbirine benzeyen iki talebin neden farklı değerlendirildiğini düşün.",
+   "advice": "Karar vermeden önce hangi ölçütü kullandığını açıkça söyle. Aynı ölçüt sana uygulansa yine de adil bulur muydun?"
+  }
+ },
+ "tarot-swords-1": {
+  "ace-of-swords": {
+   "keys": [
+    "berraklık",
+    "gerçek",
+    "yeni bir kavrayış"
+   ],
+   "summary": "Yeni bir fark ediş kafa karışıklığını dağıtır; bildiğin şeyi dile getirmek ya da ihtiyacın olanı sormak için aradığın kelimeleri bulursun.",
+   "upright": "İşte bir türlü kuramadığın o cümle. Bulutların arasından uzanan bir el, dağların üzerinde taçlı bir kılıcı dimdik tutuyor. Bu görüntü, bir düşüncenin netleştiği anı anlatıyor. Bir planın içine neden sinmediğini sonunda anlayabilir, kimsenin sormadığı soruyu bulabilir ya da bir tuttuğun iki şeyin aslında birbirinden ayrı olduğunu fark edebilirsin.\n\nDiyelim ki haftada bir gittiğin dersi programına sığdırmaya çalışıyorsun. Sonra seni yoranın ders değil, gidiş geliş olduğunu fark ediyorsun. Asıl meseleyi adlandırınca başka seçenekler de görünür oluyor. Kılıç Ası iyi bir fikrin ya da açık sözlü bir konuşmanın başlangıcına işaret edebilir. Sonrasını nasıl getireceğine henüz karar vermemiş olsan da artık nereden başlayacağın daha belli.",
+   "reversed": "Belirsizlikten yorulduğunda bir konuda kesin bir fikre sahip olmak, durumu gerçekten anlamışsın gibi gelebilir. Ters gelen Kılıç Ası, nerede boşlukları varsayımlarla doldurduğuna ya da iyi ifade edilmemiş bir sözü gereğinden fazla kelimesi kelimesine aldığına bakmanı ister. Belki komşunun kısa cevabı sana başından savıyormuş gibi geldi. Oysa bildiğin tek şey, aceleyle cevap verdiği. Ya da ortada gayet iyi bir fikir vardır, ama başkalarının da anlayabilmesi için onu biraz daha işlemen gerekir. Ne demek istediğini sade bir cümleyle söylemeyi dene. Sonra söylediklerinin ne kadarını bildiklerinle destekleyebildiğine bak.",
+   "love": "Kılıç Ası düz geldiğinde, karşındakinin kendiliğinden anlamasını beklediğin şeyi söylemeni önerir. Birlikte daha çok zaman geçirmek istiyorsan bunu dile getirmek, ilk kimin plan yapacağını görmek için beklemekten daha açık ve nazik bir yol. Kart, ikinizin de aynı tür ilişkiyi istediğini öğrenmenin verdiği rahatlığı da anlatabilir. Ters geldiğinde, mesajın tonu ne söylendiğinin önüne geçmiş olabilir. Canını acıtan bir mesaja cevap yazıyorsan, kendi yorumuna göre karşılık vermeden önce karşındakine ne demek istediğini sormayı düşün.",
+   "career": "İşe yarar bir fikir, yapılacak işi daha iyi tarif etmekle başlayabilir. Senden bir formu daha kolay kullanılır hâle getirmen isteniyorsa, formu baştan tasarlamadan önce insanların en çok nerede takıldığını öğren. Kılıç Ası bir teklif taslağı hazırlamak, odaklı bir soru sormak ya da bir iş için öngördüğün süreyi herkesin anlayacağı şekilde açıklamakla ilgili olabilir. İşin kapsamı belirsiz anlatılmışsa, tam olarak hangi noktayı açıklığa kavuşturmak istediğini not et.",
+   "advice": "Asıl söylemek istediğini, konuşurken kullanacağın kelimelerle ifade et. Buna dayanarak harekete geçmeden önce, elindekinin bir bilgi mi yoksa bir tahmin mi olduğuna bak."
+  },
+  "two-of-swords": {
+   "keys": [
+    "kararsızlık",
+    "çıkmaz",
+    "düşünmek için ara"
+   ],
+   "summary": "İki seçenek de birbirine denk görünüyor. Düşünmek için biraz durmak, aralarında seçim yapmayı neyin bu kadar zorlaştırdığını anlamana yardımcı olabilir.",
+   "upright": "Şimdilik iki seçenekten de vazgeçmek kolay görünmüyor. Gözleri bağlı bir figür, durgun bir denizin önünde oturmuş, iki kılıcı göğsünde çapraz tutuyor. Sahne sakin görünse de o duruşu korumak çaba istiyor. Ortamın tadı kaçmasın istiyor, kendine zaman tanıyor ya da yeterince bilgi edinmeden karar vermekten kaçınıyor olabilirsin. Neyi beklediğini bildiğin sürece bu ara işine yarayabilir.\n\nDiyelim ki aynı tatil için iki ayrı gruptan davet aldın ve ikisi de gelmeni bekliyor. Bütün akşam yolun ne kadar süreceğini karşılaştırabilirsin ama asıl zor soruya hiç dokunmayabilirsin: Kimi hayal kırıklığına uğratmaktan çekiniyorsun? Kılıç İkilisi, pratik gerekçelerin altında yatan duyguyu fark etmeye çağırır. Bir seçimi neden yapacağını anlamak için o seçim konusunda içinin tamamen rahat olması gerekmez.",
+   "reversed": "İki ihtimali de açık tutmak, karar vermekten daha çok enerji almaya başlamış olabilir. Kılıç İkilisi ters geldiğinde, birinin nihayet neyi tercih ettiğini söylemesiyle çıkmazın çözülmeye başladığını gösterebilir. Tam tersini de anlatabilir: O kadar çok fikir duymuşsundur ki kendi isteğini ayırt etmekte zorlanırsın. Gönüllü bir görev üstlenip üstlenmemeyi birkaç arkadaşına sorduysan ve hepsi başka bir şey söylediyse, bir görüş daha duymak pek işe yaramayabilir. Bu görevi hangi koşullarda yürütebileceğini düşün. Sonra o koşullarda bile görevi gerçekten isteyip istemediğine bak.",
+   "love": "Kılıç İkilisi düz geldiğinde, birlikte olduğun kişiyle ikiniz için de önemli bir konunun etrafından dolaştığınızı anlatabilir. Mesela birbirinizin ailesiyle ne kadar zaman geçirmek istediğinizi açıkça konuşmuyor olabilirsiniz. Konuya ne zaman döneceğinizi kararlaştırırsanız biraz ara vermek makul. Ters geldiğindeyse susmak, konuşmaktan daha zor hâle gelmiş olabilir. Hemen bir karara varmanız gerekmeden de kararsız kaldığın yeri paylaşabilirsin.",
+   "career": "İki toplantı düzeninden birini seçmen isteniyor ve ikisinde de saatler birilerine uymuyor. Aynı artıları ve eksileri tekrar tekrar düşünmek yerine, programın önceliğini belirle: Gerektiğinde birinin ulaşılabilir olması mı, bölünmeden çalışmaya zaman kalması mı, yoksa saatlerin sırayla ve adil biçimde paylaşılması mı? Benzer bir soru, birbirine denk görünen gündelik seçenekleri karşılaştırırken de işe yarayabilir. Yeni bir bilgi fikrini gerçekten değiştirecekse neyi öğrenmen gerektiğini ve karara ne zaman döneceğini belirle.",
+   "advice": "Karara ne zaman yeniden bakacağını belirle. Bu arayı rahatsızlığın geçmesini beklemek yerine senin için neyin önemli olduğunu anlamak için kullan."
+  },
+  "three-of-swords": {
+   "keys": [
+    "kalp acısı",
+    "hayal kırıklığı",
+    "duygulara yer açmak"
+   ],
+   "summary": "Canını acıtan şey ilgini hak ediyor. Bunu kabul etmek, hemen iyi bir yan bulmaya çalışmaktan daha çok işine yarayabilir.",
+   "upright": "Bazı hayal kırıklıkları karşısında söyleyecek bir söz bulamazsın. Yağmurlu bir gökyüzünün ortasında duran kalbe üç kılıç saplanmış. Resimde ne olduğunu anlatan ya da suçun kimde olduğunu söyleyen kimse yok. Sahnede yalnızca o duygu var. Kılıç Üçlüsü reddedilmeyi, kaybın ardından gelen üzüntüyü ya da açıkça söylendiğine memnun olsan bile canını yakan bir gerçeği anlatabilir.\n\nBelki eski bir arkadaşın şehre geliyor. Ortak tanıdıklarınızla plan yaptığını ama seni aramayı düşünmediğini öğreniyorsun. Nedenini hiç öğrenemesen de bunun seni incittiğini kabul edebilirsin. Kılıç Üçlüsü, yaşadığından hemen bir ders çıkarmanı istemiyor. Kendi kendine dürüstçe “Bu bana dokundu” demek, bir akşam daha hiç önemsememiş gibi davranmaktan daha iyi gelebilir.",
+   "reversed": "Acı eskisi kadar keskin olmayabilir ya da onu belli etmemeyi öğrenmiş olabilirsin. Kılıç Üçlüsü ters geldiğinde iki ihtimale de yer var. Artık olanları her ayrıntısına takılmadan anlatabiliyorsundur ama arada söylenen bir laf hâlâ canını acıtıyordur. Bu, geride bıraktığın yolu yok saydırmaz. Öte yandan, seni inciten bir şeyi sürekli şakaya vuruyorsan kimi rahatlatmaya çalıştığına dikkat et. Güvendiğin birine, baştan sona her şeyi anlatmadan da bugün nasıl hissettiğini söyleyebilirsin.",
+   "love": "Kılıç Üçlüsü düz geldiğinde bir ayrılığı, bir hayal kırıklığını ya da karşındakinin başka bir şey istediğini duymanın verdiği acıyı anlatabilir. Devam eden bir ilişkide, bütün ilişkiyi sorgulamak yerine seni inciten o belirli şeyi konuşmak işe yarayabilir. Ters geldiğinde, bir özrün yavaş yavaş karşılık bulmasını ya da üzerinde durmadan geçmek istediğin bir acıyı gösterebilir. Karşındakinin üzgün olduğunu kabul etmen, onun beklediği hızda toparlanman gerektiği anlamına gelmez.",
+   "career": "Başlamasına katkıda bulunduğun bir projenin dışında bırakılmak, gerekçesini anlayabilsen bile incitebilir. Bu kararın yaptığın iş hakkında ne söylediğine hükmetmeden önce hayal kırıklığına yer aç. Bir etkinliğin beklenen ilgiyi görmemesi gibi bir aksilik yaşandığında, neyin işe yarayıp neyin yaramadığına haberin etkisi biraz geçince bakmak isteyebilirsin. Olanı değerlendirmekle hissettiklerini anlamak aynı anda olmak zorunda değil.",
+   "advice": "Seni neyin incittiğini, bunun neden önemli olduğunu savunmak zorunda hissetmeden söyle. Bu konuda bir şey yapmak isteyip istemediğine sonra karar verebilirsin."
+  },
+  "four-of-swords": {
+   "keys": [
+    "dinlenme",
+    "toparlanma",
+    "sakin zaman"
+   ],
+   "summary": "Taleplerden biraz uzaklaşınca bir süre hiçbir şeye yetişmek zorunda kalmaz, ne kadar çaba harcadığını fark edebilirsin.",
+   "upright": "Bankta uzanan kişi uyuyor; sırada ne olacağını beklemiyor. Üç kılıç duvarda asılı, dördüncüsü bankın yanında duruyor. Her zamanki uğraşlar bir kenara bırakılmış. Kılıç Dörtlüsü, kendini kanıtlaman gerekmeyen bir molayı anlatıyor. Bu sessizliği bir cevap bulmak, birikmiş mesajlara dönmek ya da yarın için daha iyi bir plan yapmak üzere kullanmak zorunda değilsin.\n\nEvinde ağırladığın misafirlerin gittiği öğleden sonrayı düşün. Ev biraz toparlansa iyi olur, cevaplamadığın mesajlar da var. Ama hiçbiriyle şu dakika ilgilenmek zorunda değilsin. Bir süredir herkesin ihtiyacını gözetiyorsan kanepede bir saat geçirmek ilk başta tuhaf gelebilir. Kart, buna alışman için sana zaman tanır. Kalktığında yapılacaklar listen olduğu gibi duruyorsa da o mola boşa gitmiş sayılmaz.",
+   "reversed": "Kılıç Dörtlüsü ters geldiğinde, mola sona eriyor olabilir ya da bir türlü durup dinlenemiyor olabilirsin. Yeniden bir şeylere katılmak istemekle, katılmadığın için suçluluk duymak arasındaki farkı gözet. İlk boş sabahında kütüphane kitaplarını iade etmeye ve üç ayrı işi aradan çıkarmaya koşturuyorsan hâlâ alışkanlıkla hareket ediyor olabilirsin. Sessizlik seni dinlendirmekten çok yalnız hissettirmeye başladıysa gündelik uğraşlarına yavaşça dönmek daha iyi gelebilir. Sakin bir dönemden çıkar çıkmaz her şeye evet demen gerekmiyor.",
+   "love": "Kılıç Dörtlüsü düz geldiğinde, gergin geçen bir akşamı yatmadan önce her şeyi çözmeye çalışmadan bitirmek bazen en nazik seçenek olabilir. Biraz alan iyi gelebilir. Bunun bir cezaya dönüşmemesi için ne zaman yeniden konuşacağınızı söyleyebilirsin. Ters geldiğinde, kısa bir ara aranızda mesafeye dönüşmüş olabilir ya da biriniz diğeri hazır olmadan yeniden yakınlaşmaya çalışıyordur. Tahmin yürütmek yerine, bugün konuşmanın mı, mesajlaşmanın mı, yoksa biraz daha beklemenin mi daha rahat hissettireceğini sor.",
+   "career": "Teslim tarihlerinin birbirini kovaladığı günlerin ardından ihtiyacın olan şey, gelen kutunu düzenlemenin yeni bir yolundan çok bir süre ona bakmamak olabilir. Kılıç Dörtlüsü, zaten var olan molalarını kullanmayı ve mümkünse öğle arasına iş sıkıştırmamayı hatırlatır. Ay boyunca yaptıklarına göz atmak gecenin sonuna kalmış bir iş gibi geliyorsa, bunu daha sakin bir günde düşünmek isteyebilirsin.",
+   "advice": "Gerçekten boş bırakabileceğin bir zaman dilimi seç. Molayı nasıl verimli geçireceğini planlarken bulursan kendini, o plandan da vazgeçebilirsin."
+  },
+  "five-of-swords": {
+   "keys": [
+    "çatışma",
+    "tadı olmayan zafer",
+    "kırgınlık"
+   ],
+   "summary": "Haklılığını göstermiş olabilirsin ama tartışmanın nasıl bittiği, kimin daha güçlü gerekçeleri olduğundan daha önemli olabilir.",
+   "upright": "Tartışma bitince kimin hâlâ orada olduğuna bak. Bir figür üç kılıcı elinde tutuyor, iki kılıç yerde duruyor, diğerleri çoktan denize doğru yürümeye başlamış. Görünürde kimse yaralanmamış ama sahnede pek de memnuniyet yok. Kılıç Beşlisi şu farkı düşündürüyor: İstediğini elde etmek başka, neye mal olduğunu gördükten sonra hâlâ onu istemek başka.\n\nApartmanın mesaj grubunda bir komşuna ortak çamaşırhanenin kuralını hatırlatıp sonuna birkaç kişiyi güldüren bir laf sokabilirsin. Kural konusunda haklıydın ama o komşuyla bir sonraki konuşman gereksiz yere zorlaşmış olabilir. Kart sana geri adım at demiyor. Bir iğnelemenin daha gerçekten bir işe yarayıp yaramayacağını, tartışmayı burada bırakınca sonradan daha az pişmanlık duyup duymayacağını soruyor.",
+   "reversed": "Tartışma bitmiş ama sen onu zihninde sürdürüyorsun. Ters gelen Kılıç Beşlisi, için için büyüyen bir kırgınlığı da arayı düzeltmek için duyduğun samimi isteği de anlatabilir. Aradaki farkı anlamak için kendine şunu sor: Olanları kabul edip konuşmak mı istiyorsun, yoksa herkes unutsun mu? Bir kulüp toplantısında birinin sözünü kestiysen, ilk fırsatta neden öyle yaptığını anlatmak yerine bu kez sözünü bitirmesine izin verebilirsin. Karşındaki seni sürekli aynı tartışmaya çekiyorsa, barışmak o tartışmaya yeniden girmek zorunda olduğun anlamına gelmez.",
+   "love": "Hazırcevap olmak o anda hoşuna gidebilir. Ama bir süre sonra birlikte olduğun kişinin, canını sıkan şeyleri sana artık anlatmadığını fark edebilirsin. Kılıç Beşlisi düz geldiğinde, iğnelemelerin ya da kimin ne yaptığının hesabını tutmanın asıl anlaşmazlığı konuşmanıza engel olup olmadığına bakmanı ister. Ters geldiğinde, karşındakinin hatalarını sıralamadan pişman olduğun bir sözün sorumluluğunu üstlenebilirsin. Başka türlü konuşmayı isteyebilir, konuşma kırıcı bir hâl aldığında ara verebilirsin.",
+   "career": "Kimin emeğinin anılması gerektiği konusundaki tartışmayı kazanan biri, bir sonraki iş devrini yine de zorlaştırabilir. Bir iş arkadaşın seni herkesin önünde düzeltirse, orada karşılık vermek yerine baş başa konuşmanın meseleyi daha iyi ele alıp almayacağını düşün. Bu kart ortak sorumluluklar yüzünden çıkan gerginliği de hatırlatabilir, özellikle de başta kimin ne yapacağı açıkça konuşulmadıysa. Gerçekte neye karar verildiğine ve bir dahaki sefere neyin daha açık olması gerektiğine odaklan.",
+   "advice": "Son sözü söylemeden önce, bu kişiyle bir sonraki konuşmanın nasıl olmasını istediğini düşün. Karşındakini küçültmeden de kendi görüşünün arkasında durabilirsin."
+  },
+  "six-of-swords": {
+   "keys": [
+    "geçiş",
+    "yolculuk",
+    "destek"
+   ],
+   "summary": "Geride bıraktığın yeri hâlâ önemsesen de daha sakin ve dengeli bir düzene geçmek senin için doğru bir seçim olabilir.",
+   "upright": "Tekne çoktan suya açılmış. Bir kayıkçı tekneyi sakin bir kıyıya doğru götürürken, bir yetişkinle bir çocuk dik duran altı kılıcın arkasında oturuyor. Yolcular her şeyi geride bırakmış değil, üstelik tekneyi kendileri yönlendirmek zorunda da değiller. Kılıç Altılısı çoğu zaman bir değişimin ortasını anlatır: İlk adımı atmışsındır ama yeni düzen henüz sana aitmiş gibi gelmiyordur.\n\nDaha çok sessizliğe ihtiyacın olduğu için kalabalık bir evden taşınıp sonra birlikte yemek hazırlayan insanların çıkardığı sesleri özleyebilirsin. O sesleri özlemen, taşınmanın yanlış olduğu anlamına gelmez. Gittiğin yeri tercih ederken geride bıraktığın yere bağlılık duyman da mümkün. Değişimin gündelik bir kısmında birinden yardım almak, hemen yerleşmiş hissetmeye çalışmaktan daha çok işine yarayabilir.",
+   "reversed": "Bir yanın değişime hazır olsa da gündelik alışkanlıkların hâlâ eski düzene göre işliyor olabilir. Bir kuruldan ayrıldıktan sonra, eskiden senin görevin olduğu için her akşam kurulun mesajlarına baktığını fark edebilirsin. Bazen de engel daha pratiktir: Ayrılışın, değiştiremeyeceğin bir takvime ya da henüz ayarlamadığın bir desteğe bağlıdır. Ters gelen Kılıç Altılısı, seni neyin beklettiğini ayırt etmeye çağırır. Yarım kalmış bir şey varsa adını koy. Özlediğin sadece eski düzenin tanıdıklığıysa yenisine alışmak için biraz daha zamana ihtiyacın olabilir.",
+   "love": "Kılıç Altılısı düz geldiğinde, zorlu bir dönemden sonra yeniden birlikte olmayı öğrenmeyi ya da bir ayrılığın ardından gündelik hayata alışmayı anlatabilir. Değişim içine sinmiş olsa bile en çok alıştığın pazar günlerini özleyebilirsin. Ters geldiğindeyse, önceki ilişkinin izleri yeni tanıştığın kişiye bakışını etkiliyor olabilir. Neyin bu kişiyle ilgili olduğunu, neyi eskiden taşıdığını ayırt etmeye çalış.",
+   "career": "Bir işi devrederken ya da başka bir ekibe geçerken, bildiğin işlerin yeni öğreneceğin işlerden daha kolay gelmesi doğal. Birinin sana işi adım adım göstermesi, hiçbir yerde yazmayan bir süreci kendi başına çözmeye çalışmaktan daha kolay olabilir. Çalışma saatlerinin değişmesi, işe gidiş gelişini ya da öğle yemeği düzenini de etkileyebilir. Yeni düzenin hangi parçalarının kalıcı olacağını görmek için kendine biraz zaman tanı.",
+   "advice": "Bu geçişin tek başına yürütmek zorunda olmadığın bir kısmında yardım al. Eski düzeni özleyebilirsin; bu duygu sana geri dönmen gerektiğini söylemiyor."
+  },
+  "seven-of-swords": {
+   "keys": [
+    "strateji",
+    "gizlilik",
+    "ketumluk"
+   ],
+   "summary": "Bir şeyi şimdilik kendine saklamak düşünmene alan açabilir. Ama ne zaman özelini korumaktan çıkıp birini yanıltmaya başladığına dikkat et.",
+   "upright": "Her planı daha şekillenirken başkalarına anlatman gerekmez. Bir figür elinde beş kılıçla bir kamptan sessizce uzaklaşıyor, dönüp geride dik duran iki kılıca bakıyor. Sahne bir soruyu açık bırakıyor: Pratik bir çözüm mü bulmuş, yoksa yapması gereken bir konuşmadan mı kaçıyor? İkisi de Kılıç Yedilisi’ne uyan okumalar. Önemli olan, planın kimi etkilediği ve o kişilerin senden neyi bilmeyi beklemekte haklı olduğu.\n\nEv arkadaşına baktığın her daireyi haber vermeden başka bir ev arayabilirsin. Seçeneklere göz atmak başka, kira sözleşmesini birlikte yenileyeceğinizi sanarak plan yapmasına ses çıkarmamak başka. Kart, stratejik düşünmeye yer açar ama bir planın iyi olması için akıllıca görünmesi yetmez. Planın ancak kimse sana doğrudan bir soru sormazsa işleyecekse, önlemek istediğin sorunu kendin yaratıyor olabilirsin.",
+   "reversed": "Kime ne söylediğini hatırlamaya çalışmak, durumu açıkça anlatmaktan daha çok uğraş istemeye başlayabilir. Kılıç Yedilisi ters geldiğinde, dolaylı bir yolun artık işe yaramadığını ya da ortaya çıkan bir ayrıntının birinin davranışına bakışını değiştirdiğini gösterebilir. Sürekli gelen bir daveti her seferinde başka bir bahaneyle geri çeviriyorsan, artık sana uymadığını söylemek rahatlatıcı olabilir. Kartın ters gelmesi kimsenin yalan söylediğini kanıtlamaz. Elindeki kanıtı, şüpheni ve henüz sormadığın soruyu birbirinden ayırmanı hatırlatır.",
+   "love": "Kılıç Yedilisi düz geldiğinde, birini tanırken bazı şeyleri kendine saklamak istemene alan tanır. Tanışmanızdan ne beklediğin konusunda açık olurken kişisel bir hikâyeni paylaşmak için kendine zaman verebilirsin. Ters geldiğinde belirsizlik, karşındaki kişinin var sandığı ve senin de aksini söylemediğin bir anlaşmayla ilgili olabilir. Belki de anlaşmış olduğunuzu varsayan sensindir. Bunu doğrudan sor. İçindeki huzursuzluğu dinlemeye değer ama o his tek başına karşındakinin ne yaptığını göstermez.",
+   "career": "Görev değişikliğiyle ilgili bir konuşmaya, konuyu ekibine açmadan önce hazırlanman anlaşılır. Kılıç Yedilisi, neyi şimdilik kendine saklamanın işe yaradığını ve bunun ne zaman başkalarının eksik bilgiyle plan yapmasına yol açtığını düşündürür. Mesela ortak bir işte isteğe bağlı görünen bir görev, başkalarının üstlenmesi beklenecekse herkes için önemli bir ayrıntıdır. Henüz şekillenmemiş düşüncelerini kendine saklayabilir, grubu etkileyen taahhütler konusunda açık olabilirsin.",
+   "advice": "Neyi kendine saklama hakkın olduğunu ve karşındakinin neyi bilmesi gerektiğini ayırt et. Planın yalnızca o kişi durumu yanlış anladığı sürece işliyorsa planı yeniden düşün."
+  }
+ },
+ "tarot-pentacles-1": {
+  "ace-of-pentacles": {
+   "keys": [
+    "fırsat",
+    "bereket",
+    "sağlam başlangıçlar"
+   ],
+   "summary": "Somut bir fırsat, zamanla sana dayanak olacak bir şey kurman için başlangıç noktası olabilir.",
+   "upright": "Bazen yeni bir dönem, elinde tutabileceğin bir şeyle başlar: kiraladığın atölyenin anahtarıyla, mesela. Kartta bir bulutun içinden uzanan el, bahçenin üzerinde bir tılsım tutuyor. Bahçedeki kemerli geçit, uzaktaki dağlara doğru açılıyor. Tılsım elinin altında; bahçenin ötesindeki yola çıkıp çıkmayacağına ise sen karar verebilirsin.\n\nTılsım Ası düz geldiğinde, elinde somut bir dayanak olan bir başlangıcı anlatır. Daha önce kullanamadığın bir yere ya da alete erişimin olabilir; belki de sonunda biraz zaman bulmuşsundur. Bunlar işi senin yerine yapmaz ama işe koyulmanı mümkün kılar. Bu fırsatı hayatında düzenli olarak yer açtığın bir uğraşa neyin dönüştürebileceğini düşün.",
+   "reversed": "Ters gelen Tılsım Ası, kâğıt üzerinde iyi görünen ama yararlanması zor bir fırsatı anlatabilir. Bir kurs tam sana göre görünebilir, ta ki oraya gitmenin akşamının büyük bölümünü alacağını öğrenene kadar. Bazen de bir seçenek sana uyduğu hâlde fazla mütevazı göründüğü için heves etmezsin. Bunu kaçmış bir fırsat saymadan önce seni neyin durdurduğuna bak. Gerçek bir engelle, işe yarar bir başlangıcın hayal ettiğin kadar etkileyici olmamasından doğan hayal kırıklığı aynı şey değil.",
+   "love": "Düz geldiğinde Tılsım Ası, bir bağın gündelik hayatın içinde nasıl kök saldığına dikkat çeker. Biri yoğun bir cumartesi günü sana vakit ayırır; birlikte gündelik işlerinizi halletmekten de dışarı çıkmak kadar keyif aldığını fark edersin. Ters geldiğinde aranızda gerçek bir yakınlık olabilir ama ikiniz de bu yakınlığı yaşamak için hayatınızda yeterince yer açamıyor olabilirsiniz. Belirsiz bir geleceğe göre plan yapmak yerine, şu anda birbirinize ne sunabildiğinizi konuşmak işe yarayabilir.",
+   "career": "Tılsım Ası’nı, şimdiye dek yalnızca adını duyduğun bir işi ilk kez deneme fırsatı gibi düşün. Belki kısa süreli bir görevde yeni bir araçla tanışırsın. Görevin adı pek etkileyici olmayabilir; önemli olan, sana ne öğrenme ve neyi gösterebilme imkânı verdiği. Para söz konusu olduğunda kart, bir projeyi mümkün kılan kaynakları hatırlatır: kullanabileceğin ekipmandan çalışabileceğin bir yere kadar.",
+   "advice": "Başlamak istediğin şeyi en küçük hâliyle dene. İşe yarar bir şey ortaya koymak, onu büyük ölçekte yapabileceğin günü beklemekten daha çok şey öğretir."
+  },
+  "two-of-pentacles": {
+   "keys": [
+    "denge",
+    "esneklik",
+    "birbiriyle yarışan sorumluluklar"
+   ],
+   "summary": "Birden fazla sorumluluk ilgi beklediğinde, her birine eşit zaman ayırmaya çalışmak yerine değişen koşullara ayak uydurmak daha iyi gelebilir.",
+   "upright": "Dengede kalmak her zaman yerinde durmak demek değildir. Kartta bir figür tek ayağı üzerinde dans ederken bir ilmekle birbirine bağlanan iki tılsımı havada çeviriyor. Arkasında tekneler dalgalarla inip kalkıyor. Hiçbir şey sabit değil ama sahnenin neşeli bir yanı var. Kartın hatırlattığı da bu: Her değişikliği acil bir durum saymadan koşullara uyum sağlayabilirsin.\n\nDiyelim ki bu hafta çocuğu okuldan alma işi sende. Bir iş arkadaşın da izinli olduğu için çalışma saatlerin sürekli değişiyor. Pazartesi işleyen düzen perşembe günü uymayabilir. Tılsım İkilisi, planını böyle anlarda yeniden ayarlamayı anlatır. Her sorumluluğu kusursuzca yerine getirmeye çalışmaktansa, hangisinin şimdi ilgini istediğini, hangisinin bekleyebileceğini anlamak daha yararlı olabilir.",
+   "reversed": "Tılsım İkilisi ters geldiğinde, her şeye yetişmek için harcadığın çaba, işlerin kendisinden daha yorucu olabilir. Mesajlarla ev işleri arasında gidip gelirken gün biter ve ikisi de yarım kalır. Bazen yapılacak iş gerçekten çoktur; bazen de hangi isteğin önce geldiği belli değildir. Düzeninin nerede aksayıp durduğuna bak. Aynı sorumluluğu sürekli ertesi güne aktarıyorsan, onu bir kez daha ertelemek yerine bırakmak ya da biriyle paylaşmak daha iyi olabilir.",
+   "love": "Düz geldiğinde bu kart, programları pek örtüşmeyen bir çifti anlatabilir. İkinizin de ayıramadığı koca bir akşamı zorlamak yerine, kısa bir kahvaltıda buluşmak daha iyi gelebilir. Ters geldiğinde iletişimi sürdürme çabası çoğunlukla bir kişiye kalabilir ya da biri, kendisiyle yapılan planların hep ilk iptal edilenler olduğunu hissedebilir. Asıl konuşulacak şey ne kadar meşgul olduğunuz değil, birbirinize nasıl zaman ayırdığınız.",
+   "career": "Aynı gün iki teslimin varsa, hangi işin bitmesini bir başkasının beklediğine bak. Bu, taleplerin geliş sırasından daha çok şey söyleyebilir. Para konusunda Tılsım İkilisi, gelirle faturaların tarihleri birbirine uymadığında her şeyi takip etmenin ne kadar uğraştırıcı olabileceğini anlatır. Yoğun bir ayla zor bir ay aynı şey olmayabilir; seni asıl zorlayan kısmı fark etmeye çalış.",
+   "advice": "Günün gidişatı değiştiğinde planını değiştirmene de izin var. Her şeyi yetiştirmek için acele etmen gerekiyorsa, listenden neyi çıkarabileceğine bak."
+  },
+  "three-of-pentacles": {
+   "keys": [
+    "ekip çalışması",
+    "ustalık",
+    "ortak ölçütler"
+   ],
+   "summary": "İşin farklı yanlarını bilen insanlar bildiklerini paylaşıp birbirinden öğrendiğinde iyi bir iş ortaya çıkar.",
+   "upright": "Karttaki usta çoktan işe koyulmuş. Alçak bir tezgâhın üzerinde durup taş kemeri oyuyor. Yanındaki iki kişi açık bir plan tutuyor; kemerin üzerinde de üç tılsım var. Çizim iki tür bilgiye de yer açıyor: plana bakınca görülenlere ve ustanın taşı işlerken elindeki aletten anladıklarına.\n\nDiyelim ki mahallede bir tiyatro oyunu sahneliyorsunuz. Dekoru kuran kişi, yönetmenin gözünden kaçan bir sorunu fark edebilir. Sahne sorumlusuysa ekibin iki sahne arasında ne kadar vakti olduğunu bilir. Tılsım Üçlüsü, bu insanların birbirini dinlediği ana değer verir. Katkının önemli olması için projenin her yanına yetişmen gerekmez.",
+   "reversed": "Herkes işini bilse bile bir proje aksayabilir. Biri taslağın kullanıma hazır olduğunu düşünürken diğeri onu yalnızca bir ön çalışma sanmış olabilir. Ters gelen Tılsım Üçlüsü, beklentiler arasındaki farkı ya da geri bildirimin gerektiği gibi paylaşılmadığını görünür kılar. Bazen de senden iyi iş çıkarman beklenir ama bunun için gereken zaman ya da yol gösterme eksiktir. Kimin işini iyi bildiğini tartışmak yerine, insanların işi hangi noktada farklı anlamaya başladığına bak. Emeklerinin neden bekledikleri gibi bir araya gelmediği orada daha iyi anlaşılabilir.",
+   "love": "Düz geldiğinde Tılsım Üçlüsü, bir meseleyi yan yana çözmenin değerini gösterir. Birlikte yaşamaya başlıyorsanız, ev işlerini nasıl paylaşacağınıza karar verirken birbiriniz hakkında, ilişkiden ne umduğunuzu konuşurken öğrendiğiniz kadar çok şey öğrenebilirsiniz. Ters geldiğinde biri kendini sürekli işin başında durmak zorunda hissederken diğeri habire düzeltiliyormuş gibi hissedebilir. Adil bir düzenin nasıl olacağına karar verirken ikinizin de söz hakkı olup olmadığına bakmak iyi gelebilir.",
+   "career": "Bu kart, biri sana neyin işe yarayıp neyin yaramadığını açıkça gösterdiğinde becerinin nasıl geliştiğini fark ettiğin işleri anlatır. İlk sayfa tasarımına bakan bir iş arkadaşın, okurun en önemli satırı neden gözden kaçırdığını gösterebilir. Kart, ortak işlerde kimin katkısının nasıl görüldüğünü de gündeme getirir; buna, ortaya çıkan üründe görünmeyen emek de dâhil. Ücretle ya da kimin adının anıldığıyla ilgili sorular, kimin hangi işi üstlenmek için ekibe katıldığına dair farklı beklentilerden doğabilir.",
+   "advice": "İşini henüz değiştirme şansın varken birine göster. Sadece beğenip beğenmediğini duymakla kalmamak için aklındaki belirli bir soruyu sor."
+  },
+  "four-of-pentacles": {
+   "keys": [
+    "güvence",
+    "kontrol",
+    "elindekini bırakmamak"
+   ],
+   "summary": "Elindekini korumak içini rahatlatabilir ama ona çok sıkı tutunmak yeni şeylere yer bırakmayabilir.",
+   "upright": "Figürün tılsımları nereye koyduğuna bak. Arkasında bir kasaba görünen taçlı figür, bir tılsımı göğsüne bastırıyor, birini tacının üzerinde dengeliyor, diğer ikisini de ayaklarının altında tutuyor. Hepsini elinin altında tutmanın bir yolunu bulmuş. Ama duruşuna bakınca, birini bırakmadan nasıl ayağa kalkacağını düşünmek zor.\n\nTılsım Dörtlüsü, emek vererek kurduğun şeyi koruma isteğini anlayışla karşılar. Sakin bir akşamı kendine ayırmaya daha yeni alıştıysan, davetler gelmeye başladığında o vakti korumak istemen anlaşılır. Asıl soru, bu sınırın istediğin hayatı yaşamana yardım mı ettiği, yoksa seni o hayatın dışında mı bıraktığı. Elindekinin kıymetini bilmek için her değişikliği kayıp sayman gerekmez.",
+   "reversed": "Kart ters geldiğinde, elindekini tutma biçimin değişmeye başlar. Uzun zamandır bir kenarda sakladığın bir şeyi ödünç verir, kullanıldığını görmenin hoşuna gittiğini fark edebilirsin. Öte yandan, hayır demekten yorulup içine sinip sinmediğine karar vermeden de evet diyebilirsin. Esnemek, hâlâ ihtiyacın olan bir sınırı yok saymakla aynı şey değil. Bir şeyi bıraktıktan sonra nasıl hissettiğine bak. Rahatlamak başka şey, içten içe gücenmek başka. Bu fark, kararın gerçekten senin mi olduğunu, yoksa zor bir konuşmayı bir an önce bitirmek için mi öyle dediğini anlamana yardım edebilir.",
+   "love": "Düz geldiğinde Tılsım Dörtlüsü, yakınlığa değer verdiği hâlde duygularını kendine saklayan birini anlatabilir. Özellikle de karşısındakinin nasıl tepki vereceğini kestiremiyorsa. Alıştığınız düzen sizi rahatlatabilir ama içinizden neler geçtiğini pek göstermeyebilir. Ters geldiğinde içine kapanık biri, bir süredir kendine sakladığı bir şeyi paylaşabilir. Bazen de bir ilişkide güven duymanın, karşındaki kişinin her an nerede olduğunu bilmekten geçmediğini fark etmeyi anlatır.",
+   "career": "İşte Tılsım Dörtlüsü, her şeyin nasıl yürüdüğünü bilen kişi olmanın verdiği rahatlığı anlatabilir. Ama her onay senden geçiyorsa, izin gününde bile sorulara cevap verirken bulabilirsin kendini. Para konusunda kart, güvende hissetmenin senin için ne anlama geldiğine bakar. Elindekinin sana yettiğini bilip rahat etmek başka, önceden planladığın küçük bir harcamayı bile gerekçelendirmek zorunda hissetmek başka.",
+   "advice": "Bir şeye tutunmanın, ilk ihtiyaç duyduğun zamanki değil, bugünkü işlevine bak. Bir sınırı esnetmek için ondan tümüyle vazgeçmen gerekmez."
+  },
+  "five-of-pentacles": {
+   "keys": [
+    "zorluk",
+    "yalnızlık",
+    "yakındaki destek"
+   ],
+   "summary": "Zor bir dönem, yakınında başvurabileceğin bir yer olsa bile kendini dışarıda kalmış gibi hissettirebilir.",
+   "upright": "Üzerlerinde yıpranmış pelerinler olan iki kişi karda yürüyor; biri koltuk değneğine dayanıyor. Arkalarında, deseninde beş tılsım bulunan bir pencere ışık saçıyor. O ışık soğuğu ortadan kaldırmıyor, içeri girip giremeyeceklerini de söylemiyor. Yalnızca zorluğu ve sığınacak bir yer ihtimalini aynı sahnede gösteriyor.\n\nTılsım Beşlisi, bir şeyden mahrum kalmanın nasıl hissettirdiğini açıkça dile getirir. Arkadaşlarının önerdiği gezilere artık bütçen yetmiyorsa, nedenini anlatmak yerine her seferinde teklifi geri çevirmeye başlayabilirsin. O zaman kaybettiğin şey yalnızca gezi değil, onlarla geçirmeyi sevdiğin zaman da olur. Kart bu kırgınlığa yer açarken şunu sorar: Yakınlarından biri, sana destek olabilecek kadar durumdan haberdar mı?",
+   "reversed": "Ters gelen Tılsım Beşlisi, zorluğun bitmesinden çok yalnızlığın biraz hafiflemesini anlatabilir. Olanı öğrenen bir arkadaşın sana uğramayı teklif eder; böylece bir akşamı daha bununla tek başına geçirmek zorunda kalmazsın. Bazen kart, sunulan desteği kabul etmenin sana neden zor geldiğini gösterir. Belki en son yardım istediğinde geçiştirildiğini hissettin ya da istediğinden fazla ayrıntı anlatmak zorunda kaldın. Kendini daha iyi hissetmeden durumun düzeldiğini söylemek zorunda değilsin. Neyin iyi geleceğini söyleyebilmek bile fark etmeye değer bir değişim.",
+   "love": "Düz geldiğinde Tılsım Beşlisi, değer verdiğin biri yanındayken bile kendini yalnız hissetmeni anlatabilir. Belki ikiniz de haftayı çıkarmaya öyle odaklandınız ki birbirinize nasıl olduğunuzu sormadınız. Ters geldiğinde sıradan bir soruya içten bir cevap vermek, yeniden konuşmayı kolaylaştırabilir. Hayatında biri yoksa bu kart, daveti hak etmek zorundaymışsın gibi hissettirmeden sana hayatında yer açan kişileri fark etmeyi anlatabilir.",
+   "career": "Vardiyalarının azalması ya da iki iş arasında bir süre boşta kalman, gelirin kadar günlerinin düzenini de değiştirebilir. Bu kart, sonrasında ne olacağını bilmiyorken işle ilgili sorulara cevap vermenin ne kadar zor gelebileceğini kabul eder. Bir yandan da sıkıldığın ya da utandığın için kaçındığın konuşmalara dikkat çeker. Eski bir iş arkadaşın, durumu sadece dışarıdan gören birine göre seni daha iyi anlayabilir.",
+   "advice": "Yanında rahat hissettiğin biri varsa, seni en çok zorlayan kısmı ona anlat. Her şeyi çözmesini istemeden de sana eşlik etmesini ya da seni dinlemesini isteyebilirsin."
+  },
+  "six-of-pentacles": {
+   "keys": [
+    "cömertlik",
+    "adil alışveriş",
+    "yardım kabul etmek"
+   ],
+   "summary": "Vermek de almak da özen ister; özellikle de yardımı sunan kişinin, kabul eden kişiden daha çok söz hakkı varsa.",
+   "upright": "Neyin yeterli olduğuna kim karar veriyor? Kartta iyi giyimli bir figür, bir elinde dengede duran bir terazi tutuyor ve diz çökmüş iki kişiye altın taneleri veriyor. Başlarının üzerinde altı tılsım var. Sahne, işe yarar bir şeyin paylaşıldığını gösteriyor ama terazi verenin elinde kalıyor. Bu da koşulları kimin belirlediğini düşünmeye değer kılıyor.\n\nTılsım Altılısı, işe yürüyerek giden birine komşusunun kullanmadığı bisikleti teklif etmesi kadar gündelik bir durumu anlatabilir. Biri için boşta duran bir eşyadır; diğeri için sabah yolunu kolaylaştırabilir. Teklifin iyi yanı, onu alan kişinin bisikletin işine yarayıp yaramadığını söyleyebilmesi, merak ettiğini sorabilmesi ya da kimseyi gücendirmeden geri çevirebilmesidir.",
+   "reversed": "Bir teklifi kabul edersen karşılığında senden ne beklendiğini öğrendiğinde, o teklif eskisi kadar cömert görünmeyebilir. Biri parti hazırlıklarına yardım etmeyi teklif edip sonra kimleri çağıracağına kendisinin de karar vereceğini varsayabilir. Ters gelen Tılsım Altılısı, dile getirilmeyen bu koşulları açığa çıkarır. Yardımsever görünmek uğruna rahatça verebileceğinden fazlasını vermeni de anlatabilir. Her iki durumda da neyin teklif edildiğini ve karşılığında ne beklendiğini açıkça konuşabilirsin. İki taraf da söz aldığında bu alışveriş başka türlü görünebilir.",
+   "love": "Düz geldiğinde, bir hafta bir kişinin, başka bir hafta diğerinin daha çok emek vermesi ilişkiyi adaletsiz yapmaz. Sınav haftasında biriniz yemekleri üstlenebilir; önemli olan, onun ihtiyaçlarının da ciddiye alınacağını bilmesi. Ters geldiğinde, iyi niyetle yapılmış bir şey sonradan tekrar tekrar hatırlatılıp karşılığında onay ya da ilgi beklenebilir. Biriniz hayır dediğinde diğerinin nasıl karşılık verdiğine bak. Bu tepki, yapılan iyiliğin büyüklüğünden daha çok şey anlatabilir.",
+   "career": "Bir yönetici sana eğitim imkânı açtığında ya da becerilerini geliştirebileceğin daha zorlu bir görev için adını önerdiğinde, yalnızca seni yüreklendirmiş olmaz. Herkesin kendiliğinden erişemediği fırsatları da paylaşır. Ücret ya da yan haklar söz konusu olduğunda Tılsım Altılısı, kararların nasıl alındığını ve insanların ölçütleri bilip bilmediğini düşündürebilir. Kart, iş arkadaşlarının görev tanımlarında olmadığı hâlde birbirine verdiği desteği de önemser.",
+   "advice": "Özellikle bir iyilik sonradan yükümlülüğe dönüşebilecekse, neyi teklif ettiğini ya da neyi kabul ettiğini açıkça söyle. İkinizin de gerekçe göstermek zorunda kalmadan hayır diyebilmesine yer bırak."
+  },
+  "seven-of-pentacles": {
+   "keys": [
+    "sabır",
+    "değerlendirme",
+    "adım adım ilerleme"
+   ],
+   "summary": "Biraz durmak, emeğinin ne verdiğini görmeni ve bu temponun hâlâ sana uyup uymadığına karar vermeni sağlar.",
+   "upright": "Bahçıvan toprağı çapalamaya ara vermiş. Çapasına yaslanıp yapraklı bir çalıya bakıyor. Dallarında altı tılsım var, biri de ayaklarının dibinde. Emeğinin karşılığı görünmeye başlamış ama bahçıvan hâlâ bakıyor; sanki meyveyi görmek tek başına sırada ne yapacağını söylemiyor.\n\nBirkaç aydır bir dil öğreniyor olabilirsin. Hâlâ insanlardan söylediklerini tekrarlamalarını istesen de konuşmalar artık eskisi kadar hızlı gelmiyordur. Tılsım Yedilisi, bunca emeği değerlendirirken böyle değişimleri de fark etmeyi anlatır. Burada sabır, neyin geliştiğine, neyin biraz daha ilgi istediğine ve başta yetiştirmek istediğin şeyi hâlâ isteyip istemediğine bakmayı da içerir.",
+   "reversed": "Ters gelen Tılsım Yedilisi, gösterebileceğin bir sonuç için ne zamandır beklediğini sorar. Bir podcast bölümünü düzenlemek bütün pazarını alıyor olabilir. Birkaç ay sonra asıl hoşuna giden şeyin her hafta bölüm yayımlamak değil, insanlarla söyleşi yapmak olduğunu fark edebilirsin. Yavaş ilerlemek her zaman bırakmak için bir neden değildir; ama şimdiye kadar harcadığın zaman da aynı düzeni sürdürmek zorunda olduğun anlamına gelmez. Emeğini boşa gitmiş saymadan önce şuna bak: Sonuçlar gerçekten mi yetersiz, yoksa artık önemsemediğin bir ölçüte göre mi değerlendiriyorsun?",
+   "love": "Düz geldiğinde Tılsım Yedilisi, sessizce gelişen bir ilişkiyi anlatabilir. İlişkinizi hâlâ aynı şekilde tarif etseniz de daha önce açmakta zorlandığın bir konuyu artık daha rahat dile getirdiğini fark edebilirsin. Ters geldiğinde beklemek, cevabını bilmen gereken bir soruyu ertelemenin yolu olabilir. Birbirinize zaman tanıyorsanız, o zamanın neye imkân vermesini beklediğinizi ikinizin de anlaması önemli.",
+   "career": "Bazı işlerin neye yaradığını anlamak için bir süre kullanılmaları gerekir. Yeni başlayanlar için hazırladığın bir rehber, onların artık hangi soruları sormak zorunda kalmadığını duyana dek küçük bir iş gibi görünebilir. Para işin içindeyse Tılsım Yedilisi, senin için hangi sonuçların önemli olduğunu düşünmeye çağırır. Bir proje gelir getirdiği hâlde beklediğinden fazla vaktini alabilir. Bu da onu sürdürmeye nasıl baktığını değiştirebilir.",
+   "advice": "Üzerinde çalıştığın şeyi değerlendirmek için bir gün belirle; böylece her gün yeniden karar vermek zorunda kalmazsın. O gün geldiğinde, değişen şeylere bak ve bunları başta gerçekten umduğun şeyle karşılaştır."
+  }
+ },
+ "tarot-pentacles-2": {
+  "eight-of-pentacles": {
+   "keys": [
+    "alıştırma",
+    "özveri",
+    "ustalık"
+   ],
+   "summary": "Tılsım Sekizlisi, dikkatle çalışarak becerini geliştirmeyi ve pek az kişinin fark ettiği ilerlemeyle gurur duymayı anlatır.",
+   "upright": "Bir müzik parçasını henüz temiz çalamadığın hâlde, nerede aksadığını duymaya başladığın bir an vardır. Tılsım Sekizlisi tam da böyle bir ilerlemeye değer verir. Kartta bir zanaatkâr, tezgâhının başında bir paranın üzerine yıldız işler. Bitirdiği parçalar hemen yanı başında asılıdır. Onca işi tamamlamış olması, sıradaki çizginin daha az özen istediği anlamına gelmez.\n\nKart düz geldiğinde, öğrendiklerinin yerleşmesi için kendine zaman tanımanı önerir. Parçayı baştan sona bir daha çalmak yerine takıldığın birkaç ölçüyü tekrarlayabilir ya da birinden ellerini nasıl kullandığına bakmasını isteyebilirsin. Buradaki tatmin, somut bir değişimden gelir: Bir zamanlar bütün dikkatini isteyen bir hareket artık sana tanıdık gelmeye başlar.",
+   "reversed": "Çözüm her zaman daha uzun çalışmak değildir. Tılsım Sekizlisi ters geldiğinde, artık sana bir şey öğretmeyen bir yöntemi tekrarladığını ya da bitmiş işi birine göstermeye çekindiğin için ayrıntılarla uğraşıp durduğunu düşündürebilir. Bazen de temel adımları aceleye getirip aynı hataların neden geri döndüğüne şaşırırsın. Hevesin kırıldıysa hangi koşullarda çalıştığına bak. Yorgun bir akşam yaptığın deneme, dinlenmişken ve neyi düzeltmen gerektiğini bilerek yaptığın bir deneme kadar öğretici olmayabilir. O işte iyi olmadığına karar vermeden önce alıştırmayı değiştir.",
+   "love": "Tılsım Sekizlisi düz geldiğinde, ilişkide neyin gerçekten işe yaradığını öğrenmeye çağırır. İkiniz de sakinleştikten sonra yarım kalan bir konuşmaya dönmek, bir kez daha büyük sözler vermekten daha çok işe yarayabilir. Biriyle görüşüyorsan, senin hakkında öğrendiklerini davranışlarına yansıtıp yansıtmadığına dikkat et. Kart ters geldiğinde, ilişkiyi bitirilecek bir iş gibi ele aldığını ya da aranızdaki sorunları çözme yükünü tek başına üstlendiğini düşündürebilir. Emek önemli, ama neye yaradığını da görebilmelisin.",
+   "career": "İş hayatında bu kart, beceri kazandıran gündelik işlere dikkat çeker: bir aracı iyi kullanmayı öğrenmek, bir taslakla ilgili görüş almak ya da bir hatayı başkası fark etmek zorunda kalmadan yakalamak. Daha zor işlere hazır olman, tam da sıradan görevlere gösterdiğin özenin sonucu olabilir. Para söz konusu olduğunda kart, aldığın ücretin ya da gördüğün takdirin yalnızca harcadığın zamanı değil, işe kattığın beceriyi de yansıtıp yansıtmadığını düşündürür.",
+   "advice": "Yaptığın işte geliştirmek istediğin tek bir noktayı seç. Sonra neyin değiştiğini nasıl fark edeceğini belirle."
+  },
+  "nine-of-pentacles": {
+   "keys": [
+    "bağımsızlık",
+    "rahatlık",
+    "kendi ayakları üzerinde durmak"
+   ],
+   "summary": "Tılsım Dokuzlusu, kendi kararlarını verebilmenin ve emek vererek kazandığın rahatlığın tadını çıkarmanın değerini hatırlatır.",
+   "upright": "Takviminde başkasına ait hiçbir planın olmadığı bir cumartesi düşün. O gün gerçekten sana ait olsa ne yapmak isterdin? Tılsım Dokuzlusu bu sakin keyfi anlatır. Kartta zarif bir figür, eldivenli eline konmuş bir doğanla bağda durur. Asmaların arasında paralar görünür. Görüntüde bolluk kadar, kendi başına olmaktan memnun birinin rahatlığı da vardır.\n\nKart düz geldiğinde, kendi ihtiyaçlarını karşılamayı bilmenin sana açtığı alanı gösterebilir. Bu özgürlük, evini kendi zevkine göre düzenlemek ya da uzun bir açıklama yapmadan bir daveti geri çevirmek kadar sade olabilir. Kendi ayaklarının üzerinde durmak, her şeyi tek başına yapmak demek değildir. Yardım ya da arkadaşlık kabul ederken de nasıl yaşayacağına sen karar verebilirsin.",
+   "reversed": "Dışarıdan rahat görünmekle kendini özgür hissetmek aynı şey değildir. Tılsım Dokuzlusu ters geldiğinde, etkileyici görünen ama zamanını nasıl geçireceğine pek söz hakkı bırakmayan bir hayatı anlatabilir. Belki belli bir yaşam biçimini sürdürmek için yeni sorumluluklar üstlenip duruyorsun. Belki de emek vererek kazandığın bir şeyin tadını çıkarırken suçluluk duyuyorsun. Bazen de bağımsızlığını öyle sıkı korursun ki içten bir yardım teklifi bile sana müdahale gibi gelir. Hangi rahatlıkların hayatını daha çok sana ait kıldığına, hangilerininse yalnızca iyi görünmek için çaba istediğine dikkat et.",
+   "love": "Tılsım Dokuzlusu düz geldiğinde, aşkın yanında kendine ait bir hayatın da olabileceğini hatırlatır. Bir akşamı kendi ilgi alanlarına ayırmak, bir şeylerin eksik olduğunun işareti değil, başlı başına bir keyif olabilir. Bekârsan, biriyle tanışmaya çalışırken bu keyifleri askıya alman gerekmez. Kart ters geldiğinde, bir ilişkide kendini kaybetme korkusunu ya da aslında daha çok yakınlık istediğin hâlde birini hayatına almakta zorlandığını düşündürebilir.",
+   "career": "İş hayatında Tılsım Dokuzlusu, becerinin sana hangi seçimleri yapma alanı açtığına bakar. Belki gününü zihninin en açık olduğu saatlere göre düzenleyecek deneyimin, belki de üstleneceğin projeleri seçebilecek güvenin vardır. Para konusunda kart, rahatlığın senin için günlük hayatta neye benzediğini sorar. Sana nefes alacak zaman bırakan bir düzen, gösterişli bir unvandan daha değerli gelebilir.",
+   "advice": "Sırf hoşuna gittiği için seçtiğin bir şeyin tadını çıkarmaya zaman ayır. O zamanı verimli geçirmek zorunda değilsin."
+  },
+  "ten-of-pentacles": {
+   "keys": [
+    "miras",
+    "aile bağları",
+    "kalıcı güvence"
+   ],
+   "summary": "Tılsım Onlusu, bir ailenin ya da topluluğun birlikte kurduğu düzene ve gelecek kuşaklara neyi aktarmak istediğine bakar.",
+   "upright": "Bazı şeylerin oluşması bir ömürden uzun sürer: bir aile işletmesi, herkesin sevdiği bir ev ya da insanlara yeniden bir araya gelmek için sebep veren bir gelenek. Tılsım Onlusu’nda yaşlı bir figür, iki köpekle birlikte kemerli bir geçidin yanında oturur. Yakında bir çift ve bir çocuk, arkalarında da aile evi vardır. Karttaki paralar tek bir kişiye ait görünmez; sahnenin dört bir yanına yayılmıştır.\n\nKart düz geldiğinde, insanların birlikte kurup sürdürdüğü güveni anlatır. Akrabaların eski fotoğrafları ayırmak için toplanıp sonunda fotoğraftakilerin adlarını bir yere yazması ya da bir topluluğun yeni katılanlara işlerin nasıl yürüdüğünü öğretmesi buna örnek olabilir. Burada zenginlik yalnızca mal mülk değildir. Bilgi, güvenebileceğin bağlar ve seni bekleyen, geldiğinde de sevinen insanların olduğu bir yer de bu zenginliğe dahildir.",
+   "reversed": "Kuşaktan kuşağa aktarılan her şeyi sürdürmek gerekmez. Tılsım Onlusu ters geldiğinde, bir zamanlar anlamlı olan ama bugün onu sürdürenlere fazla yük bindiren bir aile beklentisini gündeme getirebilir. Ortak bir evde kimin söz sahibi olduğu tartışma konusu olabilir. Ya da kimse açıkça söylemese de destek görmenin şartı söz dinlemektir. Bazen de sorun, herkesin bir düzenin nasıl işlediğini başka birinin bildiğini sanmasıdır. Bu kart, içinde bulunduğun grubun neye güvence dediğine, bu düzenin kime yaradığını ve oraya ait hissetmek için hangi koşulların aslında gereksiz olduğunu düşünmeye çağırır.",
+   "love": "Tılsım Onlusu düz geldiğinde, dikkati ilişkinin çevresinde kurulan hayata çevirir: aile bağlarına, ortak geleneklere ve sofranda görmek isteyeceğin insanlara. Biriyle görüşüyorsan, yuva anlayışı sana yakın gelen birini arıyor olabilirsin. Kart ters geldiğinde, akrabaların beklentileri ikinizin ne istediğini gölgede bırakabilir. Ya da biriniz, birbirinize bağlı olmanın kendi ailesinde gördüğü düzeni sürdürmek anlamına geldiğini varsayabilir.",
+   "career": "Bu kart iş hayatına uzun vadeden bakar. Bir aile işletmesini ya da değerli deneyimi birkaç kişinin hafızasında kalan bir ekibi akla getirebilir. Yeni bir iş arkadaşına bir sürecin yalnızca nasıl yürüdüğünü değil, neden öyle yürüdüğünü de anlatmak, o bilginin kaybolmamasını sağlar. Para konusunda kart ortak kaynaklara bakmayı önerir: Bu kaynaklar neyi ayakta tutuyor, onlarla kim ilgileniyor ve herkes düzenin nasıl işlediğini biliyor mu?",
+   "advice": "Kendine sor: Neyi senden sonrakilere aktarmaktan gurur duyardın, neyi tekrarlamamak sana iyi gelirdi?"
+  },
+  "page-of-pentacles": {
+   "keys": [
+    "merak",
+    "öğrenme",
+    "yeni fırsat"
+   ],
+   "summary": "Tılsım Prensi, bir işe yeni başlamanın keyfini ve ilgini çeken bir şeyi deneyerek tanımanın değerini anlatır.",
+   "upright": "Bunu gerçekten denesem nasıl olur? Tılsım Prensi’nin sorusu budur. Kartta bir genç, çayırda iki eliyle yukarı kaldırdığı parayı inceler. Uzakta sürülmüş bir tarla görünür. Genç henüz parayla bir şey yapmış değildir. Şimdilik ona duyduğu merak, başlı başına ilgiyi hak eder.\n\nTılsım Prensi düz geldiğinde, aklındaki bir fikir öğrenebileceğin bir şeye dönüşmeye başlamış olabilir. Haftalardır başkalarının yaptığı seramikleri beğeniyle izliyorsan, belki bir tanışma atölyesine yazılıp ilk kez kile dokunursun. Bunun ciddi bir uğraşa dönüşüp dönüşmeyeceğini bilmek zorunda değilsin. Yeni başlamanın güzel yanı, sadece bakarak öğrenemeyeceğin şeyleri deneyerek öğrenmektir.",
+   "reversed": "Bütün bir akşamı kursları karşılaştırarak geçirip sonunda öğrenmeye bir adım bile yaklaşmamış olabilirsin. Tılsım Prensi ters geldiğinde, hazırlık yaparken asıl işi ertelediğini ya da ilk denemede elin alışmadı diye vazgeçtiğini düşündürebilir. Bazen de ortada gerçek bir engel vardır: Ders sen işteyken yapılıyordur ya da anlatım, henüz bilmediğin şeyleri bildiğini varsayıyordur. Gecikmeyi yeterince istekli olmadığının kanıtı saymadan önce neyin önüne çıktığını belirle. Sana uygun başlangıç, düşündüğünden daha küçük ya da daha az resmî olabilir.",
+   "love": "Tılsım Prensi düz geldiğinde, birini gündelik hayatın içinde tanımaya merak duyar. Birlikte pazara gitmek, özenle planlanmış bir buluşmada öğrenemeyeceğin bir şeyi gösterebilir: Mesela araya sessizlik girdiğinde sohbetin ne kadar rahat yeniden başladığını. Uzun süredir devam eden bir ilişkideyse, iyi tanıdığını düşündüğün biri hakkında yeni bir şey öğrenmeye işaret edebilir. Kart ters geldiğinde, merak mesajlaşma ve ihtimallerle sınırlı kalabilir; buluşmak için somut bir plan yapmaya pek istek olmayabilir.",
+   "career": "Bir işe giriş niteliğindeki görev, bir gün boyunca deneyimli birini iş başında izlemek ya da kısa bir kurs Tılsım Prensi’ne uygundur. Bir işi kimliğinin parçası hâline getirmeden önce, o işi yapmanın nasıl hissettirdiğini görmek yararlı olabilir. Fazla basit sandığın sorular, bütün sürecin nasıl işlediğini anlamana yardım edebilir. Para konusunda bu kart, karşındakini tanımakla ilgilidir; örneğin maaş bordrondaki kalemlerin ne anlama geldiğini öğrenmek gibi.",
+   "advice": "İlgini çeken şeyi denemek için küçük bir adım seç. Devam etmek isteyip istemediğine deneyiminden yola çıkarak karar ver."
+  },
+  "knight-of-pentacles": {
+   "keys": [
+    "güvenilirlik",
+    "sabır",
+    "sözünü tutmak"
+   ],
+   "summary": "Tılsım Şövalyesi, ilk heves geçtikten sonra da verdiğin sözleri hatırlayıp gereğini yapmanı sağlayan istikrarlı dikkati temsil eder.",
+   "upright": "Sadece üç kişinin geleceği haftalarda bile her perşembe salonu açacağına güveneceğin birini düşün. Tılsım Şövalyesi, yerinden kıpırdamayan güçlü bir atın üzerinde, elindeki paraya bakar. Arkasında sürülmüş tarlalar vardır. Sahnede aceleye yer yoktur. Şövalyenin dikkati gösterişli bir giriş yapmakta değil, önündeki iştedir.\n\nTılsım Şövalyesi düz geldiğinde, güvenilirlik hızdan daha önemlidir. Belki kararların çoktan verildiği ve sana düşenin düzenli olarak gelip işini yapmak olduğu bir dönemdesin. İşe yarayan bir düzeni sürdürmek de insana tatmin verebilir. Bu kart için, tekrar tekrar tutabildiğin makul bir söz, bir kere verilmiş büyük bir sözden daha değerlidir.",
+   "reversed": "Bazen bir alışkanlık, onu başlatan neden ortadan kalktıktan sonra da sürer. Tılsım Şövalyesi ters geldiğinde, işe yarayan bir düzeni mi koruduğunu, yoksa onu değiştirmenin birini yarı yolda bırakmak gibi mi geldiğini sorar. Belki artık yerinde halledilmesi gerekmeyen bir iş için hâlâ uzun bir yol gidiyorsun. Bunun tam tersi de olabilir: Sıkıcı işleri hep listenin sonuna attığın için sorumluluklar birikiyordur. Alışkanlığın ardındaki söze bak. Her şeyi eskisi gibi yapmadan da o sözü tutabilirsin.",
+   "love": "Tılsım Şövalyesi düz geldiğinde, sevgi bazen partnerini zor bir günün beklediğini hatırlamak ve sonrasında ona zaman ayırmaktır. Biriyle görüşüyorsan, heyecanlı buluşmaların arasındaki sıradan günlerde de sözünü tutup tutmadığına bak. Kart ters geldiğinde, güvenilirlik yerini alışkanlıktan yapılan hareketlere bırakabilir: Haftayı birlikte planlamakta iyisinizdir ama birbirinize neyi dört gözle beklediğinizi pek sormazsınız. Birbirinizi iyi tanımanız, cevabı zaten bildiğiniz anlamına gelmez.",
+   "career": "Tılsım Şövalyesi, değeri biri yapmayı bıraktığında anlaşılan işlerle ilgilidir: stokları kontrol etmek, kayıtları güncel tutmak ya da vardiyayı devrederken gerekli bilgileri açıkça aktarmak gibi. Bu işler senin üzerindeyse, kart bunların ne kadar dikkat istediğini hatırlatır. Ayrıca iş düzeninin özenli çalışmayı destekleyip desteklemediğine ya da her aksaklığı senin yakalamana mı bel bağladığına bakmanı ister. Para konusunda vurgu, aksayana kadar pek dikkat çekmeyen düzenli yükümlülüklerdedir.",
+   "advice": "Her şey yolunda gittiğinde ancak tutabileceğin sözü değil, sıradan bir haftada da tutabileceğin sözü ver."
+  },
+  "queen-of-pentacles": {
+   "keys": [
+    "somut destek",
+    "beceriklilik",
+    "özen"
+   ],
+   "summary": "Tılsım Kraliçesi, özenin somut hâllerini bilir: bir yeri sıcak ve rahat kılmak da ne zaman dinlenmen gerektiğini fark etmek de buna dahildir.",
+   "upright": "Eve geç gelen biri için hazır yemek bırakmak, bazen ondan bütün gününü anlatmasını istemekten daha ince bir davranıştır. Tılsım Kraliçesi böyle bir özeni bilir. Güllerin sardığı bir kemerin altında, işlemeli bir tahtta oturur ve kucağında bir para tutar. Para elinin altındadır; işe yarayacağı yerde kullanmaya hazırdır.\n\nTılsım Kraliçesi düz geldiğinde, gündelik hayatı kolaylaştıran becerilere dikkat çeker. Bir odayı daha sıcak kılmayı ya da her şeyi üstlenmeden birine destek olmayı biliyor olabilirsin. Önemli olan iyi bir ev sahibi ya da yardımsever biri gibi görünmek değil, karşındaki kişinin neye ihtiyacı olduğunu fark etmektir. Aynı özeni kendine de gösterebilirsin.",
+   "reversed": "Neye ihtiyaç olduğunu hep sen fark ediyorsan, başkaları o işin senden ne götürdüğünü fark etmemeye başlayabilir. Tılsım Kraliçesi ters geldiğinde, zamanın ve sabrın azalırken vermeye devam ettiğini ya da birinin hayatında yer edinmek için hep işe yaramak zorunda hissettiğini düşündürebilir. Birine sormadan onun neyle rahat edeceğine karar verdiğinde, özen göstermek de kontrol etmeye dönüşebilir. İyilik yapmak görev gibi gelmeye başladıysa, seni en çok yoran kısmı adlandır. Belki de o sorumluluğu en başından beri tek başına taşıman gerekmiyordu.",
+   "love": "Tılsım Kraliçesi düz geldiğinde, sevgiyi karşındaki kişiye onu tanıdığını hissettiren davranışlarda gösterir. Kalabalık bir günün ardından sessizliğe ihtiyacı varsa, ona biraz alan açmak sürpriz hazırlamaktan daha sevgi dolu olabilir. Biriyle görüşüyorsan, bir ihtiyacını dile getirir getirmez özür dilemeden konuşabiliyor musun, buna dikkat et. Kart ters geldiğinde, bir taraf iki kişinin de gündelik işlerini düzenlerken kendisine de özen gösterildiğini hissetmeye pek fırsat bulamayabilir.",
+   "career": "Tılsım Kraliçesi, çalışma koşullarının yapılan işi nasıl etkilediğini fark eder. Yeni başlayan birine işi düzgünce devretmek, ona sadece \"Takılırsan sor\" demekten daha faydalıdır. Bu desteği sık sık sen veriyorsan, bunun görevinin bir parçası olarak görülüp görülmediğini düşün. Para konusunda kart, gündelik hayatı kolaylaştıran kaynaklara dikkat çeker. Senin rahat etmeni sağlayanlar da buna dahil.",
+   "advice": "Değer verdiğin birine göstereceğin özeni kendine de göster. Yardım istiyorsan, gününü gerçekten neyin kolaylaştıracağını açıkça söyle."
+  },
+  "king-of-pentacles": {
+   "keys": [
+    "istikrar",
+    "sorumlu yönetim",
+    "cömertlik"
+   ],
+   "summary": "Tılsım Kralı, kurduğun güvenceyle ne yaptığını ve sorumluluk taşırken elindekileri nasıl paylaştığını sorar.",
+   "upright": "Son sözün sende olması, karar verirken neyi hesaba katman gerektiğini değiştirir. Tılsım Kralı, yönetici için küçük bir zahmetin başkaları için her gün tekrarlanan bir yüke dönüşebileceğini bilir. Kartta kral, asmaların arasında işlemeli bir tahtta oturur. Dizinde bir para, elinde bir asa, arkasında da bir kale vardır. Elinde hem kaynak hem yetki vardır.\n\nTılsım Kralı düz geldiğinde, elindekini gösterişe gerek duymadan kullanabilmenin verdiği güveni anlatır. Dükkânın açık kaldığı saatleri uzatmadan önce adil bir vardiya düzeni kuran bir işletme sahibini düşün. Fazladan çalışmanın ekibi için ne anlama geldiğini bilir. Bu kartın gücü, ilk övgüler ya da kısa vadeli kazanç geride kaldığında da anlamını koruyan kararlar verebilmektedir.",
+   "reversed": "Kaynakları elinde tutan kişi bunları son sözü söylemek için kullandığında, güvence herkes için aynı şeyi ifade etmez. Tılsım Kralı ters geldiğinde, karşılığında bir şey beklenen cömertliği ya da daha az yetkisi olan birinin fikrini dinlemeye yanaşmamayı anlatabilir. Başarılı görünmenin yükü ağırlaşsa bile o görüntüyü korumak için kendine baskı yapıyor da olabilirsin. Her değişiklik kurduğun düzene tehdit gibi görünüyorsa, kimin gözündeki yerini kaybetmekten çekindiğini düşün. Konumunu korumakla, sorumluluğundaki şeye iyi bakmak her zaman aynı değildir.",
+   "love": "Tılsım Kralı düz geldiğinde, iki tarafın da kendinden ödün vermeden güvende hissedebildiği bir bağlılığı anlatır. Partnerin sana somut destek sunarken neye ihtiyacın olduğuna karar verme hakkına da saygı duyabilir. Biriyle görüşüyorsan, aranızda gelir ya da nüfuz farkı olduğunda bunu nasıl ele aldığına dikkat et. Kart ters geldiğinde, bir hediye ya da iyilik bir baskı aracına dönüşebilir. Geçimi sağlayan taraf olmak da tek başına karar vermenin gerekçesi olarak kullanılabilir.",
+   "career": "Yönetici konumundaysan, Tılsım Kralı yalnızca siparişler yağarken değil, işler yavaşladığında da mantıklı kalan kararlara dikkat çeker. Bir yöneticiye bağlı çalışıyorsan, onun karar verme biçiminin hangi yanlarını örnek almak isteyeceğini, hangilerini istemeyeceğini düşün. Para konusunda kart, sana gerçekten seçenek sunan kaynaklarla asıl işlevi başarılı görünmeni sağlamak olan eşyalar arasındaki farka bakar.",
+   "advice": "Bir başkasından daha çok söz hakkın ya da kaynağın varsa, bu imkânı onun yerine karar vermeden kullan."
   }
  }
 }

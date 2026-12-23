@@ -6,6 +6,7 @@
  * made from docs/tarot-art-prompts.md. A card without a picture yet shows its icon.
  */
 import type { Locale } from "../i18n/locales";
+import { RANKS, SUITS, type Suit } from "../lib/guides-source";
 
 export type TarotIcon =
   | "book-open" | "flower-2" | "crown" | "key" | "heart" | "shield" | "infinity" | "lamp" | "ship-wheel" | "scale"
@@ -20,8 +21,8 @@ export interface TarotCard {
   meaning: Record<Locale, string>;
 }
 
-/** The deck's pictures by card number, from the files in src/assets/tarot/ named NN-….png. */
-const pictures = import.meta.glob<{ default: ImageMetadata }>("../assets/tarot/[0-9][0-9]-*.png", { eager: true });
+/** The deck's pictures by card number, from the files in src/assets/tarot/ named NN-….png (majors) or .webp (minors). */
+const pictures = import.meta.glob<{ default: ImageMetadata }>("../assets/tarot/[0-9][0-9]-*.{png,webp}", { eager: true });
 export const tarotPicture = (n: number): ImageMetadata | undefined =>
   Object.entries(pictures).find(([path]) => path.split("/").pop()!.startsWith(`${String(n).padStart(2, "0")}-`))?.[1].default;
 
@@ -35,7 +36,30 @@ export const YES_NO: Record<number, TarotAnswer> = {
   0: "yes", 1: "yes", 2: "maybe", 3: "yes", 4: "yes", 5: "yes", 6: "yes", 7: "yes", 8: "yes", 9: "maybe", 10: "yes",
   11: "maybe", 12: "maybe", 13: "no", 14: "yes", 15: "no", 16: "no", 17: "yes", 18: "maybe", 19: "yes", 20: "yes",
   21: "yes",
+  ...Object.fromEntries([
+    //          ace    two     three  four    five   six     seven    eight  nine     ten    page     knight   queen    king
+    /* wands */ "yes", "maybe", "yes", "yes", "no", "yes", "yes", "yes", "maybe", "no", "yes", "yes", "yes", "yes",
+    /* cups */ "yes", "yes", "yes", "maybe", "no", "yes", "maybe", "no", "yes", "yes", "yes", "yes", "yes", "yes",
+    /* swords */ "yes", "maybe", "no", "maybe", "no", "maybe", "no", "no", "no", "no", "maybe", "maybe", "maybe", "maybe",
+    /* pentacles */ "yes", "maybe", "yes", "maybe", "no", "yes", "maybe", "yes", "yes", "yes", "yes", "yes", "yes", "yes",
+  ].map((a, i) => [22 + i, a as TarotAnswer])),
 };
+
+/** The Minor Arcana's names (22-77, in the order of TAROT_SLUGS): rank and suit put together as each language says it. */
+const NAMES: Record<Locale, { ranks: string; suits: Record<Suit, string>; name: (rank: string, suit: string) => string }> = {
+  en: { ranks: "Ace Two Three Four Five Six Seven Eight Nine Ten Page Knight Queen King", suits: { wands: "Wands", cups: "Cups", swords: "Swords", pentacles: "Pentacles" }, name: (r, s) => `${r} of ${s}` },
+  es: { ranks: "As Dos Tres Cuatro Cinco Seis Siete Ocho Nueve Diez Sota Caballero Reina Rey", suits: { wands: "Bastos", cups: "Copas", swords: "Espadas", pentacles: "Oros" }, name: (r, s) => `${r} de ${s}` },
+  tr: { ranks: "Ası İkilisi Üçlüsü Dörtlüsü Beşlisi Altılısı Yedilisi Sekizlisi Dokuzlusu Onlusu Prensi Şövalyesi Kraliçesi Kralı", suits: { wands: "Değnek", cups: "Kupa", swords: "Kılıç", pentacles: "Tılsım" }, name: (r, s) => `${s} ${r}` },
+  ar: { ranks: "آس اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة غلام فارس ملكة ملك", suits: { wands: "العصي", cups: "الكؤوس", swords: "السيوف", pentacles: "الخماسيات" }, name: (r, s) => (/^(آس|غلام|فارس|ملك)/.test(r) ? `${r} ${s}` : `${r} من ${s}`) },
+  ru: { ranks: "Туз Двойка Тройка Четвёрка Пятёрка Шестёрка Семёрка Восьмёрка Девятка Десятка Паж Рыцарь Королева Король", suits: { wands: "Жезлов", cups: "Кубков", swords: "Мечей", pentacles: "Пентаклей" }, name: (r, s) => `${r} ${s}` },
+};
+
+/** A card's name by its number, of all 78. */
+export function tarotName(n: number, lang: Locale): string {
+  if (n < 22) return MAJOR_ARCANA.find((c) => c.n === n)!.name[lang];
+  const w = NAMES[lang], i = n - 22;
+  return w.name(w.ranks.split(" ")[i % RANKS.length]!, w.suits[SUITS[Math.floor(i / RANKS.length)]!]);
+}
 
 export const MAJOR_ARCANA: TarotCard[] = [
   {

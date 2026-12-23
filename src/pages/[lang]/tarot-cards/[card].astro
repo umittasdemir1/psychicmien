@@ -8,8 +8,8 @@ import Base from "../../../layouts/Base.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
-import { MAJOR_ARCANA, YES_NO, tarotPicture } from "../../../data/tarot";
-import { TAROT_SLUGS, cardSlug, fill, guide, paras, type TarotSlug } from "../../../lib/guides";
+import { YES_NO, tarotPicture } from "../../../data/tarot";
+import { TAROT_SLUGS, fill, guide, paras, tarotCard, type TarotSlug } from "../../../lib/guides";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 
 export function getStaticPaths() {
@@ -19,25 +19,26 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Locale;
 const slug = Astro.params.card as TarotSlug;
 const n = TAROT_SLUGS.indexOf(slug);
-const c = MAJOR_ARCANA.find((x) => x.n === n)!;
+const c = tarotCard(n, lang);
 const t = useT(lang);
 const g = guide(lang);
 const text = g.card(slug);
-const name = c.name[lang];
+const name = c.name;
 const picture = tarotPicture(n);
 const answer = YES_NO[n] ?? "maybe";
-const prev = MAJOR_ARCANA.find((x) => x.n === (n + 21) % 22)!;
-const next = MAJOR_ARCANA.find((x) => x.n === (n + 1) % 22)!;
-const prevHref = localeUrl(lang, `tarot-cards/${cardSlug(prev.n)}`);
-const nextHref = localeUrl(lang, `tarot-cards/${cardSlug(next.n)}`);
+const all = TAROT_SLUGS.length;
+const prev = tarotCard((n + all - 1) % all, lang);
+const next = tarotCard((n + 1) % all, lang);
+const prevHref = localeUrl(lang, `tarot-cards/${prev.slug}`);
+const nextHref = localeUrl(lang, `tarot-cards/${next.slug}`);
 // drawn in this order: the side cards first, this card on top of them
 const deck = [
-  { side: "prev", href: prevHref, name: prev.name[lang], picture: tarotPicture(prev.n) },
-  { side: "next", href: nextHref, name: next.name[lang], picture: tarotPicture(next.n) },
+  { side: "prev", href: prevHref, name: prev.name, picture: tarotPicture(prev.n) },
+  { side: "next", href: nextHref, name: next.name, picture: tarotPicture(next.n) },
   { side: "cur", href: localeUrl(lang, `tarot-cards/${slug}`), name, picture },
 ];
 const title = fill(g.ui.cardSeoTitle, { card: name });
-const description = text?.summary ?? c.meaning[lang];
+const description = c.summary;
 const pageUrl = new URL(localeUrl(lang, `tarot-cards/${slug}`), Astro.site).href;
 const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("nav.home"), href: localeUrl(lang) },
@@ -77,7 +78,7 @@ const sections: [string, string | undefined][] = [
         {picture && <Image class="card-hero-art" src={picture} alt={name} widths={[280, 560]} sizes="(max-width: 640px) 52vw, 280px" loading="eager" />}
         <div class="card-hero-copy">
           <h1>{name}</h1>
-          <p class="eyebrow">{g.ui.keywords}: {c.keys[lang].join(" · ")}</p>
+          <p class="eyebrow">{g.ui.keywords}: {c.keys.join(" · ")}</p>
           <p class="lead">{description}</p>
         </div>
       </div>
@@ -103,7 +104,7 @@ const sections: [string, string | undefined][] = [
       <!-- The deck: the previous and next cards fanned out behind this one, each named in the empty lower part of its
            picture; the chevrons and the side cards go to them. -->
       <nav class="card-deck" aria-label={g.ui.allCards}>
-        <a class="deck-chev" href={prevHref} aria-label={`${g.ui.prevCard}: ${prev.name[lang]}`}><ChevronLeft size={26} stroke-width={1.75} class="flip" aria-hidden="true" /></a>
+        <a class="deck-chev" href={prevHref} aria-label={`${g.ui.prevCard}: ${prev.name}`}><ChevronLeft size={26} stroke-width={1.75} class="flip" aria-hidden="true" /></a>
         <div class="deck">
           {deck.map((d) => (
             <a class={`deck-card ${d.side}`} href={d.href} aria-current={d.side === "cur" ? "page" : undefined} aria-label={d.side === "cur" ? undefined : `${d.side === "prev" ? g.ui.prevCard : g.ui.nextCard}: ${d.name}`}>
@@ -112,7 +113,7 @@ const sections: [string, string | undefined][] = [
             </a>
           ))}
         </div>
-        <a class="deck-chev" href={nextHref} aria-label={`${g.ui.nextCard}: ${next.name[lang]}`}><ChevronRight size={26} stroke-width={1.75} class="flip" aria-hidden="true" /></a>
+        <a class="deck-chev" href={nextHref} aria-label={`${g.ui.nextCard}: ${next.name}`}><ChevronRight size={26} stroke-width={1.75} class="flip" aria-hidden="true" /></a>
       </nav>
       <p class="deck-all"><a href={localeUrl(lang, "tarot-cards")}>{g.ui.allCards}</a></p>
     </div>

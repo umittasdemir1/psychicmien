@@ -202,9 +202,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       harfler ve en çok aranan rüyalar tek satır (oklu); iç sayfalarda eşit aralık; harf sayfalarında 30'ar 30'ar rüya.
 - [ ] #11 **[Sen]** Wizy'yi dene: üye olarak (bir rüya da yaz) ve üye olmadan.
 - [ ] #50 **[Sen + Ben]** 29 round illustrations in the tarot deck's style (user's choice, 2026-12-23: the line icons are not illustrative enough): the 12 signs, replacing `public/images/zodiac/*.svg` everywhere, and the sign pages' facts (4 elements, 3 qualities, 10 planets) in `SignTiles`. ChatGPT draws them (`docs/sign-art-prompts.txt`, folder on the desktop); squares cut to circles by CSS, built through `astro:assets`.
-- [ ] #37 **[Sen + Ben]** 56 minör tarot kartı: resimleri ChatGPT yapıyor (talimat `docs/tarot-art-prompts-minor.txt`);
-      2026-12-23'te kontrol edildi: 56'sı da tamam (26 düzeltildi, beş değnek); 22 ve 64'ün altındaki otlar eklenirken silinir.
-      **[Ben]** sonra 5 dilde anlamlarını yazıp `src/assets/tarot/`'a ve siteye eklemek (numaralar 22–77, majörlerin devamı).
+- [x] #37 **[Sen + Ben]** (2026-12-23) 56 minör tarot kartı: resimleri ChatGPT çizdi (`docs/tarot-art-prompts-minor.txt`), WebP olarak `src/assets/tarot/`'ta (22–77); anlamları gpt-6.2-sol yazdı ve çevirdi (`npm run gen:guides`, `tarot-{suit}-{1|2}` bölümleri); 280 yeni sayfa. Ücretsiz çekim 22 kartla kalır (78 kart telefonda sıkışır).
 - [ ] #14 **[Sen]** Kahve falı sayfasına fincanlı çizim (`src/assets/banners/coffee.webp`).
 - [ ] #24 **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:

@@ -5,14 +5,23 @@
  */
 
 /** The 22 Major Arcana by number, as they appear in addresses (/{lang}/tarot-cards/the-fool/). */
-export const TAROT_SLUGS = [
+const MAJOR_SLUGS = [
   "the-fool", "the-magician", "the-high-priestess", "the-empress", "the-emperor", "the-hierophant", "the-lovers",
   "the-chariot", "strength", "the-hermit", "wheel-of-fortune", "justice", "the-hanged-man", "death", "temperance",
   "the-devil", "the-tower", "the-star", "the-moon", "the-sun", "judgement", "the-world",
 ] as const;
-export type TarotSlug = (typeof TAROT_SLUGS)[number];
 
-/** English names and keywords, for the writing script (the site takes them from src/data/tarot.ts). */
+/** The Minor Arcana go on from there: 22 Ace of Wands … 35 King of Wands, then Cups, Swords and Pentacles (… 77). */
+export const SUITS = ["wands", "cups", "swords", "pentacles"] as const;
+export const RANKS = ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"] as const;
+export type Suit = (typeof SUITS)[number];
+export type Rank = (typeof RANKS)[number];
+export type TarotSlug = (typeof MAJOR_SLUGS)[number] | `${Rank}-of-${Suit}`;
+
+/** All 78 cards by number, as they appear in addresses. */
+export const TAROT_SLUGS: readonly TarotSlug[] = [...MAJOR_SLUGS, ...SUITS.flatMap((s) => RANKS.map((r) => `${r}-of-${s}` as const))];
+
+/** The Major Arcana's English names and keywords, for the writing script (the site takes them from src/data/tarot.ts). */
 export const TAROT_EN: [string, string][] = [
   ["The Fool", "new start, trust, freedom"], ["The Magician", "willpower, skill, action"], ["The High Priestess", "intuition, secrets, inner voice"],
   ["The Empress", "abundance, care, creativity"], ["The Emperor", "structure, stability, authority"], ["The Hierophant", "tradition, guidance, belief"],
@@ -114,9 +123,19 @@ export const GUIDE_UI_EN = {
   guides: "Guides",
   // tarot card meanings
   tarotTitle: "Tarot Card Meanings",
-  tarotLead: "The 22 cards of the Major Arcana, from our own illustrated deck: what each one means upright and reversed, in love, at work and as a yes or no.",
-  tarotSeoTitle: "Tarot Card Meanings: All 22 Major Arcana Cards",
-  tarotSeoDescription: "What every Major Arcana tarot card means upright and reversed, in love, in work and money, and as a yes or no answer. Illustrated, plain and free.",
+  tarotLead: "All 78 cards of our own illustrated deck: what each one means upright and reversed, in love, at work and as a yes or no.",
+  tarotSeoTitle: "Tarot Card Meanings: All 78 Cards, Illustrated",
+  tarotSeoDescription: "What each of the 78 tarot cards means upright and reversed, in love, in work and money, and as a yes or no answer. Illustrated, plain and free.",
+  major: "Major Arcana",
+  majorText: "The big turning points and lessons of a life.",
+  wands: "Wands",
+  wandsText: "Energy, ideas and the will to act.",
+  cups: "Cups",
+  cupsText: "Feelings, love and relationships.",
+  swords: "Swords",
+  swordsText: "Thoughts, words and hard decisions.",
+  pentacles: "Pentacles",
+  pentaclesText: "Work, money and everyday life.",
   cardSeoTitle: "{card} Tarot Card Meaning: Upright, Reversed, Love",
   keywords: "Keywords",
   upright: "Upright",

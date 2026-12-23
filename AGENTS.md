@@ -105,7 +105,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (new order, refund, dispute; the panel: a reading not written, an order past the delivery promise). `api/src/mails.ts`
   and the panel's `src/lib/wizy/{delivery,mails}.ts`; the shared look is `frame()` in `api/src/email.ts`. A promise
   in an email must match the delivery and refund policies.
-- **Guides** (2026-12-22): tarot card meanings (`/{lang}/tarot-cards/`, `/{lang}/tarot-cards/{card}/`), the zodiac
+- **Guides** (2026-12-22): tarot card meanings (`/{lang}/tarot-cards/`, `/{lang}/tarot-cards/{card}/`; all 78 cards since
+  2026-12-23: numbers and slugs in `guides-source.ts`, names and yes-or-no answers in `src/data/tarot.ts`; the free draw uses the 22 majors), the zodiac
   profile on each sign page, the Turkish coffee guide and symbol dictionary (`/{lang}/coffee-reading/`, `…/symbols/`) and
   the "which reading" quiz (`/{lang}/which-reading/`). Their words are in `src/data/guides/{lang}.json`, written once by
   `npm run gen:guides` (English, then translated; a part already there is kept) and edited by hand since; what does not
