@@ -13,16 +13,15 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { LOCALES, type Locale } from "../src/i18n/locales.ts";
 import { SIGN_NAMES, SIGN_SLUGS } from "../src/lib/zodiac.ts";
+import { VOICE } from "./lib/voice.ts";
 import { GUIDE_UI_EN, QUIZ_EN, SUITS, TAROT_EN, TAROT_SLUGS } from "../src/lib/guides-source.ts";
 
 const DIR = new URL("../src/data/guides/", import.meta.url);
 const LANGUAGE: Record<Locale, string> = { en: "English", es: "Spanish", tr: "Turkish", ar: "Arabic", ru: "Russian" };
 type Json = Record<string, unknown>;
 
-const RULES = `You write for WizyClub, a website of personal tarot, psychic and Turkish coffee readings by a reader called Mien.
-Voice: warm, clear and grounded, like a thoughtful reader explaining to one person. Plain words; no clichés ("the stars align", "the universe has a plan"); no fake mysticism.
-Never promise outcomes, never predict death, illness, accidents or disasters; no medical, legal or financial advice. Readings are for reflection and entertainment.
-Never mention any marketplace or other website. Do not invent statistics or history you are not sure of.
+const RULES = `${VOICE}
+Do not invent statistics or history you are not sure of.
 Answer with a JSON object only, exactly in the shape asked.`;
 
 async function ask(instructions: string, input: string): Promise<Json> {

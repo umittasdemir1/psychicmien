@@ -458,6 +458,21 @@ main > .screen:has(.tarot-table) {
   opacity: 0;
 }
 
+/* The name is on the card; as a heading it shows only on phones, where the texts stand apart from the cards. */
+.slot-name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.slot-more {
+  justify-self: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .slot-meaning {
   margin: 0;
   hyphens: auto;
@@ -550,9 +565,47 @@ main > .home-readings {
     letter-spacing: 0.06em;
   }
 
-  .slot-meaning {
-    font-size: 0.85rem;
-    line-height: 1.45;
+  /* The three cards in a row, then their texts under one another, as wide as the screen, each under its place and name. */
+  .tarot-slot {
+    display: contents;
+  }
+
+  .slot-label {
+    order: 1;
+    text-align: center;
+  }
+
+  .slot-card {
+    order: 2;
+  }
+
+  .slot-text {
+    order: 3;
+    grid-column: 1 / -1;
+    gap: 0.3rem;
+    max-inline-size: none;
+    margin-block-start: 0.9rem;
+    text-align: start;
+  }
+
+  .slot-text::before {
+    content: attr(data-place);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .slot-name {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .slot-more {
+    justify-self: start;
   }
 }
 

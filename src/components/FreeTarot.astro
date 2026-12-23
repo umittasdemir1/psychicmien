@@ -4,7 +4,8 @@
 // guidance: a picture and a name each); the 22 Major Arcana lie face down in one pile until then. Once a kind is chosen
 // the pile is shuffled and dealt out from left to right in a gentle arc (two rows on phones); the visitor picks three,
 // which rise from the spread. Only then does the room for the reading open: the three fly to their places and turn over
-// one after the other, name and keywords on the card and the meaning beside it (in the yes-or-no reading also each
+// one after the other, name and keywords on the card and under it what it says in that place (on phones the
+// three texts follow one another under the three cards) (in the yes-or-no reading also each
 // card's answer and the answer of the three). About one card in three comes reversed (#51): its picture upside down,
 // its name still upright, in the picture's empty part, now at the top; then a link on to the shop's tarot readings. Choosing a kind again
 // gathers the deck and starts a new reading. Cards and texts: src/data/tarot.ts; pictures and the card back:
@@ -38,8 +39,7 @@ import coffeeArt from "../assets/banners/coffee.webp";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
-import reversedTexts from "../data/tarot-reversed.json";
-import { TAROT_SLUGS } from "../lib/guides-source";
+import { drawCard, drawUrl, type Place } from "../lib/draw";
 import { MAJOR_ARCANA, YES_NO, tarotPicture, type TarotIcon } from "../data/tarot";
 
 interface Props {
@@ -54,8 +54,6 @@ interface Props {
 const { lang, level = 2, readingsBelow } = Astro.props;
 const NameTag = level === 3 ? "h3" : "h2";
 const t = useT(lang);
-// What a card says when it comes reversed: its own keywords and meaning (scripts/write-reversed.ts).
-const reversed = (n: number) => (reversedTexts[lang] as Record<string, { keys: string[]; meaning: string }>)[TAROT_SLUGS[n]!]!;
 // Our card back, as a small web image the CSS lays on every back.
 const back = await getImage({ src: cardBack, width: 300, format: "webp" });
 const ICONS: Record<TarotIcon, typeof Sun> = {
@@ -68,17 +66,19 @@ const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
 
 // The kinds of reading: each draws three cards, for these three places.
 const spreads = [
-  { id: "time", art: locketArt, name: t("tarot.spread.time"), positions: [t("tarot.past"), t("tarot.present"), t("tarot.future")] },
-  { id: "yesno", art: yesnoArt, name: t("tarot.spread.yesno"), positions: [t("tarot.card1"), t("tarot.card2"), t("tarot.card3")] },
-  { id: "love", art: loveArt, name: t("tarot.spread.love"), positions: [t("tarot.you"), t("tarot.them"), t("tarot.bond")] },
-  { id: "guide", art: coffeeArt, name: t("tarot.spread.guide"), positions: [t("tarot.situation"), t("tarot.obstacle"), t("tarot.advice")] },
+  { id: "time", art: locketArt, name: t("tarot.spread.time"), positions: [t("tarot.past"), t("tarot.present"), t("tarot.future")], places: ["past", "present", "future"] as Place[] },
+  { id: "yesno", art: yesnoArt, name: t("tarot.spread.yesno"), positions: [t("tarot.card1"), t("tarot.card2"), t("tarot.card3")], places: ["answer", "answer", "answer"] as Place[] },
+  { id: "love", art: loveArt, name: t("tarot.spread.love"), positions: [t("tarot.you"), t("tarot.them"), t("tarot.bond")], places: ["you", "them", "bond"] as Place[] },
+  { id: "guide", art: coffeeArt, name: t("tarot.spread.guide"), positions: [t("tarot.situation"), t("tarot.obstacle"), t("tarot.advice")], places: ["situation", "obstacle", "advice"] as Place[] },
 ];
 
 // What the script needs, in this language: each card's name (for screen readers: the face shows it but is hidden from
-// them), meaning and yes-or-no answer; the places of each kind; the lines it writes.
+// them) and yes-or-no answer; the places of each kind and which text each takes; the lines it writes. The texts
+// themselves come from their own file (src/lib/draw.ts), fetched once a kind is chosen.
 const data = {
-  cards: Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], meaning: c.meaning[lang], reversed: reversed(c.n).meaning, answer: YES_NO[c.n] }])),
-  spreads: Object.fromEntries(spreads.map((s) => [s.id, s.positions])),
+  texts: drawUrl(lang),
+  cards: Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], answer: YES_NO[c.n] }])),
+  spreads: Object.fromEntries(spreads.map((s) => [s.id, { positions: s.positions, places: s.places }])),
   words: {
     draw: t("tarot.draw"), again: t("tarot.again"), verdict: t("tarot.verdict"), unclear: t("tarot.verdictUnclear"),
     yes: t("tarot.yes"), no: t("tarot.no"), maybe: t("tarot.maybe"),
@@ -120,7 +120,7 @@ const data = {
                 <span class="tc-caption">
                   <span class="tc-name">{c.name[lang]}</span>
                   <span class="tc-reversed">{t("tarot.reversed")}</span>
-                  {[c.keys[lang], reversed(c.n).keys].map((keys, r) => (
+                  {[drawCard(c.n, lang).up.keys, drawCard(c.n, lang).rev.keys].map((keys, r) => (
                     <span class:list={["tc-keys", r ? "keys-reversed" : "keys-upright"]}>{keys.map((k, i) => <>{i > 0 && " "}<span>{i < 2 ? `${k} ·` : k}</span></>)}</span>
                   ))}
                 </span>
@@ -140,9 +140,10 @@ const data = {
           <p class="slot-label"></p>
           <div class="slot-card"></div>
           <div class="slot-text veiled">
-            <NameTag class="slot-name sr-only"></NameTag>
+            <NameTag class="slot-name"></NameTag>
             <p class="slot-answer"></p>
             <p class="slot-meaning"></p>
+            <a class="slot-more">{t("tarot.more")}</a>
           </div>
         </div>
       ))}

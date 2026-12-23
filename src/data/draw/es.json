@@ -1,0 +1,794 @@
+{
+ "the-fool": {
+  "up": {
+   "keys": [
+    "comienzos",
+    "confianza",
+    "libertad"
+   ],
+   "past": "Empezaste de cero antes de tenerlo todo claro. Ese salto te sacó de una vida que se te había quedado pequeña, aunque gastaste más dinero del que querías o abusaste más de la buena voluntad de otras personas de lo que pretendías. Lo que te quedó claro fue que podías irte.",
+   "present": "Tienes un nuevo comienzo por delante y te mueres de ganas de dar el paso. Hay margen para empezar, pero aún no sabes lo suficiente para ver cómo va a salir. El entusiasmo te pone en marcha, pero también hace que el costo te parezca menor de lo que es.",
+   "future": "Vas hacia algo nuevo en vez de volver a acomodarte en lo conocido. Si sigues aprovechando las oportunidades que se te presentan, ganarás libertad y conocerás gente fuera de tu círculo habitual. También tardarás un tiempo en orientarte, porque apenas has hecho planes para después de llegar.",
+   "answer": "Sí. Tienes una oportunidad real y no necesitas resolver cada detalle antes de actuar. Te ayuda que tengas ganas de probar algo que no conoces. Lo que te estorba es tomar un primer paso prometedor como garantía de que el resto será fácil.",
+   "you": "Quieres la emoción de ver qué pasa sin tener que decir adónde va esto. Por eso te animas a coquetear, a tomar la iniciativa o a darle una oportunidad a alguien que no esperabas. También corres el riesgo de que esa persona se quede sin saber si tu interés durará más allá de la próxima noche que pasen bien.",
+   "them": "Esa persona quiere seguir su curiosidad sin prometer en qué acabará esto. Lo verás en una invitación que surge de pasada o en lo fácil que le resulta hablar contigo cuando no intentan impresionarse. Su interés se nota en el momento; eso no te dice si va a seguir ahí.",
+   "bond": "Lo que les acerca es la sensación de que entre ustedes puede pasar algo nuevo. Aunque solo hayan cruzado miradas, lo que sienten nace de la novedad, no de una historia en común. El vínculo se sostiene mientras tengan curiosidad suficiente para seguir buscando el encuentro; todavía no hay tanto entre ustedes como para aguantar una mala racha.",
+   "situation": "Estás al comienzo, no a medio camino de un desenlace ya definido. Tienes libertad para probar otra forma de trabajar, de vivir o de relacionarte con alguien sin tener que justificar las decisiones de años anteriores. El problema es que aún no sabes con qué partes de esta nueva vida te vas a querer quedar.",
+   "obstacle": "Por querer mantener abiertas todas las opciones, no llevas ninguna hasta el final. En cuanto un plan nuevo te pide reservar todos los martes por la noche o gastar dinero que preferirías usar en otra cosa, empiezas a buscar otro comienzo. La libertad que tanto te gusta te está costando la continuidad.",
+   "advice": "Da un paso pequeño hacia algo que no conozcas esta semana. Haz esa llamada, acepta la invitación o prueba la nueva rutina una vez antes de despejar tu agenda para hacerle sitio. Fija un tope de gasto para averiguar si de verdad lo disfrutas sin tener que justificar un salto a lo grande."
+  },
+  "rev": {
+   "keys": [
+    "imprudencia",
+    "descuido",
+    "vanidad"
+   ],
+   "past": "Pagaste las consecuencias de empezar sin cuidado. Alguien le quitó importancia a un problema práctico y tú seguiste adelante sin comprobar si había dinero, tiempo o ayuda. El entusiasmo se acabó antes que las consecuencias y te tocó hacer el trabajo que nadie se había molestado en asumir.",
+   "present": "El descuido ya te está causando problemas y sigues actuando como si pudieras resolverlo más adelante. Dejas una llamada sin devolver o una factura sin abrir mientras te dices que sobra tiempo. Alguien ya está haciendo sus planes contando con que no has hecho lo que dijiste que harías.",
+   "future": "Si sigues quitándoles importancia a los detalles, ese comienzo va a salir mal. Un pago pendiente, un viaje que se cae o una promesa que nadie pensaba cumplir te van a pasar factura justo cuando cuentes con que todo eso esté resuelto. Perderás una oportunidad por tratar como opcional el trabajo necesario para llegar a ella.",
+   "answer": "No. El comienzo con el que cuentas está demasiado mal pensado para sostenerse cuando toque poner tiempo, dinero o esfuerzo. No falta valor: alguien quiere la emoción de decir que sí sin hacerse cargo de lo que viene después.",
+   "you": "Te estás arriesgando en el amor sin admitir qué perderías si sale mal. Buscas la emoción de recibir una respuesta o de volver a ver a esa persona y dejas para después la pregunta de por qué te sigue decepcionando. Al fingir que no te importa, le ahorras tener que responder por no estar cuando toca.",
+   "them": "Esa persona quiere despertar interés y dar la impresión de que nada la ata. Se esfuerza más en eso que en conocerte. Lo ves cuando toma la iniciativa para coquetear y luego deja que tú empieces cada conversación de verdad. Aunque solo hayas observado de lejos, fíjate en lo que hace, no en la seguridad con que lo hace.",
+   "bond": "Entre ustedes hay más impulso que cuidado. Una mirada o un mensaje inesperado llama tu atención, pero esto no va a ninguna parte si nadie da el siguiente paso o si todo el esfuerzo recae en una sola persona. Tal como está, el vínculo no se sostiene sin otro arranque de emoción.",
+   "situation": "Lo que parecía un nuevo comienzo ya está atascado por cosas que nadie atendió. Cuentas con gente que al principio parecía tener ganas, pero no ha hecho tiempo en su semana o no ha cumplido su palabra. Seguir reservándoles un lugar te está costando tiempo.",
+   "obstacle": "Por orgullo no compruebas si tienes lo necesario para empezar. Prefieres dar la impresión de que puedes lanzarte sin ayuda antes que hacer una pregunta básica y arriesgarte a que se note tu falta de experiencia. Así acabas dando palos de ciego en algo que podrías haber aclarado antes de poner tiempo o dinero.",
+   "advice": "Para antes de comprometer más tiempo o dinero. Comprueba ese dato al que le has quitado importancia: quién va a venir, cuánto cuesta o si quien ofreció ayuda de verdad reservó tiempo para hacerlo. Si no consigues una respuesta clara, no sigas adelante solo por entusiasmo."
+  }
+ },
+ "the-magician": {
+  "up": {
+   "keys": [
+    "habilidad",
+    "voluntad",
+    "iniciativa"
+   ],
+   "past": "Pusiste las cosas en marcha cuando esperar ya no servía de nada. Usaste lo que sabías, diste con la persona adecuada para pedirle ayuda y te las arreglaste con lo que tenías. Así encontraste una forma de sacar algo adelante que puedes volver a usar.",
+   "present": "Ya tienes lo necesario para avanzar. Una habilidad que ya usas, alguien que te atenderá si llamas o una herramienta que aún no has aprovechado te da una oportunidad. Lo que marca la diferencia hoy es que la aproveches en vez de esperar a que te den permiso.",
+   "future": "Vas camino de conseguir un resultado que podrás atribuirte. Si sigues usando lo que sabes hacer y pides sin rodeos lo que necesitas, la gente tendrá algo concreto a lo que responder. Así llegarás más lejos que si intentas ganarte a todo el mundo antes de empezar.",
+   "answer": "Sí. Tienes la habilidad y el margen para actuar: no necesitas que nadie te saque del apuro ni que te acompañe la suerte. Hazle una petición concreta a quien corresponda o muéstrale algo que ya hayas terminado. Eso te dará una respuesta.",
+   "you": "Tú puedes hacer que el interés se convierta en un intercambio real. Sabes iniciar una conversación o poner en marcha un plan. Si esperas que esa persona adivine lo que quieres, desperdicias esa ventaja. Di lo que quieres sin tratar de dirigir su respuesta.",
+   "them": "Esta persona quiere llamar tu atención y sabe cómo hacerlo. Elige el momento justo para hablarte, busca un motivo para estar cerca de ti y prefiere tomar la iniciativa antes que esperar una ocasión. Sabrás qué quiere de verdad por lo que haga después de conseguir tu atención.",
+   "bond": "Hay chispa entre ustedes: se responden enseguida y disfrutan de captar la atención de la otra persona. Si hasta ahora solo se han cruzado miradas, esa chispa no es una promesa. Lo que la sostiene es que hagan tiempo para verse o que cumplan lo que dicen.",
+   "situation": "Tienes por dónde avanzar, pero todavía no tienes el resultado. Hay alguien dispuesto a escuchar lo que tienes que decir, y tú sabes lo suficiente para mostrarle a qué te refieres en vez de explicárselo otra vez. Cuando vea lo que sabes hacer, sabrás si va a cumplir su parte.",
+   "obstacle": "Tu habilidad te está jugando en contra porque la usas para encargarte de todo por tu cuenta. Sabes convencer a la gente y tapar huecos a última hora, así que nadie tiene que hacerse cargo de su parte. Tú sigues trabajando mucho después de que el resto se haya ido a casa.",
+   "advice": "Da el paso que llevas ensayando. Usa lo que ya tienes: manda el borrador, muéstrale a esa persona lo que hiciste o pídele que hable contigo a una hora concreta. Dale una sola cosa clara a la que responder. Luego espera su respuesta en vez de seguir intentando convencerla."
+  },
+  "rev": {
+   "keys": [
+    "manipulación",
+    "fanfarronería",
+    "descrédito"
+   ],
+   "past": "Alguien te vendió humo y acabaste dando más de lo que recibiste. Esa persona hablaba con seguridad de lo que podía entregar y tú actuaste sin ver una sola prueba. Cuando no cumplió, te tocó explicar la pérdida a quienes habían contado contigo.",
+   "present": "Quien te está dando una explicación convincente sigue sin hacer lo que dijo que haría. Cada vez que preguntas, lleva la conversación a un tema que le resulta más fácil. Después, tú te quedas dándole vueltas a lo que se dijo mientras el trabajo que le toca hacer sigue sin empezar.",
+   "future": "Una promesa hecha para impresionar va a quedar en evidencia delante de todos. Si sigues tapando lo que falta, se notará en cuanto alguien pida ver el trabajo. Para entonces ya habrás puesto tu nombre detrás de algo que no podrás entregar.",
+   "answer": "No. La persona con la que cuentas ha esquivado con palabras una carencia que no sabe cómo resolver. No la has visto hacer la parte que importa. Otra promesa hecha con toda seguridad no cambia eso: solo te hará perder más tiempo esperando que cumpla.",
+   "you": "Estás intentando controlar cómo te ve esa persona en vez de dejar que te responda con sinceridad. Insinúas lo que quieres y, si no capta la indirecta, finges que no te importa. Así evitas oír una respuesta clara y le das motivos de sobra para desconfiar de tus señales.",
+   "them": "Esta persona quiere mantener tu interés sin comprometerse. Sabe cuándo sacar a relucir su encanto, sobre todo si has dejado de prestarle atención, pero no concreta nada cuando le preguntas cuándo o dónde se van a ver. Quiere tener la opción de verte, no el compromiso de presentarse.",
+   "bond": "Lo que hay entre ustedes se alimenta de señales contradictorias, no de confianza. Tanto si ya han pasado tiempo juntos como si solo se han cruzado miradas, a un arrebato de atención le sigue un silencio que te deja sin saber qué pensar. Eso te mantiene pendiente de la próxima señal, pero no le da a nadie nada firme con lo que contar.",
+   "situation": "Tienes menos con qué trabajar de lo que te han hecho creer. Quien hizo que todo pareciera fácil no ha demostrado que tenga el tiempo, la ayuda o la capacidad para terminar. Ya hay gente haciendo planes en torno a esa promesa. Si no cumple, te tocará improvisar a última hora.",
+   "obstacle": "El problema es que alguien usa su facilidad de palabra para que no revises su trabajo. Si preguntas en qué se fue tu dinero o tu tiempo, te habla de lo que está a punto de hacer. Mientras sigas escuchando lo nuevo que te vende, no tendrá que responder por lo que te vendió antes.",
+   "advice": "Deja de dedicar tiempo y dinero a una promesa que no puedes comprobar, y deja de dar la cara por ella. Pide que te muestren una sola cosa que esa persona diga haber hecho ya y no aceptes otra promesa en su lugar. Si le repetiste a alguien lo que esa persona afirmaba, dile qué sabes de verdad."
+  }
+ },
+ "the-high-priestess": {
+  "up": {
+   "keys": [
+    "intuición",
+    "secretos",
+    "silencio"
+   ],
+   "past": "Un secreto marcó lo que pasó, y te tocó atar cabos para entender por qué esa persona actuó así. Notaste el cambio antes de que nadie dijera nada. Eso te enseñó a fiarte de lo que percibías, aunque no supieras explicárselo a nadie más.",
+   "present": "Sabes que hay algo que no te están diciendo. Esa persona te cuenta los hechos, pero se calla justo donde esperarías una explicación. Ese silencio te dice dónde mirar. Te basta para saber que la historia está incompleta, pero no para decir qué falta.",
+   "future": "Si todo sigue así, no tendrás una respuesta rápida. Esa persona se guardará sus motivos, pero verás qué hace cuando ya no tenga que darte explicaciones. Lo que decida hacer te dirá más que volver a hacerle preguntas.",
+   "answer": "Aún no está claro. Te falta el dato que decidiría si es un sí o un no, y quien lo sabe todavía no quiere hablar. Tu instinto te dice dónde mirar, pero espera a tener algo que puedas comprobar antes de actuar.",
+   "you": "Te guardas lo que sientes hasta saber en qué te estarías metiendo. Te fijas más en lo que hace esa persona cuando nadie la ve que en lo bien que sabe ganarse a la gente. Esa discreción te conviene, aunque también hace que apenas sepa cuánto te importa.",
+   "them": "Esa persona se reserva mucho contigo. Presta atención a lo que dices y luego se acuerda de los detalles, pero apenas habla de lo que siente si hay alguien más. Antes de dejarte ver si hay algo más que curiosidad, quiere saber si puede confiarte algo íntimo.",
+   "bond": "Hay curiosidad mutua, discreta y sin promesas. Captan las pausas y los cambios de tono de la otra persona, aunque apenas hayan hablado, y con eso basta para mantener el interés. Por ahora es un interés que no se dice en voz alta. Para saber si hay algo más, hace falta que pasen tiempo juntos de verdad.",
+   "situation": "Solo conoces parte de la historia, y lo que falta todavía se lo guarda alguien. Lo que te han contado explica qué pasó, pero no por qué esa persona decidió hacerlo. Por ahora sabes qué parte del relato no cuadra, pero no qué va en su lugar.",
+   "obstacle": "Tanto silencio no te deja avanzar. Esperas que esa persona hable primero, y tu reserva le hace pensar que no necesitas una respuesta. Lo que empezó como prudencia se ha convertido en un bloqueo: tienes que hacer planes sin resolver algo que se aclararía con una conversación franca.",
+   "advice": "Guárdate la primera corazonada y comprueba el detalle que te la provocó. Si alguien se salta siempre la misma parte de la historia, hazle una pregunta directa sobre ese punto. Escucha lo que te responde antes de decirle qué crees que se está guardando."
+  },
+  "rev": {
+   "keys": [
+    "vanidad",
+    "obsesión",
+    "mala lectura"
+   ],
+   "past": "Te precipitaste a sacar la conclusión que querías. Te bastó un halago o un relato de segunda mano para darlo por cierto, y dejaste de comprobar lo que no encajaba. Ahora pagas el precio de haber tomado una decisión sin saber bien qué pasaba.",
+   "present": "Confundes lo fuerte que te afecta algo con lo bien que lo entiendes. Lo que te despierta el deseo o te hiere el orgullo se lleva toda tu atención, y dejas de lado los hechos que echarían abajo tu versión. Así, esa persona puede decirte lo que quieres oír sin tener que demostrar nada.",
+   "future": "Has dado por cierta una suposición y te van a corregir. Si sigues repitiendo lo que crees saber, alguien que conoce los hechos de primera mano te va a contradecir, y tendrás que explicar por qué hablaste con tanta seguridad. No solo quedará claro que te equivocaste: la próxima vez, la gente se lo pensará dos veces antes de creerte.",
+   "answer": "No. Te piden que te fíes de una impresión que no se sostiene cuando miras lo que hace la gente. Esa persona habla con seguridad porque le gusta tener las respuestas, no porque haya comprobado los hechos. Esa seguridad hace que parezca que vale la pena insistir en algo que tiene poco futuro.",
+   "you": "Tienes tantas ganas de que esa persona te quiera que ves interés en cualquier migaja de atención. Le das más importancia a un mensaje a deshora que al hecho de que nunca haga planes contigo, y a eso lo llamas intuición. Mientras sigas convirtiendo por tu cuenta esas señales en un romance, esa persona no tiene que mostrarte nada más claro.",
+   "them": "A esa persona le interesa más tener tu atención que conocerte. Saca su encanto cuando siente que no le haces caso y pierde el interés en cuanto comprueba que todavía provoca una reacción en ti. A veces todo se queda en una mirada desde el otro lado de la sala. Eso no es una promesa de acercarse.",
+   "bond": "Entre ustedes hay más fascinación que confianza. Una mirada o un coqueteo pesa mucho porque todavía saben tan poco de la otra persona que les toca imaginar el resto. Ese interés dura mientras sea divertido adivinar, pero no aguanta cuando las cosas empiezan a verse con claridad.",
+   "situation": "Te están contando una versión bien pulida de los hechos, y quien te la cuenta sabe menos de lo que aparenta. Habla con firmeza de lo que otras personas piensan o pretenden, pero no estuvo allí cuando pasó. Si haces planes a partir de ese relato, estás contando con una suposición que te vendieron como noticia.",
+   "obstacle": "El orgullo te impide hacer la pregunta obvia. Ya te convenciste de que sabes por qué esa persona actúa así, y preguntarle ahora sería admitir que estabas suponiendo. Cuanto más defiendas tu versión, más probable es que empieces una pelea por algo que esa persona nunca dijo.",
+   "advice": "Deja de actuar según lo que crees que esa persona quiso decir y comprueba qué dijo o qué hizo. Pregúntale directamente en vez de pedirles a tus amistades que te expliquen su conducta. Si la respuesta es vaga, da el asunto por no confirmado. No tomes esa falta de claridad como prueba de la versión que ya te creíste."
+  }
+ },
+ "the-empress": {
+  "up": {
+   "keys": [
+    "abundancia",
+    "cuidado",
+    "creatividad"
+   ],
+   "past": "Sacaste algo adelante a fuerza de tiempo y atención constante. Seguiste dedicándole tiempo incluso cuando tenías dudas y nadie sabía decirte cómo iba a salir. Ahora tienes resultados que mostrar y hay gente que cuenta contigo para mantenerlo en marcha.",
+   "present": "Tienes apoyo suficiente para hacer realidad una buena idea. Las horas que le has dedicado empiezan a dar fruto y alguien te ofrece ayuda concreta, no solo palabras de ánimo. Aún te toca tomar decisiones, pero ya no tienes que tomarlas todas por tu cuenta.",
+   "future": "Tendrás más recursos si sigues cuidando lo que ya está dando fruto. Los pequeños resultados que ves ahora se volverán lo bastante constantes como para contar con ellos, y otras personas empezarán a buscarte por lo que haces bien. El éxito también da trabajo: tendrás que dedicarle tiempo para mantenerlo.",
+   "answer": "Sí. Tienes lo necesario para empezar, y dar el primer paso te traerá la ayuda que no has conseguido esperando. El problema es que no puedes despejar todas las dudas de antemano. Dedícale tiempo con regularidad y acepta la ayuda cuando alguien te haga una oferta concreta.",
+   "you": "Quieres un cariño que puedas demostrar en el día a día, no una chispa de la que solo se habla. Buscas tiempo, recuerdas lo que le gusta a la otra persona y encuentras formas de estar en su compañía. Con esas atenciones, la atracción puede ir a más, siempre que dejes que la otra persona también dé el siguiente paso.",
+   "them": "Te interesa alguien que quiere cariño, contacto físico y tiempo contigo sin tener que ir detrás de ti para conseguirlo. Si le interesas, te lo pone fácil para volver a verse y recuerda lo que le contaste. Si apenas conoces a esa persona, fíjate en si hace por volver a verte antes de tomar la amabilidad por deseo.",
+   "bond": "Hay cariño entre ustedes, y se mantiene si cada quien le dedica tiempo. Si hasta ahora solo ha habido una mirada o una conversación que fluyó, hay suficiente confianza para proponer un encuentro. Si ya son pareja, lo que hacen el uno por el otro en el día a día sostiene la cercanía.",
+   "situation": "Esto ya no es solo una idea. Alguien ha puesto tiempo o ha compartido lo que tiene, y ya empiezas a ver un resultado que puedes aprovechar. Todavía hay detalles que no conoces, pero con lo que tienes delante basta para dar el siguiente paso.",
+   "obstacle": "Estás sosteniendo demasiadas cosas porque sabes cómo sacarlas adelante. Cada vez que cubres un turno extra, pagas la cuenta o calmas una pelea, alguien más puede dejar el asunto en tus manos. Apenas te queda tiempo para lo que de verdad quieres construir.",
+   "advice": "Dedica tu tiempo a una sola cosa que ya esté dando resultados gracias a tu atención. Elige una tarea que puedas terminar esta semana y reserva las horas o los materiales que necesites. Si alguien se ofrece a ayudar, dale una tarea concreta en vez de intentar hacerlo todo por tu cuenta."
+  },
+  "rev": {
+   "keys": [
+    "descuido",
+    "verdad",
+    "indecisión"
+   ],
+   "past": "Seguiste dando mucho después de que quedó claro que recibías poco a cambio. Alguien acabó admitiendo lo que no iba a hacer, y eso explicó por qué tanto esfuerzo de tu parte había cambiado tan poco. Todo eso te dejó sin fuerzas y con menos ganas de creer en una promesa sin más.",
+   "present": "Se te está acabando lo que ha mantenido esto en pie: el tiempo, el dinero o la paciencia. Alguien no deja de cambiar de opinión mientras tú te haces cargo de lo que deja pendiente. Una respuesta clara sobre lo que esa persona sí va a hacer está dejando a la vista cuánto has hecho por tu cuenta.",
+   "future": "Tu esfuerzo ya no bastará para sostener esto. Si nadie toma una decisión firme, se acabará la ayuda con la que contabas y te quedarán a cargo cosas que no puedes seguir haciendo por tu cuenta. Para cuando alguien admita lo que nunca pensó asumir, tú ya habrás pagado el costo de su demora.",
+   "answer": "No. Te piden que des más de lo que recibes y alguien sigue sin darte una respuesta clara. Saber por qué esa persona cambia tanto de opinión explica la demora, pero no te da la ayuda ni el compromiso que necesitas.",
+   "you": "Haces demasiado para mantener su atención y luego dejas de hablar cuando apenas recibes algo a cambio. Ofreces otro favor en vez de preguntar si quiere lo mismo que tú. Eso te agota y no le da a la otra persona ningún motivo para aclararte qué lugar tienes en su vida.",
+   "them": "Tratas con alguien a quien le gusta que le cuiden, pero que da poco a cambio. Cuando quiere compañía, se muestra cariñosa; cuando le propones volver a verse, te deja esperando o cambia el plan. Aunque apenas hayas empezado a fijarte en esa persona, toma en serio que no cumpla lo que propone.",
+   "bond": "Lo que hay entre ustedes no se sostiene si una persona deja de alimentarlo. Si solo te atrae de lejos, esa persona te ha dado poco con lo que construir algo. Si ya son pareja, la cercanía se pierde cuando quien siempre busca el contacto o arregla las cosas deja de hacerlo.",
+   "situation": "Por fin ves quién hace el trabajo y quién se beneficia. Un pago que no llegó, una tarea a medias o una promesa incumplida otra vez han hecho difícil negar el desequilibrio. La verdad ya salió a la luz, pero tú sigues sin poder avanzar mientras alguien no se decide sobre lo que va a hacer.",
+   "obstacle": "Esperas que alguien se decida mientras le facilitas seguir sin decidir. Sigues pagando, ayudando o poniendo excusas, así que su indecisión no le cuesta nada y a ti te cuesta mucho. Hasta que dejes de cubrir lo que esa persona no hace, no sabrás qué haría si tú no te hicieras cargo.",
+   "advice": "Deja de hacer una tarea que alguien más siempre te deja a ti. Di con claridad qué vas a dejar de cubrir y a partir de cuándo, y cumple lo que digas. Si esa persona vuelve a cambiar de respuesta, guíate por lo que hace en vez de reservar más tiempo para otra promesa."
+  }
+ },
+ "the-emperor": {
+  "up": {
+   "keys": [
+    "estructura",
+    "autoridad",
+    "estabilidad"
+   ],
+   "past": "Saliste de una mala racha porque alguien tomó el mando y no se apartó del plan. No dejó que se pasaran el trabajo de unos a otros y se aseguró de que lo básico quedara cubierto. Sigues contando con lo que dejó en marcha, aunque ya no necesites su permiso.",
+   "present": "Ahora pisas firme porque quien toma las decisiones también hace su parte del trabajo. Sabes quién paga, quién se presenta y quién responde si algo sale mal. Así puedes hacer planes en vez de esperar a ver quién te falla.",
+   "future": "Vas camino de una posición más estable, que no tendrás que ganarte de nuevo cada semana. Sigue cumpliendo lo que prometiste y te confiarán decisiones que antes tomaban por ti. Tener más voz también significa hacer un trabajo que nadie va a terminar por ti.",
+   "answer": "Sí. Tienes un plan que se puede llevar a cabo y alguien con autoridad suficiente para respaldarlo. Deja a una sola persona a cargo de llevarlo a término para que el trabajo no vaya pasando de mano en mano. Lo que te retrasa es volver a discutir una decisión bien tomada cada vez que alguien pone una objeción.",
+   "you": "Quieres compromiso y lo demuestras cumpliendo tu palabra y haciendo tiempo para la otra persona. También te gusta marcar el ritmo, y la dejas sin saber si tiene voz en la relación. Si quieres una pareja y no alguien que se limite a seguirte, pregunta qué quiere antes de hacer planes que afecten a la relación.",
+   "them": "Busca algo estable y, si le interesas, hará un plan concreto en vez de dejarte con la duda. Le resulta más fácil ofrecerse a llevarte o buscar un día para verse que hablar de lo que siente. Cumple su palabra, pero también espera tener voz en las decisiones.",
+   "bond": "Hay una base firme para la confianza en todo aquello en lo que cada quien ha estado presente y ha cumplido su palabra. Si apenas se conocen de pasada, fíjate en si hay constancia, pero no cuentes todavía con un vínculo firme. El vínculo se sostiene cuando cada quien carga con su parte.",
+   "situation": "Tienes una base lo bastante estable para construir sobre ella. El trabajo, las cuentas o los planes para la casa ya no quedan en manos de quien se ofrezca primero. Sabes quién se encarga de qué y con qué puedes contar, así que puedes hacer planes más allá de la próxima urgencia.",
+   "obstacle": "Te frena una regla que antes mantenía las cosas en orden y que ahora impide que nadie cambie de rumbo. Quien la hace cumplir se ha ganado una buena reputación, así que le dejan la última palabra incluso cuando se equivoca. Pierdes tiempo tratando de cumplir una regla que ya no sirve para lo que se hizo.",
+   "advice": "Hazte cargo de la parte que de verdad puedes dirigir. Fija una fecha, di qué tiene que estar hecho para entonces y pide a cada persona que confirme de qué se ocupará. Si alguien no acepta su responsabilidad, cambia el plan ahora en vez de contar con esa persona y enterarte demasiado tarde."
+  },
+  "rev": {
+   "keys": [
+    "control",
+    "bloqueo",
+    "inmadurez"
+   ],
+   "past": "El trabajo te quedó a ti después de que alguien tomara el mando y se desentendiera de las consecuencias. Repartía favores cuando le convenía y endurecía las reglas en cuanto alguien le llevaba la contraria. Todavía tienes que comprobar qué se hizo de verdad, porque se atribuyó el mérito de un trabajo que nunca terminó.",
+   "present": "Te está frenando alguien que quiere tener la última palabra sin responder por el resultado. Un día te echa en cara una regla y al siguiente se la salta porque le estorba. Pasas más tiempo pidiendo permiso que haciendo el trabajo.",
+   "future": "Se viene un choque por quién decide y a quién le toca arreglar el desastre. Si nadie le planta cara a quien manda, esa persona seguirá haciendo promesas que te cuestan tiempo o dinero. Cuando te enteres de lo que acordó, ya te quedarán menos opciones.",
+   "answer": "No. No tienes el respaldo que te prometieron, y quien puede hacer avanzar las cosas está dando largas. Que te hable con amabilidad no cambia nada mientras siga sin soltar la decisión. Si sigues adelante contando solo con su promesa, el costo lo vas a asumir tú.",
+   "you": "Buscas certezas decidiendo a qué ritmo deben avanzar las cosas y qué tiene que hacer la otra persona. Si no sigue tu ritmo, te distancias o le exiges que demuestre que le importas. Así haces más difícil que te responda con franqueza: antes de poder hablar contigo, tiene que pasar una prueba.",
+   "them": "Quiere decidir cuándo tienes noticias suyas y qué puedes pedirle. Puede tener un gesto generoso si la iniciativa sale de ahí, pero si le pides que cumpla una promesa, te dice que exiges demasiado. Si acaban de conocerse, fíjate en si cumple su palabra cuando pase la atención del principio.",
+   "bond": "Lo que los atrae no basta para dar estabilidad a la relación. Una persona marca el ritmo y la otra se queda esperando una llamada, una cita o una respuesta clara. Si solo ha habido miradas o un poco de coqueteo, todavía no hay un vínculo con el que puedas contar.",
+   "situation": "Te toca cumplir reglas que no se aplican a quien las pone. Alguien te da un día más o te echa una mano y luego usa el favor como excusa para que no le cuestiones nada. No puedes hacer planes en condiciones si lo que te deja hacer depende de su humor.",
+   "obstacle": "No puedes avanzar porque alguien toma cualquier pregunta sobre su decisión como un desafío a su autoridad. Dejará vencer el plazo antes de reconocer que se equivocó. Hacer más trabajo no va a resolver el bloqueo mientras esa persona pueda seguir negándose a darte una respuesta.",
+   "advice": "Deja de cubrir a quien da órdenes y luego te deja el desastre a ti. Di con claridad de qué te vas a ocupar y de qué no, y mantén ese límite cuando te presione. Si no quiere hacer su parte, deja esa parte sin hacer en vez de comprometerte en su lugar."
+  }
+ },
+ "the-hierophant": {
+  "up": {
+   "keys": [
+    "tradición",
+    "guía",
+    "compromiso"
+   ],
+   "past": "Una vieja promesa todavía marca lo que haces. Entraste en una familia, un trabajo o un grupo con sus propias reglas, y alguien te enseñó a formar parte de ese entorno. Encontraste gente con la que podías contar, pero también aprendiste a poner el deber por delante de lo que querías.",
+   "present": "Tienes quien te guíe y un camino claro para avanzar. Alguien que ya pasó por esto sabe qué pasos importan y quiere mostrártelos sin hacerte sentir mal por preguntar. Te ganas su respaldo si haces tu parte y cumples lo que prometes.",
+   "future": "Está tomando forma un compromiso que no se quedará en privado ni será algo informal. Si sigues así, tendrás que responder por tu palabra ante la gente que cuenta. Eso te da un lugar seguro y obligaciones que no puedes dejar de lado sin más.",
+   "answer": "Sí. Tienes más posibilidades si sigues el camino establecido que si intentas que hagan una excepción contigo. Alguien con experiencia quiere respaldarte, siempre que te presentes y cumplas hasta el final. Lo que te frena es querer el resultado sin asumir la obligación.",
+   "you": "Quieres una relación con la que puedas contar, no una en la que tengas que adivinar a cada rato dónde estás. Demuestras tu interés haciendo tiempo, cumpliendo tu palabra y haciendo partícipe a la otra persona de tu día a día. Tu error es dar por hecho que sabe lo que significa el compromiso para ti sin preguntarle si lo entiende igual.",
+   "them": "La persona que tienes en mente se toma en serio el cortejo y sigue los pasos de siempre. Hace planes con tiempo, cumple su palabra y no se apresura a llevar a nadie a casa para presentarle a la familia. Quiere una relación que pueda reconocer en público, no un coqueteo que tenga que esconder.",
+   "bond": "Lo que les da una oportunidad de construir algo duradero son los valores que comparten. La prueba de verdad es si quieren el mismo tipo de vida cotidiana, desde cómo pasan los domingos hasta cómo responden cuando la familia los necesita. La atracción por sí sola no sostiene la relación si esas expectativas chocan.",
+   "situation": "Tienes un lugar aquí, y ese lugar trae responsabilidades. Quienes participan saben a quién acudir, qué se espera y cómo se suelen hacer las cosas. Así nadie tiene que empezar de cero, pero te queda poco margen para cambiar las reglas por tu cuenta.",
+   "obstacle": "Te frena la necesidad de que alguien más apruebe tu decisión. Esperas el permiso de tu madre o tu padre, de quien te dirige en el trabajo o de alguien a quien todo el mundo escucha, aunque a ti te toca vivir con lo que decidas. Su consejo vale, pero esperar su visto bueno te está costando tiempo.",
+   "advice": "Pídele a alguien que ya haya hecho esto bien que te enseñe el primer paso. Elige a quien cumpla su palabra y te diga sin rodeos qué exige el compromiso, no a quien hable con más autoridad. Pon a prueba su consejo antes de prometer nada a largo plazo."
+  },
+  "rev": {
+   "keys": [
+    "conformismo",
+    "indulgencia",
+    "debilidad"
+   ],
+   "past": "Por tener a todo el mundo contento, perdiste voz en tu propia vida. Hiciste lo que tu familia, tus amistades o quien te dirigía en el trabajo decía que era lo correcto, incluso cuando no hacían su parte. Ahora dan por hecho que les debes siempre lo que antes dabas por voluntad propia.",
+   "present": "Demasiada gente opina sobre lo que haces. Quien tendría que tomar una decisión clara le dice a cada parte lo que quiere oír, y a ti te toca evitar el conflicto. No se resuelve nada porque nadie quiere dar el primer paso y decepcionar al grupo.",
+   "future": "Vas hacia un compromiso que pesa más en público que en privado. Si nada cambia, quienes participan seguirán diciendo lo que queda bien mientras te dejan el trabajo a ti. Para cuando digas que ya basta, ya contarán con que sigas cargando con todo.",
+   "answer": "No. No tienes el respaldo firme que necesitas, por más disposición que muestre la gente cuando preguntas. Alguien te dice que sí para no herirte o evitar una discusión, no porque piense cumplir. Hasta que sus actos coincidan con sus palabras, no cuentes ese visto bueno como ayuda.",
+   "you": "Cedes demasiado en lo que quieres de esta persona. Te ríes para quitarle importancia a una decepción o dices que no te importa esperar, y luego esperas que la próxima vez te tome más en serio. Lo único que aprende es que vas a seguir aceptando menos de lo que quieres.",
+   "them": "La persona por la que preguntas quiere quedar bien contigo sin tomar partido. En privado te muestra cariño, pero frente a sus amistades o su familia titubea mucho más. Si cumplir una promesa le cuesta el visto bueno de alguien, busca cómo librarse.",
+   "bond": "La opinión de los demás pesa demasiado en la relación. Cuando no hay nadie más, puede haber cariño de verdad, pero una parte u otra da marcha atrás en cuanto las amistades empiezan a hablar o la familia pone objeciones. Con eso no se construye nada mientras el visto bueno de los demás importe más que lo que quieren ustedes.",
+   "situation": "Las reglas son estrictas contigo y flexibles con quienes las ponen. De ti esperan que te presentes y hagas tu parte, mientras a alguien popular le permiten hacer menos. Todo el mundo lo llama bondad, pero el trabajo que le perdonan sigue pendiente y te cae a ti.",
+   "obstacle": "Te frena la costumbre de dar otra oportunidad. Alguien ya sabe que, si te pide perdón o consigue que una amistad interceda, dejarás de exigir lo que pediste. Cada vez que lo dejas pasar, le facilitas que vuelva a fallarte.",
+   "advice": "Deja de decir que sí por costumbre solo para evitar discusiones. La próxima vez que alguien te pida que le cubras o que aceptes una decisión que no quieres, di sin rodeos qué no vas a hacer. Díselo directamente a esa persona en vez de pedirle al grupo que te respalde."
+  }
+ },
+ "the-lovers": {
+  "up": {
+   "keys": [
+    "amor",
+    "elección",
+    "unión"
+   ],
+   "past": "Elegiste a alguien o algo que de verdad querías, aunque habría sido más fácil quedarte con lo conocido. Cuando esa decisión se puso a prueba, la otra persona puso de su parte en vez de dejarte con todo el peso. Te quedó claro que no tenías por qué elegir entre el deseo y la confianza.",
+   "present": "Te atrae algo que encaja con la vida que de verdad quieres, y quienes tienen que ver con esa decisión te están mostrando de qué lado están. Si hubo una pelea, hay esfuerzos de ambas partes por arreglar las cosas. Lo que te toca decidir es si vas a dejar de tener un pie fuera.",
+   "future": "Vas hacia un compromiso que te alegrarás de haber asumido. Lo que empieza como atracción o entusiasmo mutuo va a resistir cuando toque cambiar un plan, renunciar a una segunda opción o estar presente en un mal día. Tendrás un apoyo más firme porque nadie le deja la parte difícil a la otra persona.",
+   "answer": "Sí. Lo que quieres tiene posibilidades reales porque hay quien también lo quiere lo suficiente como para hacer su parte. Lo que te frena es una decisión que sigues aplazando para no cerrar otra puerta. En cuanto elijas lo que de verdad quieres, quienes te apoyan sabrán qué hacer.",
+   "you": "Quieres tener más cercanía con esa persona. Te toca decirlo en vez de esperar a que te elija. Si estás saliendo con alguien, dile a qué futuro le dirías que sí de verdad. Si solo te gusta, dale una oportunidad clara de acercarse en vez de esperar que vea algo más en una charla amistosa.",
+   "them": "Le atraes y quiere saber si tú también le elegirías. Aunque todavía no haya empezado nada, fíjate en lo que hace: busca motivos para verte y recuerda lo que le cuentas. Si le das una señal clara de que puede acercarse, no te deja dar todos los pasos.",
+   "bond": "La atracción es mutua y tienen suficiente en común para que no se quede en una chispa pasajera. Si apenas han cruzado miradas o unas palabras, hay un motivo para hablar, no una promesa. Si ya tienen una relación cercana, el vínculo se sostiene porque cada quien está presente aunque no le venga bien.",
+   "situation": "Tienes una oportunidad real de unir fuerzas con alguien que busca el mismo resultado. No se limitan a darte la razón: hay quien cambia sus planes o asume parte del trabajo para que esto salga. Si no coinciden en cómo llegar, pueden resolverlo porque nadie intenta llevarte hacia otro objetivo.",
+   "obstacle": "Un cariño de verdad te dificulta elegir. Puedes perder algo que sí te gusta, así que sigues diciendo que sí a personas o planes que te piden cosas distintas. Cuanto más tiempo intentes mantener las dos opciones, menos podrán fiarse de tu palabra de un lado o del otro.",
+   "advice": "Elige lo que encaje con la vida que quieres, no solo lo que más te apetezca esta noche. Dile a la persona a la que afecta tu decisión qué vas a elegir y pregúntale qué está dispuesta a hacer por su parte. Acuerden una cosa concreta que hará cada quien esta semana, para que todo no se quede en una buena conversación."
+  },
+  "rev": {
+   "keys": [
+    "desencuentro",
+    "discordia",
+    "mala elección"
+   ],
+   "past": "Una promesa se vino abajo porque tú querías un futuro en común y la otra persona quería otra cosa. Seguiste adelante por cariño o porque al principio te dijo que sí, incluso cuando sus actos ya no respaldaban ese sí. Te tocó deshacer los planes que habías hecho como si pudieras contar con esa persona.",
+   "present": "Intentas avanzar con alguien que no quiere llegar al mismo sitio que tú. Tú hablas del mes que viene y esa persona solo piensa en llegar al viernes, o te da la razón y sigue haciendo lo contrario. Ya estás gastando tiempo y esfuerzo en planes que esa persona aún no ha decidido respetar.",
+   "future": "El plan con el que cuentas se vendrá abajo si nadie cambia de rumbo. Cada vez que pidas una decisión firme, alguien la aplazará o dirá que sí y luego no cumplirá. Te tocará cancelar planes y explicar el cambio a quienes creían que ya había un acuerdo entre ustedes.",
+   "answer": "No. Conseguir lo que quieres depende de una decisión que alguien no va a tomar. La atracción o el entusiasmo son reales, pero no han resuelto el desacuerdo sobre lo que viene después. Si presionas ahora para que te den una respuesta, conseguirás otra promesa vaga o una pelea, no el compromiso que necesitas para seguir adelante.",
+   "you": "Estás tomando la atracción como prueba de que esa persona quiere el mismo tipo de relación que tú. Te acomodas a sus horarios, dejas pasar respuestas vagas y haces planes contando con un compromiso que no ha asumido. Aunque solo sea alguien que te gusta, le das más peso a la atención que te presta que a lo que decide hacer.",
+   "them": "Le gusta la atención que le das, pero no quiere el compromiso que tú buscas. Coquetea contigo o te hace promesas cariñosas cuando le conviene, y luego esquiva una invitación concreta o una pregunta directa. Quiere seguir viéndote cuando le venga bien, sin decidir adónde va esto.",
+   "bond": "Hay atracción entre ustedes, pero no hay una decisión compartida que la sostenga. Si solo han coqueteado, la chispa te deja esperando un paso que nunca llega. Si ya tienen una relación, siguen peleando por lo mismo cada vez que hablan del futuro. Lo que tienen no se sostiene cuando necesitan contar con el apoyo mutuo.",
+   "situation": "El plan se está deshaciendo porque quienes participan buscan resultados distintos. Alguien ha dicho que sí para evitar una pelea, pero sigue actuando como si no se hubiera decidido nada. Ya estás haciendo un trabajo que tendrás que repetir si sigues adelante fiándote solo de su palabra.",
+   "obstacle": "Una mala decisión te tiene sin poder avanzar, y sigues defendiéndola por todo lo que ya has puesto en ella. Intentas hacer encajar dos planes incompatibles en vez de admitir qué promesa no se va a cumplir. Cada nueva promesa te quita más tiempo sin resolver el desacuerdo de fondo.",
+   "advice": "Deja de hacer planes que dependen de un sí que no te han dado. Hazle una pregunta directa a la otra persona sobre qué piensa hacer y no respondas en su lugar. Si esquiva la pregunta o no piensa cumplir, retira tu promesa antes de gastar más tiempo o dinero en esto."
+  }
+ },
+ "the-chariot": {
+  "up": {
+   "keys": [
+    "empuje",
+    "victoria",
+    "rumbo"
+   ],
+   "past": "Ganaste una pelea que te desgastó más de lo que se notó. Mientras otras personas tiraban en direcciones opuestas, tomaste partido y seguiste hasta conseguir lo que buscabas. Conservas lo que ganaste, pero también la costumbre de convertir cada contratiempo en otra pelea.",
+   "present": "Ahora llevas la iniciativa. Dos personas quieren cosas distintas de ti, y esperar a que se pongan de acuerdo te costaría la oportunidad que tanto te ha costado abrir. Lo que hace avanzar las cosas es que tomes la decisión y te hagas cargo de lo que pase después.",
+   "future": "Vas a ganar si mantienes el rumbo. Quien daba por hecho que te rendirías tendrá que reconocer lo que consigas. Llegarás a la meta, pero al ritmo que necesitas para llegar te quedará menos tiempo para quienes no sigan contigo.",
+   "answer": "Sí. Tienes el empuje para conseguir lo que buscas y sabes qué paso dar sin esperar a que todo el mundo esté de acuerdo. Lo que más te estorba es repartir el esfuerzo: si sigues persiguiendo dos resultados distintos, pierdes la ventaja.",
+   "you": "Quieres que esto avance y no te cuesta dar el primer paso. Eso ayuda si las dos partes llevan tiempo esperando una señal, pero se vuelve presión si sigues marcando el ritmo cuando la otra persona vacila. Te toca mostrar lo que quieres sin decidir por nadie más.",
+   "them": "Esa persona quiere una respuesta clara de tu parte, no pasarse el tiempo adivinando. Demuestra interés tomando la iniciativa: te busca, propone cuándo verse y cumple lo acordado. Le gusta que las cosas avancen, así que fíjate en si te escucha cuando propones otro ritmo.",
+   "bond": "Hay suficiente atracción entre ustedes para que esto avance, pero con eso solo no se sostiene. Cada quien tiene que dar un paso hacia lo mismo, aunque todo empiece con una invitación sincera. Si solo una de las dos partes sigue haciendo el esfuerzo, el impulso no dura.",
+   "situation": "Hay avances, aunque no todo el mundo esté de acuerdo. Tienes por dónde seguir y suficiente peso en las decisiones para que un desacuerdo no te frene. Por ahora, el éxito depende de que mantengas a todo el mundo pendiente del próximo paso en vez de intentar resolver todas las discusiones pendientes.",
+   "obstacle": "Aquí el problema es tu empeño. Has puesto tanto en salirte con la tuya que tomas una objeción útil como un intento de frenarte. Si pasas por encima de quien todavía necesitas, puedes ganar la discusión y perder tu mejor oportunidad de terminar el trabajo.",
+   "advice": "Elige un solo objetivo y da hoy un paso para alcanzarlo. Toma la decisión, envía la solicitud o fija una fecha, en vez de mantener abiertos varios planes que compiten entre sí. Si alguien pone una objeción, escucha qué cuestiona exactamente antes de gastar tiempo en demostrar que tenías razón."
+  },
+  "rev": {
+   "keys": [
+    "pelea",
+    "desorden",
+    "derrota"
+   ],
+   "past": "Una pelea te sacó del rumbo y la disputa por quién mandaba te costó el resultado. Por querer salirse con la suya, ni tú ni la otra persona se pararon a comprobar si todavía querían lo mismo. Te quedó algo a medias y menos confianza que al principio.",
+   "present": "Estás perdiendo el control de algo que creías poder manejar a fuerza de insistir. Alguien se resiste cada vez que intentas avanzar, y tú sigues cambiando el plan para esquivar esa resistencia. Pasas más tiempo respondiendo objeciones y deshaciendo decisiones apresuradas que haciendo lo que te propusiste.",
+   "future": "Esto acaba en derrota si sigues presionando. Una discrepancia que pudo terminar con un «hasta aquí» se convertirá en una pelea por tener la última palabra. Vas a gastar tiempo, y puede que también dinero, intentando imponer un resultado que la otra parte ya rechaza.",
+   "answer": "No. No tienes la cooperación ni el control que necesitas, y cuanto más insistes, más se planta la otra persona. El mayor obstáculo es que quienes tienen que actuar en conjunto tiran en direcciones opuestas. Aunque avances rápido, ese avance no se sostiene.",
+   "you": "Estás presionando para que la otra persona te dé una respuesta que no le nace dar. Intentas acelerar las cosas y luego te echas atrás de golpe si no recibes la respuesta que quieres. Con ese vaivén conviertes una simple decisión sobre si verse en una pelea por quién decide.",
+   "them": "Esa persona quiere que todo se haga a sus tiempos y cumple poco de lo que propone. Se acerca cuando le conviene, pero deja de responder o cambia el plan cuando le pides que fije una hora. Aunque el interés sea real, no pone la constancia que necesitas para poder contar con esa persona.",
+   "bond": "La atracción no es igual de fuerte de los dos lados y no basta para sostener el vínculo. Un día hay un acercamiento intenso y al siguiente nadie sabe en qué punto está la relación. Sin un esfuerzo constante de ambas partes, esto se queda en un tira y afloja que se retoma y se corta, no en algo con lo que puedas contar.",
+   "situation": "No avanzas porque cada persona deshace lo que hace la otra. Alguien toma una decisión, alguien más se niega a seguirla y tú acabas en el punto de partida. Hasta lo más simple tarda más porque nadie confía en que se mantenga la próxima decisión.",
+   "obstacle": "Lo que te frena es una pelea por el control. Tú intentas resolver el problema de fondo, pero a alguien le importa más que no le digan qué hacer. Cada vez que presionas le das otro motivo para resistirse, así que insistir más solo te trae más discusión, no más avances.",
+   "advice": "Deja de presionar hoy para que se tome una decisión. No hagas más llamadas ni mandes más mensajes sobre esto. Anota qué puedes terminar sin el visto bueno de la otra persona. Haz primero esa parte y no prometas nada nuevo contando con una ayuda o una colaboración que nadie te ha ofrecido."
+  }
+ },
+ "strength": {
+  "up": {
+   "keys": [
+    "valor",
+    "paciencia",
+    "autocontrol"
+   ],
+   "past": "Pasaste por una mala racha sin desquitarte con nadie por el miedo o la rabia que sentías. Hizo falta más valor para quedarte y hacer el trabajo que para irte o armar una pelea. Saliste de ahí sabiendo que puedes confiar en ti cuando hay presión.",
+   "present": "Tienes ventaja porque sabes mantener la calma sin quedarte en silencio. Alguien te está presionando para que reacciones de inmediato, y tú te mantienes firme sin entrar en pelea. Así puedes hacer lo que toca en vez de perder el día en otra discusión.",
+   "future": "Consigues lo que te propusiste si sigues con ello sin querer apurar las cosas. La parte que antes te daba ganas de abandonar se vuelve más fácil porque vuelves a hacerla cada vez que toca. Al final tienes un trabajo terminado, no otra promesa de volver a intentarlo.",
+   "answer": "Sí. Tienes el valor para dar el paso y la paciencia para seguir hasta el final cuando se pase el entusiasmo del principio. Lo que más te ayuda es saber mantenerte firme cuando alguien te lleva la contraria, sin dejar que una discusión se adueñe de todo.",
+   "you": "Quieres tener más cercanía con esa persona y te atreves a demostrarlo sin ir detrás. Le das tiempo para responder, pero no finges que quieres menos solo para que no se vaya. Te toca arriesgarte a decir con claridad lo que quieres y escuchar la respuesta sin presionar.",
+   "them": "Esa persona se fija en ti, aunque no lo haga evidente. Quiere acercarse sin presionarte, así que aprovecha cualquier ocasión cotidiana para hablar contigo y cumple cuando dice que hará algo. Su interés se nota más en la constancia que en un primer gesto atrevido.",
+   "bond": "Hay una atracción mutua que no necesita celos ni dramas para mantenerse. Además de la atracción, hay calidez, y por eso la conversación fluye aunque apenas hayan empezado a hablar. Esto tiene posibilidades de durar porque nadie tiene que forzar el siguiente paso.",
+   "situation": "Estás en una posición fuerte, pero el trabajo sigue siendo tuyo. La gente te escucha porque has sabido mantenerte firme sin imponerte. Esa colaboración te lleva más lejos que una orden, sobre todo si necesitas que alguien siga ayudándote después de hoy.",
+   "obstacle": "Tienes tanta paciencia que otra persona puede seguir aplazando su parte. Cada vez que te haces cargo sin decir nada, sales del paso, pero le das otro motivo para dejártelo todo mañana. Tu capacidad para resolver las cosas mantiene en pie una mala costumbre.",
+   "advice": "Haz la parte difícil sin convertirla en una pelea. Di con claridad una cosa que necesitas y dale a la otra persona tiempo para responder, sin hablar solo por llenar el silencio. Si pone objeciones, repite una vez lo que necesitas en lugar de alzar la voz."
+  },
+  "rev": {
+   "keys": [
+    "intimidación",
+    "discordia",
+    "inseguridad"
+   ],
+   "past": "Te desgastó alguien que se valía de su enojo para salirse con la suya. Cediste para pasar la noche sin más problemas o para terminar el trabajo, y esa persona aprendió que le bastaba con alzar la voz. Te quedó la costumbre de tantear su humor antes de decir lo que querías.",
+   "present": "Se te está yendo de las manos una discusión que empezó por algo menor. Respondes a cada pulla con otra más hiriente, y ahora la gente toma partido en vez de ocuparse de lo que pasó. Cada nuevo ataque te dificulta conseguir una respuesta clara.",
+   "future": "Esto acabará en una ruptura delante de los demás si siguen los gritos y los desprecios. Alguien repetirá lo que se dijo en caliente, y habrá gente que dejará de apoyarte. Aunque se arregle el problema original, tendrás que responder por cómo lo manejaste.",
+   "answer": "No. Cuentas con la colaboración de alguien a quien le importa más salirse con la suya que cumplir su palabra. Cuanto más presionas para que diga que sí, más se cierra, y terminas peleando por quién decide en vez de conseguir lo que pediste.",
+   "you": "Pones a prueba su interés en vez de preguntar qué lugar tienes en su vida. Cuando tarda demasiado en responder, te muestras distante o sueltas una pulla para que tenga que demostrarte que le importas. Consigues una reacción, pero también haces más difícil que esa persona se relacione contigo con sinceridad.",
+   "them": "Tratas con alguien que quiere tu atención solo cuando le conviene. Cuando te alejas, se vuelca en ti, pero si le pides una respuesta clara, te contesta con brusquedad. Le importa más saber que puede provocarte una reacción que demostrarte que puedes contar con esa persona.",
+   "bond": "Hay una fuerte atracción entre ustedes, pero también una competencia por ver a quién le importa menos. Hasta un poco de coqueteo se estropea cuando una de las dos personas se distancia para ver si la otra va detrás. La atracción es real, pero no basta para mantener el vínculo si el buen trato cede una y otra vez a las ganas de anotarse un tanto.",
+   "situation": "Estás en una situación donde quien más grita tiene la última palabra, incluso cuando no tiene razón. Los demás se guardan sus objeciones para pasar el día sin problemas, así que nadie señala los errores. A ti te toca arreglar el trabajo mal hecho o calmar discusiones que no provocaste.",
+   "obstacle": "Te frena alguien que se toma cualquier corrección como una humillación. Hasta una petición pequeña acaba en una pelea por ver quién manda, y el problema original queda sin resolver. Pierdes tiempo defendiendo tu derecho a hablar en vez de conseguir una respuesta.",
+   "advice": "Corta la conversación en cuanto empiecen los insultos, aunque salgan de tu boca. Di que no vas a seguir hablando y cuelga o sal de la habitación. No mandes un último mensaje hiriente solo para quedarte con la última palabra."
+  }
+ },
+ "the-hermit": {
+  "up": {
+   "keys": [
+    "soledad",
+    "reflexión",
+    "prudencia"
+   ],
+   "past": "Tomaste distancia cuando quienes te rodeaban daban consejos con más aplomo del que justificaba su experiencia. El tiempo a solas te permitió ver quién te había hablado con franqueza y quién había mirado por su propio interés. Desde entonces te cuesta más confiar, pero tienes mejores razones para las decisiones que tomaste.",
+   "present": "Ahora necesitas silencio más que otra ronda de opiniones. Hay un dato que se te escapa cada vez que dejas que marque el ritmo quien se apresura a opinar, y ese dato cambia lo que crees que vale la pena hacer. Ya ves las cosas con más claridad cuando las piensas a solas.",
+   "future": "Te espera una etapa más tranquila antes de tomar una decisión firme. Si mantienes la distancia con quienes te presionan para que respondas pronto, verás qué partes de tu plan se sostienen sin su aprobación. Irás más despacio de lo que quieren y dependerás menos de sus promesas.",
+   "answer": "Aún no está claro. Sabes lo suficiente para no decir que sí de inmediato, pero no para decir que no. Tener tiempo y estar a solas te ayuda a pensar, pero la respuesta depende de un dato que aún tienes que comprobar por tu cuenta, en vez de fiarte de lo que te digan.",
+   "you": "En el amor, no das el paso hasta saber si quieres estar con esa persona o si solo quieres compañía. Te fijas en lo que hace cuando no gana nada con impresionarte. Eso te sirve, pero si nunca muestras interés, esa persona apenas tiene forma de saber que te interesa.",
+   "them": "La persona en la que piensas protege su tiempo a solas y no tiene prisa por acercarse. Si le interesas, lo demuestra con gestos pequeños e intencionales: recuerda lo que dijiste o busca un rato para hablar contigo sin gente alrededor. Quiere compañía sin tener que dar pruebas de cariño a cada rato.",
+   "bond": "Lo que les une es la atención que se prestan cuando nadie más mira. Si solo han compartido una mirada o una charla breve, se han prestado atención, pero todavía no hay un vínculo. Para que dure, cada quien tiene que seguir haciéndose presente sin que la otra persona tenga que ir detrás.",
+   "situation": "Hay calma, pero esto no es un callejón sin salida. Alguien ha tomado distancia para pensar, y quienes siguen hablando saben menos de lo que dan a entender. Te dirá más lo que se ha hecho hasta ahora que preguntar a todo el mundo qué cree que va a pasar.",
+   "obstacle": "Tu buen criterio se está convirtiendo en una excusa para quedarte al margen. Sigues buscando un poco más de certeza, aunque lo siguiente que necesitas saber solo lo vas a averiguar si hablas. Al esperar hasta sentir que tienes todo bajo control, dejas que otras personas decidan sin ti.",
+   "advice": "Reserva media hora a solas y anota lo que sabes de primera mano. Pon en otra lista todo lo que solo sabes porque te lo contaron, aunque confíes en quien te lo dijo. Elige el dato que cambiaría tu decisión y compruébalo antes de comprometerte."
+  },
+  "rev": {
+   "keys": [
+    "aislamiento",
+    "ocultamiento",
+    "miedo"
+   ],
+   "past": "Te alejaste cuando alguien te dio motivos para desconfiar de lo que decía. Luego te guardaste las preguntas, incluso con quienes podían responderlas. El silencio te dejó con más suposiciones que hechos, y sigues juzgando a la gente que acabas de conocer por lo que una persona te ocultó.",
+   "present": "El miedo no te protege: te deja sin saber qué pasa. Le das vueltas a los mismos detalles a solas, mientras que a quien puede darte una respuesta clara ni siquiera le preguntas. Cuanto más tiempo sigas así, más fácil te resultará tomar una pregunta sin respuesta como prueba de que algo va mal.",
+   "future": "Si nada cambia, tu silencio te va a costar una oportunidad que aún tienes. Dejarán de preguntarte qué quieres y harán sus planes sin ti, mientras tú tomas su distancia como prueba de que hiciste bien en callar. Para cuando hables, alguien más habrá ocupado tu lugar.",
+   "answer": "No. No te están hablando con la franqueza que necesitas, y tú te callas cuando una pregunta directa te aclararía las cosas. Seguir adelante ahora sería fiarte de una respuesta que has tenido que dar por tu cuenta porque la otra persona no quiere dártela.",
+   "you": "Ocultas tu interés y esperas que la otra persona demuestre el suyo. Cuando te da pie, finges que no te importa o dejas morir la conversación para no arriesgarte a que te diga que no. El mensaje que le das es claro, pero no es el que quieres dar.",
+   "them": "A la persona por la que preguntas le gusta que le prestes atención, pero no deja ver sus intenciones. Habla cuando le conviene y cambia de tema en cuanto le haces una pregunta que exige una respuesta clara. Quiere decidir cuánto sabes de su vida sin dar explicaciones por las señales contradictorias que te manda.",
+   "bond": "Les une más el silencio que la confianza. Si ya hay cercanía, hay cosas que nadie se atreve a decir porque cada quien sabe que las respuestas cambiarían la forma en que se llevan. Si apenas se han fijado el uno en el otro, lo que están haciendo es llenar los huecos con suposiciones, no construir un vínculo.",
+   "situation": "Te están dejando fuera de una conversación que te afecta. Alguien dice que es cuestión de privacidad, pero te deja con la mitad de la historia, y eso ya te está haciendo perder tiempo. No puedes saber qué estás aceptando mientras quien sabe lo que pasa te siga esquivando.",
+   "obstacle": "La desconfianza está impidiendo la única conversación que aclararía esto. Has decidido que preguntar revelaría demasiado de tu parte o le daría a alguien ocasión de mentir, así que conviertes cualquier indicio en una prueba. Así no avanzas, ni siquiera cuando tienes la respuesta al alcance.",
+   "advice": "Deja de buscar mensajes en el silencio de la otra persona. Hazle una pregunta directa sobre lo que hizo o lo que quiere, sin añadir tus suposiciones. Si vuelve a esquivarla, toma tu próxima decisión a partir de un hecho: no quiere responderte."
+  }
+ },
+ "wheel-of-fortune": {
+  "up": {
+   "keys": [
+    "suerte",
+    "giro decisivo",
+    "ciclos"
+   ],
+   "past": "Un golpe de suerte cambió tus planes para bien. Surgió una oportunidad justo cuando se te agotaban las opciones y la aprovechaste antes que nadie. Lo que te quedó fue la libertad de tomar una decisión que antes no te podías permitir.",
+   "present": "La suerte está cambiando a tu favor. Algo con lo que ya no contabas vuelve a estar a tu alcance porque alguien cambió de planes o se hizo a un lado. Tienes menos tiempo del que esperabas para decidir, pero ya no tienes que convencer a nadie de que te dé una oportunidad.",
+   "future": "Un cambio que no tenías previsto te da ventaja si sigues como hasta ahora. Quienes te frenan o las circunstancias que te tienen sin avanzar no siguen igual, y se abre un lugar justo donde ya has hecho el trabajo previo. Con ese solo giro avanzas más que en meses de insistir.",
+   "answer": "Sí. El momento te favorece porque algo que no podías controlar por fin se mueve a tu favor. Lo que te ayuda es tener lista una respuesta clara cuando llegue la oferta. Si sigues pidiendo más tiempo, la oportunidad se la lleva quien esté en condiciones de aceptarla.",
+   "you": "Ya quieres darle otro rumbo a tu vida amorosa. Te has guiado por cómo salieron las cosas la última vez, aunque la persona que tienes delante no haya hecho lo mismo que tu ex. Lo que te toca es responder a lo que pasa de verdad, no a una decepción pasada.",
+   "them": "Le interesas y lo demuestra cuando se cruzan. Busca un motivo para seguir hablando contigo o volver a verte, sobre todo ahora que un cambio de planes le deja más tiempo. Quiere ver qué hay entre ustedes antes de prometerte nada a largo plazo.",
+   "bond": "Hay una oportunidad real entre ustedes, aunque el vínculo todavía no esté afianzado. Un encuentro casual o un cambio de rutina hace que coincidan cuando normalmente no se cruzarían. El vínculo se sostiene si cada quien pone de su parte para volver a verse, en vez de dejarlo a la suerte.",
+   "situation": "La balanza se ha inclinado a tu favor. Lo que parecía una lista sin cupo o una puerta cerrada cambia cuando alguien que iba antes que tú se retira o se abre un lugar más. Estás en buena posición para aprovechar el lugar que se libere sin volver al final de la fila.",
+   "obstacle": "La buena suerte ha hecho que descuides lo que te toca hacer. Como una vez te cayó una oportunidad del cielo, dejas llamadas sin responder o aplazas una decisión como si tuvieras garantizada otra ocasión. El problema no es que falten oportunidades: es que la que tienes delante tiene fecha de vencimiento.",
+   "advice": "Aprovecha la oportunidad mientras siga ahí. Elige la que de verdad quieres y haz algo hoy: devuelve la llamada, pide una cita o postúlate. No tienes que cerrar todos los detalles antes de preguntar si la puerta sigue abierta."
+  },
+  "rev": {
+   "keys": [
+    "tropiezos",
+    "mal momento",
+    "repetición"
+   ],
+   "past": "Un cambio a destiempo te costó una oportunidad con la que contabas. Hiciste tu parte, pero un cambio de última hora que no dependía de ti te dejó pagando por planes que no pudiste aprovechar. Desde entonces sigues reservando tiempo o dinero para esa misma oportunidad, aunque nadie te la ha vuelto a ofrecer.",
+   "present": "Otro contratiempo te ha devuelto al punto de partida. Justo cuando consigues poner algo en su sitio, alguien cambia de planes y te deja corriendo para cubrir lo que dejó sin hacer. Se te va el tiempo en evitar que todo empeore, no en conseguir lo que viniste a buscar.",
+   "future": "El mismo contratiempo se repite si sigues dependiendo de las mismas personas y las mismas fechas. Otro retraso se come el tiempo o el dinero que habías reservado, y tus demás planes empiezan a resentirse. Acabas con menos margen para imprevistos y todavía sin un resultado firme.",
+   "answer": "No. Tendrían que salir bien a la vez demasiadas cosas que no dependen de ti, y al menos una ya va con retraso. La promesa de alguien que no puede darte una fecha no cambia la respuesta. Si cuentas con eso, acabas rechazando otros planes para nada.",
+   "you": "Mantienes una dinámica de idas y vueltas en el amor porque tomas cada regreso como un nuevo comienzo. Basta un mensaje o una buena noche para que vuelvas a despejar tu agenda, aunque nadie te haya ofrecido nada más estable. Le das tu tiempo a lo que vuelve una y otra vez, no a lo que de verdad dura.",
+   "them": "Quiere tu atención cuando le conviene, pero no te hace tiempo con regularidad. En cuanto se le cae un plan, te busca para hablar; cuando le sale otra cosa, tarda en retomar el contacto. Te quedas esperando que haga un esfuerzo que hasta ahora no ha demostrado que vaya a hacer.",
+   "bond": "Lo que hace que se busquen no basta para mantener el vínculo. Durante un tiempo el contacto fluye, pero un cambio de planes o un silencio largo los devuelve al punto de partida. Si por ahora solo se han llamado la atención, el interés no pasa de ahí a menos que cada quien dé un paso más.",
+   "situation": "Se te ha juntado demasiado en el peor momento. Estás intentando atender compromisos pendientes y pedidos nuevos, y un plazo que no cumpliste te está desordenando el resto de los planes. Hay mucho por hacer, pero no llegas a lo que de verdad querías porque todo lo demás va con retraso.",
+   "obstacle": "Tus planes dependen de un golpe de suerte al que no puedes ponerle fecha. Has organizado el siguiente paso contando con que alguien cambie de opinión o con que se libere un lugar justo a tiempo. Ninguna de las dos cosas está en tus manos. Cada vez que cuentas con eso de todos modos, pierdes otro día que habías reservado para otra cosa.",
+   "advice": "Deja de reservar tiempo para una promesa que no deja de aplazarse. Ponte un plazo para recibir una respuesta firme. Si no llega, usa ese tiempo para otro plan. No canceles el plan nuevo solo porque por fin te escriba o te llame quien te dejó esperando."
+  }
+ },
+ "justice": {
+  "up": {
+   "keys": [
+    "equidad",
+    "verdad",
+    "equilibrio"
+   ],
+   "past": "Una decisión justa puso fin a una vieja disputa, pero no dejó a todo el mundo conforme. Viste quién cumplió su palabra y quién esperaba que se le perdonara lo suyo. Te quedó claro que tenerle cariño a alguien no hace que su versión de los hechos sea cierta.",
+   "present": "Ahora mismo, los hechos pesan más que las promesas. Estás viendo quién hizo el trabajo, quién pagó su parte y quién se apresuró a llevarse el mérito. Quien contaba con tu lealtad para que no dijeras nada ahora tiene que responder por lo que hizo.",
+   "future": "Si las cosas siguen así, la decisión será justa. Verás que se impone la versión mejor respaldada porque los hechos la sostienen, no porque alguien tenga buenos contactos. Si parte de la culpa es tuya, esa misma decisión hará que cargues con ella.",
+   "answer": "Aún no está claro. Tienes buenas posibilidades si lo que pides se ajusta a lo que pasó. No habrá un sí ni un no mientras falte un dato importante o quede una parte por escuchar. Dejar claro por escrito quién hizo qué sirve más que otra promesa.",
+   "you": "En el amor, necesitas que la otra persona haga su parte sin que tengas que insistir. Haces bien en juzgarla por lo que hace, pero tiene el mismo derecho a juzgarte a ti. Si sigues sacando en cara un error que ya corrigió, estás llevando la cuenta.",
+   "them": "Esta persona quiere que el interés sea mutuo, no que nadie tenga que ir detrás de nadie. Si das el primer paso, te demuestra su interés con hechos en vez de dejarte adivinando. Respeta las respuestas directas y te responde con la misma franqueza, aunque no sea lo que querías oír.",
+   "bond": "Lo que hay entre ustedes es respeto mutuo, no una promesa de amor. Si apenas han cruzado unas palabras, eso basta para ver cómo se tratan, pero no para hablar de entrega. El vínculo se sostiene mientras cada quien dé tanto como pide.",
+   "situation": "Esto ya no se arregla con buenas palabras. Hay algo que corregir y a cada quien le toca una parte. Cuando quede claro quién hizo qué y haya acuerdo sobre eso, verás qué le costaría a cada quien llegar a un resultado justo.",
+   "obstacle": "La necesidad de actuar con justicia te está frenando. No puedes hacer una excepción con alguien sin quitarle algo a quien sí cumplió con su parte. Aunque sepas lo que quieres, tienes que tener en cuenta lo que les costaría a quienes no hicieron nada malo.",
+   "advice": "Ordena los hechos antes de decidir. Anota qué se prometió, qué pasó y qué parte del resultado te toca asumir. Luego pide una sola cosa concreta que arregle el problema y prepárate para hacer tu parte."
+  },
+  "rev": {
+   "keys": [
+    "parcialidad",
+    "injusticia",
+    "dureza"
+   ],
+   "past": "Cargaste con más culpa de la que te correspondía. Se impuso la versión de quien hablaba más fuerte o tenía más peso: a ti te contaron cada error y a esa persona se los pasaron por alto. La decisión no cambió y te tocó pagar por una versión de los hechos que nunca aceptaste.",
+   "present": "A ti te exigen más que a otra persona. Quien decide les pasa por alto los errores a quienes le caen bien y usa los tuyos para escarmentar al resto. Cada vez que cumples lo que te exige, encuentra otro motivo para negarte lo que te has ganado.",
+   "future": "Una decisión injusta va a alargar la pelea. Si nadie cuestiona la versión que se ha dado por cierta, vas a gastar más tiempo y dinero respondiendo por cosas que no hiciste. Si esto ya está en tribunales, los retrasos y las versiones contradictorias alargarán el asunto en vez de resolverlo.",
+   "answer": "No. Quien tiene la última palabra no está valorando las dos versiones con justicia, y no puedes contar con que los hechos le hagan cambiar de opinión. Lo que te frena es el doble rasero: por hacer lo mismo, a otra persona le reconocen el mérito o le dan un margen que a ti te niegan.",
+   "you": "En el amor no estás actuando con justicia: quieres que te expliquen cada llamada sin contestar, pero esperas que nadie cuestione tus silencios. Si ya tienes a alguien en mente, estás juzgando a esa persona con cuatro retazos de información y sin darle ocasión de hablar. Así conviertes el interés en sospecha antes de que empiece nada.",
+   "them": "Esta persona quiere más margen del que te da. Espera que respondas cuando te busca, pero luego deja de hablarte y se indigna si le preguntas por qué. Ya sea que tengan una relación o que apenas estés llamando su atención, se reserva el derecho de marcar el ritmo.",
+   "bond": "No hay el mismo interés de las dos partes, y así el vínculo no se sostiene. Tú le das más importancia a la atención que recibes que esa persona a la que tú le das. Si ya tienen una historia, alguien sigue sacando errores del pasado para ganar discusiones nuevas, y así nada queda resuelto.",
+   "situation": "Está pagando quien no debería. Tienes delante una decisión basada en una versión a medias: se dejó fuera lo que hizo alguien porque no convenía decirlo. Dan el asunto por cerrado, pero quien causó el problema se va sin responder y a otra persona le toca arreglarlo.",
+   "obstacle": "Lo que te frena es la parcialidad, no la falta de esfuerzo. La persona a la que necesitas convencer ya tomó partido y se toma todo lo que dices como una excusa. Te castiga por errores pequeños y pasa por alto otros más graves de la persona a la que respalda.",
+   "advice": "Deja de defenderte de una acusación que cambia cada vez que respondes. En la próxima conversación, di exactamente de qué te haces cargo y qué parte no te corresponde. Si te exigen que aceptes toda la culpa, termina la conversación."
+  }
+ },
+ "the-hanged-man": {
+  "up": {
+   "keys": [
+    "pausa",
+    "renuncia",
+    "perspectiva"
+   ],
+   "past": "Tuviste que dejar de insistir cuando quedó claro que esforzarte más no te llevaba a ninguna parte. Renunciaste a algo que querías o te tocó esperar cuando nunca habrías elegido hacerlo, y así viste quién hacía su parte. Después de esa pausa, ya no te daba igual cuánto te costara conseguir lo mismo.",
+   "present": "Las cosas no avanzan, y cuanto más insistas, más te va a costar. Estás entre soltar algo conocido y esperar a ver qué hace la otra persona sin tu ayuda. Desde donde estás ahora, ves una parte de la historia que se te escapó con las prisas.",
+   "future": "Si sigues como hasta ahora, te espera una demora larga, no una victoria rápida. El plan inicial sigue fuera de tu alcance y tendrás que renunciar a algo con lo que contabas. Cuando sepas lo que te cuesta, verás si todavía quieres conseguirlo.",
+   "answer": "Aún no está claro. No has tomado suficiente distancia de lo que quieres para saber si conseguirlo te serviría de algo. La pausa te conviene: te deja ver qué hace la gente por su cuenta, sin confundir su reacción a la presión con una respuesta.",
+   "you": "Contienes lo que sientes porque sabes que, si fuerzas el acercamiento, la respuesta que recibas no será la que te darían sin presión. Lo que arriesgas es gastar demasiado de tu tiempo en mantener abierta esa posibilidad. Te toca decidir hasta cuándo vale la pena esperar.",
+   "them": "La otra persona quiere más tiempo, no dar el siguiente paso contigo. Observa y se lo piensa, y si ya tienen contacto, deja pasar el silencio en vez de llenarlo de promesas. Toma esa falta de acción como una pausa, no como una promesa de que acabará cambiando de idea.",
+   "bond": "Lo que los mantiene en contacto ahora es la atención, no los avances. Si apenas han hablado, todavía falta ver si la atracción se sostiene cuando pasan tiempo en compañía mutua. Si ya hay algo entre ustedes, el vínculo aguanta una pausa, pero no si solo tú haces renuncias.",
+   "situation": "Todo está en el aire porque el siguiente paso depende de algo que no puedes forzar. Para que haya algún avance, alguien tiene que renunciar a un plan, dejar de reclamar algo o dejar de querer tener la última palabra. Mientras tanto, tienes tiempo para ver qué perderías de verdad si dejaras de insistir.",
+   "obstacle": "La espera ya te cuesta más de lo que te aclara. Te empeñas tanto en mirar todos los lados que pasas por alto lo que tienes delante: hay quien no mueve un dedo. Hacer su parte una semana más no te dirá si la haría sin tu ayuda.",
+   "advice": "Deja de forzar el resultado y elige una cosa que ya no vas a hacer para que el plan siga en pie. Dale tiempo a la gente implicada para que responda sin otro recordatorio tuyo. Decide si el sacrificio vale la pena por lo que hagan, no por lo que tú quieras creer que quisieron decir."
+  },
+  "rev": {
+   "keys": [
+    "largas",
+    "conveniencia",
+    "presión social"
+   ],
+   "past": "Perdiste tiempo esperando a alguien a quien le venía bien dejarte en el aire. Hiciste caso a tus amistades o a tu familia incluso cuando sus consejos ya no encajaban con lo que estaba pasando. Lo que te quedó fue el costo de una decisión cuyas consecuencias no tuvo que asumir nadie más.",
+   "present": "A alguien le conviene la demora y tú pagas el precio. Sigue contando con tu tiempo, tu atención o tu ayuda sin darte una respuesta clara, mientras la gente de tu entorno te dice que sigas esperando. Esta pausa no te aclara en nada cuál es el siguiente paso.",
+   "future": "Si nada cambia, seguirás esperando cuando se agote la próxima excusa. A quien le conviene la demora no le interesa ponerle fin mientras tú sigas haciendo lo que deja sin hacer. Pierdes tiempo que podrías dedicar a otra cosa, y quienes te dijeron que esperaras no pierden el suyo.",
+   "answer": "No. Te piden que renuncies a más mientras quien puede hacer avanzar las cosas se queda con lo que le conviene. Que otras personas respalden su versión no te sirve: por mucho que le den la razón, tú necesitas ver hechos.",
+   "you": "Sigues sin resolver nada porque, si pides una respuesta clara, te arriesgas a oír la que no quieres. Mientras tanto, haces favores o te guardas tiempo, esperando que eso le dé una razón para elegirte. Así dejas tu vida en pausa sin resolver nada.",
+   "them": "La otra persona quiere mantener abiertas sus opciones y quedar bien con la gente cuya opinión le importa. Si tienen contacto, te presta atención cuando le conviene y esquiva el siguiente paso. Si solo te has fijado en esa persona, fíjate en lo que hace cuando nadie la mira.",
+   "bond": "Lo que hay entre ustedes no justifica lo que estás dejando en pausa. Si apenas se conocen, unas cuantas miradas no hacen un vínculo. Si ya tienen historia, lo que hay se sostiene sobre todo porque una parte sigue haciendo el trabajo que la otra evita.",
+   "situation": "Sigues en una espera que le conviene más al resto que a ti. En grupo, todo el mundo dice estar de acuerdo, pero nadie quiere renunciar a una comodidad ni hacerse cargo del siguiente paso. Al final, tú haces lo que falta y el resto lo llama paciencia.",
+   "obstacle": "El orgullo no te deja admitir que el sacrificio no te ha dado nada. Ya has invertido tanto tiempo que te parece una estupidez retirarte ahora, y la gente de tu entorno insiste en que le des otra oportunidad. Ninguna de esas dos cosas demuestra que algo vaya a cambiar.",
+   "advice": "Deja de hacer esa tarea de más que permite que te sigan dando largas. Si has estado cubriendo un turno, reservando una noche o mandando otro recordatorio, esta vez deja que la otra persona se encargue. Decide según lo que haga y si cumple, no según quién te diga que esperes."
+  }
+ },
+ "death": {
+  "up": {
+   "keys": [
+    "cierre",
+    "pérdida",
+    "renovación"
+   ],
+   "past": "Se cerró una etapa y perdiste más que lo que terminó. También perdiste la rutina y dejaste de tener cerca a la gente con la que contabas. Dejaste de hacer planes pensando en una vuelta cuando viste que nadie iba a volver para retomar las cosas donde las habían dejado.",
+   "present": "Esto ya se está acabando, aunque todavía no lo hayas dicho en voz alta. Hay quienes se llevan sus cosas a casa, abandonan planes de antes o dejan en otras manos el trabajo que tenían a su cargo. Estás viendo qué partes de tu día dependían de algo que ya no se sostiene.",
+   "future": "Si nada cambia, esto va hacia un corte definitivo. Desaparecerá el último motivo que te queda para seguir ahí y no habrá vuelta a la rutina de antes. Lo que venga después empezará de cero: no será lo mismo con otro nombre.",
+   "answer": "No. Eso con lo que cuentas ya cumplió su ciclo, y por más que te esfuerces no va a volver como tú quieres. Verás con más claridad qué elegir cuando dejes de tratar un nuevo comienzo como otra forma de salvar lo que tenías.",
+   "you": "Ya no quieres seguir haciendo el papel que mantenía tu vida amorosa tal como estaba. No quieres seguir detrás de nadie para que te responda ni callarte para que se quede. La pérdida es real, sobre todo si dejar ese papel también significa perder a esa persona.",
+   "them": "Esa persona quiere cortar de raíz con su vida amorosa de antes, y lo demuestra con hechos. Rechaza los planes de siempre y deja de responder por costumbre. Tanto si tienen una historia en común como si solo te interesa, le importa más cerrar esa etapa que mantenerte cerca.",
+   "bond": "El vínculo no se sostiene tal como está. Si tienen una historia en común, las costumbres que mantenían la cercanía ya no les dan motivos para quedarse. Si esa persona solo te interesa, el contacto frecuente que alimentaba la atracción está llegando a su fin.",
+   "situation": "Esto es un cierre, no una pausa. Ya no hay conversación ni semana extra de esfuerzo que te devuelva lo que tenías. Ahora toca devolver lo que no es tuyo y decidir qué te llevas a la vida que viene.",
+   "obstacle": "Algo tiene que terminar, y mientras no termine no vas a conseguir lo que quieres. Estás intentando construir sobre una promesa, un trabajo o una relación que ya no te da nada firme en lo que apoyarte. Mientras el plan dependa de eso para seguir en pie, el resto tampoco se sostiene.",
+   "advice": "Ponle fin sin rodeos en vez de dejar que se apague solo. Da la respuesta definitiva, devuelve lo que te prestaron o borra de tu agenda el compromiso de antes para que nadie tenga que adivinar qué decidiste. Después, haz tu próximo plan sin reservarle un lugar a lo que acabas de cerrar."
+  },
+  "rev": {
+   "keys": [
+    "inercia",
+    "estancamiento",
+    "apego"
+   ],
+   "past": "Esto ya tendría que haber terminado, pero aplazaste el cierre. Alguien insistía en que todo volvería a la normalidad, así que tú seguiste cumpliendo con tu parte mucho después de que esa persona dejara de cumplir con la suya. Te quedó la costumbre de esperar, incluso cuando ya no creías que fuera a cambiar nada.",
+   "present": "Sigues sosteniendo algo que ya no te da motivos para quedarte. Cuesta menos repetir la rutina de siempre que tomar una decisión, así que vuelves a lo mismo y pierdes otra semana. Nadie tiene que cambiar mientras tú sigas cubriendo lo que otras personas dejan sin hacer.",
+   "future": "Te espera más de lo mismo si dejas las cosas como están. Oirás las mismas promesas y dedicarás más tiempo a un trabajo que nunca parece terminarse. Cuanto más se alargue esto, menos esperarás incluso de las opciones que aún tienes abiertas.",
+   "answer": "No. Estás contando con gente que sigue aplazando la decisión de la que dependen tus planes. Otra promesa no cambia nada si a la mañana siguiente todo el mundo vuelve a la rutina de siempre. Hasta que alguien deje de hacer lo que mantiene esto en pie, solo habrá demoras, no avances.",
+   "you": "Sigues aferrándote porque no quieres ser tú quien ponga fin a esto. Basta una respuesta sin ganas para que vuelvas a mirar el teléfono, aunque ya sabes lo que viene después. Cada vez que retomas lo que esa persona dejó a medias, también aplazas tu propia decisión.",
+   "them": "Esa persona quiere que todo siga como siempre sin decidir qué quiere contigo. Responde cuando le conviene y deja morir cualquier conversación sobre concretar una cita o cambiar de planes. Hace lo mismo tanto si llevan años de relación como si apenas se conocen.",
+   "bond": "Lo que hay aquí se sostiene por costumbre, no porque el vínculo se haga más fuerte. Si tienen una relación, siguen con las rutinas de siempre mientras la misma discusión no lleva a nada. Si esa persona solo te interesa, las miradas o los mensajes que se repiten mantienen vivo tu interés, pero no les acercan más.",
+   "situation": "Nada avanza porque todo el mundo sigue aplazando la decisión difícil. Tú sigues poniendo tiempo o dinero para que esto no se hunda, y hay quienes lo toman como prueba de que no hace falta cambiar nada. Ha durado tanto porque se sigue pagando el precio, no porque funcione.",
+   "obstacle": "El obstáculo es que insistes en dejar abierta una vía de regreso. Dejas la llave de repuesto donde estaba o sigues haciendo un trabajo que ya dijiste que ibas a dejar. Hay quienes lo toman como permiso para esperar a que cedas, y al final te toca elegir otra vez entre lo mismo.",
+   "advice": "Deja de hacer eso que permite que esto se alargue. No mandes otro mensaje para insistir, no cubras el turno extra o no le reserves la noche a quien no confirma. Dile a quien le afecte qué vas a dejar de hacer y no des marcha atrás solo porque se queje."
+  }
+ },
+ "temperance": {
+  "up": {
+   "keys": [
+    "equilibrio",
+    "moderación",
+    "sanación"
+   ],
+   "past": "Saliste de una etapa tensa cambiando lo que hacías cada día, en vez de intentar arreglarlo todo de golpe. Bajaste el ritmo donde ya no dabas abasto y aceptaste la ayuda que te ofrecieron. Te quedó un ritmo más parejo y una idea más clara de lo que necesitas.",
+   "present": "Estás encontrando un equilibrio entre exigencias que antes tiraban de ti en direcciones opuestas. Hay quien está cediendo para llegar a un acuerdo contigo, y tú haces tu parte sin cargar con la ajena. Se nota en lo cotidiano: discutes menos, tomas menos decisiones a la carrera y tienes más tiempo para terminar lo que empiezas.",
+   "future": "La tensión baja si mantienes este ritmo. Los cambios pequeños que puedes sostener se van sumando, y cada vez dedicas menos tiempo a reparar el daño de las decisiones apresuradas o de las promesas que no puedes cumplir. No es un gran triunfo, pero lo que consigues aguanta incluso en una mala semana.",
+   "answer": "Sí. Tienes lo necesario para que esto funcione si usas bien lo que tienes y das tiempo a cada persona para que haga su parte. Lo que más te estorba es querer resultados de inmediato, sobre todo si alguien apenas empieza a confiar en ti otra vez.",
+   "you": "Quieres cercanía sin tener que renunciar al resto de tu vida. Demuestras interés con constancia, escuchas cuando la otra persona necesita ir a otro ritmo y dices qué te funciona a ti. Así le das una oportunidad real de hacer su parte sin que recaiga en ti la tarea de que todo marche bien.",
+   "them": "Esta persona prefiere el contacto constante a las grandes declaraciones. Si le interesas, saca tiempo para ti, cumple su palabra y deja que se conozcan mejor sin presionarte para que des una respuesta. Busca a alguien que encaje en su día a día: fíjate en si sigue buscando tiempo para ti.",
+   "bond": "Hay soltura entre ustedes porque nadie tiene que forzar el ritmo. Si por ahora solo han tenido unas cuantas conversaciones, esa soltura es un comienzo, no una promesa. Si cada quien sigue poniendo de su parte, el vínculo aguanta los cambios de planes y de humor del día a día.",
+   "situation": "La situación funciona porque tú y las demás personas implicadas han dejado de empeñarse en que todo se haga a su manera. El tiempo, el dinero o el esfuerzo se reparten mejor, y queda margen para un contratiempo menor. Las diferencias siguen ahí, pero ya no marcan cómo acaba cada conversación.",
+   "obstacle": "Estás usando el afán de evitar una discusión para aplazar una decisión que tienes que tomar. Rebajas tanto lo que pides que nadie pone objeciones, y luego te preguntas por qué no cambia lo que necesitabas cambiar. La paciencia sirve, pero aquí te está costando tiempo y le permite a otra persona esquivar la respuesta.",
+   "advice": "Elige un cambio que puedas mantener durante una semana, incluso en un día con mucho que hacer. Si hay alguien más de por medio, pídele que se encargue de una tarea concreta en vez de conformarte con que prometa ayudar. Al final de la semana, conserva lo que te facilitó las cosas y ajusta lo que todavía te exige demasiado."
+  },
+  "rev": {
+   "keys": [
+    "desequilibrio",
+    "exceso",
+    "división"
+   ],
+   "past": "El choque de prioridades te dejó cargando con más de lo que te tocaba. Cambiabas tus planes una y otra vez para cubrir lo que otra persona dejaba sin hacer, hasta que bastaba una petición menor para que estallara una discusión. El problema inmediato pasó, pero todavía das por hecho que cada nueva promesa te dejará más trabajo.",
+   "present": "El reparto está desequilibrado y ahora tú pagas el precio. Una persona quiere avanzar rápido y otra pide más tiempo, así que las decisiones se toman y se deshacen una y otra vez. Intentas compensarlo con más esfuerzo y acabas perdiendo la paciencia con gente que no tuvo nada que ver.",
+   "future": "La división empeora si cada quien sigue tirando para su lado. Dedican más tiempo a deshacer lo que hacen los demás que a sacar algo adelante, y empiezan a hacer planes sin consultarte. Lo que empezó como una diferencia de prioridades acaba con planes por separado y una cuenta o una tarea de la que nadie quiere hacerse cargo.",
+   "answer": "No. Las personas implicadas quieren resultados distintos, y por más que te esfuerces no vas a conseguir las dos cosas. Aunque alguien diga que sí para acabar con la discusión, fíjate en lo que pasa cuando cumplir le quita tiempo o le resulta incómodo: pone su propia prioridad por delante.",
+   "you": "Pasas de dar demasiado a tomar distancia por enojo. Te reservas tiempo para alguien sin pedirle que haga lo mismo por ti, y luego te hartas cuando hace otros planes. Cuando por fin dices lo que querías, acaba pareciendo una pelea por la última tontería.",
+   "them": "Esta persona te busca cuando le conviene y deja de dar señales cuando le pides más constancia. Quiere tu atención sin tener que cambiar sus planes. Si solo han hablado unas cuantas veces, toma en serio que no dé continuidad al contacto. Una conversación cariñosa no significa que haya cambiado de idea.",
+   "bond": "El interés no va parejo: una persona busca cada vez más contacto y la otra se conforma con hablar de vez en cuando. Si apenas se conocen, que una conversación sea animada no significa que haya ganas de ir más allá por ambas partes. Tal como están las cosas, el vínculo se apaga en cuanto deja de insistir quien más se esfuerza.",
+   "situation": "Hay un choque de fondo sobre qué va primero. Dicen que están trabajando en equipo, pero dedican su tiempo o su dinero a cosas distintas y esperan que tú cubras lo que falta. Nadie está consiguiendo lo que quería, y ya hay tensión por el próximo gasto menor o la próxima tarea que quede sin hacer.",
+   "obstacle": "Lo que te frena es el choque de prioridades, no la falta de esfuerzo. Sigues intentando meter dos planes en las mismas horas o pidiéndole a una sola persona que cumpla exigencias incompatibles. Cada vez que aceptas las dos cosas, algo queda sin hacer y vuelven a discutir sobre a quién le tocaba.",
+   "advice": "Deja de decir que sí a dos planes que no puedes cumplir. Decide con cuál vas a seguir y dile a quien corresponda exactamente qué vas a dejar antes de que cuente contigo. Si alguien se niega a hacer su parte, deja esa tarea donde corresponde en vez de volver a asumirla sin decir nada."
+  }
+ },
+ "the-devil": {
+  "up": {
+   "keys": [
+    "obsesión",
+    "tentación",
+    "control"
+   ],
+   "past": "Te enganchaste a algo que te gustaba demasiado como para dejarlo, incluso cuando ya te estaba pasando factura. Cada vez que intentabas alejarte, el placer, el dinero o la atención de alguien te hacían volver. Te quedó la idea de que estar sin eso sería peor.",
+   "present": "Un deseo manda sobre ti y lo estás pagando con tiempo, dinero o tranquilidad en casa. Cuando cedes, sientes alivio por un rato. Después vuelve la misma necesidad, con más fuerza. Alguien sabe lo que quieres y lo usa para que no te alejes.",
+   "future": "Si sigues cediendo, cada vez te costará más salir. Lo que hoy justificas como una noche más, una compra más o una oportunidad más empezará a quitarte tiempo y dinero que ya tenías comprometidos. Para cuando quieras salir, alguien ya sabrá exactamente qué ofrecerte para que te quedes.",
+   "answer": "No. Lo que quieres tiene un precio que ya te cuesta pagar. La oferta te tienta porque te da alivio inmediato o un golpe de placer, no porque te dé lo que pediste. Cuanto más la persigues, menos decides tú.",
+   "you": "Estás dejando que las ganas o los celos decidan por ti. A plena luz del día no defenderías esas decisiones. Buscas señales de que esa persona te desea y tomas un mensaje a deshoras o una noche de pasión como prueba de que estará ahí cuando de verdad importe. Sigues aceptando migajas porque el próximo subidón te parece suficiente para justificar la espera.",
+   "them": "A esa persona le da gusto saber que puede tener tu atención cuando se le antoje. Cuando te alejas, sube el tono; en cuanto vuelves a prestar atención, te deja sin saber qué quiere. Aunque apenas hayan hablado, fíjate en lo que hace después de conseguir que reacciones. Ahí se ve cuánto interés tiene.",
+   "bond": "Esto se sostiene más por obsesión que por confianza. Lo que hay entre ustedes aguanta peleas, silencios o semanas en las que apenas se cruzan una mirada, porque basta otra migaja de atención para que todo vuelva a empezar. Si apenas se conocen, esa atracción no te dice con qué puedes contar.",
+   "situation": "Alguien tiene poder sobre ti porque hay algo que no quieres perder. Sigues tragándote exigencias que no le aceptarías a nadie más, sea para conservar el sueldo, seguir viviendo donde estás o seguir viendo a alguien. El precio ya se nota en lo que no te atreves a decir o hacer.",
+   "obstacle": "La recompensa del momento te gusta demasiado, y por eso no sales de ahí. Una ráfaga de atención, una noche de fiesta o dinero fácil hacen que la cuenta sin pagar o la promesa rota parezcan problemas de mañana. Cada recompensa te da otra excusa para aplazar la decisión que sabes que tienes que tomar.",
+   "advice": "Corta hoy la vía más fácil para volver. Si lo que te atrae es una persona, deja de responder los mensajes que sabes que terminan en otra noche igual. Si es un hábito, elimina el atajo que te permite ceder sin pensarlo. No vuelvas para darte un último gusto y demostrarte que ya lo dejaste."
+  },
+  "rev": {
+   "keys": [
+    "negación",
+    "recaída",
+    "rencor"
+   ],
+   "past": "Creíste que habías dejado el hábito, pero volviste y no se lo dijiste a nadie. Admitirlo habría significado dar la cara ante quienes ya les habías dicho que eso se había acabado. Te quedaste con el truco de llamar excepción a cada vuelta, incluso cuando las excepciones ya eran tu rutina.",
+   "present": "Has vuelto a caer en algo que te dices que ya no te domina. Escondes una compra, borras un mensaje o cambias la versión para que nadie pregunte por qué volviste. Sostener la mentira ya te quita el tiempo y el esfuerzo que podrías dedicar a salir de ahí. Eso le conviene a quien salga ganando si te quedas.",
+   "future": "Si nada cambia, una recaída a escondidas acabará en una pérdida que no podrás ocultar. Seguirás haciendo excepciones en secreto hasta que te delate un pago que no hiciste, un mensaje que alguien vea u otra promesa que rompas. Quienes confiaron en tu palabra la última vez confiarán menos cuando necesites que te crean.",
+   "answer": "No. Estás contando con una promesa que no aguantó ni la primera vez que volvió la tentación. Alguien dice que ya lo dejó o que no volverá a pasar, pero sigue con las llamadas a deshoras, deja la puerta igual de abierta o se agarra a las mismas excusas. Mientras no cambie su forma de actuar, te está pidiendo que creas una historia que ya te contó.",
+   "you": "Dices que ya se acabó, pero luego vas a ver si esa persona todavía te desea. Cuando no recibes la respuesta que buscas, vas a picar: publicas algo para que lo vea, le das un trato frío o coqueteas con alguien más para provocar una reacción. Dices que el juego terminó, pero sigues jugando.",
+   "them": "Esa persona quiere tu atención y le molesta tener que pedírtela de frente. Si no reaccionas, te lanza una indirecta o le presta atención a alguien más. Luego actúa como si te hubieras imaginado el desplante. No hace falta que estén saliendo para ver lo mal que le sienta que no le hagas caso.",
+   "bond": "El rencor mantiene viva la chispa cuando ya casi no queda buena voluntad. Tomas una mirada, un desplante o un mensaje inesperado como prueba de que todavía hay algo entre ustedes. Hayan salido o solo se hayan mirado desde extremos opuestos de una habitación, lo que los mantiene pendientes es una obsesión, no un vínculo en el que puedas confiar.",
+   "situation": "Ahora cuesta más ver lo que sigue teniendo a alguien bajo control, porque se oculta. Te dicen que ya no se gasta en eso, que ya no hay nada con su expareja o que esa mala conducta fue cosa de una sola vez. Aun así, los mismos problemas te siguen cayendo encima. El secreto te deja pagando cuentas o poniendo excusas sin saber hasta dónde sigue todo.",
+   "obstacle": "La negación te frena más que la tentación. Tomas unos días de distancia como prueba de que tienes el control, pero dejas a mano el número, la cuenta o la excusa de siempre para una mala noche. Mientras no admitas que volver es recaer, no te lo tomarás lo bastante en serio como para parar.",
+   "advice": "Deja de encubrir la última vez que volviste. Cuéntale a una persona de confianza qué hiciste exactamente y qué te permitió hacerlo, sin decir que fue un desliz que no cuenta. Después cierra esa vía concreta, ya sea un chat oculto, un acceso guardado o una invitación que sigue en pie."
+  }
+ },
+ "the-tower": {
+  "up": {
+   "keys": [
+    "derrumbe",
+    "revelación",
+    "sacudida"
+   ],
+   "past": "Un quiebre repentino te dejó sin algo con lo que contabas. Te enteraste de golpe, aunque la mentira o el daño detrás de la noticia venían de tiempo atrás. Te tocó asumir por tu cuenta responsabilidades que esperabas compartir con otra persona.",
+   "present": "La verdad ya salió a la luz y algo en lo que te apoyabas se está viniendo abajo. Te llaman para pedirte respuestas cuando tú todavía estás averiguando qué pasó. Ayer el plan parecía cerrado; hoy, solo deshacerlo ya te cuesta tiempo y dinero.",
+   "future": "Si sigues contando con que todo aguante, el derrumbe te va a tomar por sorpresa. Alguien saca a la luz el problema oculto en un momento que tú no eliges. En vez de decidir qué conservar, acabas buscando a toda prisa cómo cubrir lo que ya se cayó.",
+   "answer": "No. Lo que quieres depende de una promesa o un plan que se viene abajo antes de que puedas contar con ello. Sale a la luz un dato que cambia quién quiere seguir adelante y quién puede hacerlo. Si presionas para conseguir un sí rápido, acabas con compromisos que tendrás que deshacer.",
+   "you": "Una mentira o una promesa rota más basta para cambiar cómo ves a esta persona. En el amor, has tomado por prueba lo que solo era una esperanza. Cuando la diferencia queda clara, dices lo que te habías callado y la conversación se corta en seco.",
+   "them": "Esa persona se aparta de golpe cuando le pides una respuesta clara. Quiere mantener el contacto cuando le conviene y, cuando deja de convenirle, cancela los planes o deja de responder en vez de dar explicaciones. Hayan salido o solo haya habido coqueteo, el cariño que te mostró antes no te dice con qué puedes contar ahora.",
+   "bond": "El vínculo no se sostiene cuando queda claro que cada cual lo entendía de una manera distinta. La atracción fue real, pero tú viste una señal de compromiso donde la otra persona solo vio un momento de cercanía. Basta una conversación sin rodeos para dejar clara la diferencia y cortar el contacto de golpe.",
+   "situation": "El plan anterior ya se vino abajo, aunque hay quienes siguen actuando como si aún estuviera en pie. Una persona te pide que sigas y otra te explica por qué eso ya no va a funcionar. Hasta que se entere todo el mundo, te siguen llegando pedidos que ya no puedes atender.",
+   "obstacle": "Cada vez que intentas avanzar, surge otra consecuencia de lo ocurrido y te frena. La persona que necesitas está dando explicaciones por lo que pasó, y resulta que tu plan de respaldo también depende de ella. No puedes cerrar el siguiente paso mientras siga habiendo gente que se retira.",
+   "advice": "Deja de actuar como si aún valieran las promesas que la última noticia dejó sin efecto. Antes de gastar más dinero o dar tu palabra, habla directamente con quien debía presentarse o hacer el trabajo. Si no te lo confirma, cancela la parte que depende de esa persona."
+  },
+  "rev": {
+   "keys": [
+    "tensión",
+    "negación",
+    "atadura"
+   ],
+   "past": "Superaste el primer golpe, pero la forma en que mantuviste todo en pie te dejó sin salida. Le cubriste las espaldas a quien debía dar explicaciones por su propio error. Cuando pasó el revuelo, esa persona volvió a hacer lo que quiso y tú seguiste pagando las consecuencias.",
+   "present": "Evitas que algo se venga abajo a fuerza de hacer un trabajo que nadie ve. Otra persona toma las decisiones y, cada vez que una sale mal, te deja a ti arreglar el problema. Por fuera, la vida sigue como siempre; en la práctica, no puedes hacer un plan sin comprobar antes qué ha hecho esa persona.",
+   "future": "El daño se prolonga si sigues poniendo parches. Evitas el próximo escándalo, pero cada arreglo te hace más difícil salir sin dejar desatendidas tareas que ya dan por hecho que tú harás. Lo que empezó como un favor temporal te quita cada vez más tiempo y margen para decidir.",
+   "answer": "No. La crisis inmediata se calma, pero la persona o el problema que la causó sigue condicionando lo que pasa después. Consigues la colaboración justa para que hoy no se rompa nada, no la que hace falta para obtener lo que pediste. Esperar te deja en el mismo aprieto.",
+   "you": "Evitas una confrontación aceptando menos de lo que quieres de esta persona. Dejas pasar sin decir nada una llamada que no llega o una cita que se cancela, porque temes que pedir explicaciones corte el contacto. Esa persona sigue como si nada y tú pasas más tiempo esperando.",
+   "them": "Esa persona quiere tenerte cerca sin hablar claro sobre qué lugar ocupas en su vida. Cuando dejas de buscarla, te escribe lo justo para que respondas y luego deja en el aire cuándo volverán a verse. Aunque nunca hayan salido, así consigue que sigas esperando.",
+   "bond": "Lo que mantiene el vínculo son los asuntos pendientes, no la confianza. Cada vez que estás por dejarlo, un gesto de cariño hace que vuelvas, pero nadie dice qué necesita para que esto avance. Hayan salido o solo se hayan cruzado miradas y mensajes, el vínculo sigue ahí sin tomar forma.",
+   "situation": "Ya pasó lo peor del revuelo y siguen mandando las mismas personas. Puedes pasar el día sin problemas si haces lo que esperan de ti, pero en cuanto cambias algo vuelven las objeciones de siempre. La calma depende de que sigas aguantando lo que provocó el problema.",
+   "obstacle": "El miedo a que todo vuelva a estallar no te deja soltar lo que ya está fallando. Sabes qué hay que decir, pero te han dejado claro que, si hablas y vuelve el conflicto, te van a echar la culpa. Evitar que protesten te quita el tiempo y la libertad que necesitas para cambiar las cosas.",
+   "advice": "Deja de tapar lo que falla una y otra vez. Dile a quien cuenta contigo qué tarea no volverás a asumir o qué excusa no volverás a dar por esa persona, y mantén tu palabra la próxima vez que te lo pida. No dejes que un día tranquilo te convenza de retomar lo que acabas de devolver."
+  }
+ },
+ "the-star": {
+  "up": {
+   "keys": [
+    "esperanza",
+    "recuperación",
+    "fe"
+   ],
+   "past": "Perdiste algo con lo que contabas y, durante un tiempo, esperabas que cada nueva promesa acabara igual. Entonces hubo alguien que siguió estando ahí sin pedirte que fingieras que la pérdida no dolía. Eso te dio un motivo para fiarte más de lo que la gente hacía que de lo que tú temías.",
+   "present": "Estás recuperando la esperanza, y con razón. Alguien ha cumplido su palabra, o un pequeño esfuerzo ha dado fruto después de una racha en la que nada parecía funcionar. No has recuperado lo que perdiste, pero ahora tienes algo a lo que vale la pena dedicarle tiempo.",
+   "future": "Las cosas irán mejorando poco a poco si sigues haciendo lo que ya empieza a dar resultado. Verás que la gente cumple su palabra más a menudo, o que algo que hoy está a tu alcance te ahorra un problema la semana que viene. El revés de antes no se borra, pero dejará de dictar qué te atreves a intentar después.",
+   "answer": "Sí. Tienes una oportunidad real porque alguien está cumpliendo su palabra o porque tus esfuerzos por fin encuentran respuesta. Lo que más te estorba es dar por hecho que vendrá otra decepción y retirarte antes de tiempo. Dale tiempo a lo que ya está funcionando para ver hasta dónde llega.",
+   "you": "Quieres un amor en el que puedas confiar después de que te hayan fallado. Te animas a mostrar interés sin exigirle a nadie que demuestre que no es como la persona anterior, y así le das una oportunidad justa de responder. Lo que te toca es decir qué quieres en vez de esperar que lo adivine.",
+   "them": "La persona en la que piensas quiere cercanía sin juegos. Si le interesas, se notará en lo cotidiano: saca tiempo para hablar contigo, recuerda lo que le cuentas y hace lo que dice. Se toma en serio la confianza, así que no te promete más de lo que está en condiciones de dar.",
+   "bond": "Hay calidez entre ustedes y no hace falta que se impresionen para que la conversación siga. Esa facilidad es una buena base, no una prueba de compromiso. Si ya son pareja, hablar con franqueza ayuda a sostener la relación; si por ahora solo hay atracción, el contacto constante mostrará si el vínculo crece.",
+   "situation": "Las cosas están mejorando después de una pérdida o una decepción de verdad. Todavía cuentas con menos recursos que antes, pero alguien te ofrece una ayuda que sí está en condiciones de dar, o un primer intento ha dado un resultado útil. Ya hay suficientes cosas que van bien como para volver a intentarlo.",
+   "obstacle": "La esperanza te mantiene en una espera que ya se ha alargado demasiado. Has visto cómo sería tu vida con esa persona o con ese plan si todo saliera lo mejor posible, y le das más peso a esa imagen que a lo que está pasando ahora. Mientras esperas que las cosas mejoren, dejas pasar otras opciones.",
+   "advice": "Sigue por donde ya ves resultados. Pídele algo concreto a quien ha estado ahí, o dedica una hora más a la tarea que ya dio fruto. No gastes ese tiempo intentando recuperar lo que ya perdiste."
+  },
+  "rev": {
+   "keys": [
+    "desesperanza",
+    "orgullo",
+    "estancamiento"
+   ],
+   "past": "Un revés te quitó más confianza de la que dejaste ver. Rechazaste la ayuda y actuaste como si quienes te la ofrecían no entendieran lo suficiente para servirte de algo. Hubo quien dejó de ofrecerte ayuda y te tocó lidiar con la pérdida con menos apoyo.",
+   "present": "Ya no confías en que tu esfuerzo vaya a dar resultado, así que haces menos mientras insistes en que lo tienes bajo control. La gente te cree. El trabajo sigue pendiente y ahora hay menos gente que sabe cuánta falta te hace que te echen una mano.",
+   "future": "Las cosas se van a estancar si sigues rechazando ayuda y abandonando lo que haces en cuanto te decepciona. Quienes te han ofrecido su tiempo dejarán de reservártelo. Tendrás más cosas que resolver sin ayuda y, para entonces, algunas de las oportunidades que hoy descartas ya habrán pasado.",
+   "answer": "No. Falta la constancia que hace falta para sacar esto adelante, y no les das forma de intervenir a quienes podrían ayudarte. El orgullo te dificulta admitir qué no está funcionando. Esperar un golpe de suerte no compensa el trabajo que se está quedando sin hacer.",
+   "you": "Esperas que te fallen en el amor, pero actúas como si te diera igual quién se queda. Dejas mensajes sin responder o conviertes una pregunta sincera en un chiste. La otra persona ve tu distancia, no la decepción que hay detrás, y también empieza a esforzarse menos.",
+   "them": "La persona en la que piensas quiere tu atención sin arriesgarse a que le digas que no. Habla con seguridad cuando le prestas atención, pero esquiva hasta una ocasión sencilla de verte o de hablar contigo como es debido. Muestra el interés justo para dejarte con la duda, pero no hace lo suficiente para que puedas contar con esa persona.",
+   "bond": "Hay muy poca confianza para que el vínculo se sostenga tal como está. Una de las dos personas espera una prueba de que le importa a la otra, y la otra interpreta ese silencio como un rechazo. Si solo se observan de lejos, hay aún menos en qué basarse: el interés todavía no se ha convertido en contacto.",
+   "situation": "El avance se ha frenado y te dan palabras tranquilizadoras en vez de ayuda concreta. Alguien te dice que todo va a salir bien y luego te deja a cargo de las llamadas, los gastos o la conversación incómoda. Tienes menos paciencia y menos recursos que al principio, y el mismo trabajo sigue pendiente.",
+   "obstacle": "El orgullo te impide aceptar una ayuda que sí necesitas. Descartas sugerencias para que nadie vea cuánto te has atrasado y luego tomas la falta de avance como prueba de que nada va a funcionar. Poco pueden hacer por ti si no dices qué te falta.",
+   "advice": "Deja de decir que lo tienes resuelto si no es así. Dile a alguien que ya te ofreció ayuda qué se ha quedado atrás exactamente y pídele una sola cosa que pueda hacer esta semana. Si te dice que no, es la respuesta de una persona, no una prueba de que todo el mundo vaya a decirte que no."
+  }
+ },
+ "the-moon": {
+  "up": {
+   "keys": [
+    "engaño",
+    "miedo",
+    "ilusión"
+   ],
+   "past": "Te dejaste llevar por una versión falsa y decidiste sin conocer toda la historia. Alguien te dejó creer lo que le convenía, o diste por cierto un rumor porque encajaba con lo que temías. Lo que queda es la duda: todavía no sabes qué parte era verdad.",
+   "present": "No conoces toda la historia y alguien cuenta con que no vuelvas a preguntar. Por separado, los detalles no parecen raros, pero al juntarlos ves que las fechas o las explicaciones no cuadran. Pasas más tiempo intentando descifrar a la gente que decidiendo qué quieres de verdad.",
+   "future": "Vas camino de tomar una mala decisión por una historia que nadie ha comprobado. Si todo sigue así, actuarás como si fuera cierto lo que temes o lo que esperas, y alguien que sabe más te dejará hacerlo. Cuando descubras lo que te ocultaron, te tocará dar marcha atrás.",
+   "answer": "No. No puedes contar con que las cosas salgan como quieres mientras siga oculta una parte clave de la historia. Lo que se interpone es la diferencia entre lo que te han hecho esperar y lo que la gente ha hecho de verdad.",
+   "you": "Les das a sus señales más peso del que merecen sus actos. Un mensaje a deshora te parece prueba de que quiere algo contigo, y un día sin mensajes te parece prueba de que ya hay alguien más. Cambias tu forma de tratar a esa persona con cada suposición nueva, así que casi nunca le dices lo que de verdad quieres.",
+   "them": "Esa persona te deja con la duda porque quiere tu atención sin tener que decirte qué quiere de ti. Se acerca cuando dejas de prestarle atención y da largas cuando le propones verse. Muestra el interés justo para que sigas preguntándote qué pasa, pero hace demasiado poco para que puedas contar con esa persona.",
+   "bond": "Hay atracción entre ustedes, pero demasiado de lo que los acerca está en lo que cada quien imagina del otro lado. Una broma que solo ustedes entienden o una mirada larga pesa más que todo lo que se han dicho sin rodeos. Eso mantiene el interés, pero no va a sostener el vínculo cuando cualquiera de las dos partes necesite una respuesta clara.",
+   "situation": "Estás entre medias verdades, con gente que actúa según distintas versiones de la misma historia. Lo que alguien te dice en privado no coincide con lo que cuenta delante de todo el mundo. Hasta que veas qué versión respaldan los hechos, no sabrás con quién puedes contar de verdad.",
+   "obstacle": "El miedo rellena los huecos antes de que tengas los hechos. Tomas un silencio, una mirada rara o un comentario de segunda mano como prueba y acabas buscando la explicación por donde no es. Mientras te defiendes de lo que imaginas, quien se guarda la información de verdad no tiene que dar explicaciones.",
+   "advice": "Deja de guiarte por insinuaciones y comprueba ese dato del que depende tu decisión. Pídele a quien te lo dio una fecha, un mensaje u otro detalle que puedas verificar por tu cuenta. Si lo único que consigues es otra versión de la historia, no prometas nada basándote en ella."
+  },
+  "rev": {
+   "keys": [
+    "inestabilidad",
+    "media verdad",
+    "evasivas"
+   ],
+   "past": "Descubriste a alguien en una mentira pequeña y luego aceptaste su excusa. Era más fácil creerla que pensar en todo lo demás que tendrías que comprobar. Desde entonces, hasta un simple cambio de planes te devuelve la sensación de que solo te cuentan la mitad.",
+   "present": "Las excusas cada vez se sostienen menos, pero todavía tienes que ajustar tus planes por ellas. Alguien admite lo justo para explicar por qué cambió los planes de ayer y hoy te cuenta otra cosa. Sabes más que la semana pasada, pero todavía no puedes hacer planes sin dejarte una salida.",
+   "future": "Te esperan más idas y vueltas, no un corte definitivo. Si nada cambia, a cada confesión le seguirá otra excusa y perderás tiempo comprobando cada promesa nueva. Lo que te desgasta es tener que cambiar tus planes cada vez que alguien cambia su versión.",
+   "answer": "No. Ya viste que una excusa no se sostenía, pero quien te la dio sigue sin hacer lo que dijo que haría. Saber por qué se torcieron las cosas la última vez no hace que la próxima promesa sea más de fiar, sobre todo si te toca a ti seguir cambiando de planes.",
+   "you": "Ya sabes qué parte de lo que te cuenta esa persona no cuadra, pero actúas como si una explicación más fuera a arreglarlo. Cuando admite algo, lo tomas como motivo para darle más tiempo. Tu paciencia te mantiene en una situación de la que le dirías a alguien que quieres que salga.",
+   "them": "Esa persona va y viene. Quiere que sigas contestando sus llamadas sin pedirle que esté presente con regularidad. Admite que te dejó de lado cuando ya no tiene sentido negarlo y enseguida hace otra promesa. Hayan salido o solo haya habido coqueteo, se esfuerza en prometer, no en cumplir.",
+   "bond": "Lo que mantiene el vínculo es la atención a ratos, no la confianza. Justo cuando una de las dos partes está a punto de perder el interés, la otra vuelve a buscar contacto, y por un rato parece que algo vuelve a empezar. Aunque solo sea un coqueteo, ya sabes lo rápido que esa cercanía vuelve al silencio.",
+   "situation": "Ya salió a la luz parte de la verdad, pero quienes tienen que ver con el asunto siguen cambiando de versión. Sabes quién se echó atrás o quién no apareció, pero cada vez que lo cuentan cambia quién tenía que avisarte. Te toca hacerte cargo de lo que quedó sin resolver sin saber quién volverá a dejártelo encima.",
+   "obstacle": "Confundes admitir parte de la verdad con cambiar de conducta. Alguien te explica por qué te falló y vuelves a contar con esa persona antes de que haya hecho nada distinto. Las excusas pequeñas son más fáciles de tragar, y por eso sigues dejando pasar el mismo problema.",
+   "advice": "Deja de poner tus planes en pausa por promesas que cambian a cada rato. Dile a esa persona qué necesitas que haga y para cuándo. Si no cumple, haz tus propios planes. Lo que cuenta es lo que pasó, no lo convincente que suene la explicación después."
+  }
+ },
+ "the-sun": {
+  "up": {
+   "keys": [
+    "alegría",
+    "éxito",
+    "calidez"
+   ],
+   "past": "Conseguiste algo que te hizo más fácil el día a día. Por fin dio fruto el esfuerzo que habías hecho, y la gente cercana a ti se alegró al verlo. Te quedó la confianza para disfrutar de lo bueno sin esperar a que se estropeara.",
+   "present": "Estás consiguiendo un resultado que puedes ver y disfrutar. La gente reconoce tu mérito sin que tengas que pelear por ello, y a alguien se le nota la alegría de verte. Pasas menos tiempo preguntándote qué lugar ocupas y tienes más tiempo para disfrutar de lo que va bien.",
+   "future": "Vas camino de un éxito claro, y no será solo de cara a los demás. El trabajo que ya estás haciendo dará fruto y te simplificará el día a día. Tendrás algo que valga la pena celebrar y gente a tu alrededor que se alegrará de celebrarlo contigo.",
+   "answer": "Sí. Tienes el camino despejado y cuentas con la ayuda de quienes de verdad pueden echarte una mano. No hace falta esperar una ocasión mejor: la que tienes delante te basta. Di sin rodeos qué quieres para que sepan cómo ayudarte.",
+   "you": "Ya puedes mostrarle a esa persona que te importa sin hacer que lo adivine. Demuestras cariño en los momentos de todos los días, no solo con grandes promesas o mensajes de madrugada. Mostrarte así te hace bien: ves quién disfruta de estar contigo y a quién solo le gusta recibir tu cariño.",
+   "them": "Esta persona te trata con calidez porque disfruta de tu compañía. Lo demuestra haciendo tiempo para verte y hablándote con la misma soltura cuando hay más gente. Quiere pasar más tiempo contigo sin tener que disimular cuánto le interesa.",
+   "bond": "Hay cariño de verdad entre ustedes, no solo una atracción que se intensifica cuando una de las dos partes deja de hablar. Disfrutan de estar en compañía tanto con más gente como en privado. Eso les da una base firme para acercarse más y ayuda a que una relación larga siga siendo feliz.",
+   "situation": "Las cosas van lo bastante bien como para que dejes de tomar esto como una prueba. El resultado está a la vista y la mejora se nota en tu vida diaria. No tienes que creerle a nadie: puedes ver qué ha mejorado.",
+   "obstacle": "El éxito te está haciendo descuidar lo que aún queda por hacer. Has recibido tanto apoyo que das por hecho que todo el mundo está conforme y que lo más difícil ya pasó. Si sigues celebrando en vez de comprobar quién hace el trabajo, alguien acaba cargando con más de lo que imaginas.",
+   "advice": "Da a conocer la buena noticia. Muéstrale a alguien el trabajo que terminaste o dile a esa persona que te importa qué quieres hacer en su compañía. Una invitación clara o una conversación sincera te dará más que esperar a que la gente adivine lo que quieres."
+  },
+  "rev": {
+   "keys": [
+    "alegría a medias",
+    "decepción",
+    "sonrisa falsa"
+   ],
+   "past": "Conseguiste menos de lo que te habían hecho esperar. Había algo que disfrutar, pero contabas con que cambiara mucho más las cosas en casa o en tu día a día. Desde entonces desconfías de las grandes promesas, sobre todo cuando vienen de gente que se apresura a celebrar.",
+   "present": "Tienes una buena noticia, pero no ha cambiado tanto como cree la gente. Sigues pagando el costo o haciendo el trabajo extra del que se suponía que ese logro te iba a librar. Fingir que todo va bien te dificulta decir qué ayuda te sigue haciendo falta.",
+   "future": "Vas hacia un resultado que parece mejor de lo que es para ti. Una parte sale a tu favor, pero no recuperas el tiempo, el dinero o la libertad que esperabas. Si sigues contando con recibirlo todo, vas a prometer más de lo que puedes cumplir.",
+   "answer": "No. Te dan aliento suficiente para que sigas esperando, pero no hacen lo necesario para que consigas el resultado que pediste. Que a alguien le guste la idea no significa que vaya a hacer su parte. Fíjate en lo que se ha hecho de verdad antes de dedicarle más tiempo.",
+   "you": "Te esfuerzas demasiado por hacer que esto parezca feliz. Le quitas importancia a lo que te molesta y tomas los mejores momentos de la otra persona como prueba de que todo va bien. Esa persona te ve sonreír y da por hecho que te basta con lo que hay. Tú sigues esperando un cambio que no has pedido.",
+   "them": "A esta persona le gusta verte, pero pone menos de su parte de lo que su trato cariñoso da a entender. Le sale enseguida reírse contigo o mandarte un mensaje alegre, pero tarda en acordar un día para verte. Quiere disfrutar de tu compañía sin darle mucho espacio en su vida.",
+   "bond": "Hay algo de cariño entre ustedes, pero no alcanza mucho más allá de los buenos momentos. Se llevan bien cuando coinciden, pero el contacto se pierde en cuanto verse exige hacer planes. Si el esfuerzo lo haces solo tú, no bastará con llevarse bien para sostener el vínculo.",
+   "situation": "Has avanzado, pero el beneficio es menor de lo que parece. Tu esfuerzo ha dado un resultado concreto, aunque todavía te toca asumir un gasto o hacer un trabajo que dabas por resuelto. Los demás ven lo que salió bien y dan por hecho que ya no necesitas su ayuda.",
+   "obstacle": "Fingir alegría te impide decir qué salió mal. Tratas un logro pequeño como si tuviera que bastarle a todo el mundo, así que a quien no le basta le toca aguar la fiesta. Cuanto más dure esto, más te costará conseguir una respuesta directa.",
+   "advice": "Deja de llamarlo un éxito antes de comprobar qué te aporta. Di qué era eso que esperabas y no has recibido, y pregúntale a quien le toca cumplir cuándo lo hará. Si sigue celebrando lo que ya pasó en vez de responderte, no cuentes con lo que falta."
+  }
+ },
+ "judgement": {
+  "up": {
+   "keys": [
+    "despertar",
+    "ajuste de cuentas",
+    "renovación"
+   ],
+   "past": "Un ajuste de cuentas puso fin a la vida que te habías acostumbrado a llevar. Oíste lo que otros llevaban tiempo callando o recibiste una decisión definitiva tras una larga espera. En cualquier caso, te quedó claro qué parte habías tenido en lo ocurrido y qué papel ya no ibas a seguir desempeñando.",
+   "present": "La verdad ya salió a la luz y te toca decidir. Por fin alguien ha dicho qué salió mal o ha llegado una noticia que cambia tu posición. Ya no tienes que adivinar qué pasó y nadie puede seguir como si nada.",
+   "future": "Se acerca una decisión definitiva que cambia tu posición. Si cada quien sigue haciéndose cargo de lo que hizo, puedes empezar de nuevo sin fingir que todo estuvo bien. Si la decisión va en tu contra, pierdes lo que luchabas por conservar y la pelea se acaba.",
+   "answer": "Sí. Después de un tiempo de andar adivinando, recibes una respuesta de verdad y con ella sabes cómo seguir. Lo que ayuda es que por fin alguien se decide a decir qué pasó y a actuar en consecuencia. Insistir en la vieja versión de los hechos solo retrasa el cambio.",
+   "you": "Ya puedes admitir lo que has hecho por amor y lo que has aguantado para no perderlo. Eso cambia a quién le das otra oportunidad. Sea tu expareja o alguien a quien acabas de conocer, esta vez quieres elegir con los ojos abiertos.",
+   "them": "Esa persona quiere una oportunidad de verdad contigo, no volver a cometer el mismo error. Si tienen historia, dice lo que hizo en vez de pedirte que lo olvides. Si solo te has fijado en esa persona, te muestra su interés con suficiente claridad como para que no tengas que buscar pistas en cómo se comportan sus amistades.",
+   "bond": "Hay una posibilidad real de que exista algo honesto entre ustedes, no solo atracción. Si tienen un pasado en común, el vínculo solo se sostiene si cada quien asume su parte en lo que salió mal. Si apenas se conocen, una conversación directa les dice más que semanas de mirarse.",
+   "situation": "Se acabó la espera: ya se sabe qué pasó y toca actuar en consecuencia. Te enteras de si te quedas, te vas o te asignan otro papel. Si ya hay un juicio en curso, el fallo definitivo puede costarte todo lo que intentabas conservar.",
+   "obstacle": "La verdad que necesitas es justo la que alguien menos quiere oír. Para avanzar, tú o alguien cercano tiene que dejar un papel que conoce bien y responder por lo ocurrido. Hasta entonces, hasta una propuesta sincera de empezar de nuevo suena a que te piden olvidar.",
+   "advice": "Di cuál fue tu error antes de pedir empezar de nuevo. Dile a la persona afectada exactamente qué hiciste, sin sacar la lista de lo que hizo antes. Si le debes dinero o le prometiste una respuesta, di qué vas a hacer y cumple."
+  },
+  "rev": {
+   "keys": [
+    "evasión",
+    "cobardía",
+    "condena"
+   ],
+   "past": "Por miedo, tú o alguien cercano se quedó sin decir nada cuando importaba. Para cuando salió la verdad, otra persona ya había tomado la decisión. Todavía pagas el precio de ese silencio: perdiste la confianza de alguien o un lugar que querías conservar.",
+   "present": "Alguien está eludiendo su responsabilidad y tú sigues esperando una respuesta clara. Esa persona sabe qué pasó, pero admitirlo le haría quedar mal ante gente que quiere tener de su lado. Mientras tanto, hay quienes ya se están formando una opinión sobre ti sin conocer toda la historia.",
+   "future": "Si sigue el silencio, pierdes la posibilidad de decidir. Otra persona toma la decisión y lo que empezó como una conversación incómoda acaba con una puerta cerrada o con un puesto que te quitan. Cuanto más tardas en hablar claro, más se toma tu silencio como señal de que estás de acuerdo.",
+   "answer": "No. Quien tiene que tomar una decisión clara teme lo que va a perder al hacerlo. Recibes excusas o silencio en vez de una respuesta con la que puedas actuar. Para cuando esa persona se decida a hablar, lo más probable es que la decisión ya no esté en sus manos.",
+   "you": "Estás dejando que el miedo a que te rechacen decida por ti en el amor. Esperas a que la otra persona hable primero y luego tomas su silencio como prueba de que no te quiere. Si ya le hiciste daño a alguien al alejarte, darle vueltas en la cabeza no es lo mismo que reconocer ante esa persona lo que hiciste.",
+   "them": "Esa persona quiere tu atención sin tener que decirte qué quiere de ti. Te da señales suficientes para que sigas pendiente y luego guarda silencio cuando dar una respuesta directa le costaría algo. Si solo te has fijado en esa persona, no tomes esas pequeñas señales como ganas de involucrarse contigo.",
+   "bond": "Lo que los atrae no basta para sostener el vínculo. Con tu pareja o expareja, vuelve el mismo reproche porque nadie dice qué haría falta para resolverlo de verdad. Si solo te has fijado en alguien de lejos, el vínculo no sale de tu cabeza mientras no haya contacto real.",
+   "situation": "Te toca cargar con una decisión tomada por miedo o con las consecuencias de una decisión que nadie quiso tomar. Dan el asunto por cerrado porque no quieren admitir lo mal que lo manejaron. Mientras tanto, el precio lo pagas tú: pierdes confianza, te quedan menos opciones o ya no tienes el lugar que tenías.",
+   "obstacle": "La vergüenza no te deja distinguir entre lo que hiciste y lo que dicen de ti. Te pasas el tiempo intentando demostrar que no eres como te pintan quienes te culpan, pero dejas sin arreglar lo único que sí puedes corregir. Así le das más peso al mismo juicio del que quieres librarte.",
+   "advice": "Deja de esperar a que hablar sea más fácil. Di eso que has estado callando: pide perdón, di que no o reconoce que cambiaste de opinión. Si la otra persona no te da una respuesta clara, deja de aplazar tus planes por ella."
+  }
+ },
+ "the-world": {
+  "up": {
+   "keys": [
+    "cierre",
+    "plenitud",
+    "recompensa"
+   ],
+   "past": "Terminaste algo que te costó más de lo que nadie llegó a ver. El último paso te trajo algo concreto: te pagaron, te dieron las gracias o por fin pudiste irte. Te quedó claro que no tienes que volver para demostrar que hiciste lo suficiente.",
+   "present": "Estás consiguiendo el resultado por el que trabajaste, y no hay ninguna trampa de última hora que vaya a estropearlo. Cada quien está cumpliendo su palabra y ya no tienes que ir detrás de nadie. Vuelves a tener tiempo para lo que habías dejado en pausa.",
+   "future": "Si sigues como hasta ahora, esto termina bien. Te aprueban el trabajo, sale la última caja o recibes la respuesta que te permite avanzar. Cuando esté resuelto, tendrás los medios para ir a donde antes no podías.",
+   "answer": "Sí. Ya hiciste lo que más tiempo lleva y estás a un paso de cobrar el fruto de ese trabajo. No empieces de nuevo porque un detalle no quedó del todo bien. Termina lo que aún depende de ti y da por bueno el trabajo que ya hiciste.",
+   "you": "Ya puedes tener una relación que encaje con la vida que llevas de verdad. Ya no vas a reservarle una noche a quien ni siquiera te dice si va a venir. Si dices sin rodeos lo que quieres, le das a la otra persona una oportunidad justa de corresponderte.",
+   "them": "La persona por la que preguntas quiere una relación que forme parte de su día a día, no algo que solo exista en mensajes a deshoras. Si tiene interés, hace un plan con el que puedes contar y lo cumple. No tienes que competir con una historia de amor del pasado que esa persona aún quiera retomar.",
+   "bond": "Entre ustedes puede haber algo duradero sin que nadie tenga que renunciar a una vida que le gusta. Si apenas se han fijado el uno en el otro, lo que hay entre ustedes toma forma cuando empiezan a cumplir lo que dicen. Eso es lo que sostiene el vínculo.",
+   "situation": "Lo más pesado ya está hecho y ahora toca recoger el fruto. Quienes tenían que intervenir ya hicieron su parte, así que ese retraso de antes ya no manda sobre tus planes. Puedes tomar lo que te corresponde y ponerle fecha a lo siguiente en vez de quedarte en casa esperando.",
+   "obstacle": "Te frena tu empeño en que el final sea perfecto. Ya tienes un resultado que vale la pena, pero sigues revisando un detalle más antes de enseñarlo o darlo por terminado. Si sigues puliendo algo que ya funciona, quienes hoy están dispuestos a decirte que sí seguirán con lo suyo.",
+   "advice": "Cierra esto hoy con el paso que falta para dejarlo resuelto. Envía el trabajo terminado, entrega las llaves o dile a esa persona sin rodeos que ya no vas a esperar. En cuanto lo hagas, ponle fecha al plan que llevas aplazando."
+  },
+  "rev": {
+   "keys": [
+    "estancamiento",
+    "cabos sueltos",
+    "inercia"
+   ],
+   "past": "Llegaste casi al final y dejaste sin hacer lo único que habría cerrado el asunto. Los demás siguieron como si todo estuviera resuelto, así que dejaste de mencionarlo. Ahora todavía tienes que gastar tiempo o dinero en algo que creías haber dejado atrás.",
+   "present": "Repites la misma ronda de llamadas y recibes las mismas excusas. Nadie da el último paso y ya organizas tu vida en función del retraso. Lo que antes era cuestión de esperar unos días ahora te cuesta planes que querías mantener.",
+   "future": "Si dejas las cosas como están, esto se alarga y no se cierra. Te darán otra fecha, otra razón por la que todavía no se puede y pasarás otra semana en el mismo punto. Mientras tanto, alguien que te ha estado reservando tiempo se cansará de esperar y hará sus propios planes.",
+   "answer": "No. Para dar el último paso hace falta que actúes tú o que actúe alguien más, y nadie lo está haciendo. Ya ha pasado tiempo de sobra para ver que esto se repite. Otra promesa sin fecha ni hechos no te dará el resultado que pediste.",
+   "you": "Sigues dejando abierta una historia de amor que ya no va a ninguna parte. Dejas tus planes en el aire por si esa persona te llama, y luego te basta un mensaje amable para esperar otra semana. Tú haces el esfuerzo de estar disponible sin pedirle a esa persona que haga el esfuerzo de aparecer.",
+   "them": "La persona en la que piensas quiere que todo siga igual. Le gusta hablar contigo cuando no le cuesta nada, pero no concreta ningún plan cuando le propones verse o hablar de lo que viene. Hayan salido o solo se hayan cruzado miradas, no está haciendo nada para cambiar el lugar que ocupas en su vida.",
+   "bond": "Lo que mantiene esto en pie es la repetición, no un vínculo que se haga más fuerte. Se repite la conversación de siempre o se cruzan otra mirada desde lados opuestos de la sala, pero de ahí no pasan. Si llevan tiempo en pareja, siguen en la misma rutina. Si apenas se han fijado mutuamente, ahí se queda todo.",
+   "situation": "Tienes un asunto a medio cerrar. Casi todo está hecho, pero falta una entrega o una conversación y por eso siguen volviendo a pedirte respuestas. Hasta que alguien se haga cargo de ese último paso, no puedes contar con el tiempo, el espacio o el dinero que esperabas tener.",
+   "obstacle": "Te frena la inercia: todo el mundo sabe qué hay que hacer y nadie quiere dar el paso. Sigues aceptando un retraso más porque exigir una respuesta rompería la rutina. Así dejas tu tiempo en manos de quienes prefieren que nada cambie.",
+   "advice": "Deja de reservar tiempo para un cierre al que nadie se ha comprometido. Pídele a quien está frenando el asunto que haga una cosa concreta antes de la fecha que tú marques. Si no lo hace, recupera el tiempo que apartaste y lleva adelante los planes que no dependen de esa persona."
+  }
+ }
+}

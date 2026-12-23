@@ -1,0 +1,794 @@
+{
+ "the-fool": {
+  "up": {
+   "keys": [
+    "beginnings",
+    "trust",
+    "freedom"
+   ],
+   "past": "You made a fresh start before you had everything figured out. That leap got you out of a life that had become too small, though you spent more money or burned through more goodwill than you meant to. What stayed with you was the knowledge that you could leave.",
+   "present": "A new start is in front of you, and you're itching to take it. You have enough of an opening to begin, but not enough information to know how it will turn out. Excitement is helping you move; it's also making the price look smaller than it is.",
+   "future": "You're heading into something new rather than settling back into what you know. If you keep taking the openings in front of you, you'll gain freedom and meet people outside your usual circle. You'll also spend time finding your feet because you haven't planned much beyond getting there.",
+   "answer": "Yes. You have a real opening, and you don't need every detail settled before you act. What helps is your willingness to try something unfamiliar; what gets in the way is treating a promising first step as proof that everything after it will be easy.",
+   "you": "You want the thrill of seeing where this goes, without having to say where it's going. That makes you willing to flirt, reach out first, or give someone unexpected a chance. It also means you risk leaving them to guess whether your interest lasts past the next good evening.",
+   "them": "They want room to follow their curiosity, not a promise about where this ends. You'll see it in an offhand invitation or in how easily they talk to you when neither of you is trying to impress. Their interest shows up in the moment; it doesn't tell you whether they'll stick around.",
+   "bond": "What draws you together is the feeling that something new could happen. Even if you've only traded glances, the pull is fresh rather than rooted in history. It holds while you're both curious enough to keep showing up; there's not yet enough between you to carry it through a rough patch.",
+   "situation": "You're at the beginning, not halfway to a settled outcome. There's enough freedom to try a different way of working, living, or getting along with someone without having to defend years of past choices. The catch is that you don't yet know which parts of this new life you'll want to keep.",
+   "obstacle": "Your eagerness to keep every option open is stopping you from following one through. The minute a new plan asks for a regular Tuesday night or money you'd rather spend elsewhere, you start looking for the next fresh start. The freedom you like is costing you continuity.",
+   "advice": "Take one small step into the unfamiliar this week. Make the call, accept the invitation, or try the new routine once before you clear your calendar for it. Set a limit on what you'll spend so you can find out whether you actually enjoy it without having to justify a big leap."
+  },
+  "rev": {
+   "keys": [
+    "recklessness",
+    "neglect",
+    "vanity"
+   ],
+   "past": "You paid for a careless start. Someone waved away a practical concern, and you went ahead without making sure the money, time, or help was there. The excitement wore off faster than the consequences, leaving you to pick up work that nobody had bothered to claim.",
+   "present": "Neglect is already causing trouble, and you're still treating it as something you can sort out later. A call goes unreturned or a bill sits unopened while you tell yourself there's plenty of time. Someone else is starting to plan around the fact that you haven't done what you said.",
+   "future": "You're headed for a botched start if you keep shrugging off the details. The missing payment, missed ride, or promise nobody meant to keep will catch up with you just when you're counting on it. You'll lose an opening because you treated the work of getting there as optional.",
+   "answer": "No. The start you're counting on is too poorly thought out to hold up once people have to put in time, money, or effort. What's in the way isn't a lack of nerve; it's that someone wants the excitement of saying yes without doing what follows.",
+   "you": "You're taking a risk in love without admitting what you'd lose if it went badly. You chase the rush of a reply or a reunion and put off asking why this person keeps disappointing you. By acting as if you don't care, you let them off the hook for not showing up.",
+   "them": "They want to look interesting and unattached, and they put more effort into that than into getting to know you. You see it when they flirt first, then leave you to start every real conversation. Even if you've only watched from a distance, count what they do rather than how confidently they do it.",
+   "bond": "There's more impulse than care between you. A glance or a sudden message gets your attention, but the connection goes nowhere when neither of you makes the next move or one of you leaves all the effort to the other. As it stands, it doesn't hold without another burst of excitement.",
+   "situation": "What looked like a fresh start is already bogged down in things nobody took care of. You're counting on people who sounded keen at the beginning but haven't made room in their week or kept their word. It's costing you time to keep a place open for them.",
+   "obstacle": "Pride is keeping you from checking whether you're ready. You'd rather look like someone who can jump in without help than ask a basic question and risk looking inexperienced. That leaves you guessing about something you could have found out before you put your time or money into it.",
+   "advice": "Stop before you commit more time or money. Check the one fact you've been waving away: who's turning up, what it costs, or whether the person who offered help has actually set aside the time. If you can't get a straight answer, don't go ahead on enthusiasm alone."
+  }
+ },
+ "the-magician": {
+  "up": {
+   "keys": [
+    "skill",
+    "willpower",
+    "initiative"
+   ],
+   "past": "You got things moving when waiting had stopped doing any good. You used what you knew, found the right person to ask, and made do with what you had. The result left you with a way to get something done that you can use again.",
+   "present": "You have what you need to make progress now. A skill you already use, someone who will take your call, or a tool you haven't put to work yet gives you an opening. The difference today is whether you use it instead of waiting for permission.",
+   "future": "You're heading for a result you can take credit for. If you keep putting your skills to work and asking directly for what you need, people will have something solid to respond to. That gets you further than trying to win everyone over before you start.",
+   "answer": "Yes. You have the skill and enough room to act, so this doesn't depend on being rescued or getting lucky. Put a clear request or a piece of finished work in front of the person who needs to see it; that's what gets you a response.",
+   "you": "You're the one who can turn interest into a real exchange. You know how to start a conversation or get a plan off the ground, and waiting for them to guess what you want wastes that advantage. Say what you want without trying to script their reply.",
+   "them": "This person wants your attention and knows how to get it. They pick the right moment to speak, find a reason to be around you, and prefer making an opening to waiting for one. You learn what they actually want by seeing what they do after they get your attention.",
+   "bond": "There's a spark here, fed by quick replies and the pleasure of getting each other's attention. If you've only caught each other's eye, that spark isn't a promise. What makes it hold is both of you making time to meet or following through on what you say.",
+   "situation": "You have a workable opening, not a finished result. Someone is ready to listen, and you've got enough skill to show them what you mean rather than explain it again. Once they've seen what you can do, you'll know whether they're prepared to do their part.",
+   "obstacle": "Your skill is getting in your way because you keep relying on it to handle everything yourself. You can talk people around and patch up gaps on short notice, so nobody has to carry their share. That leaves you doing the work long after everyone else has gone home.",
+   "advice": "Make the move you've been rehearsing. Use something you already have: send the draft, show the person what you've made, or ask them for a specific time to talk. Give them one clear thing to respond to, then wait for their reply instead of making a longer pitch."
+  },
+  "rev": {
+   "keys": [
+    "manipulation",
+    "bluffing",
+    "disgrace"
+   ],
+   "past": "A bluff got you to put in more than you got back. Someone sounded sure of what they could deliver, and you acted before seeing any proof. When they failed to come through, you were left explaining the loss to people who had counted on you.",
+   "present": "You're hearing a convincing explanation from someone who still hasn't done what they said they would. Each time you ask about it, they steer you onto something easier to talk about. You end up going over the conversation afterward while the work they're meant to do sits untouched.",
+   "future": "A promise made to impress people is heading for a public failure. If you keep covering for what hasn't been done, the gap will show when someone asks to see the work. By then, you'll have put your own name behind something you can't produce.",
+   "answer": "No. The person you're counting on has talked past a gap they don't know how to fill. You haven't seen them do the part that matters, and getting another confident promise won't change that; it will just cost you more time waiting for them to deliver.",
+   "you": "You're trying to control how this person sees you instead of letting them answer you honestly. You hint at what you want, then act indifferent when they don't take the hint. It keeps you from hearing a straight answer, and it gives them good reason not to trust your signals.",
+   "them": "This person wants to keep you interested without being pinned down. They know when to turn up the charm, especially if you've stopped paying attention, but they go vague when you ask for a time or a place. They want the option of seeing you, not the responsibility of showing up.",
+   "bond": "The pull between you runs on mixed signals, not trust. Whether you've spent time together or only traded looks, a burst of attention is followed by silence that leaves you guessing. It keeps you checking for the next sign, but it doesn't give either of you anything solid to count on.",
+   "situation": "You have less to work with than you've been led to believe. The person who made it sound easy hasn't shown that they have the time, the help, or the ability to finish. People are already making plans around their promise, and you'll be the one scrambling if they don't deliver.",
+   "obstacle": "The block is someone using their skill with words to keep you from checking their work. Ask where your money or time went and they tell you what they're about to do next. As long as you keep listening to the new pitch, they never have to answer for the last one.",
+   "advice": "Stop giving time, money, or cover to a promise you can't check. Ask to see one thing the person says they've already done, and don't accept a new promise in its place. If you've passed their claim on to anyone else, tell those people what you actually know."
+  }
+ },
+ "the-high-priestess": {
+  "up": {
+   "keys": [
+    "intuition",
+    "secrets",
+    "silence"
+   ],
+   "past": "A secret shaped what happened, and you were left to piece together why someone acted as they did. You picked up on the change before anyone spoke of it. That experience taught you to trust what you noticed, even when you couldn't explain it to anyone else.",
+   "present": "You know something is being left unsaid. Someone gives you the plain facts but goes quiet just where you'd expect an explanation, and that gap tells you where to pay attention. You have enough to know the story is incomplete, not enough to say what the missing part is.",
+   "future": "You won't get a quick answer if things carry on as they are. Someone will keep their reasons private, but you'll see what they do when they no longer have to explain themselves to you. Their choices will tell you more than another round of questions.",
+   "answer": "Not clear yet. You don't have the one fact that would turn this into a yes or a no, and the person who knows it isn't ready to speak. Your instinct tells you where to look, but wait for something you can check before you act on it.",
+   "you": "You're keeping your feelings private until you know what you'd be stepping into. You pay more attention to what this person does when nobody's watching than to how charming they are in company. That discretion serves you, though it also means they have little idea how much you care.",
+   "them": "They're guarded with you. They'll pay close attention to what you say and remember details later, but they offer little about their own feelings unless you're alone together. They want to know they can trust you with something private before they let you see whether there's more than curiosity.",
+   "bond": "There's quiet curiosity between you, but no promise in it. You pick up on each other's pauses and changes of tone, even if you've barely spoken, and that's enough to keep you interested. It holds as unspoken interest for now; it takes actual time together to find out what else is there.",
+   "situation": "You have a partial picture, and the missing piece is still private. What you've been told tells you what happened, but not why someone chose to do it. For now, you can tell which part of the story doesn't add up without knowing what belongs in its place.",
+   "obstacle": "Too much silence is keeping you stuck. You're waiting for someone to speak first, and they're taking your restraint as a sign you don't need an answer. What began as good judgment has become a stalemate, and you're having to plan around something that one frank conversation would settle.",
+   "advice": "Keep your first hunch to yourself and check the detail that prompted it. If someone keeps skipping over the same part of a story, ask them one plain question about that part. Listen to what they actually answer before you tell them what you think they're holding back."
+  },
+  "rev": {
+   "keys": [
+    "conceit",
+    "fixation",
+    "misreading"
+   ],
+   "past": "You jumped to a conclusion because it was the one you wanted. A flattering word or a secondhand story seemed convincing enough, so you stopped checking what didn't fit. Now you're dealing with the cost of a choice you made before you really knew what was going on.",
+   "present": "You're mistaking a strong reaction for a reliable read. What stirs your desire or bruises your pride gets all your attention, while the facts that would spoil the story get brushed aside. That leaves someone free to tell you what you want to hear without having to back it up.",
+   "future": "A confident guess is heading for an unpleasant correction. If you keep repeating what you think you know, someone with firsthand knowledge will challenge it, and you'll have to explain why you spoke so surely. The damage won't stop at being wrong; people will think twice before taking your word again.",
+   "answer": "No. You're being asked to count on an impression that hasn't held up against what people actually do. Someone sounds sure because they like being the one with answers, not because they've checked the facts. Their confidence is what's making a weak prospect look worth pursuing.",
+   "you": "You want to be wanted so badly that you're reading interest into scraps of attention. You give a late message more weight than the plans they never make, then call that instinct. While you keep doing the work of turning hints into a romance, they don't have to show you anything clearer.",
+   "them": "They want your attention more than they want to know you. They turn on the charm when they feel ignored, then lose interest once they see they still have an effect on you. Sometimes that's no more than a look across the room, and it isn't a promise to come closer.",
+   "bond": "There's more fascination than trust between you. A look or a flirtation carries weight because so much about each other is still unknown, leaving you to fill in the blanks. That kind of interest holds while the guessing is fun, but it doesn't stand up to much daylight.",
+   "situation": "You're being given the polished version by someone who knows less than they let on. They speak firmly about what other people think or intend, but they weren't there when it happened. If you're relying on their account to make plans, you're building around a guess dressed up as news.",
+   "obstacle": "Pride is blocking you from asking the obvious question. You've already told yourself you know what's behind someone's behavior, and asking them now would mean admitting you were guessing. The longer you defend your version, the more likely you are to start a quarrel over something they never said.",
+   "advice": "Stop acting on what you think someone meant and check what they said or did. Ask the person directly rather than asking friends to interpret them for you. If the answer is vague, leave it unconfirmed instead of treating their vagueness as proof of the story you already believe."
+  }
+ },
+ "the-empress": {
+  "up": {
+   "keys": [
+    "abundance",
+    "care",
+    "creativity"
+   ],
+   "past": "You made something grow by giving it time and steady attention. You kept showing up even when you had doubts and no one could tell you how it would turn out. Now there is something to show for that work, and people count on you to keep it going.",
+   "present": "You have enough support to turn a good idea into something real. The hours you put in are starting to show, and someone is offering practical help rather than just cheering you on. You still have choices to make, but you no longer have to make all of them alone.",
+   "future": "You will have more to work with if you keep tending what is already growing. The small returns you see now become regular enough to count on, and others start coming to you for what you do well. Success also brings upkeep, so expect to spend time keeping it going.",
+   "answer": "Yes. You have enough to get started, and taking the first step will bring help that waiting has not brought. The snag is that you cannot settle every doubt in advance. Give the work regular time and take up a concrete offer of help when it comes.",
+   "you": "You want affection you can show in ordinary life, not just a spark you talk about. You make time, remember what the other person likes, and look for ways to be together. Your care gives attraction somewhere to go, as long as you leave them a turn to make the next move.",
+   "them": "You are looking at someone who wants warmth, touch, and time together without having to chase you for it. When they are interested, they make it easy to see them again and remember what you told them. If you barely know them, look for that follow-through before you read friendliness as desire.",
+   "bond": "There is warmth between you, and it holds when both of you make time for it. If all you have shared is a look or an easy conversation, there is enough ease to try a real invitation. If you are already together, what you do for each other on ordinary days keeps you close.",
+   "situation": "You are past the point where this is only an idea. Someone has put in time or shared what they have, and you are beginning to see a result you can use. There are still details you do not know, but you have enough in front of you to take the next step.",
+   "obstacle": "You are keeping too much going because you know how to make it work. Every time you cover an extra shift, pick up the bill, or smooth over a quarrel, someone else gets to leave it to you. You have too little time left for the thing you actually want to build.",
+   "advice": "Put your time into one thing that is already responding to your care. Choose a task you can finish this week and set aside the hours or supplies it needs. If someone offers to pitch in, give them a specific job instead of trying to do everything yourself."
+  },
+  "rev": {
+   "keys": [
+    "neglect",
+    "truth",
+    "indecision"
+   ],
+   "past": "You kept giving long after it was clear you were not getting much back. Someone finally admitted what they would not do, and that explained why your extra effort had changed so little. You came out of it worn down and less willing to take a promise at face value.",
+   "present": "You are running short on what has kept this going, whether that is time, money, or patience. Somebody keeps changing their mind while you pick up the slack. A plain answer about what they will actually do is exposing how much you have been doing on your own.",
+   "future": "Your effort will stop being enough to keep this going. If nobody makes a firm choice, the help you have been counting on dries up, and you are left with things you cannot keep doing alone. By the time someone admits what they never meant to take on, you have already paid for their delay.",
+   "answer": "No. You are being asked to put in more than you are getting back, and someone still will not give you a straight answer. Finding out why they keep changing their mind explains the delay, but it does not give you the help or commitment you need.",
+   "you": "You are doing too much to keep their attention, then going quiet when they do not give much back. You offer another favor instead of asking whether they want the same thing you do. That leaves you tired and gives the other person no reason to tell you where you stand.",
+   "them": "You are dealing with someone who likes being looked after but gives little back. When they want company, they are warm; when you ask to see them again, they leave you waiting or change the plan. Even if you have only just noticed them, take their lack of follow-through seriously.",
+   "bond": "What is between you does not hold up without one person feeding it. If you are only drawn to them from a distance, you have little from them to build on. If you are together, the closeness fades when the person who always reaches out or patches things up stops.",
+   "situation": "You can finally see who does the work and who benefits from it. A missed payment, an unfinished task, or a promise broken again has made the imbalance hard to deny. The truth is out, but you are still stuck while someone keeps going back and forth about what they will do.",
+   "obstacle": "You are waiting for someone to decide while making it easy for them not to. You keep paying, helping, or making excuses, so their indecision costs them nothing and costs you plenty. Until you stop covering for them, you cannot tell what they would do without you carrying it.",
+   "advice": "Stop doing one job that somebody else keeps leaving to you. Tell them plainly what you will no longer cover and when you are stopping, then follow through. If they change their answer again, go by what they actually do rather than setting aside more time for another promise."
+  }
+ },
+ "the-emperor": {
+  "up": {
+   "keys": [
+    "structure",
+    "authority",
+    "stability"
+   ],
+   "past": "You got through a rough stretch because someone took charge and stuck to a plan. They stopped people from shifting the work onto each other and made sure the basics were covered. You still rely on what they put in place, even if you no longer need their permission.",
+   "present": "You have solid ground under you now because the person calling the shots is also doing the work. You know who pays, who shows up, and who answers when something goes wrong. That leaves you free to make plans instead of waiting to see who will let you down.",
+   "future": "You're heading toward a steadier position, one you won't have to fight for again every week. Keep doing what you said you'd do, and people will trust you with decisions they used to make for you. The extra say comes with work that nobody else will finish for you.",
+   "answer": "Yes. You have a workable plan and someone with enough authority to back it. What helps is putting one person in charge of following through, so the job doesn't get passed from hand to hand. What slows you down is reopening a sound decision every time somebody objects.",
+   "you": "You want commitment, and you show it by keeping your word and making time for the other person. You also like to set the pace, which leaves them guessing whether they get a say. If you want a partner rather than a follower, ask what they want before you make plans for both of you.",
+   "them": "They want something steady, and if they're interested in you, they'll make an actual plan rather than keep you guessing. They're more comfortable offering a ride or finding a day to meet than talking about feelings. They keep their word, though they expect a say in how things go.",
+   "bond": "There's a solid basis for trust between you wherever you've both shown up and done what you said you would. If you know each other only in passing, that steadiness is something to look for, not a bond to count on yet. It holds when both of you carry some weight.",
+   "situation": "You have something stable enough to build on. The work, the bills, or the plans for home are no longer left to whoever happens to step in first. You know who is responsible and what you can count on, so you can look further ahead than the next urgent problem.",
+   "obstacle": "You're up against a rule that once kept things running and now stops anyone from changing course. The person enforcing it has a good record, so others let them have the last word even when they're wrong. You lose time trying to satisfy a rule that no longer serves its purpose.",
+   "advice": "Take charge of the part you can actually run. Pick a date, say what needs doing by then, and ask each person to confirm what they'll handle. If someone won't take responsibility, change the plan now instead of counting on them and finding out too late."
+  },
+  "rev": {
+   "keys": [
+    "control",
+    "obstruction",
+    "immaturity"
+   ],
+   "past": "You were left with the work after someone took charge and then ducked the consequences. They handed out favors when it suited them and tightened the rules when anyone pushed back. You still have to check what was actually done, because they took credit for work they never finished.",
+   "present": "You're being held up by someone who wants the final say without answering for the result. They wave a rule at you one day and ignore it the next when it gets in their way. You spend more time getting permission than doing the work.",
+   "future": "You're heading for a showdown over who gets to decide and who gets stuck cleaning up. If no one challenges the person in charge, they'll keep making promises that cost you time or money. By the time you hear what they agreed to, you'll have fewer choices left.",
+   "answer": "No. You don't have the backing you were promised, and the person who can move things along is dragging their feet. A friendly word from them changes nothing while they keep the decision to themselves. If you go ahead on their promise alone, you'll carry the cost.",
+   "you": "You're trying to get certainty by deciding how fast things should move and what the other person should do. When they don't follow your lead, you pull back or make them prove they care. You're making it harder to get a straight answer, because they have to get past a test before they can talk to you.",
+   "them": "They want to choose when you hear from them and what you can ask of them. They can be generous when it's their idea, then call you demanding when you ask them to keep a promise. If you've only just met, watch whether they follow through once the first burst of attention wears off.",
+   "bond": "What draws you to each other isn't enough to make this steady. One of you sets the pace while the other waits for a call, a date, or a straight answer. If there have only been glances or a little flirting, you don't yet have a bond you can rely on.",
+   "situation": "You're stuck with rules that bind you but not the person making them. Someone gives you an extra day or lends you a hand, then treats the favor as a reason you shouldn't question them. You can't plan properly while what you're allowed to do depends on their mood.",
+   "obstacle": "You can't get past someone who takes a question about their decision as a challenge to their authority. They'll let a deadline pass before they admit they got it wrong. Doing more work won't clear the blockage while they can still refuse to give you an answer.",
+   "advice": "Stop covering for the person who gives orders and leaves you to fix the mess. Tell them exactly what you will handle and what you won't, then keep to it when they push back. If they won't do their share, leave that part undone instead of promising it for them."
+  }
+ },
+ "the-hierophant": {
+  "up": {
+   "keys": [
+    "tradition",
+    "guidance",
+    "commitment"
+   ],
+   "past": "An old promise still shapes what you do. You joined a family, a workplace, or a circle with its own rules, and someone showed you how to belong. You gained people you could count on, but you also learned to put duty ahead of what you wanted.",
+   "present": "You have guidance and a clear way forward. Someone who has been through this knows which steps count and is willing to show you, without making you feel foolish for asking. You get their backing by doing your part and keeping the promises you make.",
+   "future": "A commitment is taking shape, and it won't stay private or casual. If you carry on as you are, you'll be expected to stand behind your word in front of the people who count. That gives you a place you can rely on and duties you can't just drop.",
+   "answer": "Yes. You have a better chance by taking the established route than by trying to get an exception. Someone with experience is willing to back you, provided you show up and follow through. Wanting the result without taking on the duty is what stands in your way.",
+   "you": "You want a relationship you can count on, not one you have to keep guessing about. You show your interest by making time, keeping your word, and bringing the other person into your everyday life. Where you go wrong is expecting them to know what commitment means to you without asking.",
+   "them": "The person you have in mind takes courtship seriously and sticks to familiar steps. They make plans in advance, keep their word, and take their time before bringing anyone home to meet the family. They want a relationship they can acknowledge openly, not a flirtation they have to hide.",
+   "bond": "Shared values are what give you two a chance at something lasting. The real test is whether you both want the same kind of everyday life, from the way you spend Sundays to how you show up for family. Attraction alone won't hold you together if those expectations clash.",
+   "situation": "You have a place here, and it comes with responsibilities. The people involved know who to turn to, what is expected, and how things are usually done. That keeps everyone from having to start from scratch, but it leaves you little room to change the rules on your own.",
+   "obstacle": "Someone else's approval is holding you up. You're waiting for permission from a parent, a boss, or someone everyone listens to, even though you're the one who has to live with the choice. Their advice has value, but waiting for their blessing is costing you time.",
+   "advice": "Ask someone who has done this well to show you the first step. Choose a person who keeps their word and will tell you plainly what the commitment takes, not whoever speaks with the most authority. Try their advice in practice before you promise anything long term."
+  },
+  "rev": {
+   "keys": [
+    "conformity",
+    "indulgence",
+    "weakness"
+   ],
+   "past": "Keeping everyone happy cost you a say in your own life. You went along with what family, friends, or a boss called the right thing, even when they weren't doing their share. Now they treat what you gave freely as something you owe them every time.",
+   "present": "Too many people have a say in what you do. The person who ought to make a clear call is telling each side what it wants to hear, and you're left trying to keep the peace. Nothing gets settled because nobody wants to be the first to disappoint the group.",
+   "future": "You're heading for a commitment that's stronger in public than in private. If nothing changes, the people involved will keep saying the right things while leaving you to do the work. By the time you say you've had enough, they'll be counting on you to carry it.",
+   "answer": "No. You don't have the firm backing you need, however agreeable people sound when you ask. Someone is saying yes to spare your feelings or avoid a row, not because they intend to follow through. Until their actions match their word, don't count their approval as help.",
+   "you": "You're being too agreeable about what you want from this person. You laugh off a letdown or say you don't mind waiting, then hope they'll take you more seriously next time. All they learn from that is that you will keep accepting less than you want.",
+   "them": "The person you're asking about wants to stay in your good books without taking a stand. They can be warm with you in private and much less sure of themselves around friends or family. When keeping a promise would cost them approval, they look for a way out.",
+   "bond": "Other people's opinions have too much weight between you. There can be real warmth when it's just the two of you, yet either of you can pull back the moment friends start talking or family objects. That isn't enough to build on while approval matters more than what you both want.",
+   "situation": "The rules are strict for you and loose for the people who set them. You're expected to show up and do your share, while somebody popular gets excused for doing less. Everyone calls it kindness, but the work they're let off still has to be done, and it falls to you.",
+   "obstacle": "Your habit of giving one more chance is the block. Someone has learned that if they apologize or get a friend to speak for them, you'll drop what you asked for. Every time you let it pass, you make it easier for them to disappoint you again.",
+   "advice": "Stop giving an automatic yes just to keep the peace. The next time someone asks you to cover for them or go along with a choice you don't want, say plainly what you won't do. Tell the person involved directly instead of asking the group to back you."
+  }
+ },
+ "the-lovers": {
+  "up": {
+   "keys": [
+    "love",
+    "choice",
+    "union"
+   ],
+   "past": "You chose someone or something you really wanted, even though sticking with what you knew would have been easier. When that choice was tested, someone met you halfway instead of leaving you to carry it. What stayed with you was the knowledge that you didn't have to choose between desire and trust.",
+   "present": "You're drawn to something that fits the life you actually want, and the people involved are showing you where they stand. If there's been a quarrel, both sides are doing something to put it right. The choice in front of you is whether to stop keeping one foot out the door.",
+   "future": "You're heading toward a commitment you'll be glad you made. What starts as attraction or shared enthusiasm will hold up when somebody has to change a plan, give up a spare option, or show up on a bad day. You'll have more to count on because neither side is leaving the hard part to the other.",
+   "answer": "Yes. What you want has a real chance because someone else wants it enough to do their part. The sticking point is a choice you've been putting off while you keep another option open. Once you pick the one you actually want, the people backing you have something clear to act on.",
+   "you": "You want closeness, and your part is to make that plain instead of waiting to be chosen. If you're seeing someone, say what kind of future you'd actually say yes to. If it's a crush, give them a real opening rather than hoping they'll read more into a friendly exchange.",
+   "them": "They're attracted to you and want to know whether you'd choose them back. Even if nothing has started yet, look at what they do: they find a reason to see you and remember what you tell them. Once you give them a clear opening, they don't leave you to make every move.",
+   "bond": "The attraction goes both ways, and there's enough in common for it to be more than a passing spark. If you've only exchanged looks or a few words, that gives you a reason to talk, not a promise. If you're already close, the bond holds because you both show up when it's inconvenient.",
+   "situation": "You have a genuine chance to join forces with someone who wants the same outcome. You're not just hearing agreement: people are changing plans or sharing the work to make it happen. A disagreement about how to get there is workable because nobody is trying to pull you toward a different end.",
+   "obstacle": "A real attachment is making it hard for you to choose. You stand to lose something you genuinely like, so you keep saying yes to people or plans that need different things from you. The longer you try to keep both, the less either side can count on your word.",
+   "advice": "Pick the option that fits the life you want, not just the one you want most tonight. Tell the person affected what you're choosing, then ask what they're willing to do on their side. Agree on one thing you'll each do this week so neither of you is relying on a good conversation alone."
+  },
+  "rev": {
+   "keys": [
+    "mismatch",
+    "discord",
+    "wrong choice"
+   ],
+   "past": "A promise fell apart because you wanted a shared future and the other person wanted something else. You kept going on the strength of affection or an early yes, even after their actions stopped backing it up. You were left to undo plans you'd made as if you could count on them.",
+   "present": "You're trying to move forward with someone who doesn't want the same outcome. You talk about next month and they talk about getting through Friday, or they agree with you and keep doing the opposite. You're already spending time and effort on plans they haven't decided to keep.",
+   "future": "The plan you're counting on will fall apart if nobody changes course. Each time you ask for a firm choice, someone will put it off or say yes and fail to follow through. You'll be left cancelling plans and explaining the change to people who thought you'd both agreed.",
+   "answer": "No. Getting what you want depends on a choice someone isn't willing to make. The attraction or enthusiasm is real, but it hasn't settled the disagreement about what happens next. Pushing for an answer now gets you another vague promise or a quarrel, not the commitment you'd need to go ahead.",
+   "you": "You're treating attraction as proof that this person wants the same kind of relationship you do. You make yourself available, let vague replies pass, and plan around a commitment they haven't made. Even if it's only a crush, you're giving their attention more weight than their actual choices.",
+   "them": "They like the attention you give them, but they don't want the commitment you're looking for. They flirt or make affectionate promises when it suits them, then dodge a specific invitation or a straight question. What they want is to keep seeing you on their own time, without having to decide where it goes.",
+   "bond": "There's attraction between you, but it isn't backed by a shared choice. If you've only flirted, the spark keeps you looking for a next move that never comes; if you're together, you keep having the same fight about your future. What you have doesn't hold up when you need to count on each other.",
+   "situation": "The plan is coming apart because the people involved are working toward different ends. Someone has said yes to keep the peace while carrying on as though nothing was decided. You're already putting in work that will have to be redone if you go ahead on their word alone.",
+   "obstacle": "A bad choice is blocking you, and you keep backing it because you've already put so much into it. You're trying to make two incompatible plans fit rather than admitting which promise won't hold. Every new promise ties up more of your time without settling the original disagreement.",
+   "advice": "Stop making plans that rely on a yes you haven't actually got. Ask one direct question about what the other person is prepared to do, and don't supply the answer for them. If they dodge it or won't follow through, withdraw your promise before you spend more time or money on it."
+  }
+ },
+ "the-chariot": {
+  "up": {
+   "keys": [
+    "drive",
+    "victory",
+    "direction"
+   ],
+   "past": "You won a fight that took more out of you than people saw. While others pulled in opposite directions, you picked a side and kept going until you got what you came for. You still have what you won, but you also have the habit of treating every setback like another fight.",
+   "present": "You have the lead now. Two people want different things from you, and waiting for them to agree would cost you the opening you have worked for. What moves things forward is your willingness to make the call and take responsibility for what happens next.",
+   "future": "You're heading for a win if you keep your course. The person who expected you to give up will have to reckon with what you actually get done. You'll reach the goal, but the pace that gets you there will leave less time for people who aren't coming with you.",
+   "answer": "Yes. You have enough drive to get the result, and there is a clear step you can take without waiting for everyone to agree. The main thing in your way is divided effort: if you keep chasing two different outcomes, you give up the lead.",
+   "you": "You want this to go somewhere, and you're willing to make the first move. That's useful if you've both been waiting for a sign, but it becomes pressure if you keep setting the pace after they hesitate. Your part is to show what you want without deciding for them.",
+   "them": "What they want from you is a clear response, not a long stretch of guessing. They show interest by taking the lead: they get in touch, suggest a time, and follow through. They like making progress, so pay attention to whether they listen when you suggest a different pace.",
+   "bond": "There's enough pull between you for this to go somewhere, but attraction alone won't hold it. You and the other person both need to make a move toward the same thing, even if that starts with one honest invitation. If only one of you keeps showing up, the momentum won't last.",
+   "situation": "Progress is real, even though the people involved don't agree on everything. You have a route forward and enough say to keep a disagreement from stopping you. For now, success depends on keeping everyone focused on the next step rather than trying to settle every old argument.",
+   "obstacle": "Your determination is the problem here. You've put so much into getting your way that a useful objection sounds like someone trying to stop you. If you push past the person whose help you still need, you can win the argument and lose your best chance of finishing the job.",
+   "advice": "Pick one result and take a step toward it today. Make the call, send the request, or set a date instead of keeping several competing plans alive. When someone pushes back, hear what they actually object to before you spend your time trying to prove you were right."
+  },
+  "rev": {
+   "keys": [
+    "quarrel",
+    "disarray",
+    "defeat"
+   ],
+   "past": "A quarrel knocked you off course, and the struggle over who was in charge cost you the result. In the rush to get your way, you and someone else stopped checking whether you still wanted the same thing. You were left with something unfinished and less trust than you started with.",
+   "present": "You're losing control of something you thought you could manage by pushing harder. Someone resists each time you try to move forward, and you keep changing the plan to get around them. You're spending more time answering objections and undoing rushed decisions than doing what you set out to do.",
+   "future": "Defeat is where this is heading if you keep pressing. A disagreement that could have ended with a clear stop will turn into a fight over who gets the last word. You'll spend time and possibly money trying to force an outcome that the other side is already refusing.",
+   "answer": "No. You don't have the cooperation or the control you need, and pushing harder is already making someone dig in. The biggest thing in your way is that the people who have to act together are pulling apart, so even a quick advance won't hold.",
+   "you": "You're pushing for a response that the other person isn't giving freely. You try to speed things up, then pull back sharply when you don't get the answer you want. That back and forth turns a simple choice about seeing each other into a fight over who gets to decide.",
+   "them": "They want things on their schedule, and their follow-through is poor. They come toward you when it suits them, then go quiet or change the plan when you ask for a definite time. Even if the interest is real, they aren't offering the steady effort you'd need to count on them.",
+   "bond": "The pull is uneven, and it isn't enough to hold you together. You can have a strong exchange one day and find that neither of you knows where you stand the next. Without steady effort from both sides, this stays a pursuit that keeps starting and stopping rather than something you can rely on.",
+   "situation": "You're at a standstill because the people involved keep undoing each other's work. One person makes a decision, another refuses to go along, and you end up back where you started. Even things that should be simple now take extra time because nobody trusts the next decision to stick.",
+   "obstacle": "The block is a fight over who gets control. You're trying to settle the original problem, but someone is more interested in not being told what to do. Every new push gives that person another reason to resist, so working harder gets you more argument instead of more progress.",
+   "advice": "Stop pushing for a decision today. Cancel the extra calls or messages and write down what you can actually finish without the other person's agreement. Do that one piece first, and don't make a fresh promise based on help or cooperation that hasn't been offered."
+  }
+ },
+ "strength": {
+  "up": {
+   "keys": [
+    "courage",
+    "patience",
+    "self-control"
+   ],
+   "past": "You got through a hard stretch without taking your fear or anger out on anyone. It took more nerve to stay and do the work than it would have taken to walk out or start a fight. You came away knowing you could trust yourself under pressure.",
+   "present": "You have the upper hand because you can keep your temper without going quiet. Someone is pushing for a quick reaction, and you are holding your ground without giving them a fight. That leaves you free to do what needs doing instead of spending the day on another quarrel.",
+   "future": "You get what you set out to achieve if you keep at it without forcing the pace. The part that once made you want to quit becomes easier because you keep showing up for it. By the end, you have a finished job, not another promise to try again.",
+   "answer": "Yes. You have the nerve to take the step and the patience to see it through once the first rush wears off. What helps most is your ability to stay firm when someone pushes back, without letting a quarrel take over the whole thing.",
+   "you": "You want closeness, and you are willing to show it without chasing. You give the other person time to answer, but you do not pretend you want less just to keep them around. Your part is to risk being clear about what you want and hear their answer without pushing.",
+   "them": "You have their attention, even if they are not making a show of it. They want to get closer without pushing you, so they look for ordinary chances to talk and follow through when they say they will. Their interest shows more in steady effort than in a bold first move.",
+   "bond": "You share a pull that does not need jealousy or drama to keep it alive. There is warmth as well as attraction, enough for conversation to come easily even if you have only just begun to talk. What gives this a chance to last is that neither of you has to force the next step.",
+   "situation": "You are in a strong position, and the work is still yours to do. People are willing to listen because you have been firm without throwing your weight around. That cooperation gets you further than an order would, especially where you need someone to keep helping after today.",
+   "obstacle": "You are being so patient that someone else gets to put off doing their share. Each time you quietly take over, you get through the day but give them another reason to leave it to you tomorrow. Your ability to cope is keeping a bad habit going.",
+   "advice": "You need to do the hard part without turning it into a fight. Name one thing you need plainly, then give the other person time to answer without filling the silence for them. If they push back, repeat what you need once instead of raising your voice."
+  },
+  "rev": {
+   "keys": [
+    "bullying",
+    "discord",
+    "insecurity"
+   ],
+   "past": "You were worn down by someone who used anger to get their way. You gave in to get through the evening or finish the job, and they learned that raising their voice worked. What stayed with you was the habit of checking their mood before you said what you wanted.",
+   "present": "You are losing your grip on a quarrel that started over something smaller. You keep answering a sharp remark with a sharper one, and now people are taking sides instead of dealing with what happened. Every fresh jab makes it harder for you to get a straight answer.",
+   "future": "You are heading for a public falling-out if the shouting and put-downs continue. Someone will repeat what was said in anger, and people who once backed you will stop doing it. Even if the original problem gets fixed, you will still have to answer for how you handled it.",
+   "answer": "No. You are counting on cooperation from someone who cares more about getting their way than keeping their word. The harder you press for a yes, the more they dig in, and you end up fighting over who decides instead of getting what you asked for.",
+   "you": "You are testing their interest instead of asking where you stand. When they take too long to reply, you go cold or say something sharp so they have to prove they care. It gets a reaction, but it also makes honest contact with you harder.",
+   "them": "You are dealing with someone who wants attention on their schedule. They come on strong when you pull away, then get short with you when you ask for a straight answer. They want to know they can get a reaction from you more than they want to show up reliably.",
+   "bond": "You feel a strong pull, but it comes with a contest over who cares less. Even a little flirting turns sour when one of you goes cold to see whether the other will chase. The attraction is real, but it will not hold you together when kindness keeps giving way to point scoring.",
+   "situation": "You are stuck where the loudest person gets the final word, even when they have it wrong. Others keep their objections to themselves to get through the day, so mistakes go unchallenged. You are left cleaning up work or smoothing over rows you had no say in starting.",
+   "obstacle": "You are blocked by someone who treats being corrected as being humiliated. Even a small request turns into a fight about who is in charge, so the original problem never gets settled. You lose time defending your right to speak instead of getting an answer.",
+   "advice": "You need to end the conversation as soon as the insults start, even if you are the one making them. Say you are stopping, then put down the phone or leave the room. Do not send a parting shot just to make sure you had the last word."
+  }
+ },
+ "the-hermit": {
+  "up": {
+   "keys": [
+    "solitude",
+    "reflection",
+    "prudence"
+   ],
+   "past": "You stepped back when the people around you were giving louder advice than their experience warranted. Time alone let you see who had been straight with you and who had been looking after themselves. You came away slower to trust, with better reasons for the choices you made.",
+   "present": "You need quiet more than another round of opinions right now. There is a fact you keep missing when you let the quickest talker set the pace, and it changes what you think is worth doing. You are already seeing more clearly when you work through it alone.",
+   "future": "Expect a quieter stretch before you make a firm choice. If you keep your distance from people pushing for a quick answer, you will see which parts of your plan stand up without their approval. You will move more slowly than others want and depend less on their promises.",
+   "answer": "Not clear yet. You know enough to rule out a quick yes, not enough to call it a no. Privacy and time help you think, but the answer turns on one fact you still need to check for yourself rather than taking someone’s word for it.",
+   "you": "In love, you hold back until you know whether you want the person or just want company. You pay attention to what they do when there is nothing to gain from impressing you. That serves you well, though they have little to go on if you never show your interest.",
+   "them": "The person you have in mind guards their time alone and does not hurry to get close. They show interest in small, deliberate ways, such as remembering what you said or finding time to speak without an audience. They want company that does not demand constant proof of affection.",
+   "bond": "What holds you together is the attention you give each other when nobody else is watching. If all you have shared is a glance or a brief chat, that is attention, not a bond yet. Something lasting needs both of you to keep showing up without being chased.",
+   "situation": "Things are quiet, but you are not at a dead end. Someone has pulled back to think, and the people still talking know less than they make out. You will learn more from what has actually been done so far than from asking everyone what they think happens next.",
+   "obstacle": "Your good judgment is turning into a reason to stay on the sidelines. You keep looking for a little more certainty, although the next thing you need to know will only come from speaking up. By waiting until you feel completely ready, you leave other people to decide without you.",
+   "advice": "Set aside half an hour alone and write down what you know firsthand. Put everything you have only heard from others on a separate list, even if you trust the person who told you. Pick the one claim that would change your decision and check it before you commit."
+  },
+  "rev": {
+   "keys": [
+    "isolation",
+    "concealment",
+    "fear"
+   ],
+   "past": "You pulled away after someone gave you reason to mistrust what they said. Then you kept your questions to yourself, even with people who could have answered them. The silence left you with more guesses than facts, and you are still judging new people by what one person hid.",
+   "present": "Fear is keeping you in the dark, not keeping you safe. You go over the same details alone while the person with a straight answer hears nothing from you. The longer you keep this up, the easier it gets to take an unanswered question as proof that something is wrong.",
+   "future": "If nothing changes, your silence will cost you a chance you still have. People will stop asking what you want and make their plans without you, while you read their distance as proof you were right to hold back. By the time you speak, someone else will have taken your place.",
+   "answer": "No. You are not getting the openness you need, and you are holding back where a direct question would tell you more. Going ahead now means relying on an answer you have had to supply for yourself because the other person will not give you one.",
+   "you": "You are hiding your interest and expecting the other person to prove theirs. When they give you an opening, you act indifferent or let the conversation die so you do not have to risk a refusal. They are getting a clear message from you, just not the one you intend.",
+   "them": "The person you are asking about likes your attention but keeps their intentions hidden. They talk when it suits them and change the subject when you ask anything that calls for a straight reply. They want to decide how much you know about them without answering for the mixed signals.",
+   "bond": "Silence is doing more to join you than trust is. If you are already close, there are things neither of you says because you know the answers would change how you get along. If you have only noticed each other, you are filling the gaps with guesses, not building a bond.",
+   "situation": "You are being kept out of a conversation that affects you. Someone is calling it privacy while leaving you to work with half the story, and the gap is starting to cost you time. You cannot tell what you are agreeing to while the person who knows keeps dodging you.",
+   "obstacle": "Suspicion is blocking the one conversation that would settle this. You have decided that asking will expose too much or give someone a chance to lie, so you turn small signs into evidence instead. That keeps you stuck even when the answer is within reach.",
+   "advice": "Stop trying to read a message into someone’s silence. Ask the person one direct question about what they did or what they want, without padding it with your guesses. If they dodge it again, make your next choice on the fact that they will not answer."
+  }
+ },
+ "wheel-of-fortune": {
+  "up": {
+   "keys": [
+    "luck",
+    "turning point",
+    "cycles"
+   ],
+   "past": "A lucky break changed your plans for the better. An opening came up just when you were running out of options, and you took it before anyone else did. What stayed with you was the freedom to make a choice you hadn’t been able to afford before.",
+   "present": "Your luck is turning now. Something you’d stopped counting on is back within reach because another person has changed their plans or stepped aside. You have less time to decide than you expected, but you no longer have to talk anyone into giving you a chance.",
+   "future": "A change you didn’t plan puts you ahead if you keep going as you are. The people or circumstances holding you back won’t stay in place, and a spot opens where you’ve already done the groundwork. You get further in one turn than you did through months of pushing.",
+   "answer": "Yes. Timing is on your side because something you couldn’t control is finally moving in your favor. What helps is being ready to give a straight answer when the offer comes. If you keep asking for more time, the chance goes to someone who’s ready to take it.",
+   "you": "You’re ready to give your love life a different turn. You’ve been taking your cues from how things went last time, even when the person in front of you hasn’t done what your ex did. Your part is to respond to what actually happens instead of answering an old disappointment.",
+   "them": "They’re interested, and they act on it when your paths cross. They look for a reason to keep talking or to see you again, especially now that a change in their plans gives them more time. They want to find out what’s there before promising you anything long term.",
+   "bond": "There’s a real opening between you, though the connection isn’t settled yet. A chance meeting or a change in routine brings you together when you’d usually miss each other. It holds if you both make a point of seeing each other again rather than leaving it to luck.",
+   "situation": "The balance has shifted in your favor. What looked like a full queue or a closed door changes when someone ahead of you drops out or an extra place becomes available. You’re in a good position to take what opens up without starting over from the back.",
+   "obstacle": "Good luck has made you careless about follow-through. Because something landed in your lap once, you’re leaving calls unanswered or putting off a choice as if another opening is guaranteed. The trouble isn’t a shortage of chances; it’s that the one in front of you has an expiry date.",
+   "advice": "Take the opening while it’s there. Pick the one chance you actually want and act on it today: return the call, ask for the date, or put your name forward. You don’t need to settle every detail before finding out whether the door is still open."
+  },
+  "rev": {
+   "keys": [
+    "setbacks",
+    "bad timing",
+    "repetition"
+   ],
+   "past": "Bad timing cost you a chance you’d counted on. You did your part, but a last-minute change elsewhere left you paying for plans you couldn’t use. Since then, you’ve kept holding time or money in reserve for the same chance, even though nobody has put it back on offer.",
+   "present": "A fresh setback has put you back where you started. Just as you get one piece in place, somebody changes their plans and leaves you scrambling to cover what they dropped. Your time is going into keeping things from getting worse, not into getting what you came for.",
+   "future": "The same setback is coming round again if you keep relying on the same people and dates. Another delay eats up the spare time or money you’ve set aside, and your other plans start to suffer. You end up with less to fall back on and still no firm result.",
+   "answer": "No. Too many things outside your control have to go right at once, and at least one is already falling behind. A promise from someone who can’t give you a date doesn’t change the answer. Counting on it leaves you turning down other plans for nothing.",
+   "you": "You’re keeping a stop-start love pattern going by treating every return as a fresh start. A message or a good evening gets you to clear your schedule again, even though nobody has offered anything steadier. You’re giving your time to what keeps coming back, not to what actually lasts.",
+   "them": "They want your attention when it suits them, but they don’t make time for you consistently. They’re quick to start a conversation when their own plans fall through and slow to follow up once something else comes along. You’re left waiting for effort they haven’t shown they’ll put in.",
+   "bond": "Whatever draws you together isn’t holding you together. You get a stretch of easy contact, then a change of plans or a long silence puts you right back at the beginning. If you’ve only caught each other’s eye, the interest stays there unless both of you follow through.",
+   "situation": "Too much has piled up at the wrong time. You’re juggling old commitments and new requests, and one missed date is knocking the rest of your plans out of place. There’s plenty to do, but you can’t get to the thing you actually wanted because everything else is overdue.",
+   "obstacle": "Your plans depend on a break you can’t schedule. You’ve built the next step around someone changing their mind or a spot opening at the right time, and neither is in your hands. Each time you count on it anyway, you lose another day you’d set aside for something else.",
+   "advice": "Stop setting aside time for a promise that keeps slipping. Give yourself a cutoff for a firm reply, and put something else in that slot if you don’t get one. Don’t cancel your new plan just because the person who kept you waiting finally gets in touch."
+  }
+ },
+ "justice": {
+  "up": {
+   "keys": [
+    "fairness",
+    "truth",
+    "balance"
+   ],
+   "past": "A fair decision settled an old dispute, but it did not leave everyone happy. You saw who kept their word and who expected to be let off. What stayed with you was the knowledge that being close to someone does not make their version of events true.",
+   "present": "The facts carry more weight than promises right now. You are seeing who did the work, who paid their share, and who was quick to take the credit. Someone who counted on your loyalty to keep you quiet now has to answer for what they did.",
+   "future": "A fair ruling is ahead if things keep going this way. You will see the stronger case win because the facts hold up, not because someone knows the right people. If part of the blame belongs to you, the same decision will leave you carrying it.",
+   "answer": "Not clear yet. You have a good chance if what you are asking for matches what actually happened. The answer stays open while an important fact is missing or one side has not been heard. A clear record of who did what helps more than another promise.",
+   "you": "In love, you need the other person to do their share without being chased. You are right to judge them by what they do, but they get to judge you by the same measure. If you keep bringing up a mistake they have already put right, you are keeping score.",
+   "them": "This person wants a fair exchange, not a chase. If you make the first move, they show interest by following through rather than leaving you to guess. They respect a plain answer and give one in return, even when it is not the answer you wanted.",
+   "bond": "What holds between you is mutual respect, not a promise of romance. If you have only exchanged a few words, that is enough to show how you treat each other, not enough to prove devotion. The connection holds as long as both of you give as much as you ask.",
+   "situation": "You are past the point where a friendly word can settle this. There is something to put right, and each person has a share of it. Once people agree on who did what, you can see what a fair outcome would actually cost each of you.",
+   "obstacle": "The need to be fair is slowing you down. You cannot give one person a break without taking something from someone else who did their part. Even when you know what you want, you have to reckon with what it would cost the people who did nothing wrong.",
+   "advice": "Put the facts in order before you decide. Write down what was promised, what happened, and what part of the result is yours to own. Then ask for one specific thing that would set it right, and be ready to do your share of it."
+  },
+  "rev": {
+   "keys": [
+    "bias",
+    "unfairness",
+    "harshness"
+   ],
+   "past": "You took the blame for more than you did. Someone with a louder voice or better standing got their side believed, while your mistakes were counted and theirs were excused. The decision stuck, and you were left paying for a version of events you never agreed with.",
+   "present": "You are being held to a stricter standard than someone else. The person making the call waves away mistakes from people they like, then makes an example of yours. Every time you meet the standard they set, they find a new reason to withhold what you earned.",
+   "future": "An unfair decision is heading toward a longer fight. If nobody challenges the version people have accepted, you will spend more time and money answering for things you did not do. If this is already in court, delays and conflicting accounts drag it out instead of settling it.",
+   "answer": "No. The person with the final say is not weighing both sides fairly, and you cannot count on the facts to change their mind. What stands in your way is a double standard: another person gets credit or leeway you are denied for doing the same thing.",
+   "you": "You are not being fair in love: you want an explanation for every missed call but expect your own silences to go unquestioned. If you already have someone in mind, you are judging them on scraps without giving them a chance to speak. That turns interest into suspicion before anything starts.",
+   "them": "This person wants more leeway than they give you. They expect you to answer when they reach out, yet go quiet themselves and act offended if you ask why. Whether you are together or just catching their eye, they keep the right to set the pace for themselves.",
+   "bond": "The pull between you is uneven, and it does not hold as it stands. You give more weight to their attention than they give to yours. If you already have a history, one of you keeps using old mistakes to win new arguments, so nothing stays settled.",
+   "situation": "The wrong person is carrying the cost. You are looking at a decision made on a partial story, with somebody's part left out because it was inconvenient to name. People call it settled, but the person who caused the trouble walks away while someone else has to clean it up.",
+   "obstacle": "Bias is blocking you, not a shortage of effort. The person you need to convince has already picked a side and treats anything you say as an excuse. They punish small slips from you while looking past bigger ones from the person they have backed.",
+   "advice": "Stop defending yourself against a charge that changes every time you answer it. In your next conversation, name the exact thing you are willing to take responsibility for and the part that is not yours. If they demand that you accept all the blame, end the conversation."
+  }
+ },
+ "the-hanged-man": {
+  "up": {
+   "keys": [
+    "pause",
+    "surrender",
+    "perspective"
+   ],
+   "past": "You had to stop pushing when effort alone stopped getting you anywhere. You gave up something you wanted, or took on a wait you would never have chosen, and found out who would carry their share. That pause changed what you were willing to pay for the same outcome.",
+   "present": "Progress is on hold, and pushing harder will only cost you more. You are caught between giving up something familiar and waiting to see what the other person does without your help. From where you stand now, you can see a part of the story you missed in the rush.",
+   "future": "Expect a longer wait rather than a quick win if you keep going as you are. The plan you started with stays out of reach, and something you counted on will have to go. By then, you will see whether you still want the result once you know its price.",
+   "answer": "Not clear yet. You do not have enough distance from what you want to tell whether getting it would help. A pause works in your favor because it lets you see what other people do on their own instead of taking their response to pressure as your answer.",
+   "you": "You are keeping your feelings in check because you know pushing for closeness would get you the wrong answer. What you risk is giving up too much of your own time to keep the possibility alive. The part you play is deciding how long that pause is worth it.",
+   "them": "They want time more than they want a next step with you. They watch and think things over, and if you are already in touch, they let a lull run rather than fill it with promises. Take their lack of action as a pause, not as a promise to come around.",
+   "bond": "What holds you together right now is attention, not forward movement. If you have barely spoken, the pull has yet to be tested by time spent together. If there is already something between you, it can hold through a pause, but not if you are the only one giving things up.",
+   "situation": "Things are hanging because the next step depends on something you cannot force. Someone has to give up a plan, a claim, or the need to have the last word before anyone moves. Until then, you have time to find out what you would actually lose by letting go.",
+   "obstacle": "Waiting has started to cost you more than it tells you. You are so intent on seeing every side that you overlook the one fact already in front of you: someone else is not moving. Another week of doing their share will not tell you whether they would do it themselves.",
+   "advice": "Stop pushing for a result and pick one thing you will no longer do to keep it on track. Give the people involved time to respond without another reminder from you. Use what they actually do, not what you hope they meant, to decide whether the sacrifice is worth making."
+  },
+  "rev": {
+   "keys": [
+    "stalling",
+    "self-interest",
+    "peer pressure"
+   ],
+   "past": "You lost time waiting for someone who was comfortable leaving you in limbo. You went along with what friends or family thought you should do, even after their advice stopped matching what was happening. What stayed with you was the cost of a choice nobody else had to live with.",
+   "present": "The delay suits someone, and you are paying for it. They get to keep your time, attention, or help without giving you a straight answer, while the people around you tell you to keep waiting. Nothing about this pause is making the next step clearer for you.",
+   "future": "If nothing changes, you will still be waiting when the next excuse runs out. Whoever benefits from the delay has no reason to end it while you keep picking up the slack. You lose time you could have spent elsewhere, and the people who told you to wait do not lose theirs.",
+   "answer": "No. You are being asked to give up more while the person who could move things along keeps what suits them. Other people backing their version does not help you, because none of that approval amounts to the action you need to see.",
+   "you": "You are staying in limbo because asking for a straight answer would risk hearing one you do not want. In the meantime, you do favors or keep yourself free and expect that to count as a reason for them to choose you. That puts your life on hold without settling anything.",
+   "them": "They want to keep their options open and look good to the people whose opinions count with them. If you are in touch, they give you attention when it suits them and dodge the next step. If you only have an eye on them, watch what they do without an audience.",
+   "bond": "There is not enough between you to justify what you are putting on hold. If you barely know each other, a few looks do not add up to a bond. If you already have history, the connection holds mainly because one of you keeps doing the work the other avoids.",
+   "situation": "You are stuck in a wait that works better for others than it does for you. People agree in front of each other, but no one wants to give up a convenience or take responsibility for the next step. That leaves you covering the gap while everyone calls it patience.",
+   "obstacle": "Pride is blocking you from admitting that the sacrifice has bought you nothing. You have already put in enough time to feel foolish walking away, and people around you keep telling you to give it one more chance. Neither is proof that anything will change.",
+   "advice": "Stop doing the one extra thing that lets someone keep putting you off. If you have been covering a shift, saving an evening, or sending another reminder, leave it to them this time. Decide what to do by whether they follow through, not by who says you should wait."
+  }
+ },
+ "death": {
+  "up": {
+   "keys": [
+    "ending",
+    "loss",
+    "renewal"
+   ],
+   "past": "A chapter closed, and you lost more than the thing that ended. You also lost the routine and the people you counted on to be there. You stopped planning around a return once you saw that nobody was coming back to pick up where you left off.",
+   "present": "An ending is already underway, even if you have not said it out loud. People are taking their things home, dropping old plans, or handing over work they used to own. You are finding out which parts of your day depended on something that no longer holds.",
+   "future": "A clean break is where this is heading if nothing changes. The last reason you have to keep showing up will fall away, and there will be no going back to the old routine. What comes next starts from scratch rather than carrying on under a different name.",
+   "answer": "No. What you are counting on has run its course, and more effort from you will not bring it back in the form you want. You get a clearer choice once you stop treating a fresh start as another way to save what you had.",
+   "you": "You are done playing the part that kept your love life going as it was. You no longer want to chase someone for a reply or keep quiet so they will stay. The loss is real, especially if giving up that part also means giving up the person.",
+   "them": "They want a clean break from their old love life, and their actions show it. They turn down familiar plans and stop replying out of habit. Whether you have history with them or only an eye on them, they are more intent on closing a chapter than keeping you close.",
+   "bond": "The connection will not hold in its present form. If you have history, the habits that kept you close no longer give either of you a reason to stay. If you only have an eye on them, the regular contact that fed the attraction is coming to an end.",
+   "situation": "This is a closure, not a pause. You are past the point where one more conversation or one more week of effort restores what you had. The practical work now is handing back what belongs to others and deciding what you will carry into a different life.",
+   "obstacle": "A necessary ending is blocking the result you want. You are trying to build on a promise, a job, or a relationship that no longer gives you anything solid to work with. As long as the plan needs that piece to survive, the rest cannot stand.",
+   "advice": "Close it plainly instead of letting it trail off. Give the final answer, return what you borrowed, or take the old commitment off your calendar so nobody has to guess. Then make your next plan without leaving a place in it for the thing you just ended."
+  },
+  "rev": {
+   "keys": [
+    "inertia",
+    "stagnation",
+    "clinging"
+   ],
+   "past": "An ending was overdue, and you put it off. Someone kept saying things would go back to normal, so you kept doing your part long after theirs fell away. What stayed with you was the habit of waiting, even after you stopped believing anything would change.",
+   "present": "You are stuck keeping something going that no longer gives you a reason to stay. The old routine takes less effort than making a decision, so you do it again and lose another week. Nobody has to change while you keep filling the gaps for them.",
+   "future": "More of the same is ahead if you leave things as they are. You will hear the same promises and spend more time on work that never seems to get finished. The longer this drags on, the less you will expect even from choices that are still open to you.",
+   "answer": "No. You are relying on people who keep putting off the decision your plans depend on. Another promise changes nothing if everyone goes back to the same routine the next morning. Until someone stops doing what keeps this going, you are looking at delay, not progress.",
+   "you": "You are holding on because you do not want to be the one who ends it. A halfhearted reply is enough to get you checking your phone again, even though you know what follows. Every time you pick up where they left off, you put your own decision off too.",
+   "them": "They want to keep things familiar without making a choice about you. They reply when it suits them and let any talk of an actual date or a change of plans die out. You see the same behavior whether you have been together for years or have only just met.",
+   "bond": "What holds here is habit, not a growing bond. If you are together, you carry on with familiar routines while the same quarrel goes nowhere. If you only have an eye on them, repeated glances or messages keep you interested without bringing the two of you any closer.",
+   "situation": "Nothing is moving because everyone keeps putting the hard decision off. You still spend time or money keeping things afloat, and others use that as proof that nothing needs to change. It has lasted this long because people keep paying for it, not because it works.",
+   "obstacle": "The block is your insistence on keeping a way back. You leave the spare key where it was or keep doing a job you already said you would quit. Others take that as permission to wait you out, and you end up with the same choice again.",
+   "advice": "Stop doing the one thing that lets this drag on. Quit sending the follow-up message, covering the extra shift, or saving the evening for someone who will not confirm. Tell whoever is affected what you are stopping, and do not take it back just because they complain."
+  }
+ },
+ "temperance": {
+  "up": {
+   "keys": [
+    "balance",
+    "moderation",
+    "healing"
+   ],
+   "past": "You got through a strained period by changing what you did every day instead of trying to fix everything at once. You cut back where you were stretched and accepted help where it was offered. What stayed with you was a steadier pace and a better sense of what you need.",
+   "present": "You are finding a workable balance between demands that used to pull you in opposite directions. Someone is meeting you halfway, and you are doing your share without taking on theirs. The change shows up in ordinary ways: fewer arguments, fewer rushed choices, and more time to finish what you start.",
+   "future": "The strain eases if you keep going at this pace. Small changes you can live with add up, and you spend less time repairing the damage from rushed decisions or promises you cannot keep. What you end up with is quieter than a big win, but it holds up on a bad week.",
+   "answer": "Yes. You have enough to make this work if you use what you have carefully and give the people involved time to do their part. Pushing for an immediate result is the main thing that stands in your way, especially if someone has only just begun to trust you again.",
+   "you": "You want closeness without having to give up the rest of your life for it. You show interest steadily, listen when the other person needs a different pace, and say what works for you. That gives someone a fair chance to meet you halfway without making you responsible for keeping everything smooth.",
+   "them": "This person prefers steady contact to big declarations. If they are interested in you, they make time, keep their word, and let familiarity build instead of pressing for an answer. They want someone who fits into their everyday life, so judge their interest by whether they keep showing up.",
+   "bond": "There is an ease between you that comes from neither person having to force the pace. If all you share so far is a few conversations, that ease is a start, not a promise. Where both of you keep making an effort, the connection holds through ordinary changes in plans and moods.",
+   "situation": "Things are workable because you and the people involved have stopped insisting on getting everything your own way. Time, money, or effort is being shared more fairly, and there is enough left to handle a small setback. You still have differences, but they no longer decide how every conversation ends.",
+   "obstacle": "Keeping the peace has become a reason to put off a decision you need to make. You keep trimming your request until no one objects, then wonder why the thing you needed never changes. Patience is useful, but here it is costing you time and letting someone else avoid giving you an answer.",
+   "advice": "Pick one change you can keep up for a week, even on a busy day. If someone else is involved, ask them to take one named task rather than promising to help in general. At the end of the week, keep what made things easier and adjust what still asks too much of you."
+  },
+  "rev": {
+   "keys": [
+    "imbalance",
+    "excess",
+    "division"
+   ],
+   "past": "A split in priorities left you carrying more than your share. You kept changing your plans to cover what someone else dropped, until even a small request was enough to start a quarrel. The immediate trouble passed, but you still expect any new promise to come with extra work for you.",
+   "present": "Things are out of balance, and you are paying for it now. One person wants speed while another wants more time, so decisions keep getting made and undone. You are trying to cover the gap with extra effort, which leaves you short of patience for people who had nothing to do with it.",
+   "future": "The split gets worse if everyone keeps pulling in a different direction. You spend more time undoing each other's work than getting anything done, and people begin to make plans without checking with you. What started as a difference in priorities ends with separate plans and a bill or chore nobody wants to claim.",
+   "answer": "No. The people involved want different results, and you cannot get both by putting in more effort yourself. Even if someone says yes to end the argument, watch what happens when keeping that promise costs them time or convenience: their own priority comes first.",
+   "you": "You are swinging between giving too much and pulling away in anger. You keep yourself free for someone without asking them to make time for you, then get fed up when they make other plans. By the time you say what you wanted, it comes out as a quarrel over the last small thing.",
+   "them": "This person makes contact when it suits them and goes quiet when you ask for something steadier. They want your attention without having to change their own plans. If you have only had a few conversations, take their lack of follow-through seriously rather than treating one warm exchange as a change of heart.",
+   "bond": "The pull between you is uneven: one of you keeps looking for more contact while the other keeps it occasional. If you barely know each other, a lively exchange does not mean you both want it to go further. As things stand, the connection fades whenever the person making most of the effort stops.",
+   "situation": "You are dealing with a real clash over what comes first. People say they are working together, then spend their time or money on different things and expect you to cover what is missing. Nobody is getting what they wanted, and the next small expense or missed task is already a sore point.",
+   "obstacle": "Competing priorities are blocking you, not a shortage of effort. You keep trying to fit two plans into the same hours or asking the same person to meet demands that pull against each other. Every time you agree to both, something gets dropped and you have a fresh argument about who was meant to handle it.",
+   "advice": "Stop saying yes to two plans you cannot keep. Choose which one you are going ahead with, and tell the people affected exactly what you are dropping before they count on you. If someone refuses to do their share, leave that task with them instead of quietly taking it back."
+  }
+ },
+ "the-devil": {
+  "up": {
+   "keys": [
+    "obsession",
+    "temptation",
+    "control"
+   ],
+   "past": "You got hooked on something that felt too good to give up, even after it started costing you. Each time you tried to pull away, pleasure, money, or someone’s attention drew you back. What stayed with you was the belief that going without it would be worse.",
+   "present": "A craving is calling the shots, and you’re paying for it in time, money, or peace at home. You get a short stretch of relief when you give in, then the same need comes back stronger. Someone who knows what you want is using it to keep you close.",
+   "future": "The hold gets tighter if you keep giving in. What you now excuse as one more night, one more purchase, or one more chance starts taking money and time you owe elsewhere. By the time you want out, someone else has learned exactly what to offer to keep you there.",
+   "answer": "No. What you want comes with a price you’re already having trouble paying. The offer is tempting because it gives you fast relief or a rush of pleasure, not because it gives you what you asked for. The more you chase it, the less say you have.",
+   "you": "You’re letting lust or jealousy make choices you wouldn’t stand by in daylight. You watch for signs they want you, then treat a late message or a hot night as proof that they’ll show up when it counts. You keep accepting scraps because the next rush feels worth the wait.",
+   "them": "They want the satisfaction of knowing they can get your attention when they please. They turn up the heat when you pull away, then leave you guessing once they have you looking again. Even if you’ve barely spoken, judge their interest by what they do after they get a reaction.",
+   "bond": "Obsession holds this together more than trust does. What’s between you can survive rows, silence, or weeks with nothing more than a look, because the next scrap of attention starts it all again. If you barely know each other, that pull tells you nothing about what you can count on.",
+   "situation": "Someone has leverage because there’s something you don’t want to lose. You keep swallowing demands you’d refuse from anyone else, whether it’s to keep a paycheck, stay in a home, or keep seeing someone. The cost is already clear in what you no longer feel free to say or do.",
+   "obstacle": "The payoff is too good in the moment, and that’s what keeps you stuck. A rush of attention, a night out, or quick cash makes the unpaid bill or broken promise feel like tomorrow’s problem. Each reward gives you another reason to put off the choice you know you need to make.",
+   "advice": "Cut off the easiest way back in today. If the pull is a person, stop answering the messages you know lead to the same night; if it’s a habit, remove the shortcut that lets you give in without thinking. Don’t go back for one last taste to prove you’re done."
+  },
+  "rev": {
+   "keys": [
+    "denial",
+    "relapse",
+    "spite"
+   ],
+   "past": "You thought you’d broken the habit, then went back to it and kept quiet about it. Admitting what happened would have meant facing the people you’d told it was over. What stuck was the trick of calling each return an exception, even after the exceptions became your routine.",
+   "present": "You’re back under a hold you’ve been telling yourself is gone. You hide a purchase, delete a message, or change the story so nobody asks why you went back. Keeping up the lie now takes time and effort you’d otherwise spend getting out, and that suits anyone who benefits from you staying.",
+   "future": "A quiet relapse turns into a loss you can’t hide if nothing changes. You keep making exceptions in private until a missing payment, a message someone sees, or another broken promise gives you away. The people who took your word last time will trust it less when you need them to believe you.",
+   "answer": "No. You’re counting on a promise that hasn’t stood up the first time temptation came back. Someone says they’ve quit or that it won’t happen again, while keeping the same late calls, easy access, or excuses. Until the behavior changes, you’re being asked to believe a story you’ve heard before.",
+   "you": "You say you’re done, then check whether they still want you. When they don’t give you the answer you’re after, you get petty: you post for their benefit, go cold, or flirt with someone else to get a rise. You’re keeping the chase alive while calling it finished.",
+   "them": "They want your attention and resent having to ask for it straight. They throw out a sly remark or turn their attention to someone else when you don’t react, then act as if you imagined the slight. You don’t have to be dating them to see how poorly they take being ignored.",
+   "bond": "Resentment keeps the spark going after goodwill has worn thin. You’re left reading a look, a snub, or a sudden message as evidence that something is still there. Whether you’ve dated or only watched each other from across a room, this holds as a fixation, not as a bond you can rely on.",
+   "situation": "The hold is harder to see now that it’s being kept quiet. You hear that the spending stopped, the ex is gone, or the ugly behavior was a one-off, yet the same problems keep landing on you. The secrecy leaves you covering costs or making excuses without knowing how much is still going on.",
+   "obstacle": "Denial is blocking you more than temptation itself. You treat a few days away as proof you’re in control, then keep the number, the account, or the old excuse ready for a bad night. As long as you won’t call a return a return, you won’t take it seriously enough to stop.",
+   "advice": "Stop covering up the last time you went back. Tell one person you trust exactly what you did and what let you do it, without calling it a slip that doesn’t count. Then close that specific way in, whether it’s a hidden chat, a saved login, or a standing invitation."
+  }
+ },
+ "the-tower": {
+  "up": {
+   "keys": [
+    "collapse",
+    "revelation",
+    "upheaval"
+   ],
+   "past": "A sudden break knocked out something you counted on. The news came all at once, though the lie or the damage behind it had been there for some time. You were left to pick up responsibilities you had expected someone else to share.",
+   "present": "The truth is out, and something you relied on is falling apart. You are getting calls from people who want answers while still trying to find out what happened yourself. A plan that looked settled yesterday now costs you time and money just to undo.",
+   "future": "A sudden collapse is ahead if you keep counting on things to hold. Someone brings the hidden problem into the open at a moment you don't get to choose. Instead of deciding what to keep, you end up scrambling to cover what has already fallen through.",
+   "answer": "No. What you want depends on a promise or a plan that falls apart before you can count on it. A fact comes out that changes who is willing or able to go ahead. Pushing for a quick yes leaves you with commitments you have to undo.",
+   "you": "You are at the point where one more lie or broken promise changes how you see this person. In love, you have been treating a hope as if it were proof. When the difference becomes plain, you say what you held back, and the conversation ends abruptly.",
+   "them": "They pull away abruptly when you ask for a straight answer. They want contact on their own timetable, and when that stops suiting them, they cancel or go quiet rather than explain. Whether you've dated or only flirted, their earlier warmth doesn't tell you what they'll follow through on.",
+   "bond": "The connection doesn't hold once you see how differently you each read it. The attraction was real, yet what you took as a sign of commitment, they took as a moment of closeness. One blunt exchange makes the difference plain and brings the contact to a sudden stop.",
+   "situation": "The old plan is already broken, even if some people are still acting as though it's on. You have one person asking you to carry on and another telling you why that won't work. Until the news reaches everyone, you keep fielding requests you can no longer meet.",
+   "obstacle": "Fresh fallout blocks you every time you try to move ahead. The person you need is busy answering for what happened, and the backup you counted on turns out to depend on them too. You can't settle the next step while people are still pulling out.",
+   "advice": "Stop acting on promises that the latest news has made worthless. Before you spend any more money or give anyone your word, check directly with whoever was supposed to show up or do the work. Cancel the part that depends on them if they can't confirm it."
+  },
+  "rev": {
+   "keys": [
+    "strain",
+    "denial",
+    "entrapment"
+   ],
+   "past": "You got through the first shock, but the way you kept things going left you stuck. You covered for someone whose mistake should have been theirs to explain. After the noise died down, they went back to doing as they pleased and you were still paying for it.",
+   "present": "You are keeping something from collapsing by doing work no one sees. Another person makes the decisions, then leaves you to smooth things over whenever one goes wrong. On the surface, life is carrying on as usual; in practice, you can't make a plan without checking what they've done.",
+   "future": "The damage drags on if you keep patching things up. You avert the next public blowup, but each patch makes it harder to leave without dropping duties people now expect you to handle. What began as a temporary favor takes over more of your time and choices.",
+   "answer": "No. The immediate crisis dies down, but the person or problem that caused it still has a hold on what happens next. You get enough cooperation to keep things from breaking today, not enough to get what you asked for. Waiting leaves you in the same bind.",
+   "you": "You are avoiding a showdown by accepting less than you want from this person. You let a missed call or a canceled date go without a word because you fear that asking will end the contact. They carry on as before, and you spend more time waiting for them.",
+   "them": "They want to keep you close without having the conversation that would tell you where you stand. When you stop reaching out, they send just enough to get a reply, then leave the next plan vague. Even if you've never dated, this is how they keep you waiting.",
+   "bond": "What holds you together is unfinished business, not trust. A little warmth draws you back each time you're ready to drop it, but neither of you says what you'd need for this to go further. Whether you've dated or only traded looks and messages, the connection lingers without taking shape.",
+   "situation": "The worst of the uproar has passed, and the same people still call the shots. You can get through the day if you stick to what they expect, but any change brings the old objections back. The quiet depends on you putting up with what set off the trouble.",
+   "obstacle": "Fear of another blowup keeps you tied to what's already failing. You know what needs to be said, but people have made it clear they'll blame you if speaking up upsets things again. Keeping them quiet takes the time and freedom you need to make a change.",
+   "advice": "Stop covering up the part that keeps going wrong. Tell the person who relies on you exactly which task or excuse you won't take on again, and follow through the next time they ask. Don't let a quiet day persuade you to resume the job you just handed back."
+  }
+ },
+ "the-star": {
+  "up": {
+   "keys": [
+    "hope",
+    "healing",
+    "faith"
+   ],
+   "past": "You lost something you counted on, and for a while you expected every new promise to end the same way. Then someone kept showing up without asking you to pretend the loss didn't hurt. That gave you a reason to trust what people did rather than what you feared.",
+   "present": "You're getting your hope back, and there's a reason for it. Someone has followed through, or a small effort has paid off after a stretch when nothing seemed to work. You don't have what you lost back, but you have something worth putting time into now.",
+   "future": "Steady improvement is ahead if you keep doing what has begun to work. You'll see people follow through more often, or find that something you can manage today saves you trouble next week. The old setback won't be undone, but it will stop deciding what you try next.",
+   "answer": "Yes. You have a real opening because someone is following through or your own efforts are finally getting a response. The main thing in your way is expecting another disappointment and pulling out too soon. Give the progress time to show you what it can hold.",
+   "you": "You want love you can trust after being let down. You're willing to show interest without making someone prove they aren't like the last person, and that gives them a fair chance to respond. Your part is to say what you want instead of hoping they'll guess.",
+   "them": "The person you're thinking of wants closeness without games. If they're interested, you'll see it in ordinary things: they make time to talk, remember what you tell them, and do what they say. They take trust seriously, so they won't promise you more than they're ready to give.",
+   "bond": "There's warmth between you, and neither of you has to impress the other to keep a conversation going. That ease is a good foundation, not proof of commitment. If you're already together, honest talk helps it hold; if you're only drawn to each other, consistent contact will show whether it grows.",
+   "situation": "Things are improving after a real loss or disappointment. You still have less to work with than you did before, but someone is offering help they can actually give, or a first attempt has brought a useful result. There's enough going right now to justify another try.",
+   "obstacle": "Hope is keeping you in a wait that has gone on too long. You've seen what life with this person or plan could be like at its best, and you're giving that picture more weight than what's happening now. While you wait for things to improve, you're passing up other choices.",
+   "advice": "Build on the one thing that's already working. Ask the person who has shown up for one specific kind of help, or give another hour to the task that has produced a result. Don't spend that time trying to get back what you've already lost."
+  },
+  "rev": {
+   "keys": [
+    "despair",
+    "pride",
+    "stagnation"
+   ],
+   "past": "A setback took away more of your confidence than you let anyone see. You brushed off help and acted as if the people offering it didn't understand enough to be useful. Some of them stopped asking, and you were left to manage the loss with less support.",
+   "present": "You've lost faith that your effort will pay off, so you're doing less while insisting you have it under control. People hear that and take you at your word. The work is still there, and now fewer people know how badly you need a hand.",
+   "future": "Stagnation is ahead if you keep refusing help and dropping things as soon as they disappoint you. People who've offered their time will stop keeping it free for you. You'll have more to handle alone, and by then some of the chances you're dismissing now will be gone.",
+   "answer": "No. You don't have the follow-through you need, and the people who could help aren't being given a way in. Pride is making it harder to admit what isn't working. Counting on a change of luck won't make up for the work that's being left undone.",
+   "you": "You expect to be let down in love, but you're acting as if you don't care who stays. You leave messages unanswered or turn a sincere question into a joke. The other person sees your distance, not the disappointment behind it, and starts putting in less effort too.",
+   "them": "The person you're thinking of wants your attention without having to risk a refusal. They act sure of themselves when you're listening, then dodge a simple chance to see you or talk properly. You get enough interest to keep wondering, but not enough effort to count on.",
+   "bond": "There's too little trust between you for the connection to hold as it is. One of you waits for proof the other cares, and the other takes that silence for rejection. If you're only watching each other from a distance, there's even less to go on: interest hasn't become contact.",
+   "situation": "Progress has stalled, and you're getting reassurance instead of practical help. Someone says it's all going to work out, then leaves you to handle the calls, the costs, or the awkward conversation. You have less patience and fewer resources than you started with, and the same work is still waiting.",
+   "obstacle": "Pride is blocking help you actually need. You're dismissing suggestions because you don't want someone else to see how far behind you've fallen, then treating the lack of progress as proof nothing will work. People can't do much for you when you won't tell them what's missing.",
+   "advice": "Stop telling people you've got it handled when you haven't. Tell one person who has offered help exactly what's fallen behind and ask for one thing they can do this week. If they say no, take that as an answer from one person, not proof that everyone will turn you down."
+  }
+ },
+ "the-moon": {
+  "up": {
+   "keys": [
+    "deception",
+    "fear",
+    "illusion"
+   ],
+   "past": "You were misled, and you made a choice without knowing the whole story. Someone let you believe a version that suited them, or you took a rumor for fact because it fit what you feared. What lingers is the doubt: you still aren't sure which parts were real.",
+   "present": "You don't have the full story, and someone is counting on you not asking twice. The details sound harmless one at a time, but put them together and the dates or explanations don't line up. You're spending more time trying to read people than deciding what you actually want.",
+   "future": "You're heading toward a wrong call based on a story nobody has checked. If things carry on this way, you'll act on what you fear or hope is true, and someone who knows more will let you. By the time you see what was left out, you'll have a decision to undo.",
+   "answer": "No. You can't count on the outcome you want when a key piece of the story is still hidden. What stands in your way is the gap between what you've been led to expect and what people have actually done.",
+   "you": "You're reading more into their signals than their actions justify. A late message feels like proof they want you, and a quiet day feels like proof they've found someone else. You're letting each new guess change how you act toward them, so they rarely hear what you actually want.",
+   "them": "They're keeping you guessing because they want your attention without having to say what they want from you. They warm up when you stop looking their way and go vague when you ask to meet. You see enough interest to keep wondering, not enough follow-through to count on.",
+   "bond": "There's a pull between you, but too much of it lives in what you imagine about each other. A private joke or a long look carries more weight than anything either of you has said plainly. It holds your attention, but it won't hold you together when one of you needs a straight answer.",
+   "situation": "You're in a fog of half-truths, with people acting on different versions of the same story. What one person tells you privately doesn't match what they say when everyone is there. Until you know which version their actions back up, you can't tell who will actually stand by you.",
+   "obstacle": "Fear is filling in the blanks before you have the facts. You treat a silence, an odd look, or a secondhand remark as proof, which sends you after the wrong explanation. While you're busy defending yourself against what you imagine, the person holding back the real information goes unchallenged.",
+   "advice": "Stop acting on hints and check the one claim your choice depends on. Ask the person who made it for a date, a message, or another detail you can check for yourself. If all you get is a different version of the story, don't make a promise based on it."
+  },
+  "rev": {
+   "keys": [
+    "instability",
+    "half-truths",
+    "evasions"
+   ],
+   "past": "You caught someone in a small lie, then let them explain it away. The excuse was easier to accept than the thought that you'd have to check what else they'd told you. Since then, even a simple change of plan has brought back the feeling that you're getting only half the story.",
+   "present": "The excuses are getting thinner, but you're still having to work around them. Someone admits just enough to explain yesterday's change of plans, then tells you something different today. You know more than you did last week, yet you still can't make a plan without leaving yourself a way out.",
+   "future": "You're heading for more starts and stops, not one clean break. If nothing changes, you'll get an admission followed by another excuse, and every fresh promise will cost you time to check. What wears you down is having to change your plans whenever someone changes their story.",
+   "answer": "No. You've seen through one excuse, but the person who gave it still isn't doing what they said they would. Knowing why things fell through last time doesn't make the next promise worth counting on, especially when you're the one who has to keep changing plans.",
+   "you": "You already know which of their stories doesn't add up, and you're acting as if one more explanation will settle it. When they admit a little, you take that as a reason to give them more time. Your patience is keeping you in a pattern you'd tell a friend to leave.",
+   "them": "They're inconsistent with you, and they want you to keep taking their calls without asking them to show up regularly. They admit to blowing you off when there's no point denying it, then make a fresh promise. Whether you've dated or only flirted, the promise is where they put their effort.",
+   "bond": "What holds you together is intermittent attention, not trust. One of you reaches out just as the other is about to lose interest, and for a while it feels as if something is starting again. Even if it's only a flirtation, you already know how quickly that closeness goes quiet.",
+   "situation": "Part of the truth is out, but the people involved still won't stick to one account. You know who backed out or failed to show, yet each retelling shifts who was supposed to let you know. That leaves you picking up the slack without knowing who'll leave you with it next time.",
+   "obstacle": "You're mistaking a partial admission for a change in behavior. Someone tells you why they let you down, and before they've done anything differently, you're counting on them again. The smaller excuses are easier to swallow, which is exactly why the same problem keeps getting past you.",
+   "advice": "Stop putting your plans on hold for promises that keep changing. Tell the person what you need them to do and by when, then make your own plans if they don't follow through. Count what actually happened, not how convincing the explanation sounds afterward."
+  }
+ },
+ "the-sun": {
+  "up": {
+   "keys": [
+    "joy",
+    "success",
+    "warmth"
+   ],
+   "past": "You had a win that made everyday life easier. Something you worked for finally paid off, and the people close to you were glad to see it happen. What stayed with you was the confidence to enjoy a good thing without waiting for it to go wrong.",
+   "present": "You’re getting a result you can see and enjoy. People give you credit instead of making you fight for it, and someone’s pleasure at seeing you is plain. There’s less time spent guessing where you stand and more time to spend on what’s going well.",
+   "future": "You’re headed for a clear win, and it won’t just look good from the outside. The work you’re already doing pays off in a way that makes your days easier. You’ll have something worth celebrating and people around you who are happy to share it.",
+   "answer": "Yes. You have a clear way forward, and the people whose help matters are willing to give it. You don’t need to wait for a better opening when the one in front of you is good enough. Say what you want plainly so people know how to help.",
+   "you": "You’re ready to show that you care without making the other person guess. You bring affection into ordinary moments, not just big promises or late night messages. That openness does you good: you get to see who enjoys being with you and who only enjoys being wanted.",
+   "them": "This person is warm with you because they enjoy your company. They show it by making time and talking to you just as freely when other people are around. What they want is more time together, without having to act less interested than they are.",
+   "bond": "There’s genuine warmth between you, not just a pull that gets stronger when one of you goes quiet. You enjoy each other in ordinary company as well as in private. That gives you a sound basis to get closer, and it helps a long relationship stay happy.",
+   "situation": "Things are going well enough for you to stop treating this as a trial run. The result is out where people can see it, and the benefit reaches your everyday life. You’re not being asked to take anyone’s word for it; you can see what’s improved.",
+   "obstacle": "Success is making you careless about what still needs doing. You’ve had enough encouragement to assume that everyone is happy and the hard part is over. If you keep celebrating instead of checking who’s doing the work, someone else ends up carrying more than you realise.",
+   "advice": "Put the good news where people can see it. Show someone the work you finished, or tell the person you care about what you want to do together. You’ll get more from one clear invitation or honest conversation than from waiting for people to guess."
+  },
+  "rev": {
+   "keys": [
+    "dimmed joy",
+    "letdown",
+    "forced cheer"
+   ],
+   "past": "You got a smaller win than you were led to expect. There was something to enjoy, but you’d counted on it making a much bigger difference at home or in your day. You came away wary of big promises, especially from people who were quick to celebrate.",
+   "present": "You have some good news, but it hasn’t changed as much as people think. You’re still dealing with the cost or the extra work that the success was supposed to take away. Keeping up the happy face makes it harder to tell anyone what you still need.",
+   "future": "You’re headed for a result that looks better than it feels. One part goes your way, yet the time, money or freedom you expected to get back doesn’t come with it. If you keep counting on the whole payoff, you’ll promise more than you can deliver.",
+   "answer": "No. You’re getting enough encouragement to keep hoping, but not enough follow through to get the result you asked for. Someone being pleased with the idea isn’t the same as doing their part. Count what has actually been done before you give it more of your time.",
+   "you": "You’re trying too hard to make this look happy. You play down what bothers you and treat the other person’s best moments as proof that things are fine. They see you smiling and assume you’re satisfied, while you’re left waiting for a change you haven’t asked for.",
+   "them": "This person likes seeing you, but they put less into it than their warmth suggests. They’re quick to laugh with you or send a cheerful message, then slow to fix a day to meet. They want the pleasure of your company without giving it much room in their life.",
+   "bond": "There’s some warmth between you, but it doesn’t carry far beyond the good moments. You get on when you’re in the same place, yet contact falls away when seeing each other takes planning. If you’re the only one making that effort, the connection won’t hold on good feeling alone.",
+   "situation": "You’ve made progress, but the payoff is smaller than it looks. There’s something real to show for your effort, while an expense or a job you thought was finished still lands on you. Other people see the bright part and assume you no longer need their help.",
+   "obstacle": "Forced cheer is keeping you from naming what went wrong. You’re treating a small success as if it should satisfy everyone, so the person who’s disappointed has to be the one to spoil the mood. The longer that goes on, the more work it takes to get a straight answer.",
+   "advice": "Stop calling it a success before you’ve checked what it brings you. Name the one thing you expected and haven’t got, then ask the person responsible when they’ll do it. If they keep praising what’s already happened instead of answering, don’t count on the rest."
+  }
+ },
+ "judgement": {
+  "up": {
+   "keys": [
+    "awakening",
+    "reckoning",
+    "renewal"
+   ],
+   "past": "A reckoning ended the life you had got used to. You heard what people had been holding back, or got a final decision after a long wait. Either way, you came away knowing what part you had played and which role you were done living in.",
+   "present": "The truth is out, and you have a decision to make. Someone has finally said what went wrong, or news has arrived that changes where you stand. You no longer have to guess what happened, and nobody gets to carry on as if it didn't.",
+   "future": "A final decision is coming, and it changes where you stand. If people keep owning what they did, you get a fresh start without having to pretend the past was fine. If the decision goes against you, you lose what you were fighting to keep and the fight is over.",
+   "answer": "Yes. You get a real answer after a stretch of guessing, and it gives you a way forward. What helps is that someone is finally willing to say what happened and act on it. Trying to keep the old version of events alive only delays the change.",
+   "you": "You're ready to be honest about what you've done for love and what you've put up with to keep it. That changes who you give another chance to. Whether this is an ex or someone new, you want to choose with your eyes open this time.",
+   "them": "They want a real chance with you, not a repeat of an old mistake. If you have history, they name what they did rather than asking you to forget it. If you've only got an eye on them, they show interest plainly enough that you don't have to read their friends for clues.",
+   "bond": "There's a real chance for something honest between you, not just a pull toward each other. If you share a past, the bond holds only if both of you own what went wrong. If you've barely met, one direct conversation tells you more than weeks of watching each other.",
+   "situation": "The waiting is over: what happened is known, and people have to act on it. You find out whether you're staying, leaving, or being given a different role. Where a lawsuit is already involved, a final ruling can mean losing everything you were trying to keep.",
+   "obstacle": "The truth you need is also the truth someone least wants to hear. Moving forward means you or someone close to you has to give up a familiar role and answer for what happened. Until that happens, even a sincere offer to start over sounds like a request to forget.",
+   "advice": "Name the mistake before you ask for a fresh start. Tell the person affected exactly what you did, without adding a list of what they did first. If you owe them money or promised them an answer, say what you'll do about it and follow through."
+  },
+  "rev": {
+   "keys": [
+    "avoidance",
+    "cowardice",
+    "condemnation"
+   ],
+   "past": "Fear kept you or someone close to you from speaking when it counted. By the time the truth came out, somebody else had already made the decision. You're still living with what that silence cost, whether it was a person's trust or a place you wanted to keep.",
+   "present": "Someone is ducking responsibility, and you're left waiting for a straight answer. They know what happened, but admitting it would cost them standing with people they want on their side. Meanwhile, others are making up their minds about you without hearing the whole story.",
+   "future": "You lose your say if the silence continues. Someone else makes the call, and what started as an awkward conversation ends with a door shut or a role taken away. The longer you put off speaking plainly, the more your silence gets taken for agreement.",
+   "answer": "No. The person who needs to make a clear choice is afraid of what they'll lose by making it. You get excuses or silence instead of an answer you can act on. By the time they're ready to speak, the decision is likely out of their hands.",
+   "you": "You're letting fear of rejection make your choices in love. You wait for the other person to speak first, then take their silence as proof they don't want you. If you've already hurt someone by pulling away, replaying it in your head isn't the same as owning it to them.",
+   "them": "They want your attention without having to say what they want from you. They give you enough to keep you watching, then go quiet when a direct answer would cost them something. If you've only got an eye on them, don't count those small signs as a willingness to get involved.",
+   "bond": "Whatever draws you together isn't enough to make this bond hold. With an ex or partner, an old grievance keeps coming back because neither side will say what would actually settle it. With someone you've only noticed from afar, the connection stays in your head unless there's real contact.",
+   "situation": "You're stuck with a decision made from fear, or with the penalties for a decision nobody wanted to make. People call it settled because they don't want to admit how badly they handled it. Meanwhile, you carry the cost in lost trust, fewer choices, or a place you no longer have.",
+   "obstacle": "Shame is keeping you from separating what you did from what people say you are. You spend your time trying to prove you're not the person they blame, while the one thing you could put right goes untouched. That gives fresh weight to the very judgment you want to shake.",
+   "advice": "Stop waiting for the conversation to get easier. Say the one thing you've been leaving out, whether that's an apology, a refusal, or the fact that you've changed your mind. If the other person won't give you a straight answer, stop keeping your plans on hold for them."
+  }
+ },
+ "the-world": {
+  "up": {
+   "keys": [
+    "completion",
+    "fulfilment",
+    "reward"
+   ],
+   "past": "You finished something that took more out of you than anyone saw. The last step brought a real return: you were paid, thanked, or finally free to leave. What stayed with you was the knowledge that you don't have to go back to prove you did enough.",
+   "present": "You're getting the result you worked for, and there's no last catch waiting to spoil it. People are doing what they said they would, so you don't have to keep chasing them. You have time again for the parts of your life that had to wait.",
+   "future": "A successful finish is ahead of you if you keep doing what you're doing. The work gets signed off, the last box goes out, or someone gives you the answer that lets you move. Once it's done, you'll have the means to go somewhere you couldn't go before.",
+   "answer": "Yes. You've already done the part that takes the most time, and the result is close enough to claim. Don't start over because a small detail looks untidy; finish what still needs your hand, and let the work you've done count.",
+   "you": "You're ready for a love that fits the life you actually live. You're no longer willing to keep an evening free for someone who won't say whether they're coming. When you say what you want plainly, you're giving the other person a fair chance to meet you there.",
+   "them": "The person you're asking about wants a connection that belongs in everyday life, not just in late messages. If they're interested, they make a plan you can count on and keep it. You don't have to compete with an old love story they still want to finish.",
+   "bond": "There's room for something lasting between you, and neither of you has to give up a life you like to make it work. If you've only just caught each other's eye, the connection takes shape when you start following up on what you say. That follow-through is what holds you together.",
+   "situation": "The big work is done, and you're at the point where it pays off. The people you needed have played their parts, so an old delay no longer controls your plans. You can take what's yours and put a date on the next thing instead of waiting at home.",
+   "obstacle": "The block is your insistence on a perfect finish. You've got a result worth taking, but you're checking one more detail before you let anyone see it or call it done. If you keep polishing something that already works, the people ready to say yes will move on.",
+   "advice": "Close this out today by doing the one thing that makes it final. Send the finished work, hand over the keys, or tell the person plainly that you're done waiting. Once that's taken care of, put a date on the plan you've been holding back."
+  },
+  "rev": {
+   "keys": [
+    "stagnation",
+    "loose ends",
+    "inertia"
+   ],
+   "past": "You got close to the end and left the one thing that would have made it final undone. Other people carried on as if it were settled, so you stopped bringing it up. Now you still have to spend time or money on something you thought was behind you.",
+   "present": "You're stuck doing the same round of calls and getting the same excuses. Nobody is taking the last step, and you've started scheduling your life around the delay. What used to be a wait of a few days now costs you plans you wanted to keep.",
+   "future": "This drags on without a finish if you leave things as they are. You'll get another date, another reason it can't happen yet, and another week in the same place. Meanwhile, someone who has been keeping time free for you stops waiting and makes plans of their own.",
+   "answer": "No. The last step depends on action that neither you nor the people involved are taking. There has been enough time to see the pattern, and another promise without a date or a deed won't get you the result you asked for.",
+   "you": "You're keeping a love story open after it stopped going anywhere. You leave your plans loose in case they call, then take a friendly message as a reason to wait another week. You're doing the work of staying available without asking them to do the work of showing up.",
+   "them": "The person on your mind wants things to stay as they are. They enjoy talking when it's easy, but you get no firm plan when you ask to spend time together or talk about what's next. Whether you've dated or only exchanged looks, they're not doing anything to change your place in their life.",
+   "bond": "What holds you here is repetition, not a bond getting stronger. You get another familiar conversation or a look across the room, but neither of you takes it further. If you've been together a long time, the routine holds; if you've only noticed each other, it stays at that.",
+   "situation": "You have an unfinished ending on your hands. Most of the work has been done, but one missing handover or conversation keeps people coming back to you for answers. Until somebody takes responsibility for that last part, you can't count on the time, space, or money you expected to have.",
+   "obstacle": "Inertia is blocking you: everyone knows what needs doing, and nobody wants to be the one who does it. You keep accepting another delay because pressing for an answer would upset the routine. That leaves the people who are already comfortable with things as they are in charge of your time.",
+   "advice": "Stop leaving your calendar open for a finish no one has committed to. Ask the person holding things up for one specific action by a date you name. If they don't do it, take back the time you set aside and carry out the plans that don't depend on them."
+  }
+ }
+}

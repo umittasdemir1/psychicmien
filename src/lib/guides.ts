@@ -4,10 +4,11 @@
  * back to English.
  */
 import type { Locale } from "../i18n/locales";
-import { MAJOR_ARCANA, tarotName } from "../data/tarot";
+import { tarotName } from "../data/tarot";
+import { drawCard } from "./draw";
 import { GUIDE_UI_EN, QUIZ_EN, SUITS, TAROT_SLUGS, type TarotSlug } from "./guides-source";
 
-/** The Minor Arcana also carry their three keywords; the Major Arcana have theirs in src/data/tarot.ts. */
+/** The Minor Arcana also carry their three keywords; the Major Arcana have theirs in src/data/draw/. */
 export interface CardText { keys?: string[]; summary: string; upright: string; reversed: string; love: string; career: string; advice: string }
 export interface SignText { overview: string; strengths: string[]; challenges: string[]; love: string; work: string }
 export interface Step { title: string; text: string }
@@ -53,7 +54,7 @@ export const paras = (s: string | undefined) => (s ?? "").split(/\n{2,}/).map((p
 export const cardSlug = (n: number) => TAROT_SLUGS[n]!;
 /** A card of the 78 by its number: its name, three keywords and one-sentence summary in a language. */
 export function tarotCard(n: number, lang: Locale) {
-  const major = MAJOR_ARCANA.find((c) => c.n === n), text = guide(lang).card(cardSlug(n));
-  return { n, slug: cardSlug(n), name: tarotName(n, lang), keys: major?.keys[lang] ?? text?.keys ?? [], summary: text?.summary ?? major?.meaning[lang] ?? "" };
+  const text = guide(lang).card(cardSlug(n));
+  return { n, slug: cardSlug(n), name: tarotName(n, lang), keys: n < 22 ? drawCard(n, lang).up.keys : text?.keys ?? [], summary: text?.summary ?? "" };
 }
 export { SUITS, TAROT_SLUGS, type TarotSlug };

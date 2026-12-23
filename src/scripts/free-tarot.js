@@ -11,11 +11,14 @@
   const verdict = table.querySelector(".tarot-verdict");
   const stepRoom = table.querySelector(".step-room");
   const [slotsRoom, afterRoom] = table.querySelectorAll(".tarot-open:not(.step-room)");
-  const { cards: texts, spreads, words } = JSON.parse(document.getElementById("tarot-data").textContent);
+  const { cards: texts, texts: textsUrl, spreads, words } = JSON.parse(document.getElementById("tarot-data").textContent);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
+  // What the cards say, fetched when the first kind is chosen (the shuffle leaves it time to arrive).
+  let says = null;
+  const load = () => (says ??= fetch(textsUrl).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).catch(() => { says = null; return null; }));
   let cards = [...deck.querySelectorAll(".tc")];
-  let positions = null, kind = null, picked = [], busy = false, dealt = false, done = false, shown = false;
+  let positions = null, places = null, kind = null, picked = [], busy = false, dealt = false, done = false, shown = false;
 
   // The line changes softly: the old words fade out, the new fade in (a newer line cancels one still changing).
   let saying = 0;
@@ -125,15 +128,19 @@
   };
 
   // The meanings are written in before the room opens, still veiled, so it opens at its full height at once.
-  const fill = () => {
+  const fill = (said) => {
     const yesno = kind === "yesno";
     picked.forEach((card, i) => {
       card.classList.toggle("reversed", Math.random() < 1 / 3); // still face down: about one in three comes reversed
-      const c = texts[card.dataset.n], box = slots[i].querySelector(".slot-text");
+      const c = texts[card.dataset.n], own = said?.[card.dataset.n], box = slots[i].querySelector(".slot-text");
       slots[i].querySelector(".slot-label").textContent = positions[i];
+      box.dataset.place = positions[i];
       box.querySelector(".slot-name").textContent = isReversed(card) ? `${c.name} (${words.reversed})` : c.name;
       box.querySelector(".slot-answer").textContent = yesno ? words[answerOf(card)] : "";
-      box.querySelector(".slot-meaning").textContent = isReversed(card) ? c.reversed : c.meaning;
+      box.querySelector(".slot-meaning").textContent = own?.[isReversed(card) ? "rev" : "up"][places[i]] ?? "";
+      const more = box.querySelector(".slot-more");
+      more.hidden = !own;
+      if (own) more.href = own.url;
     });
     if (!yesno) return;
     const count = (a) => picked.filter((card) => answerOf(card) === a).length;
@@ -145,7 +152,7 @@
   const read = async () => {
     cards.forEach((c) => { c.disabled = true; });
     say("");
-    fill();
+    fill(await load());
     // Both rooms open in one growth; the closing text stays veiled until the reading is done.
     openRoom(afterRoom);
     await openRoom(slotsRoom);
@@ -201,7 +208,8 @@
   const choose = async (button) => {
     if (busy || (picked.length && !done)) return;
     kind = button.dataset.spread;
-    positions = spreads[kind];
+    ({ positions, places } = spreads[kind]);
+    load();
     kinds.forEach((k) => k.setAttribute("aria-pressed", String(k === button)));
     if (dealt && !done) { say(words.draw.replace("{pos}", positions[0])); return; }
     busy = true;

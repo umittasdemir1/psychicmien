@@ -9,21 +9,22 @@
  * Optional argument --date=YYYY-MM-DD: writes that day again.
  */
 import { readFile, writeFile } from "node:fs/promises";
+import { VOICE } from "./lib/voice.ts";
 import { LOCALES, type Locale } from "../src/i18n/locales.ts";
 import { SIGN_NAMES, SIGN_SLUGS, type SignSlug } from "../src/lib/zodiac.ts";
 
 const OUT = new URL("../src/data/horoscopes/daily.json", import.meta.url);
 const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", es: "Spanish", tr: "Turkish", ar: "Arabic", ru: "Russian" };
 
-const SYSTEM = `You write the daily horoscopes for a psychic and tarot reading website.
-Voice: warm, specific, encouraging, like a trusted reader talking to one person. Plain words, no clichés like "the stars align".
+const SYSTEM = `${VOICE}
+You write the daily horoscopes, speaking to one person of the sign.
 Each horoscope has four parts, each one flowing paragraph:
 - "general": 90 to 110 words. The day as a whole: what it is likely to bring and how to meet it.
 - "love": 60 to 75 words. Love that day, with something for a reader in a relationship and something for a single one.
 - "work": 60 to 75 words. Work and money that day.
-- "mood": 45 to 60 words. The reader's mood and energy that day, and what lifts it.
-Say plainly what the day is likely to bring, then what to do with it. The parts do not repeat one another, and no two signs open the same way.
-Never predict death, illness, accidents or disasters. No medical, legal or investment advice. No guarantees.
+- "mood": 45 to 60 words. The reader's mood and energy that day, and what drives it.
+Real days differ: some are good, some are hard, most are mixed. Across the twelve signs about a third have a plainly difficult day (a quarrel, money going out, a refusal, a delay, tiredness, someone letting them down), a third a plainly good one, and the rest are mixed; within a sign the four parts need not agree. Never turn a hard day into a good one at the end.
+Say what is likely to happen first, then what to do about it. Speak of what matters in life (people, love, money, work, decisions), not of trivia such as playlists, receipts and tidy desks. Each sign is read by thousands: be definite about the kind of thing (a quarrel over money, someone breaking a promise, good news at work, an ex getting in touch), but do not invent a scene with its own backstory, props and minor characters that would fit only one person. The readers live in many countries and faiths: no holidays, seasons or customs. The parts do not repeat one another, and no two signs open the same way.
 Do not mention the website, products, tarot cards or that the text is generated.
 Answer with a JSON object only.`;
 
@@ -96,7 +97,7 @@ async function write(date: string, had?: Day): Promise<Day> {
     if (texts[lang]) return;
     try {
       const raw = await ask(
-        `You are a professional translator for a psychic and tarot website. Translate naturally for native ${LANGUAGE_NAMES[lang]} readers, keeping the warm, personal tone. Keep the same JSON keys. Answer with a JSON object only.`,
+        `You are a professional translator for a psychic and tarot website. Translate naturally for native ${LANGUAGE_NAMES[lang]} readers, as direct as the original: never soften a hard sentence. Keep the same JSON keys. Answer with a JSON object only.`,
         // The input itself must mention JSON: OpenAI ignores the instructions for this json_object check.
         `Translate the values of this JSON object:\n${JSON.stringify(en)}`,
       );

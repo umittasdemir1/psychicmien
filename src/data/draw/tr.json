@@ -1,0 +1,794 @@
+{
+ "the-fool": {
+  "up": {
+   "keys": [
+    "başlangıç",
+    "güven",
+    "özgürlük"
+   ],
+   "past": "Her şeyi çözmeden yeni bir başlangıç yaptın. O adım seni artık sana dar gelen bir hayattan çıkardı. Ama ya niyet ettiğinden fazla para harcadın ya da insanların iyi niyetini gereğinden fazla tükettin. Aklında kalan şu oldu: İstersen çekip gidebiliyorsun.",
+   "present": "Önünde yeni bir başlangıç var, adım atmak için sabırsızlanıyorsun. Başlamana yetecek bir fırsat var ama işin sonunu kestirecek kadar bilgin yok. Heyecan seni harekete geçiriyor, ödeyeceğin bedeli de olduğundan küçük gösteriyor.",
+   "future": "Bildiğin düzene geri dönmek yerine yeni bir şeye adım atacaksın. Önüne çıkan fırsatları değerlendirmeye devam edersen daha özgür olacaksın, her zamanki çevrenin dışından insanlarla tanışacaksın. Ama oraya varmaktan ötesini pek planlamadığın için düzenini kurman zaman alacak.",
+   "answer": "Evet. Önünde gerçek bir fırsat var. Adım atmadan önce her ayrıntının netleşmesi gerekmiyor. Bilmediğin bir şeyi denemeye açık olman işine yarar. İlk adım iyi gidiyor diye gerisinin kolay olacağını sanman ise ayağına dolanır.",
+   "you": "İşin nereye gideceğini söylemek zorunda kalmadan, ne olacağını görmenin heyecanını yaşamak istiyorsun. Bu yüzden flört etmekten, ilk mesajı atmaktan ya da hiç aklında olmayan birine şans vermekten çekinmiyorsun. Ama karşındaki, bir güzel akşam daha geçirdikten sonra da ilgini sürdürecek misin, bunu tahmin etmek zorunda kalabilir.",
+   "them": "Bu işin sonuna dair bir söz değil, merakının peşinden gitmek için özgürlük istiyor. Bunu laf arasında seni bir yere çağırmasından ya da birbirinizi etkilemeye çalışmadığınızda seninle ne kadar rahat konuştuğundan anlarsın. İlgisi o anda belli oluyor. Bu, kalacağını göstermez.",
+   "bond": "Sizi birbirinize çeken şey, aranızda yeni bir şey olabileceği hissi. Sadece bakışmış olsanız bile bu çekim taze, geçmişten gelmiyor. İkiniz de merak edip yeniden bir araya geldikçe sürer. Zor bir dönemi atlatacak kadar güçlü bir bağ henüz yok.",
+   "situation": "Daha işin başındasın. Sonucun belli olmasına az kaldı sanma. Yıllardır yaptığın seçimleri savunmak zorunda kalmadan başka türlü çalışmayı, yaşamayı ya da biriyle başka türlü anlaşmayı deneyebilirsin. Ama bu yeni hayatın nelerini sürdürmek isteyeceğini henüz bilmiyorsun.",
+   "obstacle": "Bütün seçenekleri açık tutacağım diye hiçbirinin sonunu getirmiyorsun. Yeni bir plan her salı akşamını ayırmanı ya da başka yere harcamak istediğin parayı vermeni gerektirince hemen yeni bir başlangıç arıyorsun. Sevdiğin o özgürlük yüzünden başladığını sürdüremiyorsun.",
+   "advice": "Bu hafta bilmediğin bir şeye doğru küçük bir adım at. O telefonu aç, daveti kabul et ya da bütün programını değiştirmeden önce yeni düzeni bir kez dene. Ne kadar harcayacağına baştan sınır koy. Böylece büyük bir adım atıp sonra da o kararı savunmak zorunda kalmadan gerçekten hoşuna gidip gitmediğini anlarsın."
+  },
+  "rev": {
+   "keys": [
+    "düşüncesizlik",
+    "ihmal",
+    "kibir"
+   ],
+   "past": "Düşüncesizce yaptığın başlangıcın bedelini ödedin. Biri işin yürüyüşüyle ilgili bir kaygıyı geçiştirdi. Sen de para, zaman ya da destek var mı diye bakmadan işe giriştin. Heyecan çabuk söndü, sonuçları kaldı. Kimsenin üstlenmeye yanaşmadığı iş senin başına kaldı.",
+   "present": "İhmal şimdiden sorun çıkarıyor, sen hâlâ sonra hallederim diyorsun. Bir aramaya dönmüyorsun ya da bir faturayı açmadan bekletiyorsun. Kendine daha çok vakit var diyorsun. Bir başkasıysa söz verdiğin şeyi yapmadığını görüp planını ona göre kurmaya başladı.",
+   "future": "Ayrıntıları geçiştirmeye devam edersen daha baştan iş batacak. Yapılmayan ödeme, kaçırdığın araç ya da kimsenin tutmaya niyet etmediği söz, tam ona bel bağladığın anda başına iş açacak. O noktaya gelmek için gereken işi yapmasan da olur sandığın için fırsatı kaçıracaksın.",
+   "answer": "Hayır. Bel bağladığın başlangıç doğru dürüst düşünülmemiş. Zaman, para ya da emek harcamak gerektiğinde bu iş yürümez. Engel cesaret eksikliği değil. Birisi hevesle evet demek istiyor ama sonrasında gerekeni yapmak istemiyor.",
+   "you": "Aşkta risk alıyorsun ama işler kötü giderse ne kaybedeceğini kendine itiraf etmiyorsun. Bir yanıt almanın ya da yeniden buluşmanın heyecanı peşindesin. Bu kişi seni neden durmadan hayal kırıklığına uğratıyor diye sormayı erteliyorsun. Umursamıyormuş gibi yaptıkça onun ortada olmayışını da yanına kâr bırakıyorsun.",
+   "them": "İlgi çekici ve kimseye bağlı değilmiş gibi görünmek istiyor. Buna seni tanımaktan daha çok çaba harcıyor. İlk flörtü o başlatıyor ama iş gerçekten konuşmaya gelince her seferinde ilk adımı sana bırakıyor. Onu sadece uzaktan izlemiş olsan bile ne kadar kendinden emin göründüğüne değil, ne yaptığına bak.",
+   "bond": "Aranızda özenden çok anlık heves var. Bir bakış ya da ansızın gelen bir mesaj dikkatini çekiyor. Ama ikiniz de bir sonraki adımı atmayınca ya da biriniz bütün çabayı diğerine bırakınca bu bağ bir yere varmıyor. Şu haliyle yeniden bir heyecan çıkmadan sürmez.",
+   "situation": "Yeni bir başlangıç gibi görünen iş, kimsenin el atmadığı şeyler yüzünden şimdiden tıkandı. Başta hevesli konuşan ama ne vakit ayıran ne de sözünü tutan insanlara bel bağlıyorsun. Onlar için programını açık tuttukça vaktin gidiyor.",
+   "obstacle": "Gururun, hazır olup olmadığına bakmana engel oluyor. Basit bir soru sorup acemi görünmektense yardımsız işe atlayabilen biri gibi görünmeyi seçiyorsun. Sonra da zamanını ya da paranı harcamadan öğrenebileceğin bir şeyi tahmin etmeye çalışıyorsun.",
+   "advice": "Daha fazla zaman ya da para ayırmadan dur. Geçiştirdiğin o tek şeyi netleştir: Kim gelecek, kaça mal olacak ya da yardım teklif eden kişi gerçekten vakit ayırdı mı? Net cevap alamıyorsan sırf hevesle işe girişme."
+  }
+ },
+ "the-magician": {
+  "up": {
+   "keys": [
+    "beceri",
+    "irade",
+    "girişim"
+   ],
+   "past": "Beklemek artık işe yaramayınca işi sen harekete geçirdin. Bildiğini kullandın, kime danışacağını buldun, elindekilerle işi gördün. Böylece bir dahaki sefere de kullanabileceğin bir yol buldun.",
+   "present": "İlerlemek için gereken şey şu an elinde. Zaten kullandığın bir beceri, aradığında telefonunu açacak biri ya da henüz kullanmadığın bir araç önünü açıyor. Bugün farkı yaratacak şey, izin beklemek yerine elindekini kullanman.",
+   "future": "Başarısı sana yazılacak bir sonuca doğru gidiyorsun. Becerini kullanmaya ve ihtiyacın olanı açıkça istemeye devam edersen, insanların karşılık vereceği somut bir şey olur. Bu seni, daha başlamadan herkesi ikna etmeye çalışmaktan daha ileri götürür.",
+   "answer": "Evet. Becerin de var, harekete geçecek alanın da. İşin ne birinin gelip seni kurtarmasına ne de şansa bağlı. Görmesi gereken kişiye ya ne istediğini açıkça söyle ya da bitirdiğin işi göster. Cevabı böyle alırsın.",
+   "you": "Bu ilgiyi lafta bırakmayıp karşılıklı bir adım atılmasını sağlayacak kişi sensin. Sohbeti nasıl açacağını da bir planı nasıl başlatacağını da biliyorsun. Ne istediğini onun tahmin etmesini bekleyerek bu avantajı harcıyorsun. Ne istediğini söyle, vereceği cevabı yönetmeye çalışma.",
+   "them": "Bu kişi dikkatini çekmek istiyor ve bunu nasıl yapacağını biliyor. Konuşmak için doğru anı seçiyor, yanında olmak için bir sebep buluyor. Fırsat beklemektense fırsatı kendi yaratıyor. Asıl ne istediğini, dikkatini çektikten sonra ne yaptığına bakınca anlarsın.",
+   "bond": "Aranızda bir kıvılcım var. Çabuk cevap vermeniz ve birbirinizin dikkatini çekmekten hoşlanmanız bu kıvılcımı besliyor. Henüz sadece bakıştıysanız bu, bir söz verilmiş demek değil. Bu bağ, ikiniz de buluşmaya vakit ayırdığınızda ya da söylediğinizi yaptığınızda ayakta kalır.",
+   "situation": "Elinde işe yarar bir fırsat var, bitmiş bir iş yok. Biri seni dinlemeye hazır. Ne demek istediğini bir daha anlatmak yerine yapıp gösterecek becerin var. Neler yapabildiğini görünce onun da üzerine düşeni yapmaya hazır olup olmadığını anlarsın.",
+   "obstacle": "Becerin ayağına dolanıyor çünkü her işi kendin halletmek için ona güveniyorsun. İnsanları ikna edip son anda açıkları kapatabiliyorsun. Böyle olunca kimse kendi payına düşeni yapmak zorunda kalmıyor. Herkes çoktan evine gitmişken sen hâlâ çalışıyorsun.",
+   "advice": "Kafanda prova edip durduğun hamleyi yap. Elindekini kullan: Taslağı gönder, yaptığın işi göster ya da konuşmak için net bir saat iste. Karşısına yanıt verebileceği tek ve açık bir şey koy. Sonra ikna etmek için lafı uzatma, cevabını bekle."
+  },
+  "rev": {
+   "keys": [
+    "manipülasyon",
+    "blöf",
+    "rezillik"
+   ],
+   "past": "Bir blöfe kandın, aldığından fazlasını verdin. Biri neyi yapıp teslim edebileceğinden çok emin konuştu. Sen de bir kanıt görmeden harekete geçtin. O sözünü tutmayınca zararı sana güvenenlere açıklamak sana kaldı.",
+   "present": "Biri hâlâ söz verdiği işi yapmadı ama sana gayet inandırıcı bir açıklama yapıyor. İşi her sorduğunda lafı daha rahat konuşacağı bir konuya çekiyor. Sonra sen konuşmayı kafanda evirip çeviriyorsun, onun yapması gereken işe ise hâlâ el sürülmüyor.",
+   "future": "Milleti etkilemek için verilen söz herkesin önünde patlayacak. Yapılmayan işin üstünü örtmeye devam edersen, biri işi görmek istediğinde açık ortaya çıkar. O zamana kadar ortaya koyamayacağın bir işe kendi adını vermiş olursun.",
+   "answer": "Hayır. Güvendiğin kişi, nasıl kapatacağını bilmediği açığı lafla geçiştirdi. İşin asıl önemli kısmını yaptığını görmedin. Bir kez daha kendinden emin konuşup söz vermesi bunu değiştirmez. Yine yapmasını beklerken zaman kaybedersin.",
+   "you": "Bu kişinin sana dürüstçe cevap vermesine fırsat vermek yerine seni nasıl gördüğünü kontrol etmeye çalışıyorsun. Ne istediğini ima ediyorsun, o anlamayınca da umurunda değilmiş gibi davranıyorsun. Böylece net bir cevap duymuyorsun. Ona da senden gelen işaretlere güvenmemek için iyi bir sebep veriyorsun.",
+   "them": "Bu kişi ilgini canlı tutmak istiyor ama kendini bir söze bağlamak istemiyor. Özellikle artık ona ilgi göstermediğinde seni nasıl yeniden etkileyeceğini biliyor. Ama ne zaman, nerede diye sorunca lafı yuvarlıyor. Seni görme ihtimali açık kalsın istiyor, söz verip gelme sorumluluğunu almak istemiyor.",
+   "bond": "Aranızdaki çekimi güven değil, bir sıcak bir soğuk davranmanız besliyor. İster birlikte vakit geçirmiş olun ister sadece bakışmış olun, bir anda gelen ilginin ardından sessizlik çöküyor. Ne olduğunu anlamaya çalışıp yeni bir işaret kolluyorsun ama ortada ikinizin de güveneceği sağlam bir şey yok.",
+   "situation": "Elinde, sana var dediklerinden daha azı var. İşi kolaymış gibi anlatan kişi, bitirmek için gereken vakti, desteği ya da becerisi olduğunu göstermedi. İnsanlar şimdiden onun sözüne göre plan yapıyor. Sözünü tutmazsa işi toparlamak için koşturan sen olacaksın.",
+   "obstacle": "Önündeki engel, işi kontrol etmene laf cambazlığıyla mani olan biri. Paranın ya da vaktinin nereye gittiğini soruyorsun, o sana sırada ne yapacağını anlatıyor. Sen yeni vaatlerini dinledikçe o da öncekinin hesabını vermek zorunda kalmıyor.",
+   "advice": "Doğrulayamadığın bir söz için vakit ve para harcamayı, o kişinin açığını kapatmayı bırak. Yaptığını söylediği bir şeyi göstermesini iste. Onun yerine yeni bir söz kabul etme. İddiasını başkalarına da aktardıysan onlara gerçekten ne bildiğini söyle."
+  }
+ },
+ "the-high-priestess": {
+  "up": {
+   "keys": [
+    "sezgi",
+    "sırlar",
+    "sessizlik"
+   ],
+   "past": "Yaşananlara bir sır yön verdi. Birinin neden öyle davrandığını anlamak sana kaldı. Daha kimse ağzını açmadan bir şeylerin değiştiğini sezmiştin. O yaşadığın şey sana şunu öğretti: Kimseye açıklayamasan da fark ettiğin şeye güven.",
+   "present": "Bir şeyin söylenmediğini biliyorsun. Karşındaki ne olduğunu anlatıyor ama tam da nedenini açıklamasını beklediğin yerde susuyor. Dikkat edeceğin yer orası. Anlatılanın eksik olduğunu anlayacak kadar şey biliyorsun, ama neyin eksik olduğunu söyleyecek kadar değil.",
+   "future": "İşler böyle giderse çabuk cevap alamayacaksın. Karşındaki nedenlerini kendine saklayacak. Ama sana açıklama yapmak zorunda kalmadığında ne yaptığını göreceksin. Seçimleri, bir tur daha soru sormandan çok daha fazlasını anlatacak.",
+   "answer": "Henüz belli değil. Evet mi hayır mı dedirtecek tek bilgi sende yok. Bilen kişi de konuşmaya hazır değil. Sezgin nereye bakacağını söylüyor ama doğrulayabileceğin bir şey bulmadan harekete geçme.",
+   "you": "Neye adım attığını anlayana kadar duygularını kendine saklıyorsun. Onun insanların içindeyken ne kadar çekici olduğundan çok, kimse bakmazken ne yaptığına dikkat ediyorsun. Ketum davranmak işine yarıyor ama onu ne kadar önemsediğini de pek bilmiyor.",
+   "them": "Sana karşı temkinli. Söylediklerini dikkatle dinler, ayrıntıları sonra da hatırlar. Ama baş başa kalmadıkça kendi duygularından pek söz etmez. İlgisi meraktan öteye geçiyor mu, bunu sana belli etmeden önce özel bir şeyini sana güvenip anlatabileceğini bilmek istiyor.",
+   "bond": "Birbirinizi sessizce merak ediyorsunuz ama ortada bir söz yok. Doğru dürüst konuşmamış olsanız bile birbirinizin nerede duraksadığını, ses tonunun nerede değiştiğini fark ediyorsunuz. Bu da merakınızı canlı tutmaya yetiyor. Şimdilik dile gelmemiş bir ilgi bu. Ötesinde ne var, ancak birlikte vakit geçirirseniz anlarsınız.",
+   "situation": "Olan bitenin bir kısmını biliyorsun. Eksik kalan kısmıysa biri hâlâ kendine saklıyor. Sana anlatılanlardan ne olduğunu anlıyorsun ama o kişinin neden öyle yaptığını bilmiyorsun. Şimdilik anlatılanın neresinin tutmadığını görüyorsun. O boşluğa neyin geleceğini henüz bilmiyorsun.",
+   "obstacle": "Fazla susmak işi tıkadı. Önce o konuşsun diye bekliyorsun. O da senin susmanı cevaba ihtiyacın olmadığına yoruyor. Başta susmak yerindeydi ama şimdi ikiniz de adım atmıyorsunuz. Açık bir konuşmayla çözülecek mesele yüzünden planlarını ona göre yapmak zorunda kalıyorsun.",
+   "advice": "İlk sezgini kendine sakla, sana bunu düşündüren ayrıntıyı kontrol et. Biri anlatırken hep aynı yeri atlıyorsa tam orayla ilgili tek bir açık soru sor. Sence neyi sakladığını söylemeden önce gerçekten ne cevap verdiğine kulak ver."
+  },
+  "rev": {
+   "keys": [
+    "kibir",
+    "takıntı",
+    "yanlış yorum"
+   ],
+   "past": "Duymak istediğin sonuca hemen vardın. Hoşuna giden bir söz ya da başkasından duyduğun bir hikâye sana yeterince inandırıcı geldi. Tutmayan yerleri araştırmayı bıraktın. Şimdi işin aslını öğrenmeden yaptığın seçimin bedelini ödüyorsun.",
+   "present": "Güçlü bir tepki vermeni, durumu doğru okuduğunun kanıtı sanıyorsun. Hevesini artıran ya da gururuna dokunan ne varsa bütün dikkatini ona veriyorsun. Kafandaki hikâyeyi bozacak gerçekleri ise bir kenara itiyorsun. Böyle olunca karşındaki, söylediklerini kanıtlamak zorunda kalmadan sana duymak istediğini söyleyebiliyor.",
+   "future": "Emin konuştuğun bir konuda fena hâlde yanıldığın ortaya çıkacak. Bildiğini sandığın şeyi tekrarlayıp durursan olayı bizzat bilen biri sana itiraz edecek. O zaman niye bu kadar emin konuştuğunu açıklamak zorunda kalacaksın. Mesele yanılmış olmanla kalmayacak. İnsanlar bir daha sözüne inanmadan önce iki kere düşünecek.",
+   "answer": "Hayır. Senden, insanların yaptıklarına bakınca tutmayan bir izlenime güvenmen bekleniyor. Biri gerçekleri kontrol ettiği için değil, her sorunun cevabı kendisindeymiş gibi görünmeyi sevdiği için emin konuşuyor. Peşine düşmeye değmeyecek bir ihtimali cazip gösteren şey onun kendinden emin tavrı.",
+   "you": "Onun da seni istemesini öyle çok istiyorsun ki en ufak ilgiyi bile bir işaret sayıyorsun. Geç saatte attığı bir mesajı, seninle hiç plan yapmamasından daha çok önemsiyorsun. Sonra da buna sezgi diyorsun. Sen imalardan bir aşk hikâyesi çıkarmaya uğraştıkça onun daha açık bir adım atmasına gerek kalmıyor.",
+   "them": "Seni tanımaktan çok ilgini çekmek istiyor. Onu umursamadığını hissettiğinde flörte başlıyor. Seni hâlâ etkilediğini görünce de hevesi kaçıyor. Bazen yaptığı, odanın öbür ucundan sana bakmaktan ibaret. O bakış sana yaklaşacağının sözü değil.",
+   "bond": "Aranızda güvenden çok birbirinize kapılma hâli var. Birbiriniz hakkında o kadar az şey biliyorsunuz ki bir bakışa ya da ufak bir flörte fazla anlam yükleyip gerisini kafanızda tamamlıyorsunuz. Tahmin yürütmek eğlenceli geldiği sürece bu ilgi sürer. İşin aslı ortaya çıktığında pek dayanmaz.",
+   "situation": "Bildiğinden fazlasını biliyormuş gibi yapan biri sana olayın cilalanmış hâlini anlatıyor. Başkalarının ne düşündüğünü, ne yapmaya niyetlendiğini kesin bir dille söylüyor ama olay olurken orada değildi. Planını onun anlattıklarına göre yapıyorsan gerçek diye sunduğu bir tahmine dayanıyorsun.",
+   "obstacle": "Gururun, ortadaki soruyu sormana engel oluyor. Karşındakinin neden öyle davrandığını bildiğine çoktan karar verdin. Şimdi ona sormak, aslında tahmin yürüttüğünü kabul etmek demek. Kendi yorumunu savunup durdukça onun hiç söylemediği bir şey yüzünden kavga çıkarma ihtimalin artıyor.",
+   "advice": "Karşındakinin ne demek istediğini tahmin edip ona göre davranmayı bırak. Ne söylediğine, ne yaptığına bak. Arkadaşlarına onun ne demek istediğini sormak yerine doğrudan kendisine sor. Cevap net değilse konu açık kalsın. Belirsiz cevabı, zaten inandığın hikâyenin kanıtı sayma."
+  }
+ },
+ "the-empress": {
+  "up": {
+   "keys": [
+    "bereket",
+    "özen",
+    "yaratıcılık"
+   ],
+   "past": "Zaman ayırıp düzenli olarak ilgilendiğin bir şeyi büyüttün. İçine şüphe düştüğünde de, kimse sana sonunun ne olacağını söyleyemediğinde de işin başından ayrılmadın. Şimdi emeğinin karşılığı ortada. İnsanlar bu işi sürdürmen için sana güveniyor.",
+   "present": "İyi bir fikri hayata geçirecek kadar desteğin var. Harcadığın saatlerin karşılığı görünmeye başladı. Biri de sana sadece moral vermekle kalmıyor, el atmayı teklif ediyor. Hâlâ karar vermen gereken şeyler var ama artık hepsine tek başına karar vermek zorunda değilsin.",
+   "future": "Büyümeye başlamış olan işe bakmaya devam edersen elindeki imkânlar artacak. Şimdiki küçük getiriler güvenebileceğin kadar düzenli hale gelecek. İnsanlar iyi yaptığın iş için sana gelmeye başlayacak. Başarı da bakım ister. İşi ayakta tutmaya zaman ayıracaksın.",
+   "answer": "Evet. Başlamak için elindekiler yeterli. Beklerken gelmeyen yardım, ilk adımı attığında gelecek. İşin pürüzü şu: Bütün şüphelerini baştan gideremezsin. İşe düzenli zaman ayır. Biri somut bir yardım teklif ettiğinde kabul et.",
+   "you": "Sadece aranızdaki çekimden söz etmek değil, sevgini gündelik hayatta göstermek istiyorsun. Ona zaman ayırıyor, nelerden hoşlandığını hatırlıyor, birlikte olmak için fırsat arıyorsun. Bu ilgi aranızdaki çekimi bir yere taşır. Yeter ki sıradaki adımı ona bırak.",
+   "them": "Karşındaki kişi sıcaklık, temas ve birlikte zaman geçirmek istiyor. Bunlar için senin peşinden koşmak istemiyor. İlgisi varsa yeniden görüşmenizi kolaylaştırır, anlattıklarını da hatırlar. Onu daha doğru dürüst tanımıyorsan, cana yakınlığını çekim sanmadan önce bunları yapıyor mu diye bak.",
+   "bond": "Aranızda sıcaklık var. İkiniz de zaman ayırdıkça bu sıcaklık kalır. Aranızda sadece bir bakış ya da rahat bir sohbet geçtiyse bile, açıkça buluşmayı teklif edecek kadar rahatlık var. Zaten birlikteyseniz sizi yakın tutan şey, sıradan günlerde birbiriniz için yaptıklarınız.",
+   "situation": "Bu iş artık fikirden ibaret değil. Biri zaman ayırdı ya da elindekini paylaştı. İşine yarayacak bir sonuç görmeye başladın. Bilmediğin ayrıntılar hâlâ var ama elindekiler bir sonraki adımı atmaya yeter.",
+   "obstacle": "Nasıl yürüteceğini bildiğin için gereğinden fazla işi sırtlanıyorsun. Her fazladan vardiyayı üstlendiğinde, hesabı ödediğinde ya da bir kavgayı yatıştırdığında başkası işi sana bırakabiliyor. Asıl kurmak istediğin şeye çok az vaktin kalıyor.",
+   "advice": "Zamanını, ilgilendikçe yol alan tek bir işe ver. Bu hafta bitirebileceğin bir iş seç. Gereken zamanı ya da malzemeyi ayır. Biri yardım teklif ederse her şeyi kendin yapmaya kalkma, ona belli bir iş ver."
+  },
+  "rev": {
+   "keys": [
+    "ihmal",
+    "gerçek",
+    "kararsızlık"
+   ],
+   "past": "Karşılığında pek bir şey almadığın belli olduktan sonra da uzun süre vermeye devam ettin. Biri sonunda neyi yapmayacağını açıkça söyledi. Bunca çabanın neden bu kadar az şeyi değiştirdiği o zaman anlaşıldı. Bu işten yıpranmış çıktın. Artık verilen söze eskisi kadar çabuk inanmıyorsun.",
+   "present": "Bu işi ayakta tutan şey tükeniyor: zamanın, paran ya da sabrın. Biri durmadan fikir değiştiriyor, açığı sen kapatıyorsun. Gerçekte ne yapacağına dair net bir cevap, işin ne kadarını tek başına yürüttüğünü ortaya çıkarıyor.",
+   "future": "Çaban artık bu işi ayakta tutmaya yetmeyecek. Kimse kesin bir karar vermezse güvendiğin yardım kesilecek. Tek başına sürdüremeyeceğin işler sana kalacak. Biri, o işi zaten hiç üstlenmeye niyeti olmadığını itiraf edene kadar sen gecikmenin bedelini çoktan ödemiş olacaksın.",
+   "answer": "Hayır. Senden, karşılığında aldığından fazlasını vermen isteniyor. Biri hâlâ sana açık bir cevap vermiyor. Neden sürekli fikir değiştirdiğini öğrenmek gecikmeyi açıklar ama ihtiyacın olan yardımı ya da bağlılığı sağlamaz.",
+   "you": "İlgisini kaybetmemek için gereğinden fazlasını yapıyorsun. Pek karşılık görmeyince de susuyorsun. Seninle aynı şeyi isteyip istemediğini sormak yerine ona bir iyilik daha teklif ediyorsun. Sonunda sen yoruluyorsun. Onun da hayatında nerede durduğunu sana söylemesi gerekmiyor.",
+   "them": "Karşındaki kişi ilgi görmeyi seviyor ama pek karşılık vermiyor. Canı yanında birini isteyince sıcak davranıyor. Yeniden görüşmek istediğinde ise seni bekletiyor ya da planı değiştiriyor. Onu daha yeni fark etmiş olsan bile, iş görüşmeye gelince adım atmamasını ciddiye al.",
+   "bond": "Biriniz emek vermeden aranızdaki bağ yürümüyor. Ona sadece uzaktan ilgi duyuyorsan, onun tarafından bir şey kurmaya yetecek kadar karşılık yok. Birlikteyseniz hep ilk adımı atan ya da arayı düzelten kişi bunu bırakınca yakınlığınız sönüyor.",
+   "situation": "İşi kimin yaptığını, kimin bundan faydalandığını sonunda görüyorsun. Yapılmayan bir ödeme, yarım bırakılan bir iş ya da yine tutulmayan bir söz, bu dengesizliği inkâr etmeyi zorlaştırdı. Gerçek ortaya çıktı. Ama biri ne yapacağına bir türlü karar veremediği için sen hâlâ olduğun yerde kaldın.",
+   "obstacle": "Birinin karar vermesini bekliyorsun ama karar vermemesini de sen kolaylaştırıyorsun. Ödemeye, yardım etmeye ya da onun adına bahane bulmaya devam ediyorsun. Kararsızlığının ona bir bedeli yok, sana ise pahalıya patlıyor. Açığını kapatmayı bırakmadan, sen yükü taşımadığında ne yapacağını göremezsin.",
+   "advice": "Birinin sürekli sana bıraktığı bir işi yapmayı bırak. Artık hangi işi onun yerine yapmayacağını ve ne zaman bırakacağını açıkça söyle. Sonra da dediğini yap. Cevabını yine değiştirirse yeni bir söze daha vakit ayırma. Ne dediğine değil, ne yaptığına bak."
+  }
+ },
+ "the-emperor": {
+  "up": {
+   "keys": [
+    "düzen",
+    "otorite",
+    "istikrar"
+   ],
+   "past": "Zor bir dönemi atlattın. Biri işi eline aldı ve planından şaşmadı. Kimsenin işi birbirine yıkmasına izin vermedi, yapılması gereken temel işleri de aksatmadı. Artık ondan izin almana gerek yok ama hâlâ onun kurduğu düzene dayanıyorsun.",
+   "present": "Şimdi ayağın yere sağlam basıyor. Çünkü kararları veren kişi işin başında da duruyor. Parayı kimin ödediğini, kimin gelip işini yaptığını, terslik çıkınca kimin hesap verdiğini biliyorsun. Kimin seni yarı yolda bırakacağını beklemek yerine plan yapabiliyorsun.",
+   "future": "Daha sağlam bir yer edineceksin. O yeri korumak için her hafta yeniden kavga etmeyeceksin. Sözünü tutmaya devam et. Eskiden senin yerine karar verenler artık o kararları sana bırakacak. Söz hakkın artacak ama üstüne aldığın işi de kimse senin yerine bitirmeyecek.",
+   "answer": "Evet. Elinde yürür bir plan var, arkasında duracak yetkili biri de var. İş elden ele dolaşmasın diye takibini bir kişiye ver. Biri her itiraz ettiğinde yerinde bir kararı yeniden tartışmaya açarsan iş yavaşlar.",
+   "you": "Ciddi bir ilişki istiyorsun. Bunu sözünü tutarak ve karşındaki kişiye vakit ayırarak gösteriyorsun. Ama ilişkinin hızını da sen belirlemek istiyorsun. Karşındaki, kendi sözünün geçip geçmediğini kestiremiyor. Peşinden gelen birini değil, bir partner istiyorsan ikiniz adına plan yapmadan önce ona ne istediğini sor.",
+   "them": "Bu kişi düzenli, sağlam bir ilişki istiyor. Sana ilgisi varsa seni belirsizlikte bırakmaz, gününü saatini koyup bir plan yapar. Duygularını anlatmaktansa seni arabayla almayı teklif etmek ya da görüşeceğiniz günü ayarlamak ona daha kolay gelir. Sözünü tutar ama işlerin nasıl gideceğine karar verirken kendi sözünün de geçmesini ister.",
+   "bond": "İkiniz de gereken yerde bulunup sözünüzü tuttuysanız aranızdaki güvenin temeli sağlam. Tanışıklığınız ayaküstüyle sınırlıysa bu tutarlılığı ara ama daha aranızda güvenilecek bir bağ var diye düşünme. Bu bağ, ikiniz de elinizi taşın altına koyarsanız ayakta kalır.",
+   "situation": "Üzerine bir şey kurabileceğin sağlam bir düzen var. İşler, faturalar ya da evle ilgili planlar artık ilk el atan kimse ona kalmıyor. Kimin neyden sorumlu olduğunu, neye güvenebileceğini biliyorsun. Böylece sadece sıradaki acil meseleye değil, daha ilerisine de bakabiliyorsun.",
+   "obstacle": "Önüne çıkan kural eskiden işlerin yürümesini sağlıyordu. Şimdi kimsenin yön değiştirmesine izin vermiyor. O kuralı uygulayan kişi geçmişte işini iyi yapmış. Bu yüzden haksız olduğunda bile son sözü ona bırakıyorlar. Artık amacına hizmet etmeyen bir kurala uymaya çalışırken vakit kaybediyorsun.",
+   "advice": "Gerçekten yürütebileceğin kısmı üstlen. Bir tarih koy, o güne kadar ne yapılacağını söyle. Herkese neyi üstleneceğini sor ve sözünü al. Biri sorumluluk almıyorsa planı şimdi değiştir. Ona bel bağlayıp bunu iş işten geçince öğrenme."
+  },
+  "rev": {
+   "keys": [
+    "kontrol",
+    "köstek",
+    "toyluk"
+   ],
+   "past": "Biri işin başına geçti ama hesap verme zamanı gelince ortadan kayboldu. İş sana kaldı. İşine gelince iyilik dağıttı, karşı çıkan olunca kuralları sıkılaştırdı. Bitirmediği işi bile kendi başarısı gibi gösterdiği için şimdi hâlâ neyin gerçekten yapıldığını tek tek kontrol etmek zorundasın.",
+   "present": "Son sözü söylemek isteyen ama sonuçtan hesap vermeyen biri işini tıkıyor. Bir gün kuralı önüne koyuyor, ertesi gün kendi işine gelmeyince aynı kuralı yok sayıyor. İzin almaya harcadığın vakit, işi yapmaya harcadığından fazla.",
+   "future": "Kimin karar vereceği, kimin de ortalığı toplamak zorunda kalacağı yüzünden kavga çıkacak. Başındaki kişiye kimse karşı çıkmazsa sana vakit ya da para kaybettiren sözler vermeye devam edecek. Neye razı olduğunu duyduğunda elinde daha az seçenek kalmış olacak.",
+   "answer": "Hayır. Sana söz verilen destek yok. İşi ilerletebilecek kişi de ayak sürüyor. Kararı elinde tuttuğu sürece tatlı dille konuşması hiçbir şeyi değiştirmez. Sırf onun sözüne güvenip ilerlersen bedeli sen ödersin.",
+   "you": "İşi garantiye almak için ilişkinin ne hızda ilerleyeceğine ve karşındakinin ne yapacağına sen karar vermeye çalışıyorsun. Dediğin gibi davranmayınca ya geri çekiliyorsun ya da sana değer verdiğini kanıtlamasını istiyorsun. Böylece açık bir cevap almayı zorlaştırıyorsun. Seninle konuşabilmek için önce sınavını geçmesi gerekiyor.",
+   "them": "Bu kişi sana ne zaman haber vereceğine de senin ondan ne isteyebileceğine de kendi karar vermek istiyor. Kendi aklına esince cömert davranır. Verdiği sözü tutmasını isteyince de senden çok şey istediğini söyler. Yeni tanıştıysan ilk günlerdeki ilgi azalınca söylediklerini yapıp yapmadığına bak.",
+   "bond": "Aranızdaki çekim bu ilişkiyi sağlam tutmaya yetmiyor. Biriniz neyin ne zaman olacağına karar veriyor, ötekiniz telefon, buluşma ya da açık bir cevap bekliyor. Aranızda birkaç bakışma ya da biraz flörtten fazlası olmadıysa henüz güvenebileceğin bir bağ yok.",
+   "situation": "Seni bağlayan kurallar, onları koyan kişiyi bağlamıyor. Biri sana bir gün daha veriyor ya da el atıp yardım ediyor, sonra da bu iyiliği öne sürüp kendisine soru sormanı istemiyor. Ne yapmana izin verileceği onun keyfine bağlıyken doğru dürüst plan yapamazsın.",
+   "obstacle": "Kararıyla ilgili bir soruyu bile otoritesine meydan okuma sayan biri önünü kesiyor. Yanıldığını kabul edeceğine son günün geçmesine göz yumar. Sana cevap vermemekte diretebildiği sürece daha çok çalışman işi açmaz.",
+   "advice": "Emir verip ortalığı toplamayı sana bırakan kişinin açığını kapatmayı bırak. Neyi yapacağını, neyi yapmayacağını açıkça söyle. Üstüne geldiğinde de sözünden dönme. Kendi payına düşeni yapmıyorsa onun adına söz verme. O kısım yapılmadan kalsın."
+  }
+ },
+ "the-hierophant": {
+  "up": {
+   "keys": [
+    "gelenek",
+    "rehberlik",
+    "bağlılık"
+   ],
+   "past": "Eskiden verdiğin bir söz hâlâ yaptıklarını belirliyor. Kendi kuralları olan bir aileye, iş yerine ya da çevreye girdin. Biri sana orada nasıl yer edineceğini gösterdi. Güvenebileceğin insanlar kazandın ama kendi isteğinden önce görevini düşünmeyi de öğrendin.",
+   "present": "Sana yol gösteren biri var, önündeki yol da belli. Bu yoldan geçmiş biri hangi adımların önemli olduğunu biliyor. Sana bunları göstermeye hazır, üstelik soru sorduğunda seni aptal yerine koymuyor. Kendi payına düşeni yapıp sözünü tutarsan arkanda durur.",
+   "future": "Ciddi bir söz verme noktasına geliyorsun. Bu iş ne aranızda kalacak ne de öylesine olacak. Böyle devam edersen, bu işte sözü geçen insanların önünde verdiğin sözün arkasında durman beklenecek. Bu sana güvenebileceğin bir yer kazandıracak ama öylece bırakamayacağın sorumluluklar da yükleyecek.",
+   "answer": "Evet. Kendine bir istisna istemek yerine işin usulüne uyarsan şansın daha yüksek. Tecrübeli biri arkanda durmaya hazır. Ama gereken yerde hazır bulunman ve başladığın işi sonuna kadar götürmen şart. Önündeki engel, sorumluluğu üstlenmeden sonucu istemen.",
+   "you": "Sürekli ne olacağını kestirmeye çalıştığın değil, güvenebileceğin bir ilişki istiyorsun. Ona vakit ayırarak, sözünü tutarak ve onu gündelik hayatına katarak ilgini gösteriyorsun. Hatan, bağlılığın senin için ne demek olduğunu hiç konuşmadan onun bunu bilmesini beklemek.",
+   "them": "Aklındaki kişi flörtü ciddiye alıyor, alıştığı sırayla ilerliyor. Planını önceden yapıyor, sözünü tutuyor. Birini ailesiyle tanıştırmak için de acele etmiyor. Gizlemek zorunda kalacağı bir flört değil, açıkça sahip çıkabileceği bir ilişki istiyor.",
+   "bond": "Sizi uzun süre bir arada tutacak şey ortak değerleriniz. Asıl mesele, pazar günlerini nasıl geçirdiğinizden ailenize nasıl destek olduğunuza kadar aynı gündelik hayatı isteyip istemediğiniz. Bu beklentiler çatışırsa aranızdaki çekim tek başına sizi bir arada tutmaz.",
+   "situation": "Burada bir yerin var, o yerin de sorumlulukları var. İşin içindekiler kime gideceklerini, kendilerinden ne beklendiğini ve işlerin nasıl yürüdüğünü biliyor. Böylece kimse sıfırdan başlamak zorunda kalmıyor. Ama kuralları tek başına değiştirmek için pek alanın yok.",
+   "obstacle": "Başkasının onayını beklemek seni durduruyor. Bir aile büyüğünden, patronundan ya da herkesin sözünü dinlediği birinden izin bekliyorsun. Oysa bu seçimin sonucuyla yaşayacak olan sensin. Fikirleri değerli ama onaylarını beklemek sana zaman kaybettiriyor.",
+   "advice": "Bu işi iyi yapmış birine ilk adımı göstermesini iste. Sözü en çok geçeni değil, sözünü tutan ve bu işin ne gerektirdiğini açıkça söyleyen birini seç. Uzun vadeli bir söz vermeden önce tavsiyesini uygulayıp gör."
+  },
+  "rev": {
+   "keys": [
+    "uyumculuk",
+    "müsamaha",
+    "zayıflık"
+   ],
+   "past": "Herkesi memnun edeyim derken kendi hayatında söz hakkını kaybettin. Ailen, arkadaşların ya da patronun neye doğru dediyse ona uydun. Onlar kendi payına düşeni yapmadığında bile ses çıkarmadın. Şimdi gönlünden kopup verdiğin şeyi her seferinde onlara borçluymuşsun gibi görüyorlar.",
+   "present": "Yaptığın işe çok fazla kişi karışıyor. Net bir karar vermesi gereken kişi her tarafa duymak istediğini söylüyor. Ortamı idare etmek de sana kalıyor. Kimse grubu hayal kırıklığına uğratan ilk kişi olmak istemediği için hiçbir şey sonuca bağlanmıyor.",
+   "future": "Herkesin önünde sağlam görünen ama baş başa kalınca o kadar da sağlam olmayan bir bağlılığa doğru gidiyorsun. Hiçbir şey değişmezse işin içindekiler söylenmesi gerekeni söyleyip işi sana bırakacak. Sen artık yeter dediğinde onlar çoktan bütün yükü senin taşıyacağına güveniyor olacak.",
+   "answer": "Hayır. Sorduğunda ne kadar olumlu konuşurlarsa konuşsunlar, ihtiyacın olan sağlam destek yok. Biri sözünü tutmaya niyetli olduğu için değil, seni kırmamak ya da kavga çıkarmamak için evet diyor. Yaptıkları söylediklerini tutana kadar onayını destek sayma.",
+   "you": "Bu kişiden ne istediğin konusunda fazla alttan alıyorsun. Seni hayal kırıklığına uğrattığında gülüp geçiyor ya da beklemenin sorun olmadığını söylüyorsun. Sonra da bir dahaki sefere seni daha ciddiye almasını umuyorsun. Onun bundan anladığı tek şey, istediğinden daha azına razı olmaya devam edeceğin.",
+   "them": "Sorduğun kişi açık bir tavır almadan senin gözünde iyi kalmak istiyor. Baş başayken sana sıcak davranıyor ama arkadaşlarının ya da ailesinin yanında aynı kararlılığı göstermiyor. Sözünü tutmak başkalarının onayını kaybetmesine yol açacaksa işin içinden sıyrılmaya bakıyor.",
+   "bond": "Başkalarının ne dediği aranızda fazla ağırlık taşıyor. Baş başayken aranızda gerçek bir sıcaklık var ama arkadaşlar konuşmaya başlayınca ya da aile karşı çıkınca ikinizden biri hemen geri adım atabiliyor. Başkalarının onayı ikinizin de istediğinden daha önemli olduğu sürece bu sıcaklık ilişki kurmaya yetmez.",
+   "situation": "Kurallar sana katı, kuralları koyanlara esnek. Senin vaktinde orada olman ve payına düşeni yapman bekleniyor. Ama sevilen biri daha azını yapınca ona göz yumuluyor. Herkes buna iyilik diyor ama onun yapmadığı iş ortada kalıyor. Sonunda da sana kalıyor.",
+   "obstacle": "Önündeki engel, hep bir şans daha vermen. Karşındaki, özür dileyince ya da araya bir arkadaş sokunca istediğin şeyden vazgeçtiğini öğrenmiş. Her göz yumduğunda seni bir daha hayal kırıklığına uğratmasını kolaylaştırıyorsun.",
+   "advice": "Tatsızlık çıkmasın diye hemen evet demeyi bırak. Bir dahaki sefere biri senden açığını kapatmanı ya da istemediğin bir karara uymanı isterse neyi yapmayacağını açıkça söyle. Gruptan destek istemek yerine bunu doğrudan o kişiye söyle."
+  }
+ },
+ "the-lovers": {
+  "up": {
+   "keys": [
+    "aşk",
+    "seçim",
+    "birlik"
+   ],
+   "past": "Bildiğin yoldan gitmek daha kolaydı ama sen gerçekten istediğin kişiyi ya da şeyi seçtin. Seçimin sınandığında biri de sana doğru adım attı, yükü sana bırakmadı. Şunu anladın: İstediğin şeyle güven duyduğun şey arasında seçim yapmak zorunda değilsin.",
+   "present": "Gerçekten istediğin hayata uyan bir şeye çekiliyorsun. İşin içindeki insanlar da ne tarafta durduklarını gösteriyor. Aranızda bir kavga olduysa iki taraf da arayı düzeltmek için bir şey yapıyor. Şimdi karar vermen gereken şu: Bir ayağını kapıda tutmayı bırakacak mısın?",
+   "future": "İyi ki vermişim diyeceğin bir söz vereceksin. Çekimle ya da ortak hevesle başlayan şey, birinizin plan değiştirmesi, yedekteki bir seçenekten vazgeçmesi ya da kötü bir günde diğerinin yanında olması gerektiğinde de sürecek. Birbirinize daha çok güveneceksiniz çünkü ikiniz de işin zor kısmını ötekine bırakmayacaksınız.",
+   "answer": "Evet. İstediğin şeyin olma ihtimali var çünkü bir başkası da kendi payına düşeni yapacak kadar istiyor. İş, başka bir seçeneği açık tutarken ertelediğin kararda düğümleniyor. Gerçekten istediğini seçtiğinde seni destekleyenler de ne için adım atacaklarını bilecek.",
+   "you": "Yakınlık istiyorsun. Sana düşen, seçilmeyi beklemek değil, bunu açıkça söylemek. Biriyle görüşüyorsan nasıl bir geleceğe gerçekten evet diyeceğini anlat. Hoşlandığın biriyse ona adım atabileceği bir fırsat ver. Arkadaşça bir sohbetten daha fazlasını anlamasını bekleme.",
+   "them": "Sana çekiliyor ve senin de onu seçip seçmeyeceğini bilmek istiyor. Henüz bir şey başlamamış olsa bile yaptıklarına bak: Seni görmek için bir sebep buluyor, anlattıklarını hatırlıyor. Ona açıkça bir fırsat verdiğinde bütün adımları sana bırakmıyor.",
+   "bond": "Çekim karşılıklı. Ortak yanlarınız da bunun gelip geçici bir kıvılcımdan fazlası olmasına yetecek kadar çok. Sadece bakıştıysanız ya da birkaç laf ettiyseniz bu, konuşmak için bir sebep. Bir söz değil. Zaten yakınsanız bağınızı ayakta tutan şey, işinize gelmediğinde bile birbirinizin yanında olmanız.",
+   "situation": "Seninle aynı sonucu isteyen biriyle güçlerini birleştirmek için gerçek bir fırsatın var. İnsanlar sadece «olur» demiyor. Bunun olması için plan değiştiriyor ya da işi paylaşıyorlar. Nasıl ilerleyeceğiniz konusunda anlaşmazlık çıksa da bunu çözebilirsiniz. Kimse seni başka bir sonuca çekmeye çalışmıyor.",
+   "obstacle": "Gerçekten bağlandığın bir şey var, o yüzden seçim yapmakta zorlanıyorsun. Gerçekten sevdiğin bir şeyi kaybedebilirsin. Bu yüzden senden farklı şeyler bekleyen kişilere ya da planlara hâlâ evet diyorsun. İkisini birden elinde tutmaya çalıştıkça iki taraf da sözüne daha az güveniyor.",
+   "advice": "Sırf bu gece en çok canının çektiğini değil, istediğin hayata uyanı seç. Kararından etkilenen kişiye neyi seçtiğini söyle. Sonra kendi tarafında ne yapmaya hazır olduğunu sor. Bu hafta ikinizin de yapacağı birer şeyi kararlaştırın. İş güzel bir konuşmayla kalmasın."
+  },
+  "rev": {
+   "keys": [
+    "uyumsuzluk",
+    "anlaşmazlık",
+    "yanlış seçim"
+   ],
+   "past": "Bir söz boşa çıktı. Sen ortak bir gelecek istedin, karşındaki başka bir şey istedi. Yaptıkları artık sözünü tutacağını göstermese de aranızdaki sevgiye ya da başta dediği «evet»e güvenip devam ettin. Sonunda ona güvenerek yaptığın planları bozmak sana kaldı.",
+   "present": "Seninle aynı sonucu istemeyen biriyle ilerlemeye çalışıyorsun. Sen gelecek ayı konuşuyorsun, o cuma gününü atlatmaya bakıyor. Ya da sana hak verip bildiğinin tersini değil, seninle anlaştığının tersini yapıyor. Onun henüz uyup uymayacağına karar vermediği planlara şimdiden zaman ve emek harcıyorsun.",
+   "future": "Kimse gidişatı değiştirmezse bel bağladığın plan bozulacak. Ne zaman net bir karar istesen biri işi erteleyecek ya da evet deyip gereğini yapmayacak. Planları iptal etmek de ikinizin anlaştığını sanan insanlara neyin değiştiğini anlatmak da sana kalacak.",
+   "answer": "Hayır. İstediğinin olması, birinin yapmaya yanaşmadığı bir seçime bağlı. Çekim ya da heves gerçek ama bundan sonra ne olacağı konusunda hâlâ anlaşamıyorsunuz. Şimdi cevap almak için üstelersen ya bir belirsiz söz daha duyarsın ya da kavga çıkar. İlerlemek için gereken sözü alamazsın.",
+   "you": "Aranızdaki çekimi, onun da senin istediğin türden bir ilişki istediğine kanıt sayıyorsun. Ona vakit ayırıyorsun, kaçamak cevapları geçiştiriyorsun, vermediği bir söze göre plan yapıyorsun. Sadece hoşlanıyor olsan bile onun ilgisine, yaptığı seçimlerden daha çok önem veriyorsun.",
+   "them": "Ona gösterdiğin ilgi hoşuna gidiyor ama senin istediğin bağlılığı istemiyor. İşine geldiğinde flört ediyor ya da tatlı tatlı sözler veriyor. Somut bir davette bulununca ya da açık bir soru sorunca kaçamak yapıyor. İstediği, işin nereye gideceğine karar vermeden canı ne zaman isterse seni görmek.",
+   "bond": "Aranızda çekim var ama ikiniz de aynı şeyi seçmiş değilsiniz. Sadece flört ettiyseniz bu çekim yüzünden bir türlü gelmeyen o sonraki adımı bekliyorsun. Birlikteyseniz geleceğiniz konusunda dönüp dolaşıp aynı kavgayı ediyorsunuz. Birbirinize güvenmeniz gerektiğinde aranızdaki bağ buna dayanmıyor.",
+   "situation": "Plan dağılıyor çünkü işin içindekiler farklı sonuçlar peşinde. Biri tatsızlık çıkmasın diye evet demiş ama hiçbir karar alınmamış gibi devam ediyor. Sırf onun sözüne güvenip ilerlersen şu an yaptığın işi baştan yapmak zorunda kalacaksın.",
+   "obstacle": "Yanlış bir seçim önünü kesiyor. Bunca emek verdin diye de hâlâ o seçimde ısrar ediyorsun. Hangi sözün tutulmayacağını kabul etmek yerine birbiriyle bağdaşmayan iki planı oldurmaya çalışıyorsun. Her yeni söz daha çok vaktini alıyor ama baştaki anlaşmazlığı çözmüyor.",
+   "advice": "Duymadığın bir «evet»e güvenip plan yapmayı bırak. Karşındakine ne yapmaya hazır olduğunu açıkça sor. Onun yerine cevap verme. Sorudan kaçarsa ya da dediğini yapmazsa daha fazla zaman ve para harcamadan verdiğin sözü geri al."
+  }
+ },
+ "the-chariot": {
+  "up": {
+   "keys": [
+    "azim",
+    "zafer",
+    "yön"
+   ],
+   "past": "Bir mücadeleyi kazandın ama bu iş seni insanların gördüğünden çok daha fazla yordu. Herkes bir yana çekerken sen tarafını seçtin. İstediğini alana kadar da durmadın. Kazandığın hâlâ elinde, ama önüne çıkan her engeli yeni bir kavga saymak da alışkanlık olmuş.",
+   "present": "Şimdi ipler senin elinde. İki kişi senden farklı şeyler istiyor. Anlaşmalarını beklersen uğraşıp yakaladığın fırsatı kaçırırsın. İşi ilerletecek olan, kararı senin vermen ve sonrasında olacakların sorumluluğunu üstlenmen.",
+   "future": "Yolundan sapmazsan kazanacaksın. Pes edeceğini sanan kişi, ortaya koyduğun sonuçla yüzleşmek zorunda kalacak. Hedefine varacaksın, ama seni oraya götüren tempo yüzünden seninle gelmeyenlere daha az vaktin kalacak.",
+   "answer": "Evet. Sonucu alacak azmin var. Herkesin anlaşmasını beklemeden atabileceğin adım da belli. Önündeki asıl engel, çabanı ikiye bölmen. İki ayrı sonucun peşinden koşarsan elindeki üstünlüğü kaybedersin.",
+   "you": "Bu iş bir yere varsın istiyorsun ve ilk adımı atmaya hazırsın. İkiniz de birbirinizden bir işaret bekliyorsanız bu işe yarar. Ama karşındaki duraksadığında hâlâ hızı sen belirliyorsan bu baskıya döner. Sana düşen, ne istediğini göstermek. Onun yerine karar vermek değil.",
+   "them": "Senden net bir cevap istiyor. Uzun süre tahmin yürütmek istemiyor. İlgisini ilk adımı atarak gösteriyor: Seni arıyor, bir zaman öneriyor, sonra da dediğini yapıyor. İşler ilerlesin istiyor. Sen daha hızlı ya da daha yavaş gitmek istediğinde seni dinliyor mu, ona bak.",
+   "bond": "Aranızdaki çekim bu işi bir yere götürecek kadar güçlü, ama sizi tek başına bir arada tutmaz. İkinizin de aynı yönde bir adım atması gerek. Bu, birinizin içten bir davetiyle başlayabilir. Hep aynı kişi çaba gösterirse iş böyle yürümez.",
+   "situation": "İş gerçekten ilerliyor, herkes her konuda anlaşmasa da. Önünde bir yol var. Bir anlaşmazlığın işi durdurmasına engel olacak kadar da sözün geçiyor. Şimdilik başarı, eski kavgaların hepsini çözmeye değil, herkesi sıradaki adıma odaklamana bağlı.",
+   "obstacle": "Burada önünü kesen şey kendi inadın. Dediğini oldurmaya o kadar uğraştın ki işe yarayacak bir itirazı bile önünü kesme çabası sanıyorsun. Yardımına hâlâ ihtiyacın olan kişiyi hiçe sayarsan tartışmayı kazanıp işi bitirmek için elindeki en iyi şansı kaybedebilirsin.",
+   "advice": "Tek bir hedef seç ve bugün ona doğru bir adım at. Birbiriyle yarışan planları açık tutacağına telefonu aç, talebini ilet ya da bir tarih belirle. Biri karşı çıkarsa haklı olduğunu kanıtlamaya vakit harcamadan önce neye itiraz ettiğini dinle."
+  },
+  "rev": {
+   "keys": [
+    "kavga",
+    "karmaşa",
+    "yenilgi"
+   ],
+   "past": "Bir kavga seni yolundan çıkardı. Kimin sözünün geçeceği kavgası yüzünden istediğin sonucu alamadın. İkiniz de kendi dediğinizi oldurmaya çalışırken hâlâ aynı şeyi isteyip istemediğinize bakmayı bıraktınız. İş yarım kaldı, aranızdaki güven de eskisinden az.",
+   "present": "Daha çok bastırırsan elinde tutacağını sandığın iş kontrolden çıkıyor. İlerlemeye çalıştığın her seferde biri karşı çıkıyor. Sen de onu aşmak için planı durmadan değiştiriyorsun. Yola çıktığın işi yapmaktan çok itirazlara cevap vermekle ve acele kararları geri almakla uğraşıyorsun.",
+   "future": "Bastırmaya devam edersen sonu yenilgi. Şimdi net bir çizgi çekip bitirebileceğin anlaşmazlık, son sözü kimin söyleyeceği kavgasına dönecek. Karşı tarafın şimdiden reddettiği bir sonucu zorlamak için vaktini, belki de paranı harcayacaksın.",
+   "answer": "Hayır. Ne gereken desteği alıyorsun ne de iş senin kontrolünde. Üstelik sen bastırdıkça biri daha da direniyor. Asıl engel şu: Birlikte hareket etmesi gerekenler ayrı telden çalıyor. O yüzden hızla yol alsan bile aldığın yol kalıcı olmaz.",
+   "you": "Karşındaki kendi isteğiyle cevap vermiyor, sen de cevap almak için bastırıyorsun. Önce işi hızlandırmaya çalışıyor, istediğin cevabı alamayınca birden geri çekiliyorsun. Bu ileri geri yüzünden görüşüp görüşmemek gibi basit bir karar, kimin sözünün geçeceği kavgasına dönüyor.",
+   "them": "Her şey kendi programına uysun istiyor ama dediğinin arkasında durmuyor. İşine gelince sana yanaşıyor. Net bir zaman istediğinde ya sesi kesiliyor ya da planı değiştiriyor. İlgisi gerçek olsa bile, ona güvenebilmen için gereken düzenli çabayı göstermiyor.",
+   "bond": "Aranızdaki çekim karşılıklı olsa da aynı güçte değil. Sizi bir arada tutmaya yetmiyor. Bir gün aranızda yoğun bir yakınlık olur, ertesi gün ikiniz de ne durumda olduğunuzu bilmezsiniz. İkiniz de istikrarlı çaba göstermezseniz bu iş güvenebileceğin bir bağa dönüşmez. Başlayıp duran bir kovalamaca olarak kalır.",
+   "situation": "İş tıkandı çünkü herkes birbirinin yaptığını bozuyor. Biri karar alıyor, öbürü uymayı reddediyor. Sen de başladığın yere dönüyorsun. Artık en basit işler bile uzuyor. Çünkü kimse bir sonraki kararın arkasında durulacağına inanmıyor.",
+   "obstacle": "Engel, iplerin kimin elinde olacağı kavgası. Sen asıl sorunu çözmeye çalışıyorsun. Karşındaki ise ne yapacağının ona söylenmemesini daha çok önemsiyor. Her bastırdığında ona direnmek için bir sebep daha veriyorsun. Daha çok uğraştıkça iş ilerlemiyor, tartışma büyüyor.",
+   "advice": "Bugün karar çıksın diye bastırmayı bırak. Bir daha arama, yeni mesaj da atma. Karşındakinin onayı olmadan gerçekten neyi bitirebileceğini yaz. Önce o işi bitir. Kimsenin teklif etmediği yardıma ya da iş birliğine güvenip yeni söz verme."
+  }
+ },
+ "strength": {
+  "up": {
+   "keys": [
+    "cesaret",
+    "sabır",
+    "özdenetim"
+   ],
+   "past": "Zor bir dönemden geçtin ama korkunun da öfkenin de acısını kimseden çıkarmadın. Çekip gitmek ya da kavga çıkarmak daha kolaydı. Kalıp işini yapmak daha çok cesaret istedi. O günlerden, baskı altında da kendine güvenebileceğini bilerek çıktın.",
+   "present": "Üstünlük sende, çünkü susup kalmadan öfkeni dizginleyebiliyorsun. Biri hemen tepki vermen için üstüne geliyor. Geri adım atmıyorsun ama kavgaya da girmiyorsun. Böylece gününü bir tartışmayla daha harcamak yerine gerekeni yapabiliyorsun.",
+   "future": "Aceleye getirmeden devam edersen hedeflediğin sonuca ulaşırsın. Bir zamanlar seni pes etme noktasına getiren kısım, üstünde çalıştıkça kolaylaşacak. Sonunda elinde bitmiş bir iş olacak, bir daha deneyeceğine dair yeni bir söz değil.",
+   "answer": "Evet. O adımı atacak cesaretin de ilk heyecan geçince işi sonuna kadar götürecek sabrın da var. En çok işine yarayan şey şu: Biri karşı çıktığında geri adım atmıyorsun ama bütün işi de kavgaya çevirmiyorsun.",
+   "you": "Yakınlaşmak istiyorsun ve peşine düşmeden bunu belli etmeye hazırsın. Cevap vermesi için zaman tanıyorsun ama sırf yanında kalsın diye daha azını istiyormuş gibi yapmıyorsun. Sana düşen, ne istediğini açıkça söylemeyi göze almak ve cevabını üstelemeden dinlemek.",
+   "them": "Belli etmek için uğraşmasa da ilgisi sende. Seni sıkıştırmadan yakınlaşmak istiyor. Laf açmak için doğal fırsatlar kolluyor, yapacağım dediğini de yapıyor. İlgisini iddialı bir ilk hamleden çok, devamlı çaba göstermesinden anlarsın.",
+   "bond": "Birbirinize çekiliyorsunuz. Bu çekimin sürmesi için ne kıskançlık ne de kavga gerekiyor. Aranızda çekim kadar sıcaklık da var. Daha yeni konuşmaya başlamış olsanız bile laf lafı açıyor. Bu bağın sürme ihtimali var, çünkü bir sonraki adımı ikiniz de zorlamak zorunda değilsiniz.",
+   "situation": "Elin güçlü ama işi yapmak hâlâ sana düşüyor. İnsanlar seni dinlemeye hazır, çünkü gücünü dayatmadan kararlı durdun. Böyle iş birliği yapmak seni emir vermekten daha ileri götürür. Özellikle de o kişinin yardımına bugünden sonra da ihtiyacın varsa.",
+   "obstacle": "O kadar sabırlı davranıyorsun ki biri kendi payına düşen işi erteleyebiliyor. Her seferinde ses etmeden işi üstlenip günü kurtarıyorsun. Ama böyle yaptıkça yarın da işi sana bırakması için bir sebep daha veriyorsun. Sen idare edebildikçe bu kötü alışkanlık sürüyor.",
+   "advice": "Zor olanı yap ama işi kavgaya dökme. Neye ihtiyacın olduğunu tek bir örnekle açıkça söyle. Sonra karşındakine cevap vermesi için zaman tanı. Sessizlik oldu diye hemen lafa girme. Karşı çıkarsa sesini yükseltmek yerine neye ihtiyacın olduğunu bir kez daha söyle."
+  },
+  "rev": {
+   "keys": [
+    "zorbalık",
+    "geçimsizlik",
+    "güvensizlik"
+   ],
+   "past": "Öfkeyle dediğini yaptıran biri seni yıprattı. Akşam bir an önce bitsin ya da iş tamamlansın diye geri adım attın. O da sesini yükseltince istediğini aldığını öğrendi. Sende kalan alışkanlık şu oldu: Ne istediğini söylemeden önce onun keyfine bakıyorsun.",
+   "present": "Küçük bir meseleden çıkan tartışma elinden kaçıyor. Her iğneleyici lafa daha ağır bir lafla karşılık veriyorsun. Artık insanlar olanı çözmek yerine taraf tutuyor. Her yeni laf sokma, açık bir cevap almanı daha da zorlaştırıyor.",
+   "future": "Bağırıp aşağılamalar sürerse herkesin önünde aranız bozulacak. Biri öfkeyle söylenenleri başkalarına anlatacak. Eskiden arkanda duranlar artık durmayacak. İlk mesele çözülse bile işi bu noktaya nasıl getirdiğinin hesabını vermen gerekecek.",
+   "answer": "Hayır. Sözünü tutmaktan çok kendi dediğini yaptırmayı önemseyen birinin iş birliğine güveniyorsun. Evet desin diye üstüne gittikçe daha çok inat ediyor. Sonunda istediğini alamıyor, kararı kimin vereceği yüzünden kavga ediyorsun.",
+   "you": "Onun gözünde yerinin ne olduğunu sormak yerine ilgisini sınayıp duruyorsun. Cevabı gecikince soğuk davranıyor ya da laf sokuyorsun ki seni önemsediğini kanıtlamak zorunda kalsın. Tepki alıyorsun ama seninle açık açık konuşmasını da zorlaştırıyorsun.",
+   "them": "Karşındaki, canı ne zaman isterse o zaman ilgi görmek istiyor. Sen uzaklaşınca birden yoğun ilgi gösteriyor. Açık bir cevap isteyince de tersleniyor. Güvenilir biri olmaktan çok, senden istediği zaman tepki alabileceğini bilmek istiyor.",
+   "bond": "Aranızdaki çekim güçlü ama kimin daha az umursadığına dair bir yarışa dönmüş. Biriniz, öteki peşinden gelecek mi diye soğuk davranınca ufak bir flört bile tatsızlaşıyor. Çekim gerçek ama birbirinize iyi davranmak yerine sürekli lafla üstün gelmeye çalışırsanız sizi bir arada tutmaz.",
+   "situation": "En çok bağıranın, haksız olsa bile son sözü söylediği bir yerde sıkışmışsın. Diğerleri günü çıkarabilmek için itiraz etmiyor. Böyle olunca yanlışlara kimse ses çıkarmıyor. Başlamasında hiçbir payın olmayan kavgaları yatıştırmak ya da başkalarının bozduğu işi düzeltmek sana kalıyor.",
+   "obstacle": "Yanlışı yüzüne söylenince bunu aşağılanmak sayan biri önünü kesiyor. En ufak rica bile kimin sözünün geçeceği kavgasına dönüyor. Asıl mesele bir türlü çözülmüyor. Cevap almak yerine konuşmaya hakkın olduğunu savunmakla vakit kaybediyorsun.",
+   "advice": "Hakaret başlar başlamaz konuşmayı bitir. Hakaret eden sen olsan bile. Konuşmayı burada kestiğini söyle, sonra telefonu kapat ya da odadan çık. Sırf son söz sende kalsın diye arkadan iğneleyici bir mesaj atma."
+  }
+ },
+ "the-hermit": {
+  "up": {
+   "keys": [
+    "yalnızlık",
+    "düşünme",
+    "tedbir"
+   ],
+   "past": "Çevrendekiler, bildiklerinden daha emin konuşup akıl verince geri çekildin. Yalnız kalınca kimin sana dürüst davrandığını, kimin kendi çıkarını kolladığını gördün. Artık öyle hemen güvenmiyorsun. Kararlarını da daha sağlam gerekçelerle veriyorsun.",
+   "present": "Şu an bir tur daha fikir dinlemeye değil, sessizliğe ihtiyacın var. En hızlı konuşanın peşine takılınca hep aynı gerçeği gözden kaçırıyorsun. O gerçek, neyi yapmaya değer bulduğunu değiştiriyor. Tek başına düşününce bunu şimdiden daha net görüyorsun.",
+   "future": "Kesin kararını vermeden önce daha sakin bir dönem geçireceksin. Seni hemen cevap vermeye zorlayanlardan uzak durursan planının hangi kısımlarının onların onayı olmadan da ayakta kaldığını göreceksin. Onların istediğinden daha yavaş ilerleyecek, verdikleri sözlere de daha az bel bağlayacaksın.",
+   "answer": "Henüz belli değil. Hemen evet dememek için yeterince şey biliyorsun, ama hayır demek için bildiklerin yetmiyor. Yalnız kalıp kendine zaman verince daha iyi düşünürsün. Yine de cevap tek bir gerçeğe bağlı. Onu da birinin sözüne güvenmek yerine kendin doğrulamalısın.",
+   "you": "Aşkta, karşındaki kişiyi mi istediğini yoksa sadece yanında biri olsun mu istediğini anlayana kadar geri duruyorsun. Seni etkilemekten bir çıkarı yokken nasıl davrandığına bakıyorsun. Bu işine yarıyor. Ama ilgini hiç belli etmezsen karşındaki de ne hissettiğini anlayamaz.",
+   "them": "Aklındaki kişi kendine ayırdığı vakti koruyor, yakınlaşmak için de acele etmiyor. İlgisini küçük ama bilerek yaptığı şeylerle gösteriyor. Söylediğini hatırlıyor ya da baş başa konuşmak için zaman ayırıyor. Sürekli sevgisini kanıtlamasını istemeyen biriyle olmak istiyor.",
+   "bond": "Sizi bir arada tutan şey, kimse bakmazken birbirinize gösterdiğiniz ilgi. Aranızda sadece bir bakışma ya da kısa bir sohbet olduysa bu ilgidir, daha bağ değil. Kalıcı bir şey için ikinizin de, öteki peşine düşmeden, birbirinize zaman ayırmaya devam etmesi gerek.",
+   "situation": "Ortalık sakin ama çıkmazda değilsin. Biri düşünmek için geri çekildi. Hâlâ konuşanlar da bildiklerinden fazlasını biliyormuş gibi yapıyor. Bundan sonra ne olacağını herkese soracağına, bugüne kadar gerçekten ne yapıldığına bak. Daha çok şey öğrenirsin.",
+   "obstacle": "Sağduyun, kenarda durmak için bahaneye dönüşüyor. Biraz daha emin olmayı bekliyorsun ama bilmen gereken şeyi ancak sesini çıkarırsan öğreneceksin. Tamamen hazır olmayı beklerken kararı başkalarının sensiz vermesine izin veriyorsun.",
+   "advice": "Yarım saat yalnız kal ve bizzat bildiklerini yaz. Sadece başkalarından duyduklarını ayrı bir listeye koy. Söyleyene güveniyor olsan bile bunu yap. Kararını değiştirecek tek iddiayı seç ve kararını kesinleştirmeden önce doğru olup olmadığını kontrol et."
+  },
+  "rev": {
+   "keys": [
+    "yalıtılmışlık",
+    "saklama",
+    "korku"
+   ],
+   "past": "Biri, söylediklerine güvenmemen için sana sebep verdi. Sen de geri çekildin. Sonra, cevap verebilecek kişilere bile sorularını sormadın. O sessizlik yüzünden elinde gerçeklerden çok tahmin kaldı. Hâlâ yeni tanıdığın insanları, bir kişinin senden sakladığı şeye göre değerlendiriyorsun.",
+   "present": "Korku seni korumuyor. Gerçeği öğrenmene engel oluyor. Aynı ayrıntıları tek başına tekrar tekrar düşünüyorsun, sana açıkça cevap verecek kişiye ise hiçbir şey sormuyorsun. Böyle devam ettikçe cevapsız bir soruyu, bir terslik olduğunun kanıtı sayman kolaylaşıyor.",
+   "future": "Böyle giderse suskunluğun, hâlâ elinde olan bir fırsata mal olacak. İnsanlar ne istediğini sormayı bırakıp planlarını sensiz yapacak. Sen de onların uzaklaşmasını, geri durmakta haklı olduğunun kanıtı sayacaksın. Sen konuşana kadar yerini başkası almış olacak.",
+   "answer": "Hayır. Karşındaki sana gereken açıklığı göstermiyor. Sen de doğrudan bir soruyla daha fazlasını öğrenebilecekken geri duruyorsun. Şimdi ilerlersen, karşındaki sana cevap vermediği için kendi kendine verdiğin cevaba güvenmiş olacaksın.",
+   "you": "İlgini saklıyor, karşındakinin ise ilgisini kanıtlamasını bekliyorsun. Sana bir fırsat verdiğinde, reddedilmeyi göze almamak için ya ilgisiz davranıyorsun ya da sohbetin sönüp gitmesine izin veriyorsun. Karşındaki senden gayet net bir mesaj alıyor. Ama vermek istediğin mesaj bu değil.",
+   "them": "Sorduğun kişi ilginden hoşlanıyor ama niyetini saklıyor. İşine gelince konuşuyor. Açık cevap gerektiren bir şey sorduğunda konuyu değiştiriyor. Bir öyle bir böyle davranmasını açıklamadan, onun hakkında ne kadar şey bileceğine kendisi karar vermek istiyor.",
+   "bond": "Sizi birbirinize bağlayan şey güvenden çok sessizlik. Zaten yakınsanız ikinizin de dile getirmediği şeyler var. Çünkü cevapların aranızdaki ilişkiyi değiştireceğini biliyorsunuz. Henüz sadece birbirinizi fark ettiyseniz aranızda bağ kurmuyor, bilmediklerinizi tahminle dolduruyorsunuz.",
+   "situation": "Seni ilgilendiren bir konuşmanın dışında tutuluyorsun. Biri buna özel hayat diyor ama sen işin yarısını bilerek ilerlemek zorunda kalıyorsun. Bu da sana zaman kaybettirmeye başladı. İşin aslını bilen kişi senden kaçtıkça neye razı olduğunu anlayamazsın.",
+   "obstacle": "Kuşkun, bu işi çözecek tek konuşmanın önünü kesiyor. Soru sorarsan kendini fazla açık edeceğine ya da karşındakine yalan söyleme fırsatı vereceğine karar vermişsin. Onun yerine ufak işaretleri kanıt sayıyorsun. Cevap bu kadar yakınken bile bu yüzden yerinde sayıyorsun.",
+   "advice": "Birinin susmasından mesaj çıkarmayı bırak. Ne yaptığı ya da ne istediğiyle ilgili tek bir açık soru sor. Kendi tahminlerini soruya katma. Yine geçiştirirse bir sonraki kararını, cevap vermediği gerçeğine göre ver."
+  }
+ },
+ "wheel-of-fortune": {
+  "up": {
+   "keys": [
+    "şans",
+    "dönüm noktası",
+    "döngüler"
+   ],
+   "past": "Şansın yaver gitti, planların daha iyi bir yöne döndü. Tam seçeneklerin tükenirken bir fırsat çıktı, sen de herkesten önce değerlendirdin. O işten sana kalan, eskiden altından kalkamayacağın bir seçimi yapma özgürlüğü oldu.",
+   "present": "Şansın şimdi dönüyor. Birisi planını değiştirdiği ya da aradan çekildiği için artık bel bağlamadığın bir fırsat yeniden elinin altında. Karar vermek için sandığından az vaktin var. Ama artık sana bir şans vermesi için kimseyi ikna etmek zorunda değilsin.",
+   "future": "Böyle devam edersen, planlamadığın bir değişiklik seni öne geçirecek. Önünü kesen insanlar ya da koşullar olduğu gibi kalmayacak. Senin hazırlığını çoktan yaptığın yerde bir boşluk açılacak. Bir hamlede, aylarca uğraşıp aldığından daha çok yol alacaksın.",
+   "answer": "Evet. Zamanlama senden yana. Elinde olmayan bir iş sonunda senin lehine dönüyor. Teklif geldiğinde net cevap vermeye hazır ol. Sürekli süre istersen fırsat, onu almaya hazır birine gider.",
+   "you": "Aşk hayatına başka bir yön vermeye hazırsın. Karşındaki kişi eski sevgilinin yaptığını yapmadığı hâlde, hâlâ geçen sefer olanlara göre davranıyorsun. Sana düşen, eski hayal kırıklığına değil, şimdi gerçekten olana karşılık vermek.",
+   "them": "Sana ilgisi var, yollarınız kesişince bunu belli ediyor. Sohbeti uzatmanın ya da seni yeniden görmenin bir yolunu arıyor. Hele şimdi planı değişip de daha çok vakti olunca. Uzun vadeli bir söz vermeden önce aranızda ne olduğunu görmek istiyor.",
+   "bond": "Aranızda gerçek bir fırsat var ama bu bağ daha oturmadı. Tesadüfen karşılaşacaksınız ya da günlük düzeniniz değişecek. Normalde birbirinizi kaçıracağınız bir anda bir araya geleceksiniz. İkiniz de yeniden görüşmek için adım atarsanız bu bağ sürer. İşi şansa bırakmayın.",
+   "situation": "Denge senin lehine döndü. Sıra dolu, kapı kapalı sanıyordun. Önündeki biri çekilince ya da fazladan bir yer açılınca iş değişiyor. Yeniden sıranın sonuna geçmeden açılan yeri alabilecek durumdasın.",
+   "obstacle": "Şansın yaver gitti diye işin peşini bıraktın. Bir kere fırsat ayağına geldi diye aramalara dönmüyor ya da kararını erteliyorsun. Sanki nasıl olsa bir fırsat daha çıkacak. Mesele fırsat azlığı değil. Önündeki fırsatın süresi var.",
+   "advice": "Fırsat elindeyken değerlendir. Gerçekten istediğin fırsatı seç ve bugün harekete geç: aramaya dön, buluşmayı teklif et ya da adını yazdır. Kapı hâlâ açık mı diye sormak için her ayrıntıyı çözmen gerekmiyor."
+  },
+  "rev": {
+   "keys": [
+    "aksilik",
+    "ters zamanlama",
+    "tekrar"
+   ],
+   "past": "Ters zamanlama yüzünden bel bağladığın fırsatı kaçırdın. Sen üstüne düşeni yaptın ama başka tarafta son anda bir şey değişti. Gerçekleşmeyen planların masrafı sana kaldı. O günden beri kimse o fırsatı yeniden sunmadığı hâlde hâlâ onun için vakit ya da para ayırıyorsun.",
+   "present": "Yeni bir aksilik seni başa döndürdü. Tam bir şeyi yoluna koyuyorsun, biri planını değiştiriyor. Onun yarım bıraktığı işi toparlamak da yine sana kalıyor. Vaktin istediğini almaya değil, işlerin daha da kötüye gitmesini önlemeye harcanıyor.",
+   "future": "Aynı insanlara ve aynı tarihlere bel bağlarsan aynı aksilik yine başına gelecek. Bir gecikme daha kenara ayırdığın vakti ya da parayı yiyecek. Öteki planların da aksamaya başlayacak. Elindeki pay azalacak, yine de ortada kesin bir sonuç olmayacak.",
+   "answer": "Hayır. Elinde olmayan çok fazla şeyin aynı anda yolunda gitmesi gerekiyor. En az biri şimdiden aksıyor. Sana tarih veremeyen birinin sözü bu cevabı değiştirmez. O söze bel bağlarsan başka planları boş yere geri çevirirsin.",
+   "you": "Her geri dönüşü yeni bir başlangıç sayıp bu bir var bir yok ilişki düzenini sen sürdürüyorsun. Bir mesaj ya da güzel geçen bir akşam yetiyor, programını yine boşaltıyorsun. Oysa kimse sana daha düzenli bir ilişki önermedi. Vaktini kalıcı olana değil, dönüp dönüp gelene veriyorsun.",
+   "them": "İşine geldiğinde ilgini istiyor ama sana düzenli vakit ayırmıyor. Kendi planı bozulunca hemen konuşma açıyor. Başka bir işi çıkınca konuşmanın devamını getirmekte ağırdan alıyor. Gösterdiği bir çaba yok, sen hâlâ ondan çaba bekliyorsun.",
+   "bond": "Sizi birbirinize çeken şey, sizi bir arada tutmuyor. Bir süre rahatça konuşuyorsunuz, sonra bir plan değişiyor ya da uzun bir sessizlik oluyor. Yine başa dönüyorsunuz. Daha birbirinizin dikkatini çekmekten öteye gitmediyseniz, ikiniz de adım atmadıkça iş ilgiyle kalır.",
+   "situation": "Her şey en ters zamanda üst üste bindi. Eski sözlerini tutmaya, yeni isteklere yetişmeye çalışıyorsun. Bir tarihi kaçırınca öteki planların da yerinden oynuyor. Yapacak iş çok ama her şey geciktiği için asıl istediğin işe sıra gelmiyor.",
+   "obstacle": "Planların ne zaman geleceği belli olmayan bir fırsata bağlı. Bir sonraki adımını ya birinin fikrini değiştirmesine ya da tam vaktinde bir yer açılmasına bağladın. İkisi de senin elinde değil. Yine de buna bel bağladığın her seferde başka bir işe ayırdığın bir günü daha kaybediyorsun.",
+   "advice": "Sürekli ertelenen bir söz için vakit ayırmayı bırak. Net cevap için kendine son bir tarih koy. O zamana kadar cevap gelmezse ayırdığın vakte başka bir plan koy. Seni bekleten kişi sonunda aradı diye yeni planını iptal etme."
+  }
+ },
+ "justice": {
+  "up": {
+   "keys": [
+    "adalet",
+    "gerçek",
+    "denge"
+   ],
+   "past": "Adil bir karar eski bir anlaşmazlığı bitirdi ama herkesi memnun etmedi. Kimin sözünü tuttuğunu, kimin de yaptığının yanına kâr kalacağını sandığını gördün. Aklında şu kaldı: Birine yakın olman, onun anlattıklarını doğru yapmaz.",
+   "present": "Şu an gerçekler sözlerden daha ağır basıyor. Kimin işi yaptığını, kimin payına düşeni ödediğini, kimin de başarıyı hemen üstüne aldığını görüyorsun. Sadakatine güvenip ses çıkarmayacağını sanan biri artık yaptığının hesabını vermek zorunda.",
+   "future": "İşler böyle giderse adil bir karar çıkacak. Kimin hatırlı tanıdıkları var diye bakılmayacak. Anlattıkları gerçeklerle örtüşen taraf kazanacak. Senin de hatan varsa aynı karar seni de payına düşenle baş başa bırakacak.",
+   "answer": "Henüz belli değil. İstediğin şey gerçekten olup bitene dayanıyorsa şansın yüksek. Önemli bir bilgi eksikse ya da taraflardan biri daha dinlenmediyse sonuç belli olmaz. Kimin ne yaptığını açıkça gösteren bir kayıt, bir söz daha duymaktan çok daha işe yarar.",
+   "you": "Aşkta karşındaki kişi, sen peşine düşmeden üstüne düşeni yapmalı. Onu yaptıklarına göre değerlendirmekte haklısın ama o da seni aynı ölçüyle değerlendirir. Telafi ettiği bir hatayı hâlâ önüne koyuyorsan hesabını tutuyorsun demektir.",
+   "them": "Bu kişi peşinden koşmanı değil, karşılıklı emek istiyor. İlk adımı sen atarsan seni tahminde bırakmaz. İlgisini, attığı adımın arkasında durarak gösterir. Net cevaba saygı duyar, kendi cevabını da açıkça verir. Duymak istediğin şey olmasa bile.",
+   "bond": "Aranızdaki bağı ayakta tutan şey karşılıklı saygı. Buradan aşk sözü çıkmaz. Sadece birkaç laf ettiyseniz bu, birbirinize nasıl davrandığınızı gösterir ama bağlılığınızı kanıtlamaz. İkiniz de karşınızdakinden beklediğiniz kadarını verdiğiniz sürece bu bağ sürer.",
+   "situation": "Bu iş artık tatlı dille kapanmaz. Düzeltilmesi gereken bir şey var ve herkesin bunda payı var. Kimin ne yaptığı konusunda herkes anlaşınca adil bir sonucun her birinize neye mal olacağını da görürsün.",
+   "obstacle": "Adil davranma zorunluluğu seni yavaşlatıyor. Birine göz yumarsan üstüne düşeni yapmış bir başkasının hakkından yemiş olursun. Ne istediğini bilsen bile bunun kabahati olmayanlara neye mal olacağını hesaba katman gerek.",
+   "advice": "Karar vermeden önce olanları sıraya koy. Ne söz verildiğini, ne olduğunu ve sonuçta senin payına ne düştüğünü yaz. Sonra işi düzeltecek tek bir somut şey iste. Kendi payına düşeni yapmaya da hazır ol."
+  },
+  "rev": {
+   "keys": [
+    "taraflılık",
+    "haksızlık",
+    "acımasızlık"
+   ],
+   "past": "Yapmadıklarının da suçu sana kaldı. Sesi daha çok çıkan ya da sözü daha çok geçen birine inandılar. Senin hatalarını tek tek saydılar, onunkilere bahane buldular. Karar değişmedi. Hiçbir zaman doğru bulmadığın bir anlatının bedelini sen ödedin.",
+   "present": "Sana başkasına gösterdikleri kadar anlayış göstermiyorlar. Kararı veren kişi sevdiklerinin hatasını geçiştiriyor, seninkini ise ibretlik hale getiriyor. Koyduğu şartı her karşıladığında hak ettiğini vermemek için yeni bir bahane buluyor.",
+   "future": "Haksız bir karar yüzünden kavga uzayacak. Herkesin doğru kabul ettiği anlatıya kimse itiraz etmezse yapmadığın şeylerin hesabını vermek için daha çok zaman ve para harcayacaksın. İş zaten mahkemedeyse ertelemeler ve birbirini tutmayan ifadeler işi çözmez, uzatır.",
+   "answer": "Hayır. Son sözü söyleyen kişi iki tarafı da adil biçimde dinleyip tartmıyor. Gerçeklerin onun fikrini değiştireceğine güvenme. Önündeki engel çifte standart: Aynı şeyi başkası yapınca ya takdir görüyor ya da ona göz yumuluyor. Sana ikisi de yok.",
+   "you": "Aşkta adil davranmıyorsun. Açılmayan her telefonun hesabını soruyorsun ama kendin ses çıkarmayınca kimse sana bir şey sormasın istiyorsun. Aklında biri varsa ona söz hakkı vermeden, yarım yamalak bilgiyle hüküm veriyorsun. Daha bir şey başlamadan ilgin şüpheye dönüyor.",
+   "them": "Bu kişi kendine tanıdığı payı sana tanımıyor. Sana yazdığında ya da aradığında cevap bekliyor ama kendi ortadan kayboluyor. Nedenini sorunca da alınıyor. İster birlikte olun ister daha yeni dikkatini çekmiş ol, işlerin ne hızda ilerleyeceğine kendi karar vermek istiyor.",
+   "bond": "Aranızdaki çekim eşit değil. Bu bağ böyle yürümez. Onun ilgisine, seninkine verdiğinden daha çok önem veriyorsun. Bir geçmişiniz varsa biriniz her yeni tartışmayı kazanmak için eski hataları ortaya döküyor. O yüzden hiçbir mesele kapanmıyor.",
+   "situation": "Bedeli yanlış kişi ödüyor. Karar, olayın yarısı anlatılarak verilmiş. Birinin payını söylemek işlerine gelmediği için o kısmı atlamışlar. Herkes iş kapandı diyor ama ortalığı karıştıran çekip gidiyor, toparlamak başkasına kalıyor.",
+   "obstacle": "Önünü kesen şey az çabalaman değil, taraf tutulması. İkna etmen gereken kişi tarafını çoktan seçmiş. Ne desen bahane sayıyor. Senin küçük hatalarını cezalandırırken arkasında durduğu kişinin daha büyük hatalarına göz yumuyor.",
+   "advice": "Sen cevap verdikçe değişen bir suçlamaya karşı kendini savunmayı bırak. Bir sonraki konuşmada neyin sorumluluğunu üstlendiğini ve hangi kısmın sana ait olmadığını açıkça söyle. Bütün suçu üstlenmeni isterlerse konuşmayı bitir."
+  }
+ },
+ "the-hanged-man": {
+  "up": {
+   "keys": [
+    "bekleme",
+    "bırakma",
+    "bakış açısı"
+   ],
+   "past": "Çaban tek başına işe yaramayınca zorlamayı bırakmak zorunda kaldın. Ya istediğin bir şeyden vazgeçtin ya da kendi isteğinle asla razı olmayacağın bir bekleyişe girdin. Kimin üstüne düşeni yapacağını o zaman gördün. Bu duraklama, aynı sonuç için ne kadar bedel ödemeye razı olduğunu değiştirdi.",
+   "present": "İş ilerlemiyor. Daha çok zorlarsan bedeli de büyür. Alıştığın bir şeyden vazgeçmekle, karşındaki sen yardım etmeden ne yapacak diye beklemek arasında kaldın. Şimdi aceleden gözden kaçırdığın bir şeyi görebiliyorsun.",
+   "future": "Böyle devam edersen çabuk sonuç bekleme. Bekleyiş uzayacak. Başta kurduğun plan gerçekleşmeyecek ve bel bağladığın bir şeyden vazgeçmen gerekecek. Bedelini görünce o sonucu hâlâ isteyip istemediğini anlayacaksın.",
+   "answer": "Henüz belli değil. İstediğin şeye o kadar odaklanmışsın ki onu elde etmenin işine yarayıp yaramayacağını göremiyorsun. Biraz durmak senin lehine. Böylece insanların sen zorlayınca verdiği tepkiyi cevap sanmak yerine, kendi başlarına ne yaptıklarını görürsün.",
+   "you": "Duygularını belli etmemeye çalışıyorsun. Yakınlaşmak için zorlarsan alacağın cevabın gerçeği yansıtmayacağını biliyorsun. Ama ihtimal açık kalsın diye kendi zamanından fazlasıyla verebilirsin. Bu bekleyişe daha ne kadar zaman ayırmaya değeceğine sen karar vereceksin.",
+   "them": "Seninle yeni bir adım atmaktan çok zamana ihtiyacı var. Olanları izleyip düşünüyor. Zaten görüşüyorsanız araya sessizlik girdiğinde sözler verip o boşluğu doldurmuyor. Adım atmamasını şimdilik durduğu şeklinde oku. Sonradan fikrini değiştireceğinin sözü değil bu.",
+   "bond": "Şu an sizi bir arada tutan şey ilgi. İş ilerlemiyor. Daha doğru dürüst konuşmadıysanız bu çekimin birlikte zaman geçirince sürüp sürmeyeceği belli değil. Aranızda zaten bir şey varsa duraklamaya dayanır. Ama bir şeylerden vazgeçen hep sensen dayanmaz.",
+   "situation": "İş askıda. Sonraki adım senin zorlayarak olduramayacağın bir şeye bağlı. Biri planından, bir talebinden ya da son sözü söyleme inadından vazgeçmeden kimse adım atmayacak. O zamana kadar, bırakırsan gerçekte ne kaybedeceğini görmeye vaktin var.",
+   "obstacle": "Beklemek artık sana gösterdiğinden fazlasına mal oluyor. Her açıdan bakmaya o kadar uğraşıyorsun ki önündeki gerçeği kaçırıyorsun: Karşındaki adım atmıyor. Onun üstüne düşeni bir hafta daha sen yaparsan, kendi başına yapıp yapmayacağını yine öğrenemezsin.",
+   "advice": "Sonuç almak için zorlamayı bırak. İş yürüsün diye yaptığın şeylerden birini seç ve artık yapma. Bir daha hatırlatmadan ilgililere karşılık vermeleri için zaman tanı. Fedakârlığa değip değmeyeceğine, ne demiş olmalarını umduğuna değil, ne yaptıklarına bakıp karar ver."
+  },
+  "rev": {
+   "keys": [
+    "oyalama",
+    "çıkar",
+    "çevre baskısı"
+   ],
+   "past": "Seni belirsizlikte bırakmakta sakınca görmeyen birini bekleyip zaman kaybettin. Arkadaşlarının ya da ailenin dediğine uydun. Söyledikleri artık yaşadıklarına uymadığında bile onları dinledin. Sonucuna başkasının katlanmak zorunda olmadığı o kararın bedeli sana kaldı.",
+   "present": "Bu gecikme birinin işine geliyor, bedelini de sen ödüyorsun. Karşındaki sana açık bir cevap vermeden vaktini, ilgini ya da yardımını almaya devam ediyor. Çevrendekiler de hâlâ bekle diyor. Bu bekleyiş, sırada ne olacağını hiç netleştirmiyor.",
+   "future": "Hiçbir şey değişmezse bir sonraki bahanenin de sonu geldiğinde hâlâ bekliyor olacaksın. Sen açığı kapattıkça bu gecikme kimin işine geliyorsa onun bekleyişi bitirmek için bir sebebi yok. Başka yerde harcayabileceğin vakti sen kaybedersin. Sana bekle diyenlerin vaktinden bir şey gitmez.",
+   "answer": "Hayır. Senden daha fazlasından vazgeçmen isteniyor. İşi ilerletebilecek kişi ise kendi işine gelen düzeni bozmak istemiyor. Başkalarının onun anlattıklarına arka çıkması sana yaramaz. O destek, görmen gereken adımın yerini tutmaz.",
+   "you": "Açık bir cevap istersen duymak istemediğin bir şey söyleyebilir diye belirsizlikte kalıyorsun. Bu arada ona iyilik yapıyor ya da programını boş tutuyorsun. Bunların seni seçmesi için bir sebep olmasını bekliyorsun. Böylece hiçbir şeyi çözmeden kendi hayatını askıya alıyorsun.",
+   "them": "Seçenekleri açık kalsın istiyor. Bir de fikrine önem verdiği insanların gözünde iyi görünmek istiyor. Görüşüyorsanız işine geldiğinde ilgi gösteriyor, sıra adım atmaya gelince kaçıyor. Yalnızca gözün ondaysa, etrafta kimse yokken ne yaptığına bak.",
+   "bond": "Aranızdaki bağ, askıya aldığın onca şeye değecek kadar güçlü değil. Birbirinizi doğru dürüst tanımıyorsanız birkaç bakış bağ kurduğunuz anlamına gelmez. Bir geçmişiniz varsa da bağ daha çok birinizin, ötekinin kaçtığı işi üstlenmesiyle ayakta duruyor.",
+   "situation": "Başkalarının işine senden daha çok yarayan bir bekleyişe sıkıştın. Herkes birbirinin yanında hemfikir görünüyor. Ama kimse rahatından vazgeçmek ya da sonraki adımın sorumluluğunu almak istemiyor. Açığı sen kapatıyorsun, herkes de buna sabır diyor.",
+   "obstacle": "Gururun, yaptığın fedakârlığın sana hiçbir şey kazandırmadığını kabul etmene engel oluyor. O kadar zaman verdin ki şimdi çekip gitmek sana aptallık gibi geliyor. Çevrendekiler de bir şans daha ver deyip duruyor. Bunların hiçbiri bir şeyin değişeceğini göstermez.",
+   "advice": "Karşındakinin seni oyalamaya devam etmesini sağlayan o fazladan işi artık yapma. Onun yerine vardiyaya giriyorsan, bir akşamını boş tutuyorsan ya da bir kez daha hatırlatıyorsan bu sefer işi ona bırak. Ne yapacağına, kimin sana bekle dediğine göre değil, onun üstüne düşeni yapıp yapmadığına göre karar ver."
+  }
+ },
+ "death": {
+  "up": {
+   "keys": [
+    "bitiş",
+    "kayıp",
+    "yenilenme"
+   ],
+   "past": "Bir dönem kapandı ama kaybın biten şeyle sınırlı kalmadı. Alıştığın düzeni de, yanında olacaklarına güvendiğin insanları da kaybettin. Kimsenin dönüp kaldığınız yerden devam etmeyeceğini görünce dönüş ihtimaline göre plan yapmayı bıraktın.",
+   "present": "Sen daha açıkça söylemedin ama bu iş çoktan bitmeye başladı. İnsanlar eşyalarını eve götürüyor, eski planlardan vazgeçiyor ya da üstlendikleri işleri başkasına devrediyor. Gününün ne kadarının artık yürümeyen bu düzene bağlı olduğunu şimdi görüyorsun.",
+   "future": "Hiçbir şey değişmezse bu iş kesin bir kopuşa gidiyor. Oraya gitmeye devam etmek için elinde kalan son neden de ortadan kalkacak. Eski düzene dönüş olmayacak. Bundan sonrası, eskinin başka adla devamı değil, sıfırdan bir başlangıç.",
+   "answer": "Hayır. Bel bağladığın şeyin devri kapandı. Daha çok uğraşman onu istediğin biçimde geri getirmeyecek. Yeni bir başlangıcı eskisini kurtarmanın bir yolu olarak görmekten vazgeçince önündeki seçimi daha net göreceksin.",
+   "you": "Aşk hayatını olduğu gibi sürdürmek için oynadığın rol bitti. Artık cevap almak için kimsenin peşinden koşmak ya da gitmesin diye susmak istemiyorsun. Bu gerçek bir kayıp. Hele o rolü bırakmak, o kişiden de vazgeçmek demekse.",
+   "them": "Eski aşk hayatıyla bağını tamamen koparmak istiyor. Yaptıkları da bunu gösteriyor. Her zamanki buluşma planlarına hayır diyor, sırf alışkanlıktan cevap vermeyi bırakıyor. İster aranızda bir geçmiş olsun ister sadece gözün onda olsun, derdi seni yakınında tutmak değil, bir dönemi kapatmak.",
+   "bond": "Bu bağ böyle devam etmeyecek. Bir geçmişiniz varsa sizi yakın tutan alışkanlıklar artık ikinize de kalmak için bir neden vermiyor. Sadece gözün ondaysa aranızdaki çekimi besleyen düzenli görüşmeler ya da yazışmalar sona eriyor.",
+   "situation": "Bu bir ara değil, bitiş. Bir konuşma daha yapmakla ya da bir hafta daha uğraşmakla eskisini geri getireceğin noktayı geçtin. Şimdi başkasına ait olanı geri verip bundan sonraki hayatına neyi taşıyacağına karar vereceksin.",
+   "obstacle": "Bitmesi gereken bir şey, istediğin sonucun önünü kesiyor. Artık sana sağlam bir dayanak vermeyen bir sözün, işin ya da ilişkinin üstüne plan kuruyorsun. Planın ayakta kalması hâlâ ona bağlıysa geri kalanı da tutmaz.",
+   "advice": "Sürüncemede bırakma, açıkça bitir. Son cevabını ver, ödünç aldığını geri ver ya da eski yükümlülüğünü takviminden çıkar. Kimse işin bitip bitmediğini tahmin etmek zorunda kalmasın. Sonraki planında az önce bitirdiğin şeye yer ayırma."
+  },
+  "rev": {
+   "keys": [
+    "atalet",
+    "tıkanma",
+    "tutunma"
+   ],
+   "past": "Çoktan bitmesi gereken bir şeyi erteledin. Biri durmadan her şeyin normale döneceğini söyledi. O kendi payına düşeni bıraktıktan çok sonra bile sen üstüne düşeni yapmaya devam ettin. Bir şeylerin değişeceğine artık inanmadığında bile bekleme alışkanlığı kaldı.",
+   "present": "Kalman için bir neden kalmadı ama hâlâ bu işi yürütmeye çalışıyorsun. Eski düzeni sürdürmek karar vermekten daha kolay geliyor. Yine aynısını yapıyor, bir hafta daha kaybediyorsun. Sen onların açıklarını kapattıkça kimsenin değişmesi gerekmiyor.",
+   "future": "Böyle bırakırsan aynı şeyler devam edecek. Aynı sözleri duyacak, bir türlü bitmeyen işlere daha çok zaman harcayacaksın. Bu iş uzadıkça hâlâ elinde olan seçeneklerden bile beklentin azalacak.",
+   "answer": "Hayır. Planların bir karara bağlı, sen de o kararı sürekli erteleyen insanlara güveniyorsun. Ertesi sabah herkes yine aynı düzene dönecekse bir söz daha verilmesi hiçbir şeyi değiştirmez. Biri bu işi ayakta tutan şeyi yapmayı bırakmadıkça ilerleme yok, sadece erteleme var.",
+   "you": "Bitiren taraf sen olmak istemediğin için tutunuyorsun. Sonra ne olacağını bildiğin hâlde baştan savma bir cevap bile yeniden telefona bakıp durmana yetiyor. Onun yarım bıraktığı yerden her devam edişinde kendi kararını da erteliyorsun.",
+   "them": "Seninle ilgili bir karar vermeden her şeyi alıştığı gibi sürdürmek istiyor. Canı isteyince cevap veriyor. İş gerçekten buluşmaya ya da planı değiştirmeye gelince konuyu kapatıyor. İster yıllardır birlikte olun ister daha yeni tanışmış olun, tavrı aynı.",
+   "bond": "Sizi bir arada tutan şey güçlenen bir bağ değil, alışkanlık. Birlikteyseniz aynı tartışma bir yere varmıyor ama siz bildiğiniz düzeni sürdürüyorsunuz. Sadece gözün ondaysa o bakışlar ya da mesajlar ilgini canlı tutuyor ama sizi birbirinize yaklaştırmıyor.",
+   "situation": "Herkes zor kararı ertelediği için hiçbir şey ilerlemiyor. Sen bu işi ayakta tutmak için hâlâ zaman ya da para harcıyorsun. Başkaları da bunu hiçbir şeyin değişmesi gerekmediğine kanıt sayıyor. Bu iş yürüdüğü için değil, insanlar bedelini ödemeye devam ettiği için bu kadar sürdü.",
+   "obstacle": "Önündeki engel, geri dönüş yolunu açık tutmakta diretmen. Yedek anahtarı eski yerinde bırakıyor ya da bırakacağını söylediğin işi hâlâ yapıyorsun. Başkaları da bunu, sen vazgeçene kadar bekleyebilecekleri anlamına alıyor. Sonunda yine aynı kararla baş başa kalıyorsun.",
+   "advice": "Bu işi uzatan o bir şeyi yapmayı bırak. Cevap gelmeyince bir mesaj daha atma, fazladan vardiyayı üstlenme ya da gelip gelmeyeceğini söylemeyen birine akşamını ayırma. Bu karar kimi ilgilendiriyorsa ona neyi bıraktığını söyle. Sırf şikâyet ettiler diye geri adım atma."
+  }
+ },
+ "temperance": {
+  "up": {
+   "keys": [
+    "denge",
+    "ölçü",
+    "iyileşme"
+   ],
+   "past": "Gergin bir dönemi, her şeyi bir anda düzeltmeye çalışmak yerine günlük düzenini değiştirerek atlattın. Gücünü aşan işleri azalttın, yardım teklif edenleri geri çevirmedin. O günden beri daha dengeli bir tempon var ve neye ihtiyacın olduğunu daha iyi biliyorsun.",
+   "present": "Eskiden seni iki ayrı yöne çeken talepler arasında işe yarayan bir denge kuruyorsun. Biri seninle orta yolu bulmak için adım atıyor. Sen de kendi payına düşeni yapıyor, onun işini üstlenmiyorsun. Fark gündelik hayatta belli: Daha az tartışıyorsun, aceleyle daha az karar veriyorsun, başladığın işi bitirmeye daha çok vaktin kalıyor.",
+   "future": "Bu tempoyu korursan gerginlik azalır. Sürdürebildiğin küçük değişiklikler zamanla fark yaratır. Acele kararların ya da tutamayacağın sözlerin açtığı sorunları düzeltmeye daha az vakit harcarsın. Sonuç büyük bir zafer gibi ses getirmez ama kötü bir haftada da bozulmaz.",
+   "answer": "Evet. Elindekini dikkatli kullanır, işin içindeki insanlara kendi paylarına düşeni yapmaları için zaman verirsen bu işi olduracak kadar imkânın var. Önündeki en büyük engel hemen sonuç almak için bastırman. Hele biri sana daha yeni yeniden güvenmeye başladıysa.",
+   "you": "Yakınlık istiyorsun ama bunun için hayatının geri kalanından vazgeçmek istemiyorsun. İlgini düzenli gösteriyorsun. Karşındaki başka bir tempoya ihtiyaç duyduğunda onu dinliyor, sana neyin uyduğunu da söylüyorsun. Böylece her şeyi yolunda tutma yükü sana kalmadan karşındaki de orta yolu bulmak için adım atabiliyor.",
+   "them": "Bu kişi büyük laflar etmektense düzenli görüşmeyi tercih ediyor. Seninle ilgileniyorsa sana vakit ayırır, sözünü tutar, hemen bir cevap almak için sıkıştırmak yerine birbirinize alışmanızı bekler. Günlük hayatına uyacak birini istiyor. İlgisini anlamak için sana düzenli vakit ayırıp ayırmadığına bak.",
+   "bond": "İkiniz de işleri hızlandırmak zorunda hissetmediğiniz için aranızda bir rahatlık var. Şimdiye kadar sadece birkaç kez konuştuysanız bu rahatlık bir başlangıç, söz değil. İkiniz de çaba göstermeye devam ederseniz planlar değiştiğinde ya da keyfiniz kaçtığında aranızdaki bağ kopmaz.",
+   "situation": "İşler yürüyor çünkü ne sen ne de işin içindekiler artık her şey kendi istediğiniz gibi olsun diye tutturuyorsunuz. Zaman, para ya da emek daha adil paylaşılıyor. Ufak bir aksiliği karşılayacak kadar da pay kalıyor. Hâlâ ayrıldığınız noktalar var ama artık her konuşmanın sonunu bunlar belirlemiyor.",
+   "obstacle": "Tartışma çıkmasın diye vermen gereken kararı erteliyorsun. Kimse itiraz etmeyene kadar isteğini küçültüyorsun. Sonra da ihtiyacın olan şey niye hâlâ değişmedi diye düşünüyorsun. Sabır işe yarar ama burada sana vakit kaybettiriyor, karşındakinin de sana cevap vermekten kaçmasına yarıyor.",
+   "advice": "Yoğun bir günde bile sürdürebileceğin bir değişiklik seç ve bir hafta uygula. İşin içinde başka biri varsa genel bir yardım sözüyle yetinme. Hangi işi üstlenmesini istediğini açıkça söyle. Hafta sonunda işini kolaylaştıranı sürdür, seni hâlâ fazla zorlayanı değiştir."
+  },
+  "rev": {
+   "keys": [
+    "dengesizlik",
+    "aşırılık",
+    "ayrışma"
+   ],
+   "past": "Öncelikleriniz ayrışınca payına düşenden fazlasını sen üstlendin. Başkasının yarım bıraktığı işleri kapatmak için planlarını durmadan değiştirdin. Sonunda ufak bir rica bile kavga çıkarmaya yetti. O günkü sorun geçti ama hâlâ verilen her yeni sözün sana fazladan iş çıkaracağını düşünüyorsun.",
+   "present": "Denge bozulmuş ve bedelini şimdi sen ödüyorsun. Biri iş hemen olsun istiyor, öbürü daha çok zaman istiyor. Bu yüzden kararlar alınıp alınıp geri çekiliyor. Açığı daha çok çalışarak kapatmaya uğraşıyorsun. Sonra da bu işle hiç ilgisi olmayan insanlara sabrın kalmıyor.",
+   "future": "Herkes ayrı yöne çekmeye devam ederse ayrılık büyür. İş bitirmekten çok birbirinizin yaptığını bozmakla uğraşırsınız. İnsanlar sana danışmadan plan yapmaya başlar. Öncelik farkıyla başlayan iş, ayrı ayrı planlarla ve kimsenin üstlenmek istemediği bir fatura ya da görevle biter.",
+   "answer": "Hayır. İşin içindekiler farklı sonuçlar istiyor. Sen daha çok uğraşarak ikisini birden olduramazsın. Biri tartışma bitsin diye evet dese bile sözünü tutmak için vakit ayırması ya da rahatından vazgeçmesi gerektiğinde ne yaptığına bak. Önce kendi istediğini gözetir.",
+   "you": "Bir fazla veriyorsun, bir kızıp geri çekiliyorsun. Birine vakit ayırmak için programını boş tutuyor ama ondan sana vakit ayırmasını istemiyorsun. O başka plan yapınca da tepene çıkıyor. Ne istediğini sonunda söylediğinde, konu son yaşanan ufak mesele yüzünden kavgaya dönüyor.",
+   "them": "Bu kişi canı isteyince seni arıyor, daha düzenli görüşmek isteyince de sesini kesiyor. Kendi planlarını değiştirmeden ilgini görmek istiyor. Sadece birkaç kez konuştuysanız tek bir sıcak sohbeti fikrini değiştirdiğine yorma. Sonrasını getirmemesini ciddiye al.",
+   "bond": "Aranızdaki ilgi eşit değil. Biriniz daha sık görüşmek istiyor, öbürünüz arada bir görüşmekle yetiniyor. Birbirinizi daha doğru dürüst tanımıyorsanız, sohbetin canlı geçmesi ikinizin de bunun ilerlemesini istediği anlamına gelmez. Şu hâliyle, daha çok uğraşan taraf geri çekildiğinde aranızdaki bağ sönüyor.",
+   "situation": "Neyin önce geleceği konusunda ciddi bir çatışma var. İnsanlar birlikte çalıştıklarını söylüyor ama zamanlarını ya da paralarını başka başka işlere harcıyor, açığı da senin kapatmanı bekliyorlar. Kimse istediğini alamıyor. Çıkacak bir sonraki ufak masraf ya da aksayacak bir iş şimdiden tartışma konusu.",
+   "obstacle": "Önünü kesen şey az çaba göstermen değil, önceliklerin çatışması. İki planı aynı saatlere sığdırmaya çalışıyor ya da aynı kişiden birbiriyle uyuşmayan istekleri karşılamasını bekliyorsun. İkisine de her evet dediğinde bir iş ortada kalıyor. Sonra o işi kimin yapması gerektiği yüzünden yeni bir tartışma çıkıyor.",
+   "advice": "İkisini birden yürütemeyeceğin planlara evet demeyi bırak. Hangisiyle devam edeceğini seç. İnsanlar sana bel bağlamadan önce neyi yapmayacağını açıkça söyle. Biri kendi payına düşeni yapmayı reddederse işi sessizce üstlenme, ona bırak."
+  }
+ },
+ "the-devil": {
+  "up": {
+   "keys": [
+    "takıntı",
+    "ayartı",
+    "kontrol"
+   ],
+   "past": "Bir şeye fena halde kapıldın. Bedel ödemeye başladıktan sonra bile o kadar iyi geliyordu ki bırakamadın. Ne zaman uzaklaşmaya çalışsan zevk, para ya da birinin ilgisi seni geri çekti. Aklına şu yerleşti: Onsuz kalmak daha beter.",
+   "present": "Dizginler bir isteğin elinde. Bedelini zamanınla, paranla ya da evindeki huzurla ödüyorsun. Dayanamayıp istediğini yapınca kısa bir süre rahatlıyorsun. Sonra aynı istek daha da güçlenip geri geliyor. Ne istediğini bilen biri, seni yanında tutmak için bunu kullanıyor.",
+   "future": "Her boyun eğişinde bu iş seni daha sıkı bağlayacak. Şimdi «bir gece daha», «bir alışveriş daha», «bir şans daha» diye geçiştirdiğin şey, başka yere ayırman gereken parayı ve zamanı yemeye başlayacak. Çıkmak istediğinde biri seni orada tutmak için ne teklif edeceğini çoktan öğrenmiş olacak.",
+   "answer": "Hayır. İstediğin şeyin bir bedeli var, sen o bedeli şimdiden zor ödüyorsun. Teklif seni çabucak rahatlattığı ya da bir anlık haz verdiği için cazip. İstediğini verdiği için değil. Peşinden koştukça söz hakkın azalıyor.",
+   "you": "Kararlarını şehvetin ya da kıskançlığın veriyor. Kafanın açık olduğu bir anda o kararların arkasında durmazsın. Seni istediğine dair işaret arıyorsun. Gece geç saatte gelen bir mesajı ya da ateşli bir geceyi, iş ciddiye bindiğinde yanında olacağının kanıtı sayıyorsun. Bir sonraki heyecan beklemeye değer geliyor diye ilgi kırıntılarına razı oluyorsun.",
+   "them": "Canı istediğinde dikkatini çekebildiğini bilmek hoşuna gidiyor. Sen uzaklaşınca daha ateşli davranıyor. Dikkatini yeniden çekince de seni ne istediğini düşünür halde bırakıyor. Doğru dürüst konuşmamış olsanız bile ilgisini, senden bir tepki aldıktan sonra ne yaptığına bakarak ölç.",
+   "bond": "Bu bağı güven değil, daha çok takıntı ayakta tutuyor. Kavga etseniz de, haftalarca tek kelime etmeden bir bakışla yetinseniz de aranızdaki şey kopmuyor. Bir sonraki ilgi kırıntısı her şeyi başa sarıyor. Birbirinizi doğru dürüst tanımıyorsanız o çekim, neye güvenebileceğini göstermez.",
+   "situation": "Kaybetmek istemediğin bir şey var ve biri bunu sana karşı kullanıyor. Maaşın kesilmesin, evinde kalabilesin ya da biriyle görüşmeye devam edesin diye başkasından gelse reddedeceğin istekleri sineye çekiyorsun. Bedeli şimdiden belli: Artık rahatça söyleyemediğin, yapamadığın şeyler var.",
+   "obstacle": "Seni yerinde tutan şey, karşılığının o anda fazla iyi gelmesi. Gördüğün yoğun ilgi, dışarıda geçirdiğin bir gece ya da eline hemen geçen para, ödenmemiş faturayı veya tutmadığın sözü yarının derdi gibi gösteriyor. Her ödül, vermen gerektiğini bildiğin kararı ertelemek için bir bahane daha oluyor.",
+   "advice": "Geri dönmenin en kolay yolunu bugün kapat. Seni çeken biriyse, sonunun yine aynı geceye çıkacağını bildiğin mesajlara cevap verme. Bir alışkanlıksa, hiç düşünmeden ona dönmeni sağlayan kolaylığı ortadan kaldır. Bıraktığını kanıtlamak için son bir kez tadına bakmaya kalkma."
+  },
+  "rev": {
+   "keys": [
+    "inkâr",
+    "nüksetme",
+    "inat"
+   ],
+   "past": "Alışkanlığı bıraktığını sandın. Sonra geri döndün ve kimseye söylemedin. Olanı kabul etsen, «Bu iş bitti» dediğin insanların karşısına çıkman gerekecekti. Her dönüşe «Bu seferlik» demeyi alışkanlık ettin. O seferlik dediklerin sıradan hale gelince bile bunu bırakmadın.",
+   "present": "Bitti deyip durduğun şey yine seni ele geçirmiş. Kimse neden geri döndün diye sormasın diye aldığın bir şeyi saklıyor, mesaj siliyor ya da olanı başka türlü anlatıyorsun. Bu yalanı sürdürmek için harcadığın zamanı ve emeği bu işten çıkmaya verebilirdin. Böyle kalmandan çıkarı olanların işine de bu geliyor.",
+   "future": "Böyle giderse gizlice geri dönmenin bedeli, saklayamayacağın bir kayıp olacak. Kimseye söylemeden «Bu seferlik» demeye devam edeceksin. Sonunda yapılmayan bir ödeme, birinin gördüğü bir mesaj ya da tutmadığın bir söz daha seni ele verecek. Geçen sefer sözüne inananlar, onlara yine ihtiyacın olduğunda sözüne eskisi kadar güvenmeyecek.",
+   "answer": "Hayır. İlk ayartıda boşa çıkan bir söze bel bağlıyorsun. Biri «Bıraktım» ya da «Bir daha olmayacak» diyor. Gece aramaları, kolayca geri dönmesini sağlayan yollar ya da bahaneler ise olduğu gibi duruyor. Davranışı değişmedikçe senden daha önce duyduğun bir hikâyeye inanmanı istiyor.",
+   "you": "«Bitti» diyorsun, sonra hâlâ seni istiyor mu diye yokluyorsun. Beklediğin cevabı alamayınca işi inada bindiriyorsun. Görsün diye paylaşım yapıyor, soğuk davranıyor ya da tepki versin diye başkasıyla flört ediyorsun. Bitti dediğin kovalamacayı sen sürdürüyorsun.",
+   "them": "İlgini istiyor ama bunu açıkça istemek zorunda kalmak zoruna gidiyor. Tepki vermeyince laf sokuyor ya da ilgisini başkasına çeviriyor. Ardından da sanki o tavrı sen uydurmuşsun gibi davranıyor. Görmezden gelinmeyi ne kadar kötü karşıladığını anlamak için sevgili olmanız gerekmiyor.",
+   "bond": "İyi niyet tükenmiş, aranızdaki kıvılcımı artık hınç canlı tutuyor. Bir bakışı, bir terslemeyi ya da ansızın gelen mesajı, aranızda hâlâ bir şey olduğunun kanıtı sayıyorsun. İster sevgili olmuş olun ister birbirinizi sadece odanın öbür ucundan süzmüş olun, bunu ayakta tutan takıntı. Güvenebileceğin bir bağ değil.",
+   "situation": "Bu iş gizli döndüğü için birinin hâlâ ne kadar etkisi altında kaldığını görmek zorlaştı. «Harcamalar bitti», «Eski sevgili artık yok» ya da «O çirkinlik bir kere oldu» laflarını duyuyorsun. Ama aynı dertler yine senin başına kalıyor. Ne kadarı hâlâ sürüyor bilmeden masrafları karşılıyor ya da bahaneler uyduruyorsun.",
+   "obstacle": "Seni asıl durduran şey ayartı değil, inkâr. Birkaç gün uzak durunca kontrolün sende olduğunu sanıyorsun. Sonra kötü bir gece için o numarayı, o hesabı ya da eski bahaneyi el altında tutuyorsun. Geri döndüğüne geri dönmek demedikçe, bunu durduracak kadar ciddiye almayacaksın.",
+   "advice": "Son geri dönüşünü örtbas etmeyi bırak. Güvendiğin birine tam olarak ne yaptığını ve bunu nasıl yapabildiğini anlat. «Bir kerelikti, sayılmaz» deme. Sonra seni geri götüren o yolu kapat. Gizli bir sohbet, kayıtlı giriş bilgileri ya da her zaman geçerli bir davet, hangisiyse onu ortadan kaldır."
+  }
+ },
+ "the-tower": {
+  "up": {
+   "keys": [
+    "çöküş",
+    "ifşa",
+    "altüst oluş"
+   ],
+   "past": "Güvendiğin bir şey bir anda çöktü. Haber birden geldi ama işin arkasındaki yalan ya da hasar yeni değildi. Başkasıyla paylaşacağını sandığın sorumluluklar sana kaldı.",
+   "present": "Gerçek ortaya çıktı, bel bağladığın şey dağılıyor. Daha sen ne olduğunu anlamaya çalışırken insanlar arayıp senden cevap istiyor. Dün kesin gözüyle baktığın planı iptal etmek bile şimdi vaktini ve paranı alıyor.",
+   "future": "Her şeyin ayakta kalacağına güvenmeye devam edersen ani bir çöküş geliyor. Biri, gizlenen sorunu hiç de senin seçeceğin bir anda ortaya döküyor. Neyi elinde tutacağına karar veremeden, çoktan çöken işlerin açığını kapatmaya koşturuyorsun.",
+   "answer": "Hayır. İstediğin şey bir söze ya da plana bağlı. Daha ona güvenemeden o iş bozuluyor. Ortaya çıkan bir gerçek, kimin devam etmek isteyeceğini, kimin edebileceğini değiştiriyor. Hemen bir evet almak için üstelersen sonra geri almak zorunda kalacağın sözler veriyorsun.",
+   "you": "Bir yalanı ya da tutulmayan bir sözü daha kaldıracak hâlin yok. Bir tane daha olursa bu kişiye bakışın değişiyor. Gönül işinde umduğun şeyi kanıt saymışsın. Aradaki fark ortaya çıkınca içine attıklarını söylüyorsun ve konuşma bir anda kesiliyor.",
+   "them": "Açık bir cevap isteyince bir anda geri çekiliyor. Ne zaman görüşeceğinize kendi karar vermek istiyor. İşine gelmeyince de açıklamak yerine ya planı iptal ediyor ya da sesini kesiyor. İster çıkmış olun ister sadece flört etmiş olun, baştaki sıcaklığı neyin arkasında duracağını göstermiyor.",
+   "bond": "Bu bağa ne kadar farklı anlamlar yüklediğinizi görünce aranızdaki şey yürümüyor. Çekim gerçekti. Ama senin ciddiyet işareti saydığın şey onun için bir anlık yakınlıktı. Lafı dolandırmadan konuşunca fark ortaya çıkıyor ve iletişim bir anda kesiliyor.",
+   "situation": "Bazıları hâlâ yürürlükteymiş gibi davransa da eski plan çoktan bozuldu. Biri sana devam et diyor, öteki bunun neden yürümeyeceğini anlatıyor. Haber herkese ulaşana kadar artık karşılayamayacağın taleplerle uğraşıyorsun.",
+   "obstacle": "İlerlemeye her çalıştığında olan bitenin yeni bir sonucu önünü kesiyor. İhtiyacın olan kişi yaşananların hesabını vermekle meşgul. Yedek planın da meğer ona bağlıymış. İnsanlar birer birer çekilirken sonraki adımı netleştiremiyorsun.",
+   "advice": "Son haberle boşa çıkan sözlere güvenip iş yapmayı bırak. Bir kuruş daha harcamadan ya da kimseye söz vermeden önce, gelmesi ya da işi yapması gereken kişiye doğrudan sor. Kesin cevap veremiyorsa planın ona bağlı kısmını iptal et."
+  },
+  "rev": {
+   "keys": [
+    "gerilim",
+    "inkâr",
+    "sıkışmışlık"
+   ],
+   "past": "İlk şoku atlattın ama işleri ayakta tutmak için yaptıkların seni o işin içinde sıkıştırdı. Kendi hatasını açıklaması gereken birinin üstünü örttün. Ortalık yatışınca o yine bildiğini okudu, bedelini ödemek sana kaldı.",
+   "present": "Kimsenin görmediği işleri yaparak bir şeyin çökmesini önlüyorsun. Kararları başkası alıyor, işler ters gidince de ortalığı toparlamak sana kalıyor. Dışarıdan her şey eskisi gibi. Aslında onun ne yaptığını öğrenmeden bir plan bile yapamıyorsun.",
+   "future": "Açıkları kapatmaya devam edersen zarar uzayıp gidiyor. İşin bir kez daha herkesin önünde patlamasını önlüyorsun. Ama her seferinde, artık senden beklenen işleri ortada bırakmadan çekilmen daha da zorlaşıyor. Geçici bir iyilik diye başladığın iş, giderek daha çok vaktini alıyor ve kararlarını kısıtlıyor.",
+   "answer": "Hayır. İlk kriz yatışıyor ama bu krize yol açan kişi ya da sorun, bundan sonra olacakları hâlâ belirliyor. Bugün işler dağılmasın diye gerektiği kadar destek görüyorsun, istediğini almaya yetecek kadar değil. Beklersen aynı çıkmazda kalıyorsun.",
+   "you": "Yüzleşmemek için bu kişinin sana istediğinden azını vermesine razı oluyorsun. Aramana dönmediğinde ya da buluşmayı iptal ettiğinde sesini çıkarmıyorsun. Sorsan aranızdaki iletişim kesilecek diye korkuyorsun. O bildiği gibi devam ediyor, sen de onu daha çok bekliyorsun.",
+   "them": "Aranızda ne olduğunu açıkça konuşmadan seni yakınında tutmak istiyor. Sen yazmayı bırakınca cevap vereceğin kadar bir şey yazıyor ama bir sonraki buluşmayı netleştirmiyor. Hiç çıkmamış olsanız bile seni böyle bekletiyor.",
+   "bond": "Sizi bir arada tutan şey güven değil, yarım kalmış meseleler. Tam vazgeçecekken biraz yakınlık seni geri çekiyor. Ama bu işin ilerlemesi için neye ihtiyacınız olduğunu ikiniz de söylemiyorsunuz. İster çıkmış olun ister sadece bakışıp mesajlaşmış olun, aranızdaki şey bir türlü adını bulmadan sürüyor.",
+   "situation": "Ortalığın en çok karıştığı dönem geçti ama kararları hâlâ aynı kişiler veriyor. Onların beklediği gibi davranırsan günü çıkarırsın. Bir şeyi değiştirmeye kalkınca eski itirazlar yine başlıyor. Ortalık ancak sen bu işi baştan karıştıran şeye katlandığın sürece sakin kalıyor.",
+   "obstacle": "Ortalık yine karışacak korkusuyla çoktan yürümeyen bir işe bağlı kalıyorsun. Ne söylemen gerektiğini biliyorsun. Ama konuşup da işler yine karışırsa suçu sana atacaklarını açıkça belli ettiler. Onları susturmakla uğraşırken bir şeyleri değiştirmek için gereken vaktin de hareket alanın da kalmıyor.",
+   "advice": "Her seferinde ters giden şeyin üstünü örtmeyi bırak. Sana bel bağlayan kişiye hangi işi bir daha üstlenmeyeceğini, hangi bahaneyi bir daha onun adına öne sürmeyeceğini açıkça söyle. Tekrar istediğinde sözünün arkasında dur. Bir gün ortalık sakin diye daha yeni bıraktığın işi geri alma."
+  }
+ },
+ "the-star": {
+  "up": {
+   "keys": [
+    "umut",
+    "iyileşme",
+    "inanç"
+   ],
+   "past": "Bel bağladığın bir şeyi kaybettin. Bir süre her yeni sözün sonu da aynı olacak sandın. Sonra biri, canın yanmıyormuş gibi davranmanı beklemeden yanında durmaya devam etti. Bu da sana korkularına değil, insanların yaptıklarına güvenmek için bir neden verdi.",
+   "present": "Umudun geri geliyor, boşuna da değil. Biri sözünü tuttu ya da hiçbir şeyin işe yaramadığı bir dönemin ardından küçük bir çaban sonuç verdi. Kaybettiğin geri gelmedi ama artık zaman ayırmaya değer bir şey var.",
+   "future": "İşe yaramaya başlayan şeyi sürdürürsen durum adım adım düzelecek. İnsanların sözlerini daha sık tuttuğunu göreceksin ya da bugün yapabileceğin bir işin seni haftaya uğraştan kurtardığını fark edeceksin. Eski kayıp telafi olmayacak ama bundan sonra neyi deneyeceğini artık o belirlemeyecek.",
+   "answer": "Evet. Biri sözünü tutuyor ya da çaban sonunda karşılık buluyor. Önünde gerçek bir fırsat var. En büyük engel, yine hayal kırıklığına uğrayacağını düşünüp erkenden vazgeçmen. Biraz zaman ver de bu işin nereye varacağını gör.",
+   "you": "Hayal kırıklığından sonra güvenebileceğin bir aşk istiyorsun. Karşındakine ilgini belli etmeye hazırsın. Ondan önceki kişi gibi olmadığını kanıtlamasını istemiyorsun. Böylece ona da karşılık vermesi için adil bir şans tanıyorsun. Sana düşen, ne istediğini söylemek. Onun tahmin etmesini bekleme.",
+   "them": "Aklındaki kişi oyun oynamadan yakınlaşmak istiyor. İlgisi varsa bunu gündelik şeylerden anlarsın. Konuşmaya vakit ayırır, anlattıklarını hatırlar, dediğini yapar. Güveni ciddiye alır. Vermeye hazır olduğundan fazlasını vaat etmez.",
+   "bond": "Aranızda sıcaklık var. Sohbet yürüsün diye birbirinizi etkilemeye çalışmanız gerekmiyor. Bu rahatlık iyi bir temel ama birbirinize bağlandığınızın kanıtı değil. Zaten birlikteyseniz açık konuşmak ilişkinizi ayakta tutar. Aranızda şimdilik sadece çekim varsa düzenli görüşüp konuşmanız bunun ilerleyip ilerlemeyeceğini gösterir.",
+   "situation": "Ciddi bir kayıp ya da hayal kırıklığından sonra işler düzeliyor. Elindeki imkânlar eskisinden az. Yine de biri gerçekten yapabileceği bir yardım teklif ediyor ya da ilk denemenden işine yarayan bir sonuç çıktı. Şu an bir daha denemeye yetecek kadar şey yolunda gidiyor.",
+   "obstacle": "Umut yüzünden gereğinden uzun süredir bekliyorsun. Bu kişiyle hayatın ya da bu planın en iyi ihtimalle nasıl olacağını gördün. O ihtimali şu an olup bitenden daha çok önemsiyorsun. İşler düzelsin diye beklerken başka seçenekleri kaçırıyorsun.",
+   "advice": "İşe yaradığı belli olan tek şeyden devam et. Yanında durmuş kişiden neye ihtiyacın olduğunu açıkça söyleyip yardım iste ya da sonuç aldığın işe bir saat daha ayır. O zamanı çoktan kaybettiğin şeyi geri almaya harcama."
+  },
+  "rev": {
+   "keys": [
+    "umutsuzluk",
+    "gurur",
+    "tıkanma"
+   ],
+   "past": "Yaşadığın aksilik özgüvenini kimseye belli ettiğinden daha çok sarstı. Yardımı geri çevirdin. Teklif edenlere, sanki durumu anlayıp işe yarayacak kadarını bilmiyorlarmış gibi davrandın. Bazıları bir daha yardım teklif etmedi. Kaybınla daha az destekle uğraşmak zorunda kaldın.",
+   "present": "Çabanın karşılık vereceğine inancın kalmadı. Daha azını yapıyor, bir yandan da her şeyin kontrolünde olduğunu söylüyorsun. İnsanlar sözüne inanıyor. İş hâlâ duruyor ama ne kadar yardıma ihtiyacın olduğunu artık daha az kişi biliyor.",
+   "future": "Yardımı geri çevirmeye ve canını sıkan her işi hemen bırakmaya devam edersen ilerleyemezsin. Sana vakit ayırmayı teklif edenler artık senin için vakit ayırmayacak. Tek başına daha çok işle uğraşacaksın. O zamana kadar şimdi elinin tersiyle ittiğin fırsatların bir kısmı da kaçmış olacak.",
+   "answer": "Hayır. Yapılması gerekenin arkası gelmiyor, yardım edebilecek kişilere de fırsat vermiyorsun. Gururun, neyin yürümediğini kabul etmeni zorlaştırıyor. Şansın dönmesini beklemek, yapılmadan kalan işin yerini tutmaz.",
+   "you": "Aşkta hayal kırıklığına uğramayı bekliyorsun ama kimin kalıp kimin gittiği umurunda değilmiş gibi davranıyorsun. Mesajları cevapsız bırakıyor ya da içten bir soruyu şakaya vuruyorsun. Karşındaki, bu tavrın ardındaki hayal kırıklığını değil, araya koyduğun mesafeyi görüyor. O da daha az çaba göstermeye başlıyor.",
+   "them": "Aklındaki kişi reddedilmeyi göze almadan ilgini istiyor. Sen dinlerken kendinden emin konuşuyor ama görüşmek ya da doğru dürüst konuşmak için fırsat çıkınca yan çiziyor. Aklını kurcalayacak kadar ilgi gösteriyor ama güvenip bel bağlayacağın kadar çaba göstermiyor.",
+   "bond": "Aranızda bu bağı olduğu gibi sürdürecek kadar güven yok. Biriniz diğerinden onu önemsediğine dair bir işaret bekliyor. Diğeri de bu sessizliği reddedilmek olarak görüyor. Birbirinizi sadece uzaktan izliyorsanız ortada daha da az şey var. İlgi var ama henüz konuşmaya bile başlamadınız.",
+   "situation": "İşler tıkandı. Elini taşın altına koyan yok, sadece güzel söz var. Biri her şeyin yoluna gireceğini söylüyor, sonra telefon işlerini, masrafları ya da o zor konuşmayı sana bırakıyor. Başladığın zamana göre sabrın da imkânların da azaldı. Aynı iş hâlâ seni bekliyor.",
+   "obstacle": "Gururun, gerçekten ihtiyacın olan yardımı engelliyor. Ne kadar geride kaldığını kimse görmesin diye önerileri geri çeviriyorsun. Sonra da ilerleyememeni hiçbir şeyin işe yaramayacağına kanıt sayıyorsun. Neyin eksik olduğunu söylemezsen insanlar sana pek yardım edemez.",
+   "advice": "İşi halletmediğin hâlde insanlara hallettiğini söylemeyi bırak. Yardım teklif etmiş birine tam olarak hangi işin aksadığını söyle. Bu hafta yapabileceği tek bir şey iste. Hayır derse bu sadece o kişinin cevabı. Herkesin seni geri çevireceğinin kanıtı değil."
+  }
+ },
+ "the-moon": {
+  "up": {
+   "keys": [
+    "aldatma",
+    "korku",
+    "yanılsama"
+   ],
+   "past": "Yanlış yönlendirildin ve işin aslını bilmeden bir seçim yaptın. Ya biri işine gelen hikâyeye inanmana göz yumdu ya da sen korktuğun şeye uyuyor diye bir söylentiyi gerçek sandın. Şüphesi hâlâ içinde. Anlatılanların neresi doğruydu, hâlâ emin değilsin.",
+   "present": "İşin tamamını bilmiyorsun ve biri aynı soruyu bir daha sormayacağına güveniyor. Ayrıntılar tek tek bakınca masum duruyor. Ama yan yana koyunca ya tarihler tutmuyor ya da açıklamalar. Kendi istediğine karar vermekten çok, insanların ne düşündüğünü çözmeye vakit harcıyorsun.",
+   "future": "Kimsenin doğruluğunu kontrol etmediği bir hikâyeye dayanıp yanlış karar vereceksin. Böyle giderse ya korktuğun ya da olmasını umduğun şeyi doğru kabul edip harekete geçeceksin. İşin aslını daha iyi bilen biri de buna göz yumacak. Senden neyin saklandığını gördüğünde kararını geri almak zorunda kalacaksın.",
+   "answer": "Hayır. İşin önemli bir kısmı senden saklanırken istediğin sonucun çıkacağına güvenemezsin. Önündeki engel şu: Seni başka bir şey beklemeye alıştırdılar, ama yaptıkları o beklentiyi karşılamıyor.",
+   "you": "Onun davranışlarının gösterdiğinden fazlasını işaretlerinden çıkarıyorsun. Geç saatte mesaj atınca seni istediğine, bir gün ses çıkarmayınca da başkasını bulduğuna kanıt sayıyorsun. Her yeni tahmininde ona karşı tavrın değişiyor. Bu yüzden senden aslında ne istediğini pek duymuyor.",
+   "them": "Ne istediğini söylemek zorunda kalmadan ilgini üstünde tutmak için seni merakta bırakıyor. Sen ilgini çekince sana yaklaşıyor, buluşmayı teklif edince lafı dolandırıyor. Merakını canlı tutacak kadar ilgi gösteriyor ama güveneceğin kadar adım atmıyor.",
+   "bond": "Aranızda çekim var ama bunun büyük kısmı birbiriniz hakkında kurduklarınızdan ibaret. Sadece ikinizin anladığı bir şakaya ya da uzun bir bakışa, açıkça söylediğiniz her şeyden daha fazla anlam yüklüyorsunuz. Bu, ilginizi canlı tutar ama biriniz net cevap isteyince sizi bir arada tutmaz.",
+   "situation": "Yarım doğruların ortasındasın. Herkes aynı olayın başka bir anlatımına göre davranıyor. Birinin baş başayken sana söylediği, herkesin yanında söylediğini tutmuyor. Yaptıklarının hangi anlatımı doğruladığını görmeden kimin gerçekten yanında duracağını bilemezsin.",
+   "obstacle": "Gerçekleri öğrenmeden boşlukları korkuyla dolduruyorsun. Bir suskunluğu, tuhaf bir bakışı ya da başkasından duyduğun bir lafı kanıt sayıp yanlış açıklamanın peşine düşüyorsun. Sen kafanda kurduğun şeye karşı kendini savunurken, asıl bilgiyi saklayan kişiye kimse hesap sormuyor.",
+   "advice": "İmalarla hareket etmeyi bırak. Kararın hangi iddiaya bağlıysa önce onu doğrula. O lafı söyleyen kişiden tarih, mesaj ya da kendin kontrol edebileceğin başka bir ayrıntı iste. Hikâyeyi başka türlü anlatmaktan öteye gitmiyorsa ona dayanarak söz verme."
+  },
+  "rev": {
+   "keys": [
+    "tutarsızlık",
+    "yarım doğrular",
+    "kaçamaklar"
+   ],
+   "past": "Birinin küçük bir yalanını yakaladın, sonra bahanesini kabul edip konuyu kapattın. O bahaneye inanmak, sana söylediği başka şeyleri de kontrol etmen gerektiğini düşünmekten daha kolaydı. O günden beri basit bir plan değişikliği bile sana işin ancak yarısının anlatıldığını düşündürüyor.",
+   "present": "Bahaneler artık daha az inandırıcı ama sen hâlâ planlarını onlara göre ayarlamak zorunda kalıyorsun. Biri dün planın neden değiştiğini açıklayacak kadarını kabul ediyor, bugün başka bir şey söylüyor. Geçen haftadan daha çok şey biliyorsun ama hâlâ kendine bir çıkış yolu bırakmadan plan yapamıyorsun.",
+   "future": "Bir seferde kopup bitmeyecek. Yine başlayıp yine yarıda kalacak. Böyle giderse biri önce bir şeyi kabul edecek, ardından yeni bir bahane bulacak. Her yeni sözün tutulup tutulmadığını kontrol etmek de senin vaktini alacak. Seni asıl yoran, biri anlattıklarını her değiştirdiğinde kendi planını da değiştirmek zorunda kalman olacak.",
+   "answer": "Hayır. Bir bahanenin arkasındakini gördün ama o kişi hâlâ yapacağını söylediği şeyi yapmıyor. Geçen sefer işin neden yattığını bilmen, bir sonraki sözüne güvenebileceğin anlamına gelmez. Hele planını her seferinde sen değiştirmek zorunda kalıyorsan.",
+   "you": "Anlattıklarının neresinin tutmadığını zaten biliyorsun ama bir açıklama daha gelse mesele çözülecekmiş gibi davranıyorsun. Birazını kabul edince bunu ona daha çok zaman vermek için sebep sayıyorsun. Sabrın yüzünden, arkadaşın aynı durumda olsa bırakıp gitmesini söyleyeceğin bir düzenin içinde kalıyorsun.",
+   "them": "Sana karşı tutarlı değil. Aradığında telefonu açmaya devam etmeni, ama ondan düzenli olarak gelip görüşmesini istememeni bekliyor. İnkâr etmenin anlamı kalmayınca seni ektiğini kabul ediyor, sonra yeni bir söz veriyor. İster sevgili olmuş olun ister sadece flört etmiş olun, bütün çabası söz vermeye kadar.",
+   "bond": "Sizi bir arada tutan güven değil, ara sıra gelen ilgi. Biriniz tam ilgisini kaybedecekken öteki yokluyor. Bir süreliğine aranızda yeniden bir şey başlıyor gibi geliyor. Bu sadece flört bile olsa o yakınlığın ne çabuk sessizliğe döndüğünü artık biliyorsun.",
+   "situation": "Gerçeğin bir kısmı ortaya çıktı ama işin içindekiler hâlâ aynı şeyi anlatmıyor. Kimin vazgeçtiğini ya da kimin gelmediğini biliyorsun. Ama olay her anlatıldığında sana haber vermesi gereken kişi değişiyor. Açığı sen kapatıyorsun, bir dahaki sefere işi kimin üstüne bırakacağını da bilmiyorsun.",
+   "obstacle": "Birinin işin bir kısmını kabul etmesini, davranışı değişmiş gibi görüyorsun. Seni neden yarı yolda bıraktığını anlatıyor, daha farklı hiçbir şey yapmadan sen ona yeniden güveniyorsun. Küçük bahaneleri yutmak daha kolay. Aynı sorunun gözünden kaçıp durmasının sebebi de tam bu.",
+   "advice": "Durmadan değişen sözler yüzünden planlarını askıya alma. O kişiye ne yapmasını beklediğini ve son vaktin ne olduğunu söyle. Dediğini yapmazsa kendi planını yap. Sonradan açıklamasının ne kadar inandırıcı geldiğine değil, ne yaptığına bak."
+  }
+ },
+ "the-sun": {
+  "up": {
+   "keys": [
+    "sevinç",
+    "başarı",
+    "sıcaklık"
+   ],
+   "past": "Bir işin yoluna girdi, günlük hayatın kolaylaştı. Uğraştığın şey sonunda karşılığını verdi, yakınların da buna sevindi. O günden sana şu güven kaldı: İyi giden bir şeyin tadını çıkarmak için bozulacak mı diye beklemene gerek yok.",
+   "present": "Sonucu gözünle görüyorsun, tadını da çıkarıyorsun. Hakkını almak için didişmene gerek kalmıyor. Biri de seni görünce sevindiğini saklamıyor. İnsanların gözünde nerede durduğunu düşünmekle daha az vakit kaybediyor, iyi giden şeylere daha çok vakit ayırıyorsun.",
+   "future": "Net bir başarı geliyor. Bu, sadece dışarıdan iyi görünen bir sonuç değil. Şu an verdiğin emeğin karşılığı günlük hayatını kolaylaştıracak. Kutlamaya değer bir gelişme olacak, yanında da sevincini paylaşacak insanlar olacak.",
+   "answer": "Evet. Önün açık. Yardımına ihtiyacın olan insanlar da el uzatmaya hazır. Önündeki fırsat işini görürken daha iyisini bekleme. Ne istediğini açıkça söyle ki sana nasıl yardım edeceklerini bilsinler.",
+   "you": "Karşındaki insanı önemsediğini artık ona tahmin ettirmeden göstermeye hazırsın. Sevgini sadece büyük sözlerle ya da gece yarısı mesajlarıyla değil, günün sıradan anlarında da belli ediyorsun. Bu açıklık işine yarıyor. Kimin seninle olmaktan, kimin sadece senin ilgini görmekten hoşlandığını anlıyorsun.",
+   "them": "Bu kişi sana sıcak davranıyor çünkü seninle vakit geçirmekten hoşlanıyor. Sana zaman ayırıyor, başkalarının yanında da seninle aynı rahatlıkla konuşuyor. İlgisini olduğundan az göstermeden seninle daha çok vakit geçirmek istiyor.",
+   "bond": "Aranızda gerçek bir sıcaklık var. Bu, sadece biriniz sesini kesince artan bir çekim değil. Baş başayken de, başkaları yanınızdayken de birbirinizle vakit geçirmek hoşunuza gidiyor. Bu, yakınlaşmak için sağlam bir temel. Uzun bir ilişkiyi de mutlu tutan şeylerden biri bu.",
+   "situation": "İşler yeterince iyi gidiyor. Artık bunu deneme gibi görmene gerek yok. Sonuç herkesin görebileceği kadar ortada, faydası da günlük hayatına yansıyor. Kimsenin sözüne güvenmek zorunda değilsin. Neyin düzeldiğini kendin görüyorsun.",
+   "obstacle": "Başarı seni gevşetti. Hâlâ yapılacak işler var. O kadar olumlu laf duydun ki herkesi memnun, işin zor kısmını da bitmiş sanıyorsun. Kimin ne yaptığını kontrol etmek yerine kutlamaya devam edersen birinin sırtına sandığından fazla iş binecek.",
+   "advice": "İyi haberi kendine saklama. Bitirdiğin işi birine göster ya da değer verdiğin kişiye onunla ne yapmak istediğini söyle. Açık bir davet ya da dürüst bir konuşma, insanların ne istediğini tahmin etmesini beklemekten daha çok işe yarar."
+  },
+  "rev": {
+   "keys": [
+    "sönük sevinç",
+    "hayal kırıklığı",
+    "sahte neşe"
+   ],
+   "past": "Sana beklettikleri kadar büyük bir sonuç alamadın. Sevinecek bir şey vardı ama bunun evde ya da günlük hayatında çok daha fazla fark yaratacağını sanmıştın. O günden beri büyük sözlere temkinli yaklaşıyorsun. Hele o sözü verenler kutlamaya herkesten önce başlıyorsa.",
+   "present": "İyi bir haber var ama insanların sandığı kadar çok şey değişmedi. Bu başarıyla ortadan kalkması gereken masraf ya da ek iş hâlâ senin üstünde. Memnun görünmeye çalıştıkça hâlâ neye ihtiyacın olduğunu söylemen zorlaşıyor.",
+   "future": "Dışarıdan iyi görünen ama seni o kadar da sevindirmeyecek bir sonuç geliyor. İşin bir kısmı istediğin gibi gidecek. Ama geri kazanmayı beklediğin zaman, para ya da özgürlük gelmeyecek. Beklediğin karşılığın tamamı gelecek diye hesap yaparsan tutamayacağın sözler verirsin.",
+   "answer": "Hayır. Umudunu sürdürecek kadar olumlu laf var ama istediğin sonucu getirecek kadar iş yapılmıyor. Birinin fikri beğenmesi, üstüne düşeni yapması demek değil. Daha fazla vaktini vermeden önce gerçekten ne yapıldığına bak.",
+   "you": "Her şey mutlu mesut görünsün diye fazla uğraşıyorsun. Canını sıkan şeyleri küçümsüyor, karşındaki kişinin en iyi anlarını her şeyin yolunda olduğuna kanıt sayıyorsun. O, seni gülerken görünce memnun olduğunu sanıyor. Sen de istemediğin için değil, isteğini söylemediğin için gelmeyen değişikliği bekliyorsun.",
+   "them": "Bu kişi seni görmekten hoşlanıyor ama sıcak tavrından bekleyeceğin kadar çaba göstermiyor. Seninle gülüp eğlenmeye ya da neşeli bir mesaj atmaya gelince hızlı, buluşmaya gün belirlemeye gelince ağırdan alıyor. Seninle vakit geçirmenin keyfini istiyor ama hayatında buna fazla yer ayırmıyor.",
+   "bond": "Aranızda bir sıcaklık var ama iyi anların pek ötesine geçmiyor. Bir aradayken iyi anlaşıyorsunuz. Buluşmak için plan yapmak gerekince görüşmeler seyrekleşiyor. O çabayı sadece sen gösteriyorsan bu bağ sırf iyi hislerle ayakta kalmaz.",
+   "situation": "İlerledin ama aldığın karşılık göründüğünden küçük. Emeğinin somut bir sonucu var. Yine de bitti sandığın bir masraf ya da iş hâlâ senin üstünde. Başkaları iyi giden kısmı görüyor, artık yardıma ihtiyacın olmadığını sanıyor.",
+   "obstacle": "Zorla neşeli görünmeye çalıştığın için neyin ters gittiğini söyleyemiyorsun. Küçük bir başarı herkese yetmeliymiş gibi davranıyorsun. Hayal kırıklığına uğrayan kişi de lafını ederse keyif kaçıran o oluyor. Bu uzadıkça kimseden açık bir cevap almak kolay olmuyor.",
+   "advice": "Sana ne kazandırdığına bakmadan buna başarı deme. Bekleyip de alamadığın o tek şeyi açıkça söyle. Sonra sorumlu kişiye ne zaman yapacağını sor. Cevap vermek yerine olup biteni övüp duruyorsa gerisinin geleceğine güvenme."
+  }
+ },
+ "judgement": {
+  "up": {
+   "keys": [
+    "uyanış",
+    "hesaplaşma",
+    "yenilenme"
+   ],
+   "past": "Bir hesaplaşma, alıştığın hayatı bitirdi. Ya insanların bunca zamandır sustuğu şeyleri duydun ya da uzun bir bekleyişten sonra son karar çıktı. Her iki durumda da olanlarda kendi payını gördün ve artık hangi rolü oynamayacağını anladın.",
+   "present": "Gerçek ortaya çıktı. Şimdi bir karar vermen gerekiyor. Ya biri sonunda neyin yanlış gittiğini söyledi ya da gelen bir haber durumunu değiştirdi. Artık ne olduğunu tahmin etmek zorunda değilsin. Kimse de hiçbir şey olmamış gibi devam edemez.",
+   "future": "Son karar yakında çıkacak ve durumunu değiştirecek. Herkes yaptığının arkasında durup sorumluluğunu almaya devam ederse, geçmişte her şey yolundaymış gibi yapmadan yeni bir başlangıç yaparsın. Karar aleyhine çıkarsa elinde tutmak için uğraştığın şeyi kaybedersin. O mücadele de biter.",
+   "answer": "Evet. Bir süre tahmin yürüttükten sonra net bir cevap alacaksın. Böylece ne yapacağını bileceksin. Biri sonunda ne olduğunu söylemeye ve gereğini yapmaya hazır. Olanları hâlâ eskisi gibi anlatmaya çalışmak değişimi sadece geciktirir.",
+   "you": "Aşk uğruna ne yaptığını, o aşk bitmesin diye nelere katlandığını dürüstçe söylemeye hazırsın. Bu da kime bir şans daha vereceğini değiştiriyor. İster eski sevgilin olsun ister yeni biri, bu kez gözün açık seçim yapmak istiyorsun.",
+   "them": "Seninle gerçekten bir şansı olsun istiyor, eski bir hatayı tekrarlamak değil. Aranızda bir geçmiş varsa, senden unutmanı istemek yerine ne yaptığını açıkça söylüyor. Sadece gözüne kestirdiğin biriyse, ilgisini belli ediyor. Arkadaşlarının tavrından ipucu çıkarmana gerek kalmıyor.",
+   "bond": "Aranızda sadece çekim yok. Dürüst bir ilişki kurma şansınız var. Ortak bir geçmişiniz varsa bu bağ ancak ikiniz de neyin yanlış gittiğini kabul edip kendi payınıza düşeni üstlenirseniz sürer. Daha yeni tanıştıysanız, açık açık yapacağınız bir konuşma, haftalarca birbirinizi gözlemekten daha çok şey anlatır.",
+   "situation": "Bekleyiş bitti. Ne olduğu artık belli ve herkes buna göre hareket etmek zorunda. Kalacak mısın, gidecek misin, yoksa sana başka bir görev mi verilecek, belli oluyor. İş zaten mahkemeye taşındıysa son karar, elinde tutmaya çalıştığın her şeyi kaybetmen demek olabilir.",
+   "obstacle": "Bilmen gereken gerçek, birinin en son duymak istediği şey. Bu işin ilerlemesi için ya sen ya da yakınındaki biri alıştığı rolden vazgeçip olanların hesabını vermek zorunda. Bu olmadan, yeniden başlamak için yapılan samimi bir teklif bile «Olanları unut» demek gibi geliyor.",
+   "advice": "Yeniden başlamak istemeden önce hatanı açıkça söyle. Bundan etkilenen kişiye tam olarak ne yaptığını anlat. Önce onun neler yaptığını sıralamaya kalkma. Ona borcun varsa ya da bir cevap vereceğine söz verdiysen ne yapacağını söyle, sonra da dediğini yap."
+  },
+  "rev": {
+   "keys": [
+    "kaçınma",
+    "korkaklık",
+    "mahkûm etme"
+   ],
+   "past": "Tam konuşman gereken anda korkup sustun. Ya da yakınındaki biri sustu. Gerçek ortaya çıktığında kararı çoktan başkası vermişti. İster birinin güvenini kaybetmiş ol ister elinde tutmak istediğin yeri, o sessizliğin bedelini hâlâ ödüyorsun.",
+   "present": "Biri sorumluluktan kaçıyor, sen de açık bir cevap bekliyorsun. Ne olduğunu biliyor ama itiraf ederse yanında olmasını istediği insanların gözünden düşecek. Bu arada başkaları işin aslını tam duymadan senin hakkında hüküm veriyor.",
+   "future": "Bu sessizlik sürerse söz hakkını kaybedersin. Kararı başkası verir. Konuşması zor bir mesele diye başlayan işin sonunda ya bir kapı yüzüne kapanır ya da üstlendiğin rol elinden alınır. Açık konuşmayı ne kadar ertelersen, susmanı o kadar onay sayarlar.",
+   "answer": "Hayır. Net bir seçim yapması gereken kişi, o seçimi yaparsa kaybedeceklerinden korkuyor. Önünü görebileceğin bir cevap yerine ya bahane duyuyorsun ya da hiç ses çıkmıyor. O konuşmaya hazır olana kadar karar büyük ihtimalle elinden çıkmış olacak.",
+   "you": "Aşkta kararlarını reddedilme korkusuna bırakıyorsun. Önce karşı taraf konuşsun diye bekliyorsun, sonra da susmasını seni istemediğine kanıt sayıyorsun. Geri çekilip birini çoktan kırdıysan, olanı kafanda tekrar tekrar yaşamak, ne yaptığını o kişiye açıkça söyleyip sorumluluğunu almakla aynı şey değil.",
+   "them": "Senden ne istediğini söylemeden ilgini çekmek istiyor. Gözün onda kalsın diye biraz ilgi gösteriyor. Açık bir cevabın ona bedeli olacaksa susuyor. Sadece gözüne kestirdiğin biriyse, o küçük işaretleri seninle bir şeye başlamak istediğinin kanıtı sayma.",
+   "bond": "Sizi birbirinize çeken şey bu bağı ayakta tutmaya yetmiyor. Eski sevgilinle ya da şu an birlikte olduğun kişiyle aynı kırgınlık dönüp dolaşıp önünüze geliyor. Çünkü ikiniz de bu meseleyi neyin gerçekten çözeceğini söylemiyorsunuz. Uzaktan gözüne takılan biriyse, gerçekten temas kurmadıkça bu bağ kafanda kalır.",
+   "situation": "Ya korkuyla verilmiş bir karara sıkıştın ya da kimsenin vermek istemediği bir kararın bedelini ödüyorsun. İşi ne kadar kötü yürüttüklerini kabul etmemek için «Konu kapandı» diyorlar. Bu arada güven kaybeden, seçenekleri azalan ya da yerinden olan sensin.",
+   "obstacle": "Utancından, yaptığın şeyle insanların sana yakıştırdığı sıfatı birbirinden ayıramıyorsun. Vaktini, onların gözündeki o kişi olmadığını kanıtlamaya harcıyorsun. Düzeltmek elinde olan tek şeye ise dokunmuyorsun. Böyle yaptıkça üzerinden atmak istediğin o hükmü daha da sağlamlaştırıyorsun.",
+   "advice": "Konuşmanın kolaylaşmasını bekleme. Dile getirmediğin o tek şeyi söyle. Özür dileyeceksen dile, hayır diyeceksen de. Fikrini değiştirdiysen açıkça söyle. Karşındaki sana net bir cevap vermiyorsa planlarını onun için bekletmeyi bırak."
+  }
+ },
+ "the-world": {
+  "up": {
+   "keys": [
+    "tamamlanma",
+    "tatmin",
+    "ödül"
+   ],
+   "past": "Seni kimsenin fark etmediği kadar yoran bir işi bitirdin. Son adımın karşılığını da aldın: ya paranı aldın, ya sana teşekkür ettiler ya da sonunda çekip gitmekte özgür kaldın. Şunu artık biliyorsun: Üstüne düşeni yaptığını kanıtlamak için geri dönmek zorunda değilsin.",
+   "present": "Emek verdiğin sonuca ulaşıyorsun. Son anda işi bozacak bir pürüz yok. İnsanlar sözlerini tutuyor, artık peşlerinden koşman gerekmiyor. Hayatında ertelemek zorunda kaldığın şeylere yeniden vaktin var.",
+   "future": "Böyle devam edersen iş başarıyla bitecek. Ya iş onaylanacak, ya son koli yola çıkacak ya da biri sana önünü açacak cevabı verecek. İş bittiğinde, daha önce gidemediğin bir yere gitme imkânın olacak.",
+   "answer": "Evet. En çok vakit alan kısmı çoktan bitirdin. Emeğinin karşılığını almana az kaldı. Ufak bir ayrıntı gözüne battı diye baştan başlama. Senden ne bekleniyorsa onu bitir, verdiğin emek de karşılığını bulsun.",
+   "you": "Yaşadığın hayata uyan bir aşka hazırsın. Gelip gelmeyeceğini söylemeyen biri için artık akşamını boş tutmak istemiyorsun. Ne istediğini açıkça söylersen karşındaki de sana buna göre karşılık verebilir.",
+   "them": "Sorduğun kişi sadece gece mesajlaşmak değil, gündelik hayatı da paylaşmak istiyor. İlgisi varsa güvenebileceğin bir plan yapar ve sözünde durur. Onun hâlâ tamamlamak istediği eski bir aşkla yarışmak zorunda değilsin.",
+   "bond": "Aranızda kalıcı bir ilişki olabilir. Bunun için ikinizin de sevdiğiniz hayattan vazgeçmesi gerekmiyor. Daha yeni birbirinizin dikkatini çektiyseniz, söylediklerinizi yapmaya başladığınızda aranızdaki ilişki de şekillenir. Sizi bir arada tutan şey sözünüzün arkasında durmanız.",
+   "situation": "İşin büyük kısmı bitti, şimdi karşılığını alma zamanı. İhtiyacın olan insanlar üstlerine düşeni yaptı. Uzun zamandır süren gecikme artık planlarını belirlemiyor. Evde beklemek yerine hakkını alıp sıradaki işin tarihini koyabilirsin.",
+   "obstacle": "Seni durduran şey, iş kusursuz bitsin diye diretmen. Elinde karşılığını almaya değer bir sonuç var. Ama işi göstermeden ya da bitti demeden önce bir ayrıntıyı daha kontrol edip duruyorsun. Zaten iş gören bir şeyi düzeltmeye devam edersen, evet demeye hazır olanlar başka işlere bakacak.",
+   "advice": "Bugün işi bitirecek o son adımı at. Bitmiş işi gönder, anahtarları teslim et ya da o kişiye artık beklemeyeceğini açıkça söyle. Sonra ertelediğin plana bir tarih koy."
+  },
+  "rev": {
+   "keys": [
+    "tıkanma",
+    "yarım işler",
+    "atalet"
+   ],
+   "past": "Sona kadar geldin ama işi kapatacak tek adımı atmadın. Başkaları iş çözülmüş gibi devam edince sen de konuyu açmayı bıraktın. Şimdi geride kaldığını sandığın bir şeye hâlâ zaman ya da para harcamak zorundasın.",
+   "present": "Dönüp dolaşıp aynı telefonları açıyor, aynı bahaneleri duyuyorsun. Kimse son adımı atmıyor. Sen de hayatını bu gecikmeye göre ayarlamaya başladın. Önceden birkaç gün bekliyordun, şimdi yapmak istediğin planlardan oluyorsun.",
+   "future": "İşi böyle bırakırsan uzayıp gider, bitmez. Sana yeni bir tarih verecekler, işin neden hâlâ olmayacağına bir bahane daha bulacaklar. Bir hafta daha yerinde sayacaksın. Bu sırada sana vakit ayıran biri beklemekten vazgeçip kendi planını yapacak.",
+   "answer": "Hayır. İşin bitmesi için birinin harekete geçmesi gerekiyor ama ne sen ne de işin içindekiler o adımı atıyor. Bunun hep böyle gittiğini görecek kadar zaman geçti. Tarih vermeden, bir şey yapmadan verilen bir söz daha sana istediğin sonucu getirmez.",
+   "you": "Artık bir yere gitmeyen bir aşk hikâyesini kapatmıyorsun. Arar diye planlarını kesinleştirmiyorsun. Sonra dostça bir mesajı bir hafta daha beklemek için sebep sayıyorsun. Sen ona vakit ayırmak için uğraşıyorsun ama ondan çıkıp gelmesini istemiyorsun.",
+   "them": "Aklındaki kişi her şey olduğu gibi kalsın istiyor. İşine geldiğinde sohbet etmek hoşuna gidiyor. Ama görüşmek istediğinde ya da bundan sonrasını konuştuğunda ortaya net bir plan koymuyor. İster çıkmış olun ister sadece bakışmış olun, hayatındaki yerini değiştirmek için hiçbir şey yapmıyor.",
+   "bond": "Sizi burada tutan şey güçlenen bir bağ değil, aynı şeylerin tekrarı. Yine aynı muhabbet dönüyor ya da odanın bir ucundan öbürüne bakışıyorsunuz. Ama ikiniz de işi ileri götürmüyorsunuz. Uzun zamandır birlikteyseniz düzen aynı kalıyor. Daha yeni birbirinizi fark ettiyseniz de iş orada kalıyor.",
+   "situation": "İş bitmiş gibi ama sonu açık kaldı. Çoğu yapılmış. Yine de eksik bir teslim ya da yapılmamış bir konuşma yüzünden insanlar cevap almak için dönüp sana geliyor. Biri o son kısmı üstlenmedikçe sana kalacağını sandığın zamana, yere ya da paraya güvenemezsin.",
+   "obstacle": "İş yerinde sayıyor. Herkes ne yapılacağını biliyor ama kimse elini taşın altına koymak istemiyor. Cevap almak için üstelersen düzen bozulacak diye her yeni ertelemeyi kabul ediyorsun. Böylece vaktine, bu durumdan zaten memnun olanlar hükmediyor.",
+   "advice": "Kimsenin bitirmeyi üstlenmediği bir iş için takvimini boş tutmayı bırak. İşi geciktiren kişiden, senin belirlediğin tarihe kadar tek ve net bir adım atmasını iste. Atmazsa ayırdığın vakti geri al, ona bağlı olmayan planlarını yap."
+  }
+ }
+}
