@@ -1,0 +1,15 @@
+---
+// Turns a horoscope page to the next day at midnight, without a new deploy: each <template data-next-day> holds the next
+// day's version of the element before it. Placed after the last of them; inline, so it runs before the page paints.
+import { DAY_ZONE, horoscopeDays } from "../lib/horoscopes";
+import type { Locale } from "../i18n/locales";
+
+const { lang } = Astro.props as { lang: Locale };
+const { next } = horoscopeDays(lang);
+---
+{next && (
+  <script is:inline define:vars={{ day: next.date, zone: DAY_ZONE[lang] }}>
+    if (new Intl.DateTimeFormat("sv-SE", { timeZone: zone }).format(new Date()) >= day)
+      document.querySelectorAll("template[data-next-day]").forEach((t) => t.previousElementSibling.replaceWith(t.content));
+  </script>
+)}
