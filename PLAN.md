@@ -202,7 +202,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       harfler ve en çok aranan rüyalar tek satır (oklu); iç sayfalarda eşit aralık; harf sayfalarında 30'ar 30'ar rüya.
 - [ ] #11 **[Sen]** Wizy'yi dene: üye olarak (bir rüya da yaz) ve üye olmadan.
 - [ ] #37 **[Sen + Ben]** 56 minör tarot kartı: resimleri ChatGPT yapıyor (talimat `docs/tarot-art-prompts-minor.txt`);
-      **[Ben]** bitince kontrol edip `src/assets/tarot/`'a ve siteye eklemek (numaralar 22–77, majörlerin devamı).
+      2026-12-23'te kontrol edildi: 26 (Beşli Değnek) altı değnekli, yeniden; 22 ve 64'ün altındaki otlar eklenirken silinir.
+      **[Ben]** sonra 5 dilde anlamlarını yazıp `src/assets/tarot/`'a ve siteye eklemek (numaralar 22–77, majörlerin devamı).
 - [ ] #14 **[Sen]** Kahve falı sayfasına fincanlı çizim (`src/assets/banners/coffee.webp`).
 - [ ] #24 **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:
@@ -240,6 +241,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/SEO-GEO.md`, "Full check").
 - [ ] #45 **[Ben]** Bing'in IndexNow'da yeni anahtarı kabul ettiğini gör (deploy günlüğü; 403 ise uyarı çıkar), sonra Bing raporu.
 - [ ] #46 **[Sen]** WZ120005 ile WZ120010'un İngilizce ve Rusça adı + alt satırı aynı: panelde birini değiştir.
+- [ ] #47 **[Sen]** Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
+      Search Console API'yi aç, ilk kullanımda Google izni ver.
 - [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
 
 ## 7. Sonra (ayrıca karar)

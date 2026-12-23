@@ -200,8 +200,8 @@ Every built page (1,472) read by a script: titles, descriptions, headings, canon
   (`seo.type.*`); breadcrumbs marked up on the horoscope, readings and free tarot pages.
 - IndexNow: Bing had answered 403 in every deploy log looked at (22–23 December) while Yandex took the same key. New key; right
   after it Bing answered "SiteVerificationNotCompleted, wait". A refusal now shows as a warning on the run.
-- Left: two readings with the same name and line (WZ120005, WZ120010; renamed in the panel); http:// opens without going to
-  https:// (Cloudflare "Always Use HTTPS" is off).
+- Left: two readings with the same name and line (WZ120005, WZ120010; renamed in the panel); http:// now goes to https://
+  (Cloudflare "Always Use HTTPS", turned on the same day).
 
 ## Sources
 
