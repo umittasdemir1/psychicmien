@@ -1,6 +1,6 @@
 /**
  * The 22 Major Arcana for the free tarot reading (/{lang}/free-tarot/): each card's number, its Lucide icon, and in
- * every language its name, three keywords and a short meaning (upright only). Written for this site.
+ * every language its name, three keywords and a short meaning (upright; reversed: tarot-reversed.json). Written for this site.
  *
  * A card's picture is found by its number: src/assets/tarot/NN-name.png (e.g. 00-fool.png, 17-star.png), our own deck
  * made from docs/tarot-art-prompts.md. A card without a picture yet shows its icon.

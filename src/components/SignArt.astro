@@ -1,0 +1,11 @@
+---
+// A round illustration from src/assets/signs/ (#50): a sign, an element, a quality or a planet ("sign-leo", "element-fire").
+// The files are squares; the circle around them (.sign-icon, .sign-hero-icon) cuts them round.
+import { Image } from "astro:assets";
+interface Props { name: string; /** its widest size on the page, px */ size?: number; eager?: boolean }
+const { name, size = 80, eager = false } = Astro.props;
+const art = import.meta.glob<{ default: ImageMetadata }>("../assets/signs/*.webp", { eager: true });
+const src = art[`../assets/signs/${name}.webp`]?.default;
+if (!src) throw new Error(`No picture src/assets/signs/${name}.webp`);
+---
+<Image src={src} alt="" width={size} height={size} densities={[1, 2, 3]} loading={eager ? "eager" : "lazy"} />

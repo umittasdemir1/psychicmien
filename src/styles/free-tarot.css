@@ -320,6 +320,43 @@ main > .screen:has(.tarot-table) {
   display: block;
 }
 
+/* Reversed: the picture upside down, so its empty part is at the top; the name stands there, still upright, with
+   "reversed" under it, and the number goes to the foot. */
+.tc-reversed,
+.tc:not(.reversed) .keys-reversed,
+.tc.reversed .keys-upright {
+  display: none;
+}
+
+.reversed .tc-reversed {
+  display: block;
+  margin-block-start: -2cqi;
+  font-size: max(7.5cqi, 10px);
+  line-height: 1.2;
+  color: var(--tarot-red);
+}
+
+.reversed .tc-art {
+  inset-block: auto 0;
+  rotate: 180deg;
+}
+
+.reversed .tc-caption {
+  inset-block: 7cqi auto;
+}
+
+.reversed .tc-num {
+  inset-block: auto 6cqi;
+}
+
+/* On a small card the words take more of it: the picture fades out sooner, so they never lie on it. */
+@container (max-width: 150px) {
+  .reversed .tc-art {
+    -webkit-mask-image: linear-gradient(#000 45%, transparent 70%);
+    mask-image: linear-gradient(#000 45%, transparent 70%);
+  }
+}
+
 /* The three places for the cards, each with its label; the card's meaning comes under it. Their room opens once three
    cards are picked; each place's label shows as its card arrives. */
 /* A room that opens smoothly to its own height (and closes the same way): nothing of it takes space until the script
@@ -361,6 +398,7 @@ main > .screen:has(.tarot-table) {
 
 .tarot-slot {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long word never widens its card */
   justify-items: center;
   align-content: start;
   gap: 0.75rem;
@@ -422,6 +460,8 @@ main > .screen:has(.tarot-table) {
 
 .slot-meaning {
   margin: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   line-height: 1.55;
 }
 

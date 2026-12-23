@@ -1,6 +1,7 @@
 ---
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
+import SignArt from "../../../components/SignArt.astro";
 import Banner from "../../../components/Banner.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -8,7 +9,7 @@ import { breadcrumbLd, ldGraph } from "../../../lib/seo";
 import { useT } from "../../../i18n/ui";
 import NextDay from "../../../components/NextDay.astro";
 import { horoscopeDays, type HoroscopeDay } from "../../../lib/horoscopes";
-import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon } from "../../../lib/zodiac";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange } from "../../../lib/zodiac";
 
 export const getStaticPaths = localePaths;
 
@@ -45,7 +46,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
         const nextText = next?.texts[lang]?.[s]?.general;
         return (
           <a class="sign-card" href={localeUrl(lang, `horoscope/${s}`)}>
-            <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>
+            <span class="sign-icon"><SignArt name={`sign-${s}`} /></span>
             <h2 class="sign-name">{SIGN_NAMES[lang][s]}</h2>
             <span class="muted" style="font-size:.85rem">{signDateRange(s, tag)}</span>
             {text && <p>{text}</p>}

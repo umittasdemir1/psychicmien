@@ -1,7 +1,8 @@
 ---
+import SignArt from "./SignArt.astro";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
-import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../lib/zodiac";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange, type SignSlug } from "../lib/zodiac";
 
 interface Props {
   lang: Locale;
@@ -17,7 +18,7 @@ const tag = LOCALE_META[lang].tag;
 <div class="signs">
   {SIGN_SLUGS.map((s) => (
     <a class="sign" href={localeUrl(lang, `horoscope/${s}${sub ? `/${sub}` : ""}`)} aria-current={s === current ? "page" : undefined}>
-      <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>
+      <span class="sign-icon"><SignArt name={`sign-${s}`} /></span>
       <strong>{SIGN_NAMES[lang][s]}</strong>
       <small>{signDateRange(s, tag)}</small>
     </a>

@@ -61,5 +61,3 @@ export function signDateRange(slug: SignSlug, localeTag: string): string {
   const [[m1, d1], [m2, d2]] = SIGN_DATES[slug];
   return `${fmt.format(Date.UTC(2000, m1 - 1, d1))} – ${fmt.format(Date.UTC(2000, m2 - 1, d2))}`;
 }
-
-export const signIcon = (slug: SignSlug) => `/images/zodiac/${slug}.svg`;

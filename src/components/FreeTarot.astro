@@ -5,7 +5,8 @@
 // the pile is shuffled and dealt out from left to right in a gentle arc (two rows on phones); the visitor picks three,
 // which rise from the spread. Only then does the room for the reading open: the three fly to their places and turn over
 // one after the other, name and keywords on the card and the meaning beside it (in the yes-or-no reading also each
-// card's answer and the answer of the three); then a link on to the shop's tarot readings. Choosing a kind again
+// card's answer and the answer of the three). About one card in three comes reversed (#51): its picture upside down,
+// its name still upright, in the picture's empty part, now at the top; then a link on to the shop's tarot readings. Choosing a kind again
 // gathers the deck and starts a new reading. Cards and texts: src/data/tarot.ts; pictures and the card back:
 // src/assets/tarot/; the kinds' pictures: src/assets/banners/.
 import { Image } from "astro:assets";
@@ -37,6 +38,8 @@ import coffeeArt from "../assets/banners/coffee.webp";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
+import reversedTexts from "../data/tarot-reversed.json";
+import { TAROT_SLUGS } from "../lib/guides-source";
 import { MAJOR_ARCANA, YES_NO, tarotPicture, type TarotIcon } from "../data/tarot";
 
 interface Props {
@@ -51,6 +54,8 @@ interface Props {
 const { lang, level = 2, readingsBelow } = Astro.props;
 const NameTag = level === 3 ? "h3" : "h2";
 const t = useT(lang);
+// What a card says when it comes reversed: its own keywords and meaning (scripts/write-reversed.ts).
+const reversed = (n: number) => (reversedTexts[lang] as Record<string, { keys: string[]; meaning: string }>)[TAROT_SLUGS[n]!]!;
 // Our card back, as a small web image the CSS lays on every back.
 const back = await getImage({ src: cardBack, width: 300, format: "webp" });
 const ICONS: Record<TarotIcon, typeof Sun> = {
@@ -72,11 +77,12 @@ const spreads = [
 // What the script needs, in this language: each card's name (for screen readers: the face shows it but is hidden from
 // them), meaning and yes-or-no answer; the places of each kind; the lines it writes.
 const data = {
-  cards: Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], meaning: c.meaning[lang], answer: YES_NO[c.n] }])),
+  cards: Object.fromEntries(MAJOR_ARCANA.map((c) => [c.n, { name: c.name[lang], meaning: c.meaning[lang], reversed: reversed(c.n).meaning, answer: YES_NO[c.n] }])),
   spreads: Object.fromEntries(spreads.map((s) => [s.id, s.positions])),
   words: {
     draw: t("tarot.draw"), again: t("tarot.again"), verdict: t("tarot.verdict"), unclear: t("tarot.verdictUnclear"),
     yes: t("tarot.yes"), no: t("tarot.no"), maybe: t("tarot.maybe"),
+    reversed: t("tarot.reversed"),
   },
 };
 ---
@@ -113,7 +119,10 @@ const data = {
                 <span class="tc-num">{ROMAN[c.n]}</span>
                 <span class="tc-caption">
                   <span class="tc-name">{c.name[lang]}</span>
-                  <span class="tc-keys">{c.keys[lang].map((k, i) => <>{i > 0 && " "}<span>{i < 2 ? `${k} ·` : k}</span></>)}</span>
+                  <span class="tc-reversed">{t("tarot.reversed")}</span>
+                  {[c.keys[lang], reversed(c.n).keys].map((keys, r) => (
+                    <span class:list={["tc-keys", r ? "keys-reversed" : "keys-upright"]}>{keys.map((k, i) => <>{i > 0 && " "}<span>{i < 2 ? `${k} ·` : k}</span></>)}</span>
+                  ))}
                 </span>
               </span>
             </span>

@@ -97,10 +97,17 @@
     cards.forEach((c) => { c.style.transitionDelay = ""; c.disabled = false; });
   };
 
+  const isReversed = (card) => card.classList.contains("reversed");
+  // A reversed yes is no longer certain; a no and a maybe stay as they are.
+  const answerOf = (card) => {
+    const { answer } = texts[card.dataset.n];
+    return isReversed(card) && answer === "yes" ? "maybe" : answer;
+  };
+
   // A picked card's name and keywords take one or two lines each; give every caption the height of the tallest, so
-  // the three names start at the same height.
+  // the names start at the same height (a reversed card's stands at the top of the card, so it needs none of this).
   const evenCaptions = () => {
-    const caps = picked.map((c) => c.querySelector(".tc-caption"));
+    const caps = picked.filter((c) => !isReversed(c)).map((c) => c.querySelector(".tc-caption"));
     caps.forEach((k) => { k.style.minBlockSize = ""; });
     const most = Math.max(0, ...caps.map((k) => k.offsetHeight));
     caps.forEach((k) => { k.style.minBlockSize = `${most}px`; });
@@ -124,14 +131,15 @@
   const fill = () => {
     const yesno = kind === "yesno";
     picked.forEach((card, i) => {
+      card.classList.toggle("reversed", Math.random() < 1 / 3); // still face down: about one in three comes reversed
       const c = texts[card.dataset.n], box = slots[i].querySelector(".slot-text");
       slots[i].querySelector(".slot-label").textContent = positions[i];
-      box.querySelector(".slot-name").textContent = c.name;
-      box.querySelector(".slot-answer").textContent = yesno ? words[c.answer] : "";
-      box.querySelector(".slot-meaning").textContent = c.meaning;
+      box.querySelector(".slot-name").textContent = isReversed(card) ? `${c.name} (${words.reversed})` : c.name;
+      box.querySelector(".slot-answer").textContent = yesno ? words[answerOf(card)] : "";
+      box.querySelector(".slot-meaning").textContent = isReversed(card) ? c.reversed : c.meaning;
     });
     if (!yesno) return;
-    const count = (a) => picked.filter((card) => texts[card.dataset.n].answer === a).length;
+    const count = (a) => picked.filter((card) => answerOf(card) === a).length;
     const yes = count("yes"), no = count("no");
     verdict.textContent = yes === no ? words.unclear : words.verdict.replace("{answer}", words[yes > no ? "yes" : "no"]);
   };

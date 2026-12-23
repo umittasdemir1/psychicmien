@@ -36,9 +36,11 @@
   background: var(--bg-soft);
 }
 
-.sign-icon img {
-  inline-size: 78%;
-  block-size: 78%;
+.sign-icon img,
+.sign-hero-icon img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
 }
 
 /* In the square cards: a bigger icon, the name and dates close together under it. */
@@ -168,16 +170,11 @@
 .sign-hero-icon {
   display: grid;
   place-items: center;
-  inline-size: 6.5rem;
-  block-size: 6.5rem;
+  inline-size: 8rem;
+  block-size: 8rem;
   border-radius: 50%;
   background: var(--surface);
   box-shadow: var(--shadow-float);
-}
-
-.sign-hero-icon img {
-  inline-size: 70%;
-  block-size: 70%;
 }
 
 /* A sign's page: the day's horoscope and the profile under it read as one text, plain on the page. One size for
@@ -249,7 +246,7 @@ a.sign-tile:hover strong {
   text-underline-offset: 0.2em;
 }
 
-/* the sign in a white circle, as at the top of the page */
+/* the picture in a circle, as at the top of the page */
 .sign-tile .sign-icon {
   inline-size: 4.5rem;
   block-size: 4.5rem;

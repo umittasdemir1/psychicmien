@@ -5,7 +5,7 @@ import { LOCALE_META, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
 import { HOROSCOPE_PARTS, matchesOfDay, type HoroscopeDay } from "../lib/horoscopes";
-import { SIGN_NAMES, signIcon, type SignSlug } from "../lib/zodiac";
+import { SIGN_NAMES, type SignSlug } from "../lib/zodiac";
 
 interface Props { lang: Locale; sign: SignSlug; day?: HoroscopeDay; ahead?: 0 | 1 }
 const { lang, sign, day, ahead = 0 } = Astro.props;
@@ -28,7 +28,7 @@ const matches = day && matchesOfDay(sign, day.date);
     <>
     <h3>{t("horoscope.matches")}</h3>
     <SignTiles items={(["love", "friendship", "work"] as const).map((k) => ({
-      label: t(`horoscope.match.${k}`), value: SIGN_NAMES[lang][matches[k]], href: localeUrl(lang, `horoscope/${matches[k]}`), icon: signIcon(matches[k]),
+      label: t(`horoscope.match.${k}`), value: SIGN_NAMES[lang][matches[k]], href: localeUrl(lang, `horoscope/${matches[k]}`), art: `sign-${matches[k]}`,
     }))} />
     </>
   )}

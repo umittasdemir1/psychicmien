@@ -4,6 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import SignTiles from "../../../components/SignTiles.astro";
+import SignArt from "../../../components/SignArt.astro";
 import SignGrid from "../../../components/SignGrid.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -14,7 +15,7 @@ import HoroscopeTabs from "../../../components/HoroscopeTabs.astro";
 import NextDay from "../../../components/NextDay.astro";
 import { dayStart, horoscopeDays, type HoroscopeDay } from "../../../lib/horoscopes";
 import { breadcrumbLd, fitDescription, ldGraph, orgId } from "../../../lib/seo";
-import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../lib/zodiac";
+import { SIGN_NAMES, SIGN_SLUGS, signDateRange, type SignSlug } from "../../../lib/zodiac";
 import { fill, guide, paras, type GuideUi } from "../../../lib/guides";
 import { ZODIAC_FACTS } from "../../../lib/guides-source";
 
@@ -75,7 +76,7 @@ const articleLd = text && now ? {
       </nav>
     </div>
     <div class="container">
-      <span class="sign-hero-icon"><img src={signIcon(sign)} alt="" width="72" height="72" /></span>
+      <span class="sign-hero-icon"><SignArt name={`sign-${sign}`} size={128} eager /></span>
       <h1 class="sign-name">{name}</h1>
       <p class="eyebrow">{range}</p>
       <HoroscopeTabs lang={lang} sign={sign} />
@@ -96,9 +97,9 @@ const articleLd = text && now ? {
         <div class="sign-text">
           <h2>{fill(g.ui.about, { sign: name })}</h2>
           <SignTiles items={[
-            { label: g.ui.element, value: word(facts.element) },
-            { label: g.ui.modality, value: word(facts.modality) },
-            { label: g.ui.planet, value: word(facts.planet) },
+            { label: g.ui.element, value: word(facts.element), art: `element-${facts.element}` },
+            { label: g.ui.modality, value: word(facts.modality), art: `quality-${facts.modality}` },
+            { label: g.ui.planet, value: word(facts.planet), art: `planet-${facts.planet}` },
           ]} />
           {paras(profile.overview).map((p) => <p>{p}</p>)}
           <h3>{g.ui.strengths}</h3>
@@ -111,7 +112,7 @@ const articleLd = text && now ? {
           <p>{profile.work}</p>
           <h3>{g.ui.matches}</h3>
           <SignTiles items={(facts.matches as SignSlug[]).map((m) => ({
-            label: signDateRange(m, tag), value: SIGN_NAMES[lang][m], href: localeUrl(lang, `horoscope/${m}`), icon: signIcon(m),
+            label: signDateRange(m, tag), value: SIGN_NAMES[lang][m], href: localeUrl(lang, `horoscope/${m}`), art: `sign-${m}`,
           }))} />
         </div>
       </div>

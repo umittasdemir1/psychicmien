@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 51
+Son güncelleme: 2026-12-23 · Açık iş: 43 · Sıradaki yeni numara: 52
 
 ## Senin işlerin
 
@@ -24,7 +24,6 @@ Son güncelleme: 2026-12-23 · Açık iş: 44 · Sıradaki yeni numara: 51
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
-- [ ] **50. Burçlara yeni çizimler:** 12 burç ile element, nitelik ve gezegenler, toplam 29 görsel, tarot kartlarının tarzında. Masaüstündeki BurcGorselleri klasörünü ChatGPT'ye ver; bitince Claude siteye ekler.
 
 ## Claude'un işleri
 
@@ -72,3 +71,5 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **48. Burç yorumları gece yarısı yayında** (2026-12-23): Yarının yorumu bir gün önceden yazılıyor, sayfa gece yarısı kendiliğinden yeni güne geçiyor.
 - [x] **49. Burç yorumları uzadı** (2026-12-23): Her gün Genel, Aşk, İş ve para, Ruh hali; günün uyumlu burçları; yarının yorumu ayrı sayfada; sayfa kutusuz, tek düzen.
 - [x] **37. 56 minör tarot kartı** (2026-12-23): Resimleri ve beş dilde anlamlarıyla sitede; kartlar sayfasında artık 78 kart var.
+- [x] **50. Burç resimleri** (2026-12-23): 12 burç, 4 element, 3 nitelik ve 10 gezegen tarot tarzında yuvarlak resimlerle sitede.
+- [x] **51. Ücretsiz çekimde ters kartlar** (2026-12-23): Kartların yaklaşık üçte biri ters geliyor; adı kartın boş yerine düz yazılıyor, ters anlamı beş dilde.

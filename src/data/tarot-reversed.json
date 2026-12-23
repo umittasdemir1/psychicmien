@@ -1,0 +1,892 @@
+{
+ "en": {
+  "the-fool": {
+   "keys": [
+    "risk",
+    "hesitation",
+    "readiness"
+   ],
+   "meaning": "Check whether you're rushing in or waiting for a guarantee. Ask what information would actually change your choice."
+  },
+  "the-magician": {
+   "keys": [
+    "overpromising",
+    "scattered",
+    "proof"
+   ],
+   "meaning": "An impressive pitch can hide what you haven't tested. Pick one small thing you can show actually works."
+  },
+  "the-high-priestess": {
+   "keys": [
+    "outside noise",
+    "old fears",
+    "discernment"
+   ],
+   "meaning": "Separate what you noticed from what you feared or assumed. More opinions may not make your judgment clearer."
+  },
+  "the-empress": {
+   "keys": [
+    "overgiving",
+    "rest",
+    "creative space"
+   ],
+   "meaning": "Giving more may leave you with less to give. Make room for rest or an idea that's still rough."
+  },
+  "the-emperor": {
+   "keys": [
+    "rigidity",
+    "control",
+    "clear roles"
+   ],
+   "meaning": "Look at who's making decisions and which rules still help. You may need clearer roles or more room to choose."
+  },
+  "the-hierophant": {
+   "keys": [
+    "tradition",
+    "questioning",
+    "own values"
+   ],
+   "meaning": "Advice can be sound and still not fit your life. Keep what helps and try your own way."
+  },
+  "the-lovers": {
+   "keys": [
+    "mismatch",
+    "values",
+    "honesty"
+   ],
+   "meaning": "Keeping the peace may mean agreeing to something you don't want. Say where your wishes differ without assigning blame."
+  },
+  "the-chariot": {
+   "keys": [
+    "split focus",
+    "direction",
+    "progress"
+   ],
+   "meaning": "Working harder won't settle competing priorities. Choose the goal that matters to you and name one sign of progress."
+  },
+  "strength": {
+   "keys": [
+    "strain",
+    "support",
+    "boundaries"
+   ],
+   "meaning": "Staying composed can wear you out when support is thin. Give yourself a break or say what's bothering you."
+  },
+  "the-hermit": {
+   "keys": [
+    "solitude",
+    "withdrawal",
+    "perspective"
+   ],
+   "meaning": "Ask whether time alone is helping you think or keeping you stuck. Try some quiet or a conversation."
+  },
+  "wheel-of-fortune": {
+   "keys": [
+    "patterns",
+    "timing",
+    "setbacks"
+   ],
+   "meaning": "When a problem repeats, look past luck and blame. Notice what you couldn't control and where you had choices."
+  },
+  "justice": {
+   "keys": [
+    "fairness",
+    "missing facts",
+    "accountability"
+   ],
+   "meaning": "Before deciding what's fair, sort what you know from what you're assuming. If you made a mistake, name it."
+  },
+  "the-hanged-man": {
+   "keys": [
+    "delay",
+    "avoidance",
+    "impatience"
+   ],
+   "meaning": "Waiting can help if there's something left to learn. If you can't name it, try one small step."
+  },
+  "death": {
+   "keys": [
+    "adjustment",
+    "old habits",
+    "closure"
+   ],
+   "meaning": "Give yourself time to get used to what's changed. See whether an old habit still serves a purpose."
+  },
+  "temperance": {
+   "keys": [
+    "overdoing",
+    "swings",
+    "rhythm"
+   ],
+   "meaning": "Watch for commitments that leave you needing to cancel others. Try changing how often you say yes."
+  },
+  "the-devil": {
+   "keys": [
+    "old habits",
+    "shame",
+    "more choice"
+   ],
+   "meaning": "A familiar urge may still be there without deciding what you do. Notice where you have a little more choice."
+  },
+  "the-tower": {
+   "keys": [
+    "private doubts",
+    "workarounds",
+    "patchwork"
+   ],
+   "meaning": "Things can look fine while you're privately questioning them. Notice what works without you having to patch it up."
+  },
+  "the-star": {
+   "keys": [
+    "discouragement",
+    "comparison",
+    "small comforts"
+   ],
+   "meaning": "You don't have to feel hopeful on demand. Notice what makes today feel more like your own."
+  },
+  "the-moon": {
+   "keys": [
+    "uncertainty",
+    "fear",
+    "assumptions"
+   ],
+   "meaning": "Naming a fear may show how it shaped your reading of things. Leave what you can't explain open."
+  },
+  "the-sun": {
+   "keys": [
+    "quiet joy",
+    "expectations",
+    "approval"
+   ],
+   "meaning": "Enjoy what's good without making it look bigger than it is. It counts even if nobody else notices."
+  },
+  "judgement": {
+   "keys": [
+    "self doubt",
+    "criticism",
+    "learning"
+   ],
+   "meaning": "Replaying a mistake isn't the same as learning from it. Take what helps without making it a verdict on you."
+  },
+  "the-world": {
+   "keys": [
+    "loose ends",
+    "recognition",
+    "completion"
+   ],
+   "meaning": "Name what's actually left to do. If the work is done, missing recognition doesn't make it unfinished."
+  }
+ },
+ "es": {
+  "the-fool": {
+   "keys": [
+    "riesgo",
+    "vacilación",
+    "preparación"
+   ],
+   "meaning": "Revisa si vas con prisa o esperas una garantía. Pregúntate qué dato te haría cambiar de decisión."
+  },
+  "the-magician": {
+   "keys": [
+    "promesas",
+    "dispersión",
+    "prueba"
+   ],
+   "meaning": "Una buena presentación puede tapar lo que aún no probaste. Demuestra que funciona al menos una parte."
+  },
+  "the-high-priestess": {
+   "keys": [
+    "ruido externo",
+    "viejos miedos",
+    "criterio"
+   ],
+   "meaning": "Distingue lo que notaste de lo que temes o supones. Oír más opiniones quizá no te aclare nada."
+  },
+  "the-empress": {
+   "keys": [
+    "sobrecarga",
+    "descanso",
+    "creatividad"
+   ],
+   "meaning": "Dar de más puede dejarte sin energía. Haz espacio para descansar o probar una idea aún sin pulir."
+  },
+  "the-emperor": {
+   "keys": [
+    "rigidez",
+    "control",
+    "roles claros"
+   ],
+   "meaning": "Aclara quién decide y qué reglas siguen siendo útiles. Quizá necesites responsabilidades claras o más libertad para elegir."
+  },
+  "the-hierophant": {
+   "keys": [
+    "tradición",
+    "preguntas",
+    "valores"
+   ],
+   "meaning": "Un buen consejo no siempre encaja en tu vida. Quédate con lo útil y prueba a tu manera."
+  },
+  "the-lovers": {
+   "keys": [
+    "desacuerdo",
+    "valores",
+    "honestidad"
+   ],
+   "meaning": "Ceder para evitar una discusión puede alejarte de lo que quieres. Di en qué no coincides, sin reproches."
+  },
+  "the-chariot": {
+   "keys": [
+    "foco dividido",
+    "rumbo",
+    "avance"
+   ],
+   "meaning": "Esforzarte más no resuelve prioridades que compiten. Elige qué objetivo te importa y cómo sabrás que avanzas."
+  },
+  "strength": {
+   "keys": [
+    "tensión",
+    "apoyo",
+    "límites"
+   ],
+   "meaning": "Mantener la calma sin apoyo puede agotarte. Date un respiro o cuenta qué te está molestando."
+  },
+  "the-hermit": {
+   "keys": [
+    "soledad",
+    "aislamiento",
+    "perspectiva"
+   ],
+   "meaning": "Estar a solas puede aclararte las ideas o dejarte dándoles vueltas. Prueba un rato de calma o una charla."
+  },
+  "wheel-of-fortune": {
+   "keys": [
+    "patrones",
+    "momento",
+    "tropiezos"
+   ],
+   "meaning": "Cuando algo se repita, no lo atribuyas solo a la suerte. Separa lo que podías decidir del resto."
+  },
+  "justice": {
+   "keys": [
+    "equidad",
+    "datos ausentes",
+    "rectificación"
+   ],
+   "meaning": "Antes de juzgar, separa los hechos de tus suposiciones. Reconoce en qué te equivocaste, si fue el caso."
+  },
+  "the-hanged-man": {
+   "keys": [
+    "demora",
+    "evasión",
+    "impaciencia"
+   ],
+   "meaning": "Esperar tiene sentido si aún puedes aclarar algo. Si no sabes qué, da un paso pequeño."
+  },
+  "death": {
+   "keys": [
+    "adaptación",
+    "viejos hábitos",
+    "cierre"
+   ],
+   "meaning": "Adaptarte a un cambio lleva tiempo. Mira si alguna costumbre de la etapa anterior todavía te sirve."
+  },
+  "temperance": {
+   "keys": [
+    "exceso",
+    "vaivenes",
+    "ritmo"
+   ],
+   "meaning": "Aceptar demasiado puede obligarte a cancelar otros planes. Reduce la frecuencia de los compromisos que te dejan sin tiempo."
+  },
+  "the-devil": {
+   "keys": [
+    "hábitos",
+    "vergüenza",
+    "margen"
+   ],
+   "meaning": "Sentir la tentación de siempre no te obliga a ceder. Observa dónde puedes elegir una respuesta distinta."
+  },
+  "the-tower": {
+   "keys": [
+    "dudas privadas",
+    "remiendos",
+    "fragilidad"
+   ],
+   "meaning": "Aunque todo parezca ir bien, quizá tengas dudas. Identifica qué funciona sin que tengas que ponerle parches."
+  },
+  "the-star": {
+   "keys": [
+    "desánimo",
+    "comparación",
+    "consuelo"
+   ],
+   "meaning": "No tienes que recuperar el ánimo a la fuerza. Busca algo que haga que un rato del día sea tuyo."
+  },
+  "the-moon": {
+   "keys": [
+    "incertidumbre",
+    "miedo",
+    "suposiciones"
+   ],
+   "meaning": "Nombrar un miedo puede mostrarte cómo influyó en tu interpretación. Deja abierta la pregunta si aún no tienes respuesta."
+  },
+  "the-sun": {
+   "keys": [
+    "alegría serena",
+    "expectativas",
+    "aprobación"
+   ],
+   "meaning": "Disfruta lo bueno sin exagerar lo que significa. También vale aunque nadie más lo note."
+  },
+  "judgement": {
+   "keys": [
+    "duda personal",
+    "autocrítica",
+    "aprendizaje"
+   ],
+   "meaning": "Repasar un error no equivale a aprender de él. Saca una lección sin convertirla en un juicio sobre ti."
+  },
+  "the-world": {
+   "keys": [
+    "pendientes",
+    "reconocimiento",
+    "cierre"
+   ],
+   "meaning": "Enumera las tareas que de verdad quedan pendientes. Si ya terminaste, que nadie lo reconozca no cambia eso."
+  }
+ },
+ "tr": {
+  "the-fool": {
+   "keys": [
+    "risk",
+    "tereddüt",
+    "hazırlık"
+   ],
+   "meaning": "Acele mi ediyorsun, yoksa garanti ararken yerinde mi sayıyorsun? Hangi bilginin seçimini değiştireceğini kendine sor."
+  },
+  "the-magician": {
+   "keys": [
+    "büyük vaatler",
+    "dağınıklık",
+    "kanıt"
+   ],
+   "meaning": "Etkileyici sözler, denenmemiş bir fikri sağlam gösterebilir. Fikrin küçük bir parçasını seç ve işe yaradığını göster."
+  },
+  "the-high-priestess": {
+   "keys": [
+    "dış sesler",
+    "eski korkular",
+    "sezgi"
+   ],
+   "meaning": "Duydukların çoğaldıkça kendi fikrini duymak zorlaşabilir. Gerçekte fark ettiğin şeyi korkundan ve varsayımlarından ayırmayı dene."
+  },
+  "the-empress": {
+   "keys": [
+    "fazla özveri",
+    "dinlenme",
+    "ham fikir"
+   ],
+   "meaning": "Herkese yetişmeye çalıştığında kendine ayıracak gücün kalmayabilir. Dinlenmeye ya da ham bir fikirle uğraşmaya vakit ayır."
+  },
+  "the-emperor": {
+   "keys": [
+    "katılık",
+    "kontrol",
+    "sorumluluk"
+   ],
+   "meaning": "Kararı kimin verdiğine ve hangi kuralların hâlâ işe yaradığına bak. Sorumlulukları netleştirmen ya da daha serbest davranman gerekebilir."
+  },
+  "the-hierophant": {
+   "keys": [
+    "gelenek",
+    "sorgulama",
+    "değerler"
+   ],
+   "meaning": "Yerinde bir öğüt bile senin hayatına uymayabilir. İşine yarayanı al, uymayan yerde kendi yöntemini dene."
+  },
+  "the-lovers": {
+   "keys": [
+    "uyuşmazlık",
+    "değerler",
+    "dürüstlük"
+   ],
+   "meaning": "Huzur bozulmasın diye istemediğin bir şeye razı oluyor olabilirsin. Kimseyi suçlamadan senin ne istediğini söyle."
+  },
+  "the-chariot": {
+   "keys": [
+    "dağınık odak",
+    "yön",
+    "ilerleme"
+   ],
+   "meaning": "Daha çok çalışmak, çelişen öncelikleri uzlaştırmaz. Senin için önemli olan hedefi seç ve ilerlediğini nasıl anlayacağını belirle."
+  },
+  "strength": {
+   "keys": [
+    "zorlanma",
+    "destek",
+    "sınırlar"
+   ],
+   "meaning": "Destek görmeden sakin kalmaya çalışmak seni yorabilir. Biraz soluklan ya da seni neyin rahatsız ettiğini söyle."
+  },
+  "the-hermit": {
+   "keys": [
+    "yalnızlık",
+    "içe kapanma",
+    "bakış açısı"
+   ],
+   "meaning": "Yalnız kalınca düşüncelerin netleşiyor mu, yoksa aynı yerde mi dönüyorsun? Biraz sessizlik ya da güvendiğin biriyle konuşmak iyi gelebilir."
+  },
+  "wheel-of-fortune": {
+   "keys": [
+    "tekrar",
+    "zamanlama",
+    "aksilik"
+   ],
+   "meaning": "Aynı sorun yeniden karşına çıktığında her şeyi şansa bağlama, kendini de suçlama. Elinde olanla olmayanı birbirinden ayır."
+  },
+  "justice": {
+   "keys": [
+    "hakkaniyet",
+    "eksik bilgi",
+    "sorumluluk"
+   ],
+   "meaning": "Neyin adil olduğuna karar vermeden önce bildiklerinle tahminlerini ayır. Yanıldıysan, hatanın ne olduğunu açıkça söyle."
+  },
+  "the-hanged-man": {
+   "keys": [
+    "gecikme",
+    "kaçınma",
+    "sabırsızlık"
+   ],
+   "meaning": "Beklemek sana yeni bir şey gösterecekse acele etme. Ne öğreneceğini bilmiyorsan, küçük bir adım atmayı dene."
+  },
+  "death": {
+   "keys": [
+    "uyum",
+    "alışkanlık",
+    "kapanış"
+   ],
+   "meaning": "Değişen düzene alışmak için kendine biraz zaman tanı. Eski bir alışkanlığın bugün hâlâ işine yarayıp yaramadığına bak."
+  },
+  "temperance": {
+   "keys": [
+    "aşırılık",
+    "gelgit",
+    "ritim"
+   ],
+   "meaning": "Üstlendiğin bir iş yüzünden başka planlarını iptal edip duruyor musun? O işe daha seyrek evet demeyi dene."
+  },
+  "the-devil": {
+   "keys": [
+    "alışkanlık",
+    "utanç",
+    "seçim payı"
+   ],
+   "meaning": "Tanıdık bir istek duyman, ona uymak zorunda olduğun anlamına gelmez. Nerede eskisinden farklı davranabildiğine dikkat et."
+  },
+  "the-tower": {
+   "keys": [
+    "gizli kuşku",
+    "idare etme",
+    "geçici çözüm"
+   ],
+   "meaning": "Dışarıdan her şey yolunda görünse de içinde kuşku olabilir. Sen sürekli araya girmeden nelerin yürüdüğüne bak."
+  },
+  "the-star": {
+   "keys": [
+    "isteksizlik",
+    "kıyas",
+    "küçük sevinç"
+   ],
+   "meaning": "Umutlu hissetmek için kendini zorlaman gerekmiyor. Bugün neye vakit ayırdığında günün biraz daha sana ait olduğunu hissettiğine bak."
+  },
+  "the-moon": {
+   "keys": [
+    "belirsizlik",
+    "korku",
+    "varsayım"
+   ],
+   "meaning": "Korkuna ad koymak, durumu neden öyle yorumladığını anlamana yardım edebilir. Açıklayamadığın şeyler için hemen bir sonuca varman gerekmiyor."
+  },
+  "the-sun": {
+   "keys": [
+    "sade neşe",
+    "beklenti",
+    "onay"
+   ],
+   "meaning": "Hoşuna giden şeyi olduğundan büyük göstermeden de tadını çıkarabilirsin. Kimse fark etmese de senin aldığın keyif azalmaz."
+  },
+  "judgement": {
+   "keys": [
+    "kendine kuşku",
+    "eleştiri",
+    "ders çıkarma"
+   ],
+   "meaning": "Bir hatayı zihninde yeniden yaşamak, ondan ders çıkarmakla aynı şey değil. İşine yarayan dersi al, kendini o hatayla tanımlama."
+  },
+  "the-world": {
+   "keys": [
+    "son adım",
+    "takdir",
+    "tamamlanma"
+   ],
+   "meaning": "Gerçekte neyin eksik kaldığını açıkça söyle. Yapacak bir şey kalmadıysa, beklediğin takdirin gelmemesi işi yarım bırakmaz."
+  }
+ },
+ "ar": {
+  "the-fool": {
+   "keys": [
+    "مخاطرة",
+    "تردّد",
+    "استعداد"
+   ],
+   "meaning": "هل تمضي على عجل أم تنتظر ضمانًا لا يأتي؟ ما المعلومة التي قد تغيّر اختيارك فعلًا؟"
+  },
+  "the-magician": {
+   "keys": [
+    "وعود زائدة",
+    "تشتّت",
+    "دليل"
+   ],
+   "meaning": "الكلام المقنع قد يخفي تفاصيل لم تختبرها بعد. تجربة صغيرة تكفي لتبيّن لك ما ينجح فعلًا."
+  },
+  "the-high-priestess": {
+   "keys": [
+    "ضجيج الآراء",
+    "مخاوف قديمة",
+    "تمييز"
+   ],
+   "meaning": "لكلٍّ مما لاحظته وما خشيته وما افترضته وزن مختلف. كثرة الآراء قد لا تجعل حكمك أوضح."
+  },
+  "the-empress": {
+   "keys": [
+    "عطاء مفرط",
+    "راحة",
+    "فسحة للإبداع"
+   ],
+   "meaning": "الإفراط في العطاء قد يستنزف طاقتك بدل أن يزيد ما تقدّمه. ربما تحتاج الآن إلى راحة أو وقت لفكرة وليدة."
+  },
+  "the-emperor": {
+   "keys": [
+    "تشدّد",
+    "تحكّم",
+    "أدوار واضحة"
+   ],
+   "meaning": "مَن يتّخذ القرار، وأيّ القواعد ما زالت تنفعك؟ قد تحتاج إلى أدوار أوضح أو مساحة أوسع للاختيار."
+  },
+  "the-hierophant": {
+   "keys": [
+    "تقاليد",
+    "تساؤل",
+    "قيمك الخاصة"
+   ],
+   "meaning": "النصيحة قد تكون صائبة من دون أن تناسب ظروفك. يمكنك الأخذ بما يفيدك وتجربة ما يوافق قيمك."
+  },
+  "the-lovers": {
+   "keys": [
+    "اختلاف",
+    "قيم",
+    "صراحة"
+   ],
+   "meaning": "تفادي الخلاف قد يدفعك إلى قبول ما لا تريده. يمكنك توضيح موضع الاختلاف من دون لوم أحد."
+  },
+  "the-chariot": {
+   "keys": [
+    "تضارب أولويات",
+    "اتجاه",
+    "تقدّم"
+   ],
+   "meaning": "مزيد من الجهد لن يحسم تضارب الأولويات. أيّ هدف يهمّك الآن، وما العلامة التي تدلّ على تقدّمك؟"
+  },
+  "strength": {
+   "keys": [
+    "إرهاق",
+    "دعم",
+    "حدود"
+   ],
+   "meaning": "الحفاظ على هدوئك قد يرهقك حين يقلّ الدعم. ربما تفيدك استراحة أو فرصة لتقول ما يزعجك."
+  },
+  "the-hermit": {
+   "keys": [
+    "خلوة",
+    "انسحاب",
+    "وضوح"
+   ],
+   "meaning": "خلوتك قد تصفّي ذهنك أو تُبقيك عند السؤال نفسه. ما الذي يفيدك الآن: قليل من الهدوء أم حديث؟"
+  },
+  "wheel-of-fortune": {
+   "keys": [
+    "أنماط",
+    "توقيت",
+    "تعثّر"
+   ],
+   "meaning": "تكرار المشكلة لا يفسّره الحظ أو اللوم وحدهما. أين كانت الظروف خارج سيطرتك، وأين كان لك خيار؟"
+  },
+  "justice": {
+   "keys": [
+    "إنصاف",
+    "حقائق ناقصة",
+    "مسؤولية"
+   ],
+   "meaning": "قبل أن تحكم بما هو منصف، ميّز بين ما تعرفه وما تفترضه. وإن أخطأت، فحدّد موضع الخطأ."
+  },
+  "the-hanged-man": {
+   "keys": [
+    "تأجيل",
+    "تجنّب",
+    "نفاد الصبر"
+   ],
+   "meaning": "للتريّث فائدة حين يبقى ما يمكن تعلّمه. إن لم يتضح ما تنتظره، فقد تفيدك خطوة صغيرة."
+  },
+  "death": {
+   "keys": [
+    "تأقلم",
+    "عادات قديمة",
+    "ختام"
+   ],
+   "meaning": "التأقلم مع ما تغيّر قد يحتاج إلى بعض الوقت. هل ما زالت إحدى عاداتك القديمة تنفعك اليوم؟"
+  },
+  "temperance": {
+   "keys": [
+    "إفراط",
+    "تأرجح",
+    "وتيرة"
+   ],
+   "meaning": "تزاحم الالتزامات قد يدفعك إلى إلغاء بعضها رغم أهميتها لك. ربما يفيدك أن تقلّل من قبول الطلبات."
+  },
+  "the-devil": {
+   "keys": [
+    "عادات قديمة",
+    "خجل",
+    "خيارات أوسع"
+   ],
+   "meaning": "الإغراء المألوف قد يبقى من دون أن يملي عليك تصرّفك. أين صار لك مجال أوسع للاختيار؟"
+  },
+  "the-tower": {
+   "keys": [
+    "شكوك مكتومة",
+    "حلول مؤقتة",
+    "ترقيع"
+   ],
+   "meaning": "قد يبدو كل شيء على ما يرام رغم شكوكك. ما الذي يستمرّ من دون أن تتدخّل لإصلاحه كل مرة؟"
+  },
+  "the-star": {
+   "keys": [
+    "إحباط",
+    "مقارنة",
+    "راحة بسيطة"
+   ],
+   "meaning": "ليس عليك أن تستحضر التفاؤل متى طُلب منك ذلك. ما الشيء البسيط الذي يجعل يومك أقرب إلى ما تريده؟"
+  },
+  "the-moon": {
+   "keys": [
+    "غموض",
+    "خوف",
+    "افتراضات"
+   ],
+   "meaning": "تسمية خوفك قد توضح كيف أثّر في فهمك للموقف. لا بأس بأن يبقى ما لا تفهمه بلا تفسير."
+  },
+  "the-sun": {
+   "keys": [
+    "فرح هادئ",
+    "توقّعات",
+    "استحسان"
+   ],
+   "meaning": "يمكنك الاستمتاع بما يسرّك من دون المبالغة في وصفه. للفرح البسيط قيمته حتى لو لم يلحظه أحد."
+  },
+  "judgement": {
+   "keys": [
+    "شكّ بالنفس",
+    "نقد",
+    "تعلّم"
+   ],
+   "meaning": "استعادة الخطأ في ذهنك لا تعني أنك تتعلّم منه. ما الذي يفيدك منه من دون أن تحكم على نفسك؟"
+  },
+  "the-world": {
+   "keys": [
+    "أمور عالقة",
+    "تقدير",
+    "اكتمال"
+   ],
+   "meaning": "ما الذي بقي عليك فعله تحديدًا؟ إذا أنهيت العمل، فغياب التقدير لا يعني أن فيه نقصًا."
+  }
+ },
+ "ru": {
+  "the-fool": {
+   "keys": [
+    "риск",
+    "колебания",
+    "готовность"
+   ],
+   "meaning": "Проверьте, не торопитесь ли вы или, наоборот, ждёте гарантий. Какой ответ мог бы изменить ваше решение?"
+  },
+  "the-magician": {
+   "keys": [
+    "обещания",
+    "разброс",
+    "проверка"
+   ],
+   "meaning": "Красивые обещания могут скрывать то, что ещё не проверено. Покажите на одном небольшом примере, что действительно работает."
+  },
+  "the-high-priestess": {
+   "keys": [
+    "чужой шум",
+    "давние страхи",
+    "ясность"
+   ],
+   "meaning": "Чужие мнения не всегда помогают вам разобраться. Отделите то, что вы заметили, от догадок и давних страхов."
+  },
+  "the-empress": {
+   "keys": [
+    "забота",
+    "отдых",
+    "новые идеи"
+   ],
+   "meaning": "Забота о других может отнимать больше сил, чем вы замечаете. Оставьте время на отдых или дайте новой идее развиться."
+  },
+  "the-emperor": {
+   "keys": [
+    "жёсткость",
+    "контроль",
+    "ясные роли"
+   ],
+   "meaning": "Уточните, кто принимает решения и какие правила ещё полезны. Возможно, вам нужно чётче разделить обязанности или свободнее действовать."
+  },
+  "the-hierophant": {
+   "keys": [
+    "традиция",
+    "сомнение",
+    "свои принципы"
+   ],
+   "meaning": "Дельный совет не обязательно подходит именно вам. Возьмите из него то, что помогает, а в остальном попробуйте по-своему."
+  },
+  "the-lovers": {
+   "keys": [
+    "разногласия",
+    "ценности",
+    "честность"
+   ],
+   "meaning": "Уступая ради мира, вы можете согласиться на то, чего не хотите. Скажите без упрёков, в чём ваши желания расходятся."
+  },
+  "the-chariot": {
+   "keys": [
+    "разные цели",
+    "направление",
+    "продвижение"
+   ],
+   "meaning": "Лишние усилия не помогут вам, если цели друг другу мешают. Выберите главную и решите, что будет признаком продвижения."
+  },
+  "strength": {
+   "keys": [
+    "напряжение",
+    "поддержка",
+    "границы"
+   ],
+   "meaning": "Держаться изо всех сил утомительно, особенно если поддержки мало. Позвольте себе передышку или скажите, что вас тяготит."
+  },
+  "the-hermit": {
+   "keys": [
+    "уединение",
+    "замкнутость",
+    "взгляд со стороны"
+   ],
+   "meaning": "Оцените, помогает ли вам уединение или мысли снова идут по кругу. Что сейчас полезнее: побыть в тишине или поговорить?"
+  },
+  "wheel-of-fortune": {
+   "keys": [
+    "повторы",
+    "момент",
+    "задержки"
+   ],
+   "meaning": "Если трудность повторяется, не спешите винить себя или случай. Разберите, что от вас не зависело и где был выбор."
+  },
+  "justice": {
+   "keys": [
+    "честная оценка",
+    "пробелы",
+    "ответственность"
+   ],
+   "meaning": "Прежде чем судить, отделите известное вам от предположений. Если ошибка с вашей стороны всё же была, назовите её прямо."
+  },
+  "the-hanged-man": {
+   "keys": [
+    "ожидание",
+    "отсрочка",
+    "нетерпение"
+   ],
+   "meaning": "Пауза полезна, пока вы понимаете, что ещё может проясниться. Если ждать больше нечего, попробуйте сделать небольшой шаг."
+  },
+  "death": {
+   "keys": [
+    "перемены",
+    "привычки",
+    "завершение"
+   ],
+   "meaning": "Дайте себе время освоиться с переменами, не требуя быстрых результатов. Подумайте, чем вам сейчас служит привычка из прошлого."
+  },
+  "temperance": {
+   "keys": [
+    "перегрузка",
+    "перепады",
+    "ритм"
+   ],
+   "meaning": "Проследите, не приходится ли вам отменять планы из-за новых обязательств. Попробуйте соглашаться реже, чтобы оставалось время на остальное."
+  },
+  "the-devil": {
+   "keys": [
+    "привычная тяга",
+    "стыд",
+    "выбор"
+   ],
+   "meaning": "Привычная тяга может никуда не деться, но вам не обязательно ей следовать. Заметьте, когда вам уже легче поступить иначе."
+  },
+  "the-tower": {
+   "keys": [
+    "сомнения",
+    "обходные пути",
+    "временные меры"
+   ],
+   "meaning": "За видимым порядком могут скрываться сомнения, которыми вы пока не делитесь. Посмотрите, что работает без ваших постоянных поправок."
+  },
+  "the-star": {
+   "keys": [
+    "уныние",
+    "сравнение",
+    "малые радости"
+   ],
+   "meaning": "Вам не нужно заставлять себя верить в лучшее. Найдите в сегодняшнем дне что-то приятное именно для вас."
+  },
+  "the-moon": {
+   "keys": [
+    "неясность",
+    "страх",
+    "догадки"
+   ],
+   "meaning": "Назовите свой страх, чтобы понять, как он повлиял на ваше восприятие. Не спешите объяснять то, что пока неясно."
+  },
+  "the-sun": {
+   "keys": [
+    "тихая радость",
+    "ожидания",
+    "одобрение"
+   ],
+   "meaning": "Порадуйтесь тому хорошему, что есть, не стараясь никого впечатлить. Даже если никто этого не заметит, ваша радость не менее важна."
+  },
+  "judgement": {
+   "keys": [
+    "неуверенность",
+    "самокритика",
+    "выводы"
+   ],
+   "meaning": "Раз за разом вспоминать ошибку не значит учиться на ней. Подумайте, что можно сделать иначе, вместо того чтобы осуждать себя."
+  },
+  "the-world": {
+   "keys": [
+    "остаток дел",
+    "признание",
+    "итог"
+   ],
+   "meaning": "Перечислите только то, что вам ещё действительно нужно сделать. Если дел больше нет, чужое молчание не отменяет результата."
+  }
+ }
+}

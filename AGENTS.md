@@ -106,7 +106,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   and the panel's `src/lib/wizy/{delivery,mails}.ts`; the shared look is `frame()` in `api/src/email.ts`. A promise
   in an email must match the delivery and refund policies.
 - **Guides** (2026-12-22): tarot card meanings (`/{lang}/tarot-cards/`, `/{lang}/tarot-cards/{card}/`; all 78 cards since
-  2026-12-23: numbers and slugs in `guides-source.ts`, names and yes-or-no answers in `src/data/tarot.ts`; the free draw uses the 22 majors), the zodiac
+  2026-12-23: numbers and slugs in `guides-source.ts`, names and yes-or-no answers in `src/data/tarot.ts`; the free draw uses the 22 majors, about one in three reversed: `src/data/tarot-reversed.json`), the zodiac
   profile on each sign page, the Turkish coffee guide and symbol dictionary (`/{lang}/coffee-reading/`, `…/symbols/`) and
   the "which reading" quiz (`/{lang}/which-reading/`). Their words are in `src/data/guides/{lang}.json`, written once by
   `npm run gen:guides` (English, then translated; a part already there is kept) and edited by hand since; what does not
@@ -164,6 +164,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   reading type: the type choice on All Categories; the PNG originals stay local, git-ignored). Pages use them only
   through `astro:assets` (`Banner.astro`, `Spot.astro`, `<Image>`),
   which build the sizes a screen loads; never link the masters directly.
+- **Sign pictures** (2026-12-23): the signs, elements, qualities and planets are round illustrations in the tarot deck's
+  style, `src/assets/signs/` through `SignArt.astro`.
 - **One screen per section:** on every page and device, each top-level section of `<main>` is at least one screen tall,
   its content centred and sized to the screen (`src/styles/sections.css`; `--chrome`/`--bar` measured in
   `Base.astro`). An inner page's heading and its first content share the first screen in a `<div class="screen">`.
