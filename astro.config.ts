@@ -32,9 +32,14 @@ const legalTexts = (() => {
   } catch { return new Set<string>(); }
 })();
 
-// The day the current horoscopes were written (sitemap lastmod of the sign pages).
+// When the current horoscopes' day began, in Türkiye (sitemap lastmod of the sign pages; the file also holds the next day).
 const horoscopeDay = (() => {
-  try { return JSON.parse(readFileSync(new URL("./src/data/horoscopes/daily.json", import.meta.url), "utf8")).generatedAt ?? undefined; }
+  try {
+    const { days } = JSON.parse(readFileSync(new URL("./src/data/horoscopes/daily.json", import.meta.url), "utf8")) as { days: { date: string }[] };
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date());
+    const day = days.map((d) => d.date).filter((d) => d <= today).sort().at(-1);
+    return day ? `${day}T00:00:00+03:00` : undefined;
+  }
   catch { return undefined; }
 })();
 

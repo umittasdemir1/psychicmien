@@ -8,7 +8,8 @@ import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { popularListings, readingForSign } from "../../../lib/shop";
-import { daily, horoscopeFor } from "../../../lib/horoscopes";
+import NextDay from "../../../components/NextDay.astro";
+import { dayStart, horoscopeDays, type HoroscopeDay } from "../../../lib/horoscopes";
 import { breadcrumbLd, fitDescription, ldGraph, orgId } from "../../../lib/seo";
 import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon, type SignSlug } from "../../../lib/zodiac";
 import { fill, guide, paras, type GuideUi } from "../../../lib/guides";
@@ -24,7 +25,9 @@ const t = useT(lang);
 const tag = LOCALE_META[lang].tag;
 const name = SIGN_NAMES[lang][sign];
 const range = signDateRange(sign, tag);
-const text = horoscopeFor(lang, sign);
+const { now, next } = horoscopeDays(lang);
+const text = now?.texts[lang]?.[sign];
+const nextText = next?.texts[lang]?.[sign];
 // The shop's reading for this sign if it has one, otherwise its most popular tarot reading.
 const reading = readingForSign(SIGN_NAMES.en[sign]) ?? popularListings.find((l) => /tarot/i.test(l.title));
 // The sign's lasting profile (src/data/guides): element, quality, ruling planet, character, love, work, best matches.
@@ -32,9 +35,8 @@ const g = guide(lang);
 const profile = g.sign(sign);
 const facts = ZODIAC_FACTS[sign]!;
 const word = (k: string) => g.ui[k as keyof GuideUi] ?? k;
-const dateLabel = daily.date
-  ? new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${daily.date}T00:00:00Z`))
-  : null;
+const dayLabel = (d: HoroscopeDay) => new Intl.DateTimeFormat(tag, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`));
+const dateLabel = now ? dayLabel(now) : null;
 // "Aquarius horoscope today", as people search for it: the heading over the day's text and the start of the description.
 const signToday = t("horoscope.signToday", { sign: name });
 const description = fitDescription(text ? `${signToday} (${range}): ${text}` : `${signToday} (${range})`);
@@ -44,14 +46,14 @@ const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("horoscope.title"), href: localeUrl(lang, "horoscope") },
   { name, href: localeUrl(lang, `horoscope/${sign}`) },
 ]);
-// Today's text as an article, dated with the day it was written for (it changes every day at the same address).
-const articleLd = text && daily.date ? {
+// Today's text as an article, dated with the start of the day it was written for (it changes every day at the same address).
+const articleLd = text && now ? {
   "@type": "Article",
   headline: `${signToday}${dateLabel ? ` · ${dateLabel}` : ""}`,
   description,
   inLanguage: tag,
-  datePublished: daily.generatedAt ?? `${daily.date}T00:00:00Z`,
-  dateModified: daily.generatedAt ?? `${daily.date}T00:00:00Z`,
+  datePublished: dayStart(now),
+  dateModified: dayStart(now),
   mainEntityOfPage: pageUrl,
   image: new URL("/images/og.jpg", Astro.site).href,
   author: { "@id": orgId(Astro.site) },
@@ -83,9 +85,12 @@ const articleLd = text && daily.date ? {
       <article class="reading-text">
         <header>
           <h2>{signToday}</h2>
-          {dateLabel && <time class="muted" datetime={daily.date}>{dateLabel}</time>}
+          {now && <time class="muted" datetime={now.date}>{dateLabel}</time>}
+          {now && next && nextText && <template data-next-day><time class="muted" datetime={next.date}>{dayLabel(next)}</time></template>}
         </header>
         <p>{text ?? t("horoscope.pending")}</p>
+        {nextText && <template data-next-day><p>{nextText}</p></template>}
+        <NextDay lang={lang} />
       </article>
     </div>
   </section>

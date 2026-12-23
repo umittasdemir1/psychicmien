@@ -1,14 +1,14 @@
 /**
- * Writes the day's 12 horoscopes in every site language to src/data/horoscopes/daily.json.
+ * Writes the horoscopes of today and tomorrow (Türkiye's days) in every site language to src/data/horoscopes/daily.json.
  *
- * Runs in GitHub Actions once a day just after 00:00 UTC. One OpenAI request writes the English texts, then one
- * request per other language translates them (5 requests a day). A language whose translation fails is left out and
- * its pages show the "on its way" message; the run fails only when the English texts cannot be produced.
+ * Runs in GitHub Actions a few times a day; a day already written is left alone, so a second run costs nothing. One
+ * OpenAI request writes the English texts, then one request per other language translates them (5 requests a day). A
+ * translation that fails is tried again by the next run; the run fails only when the English texts cannot be produced.
  *
  * Env: OPENAI_API_KEY, OPENAI_MODEL (required, no default), optional OPENAI_EFFORT (reasoning effort).
- * Optional argument --date=YYYY-MM-DD (default: today, UTC).
+ * Optional argument --date=YYYY-MM-DD: writes that day again.
  */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { LOCALES, type Locale } from "../src/i18n/locales.ts";
 import { SIGN_NAMES, SIGN_SLUGS, type SignSlug } from "../src/lib/zodiac.ts";
 
@@ -71,20 +71,20 @@ function complete(raw: Record<string, unknown>, what: string): Texts {
   return out;
 }
 
-async function main() {
-  const date = arg("date") ?? new Date().toISOString().slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Bad --date: ${date}`);
-  const weekday = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+interface Day { date: string; generatedAt: string; texts: Partial<Record<Locale, Texts>> }
 
+/** Writes what a day still misses: the English texts, then every translation not there yet. */
+async function write(date: string, had?: Day): Promise<Day> {
+  const weekday = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
   const signs = SIGN_SLUGS.map((s) => `"${s}" (${SIGN_NAMES.en[s]})`).join(", ");
-  const en = complete(
+  const en = had?.texts.en ?? complete(
     await ask(SYSTEM, `Write the horoscopes for ${weekday}, ${date}. Return a JSON object whose keys are exactly: ${signs}. Each value is that sign's horoscope text.`),
     "English",
   );
 
-  const texts: Partial<Record<Locale, Texts>> = { en };
+  const texts: Day["texts"] = { ...had?.texts, en };
   for (const lang of LOCALES) {
-    if (lang === "en") continue;
+    if (texts[lang]) continue;
     try {
       const raw = await ask(
         `You are a professional translator for a psychic and tarot website. Translate naturally for native ${LANGUAGE_NAMES[lang]} readers, keeping the warm, personal tone. Keep the same JSON keys. Answer with a JSON object only.`,
@@ -96,9 +96,28 @@ async function main() {
       console.error(`${LANGUAGE_NAMES[lang]} skipped: ${e instanceof Error ? e.message : e}`);
     }
   }
-
-  await writeFile(OUT, JSON.stringify({ date, generatedAt: new Date().toISOString(), texts }, null, 1) + "\n");
   console.log(`Horoscopes for ${date}: ${Object.keys(texts).join(", ")}`);
+  return { date, generatedAt: new Date().toISOString(), texts };
+}
+
+/** The day in Türkiye, `add` days from now. */
+const day = (add: number) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date(Date.now() + add * 86_400_000));
+
+async function main() {
+  const forced = arg("date");
+  if (forced && !/^\d{4}-\d{2}-\d{2}$/.test(forced)) throw new Error(`Bad --date: ${forced}`);
+
+  // Yesterday stays: west of Türkiye it is still that day for a while.
+  const { days } = JSON.parse(await readFile(OUT, "utf8")) as { days: Day[] };
+  const kept = new Map(days.filter((d) => d.date >= day(-1)).map((d) => [d.date, d]));
+  const save = () => writeFile(OUT, JSON.stringify({ days: [...kept.values()].sort((a, b) => a.date.localeCompare(b.date)) }, null, 1) + "\n");
+  await save();
+  for (const date of forced ? [forced] : [day(0), day(1)]) {
+    const had = forced ? undefined : kept.get(date);
+    if (had && LOCALES.every((l) => had.texts[l])) { console.log(`Horoscopes for ${date}: already written`); continue; }
+    kept.set(date, await write(date, had));
+    await save();
+  }
 }
 
 main().catch((e: unknown) => {

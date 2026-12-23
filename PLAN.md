@@ -243,6 +243,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [ ] #46 **[Sen]** WZ120005 ile WZ120010'un İngilizce ve Rusça adı + alt satırı aynı: panelde birini değiştir.
 - [x] #47 **[Sen + Ben]** (2026-12-23) Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
       Search Console API açıldı, umit@wizyclub.com mülke sahip olarak eklendi; izin `D:\mcp-gsc\izin.py` ile verilir.
+- [x] #48 **[Ben]** (2026-12-23) Horoscopes on time: GitHub ran the 00:05 UTC job at 04:45-06:33 every day. Written a day ahead now, both days in the page, switched at midnight (`NextDay.astro`).
 - [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).
 
 ## 7. Sonra (ayrıca karar)

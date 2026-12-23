@@ -6,7 +6,8 @@ import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { breadcrumbLd, ldGraph } from "../../../lib/seo";
 import { useT } from "../../../i18n/ui";
-import { daily, horoscopeFor } from "../../../lib/horoscopes";
+import NextDay from "../../../components/NextDay.astro";
+import { horoscopeDays, type HoroscopeDay } from "../../../lib/horoscopes";
 import { SIGN_NAMES, SIGN_SLUGS, signDateRange, signIcon } from "../../../lib/zodiac";
 
 export const getStaticPaths = localePaths;
@@ -14,9 +15,8 @@ export const getStaticPaths = localePaths;
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const tag = LOCALE_META[lang].tag;
-const dateLabel = daily.date
-  ? new Intl.DateTimeFormat(tag, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${daily.date}T00:00:00Z`))
-  : null;
+const { now, next } = horoscopeDays(lang);
+const dayLabel = (d: HoroscopeDay) => new Intl.DateTimeFormat(tag, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${d.date}T00:00:00Z`));
 const crumbsLd = breadcrumbLd(Astro.site, [
   { name: t("nav.home"), href: localeUrl(lang) },
   { name: t("horoscope.title"), href: localeUrl(lang, "horoscope") },
@@ -33,25 +33,29 @@ const crumbsLd = breadcrumbLd(Astro.site, [
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{t("horoscope.title")}</span></nav>
       <h1>{t("horoscope.title")}</h1>
       <p class="lead">{t("horoscope.subtitle")}</p>
-      {dateLabel && <p class="eyebrow type-date">{dateLabel}</p>}
+      {now && <p class="eyebrow type-date">{dayLabel(now)}</p>}
+      {now && next && <template data-next-day><p class="eyebrow type-date">{dayLabel(next)}</p></template>}
     </div>
   </section>
 
   <section class="section type-list">
     <div class="container sign-cards">
       {SIGN_SLUGS.map((s) => {
-        const text = horoscopeFor(lang, s);
+        const text = now?.texts[lang]?.[s];
+        const nextText = next?.texts[lang]?.[s];
         return (
           <a class="sign-card" href={localeUrl(lang, `horoscope/${s}`)}>
             <span class="sign-icon"><img src={signIcon(s)} alt="" width="40" height="40" loading="lazy" /></span>
             <h2 class="sign-name">{SIGN_NAMES[lang][s]}</h2>
             <span class="muted" style="font-size:.85rem">{signDateRange(s, tag)}</span>
             {text && <p>{text}</p>}
+            {text && nextText && <template data-next-day><p>{nextText}</p></template>}
             <span class="link-arrow">{t("horoscope.read")}</span>
           </a>
         );
       })}
     </div>
+    <NextDay lang={lang} />
   </section>
   </div>
 </Base>
