@@ -62,6 +62,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       konuya göre resimler. Bildirim ayarları iletişim tercihlerine taşındı, her tür ayrı düğme.
       Kalan: kullanıcının bakması.
 - [ ] #58 **[Ben]** Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
+      Kullanıcının kararı (2026-12-24): politika en sonda, hepsi bir arada; o zamana kadar sorma.
+- [ ] #61 **[Ben]** Uygulama kurulumlarının sayımı (sonra): uygulama bir cihazda ilk açıldığında bir kez sayılır (iPhone kurulumu haber vermez);
+      üyede ilk açılış tarihi ve cihaz türü, panelde toplam / üye / cihaz. Üye olmayanın kim olduğu bilinemez. #58'e de girer.
 - [x] #59 **[Ben]** (bitti 2026-12-24) Menüde "Uygulamayı indir": tarayıcının kurma penceresi, olmayan yerde adımlar (`AppDialog.astro`).
 - [x] #60 **[Ben]** (bitti 2026-12-24) Açılıştan 5 sn sonra sağ üstte uygulama kartı, ekran görüntüleriyle (`AppCard.astro`).
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]

@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 61
+Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 62
 
 ## Senin işlerin
 
@@ -54,7 +54,8 @@ Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 61
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **56. Panelde Bildirimler'i iyileştir:** İlk bölüm yayında: önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Sırada: müşterinin kendi saatinde gönderme ve "son gün" hatırlatması.
 - [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İstediğin düzen yapıldı (silme, okunmadı, konuya göre resim); telefonda bakman kaldı.
-- [ ] **58. Gizlilik politikasına bildirimler:** Bildirim açan müşterinin hangi bilgisini tuttuğumuz beş dilde yazılacak.
+- [ ] **58. Gizlilik politikasına bildirimler:** Bildirim açan müşterinin hangi bilgisini tuttuğumuz beş dilde yazılacak. En sonda, hepsi birlikte yapılacak.
+- [ ] **61. Uygulamayı kaç kişi kurdu:** Panelde kurulum sayısı ve hangi üyelerin uygulamayı kullandığı görünecek. Sonra bakılacak.
 
 ## Sonra karar verilecekler
 
