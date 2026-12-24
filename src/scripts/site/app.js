@@ -28,7 +28,7 @@ dialog.addEventListener("click", (e) => {
 // The card at the top end corner (AppCard.astro), five seconds after the site opens.
 const card = document.querySelector(".app-card");
 if (card) {
-  const AWAY = "wz-app-away", IN = "wz-app-in", SHOWN = "wz-app-shown", MONTH = 30 * 86400e3;
+  const AWAY = "wz-app-closed", IN = "wz-app-in", SHOWN = "wz-app-shown", MONTH = 30 * 86400e3;
   const keep = (box, key, value) => { try { value == null ? box().removeItem(key) : box().setItem(key, value); } catch {} };
   const read = (box, key) => { try { return box().getItem(key); } catch { return null; } };
   const local = () => localStorage, visit = () => sessionStorage;
@@ -40,6 +40,8 @@ if (card) {
     card.classList.remove("is-in");
     setTimeout(() => { card.hidden = true; }, 350);
   };
+  // closed by the visitor: away for a month (a look with ?app=1 leaves no mark)
+  const close = () => { if (!preview) keep(local, AWAY, String(Date.now())); hide(); };
   const show = () => {
     if (!preview) keep(visit, SHOWN, "1");
     card.hidden = false;
@@ -71,8 +73,8 @@ if (card) {
     setTimeout(attempt, 5000);
   }
 
-  card.querySelector(".ac-x").addEventListener("click", () => { keep(local, AWAY, String(Date.now())); hide(); });
-  card.querySelector(".ac-go").addEventListener("click", () => { keep(local, AWAY, String(Date.now())); hide(); get(); });
+  card.querySelector(".ac-x").addEventListener("click", () => { close(); });
+  card.querySelector(".ac-go").addEventListener("click", () => { close(); get(); });
   fold.addEventListener("click", () => {
     const open = more.inert;
     card.querySelector(".ac-shots").hidden = false; // the pictures load at the first look only
