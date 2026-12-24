@@ -1,21 +1,29 @@
 ---
-// The notifications' list, opened by the header's bell, in a side panel as the cart (.side-drawer): filled by
-// src/scripts/site/notes.js. Its foot opens the window that turns notifications on and off (PushDialog.astro).
-import Bell from "@lucide/astro/icons/bell";
-import BookOpenCheck from "@lucide/astro/icons/book-open-check";
-import MoonStar from "@lucide/astro/icons/moon-star";
-import ReceiptText from "@lucide/astro/icons/receipt-text";
-import Sparkles from "@lucide/astro/icons/sparkles";
-import Tag from "@lucide/astro/icons/tag";
+// The notifications' list, opened by the header's bell, in a side panel as the cart (.side-drawer), and one of them whole,
+// in a window over it: both filled by src/scripts/site/notes.js. The list's foot opens the window that turns
+// notifications on and off (PushDialog.astro).
+import { Image } from "astro:assets";
+import Mail from "@lucide/astro/icons/mail";
+import MailOpen from "@lucide/astro/icons/mail-open";
+import Trash from "@lucide/astro/icons/trash";
 import X from "@lucide/astro/icons/x";
 import type { Locale } from "../../i18n/locales";
 import { useT } from "../../i18n/ui";
 import { SALE } from "../../config/site";
+import { readingCategories } from "../../lib/shop";
+import envelope from "../../assets/spots/sealed-envelope.webp";
+import flowers from "../../assets/spots/coin-flowers.webp";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useT(lang);
-const icon = { size: 20, "stroke-width": 1.5, "aria-hidden": "true" } as const;
+const icon = { size: 18, "stroke-width": 1.75, "aria-hidden": "true" } as const;
+// A notification's picture is that of the page it opens (`art` in notes.js): the medallions of the reading types.
+const medallions = import.meta.glob<{ default: ImageMetadata }>("/src/assets/medallions/*.webp", { eager: true });
+const arts = ["all", "horoscope", ...readingCategories].flatMap((name) => {
+  const art = medallions[`/src/assets/medallions/${name}.webp`]?.default;
+  return art ? [{ name, art }] : [];
+});
 ---
 
 <dialog class="side-drawer notes-drawer" aria-labelledby="notes-title" tabindex="-1" data-sale={SALE.on ? "1" : undefined}>
@@ -23,17 +31,24 @@ const icon = { size: 20, "stroke-width": 1.5, "aria-hidden": "true" } as const;
     <h2 id="notes-title">{t("push.title")}</h2>
     <button class="icon-btn drawer-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
   </div>
-  <ul class="notes-list" data-empty={t("notes.empty")}></ul>
+  <ul class="notes-list" data-empty={t("notes.empty")} data-unread={t("notes.unread")} data-read={t("notes.read")} data-delete={t("notes.delete")}></ul>
   <div class="notes-foot"><button class="btn btn-primary" type="button" data-push-open>{t("notes.settings")}</button></div>
-  <!-- Icons the script copies into the rows, by the kind of notification. -->
-  <template class="notes-icons">
-    <Bell {...icon} data-icon="news" />
-    <Tag {...icon} data-icon="sale" />
-    <Tag {...icon} data-icon="coupon" />
-    <Tag {...icon} data-icon="mine" />
-    <Sparkles {...icon} data-icon="reading" />
-    <MoonStar {...icon} data-icon="wizy" />
-    <BookOpenCheck {...icon} data-icon="ready" />
-    <ReceiptText {...icon} data-icon="refund" />
+  <!-- What the script copies into the rows: the buttons' icons and the pictures (nothing in a template is loaded). -->
+  <template class="notes-parts">
+    <Mail {...icon} data-icon="unread" />
+    <MailOpen {...icon} data-icon="read" />
+    <Trash {...icon} data-icon="delete" />
+    {arts.map(({ name, art }) => <Image src={art} alt="" width={256} height={256} data-art={name} />)}
+    <Image src={envelope} alt="" width={256} data-art="envelope" />
+    <Image src={flowers} alt="" width={256} data-art="flowers" />
   </template>
+</dialog>
+
+<dialog class="glass-dialog note-dialog" aria-labelledby="note-title" tabindex="-1">
+  <button class="ta-close" type="button" data-note-close aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={2} aria-hidden="true" /></button>
+  <span class="ntf-pic"></span>
+  <h2 id="note-title" dir="auto"></h2>
+  <p class="note-body" dir="auto"></p>
+  <small class="note-when"></small>
+  <a class="btn btn-primary note-go">{t("notes.go")}</a>
 </dialog>

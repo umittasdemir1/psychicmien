@@ -57,7 +57,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [ ] #56 **[Sen + Ben]** Panelde Bildirimler'in iyileştirilmesi: üç aşamalı plan [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md),
       1. aşama yayında (2026-12-24; panel `d6b9350`). Sırada 2. aşama: müşterinin yerel saati, "son gün" bildirimi.
 - [ ] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı:
-      üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. Kalan: içeriğini kullanıcıyla düzenlemek.
+      üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. İkinci hali (2026-12-24): eşit boy satırlar, bütününü açan pencere, kaydırınca sil ve okunmadı,
+      konuya göre resimler. Kalan: kullanıcının bakması.
 - [ ] #58 **[Ben]** Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 

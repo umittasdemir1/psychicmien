@@ -53,7 +53,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 59
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **56. Panelde Bildirimler'i iyileştir:** İlk bölüm yayında: önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Sırada: müşterinin kendi saatinde gönderme ve "son gün" hatırlatması.
-- [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İlk hali yapıldı; içeriği birlikte düzenlenecek.
+- [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İstediğin düzen yapıldı (silme, okunmadı, konuya göre resim); telefonda bakman kaldı.
 - [ ] **58. Gizlilik politikasına bildirimler:** Bildirim açan müşterinin hangi bilgisini tuttuğumuz beş dilde yazılacak.
 
 ## Sonra karar verilecekler

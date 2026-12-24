@@ -509,12 +509,31 @@
   }
 
   .site-header .brand img {
-    block-size: 2.25rem;
+    block-size: var(--logo);
   }
 
   .header-row .icon-btn {
     inline-size: 2.5rem;
     block-size: 2.5rem;
+  }
+
+  /* The logo (four times as wide as tall) stays in the middle of the screen: the three icons at the end share the room
+     left beside it, as close together as that asks for, and the menu button stands as far from its edge as the cart. */
+  .header-row {
+    --logo: 2.25rem;
+    --slot: min(2.5rem, (100vw - 2 * var(--gutter-wide) - 4 * var(--logo)) / 6 - 2px);
+
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .header-end > .icon-btn,
+  .header-end > .search > .icon-btn {
+    inline-size: var(--slot);
+  }
+
+  .header-row .site-menu {
+    margin-inline-start: calc((var(--slot) - 2.5rem) / 2);
   }
 
   .header-pages {
@@ -1295,4 +1314,10 @@ html.theme-snap :where(*:not(.theme-toggle *))::after {
 
 @media (prefers-reduced-motion: reduce) {
   .tt-track::before, .tt-track::after, .tt-clouds, .tt-night, .tt-knob, .tt-crater { transition: none; }
+}
+
+@media (max-width: 350px) {
+  .header-row {
+    --logo: 1.9rem;
+  }
 }

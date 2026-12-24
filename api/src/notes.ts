@@ -5,10 +5,11 @@
  * the member's other things (store.ts), and an offer that is over is left out. A guest's list is what their own browser
  * was sent (public/sw.js).
  *
- *   POST /notes/seen   the bell was opened: everything until now is read
+ *   POST /notes/seen                 the bell was opened: everything until now is read, but what was marked as unread
+ *   POST /notes/mark { id, mark }    one of them: "hidden" (deleted), "unread", or "read" (opened). Answers with the list
  */
 import { signedIn } from "./auth.ts";
-import { json } from "./http.ts";
+import { fail, json, type Ctx } from "./http.ts";
 import type { Lang } from "./mails.ts";
 import { AUTO, type Texts } from "./push-words.ts";
 import { offPicture } from "./push.ts";
@@ -17,13 +18,13 @@ const DAYS = 30 * 86400;
 const MOST = 20;
 
 /** `path` without the language; "coupons" instead of a path opens the member's coupons. */
-export type Note = { kind: string; at: number; title: string; body: string; path: string; icon?: string };
-type Sent = { kind: string; texts: string; path: string; at: number; lang: Lang; type: string | null; amount: number | null };
+export type Note = { id: string; unread?: true; kind: string; at: number; title: string; body: string; path: string; icon?: string };
+type Sent = { id: number; kind: string; texts: string; path: string; at: number; lang: Lang; type: string | null; amount: number | null };
 type Own = { kind: "ready" | "refund" | "coupon"; ref: string; at: number; lang: Lang; type: string | null; amount: number | null };
 
 export const notesQueries = (db: D1Database, userId: string, now: number) => [
   // the audiences are those of push.ts; an offer must still be open
-  db.prepare(`SELECT k.kind, k.texts, k.path, k.send_at AS at, u.lang, COALESCE(s.type, g.type) AS type, COALESCE(s.amount, g.amount) AS amount
+  db.prepare(`SELECT k.id, k.kind, k.texts, k.path, k.send_at AS at, u.lang, COALESCE(s.type, g.type) AS type, COALESCE(s.amount, g.amount) AS amount
     FROM push_campaigns k JOIN users u ON u.id = ?1
     LEFT JOIN sales s ON k.kind = 'sale' AND s.starts_at <= k.send_at AND s.stopped_at IS NULL AND (s.ends_at IS NULL OR s.ends_at >= ?2)
     LEFT JOIN campaigns g ON k.kind = 'coupon' AND k.path = 'readings/?code=' || g.code AND g.audience = 'public' AND g.archived_at IS NULL AND (g.expires_at IS NULL OR g.expires_at >= ?2)
@@ -38,14 +39,18 @@ export const notesQueries = (db: D1Database, userId: string, now: number) => [
         WHERE m.user_id = ?1 AND m.used_at IS NULL AND m.given_at > ?3 AND (c.expires_at IS NULL OR c.expires_at > ?2)
     ) n JOIN users u ON u.id = ?1 ORDER BY n.at DESC LIMIT ${MOST}`).bind(userId, now, now - DAYS),
   db.prepare("SELECT notes_seen_at AS seen FROM users WHERE id = ?").bind(userId),
+  db.prepare("SELECT note, mark FROM note_marks WHERE user_id = ?").bind(userId),
 ];
 
-/** The answers of notesQueries as the page shows them, newest first; the same offer sent again stands once. */
-export function notesFrom([sent, own, seen]: D1Result[]): { notes: Note[]; seen: number } {
+/** The answers of notesQueries as the page shows them, newest first; the same offer sent again stands once (and once
+ * deleted, its older copies do not come forward). */
+export function notesFrom([sent, own, seen, marks]: D1Result[]): { notes: Note[]; seen: number } {
   const icon = (r: Sent | Own) => {
     const i = r.type && r.amount ? offPicture({ type: r.type, amount: r.amount }, r.lang).icon : undefined;
     return i ? { icon: i } : {};
   };
+  const marked = new Map((marks.results as { note: string; mark: string }[]).map((m) => [m.note, m.mark]));
+  const add = (n: Note) => { if (marked.get(n.id) !== "hidden") notes.push(marked.has(n.id) ? { ...n, unread: true } : n); };
   const once = new Set<string>();
   const notes: Note[] = [];
   for (const r of sent.results as Sent[]) {
@@ -55,11 +60,11 @@ export function notesFrom([sent, own, seen]: D1Result[]): { notes: Note[]; seen:
     const key = `${r.kind} ${r.path}${r.kind === "news" ? ` ${w?.title}` : ""}`;
     if (!w || once.has(key)) continue;
     once.add(key);
-    notes.push({ kind: r.kind, at: r.at, title: w.title, body: w.body, path: r.path, ...icon(r) });
+    add({ id: `c${r.id}`, kind: r.kind, at: r.at, title: w.title, body: w.body, path: r.path, ...icon(r) });
   }
   for (const r of own.results as Own[]) {
     const w = AUTO[r.kind][r.lang] ?? AUTO[r.kind].en;
-    notes.push({ kind: r.kind === "coupon" ? "mine" : r.kind, at: r.at, ...w, path: r.kind === "coupon" ? "coupons" : `orders/?id=${encodeURIComponent(r.ref)}`, ...icon(r) });
+    add({ id: `${r.kind}:${r.ref}`, kind: r.kind === "coupon" ? "mine" : r.kind, at: r.at, ...w, path: r.kind === "coupon" ? "coupons" : `orders/?id=${encodeURIComponent(r.ref)}`, ...icon(r) });
   }
   return { notes: notes.sort((a, b) => b.at - a.at).slice(0, MOST), seen: (seen.results as { seen: number | null }[])[0]?.seen ?? 0 };
 }
@@ -69,3 +74,18 @@ export const seeNotes = signedIn(async (c, u) => {
   await c.env.DB.prepare("UPDATE users SET notes_seen_at = ? WHERE id = ?").bind(at, u.id).run();
   return json({ seen: at });
 });
+
+const listOf = async (c: Ctx, userId: string) => notesFrom(await c.env.DB.batch(notesQueries(c.env.DB, userId, Math.floor(Date.now() / 1000)))).notes;
+
+export const markNote = signedIn(async (c, u, b) => {
+  const { id, mark } = b;
+  // only what stands in the member's own list can be marked
+  if (typeof mark !== "string" || !["hidden", "unread", "read"].includes(mark) || !(await listOf(c, u.id)).some((n) => n.id === id)) return fail("BAD_REQUEST", "Request refused.", 400);
+  await (mark === "read"
+    ? c.env.DB.prepare("DELETE FROM note_marks WHERE user_id = ? AND note = ?").bind(u.id, id)
+    : c.env.DB.prepare("INSERT INTO note_marks (user_id, note, mark, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (user_id, note) DO UPDATE SET mark = ?3, at = ?4").bind(u.id, id, mark, Math.floor(Date.now() / 1000))).run();
+  return json({ notes: await listOf(c, u.id) });
+});
+
+/** Each night: marks on notifications the list no longer reaches. */
+export const forgetMarks = (env: Env) => env.DB.prepare("DELETE FROM note_marks WHERE at < ?").bind(Math.floor(Date.now() / 1000) - DAYS - 86400).run();

@@ -18,7 +18,7 @@ import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
 import { dreamChat } from "./dream.ts";
-import { seeNotes } from "./notes.ts";
+import { forgetMarks, markNote, seeNotes } from "./notes.ts";
 import { forgetPushSent, pushOpened, pushState, sendDue, subscribePush, unsubscribePush } from "./push.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
@@ -57,6 +57,7 @@ const ROUTES: Record<string, Handler> = {
   "PUT /cart": setCart,
   "POST /coupons/hide": hideCoupon,
   "POST /notes/seen": seeNotes,
+  "POST /notes/mark": markNote,
   "POST /news/subscribe": subscribe,
   "GET /news/confirm": confirm,
   "GET /news/leave": leave,
@@ -124,6 +125,7 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "* * * * *") { ctx.waitUntil(sendDue(env)); return; }
     ctx.waitUntil(forgetPushSent(env).catch((e) => console.error("forgetPushSent", e instanceof Error ? e.message : String(e))));
+    ctx.waitUntil(forgetMarks(env).catch((e) => console.error("forgetMarks", e instanceof Error ? e.message : String(e))));
     ctx.waitUntil(forgetAnswers(env));
     ctx.waitUntil(forgetUnconfirmed(env).catch((e) => console.error("forgetUnconfirmed", e instanceof Error ? e.message : String(e))));
   },

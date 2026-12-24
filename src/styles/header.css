@@ -242,7 +242,7 @@ main {
 }
 
 /* Narrower screens: the three words closer together, so the logo stays in the middle (Russian's are longer). */
-@media (max-width: 1320px) {
+@media (max-width: 1420px) {
   .header-pages {
     gap: 0;
     margin-inline-end: 0.25rem;
@@ -260,7 +260,7 @@ main {
   }
 }
 
-@media (max-width: 1540px) {
+@media (max-width: 1560px) {
   :lang(ru) .header-pages {
     gap: 0;
     margin-inline-end: 0.25rem;
@@ -278,25 +278,24 @@ main {
   }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1180px) {
   .header-pages .hp-chev {
     display: none;
   }
 }
 
-@media (min-width: 821px) and (max-width: 960px) {
-  .site-header .brand img {
-    block-size: 2.25rem;
-  }
+/* Where the words no longer fit beside a logo in the middle, they stand only in the menu (which always lists them);
+   Arabic's and Russian's are longer. */
+@media (max-width: 1050px) {
+  .header-pages { display: none; }
+}
 
-  .header-pages .hp-drop > :is(a, button) {
-    padding-inline: 0.35rem;
-  }
+@media (max-width: 1080px) {
+  :lang(ar) .header-pages { display: none; }
+}
 
-  :lang(ru) .header-pages .hp-drop > :is(a, button) {
-    padding-inline: 0.25rem;
-    font-size: 0.9375rem;
-  }
+@media (max-width: 1280px) {
+  :lang(ru) .header-pages { display: none; }
 }
 
 /* The twelve signs: two columns, read downwards, "All signs" across the foot. */

@@ -28,7 +28,8 @@ export const GET: APIRoute = async ({ props }) => {
     x += (g.w + TIGHT) * size;
     return path;
   });
-  const k = props.small ? Math.min(0.55, (W * 0.88) / x) : 1;
+  // small: the same height for "$2" and "25%" (only "100%" has to be a little smaller)
+  const k = props.small ? Math.min(0.34, (W * 0.9) / x) : 1;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
     <g fill="#c92519" transform="translate(${(W - x * k) / 2} ${H / 2 + NUM * 0.35 * k}) scale(${k})">${parts.join("")}</g></svg>`;
   const png = await sharp(Buffer.from(svg)).png({ palette: true, colours: 32 }).toBuffer();

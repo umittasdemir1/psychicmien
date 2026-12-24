@@ -195,6 +195,12 @@ test("the bell: a member sees what was sent to them and their own news, open off
   const now = await read();
   assert.deepEqual(now.notes.slice(0, 2).map((n) => `${n.kind} ${n.path} ${n.icon}`), ["ready orders/?id=pay_1 undefined", "mine coupons /push/off/d5-s.png"]);
   assert.ok(now.notes.some((n) => n.path === "c/")); assert.equal(now.seen, T - 50);
+  // deleted: gone, and the older copy of the same offer stays away; marked as unread: says so
+  const sale = now.notes.find((n) => n.kind === "sale")!;
+  w.raw.prepare("INSERT INTO note_marks (user_id, note, mark, at) VALUES ('u1', ?, 'hidden', 1), ('u1', 'ready:pay_1', 'unread', 1), ('u2', 'coupon:promo_1', 'hidden', 1)").run(sale.id);
+  const after = await read();
+  assert.ok(!after.notes.some((n) => n.kind === "sale")); assert.equal(after.notes.length, now.notes.length - 1);
+  assert.deepEqual(after.notes.filter((n) => n.unread).map((n) => n.id), ["ready:pay_1"]);
 });
 
 test("only a guest's browser is told to keep a notification", async () => {
