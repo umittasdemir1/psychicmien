@@ -168,6 +168,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   A coupon row is known by its Whop promo id (`coupons.whop_id`, migration 0014), not its code: an ended code's name can be made again, never two live ones. A coupon is on top of the sale or off the full price (`coupons.stack`, migration 0009): each reading also has a
   full-price Whop plan (`fullPlan` in plans.json, `fp` in the reading data), paid only with such a code and only when it
   beats the sale price.
+  Coupons are also given by themselves (2026-12-24, panel D81, migration 0026): a cart left waiting (`users.cart_at`), a birthday, a long absence; rules and
+  switches in the same panel page, the codes and emails by the panel's cron, the email only to the newsletter list.
   The site's sale is separate from the Etsy shop's (user's choice, 2026-12-21). Coupons: public codes, or a unique
   single-use code per member of a group; a member's own coupons work at checkout at once (from the account), public
   ones once the sync has run; `?code=` on any page is applied at checkout (`src/scripts/site/promo-link.js`). The panel's

@@ -4,13 +4,14 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 65
+Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 66
 
 ## Senin işlerin
 
 - [ ] **1. Sepet denemesi:** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı kodla küçük gerçek ödeme, sonra iade. Whop tarafına Claude bakar.
 - [ ] **2. Abonelik kararı:** Fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi, sorular e-postayla mı sitede formla mı.
 - [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
+- [ ] **65. Otomatik kuponları aç:** Panel → WizyClub → İndirimler → Otomatik kuponlar; indirimlere bak, istediğini aç.
 - [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
 - [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın).
 - [ ] **6. Sipariş e-postaları kontrolü:** Gerçek ödemede orders@ adresine ve müşteriye e-posta geliyor mu. 1 numarayla birlikte bakılır.
@@ -32,7 +33,6 @@ Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 65
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **26. Bülten gönderimi:** Panelde abone listesi ve gönderim.
-- [ ] **27. Otomatik kuponlar:** Bekleyen sepet, doğum günü, uzun süredir gelmeyen üyeye kendiliğinden kod ve e-posta.
 - [ ] **28. Okumaya özel form ve indirim:** Her okumanın kendi soruları ve kendi indirimi.
 - [ ] **29. Panelde ödemeler ekranı:** Reddedilenler, itirazlar, kesinti; WizyClub siparişleri Etsy'ninkilerin yanında.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
@@ -64,6 +64,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 65
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **27. Otomatik kuponlar** (2026-12-24): Bekleyen sepet, doğum günü ve uzun süredir gelmeyen üyeye kendiliğinden kod; e-posta yalnız bülteni isteyene gider. Üçü de kapalı bekliyor (65).
 - [x] **64. Okumaların adları ve metinleri yenilendi** (2026-12-24): 26 okumanın adı, alt satırı, açıklaması ve arama kelimeleri beş dilde Google ve yapay zekâ aramaları için yeniden yazıldı; hepsinin kendi konusu var, eski adresler yenisine gidiyor.
 - [x] **9. Okumaların kapanış metni** (2026-12-24): Yeni kapanış, %25 kupon (COMEBACK25VIP) ve okumanın türüne göre site önerileri kaydedildi.
 - [x] **46. İki okumanın adını ayır** (2026-12-24): Artık aynı adda okuma yok.

@@ -84,6 +84,8 @@ const writeCart = (c: Ctx, userId: string, lines: Line[]) => [
   c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(userId),
   ...lines.map((l, pos) => c.env.DB.prepare("INSERT INTO cart_lines (user_id, line_key, product_id, qty, answers, pos) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(userId, l.k, l.id, l.qty, JSON.stringify(l.a), pos)),
+  // since when it stands still: a cart left waiting may get a coupon (migration 0026)
+  c.env.DB.prepare("UPDATE users SET cart_at = ? WHERE id = ?").bind(lines.length ? now() : null, userId),
 ];
 
 /** The cart as it is now: the page sends every line (at most 4); the account keeps exactly these. */

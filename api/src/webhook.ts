@@ -158,6 +158,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   // a member's cart is paid: it empties in the account (also when the tab closed before the thank-you page)
   if (byTag && !(await c.env.DB.prepare("SELECT 1 FROM orders WHERE id = ?").bind(p.id).first())) {
     stmts.push(c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(byTag));
+    stmts.push(c.env.DB.prepare("UPDATE users SET cart_at = NULL WHERE id = ?").bind(byTag));
   }
   // a coupon of the member's that this order used is spent (a coupon for every member gets its row here)
   if (userId && p.promo_code_id) {

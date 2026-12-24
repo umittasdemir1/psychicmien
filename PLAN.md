@@ -67,6 +67,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       konuya göre resimler. Bildirim ayarları iletişim tercihlerine taşındı, her tür ayrı düğme.
       Kalan: kullanıcının bakması.
 - [ ] #58 **[Ben]** Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
+      Otomatik kuponlar da eklenecek (#27): doğum tarihi doğum günü koduna, sepetin son değiştiği an bekleyen sepet koduna kullanılır.
       Kullanıcının kararı (2026-12-24): politika en sonda, hepsi bir arada; o zamana kadar sorma.
 - [ ] #61 **[Ben]** Uygulama kurulumlarının sayımı (sonra): uygulama bir cihazda ilk açıldığında bir kez sayılır (iPhone kurulumu haber vermez);
       üyede ilk açılış tarihi ve cihaz türü, panelde toplam / üye / cihaz. Üye olmayanın kim olduğu bilinemez. #58'e de girer.
@@ -100,8 +101,10 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       `npm run coupon` kaldırıldı. Whop eşitlemesinin 20 Aralık'tan beri sessizce çöktüğü bulundu ve düzeldi.
 - [x] **[Sen + Ben]** "Siteye gönder" anahtarı (2026-12-21): `GITHUB_SYNC_TOKEN` (yalnız psychicmien, Actions) `.env.local`'da
       ve panelde; ilk çalıştırma başarılı (indirim %20 aynı, Whop eşitlemesi artık çökmüyor, süresi dolmuş kodlar listeden çıktı).
-- [ ] #27 **[Ben]** Otomatik kampanyalar: kural olarak (ör. sepette 24 saat bekleyen, 60 gündür gelmeyen, doğum günü) her
-      gün kendiliğinden kod verilir ve üyeye 5 dilde e-posta gider (WizyClub API'nin cron'u ve e-postası).
+- [x] #27 **[Ben]** (2026-12-24, panel D81) Otomatik kuponlar: `coupon_rules` (migration 0026), panelin dakikalık cron'u 10 dakikada bir verir
+      (`src/lib/wizy/auto-coupons.ts`): 24 saat bekleyen sepet (`users.cart_at`), doğum günü, 60 gündür gelmeyen. E-posta (5 dil) yalnız bülten
+      listesindekilere, çıkış bağlantısıyla; herkes kodu hesabında, zilde ve izin verdiyse bildirimde görür.
+- [ ] #65 **[Sen]** Panel → İndirimler ve kuponlar → Otomatik kuponlar: tutarlara bak, istediğini aç (üçü de kapalı).
 - [x] **[Ben]** Ürünler, 1. aşama (2026-12-22, panel D68): `wizyclub` D1'inde `products`, `product_texts` (5 dil),
       `product_images` (migration 0011); Etsy'deki 26 okuma bir kez aktarıldı (aynı id'lerle: sayfalar, sepetler, favoriler,
       siparişler, Whop planları aynı). Site ürünleri D1'den okur (`sync-products.ts` → `src/data/shop/products.json`), çeviri
