@@ -43,7 +43,7 @@ Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin t
 - [x] 2.2 **"Son gün":** Panelde ayrı düğme, başta kapalı. İndirim ve bildirimle duyurulmuş kodlar herkesin kendi 11:00'inde, üyenin özel kuponu
       11:00-21:00 arasında. Yarım gün önceden listede görünür, iptal edilebilir (`planLast`).
 - [x] 2.3 **Öneri:** Burç yorumları sayfası, Siparişlerim, Kuponlarım (`data-push-for`: o tür açıksa görünmez). Kendiliğinden soru çıkmaz.
-- [x] 3.1 **Kopyala, düzelt:** Listede; düzeltme hiç kimseye gitmemiş planlı bildirimde.
+- [x] 3.1 **Kopyala, düzelt, iptal:** Listede satırın sağında küçük ikonlar; düzeltme hiç kimseye gitmemiş planlı bildirimde.
 - [x] 3.2 **Otomatiklerin sayıları:** Son 30 gün (`push_counts`).
 - 3.3 "Yalnız şu dilde"nin taşınması silindi: gerek yok (kullanıcı, 2026-12-24). Panelde "öbür" değil "diğer" yazılır.
 
