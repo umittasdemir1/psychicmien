@@ -25,6 +25,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       (×1); ×3'lük deneme ödenmemiş (open). [0b.1]
 - [ ] #1 **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
       **[Ben]** Whop'ta satırlar ve kodun karışık sepette nasıl uygulandığı. [0b.1, 0b.2]
+- [x] #63 **[Ben]** (2026-12-24) Her adet 3 soru daha ve bir okuma boyu daha uzun metin; bir okumadan en çok 3 adet (`src/scripts/questions.js`,
+      panel kararı D79). Soru metni en çok 2048, ikinci kişi 512 karakter: 4 satır Whop'un 40 alanına sığar.
+- [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
+      okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
 - [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
 - [ ] #5 **[Sen]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
@@ -52,7 +56,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       sitede menü → Bildirimler, burç sayfası, teşekkür sayfası; panelde WizyClub → Bildirimler (elle, planlı, otomatik). Panelin kendi
       bildirimleri (Dottie) ayrı: panel kararı D75, D76.
 - [ ] #55 **[Sen]** Bildirim denemeleri. WizyClub gerçek telefonda çalıştı (2026-12-24): oran görselleri, dokununca doğru sayfa,
-      "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Kalan: Dottie'yi iki telefonda açmak, "DottieKasa" sesi,
+      "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Dottie kullanıcının telefonunda "DottieKasa" sesiyle geldi. Kalan: eşinin telefonu,
       WizyClub'da günlük burcun sabah 07:30'da gelmesi. Kapalı uygulamayı
       bildirimdeki "Aç" düğmesi açıyor (kullanıcı denedi, 2026-12-24).
 - [x] #56 **[Ben]** (bitti 2026-12-24) Panelde Bildirimler: üç aşama da yapıldı, [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md).

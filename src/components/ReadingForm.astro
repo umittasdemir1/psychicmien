@@ -1,6 +1,7 @@
 ---
 // What the buyer tells Mien for a reading, as the readings have always asked it: name, date of birth and gender, country, up to
-// three questions, a second person; above them the quantity (when the reading's Whop plan allows more than one). On a
+// three questions, a second person; above them the quantity (when the reading's Whop plan allows more than one): each
+// one more gives three more questions and a longer reading (src/scripts/questions.js). On a
 // reading's page, "Add to cart" puts the reading with these answers in the cart (src/scripts/site/cart.js). The fields
 // fold away under their title (+ / −); "Add to cart" opens them again when one is still empty. Script:
 // src/scripts/reading-form.js.
@@ -8,6 +9,7 @@ import Minus from "@lucide/astro/icons/minus";
 import Plus from "@lucide/astro/icons/plus";
 import { useT } from "../i18n/ui";
 import type { Locale } from "../i18n/locales";
+import { questionsFor, roomFor } from "../scripts/questions.js";
 
 interface Props {
   lang: Locale;
@@ -28,8 +30,8 @@ const fields = [
   { name: "name", label: t("form.name"), hint: t("form.nameHint"), max: 256, rows: 1, required: true, autocomplete: "name" },
   { name: "birth", label: t("form.birth"), hint: t("form.birthHint"), max: 256, rows: 1, required: true },
   { name: "country", label: t("form.country"), hint: t("form.countryHint"), max: 256, rows: 1, required: true },
-  { name: "questions", label: t("form.questions"), hint: t("form.questionsHint"), max: 1024, rows: 4, required: true },
-  { name: "second", label: t("form.second"), hint: t("form.secondHint"), max: 1024, rows: 2, required: false },
+  { name: "questions", label: t("form.questions"), hint: t("form.questionsHint").replace("{n}", String(questionsFor(1))), max: roomFor(1), rows: 4, required: true },
+  { name: "second", label: t("form.second"), hint: t("form.secondHint"), max: 512, rows: 2, required: false },
 ] as const;
 ---
 
@@ -39,9 +41,10 @@ const fields = [
       <label for={`${id}-quantity`}>{t("form.quantity")}</label>
       <div class="reading-qty-step">
         <button type="button" data-qty="-1" aria-label={t("form.qtyDown")} title={t("form.qtyDown")}><Minus size={18} stroke-width={1.5} aria-hidden="true" /></button>
-        <input id={`${id}-quantity`} name="quantity" type="number" inputmode="numeric" min="1" max={maxQuantity} step="1" value="1" />
+        <input id={`${id}-quantity`} name="quantity" type="number" inputmode="numeric" min="1" max={maxQuantity} step="1" value="1" aria-describedby={`${id}-quantity-note`} />
         <button type="button" data-qty="1" aria-label={t("form.qtyUp")} title={t("form.qtyUp")}><Plus size={18} stroke-width={1.5} aria-hidden="true" /></button>
       </div>
+      <p class="reading-qty-note" id={`${id}-quantity-note`}>{t("form.quantityNote")}</p>
     </div>
   )}
   <details class="reading-form-fold">
@@ -54,7 +57,7 @@ const fields = [
       {fields.map((f) => (
         <label class="reading-field">
           <span class="reading-field-label">{f.label}{!f.required && <span class="reading-field-optional"> {t("form.optional")}</span>}</span>
-          <span class="reading-field-hint" id={`${id}-${f.name}-hint`}>{f.hint}</span>
+          <span class="reading-field-hint" id={`${id}-${f.name}-hint`} data-hint={f.name === "questions" ? t("form.questionsHint") : undefined}>{f.hint}</span>
           <textarea
             name={f.name}
             rows={f.rows}
@@ -64,7 +67,7 @@ const fields = [
             aria-describedby={`${id}-${f.name}-hint`}
             dir="auto"
           ></textarea>
-          <span class="reading-field-count" aria-hidden="true"><span data-count>0</span>/{f.max}</span>
+          <span class="reading-field-count" aria-hidden="true"><span data-count>0</span>/<span data-max>{f.max}</span></span>
         </label>
       ))}
     </div>

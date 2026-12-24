@@ -248,11 +248,21 @@ main > .product-related {
 /* Quantity: its name at the start, − n + at the end, on one row as the "Personalization" row below it. */
 .reading-qty {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   font-size: 1.05rem; /* as "Personalization", "About this reading" and "Delivery" */
   font-weight: 400;
+}
+
+/* What one more gives, on its own line under the quantity. */
+.reading-qty-note {
+  flex-basis: 100%;
+  margin: -0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
 }
 
 /* No box around it: "−", the number and "+" stand free, the "+" right above the "+" of "Personalization". */
@@ -369,6 +379,7 @@ main > .product-related {
   font: inherit;
   line-height: 1.45;
   resize: vertical;
+  transition: min-block-size 0.32s ease;
 }
 
 .reading-field textarea:focus-visible {

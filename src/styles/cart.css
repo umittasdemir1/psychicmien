@@ -124,6 +124,71 @@
   text-align: center;
 }
 
+/* The questions of a line of more than one, across the row; open and close softly, as every fold. */
+.cart-ask {
+  grid-column: 1 / -1;
+  interpolate-size: allow-keywords;
+}
+
+.cart-ask summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.cart-ask summary::-webkit-details-marker {
+  display: none;
+}
+
+.cart-ask[open] summary svg:first-of-type,
+.cart-ask:not([open]) summary svg:last-of-type {
+  display: none;
+}
+
+.cart-ask::details-content {
+  display: flow-root;
+  block-size: 0;
+  overflow-y: clip;
+  opacity: 0;
+  transition: block-size 0.32s ease, opacity 0.32s ease, content-visibility 0.32s allow-discrete;
+}
+
+.cart-ask[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.cart-ask textarea {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 8rem;
+  margin-block: 0.6rem 0.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.cart-ask textarea:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-ask::details-content {
+    transition: none;
+  }
+}
+
 /* The price at the top (beside the name), the remove button at the bottom (beside the quantity). */
 .cart-side {
   display: grid;

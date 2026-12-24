@@ -92,7 +92,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   upward at the bottom start corner. The order comes from Cloudflare Web Analytics' own page views of the last 28 days,
   read once a day in the sync job (`scripts/sync-popular.ts` → `src/data/popular.json`: the order only, no numbers).
 - **Cart and checkout:** readings sold on the site (`cartPlan()` in `src/lib/whop.ts`) go in the cart
-  (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs) and are paid together on
+  (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs; each quantity of a reading is 3 questions more and a longer reading, at most 3: `src/scripts/questions.js`, user's choice, 2026-12-24) and are paid together on
   `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). Only between a price change and its Whop sync
   can a reading not be bought; its page then says to try again in a few minutes.
 - **A member's things live only in D1** (user's rule, 2026-12-20): favorites, cart, orders, coupons

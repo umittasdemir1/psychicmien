@@ -1,6 +1,7 @@
 // The reading form on a reading's page (src/components/ReadingForm.astro): character counters, the quantity box, and
 // "Add to cart": it checks the required fields, puts the reading with its answers in the cart (site/cart.js), opens
 // the cart and empties the form for the next one. Nothing leaves the browser until payment.
+import { questionsFor, roomFor } from "./questions.js";
 import { cartAdd, openCart } from "./site/cart.js";
 
 /** Live "12/256" counters under each field. */
@@ -11,6 +12,19 @@ function counters(form) {
     ta.addEventListener("input", update);
     update();
   });
+}
+
+/** The questions field follows the quantity: how many may be asked, the room for them, its height. What was already
+ * written is never cut. */
+function questions(form, qty) {
+  const ta = form.elements.namedItem("questions");
+  const field = ta?.closest("label");
+  const hint = field?.querySelector("[data-hint]");
+  if (!hint) return;
+  hint.textContent = hint.dataset.hint.replace("{n}", String(questionsFor(qty)));
+  ta.maxLength = roomFor(qty);
+  ta.style.minBlockSize = qty > 1 ? `${4 + 3 * qty}lh` : "";
+  field.querySelector("[data-max]").textContent = String(roomFor(qty));
 }
 
 /** The quantity box (− n +), if the form has one: kept a whole number from 1 to its max. */
@@ -24,6 +38,7 @@ function quantity(form) {
     input.value = String(v);
     down.disabled = v <= 1;
     up.disabled = v >= max;
+    questions(form, v);
   };
   form.querySelectorAll("[data-qty]").forEach((b) => b.addEventListener("click", () => set(Number(input.value) + Number(b.dataset.qty))));
   input.addEventListener("change", () => set(input.value));

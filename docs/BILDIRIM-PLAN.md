@@ -57,8 +57,8 @@ Kuponların kendiliğinden verilmesi (bekleyen sepet, doğum günü, uzun süred
 
 ## Denemesi kalanlar (#55)
 
-- [ ] **[Sen]** Dottie: Hesap → Bildirimler → "Bu cihazda aç"; eşinin telefonunda da aynısı.
-- [ ] **[Sen]** Telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa".
+- [ ] **[Sen]** Dottie eşinin telefonunda: Hesap → Bildirimler → "Bu cihazda aç" (kullanıcınınki açık, 2026-12-24).
+- [x] **[Sen]** (2026-12-24) Telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa".
 - [ ] **[Sen]** WizyClub: zil → Bildirim ayarları'nda günlük burç açık; ertesi sabah 07:30'da gelmeli.
 
 ## Teknik notlar (Claude için)

@@ -11,8 +11,8 @@ import { promoLinkCode } from "./site/promo-link.js";
 
 const WHOP_SCRIPT = "https://cdn.whop.com/elements/amber/elements.js";
 // Whop's metadata: at most 40 string pairs, each value at most 512 characters (tried against Whop, 2026-12-19). A
-// longer answer is cut into parts: per line at most 8 pairs (reading, name, birth, country, questions in 2, second
-// person in 2), so the cart's 4 lines, the language, the member's tag and the accepted texts take at most 35.
+// longer answer is cut into parts: per line at most 9 pairs (reading, name, birth, country, questions in 4, second
+// person), so the cart's 4 lines, the language, the member's tag and the accepted texts take at most 39.
 const PART = 512;
 // Whop's form starts with its own header (seller logo and name, "Details", the readings and prices) and offers a
 // "buying for a company" box: our page already shows the order, so those parts are hidden (appearance.classes).
