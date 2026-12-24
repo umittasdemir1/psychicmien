@@ -33,33 +33,24 @@ self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.update().catch(() => {}));
 });
 
-/** The page of a tapped notification. On Android an installed WizyClub that waits behind other apps may not come forward
- * when asked for a new window (seen 2026-12-24), so a window still open is brought forward and turned to the page; if that
- * does not show it, or none is open, a new one is asked for. A checkout is never turned away from. */
-async function show(to, note) {
+/** The page of a tapped notification. A window still open is brought forward and turned to it; if that does not show it, or
+ * none is open, a new one is asked for. Android may not open an installed app that is fully closed (seen 2026-12-24; nothing
+ * on the site's side changes that, left so by the user): the bell holds the notification. A checkout is never turned away from. */
+async function show(to) {
   const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(no, 1000))]);
   try {
-    const all = await soon(self.clients.matchAll({ type: "window", includeUncontrolled: true }));
-    note(`windows ${all.map((c) => `${c.visibilityState}${c.focused ? "+focus" : ""}/${c.frameType}`).join(",") || "none"}`);
-    const win = all.find((c) => !new URL(c.url).pathname.includes("/checkout/"));
+    const win = (await soon(self.clients.matchAll({ type: "window", includeUncontrolled: true }))).find((c) => !new URL(c.url).pathname.includes("/checkout/"));
     const front = win && await soon(win.focus());
-    if (win) note(`focus ${front?.visibilityState}${front?.focused ? "+focus" : ""}`);
-    if (front && front.visibilityState === "visible" && await soon(front.navigate(to))) return note("navigated");
-  } catch (e) { note(`stopped ${e?.name ?? "late"}`); }
-  note("asking");
-  const made = await self.clients.openWindow(to);
-  note(`opened ${made ? made.visibilityState : "null"}`);
+    if (front && front.visibilityState === "visible" && await soon(front.navigate(to))) return;
+  } catch { /* a new window */ }
+  await self.clients.openWindow(to);
 }
 
 self.addEventListener("notificationclick", (e) => {
   const { url, id } = e.notification.data ?? {};
   const to = new URL(url || "/", self.location.origin);
   if (to.origin === self.location.origin) {
-    // For a while (#55, 2026-12-24): what each step gave, no more than that, so a tap that opens nothing can be understood.
-    const t = Date.now(), steps = [], note = (s) => { steps.push(`${Date.now() - t}ms ${s}`); };
-    const tell = () => fetch(`${API}/push/open`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ trace: steps.join("; ") }) }).catch(() => {});
-    const done = show(to.href, note).catch((x) => note(`refused ${x?.name}: ${x?.message}`));
-    e.waitUntil(Promise.race([done, new Promise((ok) => setTimeout(ok, 6000))]).then(tell));
+    e.waitUntil(show(to.href).catch(() => {}));
     if (id) e.waitUntil(fetch(`${API}/push/open`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) }).catch(() => {}));
   }
   e.notification.close();

@@ -8,6 +8,7 @@ import Footer from "../components/site/Footer.astro";
 import SavedDialog from "../components/site/SavedDialog.astro";
 import AccountKit from "../components/site/AccountKit.astro";
 import NotesDialog from "../components/site/NotesDialog.astro";
+import AppDialog from "../components/site/AppDialog.astro";
 import PushDialog from "../components/site/PushDialog.astro";
 import CartDrawer from "../components/site/CartDrawer.astro";
 import CartReminder from "../components/site/CartReminder.astro";
@@ -83,6 +84,8 @@ const fontPreload = [
       })();
     </script>
     <meta name="wz-build" content={BUILD} />
+    <!-- The browser's offer to install the site as an app, kept for the menu's "Get the app" (src/scripts/site/app.js). -->
+    <script is:inline>addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.wzInstall = e; });</script>
     <script is:inline>
       // An old copy of this page (a phone restoring a tab from its cache, the back button): when the live build is
       // newer, load the page again, so it never shows without its styles. Once per build in a tab; /version.json is
@@ -172,6 +175,7 @@ const fontPreload = [
     <AccountKit lang={lang} />
     <NotesDialog lang={lang} />
     <PushDialog lang={lang} />
+    <AppDialog lang={lang} />
     {cartOn && <CartDrawer lang={lang} />}
     {cartOn && !bare && <CartReminder lang={lang} />}
     {!bare && <DreamChat lang={lang} />}

@@ -51,11 +51,11 @@ test("only the browsers' push services are accepted", () => {
   assert.equal(goodDevice({ endpoint: "https://fcm.googleapis.com/a", keys: { p256dh: "x", auth: "y" } }), null);
 });
 
-test("the next 09:00 is the visitor's own", () => {
+test("the next 07:30 is the visitor's own", () => {
   const at = (iso: string) => Date.parse(iso) / 1000;
-  assert.equal(nextMorning("Europe/Istanbul", at("2026-12-24T05:59:00Z")), at("2026-12-24T06:00:00Z"));
-  assert.equal(nextMorning("Europe/Istanbul", at("2026-12-24T06:00:00Z")), at("2026-12-25T06:00:00Z"));
-  assert.equal(nextMorning("America/New_York", at("2026-12-24T06:00:00Z")), at("2026-12-24T14:00:00Z"));
+  assert.equal(nextMorning("Europe/Istanbul", at("2026-12-24T04:29:00Z")), at("2026-12-24T04:30:00Z"));
+  assert.equal(nextMorning("Europe/Istanbul", at("2026-12-24T04:30:00Z")), at("2026-12-25T04:30:00Z"));
+  assert.equal(nextMorning("America/New_York", at("2026-12-24T06:00:00Z")), at("2026-12-24T12:30:00Z"));
 });
 
 const T = Date.parse("2026-12-24T06:00:30Z") / 1000;
@@ -118,7 +118,7 @@ test("the morning horoscope: the sign's words of the day, once a day, and not ho
     const w = world(); w.sub("leo", { sign: "leo", due: T - 30 }); w.sub("late", { sign: "leo", due: T - 5 * 3600 }); w.sub("unwritten", { sign: "aries", due: T - 30 });
     await w.run(); await w.run(T + 60);
     assert.deepEqual(w.got, [{ to: "leo", title: "Leo today", body: "Money is tight today.", url: "/en/horoscope/leo/" }]);
-    assert.equal((w.raw.prepare("SELECT next_daily AS n FROM push_subs WHERE endpoint = 'leo'").get() as { n: number }).n, Date.parse("2026-12-25T06:00:00Z") / 1000);
+    assert.equal((w.raw.prepare("SELECT next_daily AS n FROM push_subs WHERE endpoint = 'leo'").get() as { n: number }).n, Date.parse("2026-12-25T04:30:00Z") / 1000);
   } finally { globalThis.fetch = real; }
 });
 

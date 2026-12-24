@@ -1,6 +1,6 @@
 /**
  * Notifications on the phone or computer (Web Push; tables push_*, migration 0019). A browser that allowed them is a row
- * in push_subs, with what it wants, each its own switch: sales, coupons, news, (a member's) orders, a sign's daily horoscope at 09:00 where the visitor
+ * in push_subs, with what it wants, each its own switch: sales, coupons, news, (a member's) orders, a sign's daily horoscope at 07:30 where the visitor
  * lives, and, while a member is signed in there, news of their own orders and coupons.
  *
  * Sent by the minute cron (sendDue): what was written in the panel (push_campaigns: WizyClub mode → Bildirimler) and
@@ -30,8 +30,8 @@ const goodZone = (v: unknown) => {
   try { new Intl.DateTimeFormat("en", { timeZone: v }); return v; } catch { return "UTC"; }
 };
 
-/** The next 09:00 in a time zone after `now` (Unix seconds). */
-export function nextMorning(tz: string, now: number, hour = 9): number {
+/** The next 07:30 in a time zone after `now` (Unix seconds). */
+export function nextMorning(tz: string, now: number, hour = 7.5): number {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
     .formatToParts(new Date(now * 1000)).map((p) => [p.type, Number(p.value)]));
   const passed = parts.hour * 3600 + parts.minute * 60 + parts.second;
@@ -85,9 +85,7 @@ export async function unsubscribePush(c: Ctx) {
 /** POST /push/open { id }: a notification from the panel was tapped (only the count is kept). */
 export async function pushOpened(c: Ctx) {
   if (await limited(c, "push-open", 20)) return RATE_LIMITED();
-  const { id, trace } = await body(c);
-  // for a while (#55): the steps of a tap, to the Worker's log only
-  if (typeof trace === "string") console.log("push tap", trace.slice(0, 500));
+  const { id } = await body(c);
   if (Number.isInteger(id)) await c.env.DB.prepare("UPDATE push_campaigns SET opened = opened + 1 WHERE id = ? AND opened < sent").bind(id as number).run();
   return json({ ok: true });
 }

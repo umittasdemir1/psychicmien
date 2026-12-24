@@ -1,0 +1,54 @@
+/* ---------- "Get the app": the menu's row and the window that says how (AppDialog.astro) ---------- */
+@media (display-mode: standalone) {
+  [data-app-get] {
+    display: none !important;
+  }
+}
+
+/* as tall as the rows with a count beside them */
+.menu-saved-row[data-app-get] {
+  min-block-size: 54px;
+}
+
+.app-icon {
+  display: block;
+  margin: 8px auto 18px;
+  border-radius: 22%;
+}
+
+.app-steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  font-size: 16px;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.app-steps[hidden] {
+  display: none;
+}
+
+.app-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  counter-increment: step;
+}
+
+.app-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  margin-block-start: -2px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+}

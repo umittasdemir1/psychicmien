@@ -53,7 +53,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       bildirimleri (Dottie) ayrı: panel kararı D75, D76.
 - [ ] #55 **[Sen]** Bildirim denemeleri. WizyClub gerçek telefonda çalıştı (2026-12-24): oran görselleri, dokununca doğru sayfa,
       "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Kalan: Dottie'yi iki telefonda açmak, "DottieKasa" sesi,
-      WizyClub'da günlük burcun sabah 09:00'da gelmesi.
+      WizyClub'da günlük burcun sabah 07:30'da gelmesi. Uygulama tamamen kapalıyken dokunma sayfayı açmayabiliyor:
+      Android'den, kullanıcı böyle bıraktı (2026-12-24).
 - [ ] #56 **[Sen + Ben]** Panelde Bildirimler'in iyileştirilmesi: üç aşamalı plan [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md),
       1. aşama yayında (2026-12-24; panel `d6b9350`). Sırada 2. aşama: müşterinin yerel saati, "son gün" bildirimi.
 - [ ] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı:
@@ -61,6 +62,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       konuya göre resimler. Bildirim ayarları iletişim tercihlerine taşındı, her tür ayrı düğme.
       Kalan: kullanıcının bakması.
 - [ ] #58 **[Ben]** Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
+- [x] #59 **[Ben]** (bitti 2026-12-24) Menüde "Uygulamayı indir": tarayıcının kurma penceresi, olmayan yerde adımlar (`AppDialog.astro`).
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli

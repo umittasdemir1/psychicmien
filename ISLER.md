@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 59
+Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 60
 
 ## Senin işlerin
 
@@ -19,7 +19,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 59
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
-- [ ] **55. Bildirimleri dene:** WizyClub telefonda çalıştı. Kalan: Dottie'de Hesap → Bildirimler'den aç (eşinin telefonunda da), kasa sesini seç; WizyClub'da günlük burcunu işaretle, sabah 9'da gelsin.
+- [ ] **55. Bildirimleri dene:** WizyClub telefonda çalıştı. Kalan: Dottie'de Hesap → Bildirimler'den aç (eşinin telefonunda da), kasa sesini seç; WizyClub'da günlük burcun sabah 07:30'da geldiğini gör.
 
 ## Claude'un işleri
 
@@ -80,3 +80,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **10. Rehber metinlerine göz at** (2026-12-24): Sen baktın, tamam.
 - [x] **11. Wizy'yi dene** (2026-12-24): Sen baktın, tamam.
 - [x] **12. Bülten kutusunu dene** (2026-12-24): Sen baktın, tamam.
+- [x] **59. Menüye "Uygulamayı indir"** (2026-12-24): Dokunan, WizyClub'ı telefonuna ya da bilgisayarına uygulama olarak kuruyor; iPhone'da nasıl kurulacağı adım adım gösteriliyor.

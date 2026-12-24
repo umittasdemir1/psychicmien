@@ -29,6 +29,7 @@
 @import "./orders.css"; /* the orders page: order cards, one order, the refund request */
 @import "./push.css"; /* the notifications window and its buttons */
 @import "./notes.css"; /* the header's bell and its list */
+@import "./app.css"; /* "Get the app" */
 @import "./dream-chat.css"; /* the dream reader: the round button and its chat window */
 @import "./account.css"; /* the account screens: sign in, profile, avatar, contact preferences, linked accounts */
 @import "./rhythm.css"; /* one gap between the parts of every inner page (last: it wins) */

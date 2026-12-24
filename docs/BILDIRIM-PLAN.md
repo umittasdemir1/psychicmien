@@ -5,7 +5,7 @@ Durum: site tarafı **canlıda** (2026-12-24, #54). Bu plan panelin **WizyClub �
 
 ## Bugün ne var
 
-- Müşteri sitede menü → Bildirimler'den açar; indirim ve kupon, günlük burcu (yerel saatiyle 09:00), kendi sipariş haberleri.
+- Müşteri sitede menü → Bildirimler'den açar; indirim ve kupon, günlük burcu (yerel saatiyle 07:30), kendi sipariş haberleri.
 - Panelde: elle ve planlı gönderme, 5 dile çeviri, hedef kitle, otomatikleri açıp kapama, gönderilen ve açan sayısı.
 - İndirim ve kuponda oran büyük görselde ve sağdaki küçük resimde, Kuponlarım'daki yazıyla. Diğerlerinde Android'de sağ taraf boş.
 - Gerçek telefonda görüldü (2026-12-24): iki görsel, dokununca doğru sayfa, "Açan" sayacı.
@@ -24,7 +24,7 @@ iPhone'da görsel çıkmaz.
 - [x] 1.5 **[Ben]** **Biten indirim ve kupon:** Planlı bildirimin saati geldiğinde indirim ya da kupon bitmişse gitmez, listede
       "Süresi bitti" yazar.
 - [x] 1.6 **[Ben]** **Sütun adı:** "Giden" → "Gönderilen" (telefonda göründüğünü değil, yola çıktığını sayar).
-- [x] 1.7 **[Ben]** **Elle gönderilen "Burç yorumları" kalkar;** her sabah 09:00'daki otomatik kalır.
+- [x] 1.7 **[Ben]** **Elle gönderilen "Burç yorumları" kalkar;** her sabah 07:30'daki otomatik kalır.
 
 Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin telefonuna gelir; önizleme gelenle aynı sözleri gösterir.
 
@@ -34,8 +34,7 @@ Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin t
 - [x] **[Ben]** Eşit boy satırlar, bütününü açan pencere, sil ve okunmadı (telefonda kaydırınca, webde fareyle), konuya göre 1:1 resimler (2026-12-24).
 - [x] **[Ben]** Ayarlar: her tür ayrı düğme (indirim, kupon, yenilik, sipariş, günlük burç); üyede Profil → İletişim tercihleri, üye olmayanda küçük pencere (2026-12-24).
 - [ ] **[Sen + Ben]** İçeriği: neler görünsün, sıra, sözler, kaç gün dursun (şimdi 30 gün, en çok 20; süresi biten teklif çıkmaz).
-- [ ] **[Ben]** Dokununca açılmama (#55): Chrome "sayfayı aç" isteğine cevap vermiyor. `public/sw.js` ve `pushOpened`'daki
-      geçici adım kaydı (`trace`) sebep bulununca kalkar.
+- [x] Dokununca açılma (#55): uygulama arkada açıksa çalışıyor; tamamen kapalıyken Android açmayabiliyor. Kullanıcı böyle bıraktı, geçici kayıt kaldırıldı (2026-12-24).
 
 ## 2. aşama: müşteriler bildirimi açmaya başlayınca
 
@@ -57,14 +56,14 @@ Kuponların kendiliğinden verilmesi (bekleyen sepet, doğum günü, uzun süred
 ## Senin kararların
 
 1. ✓ 1. aşamanın yedi maddesi olduğu gibi yapıldı (2026-12-24).
-2. **[Sen]** İndirim başlayınca kendiliğinden giden bildirim açılsın mı? Şu an kapalı; öneri: açılsın (panel → Bildirimler → "İndirim başladı").
+2. ✓ İndirim başlayınca kendiliğinden giden bildirim açık (kullanıcı açtı, 2026-12-24).
 3. ✓ Haftada en çok 2 kampanya bildirimi; aşınca panel uyarır, engellemez (`WEEKLY`).
 
 ## Denemesi kalanlar (#55)
 
 - [ ] **[Sen]** Dottie: Hesap → Bildirimler → "Bu cihazda aç"; eşinin telefonunda da aynısı.
 - [ ] **[Sen]** Telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa".
-- [ ] **[Sen]** WizyClub: menü → Bildirimler'de günlük burcu işaretle; ertesi sabah 09:00'da gelmeli.
+- [ ] **[Sen]** WizyClub: zil → Bildirim ayarları'nda günlük burç açık; ertesi sabah 07:30'da gelmeli.
 
 ## Teknik notlar (Claude için)
 

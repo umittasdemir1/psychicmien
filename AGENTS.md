@@ -139,7 +139,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   both together (`setList` in `api/src/news.ts`, migration 0018), and the browser remembers it (`newsletter.js`). Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
 - **Notifications** (user's choice, 2026-12-24): Web Push without a library (`api/src/webpush.ts`, the same file as the panel's
   `src/lib/push/webpush.ts`; change both). Each kind has its own black-and-white switch (`.push-box` in `PushDialog.astro`,
-  `src/scripts/site/push.js`, any `[data-push-open]`; migration 0022), never asked by itself: sales, coupons, news, a member's orders, and their sign's horoscope at 09:00 their
+  `src/scripts/site/push.js`, any `[data-push-open]`; migration 0022), never asked by itself: sales, coupons, news, a member's orders, and their sign's horoscope at 07:30 their
   time; a member's stand in the account → Contact preferences (the box is moved there), a guest's in the window, both opened from the bell (no row in the menu: user's choice); the first one turned on asks the browser, the last one off deletes the device
    (`/push/horoscope-{lang}.json`), and a member's own order and coupon news. `public/sw.js` only shows them. The members API's
   minute cron sends (`api/src/push.ts`, `npm run api:test`; tables `push_*`, migration 0019); what goes out and which automatic
@@ -152,6 +152,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   sent them (kept by `public/sw.js`). User's choices: every row the same height, a longer text ends in "…" and opens whole in its own window; slid aside on
   phones, under the mouse on the web, a row shows mark-as-unread and delete (on phones the top row leans aside and back at opening, until the visitor has slid one); the picture is always a round-cornered square of what it is about (the
   type's medallion, the reading's own picture, a discount's red figures alone, at one size, no box behind them). **The logo stands in the middle of the header at every width.** A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
+- **The app** (2026-12-24): the menu's "Get the app" (`[data-app-get]`, `src/scripts/site/app.js`, `AppDialog.astro`) asks the browser to install the site, or shows the steps
+  by hand (iPhone, Safari, Firefox); hidden inside the installed app.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to

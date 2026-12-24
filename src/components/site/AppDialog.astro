@@ -1,0 +1,26 @@
+---
+// "Get the app" (the menu, any [data-app-get]): the site installed as an app (its manifest: src/pages/[lang]/manifest.webmanifest.ts).
+// Where the browser can install it, a tap opens the browser's own question; elsewhere this window says how, for the
+// device in hand. Behaviour: src/scripts/site/app.js. Inside the installed app the button is not shown (app.css).
+import X from "@lucide/astro/icons/x";
+import type { Locale } from "../../i18n/locales";
+import { useT, type UiKey } from "../../i18n/ui";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const ways = { ios: 3, android: 3, desktop: 2, mac: 2 };
+---
+
+<dialog class="glass-dialog app-dialog" aria-labelledby="app-title" tabindex="-1">
+  <div class="push-head">
+    <h2 id="app-title">{t("app.get")}</h2>
+    <button class="ta-close" type="button" data-app-close aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={2} aria-hidden="true" /></button>
+  </div>
+  <img class="app-icon" src="/icons/icon-192.png" alt="" width="72" height="72" loading="lazy" />
+  {Object.entries(ways).map(([way, n]) => (
+    <ol class="app-steps" data-way={way} hidden>
+      {Array.from({ length: n }, (_, i) => <li>{t(`app.${way}${i + 1}` as UiKey)}</li>)}
+    </ol>
+  ))}
+</dialog>
