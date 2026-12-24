@@ -1,5 +1,5 @@
 {
- "made": "2026-12-23",
+ "made": "2026-12-24",
  "langs": {
   "en": {
    "readings": [
@@ -22,6 +22,7 @@
     "tarot-cards",
     "coffee-reading/symbols",
     "dream-meanings/c",
+    "free-tarot",
     "dream-meanings/t"
    ]
   },
@@ -46,7 +47,8 @@
     "tarot-cards",
     "coffee-reading/symbols",
     "dream-meanings/c",
-    "dream-meanings/t"
+    "dream-meanings/t",
+    "free-tarot"
    ]
   },
   "tr": {
@@ -70,7 +72,8 @@
     "tarot-cards",
     "coffee-reading/symbols",
     "dream-meanings/t",
-    "dream-meanings/c"
+    "dream-meanings/c",
+    "free-tarot"
    ]
   },
   "ar": {
@@ -93,6 +96,7 @@
     "dream-meanings",
     "tarot-cards",
     "coffee-reading/symbols",
+    "free-tarot",
     "dream-meanings/c",
     "dream-meanings/t"
    ]
@@ -118,7 +122,8 @@
     "tarot-cards",
     "coffee-reading/symbols",
     "dream-meanings/c",
-    "dream-meanings/t"
+    "dream-meanings/t",
+    "free-tarot"
    ]
   }
  }
