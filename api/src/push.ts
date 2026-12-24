@@ -80,7 +80,9 @@ export async function unsubscribePush(c: Ctx) {
 /** POST /push/open { id }: a notification from the panel was tapped (only the count is kept). */
 export async function pushOpened(c: Ctx) {
   if (await limited(c, "push-open", 20)) return RATE_LIMITED();
-  const { id } = await body(c);
+  const { id, trace } = await body(c);
+  // for a while (#55): the steps of a tap, to the Worker's log only
+  if (typeof trace === "string") console.log("push tap", trace.slice(0, 500));
   if (Number.isInteger(id)) await c.env.DB.prepare("UPDATE push_campaigns SET opened = opened + 1 WHERE id = ? AND opened < sent").bind(id as number).run();
   return json({ ok: true });
 }
