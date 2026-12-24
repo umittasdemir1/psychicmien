@@ -82,6 +82,8 @@ export interface PushMessage {
   url: string;
   /** A large picture under the words (Android and computers; iPhones show none). */
   image?: string;
+  /** The small picture beside the words, in place of the logo: all a closed notification shows. */
+  icon?: string;
   /** A newer message with the same tag takes the older one's place on the phone. */
   tag?: string;
   id?: number;

@@ -121,10 +121,13 @@ const AUDIENCE: Record<string, string> = {
 };
 
 type Off = { type: string; amount: number };
-/** The picture of a discount, written as in "My coupons" (the site's src/pages/push/off/); none for an uneven amount. */
-export const offPicture = (off: Off | null, lang: string) =>
-  (off && Number.isInteger(off.amount) && off.amount >= 1 && off.amount <= 100
-    ? { image: `/push/off/${off.type === "percent" ? `p${off.amount}${lang === "tr" ? "-tr" : ""}` : `d${off.amount}`}.png` } : {});
+/** The pictures of a discount, written as in "My coupons" (the site's src/pages/push/off/): the large one, and the small
+ * one a closed notification shows. None for an uneven amount. */
+export function offPicture(off: Off | null, lang: string): Pick<PushMessage, "image" | "icon"> {
+  if (!off || !Number.isInteger(off.amount) || off.amount < 1 || off.amount > 100) return {};
+  const name = `/push/off/${off.type === "percent" ? `p${off.amount}${lang === "tr" ? "-tr" : ""}` : `d${off.amount}`}`;
+  return { image: `${name}.png`, icon: `${name}-s.png` };
+}
 
 /** What a sale's or coupon's notification from the panel takes off: the sale running now, or the code in its link. */
 async function offOf(env: Env, k: Campaign, now: number): Promise<Off | null> {

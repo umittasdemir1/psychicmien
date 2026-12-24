@@ -72,9 +72,9 @@ function world() {
   });
   const DB = { prepare: (s: string) => stmt(s), batch: async (l: any[]) => Promise.all(l.map((x) => x.run())) };
   const env = { DB, SITE_ORIGIN: "https://site.test", VAPID_PUBLIC_KEY: "p", VAPID_PRIVATE_KEY: "k" } as never;
-  const got: { to: string; title: string; body: string; url: string; image?: string }[] = [];
+  const got: { to: string; title: string; body: string; url: string; image?: string; icon?: string }[] = [];
   const dead = new Set<string>();
-  const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url, ...(m.image && { image: m.image }) }); return "ok"; }) as never;
+  const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url, ...(m.image && { image: m.image, icon: m.icon }) }); return "ok"; }) as never;
   const user = (id: string) => raw.exec(`INSERT INTO users (id, email, lang, created_at, last_login, birth_date) VALUES ('${id}', '${id}@x.test', 'en', 1, 1, '1990-01-01')`);
   const sub = (name: string, o: { user?: string; lang?: string; offers?: number; sign?: string; due?: number } = {}) =>
     raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at) VALUES (?, 'p', 'a', ?, ?, 'Europe/Istanbul', ?, ?, ?, 1, 1)")
@@ -147,7 +147,7 @@ test("a sale is told once, a quarter of an hour after it starts, only when that 
   w.raw.exec("UPDATE push_auto SET is_on = 1 WHERE kind = 'sale'");
   await w.run(T + 600); assert.equal(w.got.length, 0);
   await w.run(T + 1000); await w.run(T + 1060);
-  assert.deepEqual(w.got.map((g) => `${g.title} ${g.image}`), ["%20 indirim başladı /push/off/p20-tr.png"]);
+  assert.deepEqual(w.got.map((g) => `${g.title} ${g.image} ${g.icon}`), ["%20 indirim başladı /push/off/p20-tr.png /push/off/p20-tr-s.png"]);
 });
 
 test("a coupon written in the panel shows what its code takes off; an uneven amount has no picture", async () => {
