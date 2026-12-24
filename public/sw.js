@@ -15,6 +15,8 @@ self.addEventListener("push", (e) => {
     ...(m.image && { image: m.image }),
     dir: m.lang === "ar" ? "rtl" : "auto", data: { url: m.url || "/", id: m.id },
   }));
+  // an app brought back from the background loads no page, so it would keep an old copy of this file: looked for here too
+  e.waitUntil(self.registration.update().catch(() => {}));
 });
 
 /** The page of a tapped notification. On Android an installed WizyClub that waits behind other apps may not come forward
