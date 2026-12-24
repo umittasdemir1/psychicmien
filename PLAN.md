@@ -55,7 +55,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Kalan: Dottie'yi iki telefonda açmak, "DottieKasa" sesi,
       WizyClub'da günlük burcun sabah 09:00'da gelmesi.
 - [ ] #56 **[Sen + Ben]** Panelde Bildirimler'in iyileştirilmesi: üç aşamalı plan [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md),
-      1. aşama kullanıcının onayını bekliyor.
+      1. aşama yayında (2026-12-24; panel `d6b9350`). Sırada 2. aşama: müşterinin yerel saati, "son gün" bildirimi.
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli

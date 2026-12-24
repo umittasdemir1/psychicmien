@@ -1,7 +1,7 @@
 # Bildirimler planı (telefon ve bilgisayar bildirimi)
 
 Durum: site tarafı **canlıda** (2026-12-24, #54). Bu plan panelin **WizyClub → Bildirimler** sayfası ve sonrası için (#56).
-Taslak 2026-12-24; onay bekliyor. **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
+1. aşama yayında (2026-12-24); 2. aşama müşteriler bildirimi açmaya başlayınca. **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 
 ## Bugün ne var
 
@@ -15,16 +15,16 @@ iPhone'da görsel çıkmaz.
 
 ## 1. aşama: yanlış gönderimi önlemek (önce bu)
 
-- [ ] 1.1 **[Ben]** **Kısa başlıklar:** Paneldeki hazır indirim başlıkları sitedekilerle aynı olur ("%50 indirim başladı"); kupon
+- [x] 1.1 **[Ben]** **Kısa başlıklar:** Paneldeki hazır indirim başlıkları sitedekilerle aynı olur ("%50 indirim başladı"); kupon
       ve diğer uzun başlıklar da kısalır.
-- [ ] 1.2 **[Ben]** **Telefon önizlemesi:** Yazdıkça bildirimin kapalı ve açık hali, seçilen dilde, indirim görseliyle. Telefonun
+- [x] 1.2 **[Ben]** **Telefon önizlemesi:** Yazdıkça bildirimin kapalı ve açık hali, seçilen dilde, indirim görseliyle. Telefonun
       kendi görünüşü markaya göre biraz değişir.
-- [ ] 1.3 **[Ben]** **Deneme öne çıkar:** "Yalnız bana gönder", "Gönder"in yanında. E-posta kutusu kalır.
-- [ ] 1.4 **[Ben]** **Sıklık uyarısı:** Son 24 saatte aynı kişilere bildirim gittiyse ikinci basıştan önce söyler; engellemez.
-- [ ] 1.5 **[Ben]** **Biten indirim ve kupon:** Planlı bildirimin saati geldiğinde indirim ya da kupon bitmişse gitmez, listede
+- [x] 1.3 **[Ben]** **Deneme öne çıkar:** "Yalnız bana gönder", "Gönder"in yanında. E-posta kutusu kalır.
+- [x] 1.4 **[Ben]** **Sıklık uyarısı:** Son 24 saatte aynı kişilere bildirim gittiyse ikinci basıştan önce söyler; engellemez.
+- [x] 1.5 **[Ben]** **Biten indirim ve kupon:** Planlı bildirimin saati geldiğinde indirim ya da kupon bitmişse gitmez, listede
       "Süresi bitti" yazar.
-- [ ] 1.6 **[Ben]** **Sütun adı:** "Giden" → "Gönderilen" (telefonda göründüğünü değil, yola çıktığını sayar).
-- [ ] 1.7 **[Ben]** **Elle gönderilen "Burç yorumları" kalkar;** her sabah 09:00'daki otomatik kalır.
+- [x] 1.6 **[Ben]** **Sütun adı:** "Giden" → "Gönderilen" (telefonda göründüğünü değil, yola çıktığını sayar).
+- [x] 1.7 **[Ben]** **Elle gönderilen "Burç yorumları" kalkar;** her sabah 09:00'daki otomatik kalır.
 
 Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin telefonuna gelir; önizleme gelenle aynı sözleri gösterir.
 
@@ -47,9 +47,9 @@ Kuponların kendiliğinden verilmesi (bekleyen sepet, doğum günü, uzun süred
 
 ## Senin kararların
 
-1. **[Sen]** 1. aşamadaki yedi madde olduğu gibi yapılsın mı? İstemediğinin numarasını söyle.
-2. **[Sen]** İndirim başlayınca kendiliğinden giden bildirim açılsın mı? Şu an kapalı. Öneri: 1. aşama bitince aç.
-3. **[Sen]** Haftada en çok kaç kampanya bildirimi? Öneri: 2; uyarı buna göre yazılır.
+1. ✓ 1. aşamanın yedi maddesi olduğu gibi yapıldı (2026-12-24).
+2. **[Sen]** İndirim başlayınca kendiliğinden giden bildirim açılsın mı? Şu an kapalı; öneri: açılsın (panel → Bildirimler → "İndirim başladı").
+3. ✓ Haftada en çok 2 kampanya bildirimi; aşınca panel uyarır, engellemez (`WEEKLY`).
 
 ## Denemesi kalanlar (#55)
 

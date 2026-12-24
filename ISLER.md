@@ -56,7 +56,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 45 · Sıradaki yeni numara: 57
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
-- [ ] **56. Panelde Bildirimler'i iyileştir:** Önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Plan hazır (docs/BILDIRIM-PLAN.md), onayını bekliyor.
+- [ ] **56. Panelde Bildirimler'i iyileştir:** İlk bölüm yayında: önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Sırada: müşterinin kendi saatinde gönderme ve "son gün" hatırlatması.
 
 ## Sonra karar verilecekler
 
