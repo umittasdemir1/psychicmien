@@ -53,8 +53,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       bildirimleri (Dottie) ayrı: panel kararı D75, D76.
 - [ ] #55 **[Sen]** Bildirim denemeleri. WizyClub gerçek telefonda çalıştı (2026-12-24): oran görselleri, dokununca doğru sayfa,
       "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Kalan: Dottie'yi iki telefonda açmak, "DottieKasa" sesi,
-      WizyClub'da günlük burcun sabah 07:30'da gelmesi. Uygulama tamamen kapalıyken dokunma sayfayı açmayabiliyor:
-      Android'den, kullanıcı böyle bıraktı (2026-12-24).
+      WizyClub'da günlük burcun sabah 07:30'da gelmesi. Kapalı uygulamayı
+      bildirimdeki "Aç" düğmesi açıyor (kullanıcı denedi, 2026-12-24).
 - [x] #56 **[Ben]** (bitti 2026-12-24) Panelde Bildirimler: üç aşama da yapıldı, [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md).
 - [ ] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı:
       üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. İkinci hali (2026-12-24): eşit boy satırlar, bütününü açan pencere, kaydırınca sil ve okunmadı,

@@ -34,7 +34,7 @@ Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin t
 - [x] **[Ben]** Eşit boy satırlar, bütününü açan pencere, sil ve okunmadı (telefonda kaydırınca, webde fareyle), konuya göre 1:1 resimler (2026-12-24).
 - [x] **[Ben]** Ayarlar: her tür ayrı düğme (indirim, kupon, yenilik, sipariş, günlük burç); üyede Profil → İletişim tercihleri, üye olmayanda küçük pencere (2026-12-24).
 - [ ] **[Sen + Ben]** İçeriği: neler görünsün, sıra, sözler, kaç gün dursun (şimdi 30 gün, en çok 20; süresi biten teklif çıkmaz).
-- [x] Dokununca açılma (#55): uygulama arkada açıksa çalışıyor; tamamen kapalıyken Android açmayabiliyor. Kullanıcı böyle bıraktı, geçici kayıt kaldırıldı (2026-12-24).
+- [x] Dokununca açılma (#55): uygulama arkada açıksa çalışıyor; tamamen kapalıyken yazıya dokunmak açmayabiliyor, ama altındaki "Aç" düğmesi açıyor (kullanıcı denedi, 2026-12-24). Her bildirimde "Aç" ve "Okundu" var; kaldırılmaz.
 
 ## 2. ve 3. aşama (bitti, 2026-12-24)
 

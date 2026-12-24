@@ -54,8 +54,8 @@ self.addEventListener("push", (e) => {
 });
 
 /** The page of a tapped notification. A window still open is brought forward and turned to it; if that does not show it, or
- * none is open, a new one is asked for. Android may not open an installed app that is fully closed (seen 2026-12-24; nothing
- * on the site's side changes that, left so by the user): the bell holds the notification. A checkout is never turned away from. */
+ * none is open, a new one is asked for. Android may not open an installed app that is fully closed from a tap on the
+ * words, but did from the "Open" button (seen by the user, 2026-12-24): keep the buttons. The bell holds the notification too. A checkout is never turned away from. */
 async function show(to) {
   const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(no, 1000))]);
   try {
