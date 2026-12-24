@@ -1,0 +1,41 @@
+---
+// "Install the app": a card at the top end corner, five seconds after the site opens (user's choice, 2026-12-24), with
+// the app's own screens under "More". Once a visit; closed, it stays away for a month; never in the installed app or
+// where the site cannot be installed. Behaviour: src/scripts/site/app.js; `?app=1` on any page shows it at once.
+// The pictures: scripts/make-app-shots.mjs.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import X from "@lucide/astro/icons/x";
+import Strip from "../Strip.astro";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+import { SITE } from "../../config/site";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const all = import.meta.glob<{ default: ImageMetadata }>("/src/assets/app/*.webp", { eager: true });
+const shots = [1, 2, 3, 4].map((n) => all[`/src/assets/app/${lang}-${n}.webp`].default);
+---
+
+<aside class="app-card" aria-label={t("app.get")} hidden>
+  <div class="ac-head">
+    <img src="/icons/icon-192.png" alt="" width="48" height="48" loading="lazy" />
+    <p translate="no"><b>{SITE.name}</b><small>{Astro.site?.host}</small></p>
+    <button class="ta-close ac-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={2} aria-hidden="true" /></button>
+  </div>
+  <p class="ac-lead">{t("app.lead")}</p>
+  <div class="ac-more" id="app-more" inert><div>
+    <div class="ac-shots" hidden>
+      <Strip>
+        <div class="ac-row" data-strip-row>
+          {shots.map((s) => <Image src={s} alt="" width={480} loading="lazy" />)}
+        </div>
+      </Strip>
+    </div>
+  </div></div>
+  <div class="ac-foot">
+    <button class="btn btn-outline ac-fold" type="button" aria-expanded="false" aria-controls="app-more" data-more={t("app.more")} data-less={t("app.less")}>{t("app.more")}</button>
+    <button class="btn btn-primary ac-go" type="button">{t("app.install")}</button>
+  </div>
+</aside>

@@ -154,6 +154,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   type's medallion, the reading's own picture, a discount's red figures alone, at one size, no box behind them). **The logo stands in the middle of the header at every width.** A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
 - **The app** (2026-12-24): the menu's "Get the app" (`[data-app-get]`, `src/scripts/site/app.js`, `AppDialog.astro`) asks the browser to install the site, or shows the steps
   by hand (iPhone, Safari, Firefox); hidden inside the installed app.
+  Five seconds after the site opens a card at the top end corner offers the same (`AppCard.astro`), with the app's screens under "More"
+  (`src/assets/app/`, `scripts/make-app-shots.mjs`): once a visit, closed for a month, not where it is installed or cannot be; `?app=1` shows it at once.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to

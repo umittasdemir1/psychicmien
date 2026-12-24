@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 60
+Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 61
 
 ## Senin işlerin
 
@@ -81,3 +81,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **11. Wizy'yi dene** (2026-12-24): Sen baktın, tamam.
 - [x] **12. Bülten kutusunu dene** (2026-12-24): Sen baktın, tamam.
 - [x] **59. Menüye "Uygulamayı indir"** (2026-12-24): Dokunan, WizyClub'ı telefonuna ya da bilgisayarına uygulama olarak kuruyor; iPhone'da nasıl kurulacağı adım adım gösteriliyor.
+- [x] **60. Uygulama kartı** (2026-12-24): Site açıldıktan 5 saniye sonra sağ üstte "WizyClub'ı yükle" kartı çıkıyor; "Daha fazla" deyince uygulamanın ekran görüntüleri açılıyor.

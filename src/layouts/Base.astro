@@ -8,6 +8,7 @@ import Footer from "../components/site/Footer.astro";
 import SavedDialog from "../components/site/SavedDialog.astro";
 import AccountKit from "../components/site/AccountKit.astro";
 import NotesDialog from "../components/site/NotesDialog.astro";
+import AppCard from "../components/site/AppCard.astro";
 import AppDialog from "../components/site/AppDialog.astro";
 import PushDialog from "../components/site/PushDialog.astro";
 import CartDrawer from "../components/site/CartDrawer.astro";
@@ -176,6 +177,7 @@ const fontPreload = [
     <NotesDialog lang={lang} />
     <PushDialog lang={lang} />
     <AppDialog lang={lang} />
+    {!bare && <AppCard lang={lang} />}
     {cartOn && <CartDrawer lang={lang} />}
     {cartOn && !bare && <CartReminder lang={lang} />}
     {!bare && <DreamChat lang={lang} />}
