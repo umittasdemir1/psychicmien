@@ -90,6 +90,7 @@ function row(id) {
   const li = el("li", { class: "ntf-row" }, open, el("span", { class: "ntf-acts" }, flag, bin));
   const back = () => li.scrollTo({ left: 0, behavior: still.matches ? "auto" : "smooth" });
   // one row at a time stands aside
+  li.addEventListener("touchmove", () => { if (Math.abs(li.scrollLeft) > 40) try { localStorage.setItem(SLID, "1"); } catch { /* storage off */ } }, { passive: true });
   li.addEventListener("scroll", () => { if (Math.abs(li.scrollLeft) > 8) for (const r of rows.values()) if (r.li !== li && r.li.scrollLeft) r.back(); }, { passive: true });
   open.addEventListener("click", () => (Math.abs(li.scrollLeft) > 8 ? back() : show(n)));
   flag.addEventListener("click", () => { back(); mark(id, n.unread ? "read" : "unread"); });
@@ -103,6 +104,23 @@ function row(id) {
     const label = n.unread ? list.dataset.read : list.dataset.unread;
     flag.setAttribute("aria-label", label); flag.title = label;
   } };
+}
+
+// Touch screens: once the panel has come to rest, the top row leans aside and back, so the two buttons behind it are
+// found; at every opening until this visitor has slid a row themselves.
+const SLID = "wz-notes-slid";
+const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+const slid = () => { try { return !!localStorage.getItem(SLID); } catch { return false; } };
+let leaning = 0;
+function lean() {
+  clearTimeout(leaning);
+  if (mouse.matches || still.matches || slid()) return;
+  leaning = setTimeout(() => {
+    const li = list.querySelector(".ntf-row");
+    if (!dialog.open || one.open || !li || li.scrollLeft) return;
+    const to = `${document.dir === "rtl" ? 72 : -72}px 0`;
+    for (const part of li.children) part.animate([{ translate: "0 0", easing: "ease-in-out" }, { translate: to, offset: 0.4, easing: "linear" }, { translate: to, offset: 0.6, easing: "ease-in-out" }, { translate: "0 0" }], 1500);
+  }, 650);
 }
 
 /** A row leaves softly: it fades and the ones under it move up. */
@@ -179,6 +197,7 @@ bells.forEach((b) => b.addEventListener("click", async () => {
   dialog.focus({ focusVisible: false });
   readAll();
   draw();
+  lean();
 }));
 dialog.querySelector(".drawer-x").addEventListener("click", () => dialog.close());
 dialog.querySelector("[data-push-open]").addEventListener("click", () => dialog.close());
