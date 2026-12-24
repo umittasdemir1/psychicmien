@@ -18,6 +18,7 @@ import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
 import { dreamChat } from "./dream.ts";
+import { seeNotes } from "./notes.ts";
 import { forgetPushSent, pushOpened, pushState, sendDue, subscribePush, unsubscribePush } from "./push.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
@@ -55,6 +56,7 @@ const ROUTES: Record<string, Handler> = {
   "POST /store/merge": mergeStore,
   "PUT /cart": setCart,
   "POST /coupons/hide": hideCoupon,
+  "POST /notes/seen": seeNotes,
   "POST /news/subscribe": subscribe,
   "GET /news/confirm": confirm,
   "GET /news/leave": leave,

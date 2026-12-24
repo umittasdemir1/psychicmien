@@ -84,6 +84,8 @@ export interface PushMessage {
   image?: string;
   /** The small picture beside the words, in place of the logo: all a closed notification shows. */
   icon?: string;
+  /** What it is about, when a guest's browser keeps it for the header's bell; a member's stays only in the account. */
+  keep?: string;
   /** A newer message with the same tag takes the older one's place on the phone. */
   tag?: string;
   id?: number;

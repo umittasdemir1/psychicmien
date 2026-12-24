@@ -6,8 +6,8 @@
 // `member.on` starts from the API's "signed in" marker cookie, so a member's page never shows the guest's cart first;
 // `memberReady` settles once the account's things have arrived (or it is clear there are none: guest, offline).
 
-export const member = { on: /(?:^|;\s*)wz_in=1/.test(document.cookie), fav: [], cart: [], orders: [], coupons: [], tag: null };
-const PARTS = ["fav", "cart", "orders", "coupons", "tag"];
+export const member = { on: /(?:^|;\s*)wz_in=1/.test(document.cookie), fav: [], cart: [], orders: [], coupons: [], notes: [], seen: 0, tag: null };
+const PARTS = ["fav", "cart", "orders", "coupons", "notes", "seen", "tag"];
 
 let settle;
 export const memberReady = new Promise((r) => { settle = r; });
@@ -38,7 +38,7 @@ export function fill(store, share = true) {
 
 /** Signed out (here or in another tab), or the session ended: the member's things leave the page. */
 export function leave(share = true) {
-  Object.assign(member, { on: false, fav: [], cart: [], orders: [], coupons: [], tag: null });
+  Object.assign(member, { on: false, fav: [], cart: [], orders: [], coupons: [], notes: [], seen: 0, tag: null });
   settle();
   changed();
   if (share) channel?.postMessage({ out: true });
@@ -58,6 +58,14 @@ export async function send(path, body, method) {
     if (mine !== changes) return;
     try { fill(await sender("store")); } catch { /* offline: kept as shown until the next answer */ }
   }
+}
+
+/** The account's things read again, when something new is known to have arrived there. */
+export async function refresh() {
+  await memberReady;
+  if (!member.on || !sender) return;
+  const mine = changes;
+  try { const answer = await sender("store"); if (mine === changes) fill(answer); } catch { /* offline: at the next page */ }
 }
 
 channel?.addEventListener("message", (e) => {

@@ -1,0 +1,101 @@
+/* ---------- The header's bell and its list (NotesDialog.astro); the count is the cart's (.cart-count) ---------- */
+.header-bell {
+  position: relative;
+}
+
+.notes-drawer {
+  font-family: var(--font-menu), var(--font-body);
+}
+
+.notes-list {
+  flex: 1;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.notes-list .saved-empty {
+  padding: 0.75rem 0.5rem;
+}
+
+.notes-list li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+.ntf {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  inline-size: 100%;
+  padding: 14px 22px 14px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+[dir="rtl"] .ntf {
+  padding-inline: 8px 22px;
+}
+
+@media (hover: hover) {
+  .ntf:hover {
+    background: var(--hover);
+  }
+}
+
+.ntf-pic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  overflow: clip;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.ntf-main {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ntf-main b {
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.ntf-main small {
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+  font-size: 12.5px;
+}
+
+/* unread when the panel opened: a red dot at the end */
+.is-new .ntf::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-end: 6px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.notes-foot {
+  padding: 1rem 1.5rem 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.notes-foot .btn {
+  inline-size: 100%;
+}

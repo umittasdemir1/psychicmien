@@ -1,6 +1,7 @@
 ---
 // Header: one layout on every screen: the menu button at the start, the logo in the middle, the pages (wide screens),
-// search and the cart (with the number of readings in it on a red dot) at the end.
+// search, the bell (unread notifications) and the cart (readings in it), each with its number on a red dot, at the end.
+import Bell from "@lucide/astro/icons/bell";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import Menu from "./Menu.astro";
 import Search from "./Search.astro";
@@ -39,6 +40,10 @@ const here = Astro.url.pathname.replace(/\/$/, "");
         ))}
       </nav>
       <Search lang={lang} readingsHref={readingsHref} />
+      <button class="icon-btn header-bell" type="button" data-notes-open aria-label={t("push.title")} title={t("push.title")} data-label={t("push.title")}>
+        <Bell size={22} stroke-width={1.5} aria-hidden="true" />
+        <span class="cart-count" hidden></span>
+      </button>
       {cartOn && (
         <button class="icon-btn header-cart" type="button" data-cart-open aria-label={t("cart.title")} title={t("cart.title")} data-label={t("cart.title")}>
           <PaperBag size={22} stroke-width={1.5} aria-hidden="true" />

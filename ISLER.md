@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 46 · Sıradaki yeni numara: 58
+Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 59
 
 ## Senin işlerin
 
@@ -15,11 +15,6 @@ Son güncelleme: 2026-12-24 · Açık iş: 46 · Sıradaki yeni numara: 58
 - [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın).
 - [ ] **6. Sipariş e-postaları kontrolü:** Gerçek ödemede orders@ adresine ve müşteriye e-posta geliyor mu. 1 numarayla birlikte bakılır.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
-- [ ] **8. Ürün düzenlemeyi dene:** Bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"e bas.
-- [ ] **9. Okumaların kapanış metni:** Panel → Okumalar → WizyClub; istersen kupon ve site önerisi ekle.
-- [ ] **10. Rehber metinlerine göz at:** Tarot kartları, burçlar, kahve falı; özellikle Türkçesi.
-- [ ] **11. Wizy'yi dene:** Üye olarak (bir rüya da yaz) ve üye olmadan sohbet et; gördüğünü yaz.
-- [ ] **12. Bülten kutusunu dene:** Tarayıcı kayıtlı e-postanı doldurunca kutu koyu kalıyor mu.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
@@ -52,12 +47,14 @@ Son güncelleme: 2026-12-24 · Açık iş: 46 · Sıradaki yeni numara: 58
 
 ## Birlikte
 
+- [ ] **9. Okumaların kapanış metni:** Panel → Okumalar → WizyClub; istersen kupon ve site önerisi ekle. Sen inceledin, birlikte yapacağız.
 - [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **56. Panelde Bildirimler'i iyileştir:** İlk bölüm yayında: önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Sırada: müşterinin kendi saatinde gönderme ve "son gün" hatırlatması.
-- [ ] **57. Sitede arama çubuğunun yanına bildirim ikonu:** WizyClub'da müşteri, sepetteki gibi okunmamış bildirim sayısını (1, 2, 3) görür; basınca bildirimler listelenir. İçeriği birlikte belirlenecek.
+- [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İlk hali yapıldı; içeriği birlikte düzenlenecek.
+- [ ] **58. Gizlilik politikasına bildirimler:** Bildirim açan müşterinin hangi bilgisini tuttuğumuz beş dilde yazılacak.
 
 ## Sonra karar verilecekler
 
@@ -79,3 +76,7 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **52. Ücretsiz çekim ve burçlar gerçekçi** (2026-12-23): Olumluya çeken kurallar kalktı; her kartın düştüğü yere göre kendi yorumu var, burçlarda zor gün zor diye yazılıyor.
 - [x] **53. Kalan metinler de gerçekçi** (2026-12-24): 78 kart sayfası, burç özellikleri, kahve sembolleri beş dilde yeniden yazıldı; Wizy rüyayı açık yorumluyor; ücretli okumalar net cevap veriyor.
 - [x] **54. Telefon bildirimleri** (2026-12-24): Müşteri isterse indirim, kupon ve günlük burcunu bildirim olarak alır; panelde WizyClub → Bildirimler'den yönetilir. Dottie sana sipariş, iade, mesaj ve okuma haberlerini bildirir.
+- [x] **8. Ürün düzenlemeyi dene** (2026-12-24): Sen baktın, tamam.
+- [x] **10. Rehber metinlerine göz at** (2026-12-24): Sen baktın, tamam.
+- [x] **11. Wizy'yi dene** (2026-12-24): Sen baktın, tamam.
+- [x] **12. Bülten kutusunu dene** (2026-12-24): Sen baktın, tamam.

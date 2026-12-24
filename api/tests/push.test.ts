@@ -2,6 +2,7 @@
 // Notifications: the encryption read back as a browser would (RFC 8291), the signature, and who gets what, once,
 // on the real schema (every migration, in node:sqlite).
 import assert from "node:assert/strict";
+import { notesFrom, notesQueries } from "../src/notes.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
@@ -171,4 +172,34 @@ test("a sale's or coupon's notification does not go out once the offer is over",
   await w.run(); await w.run(T + 60);
   assert.deepEqual(w.got.map((g) => g.title), ["news"]);
   assert.deepEqual(w.raw.prepare("SELECT status FROM push_campaigns ORDER BY id").all().map((r) => r.status), ["expired", "expired", "sent"]);
+});
+
+test("the bell: a member sees what was sent to them and their own news, open offers only, the same one once", async () => {
+  const w = world(); w.user("u1"); w.raw.exec("DELETE FROM sales");
+  const read = async (at = T) => notesFrom(await Promise.all(notesQueries((w.env as any).DB, "u1", at).map((q) => q.all())) as never);
+  const add = (kind: string, path: string, o: { audience?: string; lang?: string; at?: number; status?: string } = {}) =>
+    w.raw.prepare("INSERT INTO push_campaigns (kind, texts, path, audience, lang, status, send_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1)")
+      .run(kind, JSON.stringify({ en: { title: kind, body: "x" } }), path, o.audience ?? "all", o.lang ?? null, o.status ?? "sent", o.at ?? T - 100);
+  assert.deepEqual(await read(), { notes: [], seen: 0 });
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, ends_at, created_at) VALUES ('x', 'percent', 50, 1, ${T + 1000}, 1)`);
+  w.raw.exec(`INSERT INTO campaigns (name, purpose, type, amount, audience, code, expires_at, created_at) VALUES ('x', 'marketing', 'percent', 25, 'public', 'OLD', ${T - 1}, 1)`);
+  add("sale", "readings/", { at: T - 300 }); add("sale", "readings/", { at: T - 200 }); add("coupon", "readings/?code=OLD"); add("wizy", "dream-meanings/", { audience: "members" });
+  add("news", "a/", { audience: "guests" }); add("news", "b/", { audience: "test" }); add("news", "c/", { audience: "buyers" }); add("news", "d/", { lang: "ru" });
+  add("news", "e/", { status: "scheduled" }); add("news", "f/", { at: T - 31 * 86400 });
+  assert.deepEqual((await read()).notes.map((n) => `${n.kind} ${n.at - T} ${n.icon}`), ["wizy -100 undefined", "sale -200 /push/off/p50-s.png"]);
+  assert.deepEqual((await read(T + 2000)).notes.map((n) => n.kind), ["wizy"]);
+  w.raw.exec(`INSERT INTO orders (id, user_id, status, currency, total, lines, paid_at, updated_at, delivered_at) VALUES ('pay_1', 'u1', 'paid', 'usd', 8, '[]', 1, 1, ${T - 5})`);
+  w.raw.exec("INSERT INTO coupons (whop_id, code, type, amount, created_at) VALUES ('promo_1', 'HI', 'flat', 5, 1)");
+  w.raw.exec(`INSERT INTO member_coupons (user_id, whop_id, given_at) VALUES ('u1', 'promo_1', ${T - 9})`);
+  w.raw.exec(`UPDATE users SET notes_seen_at = ${T - 50}`);
+  const now = await read();
+  assert.deepEqual(now.notes.slice(0, 2).map((n) => `${n.kind} ${n.path} ${n.icon}`), ["ready orders/?id=pay_1 undefined", "mine coupons /push/off/d5-s.png"]);
+  assert.ok(now.notes.some((n) => n.path === "c/")); assert.equal(now.seen, T - 50);
+});
+
+test("only a guest's browser is told to keep a notification", async () => {
+  const w = world(); w.user("u1"); w.sub("guest"); w.sub("member", { user: "u1" });
+  const kept: string[] = [];
+  w.campaign("all"); await sendDue(w.env, T, (async (d: any, m: any) => (kept.push(`${d.endpoint} ${m.keep}`), "ok")) as never);
+  assert.deepEqual(kept.sort(), ["guest news", "member undefined"]);
 });

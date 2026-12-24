@@ -10,6 +10,7 @@
  */
 import { signedIn } from "./auth.ts";
 import { fail, json, sha256, type Ctx } from "./http.ts";
+import { notesFrom, notesQueries } from "./notes.ts";
 
 const now = () => Math.floor(Date.now() / 1000);
 
@@ -151,15 +152,16 @@ export async function tagUser(c: Ctx, tag: unknown) {
  */
 export async function storeOf(c: Ctx, userId: string, extra: D1PreparedStatement[] = []) {
   const [res, tag] = await Promise.all([
-    c.env.DB.batch([favQuery(c, userId), cartQuery(c, userId), ordersQuery(c, userId), couponsQuery(c, userId), ...extra]),
+    c.env.DB.batch([favQuery(c, userId), cartQuery(c, userId), ordersQuery(c, userId), couponsQuery(c, userId), ...notesQueries(c.env.DB, userId, now()), ...extra]),
     orderTag(c, userId),
   ]);
-  const [fav, cart, orders, coupons, ...more] = res;
+  const [fav, cart, orders, coupons, sent, own, seen, ...more] = res;
   const store = {
     fav: favFrom(fav.results as { product_id: number }[]),
     cart: cartFrom(cart.results as CartRow[]),
     orders: ordersFrom(orders.results as OrderRow[]),
     coupons: couponsFrom(coupons.results as CouponRow[]),
+    ...notesFrom([sent, own, seen]),
     tag,
   };
   return { store, more };

@@ -1,0 +1,39 @@
+---
+// The notifications' list, opened by the header's bell, in a side panel as the cart (.side-drawer): filled by
+// src/scripts/site/notes.js. Its foot opens the window that turns notifications on and off (PushDialog.astro).
+import Bell from "@lucide/astro/icons/bell";
+import BookOpenCheck from "@lucide/astro/icons/book-open-check";
+import MoonStar from "@lucide/astro/icons/moon-star";
+import ReceiptText from "@lucide/astro/icons/receipt-text";
+import Sparkles from "@lucide/astro/icons/sparkles";
+import Tag from "@lucide/astro/icons/tag";
+import X from "@lucide/astro/icons/x";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+import { SALE } from "../../config/site";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+const icon = { size: 20, "stroke-width": 1.5, "aria-hidden": "true" } as const;
+---
+
+<dialog class="side-drawer notes-drawer" aria-labelledby="notes-title" tabindex="-1" data-sale={SALE.on ? "1" : undefined}>
+  <div class="drawer-head">
+    <h2 id="notes-title">{t("push.title")}</h2>
+    <button class="icon-btn drawer-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
+  </div>
+  <ul class="notes-list" data-empty={t("notes.empty")}></ul>
+  <div class="notes-foot"><button class="btn btn-primary" type="button" data-push-open>{t("notes.settings")}</button></div>
+  <!-- Icons the script copies into the rows, by the kind of notification. -->
+  <template class="notes-icons">
+    <Bell {...icon} data-icon="news" />
+    <Tag {...icon} data-icon="sale" />
+    <Tag {...icon} data-icon="coupon" />
+    <Tag {...icon} data-icon="mine" />
+    <Sparkles {...icon} data-icon="reading" />
+    <MoonStar {...icon} data-icon="wizy" />
+    <BookOpenCheck {...icon} data-icon="ready" />
+    <ReceiptText {...icon} data-icon="refund" />
+  </template>
+</dialog>

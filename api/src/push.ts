@@ -13,8 +13,8 @@ import type { Lang } from "./mails.ts";
 import { AUTO, dailyWords, saleWords, SIGN_IDS, type Texts } from "./push-words.ts";
 import { goodDevice, push, type PushMessage, type Vapid } from "./webpush.ts";
 
-export type SubRow = { id: number; endpoint: string; p256dh: string; auth: string; lang: Lang; tz: string; sign: string | null };
-const COLS = "s.id, s.endpoint, s.p256dh, s.auth, s.lang, s.tz, s.sign";
+export type SubRow = { id: number; endpoint: string; p256dh: string; auth: string; lang: Lang; tz: string; sign: string | null; user_id: string | null };
+const COLS = "s.id, s.user_id, s.endpoint, s.p256dh, s.auth, s.lang, s.tz, s.sign";
 /** At most this many notifications of one kind in one run of the cron (a minute). */
 const BATCH = 500;
 /** An automatic notification is sent within this long of what it tells, or not at all. */
@@ -168,7 +168,7 @@ async function sendCampaigns(env: Env, now: number, send: Send) {
     if (!claim.meta.changes || !subs.length) continue;
     const r = await deliver(env, subs, (s) => {
       const t = texts[s.lang] ?? texts.en;
-      return t ? { ...t, url: page(s.lang, k.path), ...offPicture(off, s.lang), tag: `c${k.id}`, id: k.id } : null;
+      return t ? { ...t, url: page(s.lang, k.path), ...offPicture(off, s.lang), tag: `c${k.id}`, id: k.id, ...((k.audience === "all" || k.audience === "guests") && !s.user_id && { keep: k.kind }) } : null;
     }, { ttl: 86400 }, send);
     await env.DB.prepare("UPDATE push_campaigns SET sent = sent + ?, failed = failed + ? WHERE id = ?").bind(r.sent, r.failed, k.id).run();
   }

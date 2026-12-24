@@ -56,8 +56,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       WizyClub'da günlük burcun sabah 09:00'da gelmesi.
 - [ ] #56 **[Sen + Ben]** Panelde Bildirimler'in iyileştirilmesi: üç aşamalı plan [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md),
       1. aşama yayında (2026-12-24; panel `d6b9350`). Sırada 2. aşama: müşterinin yerel saati, "son gün" bildirimi.
-- [ ] #57 **[Sen + Ben]** wizyclub.com'un üst çubuğunda bildirim ikonu: aramanın yanında, sepet gibi okunmamış sayısıyla (kullanıcının isteği, 2026-12-24).
-      Kararlar: listede neler durur, ne zaman okunmuş sayılır.
+- [ ] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı:
+      üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. Kalan: içeriğini kullanıcıyla düzenlemek.
+- [ ] #58 **[Ben]** Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
@@ -95,7 +96,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       PM düzeni, aktarılanlar aynı rakamlarla: PM110008 → WZ110008), rakamları okumanın kodu (110008): D1, sepet, favori,
       sipariş, kupon, Whop. Sayfa adresi `/readings/love-tarot-reading-110008/`; eski adresler 301 ile yeniye. Etsy
       numarası yalnız yorumları bağlamak için gizli. Panelde adın altında SKU; yeni okumada konu + yöntem seçilir.
-- [ ] #8 **[Sen]** Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
+- [x] #8 **[Sen]** (bitti 2026-12-24) Panelde WizyClub → Ürünler'e bak; bir okumanın metnini ya da fiyatını değiştirip "Kaydet ve siteye gönder"i dene.
 - [x] **[Ben]** Ürünler, 2. aşama (2026-12-22): resim yükleme. R2 kovası `wizyclub-products`, img.wizyclub.com; panelde
       "Resim yükle" (tarayıcı 1140/794/570 ve 300 kare boyutları yapar), Sola / Sağa / Sil, ilki kapak. Aktarılan 26 okumanın
       104 resmi de R2'ye taşındı (2026-12-22); artık hiçbir resim Etsy'den gelmiyor.
@@ -147,7 +148,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       Türkçesi, PDF, "Müşteriye gönderdim", "Yeniden yazdır", nota göre yeniden yazma, hatırlatma; WizyClub sipariş
       sayfasında okuma bölümü. Okuma müşterinin sitedeki dilinde gider (PDF yalnız İngilizce ve İspanyolcada).
       22 Aralık'tan önceki siparişler kendiliğinden yazılmaz, sipariş sayfasında "Okuma yaz" ile yazılır.
-- [ ] #9 **[Sen]** Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
+- [ ] #9 **[Sen + Ben]** (kullanıcı inceledi 2026-12-24, birlikte yapılacak) Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
 - [x] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (panelde D72): Telegram'da "📧 Müşteriye gönder" (ikinci
       dokunuşla), panelde "E-postayla gönder"; okuma müşterinin dilinde e-postanın içinde, İngilizce ve İspanyolcada PDF ekli.
       Hepsi gidince sipariş sitede "Teslim edildi".
@@ -181,7 +182,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       aşkta, işte, en uyumlu burçlar.
 - [x] **[Ben]** (2026-12-22) Türk kahvesi falı rehberi (`/coffee-reading/`) + 60 sembollü, aranabilir sözlük, 5 dilde.
 - [x] **[Ben]** (2026-12-22) "Hangi okuma sana uygun" testi (`/which-reading/`), 3 soru.
-- [ ] #10 **[Sen]** Rehber metinlerine göz at (özellikle Türkçe); değiştirmek istediğini yaz. Metinler `src/data/guides/`.
+- [x] #10 **[Sen]** (bitti 2026-12-24) Rehber metinlerine göz at (özellikle Türkçe); değiştirmek istediğini yaz. Metinler `src/data/guides/`.
 - [ ] #25 **[Ben]** Canlı medyum sayfası (Kasamba, Keen, Psychic Source ortaklık bağlantıları).
 - [ ] #39 **[Sen + Ben]** RoxyAPI (roxyapi.com), bir kerelik (kullanıcının kararı, 2026-12-22): **[Sen]** bir ay Starter
       (39 $, 50.000 istek); **[Ben]** o ay içinde işimize yarayan her şeyi (önce 2.200+ rüya sembolü, dillerinde; sonra melek
@@ -210,7 +211,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       sabit not kalktı, Wizy kendisi yazar. **[Sen]** Üye olarak ve üye olmadan dene.
 - [x] **[Ben]** (2026-12-22) Rehber sayfaları: tarot kartları tek boy, adları resmin üstünde; kahve falı sembollerinde harf kutuları;
       harfler ve en çok aranan rüyalar tek satır (oklu); iç sayfalarda eşit aralık; harf sayfalarında 30'ar 30'ar rüya.
-- [ ] #11 **[Sen]** Wizy'yi dene: üye olarak (bir rüya da yaz) ve üye olmadan.
+- [x] #11 **[Sen]** (bitti 2026-12-24) Wizy'yi dene: üye olarak (bir rüya da yaz) ve üye olmadan.
 - [x] #50 **[Sen + Ben]** (2026-12-23) 29 round illustrations in the tarot deck's style, drawn by ChatGPT (`docs/sign-art-prompts.txt`): `src/assets/signs/{sign|element|quality|planet}-*.webp` (600 px, cropped a little closer), shown by `SignArt.astro` everywhere a sign stands and in the sign pages' facts; the old line icons are gone.
 - [x] #51 **[Ben]** (2026-12-23) Reversed cards in the free draw: about one in three (`free-tarot.js`), the picture upside down, name, "reversed" and keywords upright in its empty part at the top (user's choice); own keywords and meaning in five languages (now in `src/data/draw/`, #52); yes or no follows the commonly published answers for all 78 cards, a reversed card is a no, two of three decide (user's rule; sources and count: `docs/yes-no-tarot.md`).
 - [x] #52 **[Ben]** (2026-12-23) Realistic, direct texts (user's choice): `scripts/lib/voice.ts` for every writing script; the free draw has 440 texts a language, one for each card, side and place (`src/data/draw/`, `scripts/write-draw.ts`, weight from Waite: `docs/tarot-classic-meanings.txt`), fetched once a reading is chosen (`/data/draw-{lang}.json`); on phones the texts stand under the three cards; daily horoscopes with plainly hard and good days.
@@ -229,7 +230,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Bülten tek liste: alttaki form, üyenin menüdeki anahtarı, üyelik, e-postadaki çıkış bağlantısı
       ve hesap silme aynı kaydı değiştirir (migration 0018); abone olana form bir daha gösterilmez.
 - [ ] #26 **[Ben]** Bülten gönderimi ve panelde abone listesi (her bültende çıkış bağlantısı).
-- [ ] #12 **[Sen]** Bülten kutusuna tarayıcının kayıtlı e-postasını doldurt: kutu koyu kalıyor mu.
+- [x] #12 **[Sen]** (bitti 2026-12-24) Bülten kutusuna tarayıcının kayıtlı e-postasını doldurt: kutu koyu kalıyor mu.
 - [x] **[Ben]** (2026-12-22) Wizy'nin tanımı baştan yazıldı (karakter, sohbet, durumlar, 5 dilde örnekler: `api/src/wizy.ts`);
       sınır üye olmayana günde 100, üyeye 200 mesaj.
 

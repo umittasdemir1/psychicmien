@@ -144,7 +144,10 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   minute cron sends (`api/src/push.ts`, `npm run api:test`; tables `push_*`, migration 0019); what goes out and which automatic
   ones are on is set in the panel's WizyClub mode → Bildirimler. The shop's own notices (orders, refunds) go to the panel's app,
   never to WizyClub's. A sale's or coupon's notification carries what it takes off as its large and small picture, written as in "My coupons"
-  (`offPicture()`, `src/pages/push/off/`; whole amounts 1 to 100). A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
+  (`offPicture()`, `src/pages/push/off/`; whole amounts 1 to 100). **The bell** in the header
+  (2026-12-24, `NotesDialog.astro`, `src/scripts/site/notes.js`) shows the unread count, as the cart, and lists them in a side panel: a
+  member's from the account with their other things (`api/src/notes.ts`: what the panel sent them and their own news, 30 days, open offers only;
+  read until `users.notes_seen_at`, migration 0020), a guest's as this browser was sent them (kept by `public/sw.js`). A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to

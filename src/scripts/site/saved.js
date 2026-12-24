@@ -188,7 +188,7 @@ function drawDialog() {
   }
 }
 
-const openSaved = (k) => Promise.all([ready, memberReady]).then(() => {
+export const openSaved = (k) => Promise.all([ready, memberReady]).then(() => {
   kind = k;
   drawDialog();
   if (!dialog.open) dialog.showModal();
