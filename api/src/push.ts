@@ -179,7 +179,7 @@ async function deliverCampaign(env: Env, k: Campaign, subs: SubRow[], off: Off |
   try { texts = JSON.parse(k.texts) as Texts; } catch { texts = {}; }
   const r = await deliver(env, subs, (s) => {
     const t = texts[s.lang] ?? texts.en;
-    return t ? { ...t, url: page(s.lang, k.path), ...offPicture(off, s.lang), tag: `c${k.id}`, id: k.id, ...((k.audience === "all" || k.audience === "guests") && !s.user_id && { keep: k.kind }) } : null;
+    return t ? { ...t, url: page(s.lang, k.path), ...offPicture(off, s.lang), tag: `c${k.id}`, id: k.id, ...(s.user_id && { note: `c${k.id}` }), ...((k.audience === "all" || k.audience === "guests") && !s.user_id && { keep: k.kind }) } : null;
   }, { ttl: 86400 }, send);
   await env.DB.prepare("UPDATE push_campaigns SET sent = sent + ?, failed = failed + ? WHERE id = ?").bind(r.sent, r.failed, k.id).run();
 }
@@ -289,7 +289,7 @@ async function sendDaily(env: Env, now: number, send: Send) {
     if (!line) return null;
     const w = dailyWords(s.lang, s.sign!, line);
     if (s.user_id) told.set(s.user_id, env.DB.prepare("INSERT INTO daily_notes (user_id, sign, title, body, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (user_id) DO UPDATE SET sign = ?2, title = ?3, body = ?4, at = ?5").bind(s.user_id, s.sign, w.title, w.body, now));
-    return { ...w, url: page(s.lang, `horoscope/${s.sign}/`), icon: `/push/sign/${s.sign}.png`, tag: "daily", id: "daily", ...(!s.user_id && { keep: "daily" }) };
+    return { ...w, url: page(s.lang, `horoscope/${s.sign}/`), icon: `/push/sign/${s.sign}.png`, tag: "daily", id: "daily", ...(s.user_id ? { note: `daily:${now}` } : { keep: "daily" }) };
   }, { ttl: 10 * 3600 }, send);
   if (r.sent) await count(env, "daily", "sent", r.sent, now);
   const rows = [...told.values()];
@@ -304,7 +304,7 @@ async function sendNews(env: Env, kind: keyof typeof AUTO, rows: ({ key: string;
     if (!first.meta.changes) continue;
     const { results } = await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.user_id = ? AND s.${mine ? "coupons" : "orders"} = 1 LIMIT 20`).bind(r.user_id).all<SubRow>();
     const off = r.type && r.amount ? { type: r.type, amount: r.amount } : null;
-    const { sent } = await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], ...offPicture(off, s.lang), url: page(s.lang, path + (mine ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}`, id: kind }),
+    const { sent } = await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], ...offPicture(off, s.lang), url: page(s.lang, path + (mine ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}`, id: kind, note: mine ? `coupon:${r.key.slice(0, r.key.lastIndexOf(":"))}` : `${kind}:${r.key}` }),
       { ttl: 3 * 86400, urgent: !mine }, send);
     if (sent) await count(env, kind, "sent", sent, now);
   }

@@ -6,7 +6,7 @@
  * was sent (public/sw.js).
  *
  *   POST /notes/seen                 the bell was opened: everything until now is read, but what was marked as unread
- *   POST /notes/mark { id, mark }    one of them: "hidden" (deleted), "unread", or "read" (opened). Answers with the list
+ *   POST /notes/mark { id, mark }    one of them: "hidden" (deleted), "unread", or "read" (opened, or the notification's own button). Answers with the list
  */
 import { signedIn } from "./auth.ts";
 import { fail, json, type Ctx } from "./http.ts";
@@ -18,7 +18,7 @@ const DAYS = 30 * 86400;
 const MOST = 20;
 
 /** `path` without the language; "coupons" instead of a path opens the member's coupons. */
-export type Note = { id: string; unread?: true; kind: string; at: number; title: string; body: string; path: string; icon?: string };
+export type Note = { id: string; unread?: true; read?: true; kind: string; at: number; title: string; body: string; path: string; icon?: string };
 type Sent = { id: number; kind: string; texts: string; path: string; at: number; lang: Lang; type: string | null; amount: number | null };
 type Own = { kind: "ready" | "refund" | "coupon"; ref: string; at: number; lang: Lang; type: string | null; amount: number | null };
 
@@ -52,7 +52,7 @@ export function notesFrom([sent, own, seen, marks, daily]: D1Result[]): { notes:
     return i ? { icon: i } : {};
   };
   const marked = new Map((marks.results as { note: string; mark: string }[]).map((m) => [m.note, m.mark]));
-  const add = (n: Note) => { if (marked.get(n.id) !== "hidden") notes.push(marked.has(n.id) ? { ...n, unread: true } : n); };
+  const add = (n: Note) => { const m = marked.get(n.id); if (m !== "hidden") notes.push(m ? { ...n, [m]: true } : n); };
   const once = new Set<string>();
   const notes: Note[] = [];
   for (const r of sent.results as Sent[]) {
@@ -84,9 +84,7 @@ export const markNote = signedIn(async (c, u, b) => {
   const { id, mark } = b;
   // only what stands in the member's own list can be marked
   if (typeof mark !== "string" || !["hidden", "unread", "read"].includes(mark) || !(await listOf(c, u.id)).some((n) => n.id === id)) return fail("BAD_REQUEST", "Request refused.", 400);
-  await (mark === "read"
-    ? c.env.DB.prepare("DELETE FROM note_marks WHERE user_id = ? AND note = ?").bind(u.id, id)
-    : c.env.DB.prepare("INSERT INTO note_marks (user_id, note, mark, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (user_id, note) DO UPDATE SET mark = ?3, at = ?4").bind(u.id, id, mark, Math.floor(Date.now() / 1000))).run();
+  await c.env.DB.prepare("INSERT INTO note_marks (user_id, note, mark, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (user_id, note) DO UPDATE SET mark = ?3, at = ?4").bind(u.id, id, mark, Math.floor(Date.now() / 1000)).run();
   return json({ notes: await listOf(c, u.id) });
 });
 

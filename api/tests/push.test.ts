@@ -274,3 +274,13 @@ test("taps on the automatic ones are counted by kind, and nothing else", async (
   try { await tap("daily"); await tap("daily"); await tap("x"); } catch (e) { assert.fail(String(e)); }
   assert.deepEqual(w.raw.prepare("SELECT kind, opened FROM push_counts").all().map((r) => ({ ...r })), [{ kind: "daily", opened: 2 }]);
 });
+
+test("a member's notification carries its place in the bell; marked as read there, only that one is read", async () => {
+  const w = world(); w.user("u1"); w.sub("m", { user: "u1" }); w.sub("g");
+  w.campaign("all"); const got: string[] = [];
+  await sendDue(w.env, T, (async (d: any, m: any) => (got.push(`${d.endpoint} ${m.note}`), "ok")) as never);
+  assert.deepEqual(got.sort(), ["g undefined", "m c1"]);
+  w.raw.exec("INSERT INTO note_marks (user_id, note, mark, at) VALUES ('u1', 'c1', 'read', 1)");
+  const { notes } = notesFrom(await Promise.all(notesQueries((w.env as any).DB, "u1", T + 60).map((q) => q.all())) as never);
+  assert.deepEqual(notes.map((n) => [n.id, n.read, n.unread]), [["c1", true, undefined]]);
+});

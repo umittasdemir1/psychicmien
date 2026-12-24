@@ -32,9 +32,12 @@ async function readGuest() {
 }
 const mine = () => (member.on ? { notes: member.notes ?? [], seen: member.seen ?? 0 } : guest);
 
+/** Not read yet: marked so, or come since the bell was last opened and not read on the phone's own notification. */
+const fresh = (n, seen) => !!n.unread || (n.at > seen && !n.read);
+
 /** One notification "hidden" (deleted), "unread" or "read": here at once, then in the account or this browser. */
 function mark(id, how) {
-  const change = (notes) => (how === "hidden" ? notes.filter((n) => idOf(n) !== id) : notes.map((n) => (idOf(n) === id ? { ...n, unread: how === "unread" || undefined } : n)));
+  const change = (notes) => (how === "hidden" ? notes.filter((n) => idOf(n) !== id) : notes.map((n) => (idOf(n) === id ? { ...n, unread: how === "unread" || undefined, read: how === "read" || undefined } : n)));
   if (member.on) {
     member.notes = change(member.notes ?? []);
     send("notes/mark", { id, mark: how }, "POST");
@@ -47,7 +50,7 @@ function mark(id, how) {
 
 function readAll() {
   const { notes, seen } = mine();
-  if (!notes.some((n) => n.at > seen)) return;
+  if (!notes.some((n) => fresh(n, seen) && !n.unread)) return;
   if (member.on) { member.seen = nowS(); send("notes/seen", {}, "POST"); }
   else { guest.seen = nowS(); try { localStorage.setItem(SEEN, String(guest.seen)); } catch { /* storage off */ } }
 }
@@ -100,7 +103,7 @@ function row(id) {
     if (!n) fillPic(pic, next);
     n = next;
     title.textContent = n.title; text.textContent = n.body; time.textContent = when(n.at);
-    li.classList.toggle("is-new", !!n.unread || n.at > showing);
+    li.classList.toggle("is-new", fresh(n, showing));
     flag.classList.toggle("is-unread", !!n.unread);
     const label = n.unread ? list.dataset.read : list.dataset.unread;
     flag.setAttribute("aria-label", label); flag.title = label;
@@ -140,7 +143,7 @@ function drawEmpty() {
 
 function draw() {
   const { notes, seen } = mine();
-  const n = notes.filter((x) => x.unread || x.at > seen).length;
+  const n = notes.filter((x) => fresh(x, seen)).length;
   bells.forEach((b) => {
     const c = b.querySelector(".cart-count");
     c.textContent = n > 9 ? "9+" : String(n);

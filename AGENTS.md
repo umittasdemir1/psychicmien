@@ -149,7 +149,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (`offPicture()`, `src/pages/push/off/`; whole amounts 1 to 100). **The bell** in the header
   (2026-12-24, `NotesDialog.astro`, `src/scripts/site/notes.js`) shows the unread count, as the cart, and lists them in a side panel: a
   member's from the account with their other things (`api/src/notes.ts`: what the panel sent them and their own news, 30 days, open offers only, and their latest daily horoscope for a day: `daily_notes`, migration 0023;
-  read until `users.notes_seen_at`, migration 0020; one deleted or marked as unread is in `note_marks`, migration 0021), a guest's as this browser was
+  read until `users.notes_seen_at`, migration 0020, or one by one by the phone's own "Mark as read" button, which stands with "Open" under every notification (`public/sw.js`, not on iPhones); one deleted or marked as unread is in `note_marks`, migration 0021), a guest's as this browser was
   sent them (kept by `public/sw.js`). User's choices: every row the same height, a longer text ends in "…" and opens whole in its own window; slid aside on
   phones, under the mouse on the web, a row shows mark-as-unread and delete (on phones the top row leans aside and back at opening, until the visitor has slid one); the picture is always a round-cornered square of what it is about (the
   type's medallion, the reading's own picture, a discount's red figures alone, at one size, no box behind them). **The logo stands in the middle of the header at every width.** A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.

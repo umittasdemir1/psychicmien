@@ -20,13 +20,33 @@ async function keep(m) {
   for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) c.postMessage({ note: true });
 }
 
+/** The two buttons under every notification (Android and computers; an iPhone shows none): open its page, or only mark it
+ * as read, here and in the bell. */
+const BUTTONS = { en: ["Open", "Mark as read"], es: ["Abrir", "Marcar como leída"], tr: ["Aç", "Okundu"], ar: ["فتح", "مقروء"], ru: ["Открыть", "Прочитано"] };
+const buttons = (lang) => { const [open, read] = BUTTONS[lang] ?? BUTTONS.en; return [{ action: "open", title: open }, { action: "read", title: read }]; };
+
+/** Read without opening: a member's in the account, a guest's in this browser; open pages count again. */
+async function read({ note, url }, title) {
+  if (note) await fetch(`${API}/notes/mark`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: note, mark: "read" }) });
+  else {
+    const box = await caches.open("wz-notes"), path = String(url).replace(/^\/[a-z]{2}\//, "");
+    const list = await box.match("/notes").then((r) => r?.json()).catch(() => null) ?? [];
+    const n = list.find((x) => x.path === path && x.title === title);
+    if (!n) return;
+    n.read = true;
+    delete n.unread;
+    await box.put("/notes", new Response(JSON.stringify(list), { headers: { "content-type": "application/json" } }));
+  }
+  for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) c.postMessage({ note: true });
+}
+
 self.addEventListener("push", (e) => {
   let m = {};
   try { m = e.data.json(); } catch { /* shown with the name alone */ }
   e.waitUntil(self.registration.showNotification(m.title || "WizyClub", {
     body: m.body || "", icon: m.icon || LOGO, badge: "/icons/badge-96.png", tag: m.tag, lang: m.lang,
     ...(m.image && { image: m.image }),
-    dir: m.lang === "ar" ? "rtl" : "auto", data: { url: m.url || "/", id: m.id },
+    dir: m.lang === "ar" ? "rtl" : "auto", data: { url: m.url || "/", id: m.id, note: m.note }, actions: buttons(m.lang),
   }));
   e.waitUntil(keep(m));
   // an app brought back from the background loads no page, so it would keep an old copy of this file: looked for here too
@@ -48,10 +68,11 @@ async function show(to) {
 
 self.addEventListener("notificationclick", (e) => {
   const { url, id } = e.notification.data ?? {};
+  e.notification.close();
+  if (e.action === "read") return e.waitUntil(read(e.notification.data, e.notification.title).catch(() => {}));
   const to = new URL(url || "/", self.location.origin);
   if (to.origin === self.location.origin) {
     e.waitUntil(show(to.href).catch(() => {}));
     if (id) e.waitUntil(fetch(`${API}/push/open`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) }).catch(() => {}));
   }
-  e.notification.close();
 });

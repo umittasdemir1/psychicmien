@@ -89,6 +89,8 @@ export interface PushMessage {
   /** A newer message with the same tag takes the older one's place on the phone. */
   tag?: string;
   id?: number | string;
+  /** Its id in a member's bell on wizyclub.com, for the "read" button. */
+  note?: string;
   lang?: string;
 }
 /** ok: the push service took it; gone: the device no longer exists (delete it); failed: anything else. */
