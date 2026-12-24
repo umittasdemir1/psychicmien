@@ -32,7 +32,7 @@ const arts = ["all", "horoscope", ...readingCategories].flatMap((name) => {
     <button class="icon-btn drawer-x" type="button" aria-label={t("nav.close")} title={t("nav.close")}><X size={22} stroke-width={1.5} aria-hidden="true" /></button>
   </div>
   <ul class="notes-list" data-empty={t("notes.empty")} data-unread={t("notes.unread")} data-read={t("notes.read")} data-delete={t("notes.delete")}></ul>
-  <div class="notes-foot"><button class="btn btn-primary" type="button" data-push-open>{t("notes.settings")}</button></div>
+  <div class="notes-foot"><button class="push-link" type="button" data-push-open>{t("notes.settings")}</button></div>
   <!-- What the script copies into the rows: the buttons' icons and the pictures (nothing in a template is loaded). -->
   <template class="notes-parts">
     <Mail {...icon} data-icon="unread" />

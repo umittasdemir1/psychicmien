@@ -1,20 +1,25 @@
-// Notifications on this device (Web Push): the window that turns them on, changes and stops them (PushDialog.astro).
-// The browser's own question comes only after a tap on "Turn on". The API keeps the choices (api/src/push.ts); this
-// browser remembers what it last sent, so the API is asked again only when something changed: the language, a new
-// address from the browser, signing in or out (news of a member's orders must not reach whoever comes after them).
+// Notifications on this device (Web Push): one switch for each kind (PushDialog.astro's .push-box). The first one turned on
+// asks the browser's own question and makes this device known; the last one turned off takes it away again. The API keeps
+// the choices (api/src/push.ts); this browser remembers what it last sent, so the API is asked again only when something
+// changed: the language, a new address from the browser, signing in or out (news of a member's orders must not reach
+// whoever comes after them). A member's switches stand in their account's Contact preferences, a guest's in the window.
+import { memberPush } from "./account.js";
 import { menu } from "./dom.js";
 
 const dialog = document.querySelector(".push-dialog");
-const KEY = "wz-push";
-const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+export const pushBox = dialog.querySelector(".push-box");
+const KEY = "wz-push", KINDS = ["sales", "coupons", "news", "orders"];
+/** What this browser last sent, or null; until 2026-12-24 one `offers` stood for the first three. */
+const read = () => {
+  try { const v = JSON.parse(localStorage.getItem(KEY)); return v && !("sales" in v) ? { ...v, sales: v.offers, coupons: v.offers, news: v.offers, orders: true } : v; } catch { return null; }
+};
 const keep = (v) => { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch { /* storage off */ } };
 const signedIn = () => /(?:^|;\s*)wz_in=1/.test(document.cookie);
-const { api, key, lang } = dialog.dataset;
+const { api, key, lang } = pushBox.dataset;
 const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-const form = dialog.querySelector("form"), msg = dialog.querySelector(".push-msg");
-const go = form.querySelector("[type=submit]"), stop = form.querySelector(".push-stop"), signRow = form.querySelector(".push-sign");
+const field = pushBox.elements, msg = pushBox.querySelector(".push-msg"), signRow = pushBox.querySelector(".push-sign");
 const say = (text = "") => { msg.textContent = text; };
 let memberSign = null;
 
@@ -28,77 +33,77 @@ const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/"
 
 async function save(sub, want) {
   const was = read();
-  const now = { offers: want.offers, sign: want.sign, lang, in: signedIn(), endpoint: sub.endpoint };
-  await ask("subscribe", { sub: sub.toJSON(), lang, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, offers: now.offers, sign: now.sign, old: was?.endpoint });
+  const now = { ...Object.fromEntries(KINDS.map((k) => [k, !!want[k]])), sign: want.sign, lang, in: signedIn(), endpoint: sub.endpoint };
+  const { endpoint, in: _, ...sent } = now;
+  await ask("subscribe", { ...sent, sub: sub.toJSON(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, old: was?.endpoint });
   keep(now);
 }
-const wanted = () => ({ offers: form.offers.checked, sign: form.daily.checked ? form.sign.value : null });
-
-function draw(on) {
-  signRow.hidden = !form.daily.checked;
-  go.hidden = on;
-  stop.hidden = !on;
+async function stop(sub) {
+  if (sub) { await ask("unsubscribe", { endpoint: sub.endpoint }); await sub.unsubscribe(); }
+  keep(null);
 }
-async function open(sign) {
-  if (menu?.open) menu.open = false;
+
+function draw(want, sign) {
+  for (const k of KINDS) field[k].checked = !!want?.[k];
+  field.daily.checked = !!want?.sign;
+  field.sign.value = sign || want?.sign || memberSign || "aries";
+  signRow.inert = !field.daily.checked;
+}
+const locked = (on) => { for (const f of field) f.disabled = on; };
+
+/** The switches as this device stands now. `sign`: the sign whose page asked, taken when the daily horoscope is on. */
+export async function pushRefresh(sign) {
+  pushBox.querySelector(".push-orders").hidden = !signedIn();
   const was = read();
+  draw(was, sign);
   const sub = await current().catch(() => null);
-  const on = !!sub && !!was && Notification.permission === "granted";
-  form.offers.checked = was?.offers ?? true;
-  form.daily.checked = !!(sign || was?.sign);
-  form.sign.value = sign || was?.sign || memberSign || "aries";
   const blocked = can && Notification.permission === "denied";
-  form.hidden = !can || blocked;
-  say(!can ? (apple ? dialog.dataset.ios : dialog.dataset.none) : blocked ? dialog.dataset.blocked : "");
-  draw(on);
-  if (!dialog.open) dialog.showModal();
-  if (on && sign && sign !== was.sign) change();
+  const on = !!sub && !!was && !blocked;
+  if (!on) draw(null, sign);
+  locked(!can || blocked);
+  say(!can ? (apple ? pushBox.dataset.ios : pushBox.dataset.none) : blocked ? pushBox.dataset.blocked : "");
+  if (on && sign && was.sign && was.sign !== sign) change();
 }
+/** The box back in its own window (it stands in the account's while that is open). */
+export const pushHome = () => dialog.append(pushBox);
 
-// already on: each choice is saved at once
-async function change() {
-  draw(!stop.hidden);
-  if (stop.hidden) return;
-  try {
-    const sub = await current();
-    if (!sub) throw new Error("no subscription");
-    await save(sub, wanted());
-    say(dialog.dataset.saved);
-  } catch { say(dialog.dataset.error); }
+// Each choice is saved at once, one after the other.
+let line = Promise.resolve();
+function change() {
+  signRow.inert = !field.daily.checked;
+  const want = { ...Object.fromEntries(KINDS.map((k) => [k, field[k].checked])), sign: field.daily.checked ? field.sign.value : null };
+  line = line.then(() => apply(want));
 }
-form.addEventListener("change", change);
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (!stop.hidden) return;
-  go.disabled = true;
+async function apply(want) {
   say();
   try {
-    if ((await Notification.requestPermission()) !== "granted") {
-      if (Notification.permission === "denied") { form.hidden = true; say(dialog.dataset.blocked); }
-      return;
+    const any = want.sign || KINDS.some((k) => want[k]);
+    let sub = await current();
+    if (!any) return await stop(sub);
+    if (!sub || Notification.permission !== "granted") {
+      if ((await Notification.requestPermission()) !== "granted") return await pushRefresh();
+      await navigator.serviceWorker.register("/sw.js");
+      const reg = await navigator.serviceWorker.ready;
+      sub = await reg.pushManager.getSubscription() ?? await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
     }
-    await navigator.serviceWorker.register("/sw.js");
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription() ?? await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
-    await save(sub, wanted());
-    draw(true);
-    say(dialog.dataset.saved);
-  } catch { say(dialog.dataset.error); }
-  finally { go.disabled = false; }
-});
+    await save(sub, want);
+  } catch {
+    draw(read());
+    say(pushBox.dataset.error);
+  }
+}
+pushBox.addEventListener("change", change);
+// the sign folds open under the last switch: a window with no room left for it scrolls down to it
+signRow.addEventListener("transitionend", (e) => { if (e.target === signRow && e.propertyName === "grid-template-rows" && !signRow.inert) signRow.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+pushBox.addEventListener("submit", (e) => e.preventDefault());
 
-stop.addEventListener("click", async () => {
-  stop.disabled = true;
-  try {
-    const sub = await current();
-    if (sub) { await ask("unsubscribe", { endpoint: sub.endpoint }); await sub.unsubscribe(); }
-    keep(null);
-    dialog.close();
-  } catch { say(dialog.dataset.error); }
-  finally { stop.disabled = false; }
-});
-
+async function open(sign) {
+  if (menu?.open) menu.open = false;
+  if (await memberPush(sign)) return;
+  pushHome();
+  await pushRefresh(sign);
+  if (!dialog.open) dialog.showModal();
+}
 document.querySelectorAll("[data-push-open]").forEach((b) => b.addEventListener("click", () => open(b.dataset.pushSign)));
 dialog.querySelector("[data-push-close]").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });

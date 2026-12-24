@@ -78,7 +78,7 @@ function world() {
   const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url, ...(m.image && { image: m.image, icon: m.icon }) }); return "ok"; }) as never;
   const user = (id: string) => raw.exec(`INSERT INTO users (id, email, lang, created_at, last_login, birth_date) VALUES ('${id}', '${id}@x.test', 'en', 1, 1, '1990-01-01')`);
   const sub = (name: string, o: { user?: string; lang?: string; offers?: number; sign?: string; due?: number } = {}) =>
-    raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at) VALUES (?, 'p', 'a', ?, ?, 'Europe/Istanbul', ?, ?, ?, 1, 1)")
+    raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sales, coupons, news, sign, next_daily, created_at, updated_at) VALUES (?1, 'p', 'a', ?2, ?3, 'Europe/Istanbul', ?4, ?4, ?4, ?4, ?5, ?6, 1, 1)")
       .run(name, o.user ?? null, o.lang ?? "en", o.offers ?? 1, o.sign ?? null, o.due ?? null);
   const campaign = (audience: string, lang: string | null = null, testUser: string | null = null) =>
     raw.prepare("INSERT INTO push_campaigns (kind, texts, path, audience, lang, test_user, send_at, created_at) VALUES ('news', ?, 'readings/', ?, ?, ?, ?, 1)")
@@ -208,4 +208,15 @@ test("only a guest's browser is told to keep a notification", async () => {
   const kept: string[] = [];
   w.campaign("all"); await sendDue(w.env, T, (async (d: any, m: any) => (kept.push(`${d.endpoint} ${m.keep}`), "ok")) as never);
   assert.deepEqual(kept.sort(), ["guest news", "member undefined"]);
+});
+
+test("each kind goes by its own switch", async () => {
+  const w = world(); w.user("u1"); w.sub("a", { user: "u1" }); w.sub("b", { user: "u1" }); w.raw.exec("DELETE FROM sales");
+  w.raw.exec("UPDATE push_subs SET sales = 0, orders = 0 WHERE endpoint LIKE '%a'; UPDATE push_subs SET news = 0, coupons = 0 WHERE endpoint LIKE '%b'");
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, ends_at, created_at) VALUES ('x', 'percent', 50, 1, ${T + 1000}, 1)`);
+  w.raw.exec(`INSERT INTO orders (id, user_id, status, currency, total, lines, paid_at, updated_at, delivered_at) VALUES ('pay_1', 'u1', 'paid', 'usd', 8, '[]', 1, 1, ${T - 5})`);
+  for (const [kind, path] of [["sale", "readings/"], ["wizy", "dream-meanings/"]]) w.raw.prepare("INSERT INTO push_campaigns (kind, texts, path, send_at, created_at) VALUES (?, ?, ?, ?, 1)").run(kind, JSON.stringify({ en: { title: kind, body: "x" } }), path, T - 1);
+  const got: string[] = [];
+  await sendDue(w.env, T, (async (d: any, m: any) => (got.push(`${d.endpoint.slice(-1)} ${m.title}`), "ok")) as never);
+  assert.deepEqual(got.sort(), ["a wizy", "b Your reading is ready", "b sale"]);
 });

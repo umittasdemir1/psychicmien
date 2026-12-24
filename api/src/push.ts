@@ -1,6 +1,6 @@
 /**
  * Notifications on the phone or computer (Web Push; tables push_*, migration 0019). A browser that allowed them is a row
- * in push_subs, with what it wants: offers (sales, coupons, news), a sign's daily horoscope at 09:00 where the visitor
+ * in push_subs, with what it wants, each its own switch: sales, coupons, news, (a member's) orders, a sign's daily horoscope at 09:00 where the visitor
  * lives, and, while a member is signed in there, news of their own orders and coupons.
  *
  * Sent by the minute cron (sendDue): what was written in the panel (push_campaigns: WizyClub mode → Bildirimler) and
@@ -39,9 +39,12 @@ export function nextMorning(tz: string, now: number, hour = 9): number {
   return now + (wait > 0 ? wait : wait + 86400);
 }
 
-const choices = (r: { offers: number; sign: string | null } | null) => (r ? { on: true, offers: !!r.offers, sign: r.sign } : { on: false });
+const KINDS = ["sales", "coupons", "news", "orders"] as const;
+type Choices = Record<(typeof KINDS)[number], boolean>;
+const choices = (r: (Record<(typeof KINDS)[number], number> & { sign: string | null }) | null) =>
+  (r ? { on: true, ...Object.fromEntries(KINDS.map((k) => [k, !!r[k]])), sign: r.sign } : { on: false });
 
-/** POST /push/subscribe { sub, lang, tz, offers, sign }: this browser's row, made or changed. The member signed in at
+/** POST /push/subscribe { sub, lang, tz, sales, coupons, news, orders, sign }: this browser's row, made or changed. The member signed in at
  * this moment (or nobody) is written on it. */
 export async function subscribePush(c: Ctx) {
   if (await limited(c, "push", 20)) return RATE_LIMITED();
@@ -52,22 +55,24 @@ export async function subscribePush(c: Ctx) {
   const user = await currentUser(c);
   const tz = goodZone(b.tz);
   const sign = typeof b.sign === "string" && SIGN_IDS.includes(b.sign) ? b.sign : null;
+  // a page from before the separate switches sends `offers` for the first three
+  const want = Object.fromEntries(KINDS.map((k) => [k, (b[k] ?? (k === "orders" ? true : b.offers)) !== false])) as Choices;
   await c.env.DB.prepare(
-    `INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?10)
-     ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, user_id = ?4, lang = ?5, tz = ?6, offers = ?7, sign = ?8,
+    `INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at, sales, coupons, news, orders)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?10, ?11, ?12, ?13, ?14)
+     ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, user_id = ?4, lang = ?5, tz = ?6, offers = ?7, sign = ?8, sales = ?11, coupons = ?12, news = ?13, orders = ?14,
        next_daily = CASE WHEN ?8 IS NULL THEN NULL WHEN push_subs.next_daily IS NOT NULL AND push_subs.tz = ?6 THEN push_subs.next_daily ELSE ?9 END, updated_at = ?10`,
-  ).bind(d.endpoint, d.p256dh, d.auth, user?.id ?? null, langIn(b.lang), tz, b.offers === false ? 0 : 1, sign, sign ? nextMorning(tz, now) : null, now).run();
+  ).bind(d.endpoint, d.p256dh, d.auth, user?.id ?? null, langIn(b.lang), tz, want.sales || want.coupons || want.news ? 1 : 0, sign, sign ? nextMorning(tz, now) : null, now, ...KINDS.map((k) => (want[k] ? 1 : 0))).run();
   // the browser gave this device a new address: the old one is forgotten
   if (typeof b.old === "string" && b.old !== d.endpoint) await c.env.DB.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(b.old).run();
-  return json({ on: true, offers: b.offers !== false, sign });
+  return json({ on: true, ...want, sign });
 }
 
 /** POST /push/state { endpoint }: what this browser chose. */
 export async function pushState(c: Ctx) {
   const { endpoint } = await body(c);
   if (typeof endpoint !== "string") return json({ on: false });
-  return json(choices(await c.env.DB.prepare("SELECT offers, sign FROM push_subs WHERE endpoint = ?").bind(endpoint).first<{ offers: number; sign: string | null }>()));
+  return json(choices(await c.env.DB.prepare("SELECT sales, coupons, news, orders, sign FROM push_subs WHERE endpoint = ?").bind(endpoint).first()));
 }
 
 /** POST /push/unsubscribe { endpoint } */
@@ -115,12 +120,14 @@ const page = (lang: string, path: string) => `/${lang}/${path}`;
 
 /** Who a panel notification goes to, as SQL on push_subs s. The panel counts with the same words (its src/lib/wizy/push.ts). */
 const AUDIENCE: Record<string, string> = {
-  all: "s.offers = 1",
-  members: "s.offers = 1 AND s.user_id IS NOT NULL",
-  guests: "s.offers = 1 AND s.user_id IS NULL",
-  buyers: "s.offers = 1 AND EXISTS (SELECT 1 FROM orders o WHERE o.user_id = s.user_id)",
+  all: "1",
+  members: "s.user_id IS NOT NULL",
+  guests: "s.user_id IS NULL",
+  buyers: "EXISTS (SELECT 1 FROM orders o WHERE o.user_id = s.user_id)",
   test: "s.user_id = ?3",
 };
+/** The switch a panel notification goes by; a test goes to the owner's devices whatever they chose. */
+const wants = (k: { kind: string; audience: string }) => (k.audience === "test" ? "1" : `s.${k.kind === "sale" ? "sales" : k.kind === "coupon" ? "coupons" : "news"} = 1`);
 
 type Off = { type: string; amount: number };
 /** The pictures of a discount, written as in "My coupons" (the site's src/pages/push/off/): the large one, and the small
@@ -159,7 +166,7 @@ async function sendCampaigns(env: Env, now: number, send: Send) {
     let texts: Texts;
     try { texts = JSON.parse(k.texts) as Texts; } catch { texts = {}; }
     // every statement binds the same three, so an unused one is named harmlessly
-    const subs = where ? (await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.id > ?1 AND (?2 IS NULL OR s.lang = ?2) AND (?3 IS NULL OR 1) AND ${where} ORDER BY s.id LIMIT ${BATCH}`)
+    const subs = where ? (await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.id > ?1 AND (?2 IS NULL OR s.lang = ?2) AND (?3 IS NULL OR 1) AND ${wants(k)} AND ${where} ORDER BY s.id LIMIT ${BATCH}`)
       .bind(k.cursor, k.lang, k.test_user).all<SubRow>()).results : [];
     const last = subs.at(-1)?.id ?? k.cursor;
     const done = subs.length < BATCH;
@@ -206,7 +213,7 @@ async function sendNews(env: Env, kind: "ready" | "refund" | "coupon", rows: ({ 
   for (const r of rows) {
     const first = await env.DB.prepare("INSERT OR IGNORE INTO push_sent (key, at) VALUES (?, ?)").bind(`${kind}:${r.key}`, now).run();
     if (!first.meta.changes) continue;
-    const { results } = await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.user_id = ? LIMIT 20`).bind(r.user_id).all<SubRow>();
+    const { results } = await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.user_id = ? AND s.${kind === "coupon" ? "coupons" : "orders"} = 1 LIMIT 20`).bind(r.user_id).all<SubRow>();
     const off = r.type && r.amount ? { type: r.type, amount: r.amount } : null;
     await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], ...offPicture(off, s.lang), url: page(s.lang, path + (kind === "coupon" ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}` }),
       { ttl: 3 * 86400, urgent: kind !== "coupon" }, send);
@@ -229,7 +236,7 @@ export async function sendDue(env: Env, now = nowS(), send: Send = push) {
     .then((r) => sendNews(env, "refund", r.results, "orders/", now, send)));
   // a coupon that was given and not spent at once (an order paid with a public code also writes its row, already used)
   if (auto.has("coupon")) await step("coupon", env.DB.prepare(`SELECT m.whop_id || ':' || m.user_id AS key, m.user_id, c.type, c.amount FROM member_coupons m LEFT JOIN coupons c ON c.whop_id = m.whop_id WHERE m.given_at > ? AND m.used_at IS NULL
-    AND EXISTS (SELECT 1 FROM push_subs s WHERE s.user_id = m.user_id AND s.offers = 1)
+    AND EXISTS (SELECT 1 FROM push_subs s WHERE s.user_id = m.user_id AND s.coupons = 1)
     AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'coupon:' || m.whop_id || ':' || m.user_id) LIMIT 100`).bind(since).all<{ key: string; user_id: string } & Off>()
     .then((r) => sendNews(env, "coupon", r.results, "", now, send)));
   // a sale is told 15 minutes after its start: the site and the prices follow it within a few minutes

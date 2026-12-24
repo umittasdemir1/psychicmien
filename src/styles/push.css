@@ -7,8 +7,32 @@
   margin-block-end: 12px;
 }
 
+/* in the account's Contact preferences the box is one more part, under its own name; in its window the title says it */
+.push-name {
+  display: none;
+}
+
+.acct-dialog .push-box {
+  padding-block: 14px 8px;
+}
+
+.acct-dialog .push-name {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.acct-dialog .push-lead {
+  font-size: 13px;
+}
+
+.acct-dialog .push-row {
+  min-block-size: 48px;
+  font-size: 15px;
+}
+
 .push-lead,
-.push-note,
 .push-msg {
   margin: 0;
   color: var(--muted);
@@ -16,32 +40,24 @@
   line-height: 1.5;
 }
 
-.push-form {
-  display: grid;
-  gap: 14px;
-  margin-block-start: 18px;
-}
-
-.push-form[hidden],
-.push-row[hidden],
-.push-stop[hidden] {
-  display: none;
-}
-
 .push-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-block-size: 44px;
+  min-block-size: 52px;
   font-size: 16px;
   line-height: 1.4;
   cursor: pointer;
 }
 
+.push-row[hidden] {
+  display: none;
+}
+
 .push-row select {
   max-inline-size: 60%;
-  padding: 10px 14px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--bg);
@@ -50,6 +66,25 @@
   font-size: 16px;
 }
 
+/* the sign folds open softly under the daily horoscope's switch */
+.push-sign {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s ease, opacity 0.28s ease;
+}
+
+.push-sign > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.push-sign:not([inert]) {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Black and white: on, black with a white knob (in the dark theme the other way round); off, the same but faint. */
 .push-switch {
   position: relative;
   flex: none;
@@ -57,10 +92,11 @@
   block-size: 28px;
   margin: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 24%, transparent);
+  background: var(--text);
+  opacity: 0.22;
   appearance: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: opacity 0.25s ease;
 }
 
 .push-switch::after {
@@ -71,12 +107,12 @@
   inline-size: 22px;
   block-size: 22px;
   border-radius: 50%;
-  background: #fff;
-  transition: inset-inline-start 0.2s;
+  background: var(--bg);
+  transition: inset-inline-start 0.25s ease;
 }
 
 .push-switch:checked {
-  background: var(--accent);
+  opacity: 1;
 }
 
 .push-switch:checked::after {
@@ -88,11 +124,11 @@
   outline-offset: 2px;
 }
 
-.push-form .btn {
-  justify-self: stretch;
+.push-box:has(.push-switch:disabled) .push-row {
+  cursor: default;
 }
 
-.push-stop,
+/* Text alone, underlined: a quiet button. */
 .push-link {
   padding: 8px;
   border: 0;
@@ -110,7 +146,7 @@
 }
 
 .push-msg:not(:empty) {
-  margin-block-start: 14px;
+  margin-block: 10px 4px;
   color: var(--text);
 }
 
@@ -119,6 +155,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .push-sign,
   .push-switch,
   .push-switch::after {
     transition: none;

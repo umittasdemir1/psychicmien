@@ -4,12 +4,13 @@
 //   editDialog     the profile head (avatar with its mark, the name and @username edited where they stand), date of
 //                  birth, country; Change (or Add) a password, Contact preferences.
 //   avatarDialog   a ready-made avatar or the member's own photo, cut to a 256 px square here.
-//   contactDialog  when the code is asked (with a password), the language we write in, the newsletter.
+//   contactDialog  when the code is asked (with a password), the language we write in, the newsletter, the notifications.
 //   linksDialog    Google: link or unlink.
 //   agreementsDialog  what the member accepted (at sign-up, before each order) and when; agreementDialog shows one
 //                  as a signed document, in the language it was accepted in.
 //   deleteDialog   what goes, then the password (or a code from the email) to confirm.
 import { menu } from "../site/dom.js";
+import { pushBox, pushHome, pushRefresh } from "../site/push.js";
 import { api, friendly } from "./api.js";
 import { resetDialog } from "./auth.js";
 import { asPerson } from "./person.js";
@@ -246,11 +247,12 @@ function avatarDialog(onDone) {
 
 /**
  * Contact preferences: when the sign-in code is asked (members with a password; without one, it always is), the
- * language of our emails, and the newsletter. Each choice is saved at once.
+ * language of our emails, the newsletter, and what this device is told about. Each choice is saved at once.
+ * `push`: opened for the notifications (the bell, the menu), so the window stands at them; `sign`: a sign's page asked.
  */
-function contactDialog() {
+export function contactDialog({ push = false, sign } = {}) {
   const u = me();
-  const { body } = modal(t("contactPrefs"), "contact-title", { size: "acct", back: (d) => { editDialog(); } });
+  const { dialog, body } = modal(t("contactPrefs"), "contact-title", { size: "acct", back: (d) => { editDialog(); } });
   const twofaNote = h("p", { class: "ta-why acc-note" });
   const drawTwofa = () => { twofaNote.textContent = t(!me().hasPassword ? "twofaNoPassword" : me().twofa ? "twofaEvery" : "twofaNeeded"); };
   const twofa = segmented([["0", t("whenNeeded"), "shield"], ["1", t("everyTime"), "shield-check"]], u.twofa || !u.hasPassword ? "1" : "0", async (v, undo) => {
@@ -286,7 +288,12 @@ function contactDialog() {
       twofaNote,
       h("div", { class: "acc-row tall" }, h("span", {}, t("contactLang")), langs),
       h("p", { class: "ta-why acc-note" }, t("contactLangNote")),
-      h("div", { class: "acc-row" }, h("span", {}, t("newsletter")), news))));
+      h("div", { class: "acc-row" }, h("span", {}, t("newsletter")), news),
+      pushBox)));
+  // the box is the page's own (PushDialog.astro): it goes back when this window closes, unless a newer one took it
+  dialog.addEventListener("close", () => { if (dialog.contains(pushBox)) pushHome(); });
+  pushRefresh(sign);
+  if (push) pushBox.scrollIntoView({ block: "start" });
 }
 
 /** Linked accounts: Google, linked (its email under it, "Unlink") or not ("Link", which goes to Google and back here). */

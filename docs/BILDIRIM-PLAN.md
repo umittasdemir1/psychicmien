@@ -32,6 +32,7 @@ Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin t
 
 - [x] **[Ben]** Üst çubukta zil, okunmamış sayısı, yan panelde liste, altında bildirim ayarları (2026-12-24).
 - [x] **[Ben]** Eşit boy satırlar, bütününü açan pencere, sil ve okunmadı (telefonda kaydırınca, webde fareyle), konuya göre 1:1 resimler (2026-12-24).
+- [x] **[Ben]** Ayarlar: her tür ayrı düğme (indirim, kupon, yenilik, sipariş, günlük burç); üyede Profil → İletişim tercihleri, üye olmayanda küçük pencere (2026-12-24).
 - [ ] **[Sen + Ben]** İçeriği: neler görünsün, sıra, sözler, kaç gün dursun (şimdi 30 gün, en çok 20; süresi biten teklif çıkmaz).
 - [ ] **[Ben]** Dokununca açılmama (#55): Chrome "sayfayı aç" isteğine cevap vermiyor. `public/sw.js` ve `pushOpened`'daki
       geçici adım kaydı (`trace`) sebep bulununca kalkar.

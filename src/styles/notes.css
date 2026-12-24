@@ -262,12 +262,12 @@
 }
 
 .notes-foot {
-  padding: 1rem 1.5rem 1.25rem;
+  padding: 0.75rem 1.5rem;
   border-block-start: 1px solid var(--line);
 }
 
-.notes-foot .btn {
-  inline-size: 100%;
+.notes-foot .push-link {
+  margin: 0 auto;
 }
 
 /* ---------- One notification, whole ---------- */

@@ -8,6 +8,9 @@ import { forgetGuestLists, oldCopyOf } from "./saved.js";
 
 const kit = document.getElementById("account-kit");
 const KEY = "wizy.accounts";
+let load = null;
+/** A member's notification settings, in their account; false for a visitor without one (push.js shows its own window). */
+export const memberPush = async (sign) => { if (!member.on || !load) return false; try { return (await load()).push(sign); } catch { return false; } };
 
 if (kit) {
   const url = new URL(location.href);
@@ -31,7 +34,7 @@ if (kit) {
       early.catch(() => {});
     } else if (keptCard()) rememberCard(null);
     let screens = null;
-    const load = () => (screens ??= import("../account/index.js").then((m) => m.start(early)).catch((e) => { memberSettled(); throw e; }));
+    load = () => (screens ??= import("../account/index.js").then((m) => m.start(early)).catch((e) => { memberSettled(); throw e; }));
     document.querySelectorAll(".menu-profile").forEach((card) => card.addEventListener("click", () => load().then((s) => s.open())));
     const back = ["auth_error", "auth_linked", "auth_step", "auth_signed_in"].some((k) => url.searchParams.has(k))
       || (import.meta.env.DEV && url.searchParams.has("agreement")); // the local preview (account/demo.js)

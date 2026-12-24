@@ -138,9 +138,10 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   contact preferences, `users.news`) is on; form, switch, sign-up, the emailed links and deleting the account all change
   both together (`setList` in `api/src/news.ts`, migration 0018), and the browser remembers it (`newsletter.js`). Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
 - **Notifications** (user's choice, 2026-12-24): Web Push without a library (`api/src/webpush.ts`, the same file as the panel's
-  `src/lib/push/webpush.ts`; change both). A visitor turns them on in the menu's Notifications window (`PushDialog.astro`,
-  `src/scripts/site/push.js`, any `[data-push-open]`), never asked by itself: offers, their sign's horoscope at 09:00 their
-  time (`/push/horoscope-{lang}.json`), and a member's own order and coupon news. `public/sw.js` only shows them. The members API's
+  `src/lib/push/webpush.ts`; change both). Each kind has its own black-and-white switch (`.push-box` in `PushDialog.astro`,
+  `src/scripts/site/push.js`, any `[data-push-open]`; migration 0022), never asked by itself: sales, coupons, news, a member's orders, and their sign's horoscope at 09:00 their
+  time; a member's stand in the account → Contact preferences (the box is moved there), a guest's in the window; the first one turned on asks the browser, the last one off deletes the device
+   (`/push/horoscope-{lang}.json`), and a member's own order and coupon news. `public/sw.js` only shows them. The members API's
   minute cron sends (`api/src/push.ts`, `npm run api:test`; tables `push_*`, migration 0019); what goes out and which automatic
   ones are on is set in the panel's WizyClub mode → Bildirimler. The shop's own notices (orders, refunds) go to the panel's app,
   never to WizyClub's. A sale's or coupon's notification carries what it takes off as its large and small picture, written as in "My coupons"
