@@ -24,7 +24,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 56
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
-- [ ] **55. Bildirimleri dene:** Telefonda WizyClub menüsünden Bildirimler'i aç; panelde WizyClub → Bildirimler'den "Yalnız bana gönder"e bas.
+- [ ] **55. Bildirimleri dene:** Dottie'de Hesap → Bildirimler'den aç ve telefonun ayarlarından kasa sesini seç; WizyClub'da menüden Bildirimler'i aç, panelden "Yalnız bana gönder"e bas.
 
 ## Claude'un işleri
 

@@ -51,7 +51,12 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] #54 **[Ben]** Telefon bildirimleri (2026-12-24): Web Push, D1 `push_*` (migration 0019), `api/src/push.ts` dakikada bir gönderir;
       sitede menü → Bildirimler, burç sayfası, teşekkür sayfası; panelde WizyClub → Bildirimler (elle, planlı, otomatik). Panelin kendi
       bildirimleri (Dottie) ayrı: panel kararı D75, D76.
-- [ ] #55 **[Sen]** Bildirimleri gerçek telefonda dene (WizyClub menüsü → Bildirimler, panelden "Yalnız bana gönder").
+- [ ] #55 **[Sen + Ben]** Bildirimleri gerçek telefonda dene. Kod iki depoda da push'landı ve yayında (2026-12-24); gerçek cihaza henüz
+      bildirim gitmedi. Sırayla:
+      1. Dottie: Hesap → Bildirimler → "Bu cihazda aç"; deneme bildirimi kendiliğinden gelir. Eşinin telefonunda da aynısı.
+      2. Ses: telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa" seçilir (dosya telefonda, `Notifications/DottieKasa.wav`).
+      3. WizyClub: üye girişiyle menü → Bildirimler; sonra panelde WizyClub → Bildirimler → "Yalnız bana gönder".
+      4. Ben: iki Worker'ın dakikalık görevlerinin canlı kayıtlarına bak (`wrangler tail`), hata var mı.
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
