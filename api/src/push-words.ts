@@ -1,4 +1,4 @@
-/** The words of the automatic notifications, in the site's five languages. No "same day" promises, no hype. */
+/** The words of the automatic notifications, in the site's five languages. Titles short (user's choice, 2026-12-24). No "same day" promises, no hype. */
 import type { Lang } from "./mails.ts";
 
 export type Words = { title: string; body: string };
@@ -13,7 +13,7 @@ const SIGNS: Record<Lang, string[]> = {
 };
 export const SIGN_IDS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
 
-const TODAY: Record<Lang, string> = { en: "{sign} today", es: "{sign} hoy", tr: "{sign} burcu bugün", ar: "برج {sign} اليوم", ru: "{sign}: гороскоп на сегодня" };
+const TODAY: Record<Lang, string> = { en: "{sign} today", es: "{sign} hoy", tr: "{sign} burcu bugün", ar: "برج {sign} اليوم", ru: "{sign} сегодня" };
 export const dailyWords = (lang: Lang, sign: string, line: string): Words =>
   ({ title: TODAY[lang].replace("{sign}", SIGNS[lang][SIGN_IDS.indexOf(sign)]), body: line });
 
@@ -26,17 +26,17 @@ export const AUTO: Record<"ready" | "refund" | "coupon", Record<Lang, Words>> = 
     ru: { title: "Ваше чтение готово", body: "Мы отправили его вам на почту." },
   },
   refund: {
-    en: { title: "Your refund request was answered", body: "Open your order to see the result." },
-    es: { title: "Respondimos a tu solicitud de reembolso", body: "Abre tu pedido para ver el resultado." },
+    en: { title: "Refund request answered", body: "Open your order to see the result." },
+    es: { title: "Respuesta a tu reembolso", body: "Abre tu pedido para ver el resultado." },
     tr: { title: "İade talebin sonuçlandı", body: "Sonucu görmek için siparişini aç." },
-    ar: { title: "تم الرد على طلب الاسترداد", body: "افتح طلبك لمعرفة النتيجة." },
-    ru: { title: "Мы ответили на ваш запрос о возврате", body: "Откройте заказ, чтобы увидеть результат." },
+    ar: { title: "رد على طلب الاسترداد", body: "افتح طلبك لمعرفة النتيجة." },
+    ru: { title: "Ответ по возврату", body: "Откройте заказ, чтобы увидеть результат." },
   },
   coupon: {
-    en: { title: "You have a new coupon", body: "It is in the menu, under My coupons." },
-    es: { title: "Tienes un cupón nuevo", body: "Está en el menú, en Mis cupones." },
-    tr: { title: "Yeni bir kuponun var", body: "Menüde, Kuponlarım bölümünde." },
-    ar: { title: "لديك قسيمة جديدة", body: "تجدها في القائمة، ضمن قسائمي." },
+    en: { title: "New coupon for you", body: "It is in the menu, under My coupons." },
+    es: { title: "Nuevo cupón para ti", body: "Está en el menú, en Mis cupones." },
+    tr: { title: "Yeni kuponun var", body: "Menüde, Kuponlarım bölümünde." },
+    ar: { title: "قسيمة جديدة لك", body: "تجدها في القائمة، ضمن قسائمي." },
     ru: { title: "У вас новый купон", body: "Он в меню, в разделе «Мои купоны»." },
   },
 };
@@ -47,9 +47,9 @@ export function saleWords(type: string, amount: number): Record<Lang, Words> {
   const off = type === "percent" ? `${amount}%` : usd;
   return {
     en: { title: `${off} off all readings`, body: "The sale has started. Prices are already lower on the site." },
-    es: { title: `${off} de descuento en todas las lecturas`, body: "La rebaja ha empezado. Los precios ya han bajado en la web." },
-    tr: { title: `Bütün okumalarda ${type === "percent" ? `%${amount}` : usd} indirim`, body: "İndirim başladı. Fiyatlar sitede düştü." },
-    ar: { title: `خصم ${off} على جميع القراءات`, body: "بدأ التخفيض. الأسعار أقل الآن على الموقع." },
-    ru: { title: `Скидка ${off} на все чтения`, body: "Распродажа началась. Цены на сайте уже ниже." },
+    es: { title: `${off} de descuento`, body: "En todas las lecturas. Los precios ya han bajado en la web." },
+    tr: { title: `${type === "percent" ? `%${amount}` : usd} indirim başladı`, body: "Bütün okumalarda geçerli. Fiyatlar sitede düştü." },
+    ar: { title: `بدأ خصم ${off}`, body: "على جميع القراءات. الأسعار أقل الآن على الموقع." },
+    ru: { title: `Скидка ${off}`, body: "На все чтения. Цены на сайте уже ниже." },
   };
 }

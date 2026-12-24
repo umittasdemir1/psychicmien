@@ -127,7 +127,7 @@ test("a member's own news reach only their devices, once, and only while switche
   order("pay_1", "u1", T - 60); order("pay_old", "u1", T - 86400); order("pay_wait", "u2", null);
   w.raw.exec(`INSERT INTO refund_requests (order_id, user_id, reason, status, created_at, closed_at) VALUES ('pay_wait', 'u2', 'other', 'declined', 1, ${T - 5})`);
   await w.run(); await w.run(T + 60);
-  assert.deepEqual(w.got.map((g) => `${g.to} ${g.title} ${g.url}`).sort(), ["a Your reading is ready /en/orders/?id=pay_1", "b Your refund request was answered /en/orders/?id=pay_wait"]);
+  assert.deepEqual(w.got.map((g) => `${g.to} ${g.title} ${g.url}`).sort(), ["a Your reading is ready /en/orders/?id=pay_1", "b Refund request answered /en/orders/?id=pay_wait"]);
   w.raw.exec("UPDATE push_auto SET is_on = 0"); order("pay_2", "u1", T); w.got.length = 0;
   await w.run(T + 120); assert.equal(w.got.length, 0);
 });
@@ -146,5 +146,5 @@ test("a sale is told once, a quarter of an hour after it starts, only when that 
   w.raw.exec("UPDATE push_auto SET is_on = 1 WHERE kind = 'sale'");
   await w.run(T + 600); assert.equal(w.got.length, 0);
   await w.run(T + 1000); await w.run(T + 1060);
-  assert.deepEqual(w.got.map((g) => g.title), ["Bütün okumalarda %20 indirim"]);
+  assert.deepEqual(w.got.map((g) => g.title), ["%20 indirim başladı"]);
 });
