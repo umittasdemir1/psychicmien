@@ -156,14 +156,18 @@ export const mainCategory = (listing: Listing): Category | undefined => {
 export const readingCategories: Category[] = CATEGORIES.filter((c) => listings.some((l) => categoriesOf(l).includes(c)));
 
 /**
- * A reading's <title>: its name; when others share it, the line under the name after it, as much of it as fits a search
- * result and still tells them apart.
+ * A reading's <title>: its name, with the line under it when both fit a search result; when others share the name, as
+ * much of that line as fits and still tells them apart.
  */
 export function listingSeoTitle(listing: Listing, lang: Locale): string {
   const key = (s: string) => s.toLocaleLowerCase(lang);
   const { name, detail } = listingText(listing, lang);
   const same = listings.filter((l) => l.id !== listing.id).map((l) => listingText(l, lang)).filter((x) => key(x.name) === key(name));
-  if (!same.length || !detail) return name;
+  if (!detail) return name;
+  if (!same.length) {
+    const both = `${name}${/[?؟]$/.test(name) ? "" : ":"} ${detail}`;
+    return [...both].length <= 60 ? both : name;
+  }
   const parts = detail.split(/(?=[,،·])/);
   for (let n = 1; n < parts.length; n++) {
     const some = parts.slice(0, n).join("").trim();

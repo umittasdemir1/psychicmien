@@ -25,6 +25,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       (×1); ×3'lük deneme ödenmemiş (open). [0b.1]
 - [ ] #1 **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
       **[Ben]** Whop'ta satırlar ve kodun karışık sepette nasıl uygulandığı. [0b.1, 0b.2]
+- [x] #64 **[Ben]** (2026-12-24) 26 okumanın adı, alt satırı, açıklaması ve etiketleri beş dilde yeniden yazıldı (Google önerilerinden kelimeler); her biri ayrı arama
+      niyeti, cevapla başlayan açılış (sayfanın arama açıklaması), sorular, "hangi fal sana uygun". Kurallar: `docs/SEO-GEO.md` → "Reading texts".
 - [x] #63 **[Ben]** (2026-12-24) Her adet 3 soru daha ve bir okuma boyu daha uzun metin; bir okumadan en çok 3 adet (`src/scripts/questions.js`,
       panel kararı D79). Soru metni en çok 2048, ikinci kişi 512 karakter: 4 satır Whop'un 40 alanına sığar.
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
@@ -161,7 +163,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       Türkçesi, PDF, "Müşteriye gönderdim", "Yeniden yazdır", nota göre yeniden yazma, hatırlatma; WizyClub sipariş
       sayfasında okuma bölümü. Okuma müşterinin sitedeki dilinde gider (PDF yalnız İngilizce ve İspanyolcada).
       22 Aralık'tan önceki siparişler kendiliğinden yazılmaz, sipariş sayfasında "Okuma yaz" ile yazılır.
-- [ ] #9 **[Sen + Ben]** (kullanıcı inceledi 2026-12-24, birlikte yapılacak) Panel → Okumalar → WizyClub: kapanış metnine bak; istersen bir WizyClub kuponu ve wizyclub.com önerileri ekle.
+- [x] #9 **[Ben]** (2026-12-24) Panel → Okumalar → WizyClub: kapanış metni, COMEBACK25VIP (%25) ve türe göre öneriler kaydedildi; öneri linki müşterinin dilinde açılır (panel D80).
 - [x] **[Ben]** Okumanın müşteriye e-postayla teslimi, 5 dilde (panelde D72): Telegram'da "📧 Müşteriye gönder" (ikinci
       dokunuşla), panelde "E-postayla gönder"; okuma müşterinin dilinde e-postanın içinde, İngilizce ve İspanyolcada PDF ekli.
       Hepsi gidince sipariş sitede "Teslim edildi".
@@ -266,7 +268,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] #44 **[Ben]** (2026-12-23) SEO taraması, 1.472 sayfanın hepsi: Arapça burç başlıklarına "حظك اليوم", tekrarlayan başlıklar,
       harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/SEO-GEO.md`, "Full check").
 - [ ] #45 **[Ben]** Bing'in IndexNow'da yeni anahtarı kabul ettiğini gör (deploy günlüğü; 403 ise uyarı çıkar), sonra Bing raporu.
-- [ ] #46 **[Sen]** WZ120005 ile WZ120010'un İngilizce ve Rusça adı + alt satırı aynı: panelde birini değiştir.
+- [x] #46 **[Ben]** (2026-12-24) Aynı adda okuma kalmadı: 26 ad ve alt satır her dilde ayrı (#64).
 - [x] #47 **[Sen + Ben]** (2026-12-23) Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
       Search Console API açıldı, umit@wizyclub.com mülke sahip olarak eklendi; izin `D:\mcp-gsc\izin.py` ile verilir.
 - [x] #48 **[Ben]** (2026-12-23) Horoscopes on time: GitHub ran the 00:05 UTC job at 04:45-06:33 every day. Written a day ahead now, both days in the page, switched at midnight (`NextDay.astro`).

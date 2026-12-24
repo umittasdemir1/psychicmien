@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 64
+Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 65
 
 ## Senin işlerin
 
@@ -18,7 +18,6 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 64
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
-- [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
 - [ ] **55. Bildirimleri dene:** WizyClub telefonda çalıştı. Dottie de kasa sesiyle geldi, deneme siparişinin bütün bildirimleri tamam. Kalan: Dottie'yi eşinin telefonunda aç; WizyClub'da günlük burcun sabah 07:30'da geldiğini gör.
 
 ## Claude'un işleri
@@ -47,7 +46,6 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 64
 
 ## Birlikte
 
-- [ ] **9. Okumaların kapanış metni:** Panel → Okumalar → WizyClub; istersen kupon ve site önerisi ekle. Sen inceledin, birlikte yapacağız.
 - [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
@@ -66,6 +64,9 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 64
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **64. Okumaların adları ve metinleri yenilendi** (2026-12-24): 26 okumanın adı, alt satırı, açıklaması ve arama kelimeleri beş dilde Google ve yapay zekâ aramaları için yeniden yazıldı; hepsinin kendi konusu var, eski adresler yenisine gidiyor.
+- [x] **9. Okumaların kapanış metni** (2026-12-24): Yeni kapanış, %25 kupon (COMEBACK25VIP) ve okumanın türüne göre site önerileri kaydedildi.
+- [x] **46. İki okumanın adını ayır** (2026-12-24): Artık aynı adda okuma yok.
 - [x] **63. Adet: her biri 3 soru daha** (2026-12-24): Okumada adet artınca soru hakkı ve okumanın uzunluğu da artıyor (en çok 3 adet, 9 soru); soru sepette de tamamlanabiliyor.
 - [x] **16. Arama ve ziyaret raporu** (2026-12-23): Google ilgisi Arapça burç sayfalarında; yasal sayfalardaki kırık bağlantılar bulundu, düzeltildi.
 - [x] **44. SEO taraması ve düzeltmeler** (2026-12-23): 1.472 sayfa tarandı; başlıklar, dil bağlantıları, site haritası ve Bing bildirimi düzeltildi.

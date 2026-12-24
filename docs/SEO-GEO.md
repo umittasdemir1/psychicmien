@@ -203,6 +203,19 @@ Every built page (1,472) read by a script: titles, descriptions, headings, canon
 - Left: two readings with the same name and line (WZ120005, WZ120010; renamed in the panel); http:// now goes to https://
   (Cloudflare "Always Use HTTPS", turned on the same day).
 
+## Reading texts (2026-12-24)
+
+All 26 readings were rewritten in the five languages from Google's search suggestions per market (before, 17 shared one text and
+eleven shared a name). Keep these rules when a reading is added or edited in the panel:
+
+- One search intent per reading; name and line unique in every language, and in line with the words drawn on its picture.
+- The first paragraph answers "what is this reading" in 60 to 155 characters: it is also the page's search description.
+- Then: what it does, four questions people ask, "which reading is right for you" (names the neighbouring readings), what you
+  get, how to order, about PsychicMien, before you order. Headings in capitals (in Arabic, a short line), at most 40 characters.
+- `<title>` is the name with its line when both fit 60 characters (`listingSeoTitle`).
+- PDF only in English and Spanish. No "same day/hour", no claim that is not true of every order.
+- A new English name changes the address; the old one redirects by itself.
+
 ## Sources
 
 - Google, AI optimization guide (AI features in Search): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
