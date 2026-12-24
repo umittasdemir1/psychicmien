@@ -57,7 +57,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 46 · Sıradaki yeni numara: 58
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **56. Panelde Bildirimler'i iyileştir:** İlk bölüm yayında: önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Sırada: müşterinin kendi saatinde gönderme ve "son gün" hatırlatması.
-- [ ] **57. Arama çubuğunun yanına bildirim ikonu:** Sepetteki gibi okunmamış bildirim sayısını (1, 2, 3) gösterir; basınca bildirimler listelenir. İçeriği birlikte belirlenecek.
+- [ ] **57. Sitede arama çubuğunun yanına bildirim ikonu:** WizyClub'da müşteri, sepetteki gibi okunmamış bildirim sayısını (1, 2, 3) görür; basınca bildirimler listelenir. İçeriği birlikte belirlenecek.
 
 ## Sonra karar verilecekler
 

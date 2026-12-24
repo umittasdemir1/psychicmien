@@ -56,8 +56,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       WizyClub'da günlük burcun sabah 09:00'da gelmesi.
 - [ ] #56 **[Sen + Ben]** Panelde Bildirimler'in iyileştirilmesi: üç aşamalı plan [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md),
       1. aşama yayında (2026-12-24; panel `d6b9350`). Sırada 2. aşama: müşterinin yerel saati, "son gün" bildirimi.
-- [ ] #57 **[Sen + Ben]** Bildirim ikonu arama çubuğunun yanında, sepet gibi okunmamış sayısıyla (kullanıcının isteği, 2026-12-24).
-      Kararlar: panelde mi sitede mi (ya da ikisi), listede neler durur, ne zaman okunmuş sayılır.
+- [ ] #57 **[Sen + Ben]** wizyclub.com'un üst çubuğunda bildirim ikonu: aramanın yanında, sepet gibi okunmamış sayısıyla (kullanıcının isteği, 2026-12-24).
+      Kararlar: listede neler durur, ne zaman okunmuş sayılır.
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
