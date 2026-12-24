@@ -28,7 +28,7 @@ dialog.addEventListener("click", (e) => {
 // The card at the top end corner (AppCard.astro), five seconds after the site opens.
 const card = document.querySelector(".app-card");
 if (card) {
-  const AWAY = "wz-app-closed", IN = "wz-app-in", SHOWN = "wz-app-shown", MONTH = 30 * 86400e3;
+  const AWAY = "wz-app-closed", IN = "wz-app-in", SHOWN = "wz-app-shown", DAY = 86400e3;
   const keep = (box, key, value) => { try { value == null ? box().removeItem(key) : box().setItem(key, value); } catch {} };
   const read = (box, key) => { try { return box().getItem(key); } catch { return null; } };
   const local = () => localStorage, visit = () => sessionStorage;
@@ -40,7 +40,7 @@ if (card) {
     card.classList.remove("is-in");
     setTimeout(() => { card.hidden = true; }, 350);
   };
-  // closed by the visitor: away for a month (a look with ?app=1 leaves no mark)
+  // closed by the visitor: away for a day (a look with ?app=1 leaves no mark)
   const close = () => { if (!preview) keep(local, AWAY, String(Date.now())); hide(); };
   const show = () => {
     if (!preview) keep(visit, SHOWN, "1");
@@ -59,7 +59,7 @@ if (card) {
   };
   // a page opened inside Instagram, Facebook, TikTok… cannot install; nor can Firefox on a computer
   const able = !/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Line\/|; wv\)/.test(agent) && (way !== "desktop" || /Chrome\//.test(agent));
-  const away = () => Date.now() - Number(read(local, AWAY) ?? 0) < MONTH;
+  const away = () => Date.now() - Number(read(local, AWAY) ?? 0) < DAY;
   const busy = () => document.hidden || !!document.querySelector("dialog[open], .site-menu[open], .cart-remind:not([hidden]), .dream-panel:not([hidden])");
 
   if (preview) setTimeout(show, 600);
