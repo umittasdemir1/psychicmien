@@ -9,6 +9,7 @@ self.addEventListener("push", (e) => {
   try { m = e.data.json(); } catch { /* shown with the name alone */ }
   e.waitUntil(self.registration.showNotification(m.title || "WizyClub", {
     body: m.body || "", icon: "/icons/icon-192.png", badge: "/icons/badge-96.png", tag: m.tag, lang: m.lang,
+    ...(m.image && { image: m.image }),
     dir: m.lang === "ar" ? "rtl" : "auto", data: { url: m.url || "/", id: m.id },
   }));
 });

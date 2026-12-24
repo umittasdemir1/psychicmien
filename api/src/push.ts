@@ -120,6 +120,23 @@ const AUDIENCE: Record<string, string> = {
   test: "s.user_id = ?3",
 };
 
+type Off = { type: string; amount: number };
+/** The picture of a discount, written as in "My coupons" (the site's src/pages/push/off/); none for an uneven amount. */
+export const offPicture = (off: Off | null, lang: string) =>
+  (off && Number.isInteger(off.amount) && off.amount >= 1 && off.amount <= 100
+    ? { image: `/push/off/${off.type === "percent" ? `p${off.amount}${lang === "tr" ? "-tr" : ""}` : `d${off.amount}`}.png` } : {});
+
+/** What a sale's or coupon's notification from the panel takes off: the sale running now, or the code in its link. */
+async function offOf(env: Env, k: Campaign, now: number): Promise<Off | null> {
+  if (k.kind === "sale") {
+    return env.DB.prepare("SELECT type, amount FROM sales WHERE starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at > ?1) ORDER BY starts_at DESC LIMIT 1")
+      .bind(now).first<Off>();
+  }
+  const code = k.kind === "coupon" ? k.path.split("?code=")[1] : null;
+  if (!code) return null;
+  return env.DB.prepare("SELECT type, amount FROM campaigns WHERE code = ? AND audience = 'public' AND archived_at IS NULL ORDER BY id DESC LIMIT 1").bind(code).first<Off>();
+}
+
 type Campaign = { id: number; kind: string; texts: string; path: string; audience: string; lang: string | null; test_user: string | null; cursor: number };
 
 async function sendCampaigns(env: Env, now: number, send: Send) {
@@ -137,9 +154,10 @@ async function sendCampaigns(env: Env, now: number, send: Send) {
     const claim = await env.DB.prepare("UPDATE push_campaigns SET cursor = ?, status = ? WHERE id = ? AND cursor = ? AND status = 'scheduled'")
       .bind(last, done ? "sent" : "scheduled", k.id, k.cursor).run();
     if (!claim.meta.changes || !subs.length) continue;
+    const off = await offOf(env, k, now);
     const r = await deliver(env, subs, (s) => {
       const t = texts[s.lang] ?? texts.en;
-      return t ? { ...t, url: page(s.lang, k.path), tag: `c${k.id}`, id: k.id } : null;
+      return t ? { ...t, url: page(s.lang, k.path), ...offPicture(off, s.lang), tag: `c${k.id}`, id: k.id } : null;
     }, { ttl: 86400 }, send);
     await env.DB.prepare("UPDATE push_campaigns SET sent = sent + ?, failed = failed + ? WHERE id = ?").bind(r.sent, r.failed, k.id).run();
   }
@@ -173,12 +191,13 @@ async function sendDaily(env: Env, now: number, send: Send) {
 }
 
 /** Something that happened to a member just now, told on their devices, once. */
-async function sendNews(env: Env, kind: "ready" | "refund" | "coupon", rows: { key: string; user_id: string }[], path: string, now: number, send: Send) {
+async function sendNews(env: Env, kind: "ready" | "refund" | "coupon", rows: ({ key: string; user_id: string } & Partial<Off>)[], path: string, now: number, send: Send) {
   for (const r of rows) {
     const first = await env.DB.prepare("INSERT OR IGNORE INTO push_sent (key, at) VALUES (?, ?)").bind(`${kind}:${r.key}`, now).run();
     if (!first.meta.changes) continue;
     const { results } = await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.user_id = ? LIMIT 20`).bind(r.user_id).all<SubRow>();
-    await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], url: page(s.lang, path + (kind === "coupon" ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}` }),
+    const off = r.type && r.amount ? { type: r.type, amount: r.amount } : null;
+    await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], ...offPicture(off, s.lang), url: page(s.lang, path + (kind === "coupon" ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}` }),
       { ttl: 3 * 86400, urgent: kind !== "coupon" }, send);
   }
 }
@@ -198,9 +217,9 @@ export async function sendDue(env: Env, now = nowS(), send: Send = push) {
     AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'refund:' || r.order_id) LIMIT 50`).bind(since).all<{ key: string; user_id: string }>()
     .then((r) => sendNews(env, "refund", r.results, "orders/", now, send)));
   // a coupon that was given and not spent at once (an order paid with a public code also writes its row, already used)
-  if (auto.has("coupon")) await step("coupon", env.DB.prepare(`SELECT m.whop_id || ':' || m.user_id AS key, m.user_id FROM member_coupons m WHERE m.given_at > ? AND m.used_at IS NULL
+  if (auto.has("coupon")) await step("coupon", env.DB.prepare(`SELECT m.whop_id || ':' || m.user_id AS key, m.user_id, c.type, c.amount FROM member_coupons m LEFT JOIN coupons c ON c.whop_id = m.whop_id WHERE m.given_at > ? AND m.used_at IS NULL
     AND EXISTS (SELECT 1 FROM push_subs s WHERE s.user_id = m.user_id AND s.offers = 1)
-    AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'coupon:' || m.whop_id || ':' || m.user_id) LIMIT 100`).bind(since).all<{ key: string; user_id: string }>()
+    AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'coupon:' || m.whop_id || ':' || m.user_id) LIMIT 100`).bind(since).all<{ key: string; user_id: string } & Off>()
     .then((r) => sendNews(env, "coupon", r.results, "", now, send)));
   // a sale is told 15 minutes after its start: the site and the prices follow it within a few minutes
   if (auto.has("sale")) await step("sale", (async () => {

@@ -56,7 +56,8 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       1. Dottie: Hesap → Bildirimler → "Bu cihazda aç"; deneme bildirimi kendiliğinden gelir. Eşinin telefonunda da aynısı.
       2. Ses: telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa" seçilir (dosya telefonda, `Notifications/DottieKasa.wav`).
       3. WizyClub: üye girişiyle menü → Bildirimler; sonra panelde WizyClub → Bildirimler → "Yalnız bana gönder".
-      4. Ben: iki Worker'ın dakikalık görevlerinin canlı kayıtlarına bak (`wrangler tail`), hata var mı.
+      4. ✓ Ben: iki Worker'ın dakikalık görevleri canlı izlendi, hata yok (2026-12-24).
+      5. İndirim ve kupon bildiriminde büyük oran görseli (2026-12-24): telefonda görünüşüne bakılır.
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli

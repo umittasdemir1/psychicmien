@@ -80,6 +80,8 @@ export interface PushMessage {
   body: string;
   /** Path or address opened on a tap. */
   url: string;
+  /** A large picture under the words (Android and computers; iPhones show none). */
+  image?: string;
   /** A newer message with the same tag takes the older one's place on the phone. */
   tag?: string;
   id?: number;

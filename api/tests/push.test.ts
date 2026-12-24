@@ -72,9 +72,9 @@ function world() {
   });
   const DB = { prepare: (s: string) => stmt(s), batch: async (l: any[]) => Promise.all(l.map((x) => x.run())) };
   const env = { DB, SITE_ORIGIN: "https://site.test", VAPID_PUBLIC_KEY: "p", VAPID_PRIVATE_KEY: "k" } as never;
-  const got: { to: string; title: string; body: string; url: string }[] = [];
+  const got: { to: string; title: string; body: string; url: string; image?: string }[] = [];
   const dead = new Set<string>();
-  const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url }); return "ok"; }) as never;
+  const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url, ...(m.image && { image: m.image }) }); return "ok"; }) as never;
   const user = (id: string) => raw.exec(`INSERT INTO users (id, email, lang, created_at, last_login, birth_date) VALUES ('${id}', '${id}@x.test', 'en', 1, 1, '1990-01-01')`);
   const sub = (name: string, o: { user?: string; lang?: string; offers?: number; sign?: string; due?: number } = {}) =>
     raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at) VALUES (?, 'p', 'a', ?, ?, 'Europe/Istanbul', ?, ?, ?, 1, 1)")
@@ -134,9 +134,10 @@ test("a member's own news reach only their devices, once, and only while switche
 
 test("a coupon given is told to those who want offers, a spent one never", async () => {
   const w = world(); for (const u of ["u1", "u2", "u3"]) w.user(u); w.sub("a", { user: "u1" }); w.sub("b", { user: "u2", offers: 0 }); w.sub("c", { user: "u3" });
+  w.raw.exec("INSERT INTO coupons (whop_id, code, type, amount, created_at) VALUES ('promo_1', 'HI', 'flat', 5, 1)");
   w.raw.exec(`INSERT INTO member_coupons (user_id, whop_id, given_at, used_at) VALUES ('u1', 'promo_1', ${T - 9}, NULL), ('u2', 'promo_1', ${T - 9}, NULL), ('u3', 'promo_1', ${T - 9}, ${T - 9})`);
   await w.run(); await w.run(T + 60);
-  assert.deepEqual(w.got.map((g) => g.to), ["a"]);
+  assert.deepEqual(w.got.map((g) => `${g.to} ${g.image}`), ["a /push/off/d5.png"]);
 });
 
 test("a sale is told once, a quarter of an hour after it starts, only when that is switched on", async () => {
@@ -146,5 +147,16 @@ test("a sale is told once, a quarter of an hour after it starts, only when that 
   w.raw.exec("UPDATE push_auto SET is_on = 1 WHERE kind = 'sale'");
   await w.run(T + 600); assert.equal(w.got.length, 0);
   await w.run(T + 1000); await w.run(T + 1060);
-  assert.deepEqual(w.got.map((g) => g.title), ["%20 indirim başladı"]);
+  assert.deepEqual(w.got.map((g) => `${g.title} ${g.image}`), ["%20 indirim başladı /push/off/p20-tr.png"]);
+});
+
+test("a coupon written in the panel shows what its code takes off; an uneven amount has no picture", async () => {
+  const w = world(); w.sub("a");
+  const add = (code: string, amount: number) => {
+    w.raw.prepare("INSERT INTO campaigns (name, purpose, type, amount, audience, code, created_at) VALUES ('x', 'marketing', 'percent', ?, 'public', ?, 1)").run(amount, code);
+    w.raw.prepare("INSERT INTO push_campaigns (kind, texts, path, send_at, created_at) VALUES ('coupon', ?, ?, ?, 1)")
+      .run(JSON.stringify({ en: { title: code, body: "x" } }), `readings/?code=${code}`, T - 1);
+  };
+  add("NEW15", 15); add("ODD", 12.5); await w.run();
+  assert.deepEqual(w.got.map((g) => `${g.title} ${g.image}`).sort(), ["NEW15 /push/off/p15.png", "ODD undefined"]);
 });

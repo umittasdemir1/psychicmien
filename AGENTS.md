@@ -143,7 +143,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   time (`/push/horoscope-{lang}.json`), and a member's own order and coupon news. `public/sw.js` only shows them. The members API's
   minute cron sends (`api/src/push.ts`, `npm run api:test`; tables `push_*`, migration 0019); what goes out and which automatic
   ones are on is set in the panel's WizyClub mode → Bildirimler. The shop's own notices (orders, refunds) go to the panel's app,
-  never to WizyClub's. A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
+  never to WizyClub's. A sale's or coupon's notification carries a large picture of what it takes off, written as in "My coupons"
+  (`offPicture()`, `src/pages/push/off/`; whole amounts 1 to 100). A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
 - **Brand name** lives only in `src/config/site.ts`.
 - **Sale and coupons:** set only in the panel's WizyClub mode → İndirimler ve kuponlar (panel decision D67; WizyClub's
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to
