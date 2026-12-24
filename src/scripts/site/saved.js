@@ -127,7 +127,11 @@ const pctParts = new Intl.NumberFormat(lang, { style: "percent", maximumFraction
 
 /** What a coupon takes off, large: the number, its sign (% or the currency) smaller ("%70", "$5", "₺215"). */
 function couponOff(c) {
-  const parts = c.type === "percent" ? pctParts.formatToParts(c.amount / 100) : moneyParts(c.amount);
+  return offFigures(c.type === "percent" ? pctParts.formatToParts(c.amount / 100) : moneyParts(c.amount));
+}
+/** The same figures for a percent (the bell's list, notes.js). */
+export const percentOff = (n) => offFigures(pctParts.formatToParts(n / 100));
+export function offFigures(parts) {
   return el("span", { class: "coupon-off", dir: "ltr" },
     ...parts.filter((p) => p.type !== "literal" || p.value.trim()).map((p) => el("span", { class: p.type === "percentSign" || p.type === "currency" ? "coupon-sign" : "coupon-num" }, p.value)));
 }

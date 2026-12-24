@@ -5,7 +5,7 @@
 // device; a guest's are the ones this browser was sent, kept by the service worker (public/sw.js) for a month.
 import { el } from "./dom.js";
 import { member, memberReady, refresh, send } from "./member.js";
-import { data, openSaved, ready } from "./saved.js";
+import { data, offFigures, openSaved, percentOff, ready } from "./saved.js";
 
 const dialog = document.querySelector(".notes-drawer");
 const list = dialog.querySelector(".notes-list");
@@ -61,7 +61,9 @@ function when(at) {
 
 /** The picture by what it is about: what an offer takes off, a reading's own picture, or that of the page it opens. */
 function picture(n) {
-  if (n.icon) return { how: "is-off", img: el("img", { src: n.icon, alt: "" }) };
+  // written as in "My coupons", from the name of the phone's picture (p25-tr-s: 25%, d2-s: $2), in dollars as its words are
+  const off = n.icon?.match(/\/off\/([pd])(\d+)/);
+  if (off) return { how: "is-off", img: off[1] === "p" ? percentOff(Number(off[2])) : offFigures([{ type: "currency", value: "$" }, { type: "integer", value: off[2] }]) };
   const art = (name) => parts.querySelector(`[data-art="${name}"]`)?.cloneNode(true);
   if (n.kind === "ready" || n.kind === "refund") return { how: "is-spot", img: art(n.kind === "ready" ? "envelope" : "flowers") };
   const [page, sub = ""] = n.path.split(/[/?]/);

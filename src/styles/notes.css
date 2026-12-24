@@ -64,7 +64,6 @@
   display: grid;
   flex: none;
   place-items: center;
-  isolation: isolate;
   inline-size: 60px;
   aspect-ratio: 1;
   overflow: clip;
@@ -90,9 +89,31 @@
   object-fit: contain;
 }
 
-/* the red figures' white paper takes the cream */
-.ntf-pic.is-off img {
-  mix-blend-mode: multiply;
+/* What an offer takes off: the red figures alone, as in "My coupons", with nothing behind them. */
+.ntf-pic.is-off {
+  overflow: visible;
+  background: none;
+}
+
+.ntf-pic.is-off .coupon-off {
+  min-inline-size: 0;
+  font-size: 27px;
+}
+
+.ntf-pic.is-off .coupon-num {
+  font-size: 1em;
+}
+
+.ntf-pic.is-off .coupon-sign {
+  font-size: 0.6em;
+}
+
+.note-dialog .ntf-pic.is-off {
+  aspect-ratio: auto;
+}
+
+.note-dialog .ntf-pic.is-off .coupon-off {
+  font-size: 64px;
 }
 
 .ntf-main {
