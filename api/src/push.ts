@@ -1,0 +1,218 @@
+/**
+ * Notifications on the phone or computer (Web Push; tables push_*, migration 0019). A browser that allowed them is a row
+ * in push_subs, with what it wants: offers (sales, coupons, news), a sign's daily horoscope at 09:00 where the visitor
+ * lives, and, while a member is signed in there, news of their own orders and coupons.
+ *
+ * Sent by the minute cron (sendDue): what was written in the panel (push_campaigns: WizyClub mode → Bildirimler) and
+ * the automatic ones switched on there (push_auto). A batch is claimed before it is sent, so a run that dies or two that
+ * overlap never send the same notification twice; a device the push service no longer knows is deleted.
+ */
+import { currentUser, langIn } from "./auth.ts";
+import { body, fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
+import type { Lang } from "./mails.ts";
+import { AUTO, dailyWords, saleWords, SIGN_IDS, type Texts } from "./push-words.ts";
+import { goodDevice, push, type PushMessage, type Vapid } from "./webpush.ts";
+
+export type SubRow = { id: number; endpoint: string; p256dh: string; auth: string; lang: Lang; tz: string; sign: string | null };
+const COLS = "s.id, s.endpoint, s.p256dh, s.auth, s.lang, s.tz, s.sign";
+/** At most this many notifications of one kind in one run of the cron (a minute). */
+const BATCH = 500;
+/** An automatic notification is sent within this long of what it tells, or not at all. */
+const FRESH = 2 * 3600;
+const nowS = () => Math.floor(Date.now() / 1000);
+
+const vapid = (env: Env): Vapid => ({ publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY, subject: env.SITE_ORIGIN });
+
+// ---------- the visitor's choices ----------
+
+const goodZone = (v: unknown) => {
+  if (typeof v !== "string" || v.length > 60) return "UTC";
+  try { new Intl.DateTimeFormat("en", { timeZone: v }); return v; } catch { return "UTC"; }
+};
+
+/** The next 09:00 in a time zone after `now` (Unix seconds). */
+export function nextMorning(tz: string, now: number, hour = 9): number {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date(now * 1000)).map((p) => [p.type, Number(p.value)]));
+  const passed = parts.hour * 3600 + parts.minute * 60 + parts.second;
+  const wait = hour * 3600 - passed;
+  return now + (wait > 0 ? wait : wait + 86400);
+}
+
+const choices = (r: { offers: number; sign: string | null } | null) => (r ? { on: true, offers: !!r.offers, sign: r.sign } : { on: false });
+
+/** POST /push/subscribe { sub, lang, tz, offers, sign }: this browser's row, made or changed. The member signed in at
+ * this moment (or nobody) is written on it. */
+export async function subscribePush(c: Ctx) {
+  if (await limited(c, "push", 20)) return RATE_LIMITED();
+  const b = await body(c);
+  const d = goodDevice(b.sub);
+  if (!d) return fail("BAD_DEVICE", "This browser cannot be reached.", 400);
+  const now = nowS();
+  const user = await currentUser(c);
+  const tz = goodZone(b.tz);
+  const sign = typeof b.sign === "string" && SIGN_IDS.includes(b.sign) ? b.sign : null;
+  await c.env.DB.prepare(
+    `INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?10)
+     ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, user_id = ?4, lang = ?5, tz = ?6, offers = ?7, sign = ?8,
+       next_daily = CASE WHEN ?8 IS NULL THEN NULL WHEN push_subs.next_daily IS NOT NULL AND push_subs.tz = ?6 THEN push_subs.next_daily ELSE ?9 END, updated_at = ?10`,
+  ).bind(d.endpoint, d.p256dh, d.auth, user?.id ?? null, langIn(b.lang), tz, b.offers === false ? 0 : 1, sign, sign ? nextMorning(tz, now) : null, now).run();
+  // the browser gave this device a new address: the old one is forgotten
+  if (typeof b.old === "string" && b.old !== d.endpoint) await c.env.DB.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(b.old).run();
+  return json({ on: true, offers: b.offers !== false, sign });
+}
+
+/** POST /push/state { endpoint }: what this browser chose. */
+export async function pushState(c: Ctx) {
+  const { endpoint } = await body(c);
+  if (typeof endpoint !== "string") return json({ on: false });
+  return json(choices(await c.env.DB.prepare("SELECT offers, sign FROM push_subs WHERE endpoint = ?").bind(endpoint).first<{ offers: number; sign: string | null }>()));
+}
+
+/** POST /push/unsubscribe { endpoint } */
+export async function unsubscribePush(c: Ctx) {
+  const { endpoint } = await body(c);
+  if (typeof endpoint === "string") await c.env.DB.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(endpoint).run();
+  return json({ on: false });
+}
+
+/** POST /push/open { id }: a notification from the panel was tapped (only the count is kept). */
+export async function pushOpened(c: Ctx) {
+  if (await limited(c, "push-open", 20)) return RATE_LIMITED();
+  const { id } = await body(c);
+  if (Number.isInteger(id)) await c.env.DB.prepare("UPDATE push_campaigns SET opened = opened + 1 WHERE id = ? AND opened < sent").bind(id as number).run();
+  return json({ ok: true });
+}
+
+// ---------- sending ----------
+
+type Send = typeof push;
+/** Sends to many devices, a few at a time; the ones that no longer exist are deleted. */
+async function deliver(env: Env, subs: SubRow[], make: (s: SubRow) => PushMessage | null, o: { ttl?: number; urgent?: boolean }, send: Send) {
+  const keys = vapid(env), auth = new Map<string, Promise<string>>();
+  const gone: number[] = [];
+  let sent = 0, failed = 0, at = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let s = subs[at++]; s; s = subs[at++]) {
+      const m = make(s);
+      if (!m) continue;
+      const r = await send(s, { ...m, lang: s.lang }, keys, { ...o, auth });
+      if (r === "ok") sent++;
+      else { failed++; if (r === "gone") gone.push(s.id); }
+    }
+  }));
+  for (let i = 0; i < gone.length; i += 50) {
+    const part = gone.slice(i, i + 50);
+    await env.DB.prepare(`DELETE FROM push_subs WHERE id IN (${part.map(() => "?").join(",")})`).bind(...part).run();
+  }
+  return { sent, failed };
+}
+
+const page = (lang: string, path: string) => `/${lang}/${path}`;
+
+/** Who a panel notification goes to, as SQL on push_subs s. The panel counts with the same words (its src/lib/wizy/push.ts). */
+const AUDIENCE: Record<string, string> = {
+  all: "s.offers = 1",
+  members: "s.offers = 1 AND s.user_id IS NOT NULL",
+  guests: "s.offers = 1 AND s.user_id IS NULL",
+  buyers: "s.offers = 1 AND EXISTS (SELECT 1 FROM orders o WHERE o.user_id = s.user_id)",
+  test: "s.user_id = ?3",
+};
+
+type Campaign = { id: number; kind: string; texts: string; path: string; audience: string; lang: string | null; test_user: string | null; cursor: number };
+
+async function sendCampaigns(env: Env, now: number, send: Send) {
+  const { results } = await env.DB.prepare("SELECT id, kind, texts, path, audience, lang, test_user, cursor FROM push_campaigns WHERE status = 'scheduled' AND send_at <= ? ORDER BY send_at LIMIT 3")
+    .bind(now).all<Campaign>();
+  for (const k of results) {
+    const where = AUDIENCE[k.audience];
+    let texts: Texts;
+    try { texts = JSON.parse(k.texts) as Texts; } catch { texts = {}; }
+    // every statement binds the same three, so an unused one is named harmlessly
+    const subs = where ? (await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.id > ?1 AND (?2 IS NULL OR s.lang = ?2) AND (?3 IS NULL OR 1) AND ${where} ORDER BY s.id LIMIT ${BATCH}`)
+      .bind(k.cursor, k.lang, k.test_user).all<SubRow>()).results : [];
+    const last = subs.at(-1)?.id ?? k.cursor;
+    const done = subs.length < BATCH;
+    const claim = await env.DB.prepare("UPDATE push_campaigns SET cursor = ?, status = ? WHERE id = ? AND cursor = ? AND status = 'scheduled'")
+      .bind(last, done ? "sent" : "scheduled", k.id, k.cursor).run();
+    if (!claim.meta.changes || !subs.length) continue;
+    const r = await deliver(env, subs, (s) => {
+      const t = texts[s.lang] ?? texts.en;
+      return t ? { ...t, url: page(s.lang, k.path), tag: `c${k.id}`, id: k.id } : null;
+    }, { ttl: 86400 }, send);
+    await env.DB.prepare("UPDATE push_campaigns SET sent = sent + ?, failed = failed + ? WHERE id = ?").bind(r.sent, r.failed, k.id).run();
+  }
+}
+
+/** Today's first sentences for every sign, as the site publishes them (/push/horoscope-{lang}.json). */
+async function horoscopes(env: Env, lang: string): Promise<Record<string, Record<string, string>>> {
+  try {
+    const r = await fetch(`${env.SITE_ORIGIN}/push/horoscope-${lang}.json`, { signal: AbortSignal.timeout(10_000) });
+    return r.ok ? await r.json() : {};
+  } catch { return {}; }
+}
+
+async function sendDaily(env: Env, now: number, send: Send) {
+  const { results } = await env.DB.prepare(`SELECT ${COLS}, s.next_daily AS due FROM push_subs s WHERE s.next_daily <= ? AND s.sign IS NOT NULL ORDER BY s.next_daily LIMIT ${BATCH}`)
+    .bind(now).all<SubRow & { due: number }>();
+  if (!results.length) return;
+  const mine: SubRow[] = [];
+  for (let i = 0; i < results.length; i += 50) {
+    const part = results.slice(i, i + 50);
+    const done = await env.DB.batch(part.map((s) => env.DB.prepare("UPDATE push_subs SET next_daily = ? WHERE id = ? AND next_daily = ?").bind(nextMorning(s.tz, now), s.id, s.due)));
+    // hours late (the sender was off): today's is skipped, tomorrow's comes on time
+    part.forEach((s, n) => { if (done[n].meta.changes && now - s.due < 3 * 3600) mine.push(s); });
+  }
+  const texts = new Map(await Promise.all([...new Set(mine.map((s) => s.lang))].map(async (l) => [l, await horoscopes(env, l)] as const)));
+  await deliver(env, mine, (s) => {
+    const day = new Intl.DateTimeFormat("sv-SE", { timeZone: s.tz }).format(new Date(now * 1000));
+    const line = texts.get(s.lang)?.[day]?.[s.sign!];
+    return line ? { ...dailyWords(s.lang, s.sign!, line), url: page(s.lang, `horoscope/${s.sign}/`), tag: "daily" } : null;
+  }, { ttl: 10 * 3600 }, send);
+}
+
+/** Something that happened to a member just now, told on their devices, once. */
+async function sendNews(env: Env, kind: "ready" | "refund" | "coupon", rows: { key: string; user_id: string }[], path: string, now: number, send: Send) {
+  for (const r of rows) {
+    const first = await env.DB.prepare("INSERT OR IGNORE INTO push_sent (key, at) VALUES (?, ?)").bind(`${kind}:${r.key}`, now).run();
+    if (!first.meta.changes) continue;
+    const { results } = await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.user_id = ? LIMIT 20`).bind(r.user_id).all<SubRow>();
+    await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], url: page(s.lang, path + (kind === "coupon" ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}` }),
+      { ttl: 3 * 86400, urgent: kind !== "coupon" }, send);
+  }
+}
+
+/** The minute cron. `send` is replaced in tests. */
+export async function sendDue(env: Env, now = nowS(), send: Send = push) {
+  if (!env.VAPID_PRIVATE_KEY) return;
+  const step = (name: string, p: Promise<unknown>) => p.catch((e) => console.error("push", name, e instanceof Error ? e.message : String(e)));
+  const auto = new Set((await env.DB.prepare("SELECT kind FROM push_auto WHERE is_on = 1").all<{ kind: string }>()).results.map((r) => r.kind));
+  const since = now - FRESH;
+  // only what concerns somebody with a device: most minutes these find nothing
+  const has = (col: string) => `EXISTS (SELECT 1 FROM push_subs s WHERE s.user_id = ${col})`;
+  if (auto.has("ready")) await step("ready", env.DB.prepare(`SELECT o.id AS key, o.user_id FROM orders o WHERE o.delivered_at > ? AND ${has("o.user_id")}
+    AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'ready:' || o.id) LIMIT 50`).bind(since).all<{ key: string; user_id: string }>()
+    .then((r) => sendNews(env, "ready", r.results, "orders/", now, send)));
+  if (auto.has("refund")) await step("refund", env.DB.prepare(`SELECT r.order_id AS key, r.user_id FROM refund_requests r WHERE r.closed_at > ? AND r.status <> 'open' AND ${has("r.user_id")}
+    AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'refund:' || r.order_id) LIMIT 50`).bind(since).all<{ key: string; user_id: string }>()
+    .then((r) => sendNews(env, "refund", r.results, "orders/", now, send)));
+  // a coupon that was given and not spent at once (an order paid with a public code also writes its row, already used)
+  if (auto.has("coupon")) await step("coupon", env.DB.prepare(`SELECT m.whop_id || ':' || m.user_id AS key, m.user_id FROM member_coupons m WHERE m.given_at > ? AND m.used_at IS NULL
+    AND EXISTS (SELECT 1 FROM push_subs s WHERE s.user_id = m.user_id AND s.offers = 1)
+    AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'coupon:' || m.whop_id || ':' || m.user_id) LIMIT 100`).bind(since).all<{ key: string; user_id: string }>()
+    .then((r) => sendNews(env, "coupon", r.results, "", now, send)));
+  // a sale is told 15 minutes after its start: the site and the prices follow it within a few minutes
+  if (auto.has("sale")) await step("sale", (async () => {
+    const s = await env.DB.prepare("SELECT id, type, amount FROM sales WHERE starts_at > ? AND starts_at <= ? AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at > ?) ORDER BY starts_at DESC LIMIT 1")
+      .bind(since, now - 900, now).first<{ id: number; type: string; amount: number }>();
+    if (!s || !(await env.DB.prepare("INSERT OR IGNORE INTO push_sent (key, at) VALUES (?, ?)").bind(`sale:${s.id}`, now).run()).meta.changes) return;
+    await env.DB.prepare("INSERT INTO push_campaigns (kind, texts, path, send_at, created_at) VALUES ('sale', ?, 'readings/', ?, ?)")
+      .bind(JSON.stringify(saleWords(s.type, s.amount)), now, now).run();
+  })());
+  await step("campaigns", sendCampaigns(env, now, send));
+  if (auto.has("daily")) await step("daily", sendDaily(env, now, send));
+}
+
+/** Each night: what was told over a month ago is forgotten (nothing older than FRESH is looked at again). */
+export const forgetPushSent = (env: Env) => env.DB.prepare("DELETE FROM push_sent WHERE at < ?").bind(nowS() - 30 * 86400).run();

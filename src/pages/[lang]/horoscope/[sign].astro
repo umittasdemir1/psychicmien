@@ -89,6 +89,7 @@ const articleLd = text && now ? {
       <HoroscopeArticle lang={lang} sign={sign} day={now} />
       {next && <template data-next-day><HoroscopeArticle lang={lang} sign={sign} day={next} /></template>}
       <NextDay lang={lang} />
+      <button class="push-link" type="button" data-push-open data-push-sign={sign}>{t("push.morning")}</button>
     </div>
   </section>
   {profile && (

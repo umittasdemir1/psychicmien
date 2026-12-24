@@ -22,6 +22,7 @@ const t = useT(lang);
         <h1>{t("thanks.title")}</h1>
         <p class="checkout-lead">{t("thanks.lead")}</p>
         <p class="checkout-note">{t("checkout.delivery")}</p>
+        <button class="push-link" type="button" data-push-open data-members hidden>{t("push.thanks")}</button>
         <a class="btn btn-primary btn-lg" href={localeUrl(lang)}>{t("thanks.home")}</a>
       </div>
       <div data-state="failed" hidden>
@@ -46,5 +47,8 @@ const t = useT(lang);
     const state = status === "succeeded" ? "succeeded" : status === "failed" || status === "canceled" ? "failed" : "pending";
     box?.querySelectorAll<HTMLElement>("[data-state]").forEach((el) => (el.hidden = el.dataset.state !== state));
     if (state === "succeeded") cartClear();
+    // only a member's order is known to be theirs on this device, so only members are offered the notification
+    const tell = box?.querySelector<HTMLElement>("[data-members]");
+    if (tell) tell.hidden = !/(?:^|;\s*)wz_in=1/.test(document.cookie);
   </script>
 </Base>

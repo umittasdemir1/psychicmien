@@ -1,0 +1,33 @@
+---
+// The notifications window (menu → Notifications, a sign's page, the thank-you page; any [data-push-open]): what this
+// device is told about. Behaviour: src/scripts/site/push.js.
+import X from "@lucide/astro/icons/x";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+import { ACCOUNTS, PUSH_KEY } from "../../config/site";
+import { SIGN_NAMES, SIGN_SLUGS } from "../../lib/zodiac";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<dialog class="glass-dialog push-dialog" aria-labelledby="push-title" tabindex="-1" data-api={ACCOUNTS.api} data-key={PUSH_KEY} data-lang={lang}
+  data-saved={t("push.saved")} data-error={t("push.error")} data-blocked={t("push.blocked")} data-ios={t("push.ios")} data-none={t("push.none")}>
+  <div class="push-head">
+    <h2 id="push-title">{t("push.title")}</h2>
+    <button class="ta-close" type="button" data-push-close aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={2} aria-hidden="true" /></button>
+  </div>
+  <p class="push-lead">{t("push.lead")}</p>
+  <form class="push-form">
+    <label class="push-row"><span>{t("push.offers")}</span><input class="push-switch" type="checkbox" role="switch" name="offers" checked /></label>
+    <label class="push-row"><span>{t("push.daily")}</span><input class="push-switch" type="checkbox" role="switch" name="daily" /></label>
+    <label class="push-row push-sign" hidden><span>{t("push.sign")}</span>
+      <select name="sign">{SIGN_SLUGS.map((s) => <option value={s}>{SIGN_NAMES[lang][s]}</option>)}</select>
+    </label>
+    <p class="push-note">{t("push.orders")}</p>
+    <button class="btn btn-primary" type="submit">{t("push.turnOn")}</button>
+    <button class="push-stop" type="button" hidden>{t("push.turnOff")}</button>
+  </form>
+  <p class="push-msg" role="status"></p>
+</dialog>

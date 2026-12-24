@@ -1,0 +1,150 @@
+// node --experimental-strip-types --test api/tests/push.test.ts
+// Notifications: the encryption read back as a browser would (RFC 8291), the signature, and who gets what, once,
+// on the real schema (every migration, in node:sqlite).
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import { nextMorning, sendDue } from "../src/push.ts";
+import { b64u, encrypt, goodDevice, push, unb64u, vapidHeader } from "../src/webpush.ts";
+
+const EC = { name: "ECDH", namedCurve: "P-256" } as const;
+const u8 = (b: ArrayBuffer) => new Uint8Array(b);
+const cat = (...p: Uint8Array[]) => new Uint8Array(Buffer.concat(p));
+const kdf = async (salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, n: number) =>
+  u8(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt: salt as never, info: info as never }, await crypto.subtle.importKey("raw", ikm as never, "HKDF", false, ["deriveBits"]), n * 8));
+
+test("a browser can read the message", async () => {
+  const pair = await crypto.subtle.generateKey(EC, true, ["deriveBits"]) as CryptoKeyPair;
+  const pub = u8(await crypto.subtle.exportKey("raw", pair.publicKey) as ArrayBuffer), auth = crypto.getRandomValues(new Uint8Array(16));
+  const out = await encrypt({ endpoint: "", p256dh: b64u(pub), auth: b64u(auth) }, "Okuman hazır · 20 $");
+  const salt = out.slice(0, 16), as = out.slice(21, 86);
+  assert.equal(out[20], 65);
+  const shared = u8(await crypto.subtle.deriveBits({ name: "ECDH", public: await crypto.subtle.importKey("raw", as, EC, false, []) }, pair.privateKey, 256));
+  const te = new TextEncoder();
+  const ikm = await kdf(auth, shared, cat(te.encode("WebPush: info\0"), pub, as), 32);
+  const key = await crypto.subtle.importKey("raw", await kdf(salt, ikm, te.encode("Content-Encoding: aes128gcm\0"), 16) as never, "AES-GCM", false, ["decrypt"]);
+  const plain = u8(await crypto.subtle.decrypt({ name: "AES-GCM", iv: await kdf(salt, ikm, te.encode("Content-Encoding: nonce\0"), 12) as never }, key, out.slice(86)));
+  assert.equal(plain.at(-1), 2);
+  assert.equal(new TextDecoder().decode(plain.slice(0, -1)), "Okuman hazır · 20 $");
+});
+
+test("the request is signed, and dead devices are told apart", async () => {
+  const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]) as CryptoKeyPair;
+  const v = { publicKey: b64u(u8(await crypto.subtle.exportKey("raw", pair.publicKey) as ArrayBuffer)), privateKey: (await crypto.subtle.exportKey("jwk", pair.privateKey) as JsonWebKey).d!, subject: "https://wizyclub.com" };
+  const h = await vapidHeader("https://fcm.googleapis.com/fcm/send/x", v);
+  const [, jwt] = /^vapid t=([^,]+), k=/.exec(h)!;
+  const [a, b, sig] = jwt.split(".");
+  assert.ok(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pair.publicKey, unb64u(sig), new TextEncoder().encode(`${a}.${b}`)));
+  assert.equal(JSON.parse(Buffer.from(b, "base64url").toString()).aud, "https://fcm.googleapis.com");
+  const d = { endpoint: "https://fcm.googleapis.com/fcm/send/x", p256dh: v.publicKey, auth: b64u(new Uint8Array(16)) };
+  const m = { title: "t", body: "b", url: "/" };
+  for (const [status, want] of [[201, "ok"], [410, "gone"], [404, "gone"], [500, "failed"]] as const)
+    assert.equal(await push(d, m, v, { fetchImpl: (async () => new Response(null, { status })) as typeof fetch }), want);
+});
+
+test("only the browsers' push services are accepted", () => {
+  const keys = { p256dh: b64u(new Uint8Array(65)), auth: b64u(new Uint8Array(16)) };
+  for (const ok of ["https://fcm.googleapis.com/fcm/send/a", "https://updates.push.services.mozilla.com/wpush/v2/a", "https://web.push.apple.com/a", "https://wns2-db5p.notify.windows.com/w/?t=a"]) assert.ok(goodDevice({ endpoint: ok, keys }), ok);
+  for (const no of ["http://fcm.googleapis.com/a", "https://evil.com/fcm.googleapis.com", "https://fcm.googleapis.com.evil.com/a", "https://127.0.0.1/a", "https://fcm.googleapis.com:8443/a"]) assert.equal(goodDevice({ endpoint: no, keys }), null, no);
+  assert.equal(goodDevice({ endpoint: "https://fcm.googleapis.com/a", keys: { p256dh: "x", auth: "y" } }), null);
+});
+
+test("the next 09:00 is the visitor's own", () => {
+  const at = (iso: string) => Date.parse(iso) / 1000;
+  assert.equal(nextMorning("Europe/Istanbul", at("2026-12-24T05:59:00Z")), at("2026-12-24T06:00:00Z"));
+  assert.equal(nextMorning("Europe/Istanbul", at("2026-12-24T06:00:00Z")), at("2026-12-25T06:00:00Z"));
+  assert.equal(nextMorning("America/New_York", at("2026-12-24T06:00:00Z")), at("2026-12-24T14:00:00Z"));
+});
+
+const T = Date.parse("2026-12-24T06:00:30Z") / 1000;
+function world() {
+  const raw = new DatabaseSync(":memory:");
+  const dir = new URL("../migrations/", import.meta.url);
+  for (const f of readdirSync(dir).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
+  raw.exec("PRAGMA foreign_keys = OFF");
+  const stmt = (sql: string, params: unknown[] = []): any => ({
+    bind: (...p: unknown[]) => stmt(sql, p),
+    // D1 numbers its parameters (?1, ?2) as SQLite does
+    all: async () => ({ results: raw.prepare(sql).all(...(params as never[])) }),
+    first: async () => raw.prepare(sql).get(...(params as never[])) ?? null,
+    run: async () => ({ meta: { changes: Number(raw.prepare(sql).run(...(params as never[])).changes) } }),
+  });
+  const DB = { prepare: (s: string) => stmt(s), batch: async (l: any[]) => Promise.all(l.map((x) => x.run())) };
+  const env = { DB, SITE_ORIGIN: "https://site.test", VAPID_PUBLIC_KEY: "p", VAPID_PRIVATE_KEY: "k" } as never;
+  const got: { to: string; title: string; body: string; url: string }[] = [];
+  const dead = new Set<string>();
+  const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url }); return "ok"; }) as never;
+  const user = (id: string) => raw.exec(`INSERT INTO users (id, email, lang, created_at, last_login, birth_date) VALUES ('${id}', '${id}@x.test', 'en', 1, 1, '1990-01-01')`);
+  const sub = (name: string, o: { user?: string; lang?: string; offers?: number; sign?: string; due?: number } = {}) =>
+    raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sign, next_daily, created_at, updated_at) VALUES (?, 'p', 'a', ?, ?, 'Europe/Istanbul', ?, ?, ?, 1, 1)")
+      .run(name, o.user ?? null, o.lang ?? "en", o.offers ?? 1, o.sign ?? null, o.due ?? null);
+  const campaign = (audience: string, lang: string | null = null, testUser: string | null = null) =>
+    raw.prepare("INSERT INTO push_campaigns (kind, texts, path, audience, lang, test_user, send_at, created_at) VALUES ('news', ?, 'readings/', ?, ?, ?, ?, 1)")
+      .run(JSON.stringify({ en: { title: "Hi", body: "x" }, tr: { title: "Selam", body: "y" } }), audience, lang, testUser, T - 1);
+  return { raw, env, got, dead, user, sub, campaign, run: (at = T) => sendDue(env, at, send) };
+}
+
+test("a panel notification goes once, to its audience, in each device's language", async () => {
+  const w = world(); w.user("u1"); w.user("u2");
+  w.sub("guest"); w.sub("member", { user: "u1", lang: "tr" }); w.sub("no-offers", { user: "u2", offers: 0 }); w.sub("russian", { lang: "ru" });
+  w.campaign("all"); await w.run(); await w.run(T + 60);
+  assert.deepEqual(w.got.map((g) => `${g.to} ${g.title} ${g.url}`).sort(), ["guest Hi /en/readings/", "member Selam /tr/readings/", "russian Hi /ru/readings/"]);
+  assert.deepEqual({ ...(w.raw.prepare("SELECT status, sent, failed FROM push_campaigns").get() as object) }, { status: "sent", sent: 3, failed: 0 });
+  for (const [aud, lang, tu, want] of [["members", null, null, "member"], ["guests", "ru", null, "russian"], ["test", null, "u2", "no-offers"], ["buyers", null, null, ""]] as const) {
+    w.got.length = 0; w.campaign(aud, lang, tu); await w.run();
+    assert.equal(w.got.map((g) => g.to).join(), want, aud);
+  }
+});
+
+test("more devices than one run takes: the next run goes on; dead devices are deleted; later and cancelled ones wait", async () => {
+  const w = world(); for (let i = 0; i < 620; i++) w.sub(`d${i}`);
+  w.dead.add("d3"); w.campaign("all");
+  await w.run(); assert.equal(w.got.length, 499);
+  await w.run(T + 60); assert.equal(w.got.length, 619);
+  assert.equal(new Set(w.got.map((g) => g.to)).size, 619);
+  assert.equal((w.raw.prepare("SELECT COUNT(*) AS n FROM push_subs").get() as { n: number }).n, 619);
+  w.got.length = 0;
+  w.campaign("all"); w.raw.exec(`UPDATE push_campaigns SET send_at = ${T + 3600} WHERE id = 2`);
+  w.campaign("all"); w.raw.exec("UPDATE push_campaigns SET status = 'cancelled' WHERE id = 3");
+  await w.run(T + 120); assert.equal(w.got.length, 0);
+});
+
+test("the morning horoscope: the sign's words of the day, once a day, and not hours late", async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = (async () => Response.json({ "2026-12-24": { leo: "Money is tight today." } })) as typeof fetch;
+  try {
+    const w = world(); w.sub("leo", { sign: "leo", due: T - 30 }); w.sub("late", { sign: "leo", due: T - 5 * 3600 }); w.sub("unwritten", { sign: "aries", due: T - 30 });
+    await w.run(); await w.run(T + 60);
+    assert.deepEqual(w.got, [{ to: "leo", title: "Leo today", body: "Money is tight today.", url: "/en/horoscope/leo/" }]);
+    assert.equal((w.raw.prepare("SELECT next_daily AS n FROM push_subs WHERE endpoint = 'leo'").get() as { n: number }).n, Date.parse("2026-12-25T06:00:00Z") / 1000);
+  } finally { globalThis.fetch = real; }
+});
+
+test("a member's own news reach only their devices, once, and only while switched on", async () => {
+  const w = world(); w.user("u1"); w.user("u2"); w.sub("a", { user: "u1", offers: 0 }); w.sub("b", { user: "u2" }); w.sub("guest");
+  const order = (id: string, u: string, at: number | null) => w.raw.prepare("INSERT INTO orders (id, user_id, status, currency, total, lines, paid_at, updated_at, delivered_at) VALUES (?, ?, 'paid', 'usd', 8, '[]', 1, 1, ?)").run(id, u, at);
+  order("pay_1", "u1", T - 60); order("pay_old", "u1", T - 86400); order("pay_wait", "u2", null);
+  w.raw.exec(`INSERT INTO refund_requests (order_id, user_id, reason, status, created_at, closed_at) VALUES ('pay_wait', 'u2', 'other', 'declined', 1, ${T - 5})`);
+  await w.run(); await w.run(T + 60);
+  assert.deepEqual(w.got.map((g) => `${g.to} ${g.title} ${g.url}`).sort(), ["a Your reading is ready /en/orders/?id=pay_1", "b Your refund request was answered /en/orders/?id=pay_wait"]);
+  w.raw.exec("UPDATE push_auto SET is_on = 0"); order("pay_2", "u1", T); w.got.length = 0;
+  await w.run(T + 120); assert.equal(w.got.length, 0);
+});
+
+test("a coupon given is told to those who want offers, a spent one never", async () => {
+  const w = world(); for (const u of ["u1", "u2", "u3"]) w.user(u); w.sub("a", { user: "u1" }); w.sub("b", { user: "u2", offers: 0 }); w.sub("c", { user: "u3" });
+  w.raw.exec(`INSERT INTO member_coupons (user_id, whop_id, given_at, used_at) VALUES ('u1', 'promo_1', ${T - 9}, NULL), ('u2', 'promo_1', ${T - 9}, NULL), ('u3', 'promo_1', ${T - 9}, ${T - 9})`);
+  await w.run(); await w.run(T + 60);
+  assert.deepEqual(w.got.map((g) => g.to), ["a"]);
+});
+
+test("a sale is told once, a quarter of an hour after it starts, only when that is switched on", async () => {
+  const w = world(); w.sub("a", { lang: "tr" });
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, created_at) VALUES ('Yeni yıl', 'percent', 20, ${T}, 1)`);
+  await w.run(T + 1000); assert.equal(w.got.length, 0);
+  w.raw.exec("UPDATE push_auto SET is_on = 1 WHERE kind = 'sale'");
+  await w.run(T + 600); assert.equal(w.got.length, 0);
+  await w.run(T + 1000); await w.run(T + 1060);
+  assert.deepEqual(w.got.map((g) => g.title), ["Bütün okumalarda %20 indirim"]);
+});

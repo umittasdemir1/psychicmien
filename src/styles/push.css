@@ -1,0 +1,126 @@
+/* ---------- Notifications: the window (PushDialog.astro) and the buttons that open it ---------- */
+.push-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.push-lead,
+.push-note,
+.push-msg {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.push-form {
+  display: grid;
+  gap: 14px;
+  margin-block-start: 18px;
+}
+
+.push-form[hidden],
+.push-row[hidden],
+.push-stop[hidden] {
+  display: none;
+}
+
+.push-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 44px;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.push-row select {
+  max-inline-size: 60%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.push-switch {
+  position: relative;
+  flex: none;
+  inline-size: 48px;
+  block-size: 28px;
+  margin: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 24%, transparent);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.push-switch::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: inset-inline-start 0.2s;
+}
+
+.push-switch:checked {
+  background: var(--accent);
+}
+
+.push-switch:checked::after {
+  inset-inline-start: 23px;
+}
+
+.push-switch:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.push-form .btn {
+  justify-self: stretch;
+}
+
+.push-stop,
+.push-link {
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.push-link {
+  display: block;
+  margin: 1rem auto 0;
+}
+
+.push-msg:not(:empty) {
+  margin-block-start: 14px;
+  color: var(--text);
+}
+
+.menu-push-chev {
+  margin-inline-start: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .push-switch,
+  .push-switch::after {
+    transition: none;
+  }
+}

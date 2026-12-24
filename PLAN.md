@@ -1,6 +1,6 @@
 # WizyClub — plan (tek sayfa)
 
-Son güncelleme: 2026-12-23. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
+Son güncelleme: 2026-12-24. Açık işlerin hepsi burada, öncelik sırasıyla. Bir iş bitince `[x]` olur; bitenler ayda bir
 en alttaki "Bitenler" bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/STATUS.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 **#numara** = işin [ISLER.md](ISLER.md)'deki numarası (kısa liste, kullanıcı oradan takip eder); iki dosya birlikte güncellenir.
@@ -48,6 +48,10 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       bilgileri ve ödeme yöntemini D1'e yazar; bilgiler her gece, ödemeden 30 gün sonra silinir (cron). "İade talep et":
       neden + not → D1 `refund_requests` + `orders@wizyclub.com`'a e-posta; iade gelince talep kendiliğinden kapanır.
       Menüdeki Siparişler satırı bu sayfaya gider. Yerel önizleme: `?demo=1`.
+- [x] #54 **[Ben]** Telefon bildirimleri (2026-12-24): Web Push, D1 `push_*` (migration 0019), `api/src/push.ts` dakikada bir gönderir;
+      sitede menü → Bildirimler, burç sayfası, teşekkür sayfası; panelde WizyClub → Bildirimler (elle, planlı, otomatik). Panelin kendi
+      bildirimleri (Dottie) ayrı: panel kararı D75, D76.
+- [ ] #55 **[Sen]** Bildirimleri gerçek telefonda dene (WizyClub menüsü → Bildirimler, panelden "Yalnız bana gönder").
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli

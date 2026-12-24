@@ -100,3 +100,7 @@ export const ACCOUNTS = {
   // in dev, Cloudflare's test key that always passes (api/.dev.vars holds its test secret)
   turnstileKey: import.meta.env?.DEV ? "1x00000000000000000000AA" : "0x4AAAAAAG4zAzE5Oc-Hmas-",
 } as const;
+
+/** Notifications (api/src/push.ts): the public half of the site's key pair; the private half is a secret of the members
+ * API. A new pair would silence every device that has notifications on. */
+export const PUSH_KEY = "BFQymus2K_0kayQIj034JYpV66gZKsFoWAZs5xIrGcEjwSDucFa8Gr2NFPVedx81kCXvKHuwBtyoPWbNrIHwbgY";

@@ -11,4 +11,5 @@ import "./search.js";
 import "./menu.js";
 import "./anchors.js";
 import "./account.js";
+import "./push.js";
 import "./dream-chat.js";

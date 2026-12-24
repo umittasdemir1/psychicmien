@@ -66,3 +66,17 @@ export function matchesOfDay(sign: SignSlug, date: string): Record<"love" | "fri
   };
   return { love: pick(pools.love), friendship: pick(pools.friendship), work: pick(pools.work) };
 }
+
+/** The opening of every sign's text for each day written (whole sentences, about what a notification shows). */
+export function horoscopeOpenings(lang: Locale, room = 170): Record<string, Partial<Record<SignSlug, string>>> {
+  const opening = (text: string) => {
+    let out = "";
+    for (const { segment } of new Intl.Segmenter(lang, { granularity: "sentence" }).segment(text)) {
+      if (out && (out + segment).trimEnd().length > room) break;
+      out += segment;
+    }
+    return out.trim();
+  };
+  return Object.fromEntries(days.map((d) => [d.date, Object.fromEntries(
+    SIGN_SLUGS.flatMap((s) => { const text = d.texts[lang]?.[s]?.general; return text ? [[s, opening(text)]] : []; }))]));
+}

@@ -18,6 +18,7 @@ import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
 import { dreamChat } from "./dream.ts";
+import { forgetPushSent, pushOpened, pushState, sendDue, subscribePush, unsubscribePush } from "./push.ts";
 
 type Handler = (c: Ctx) => Promise<Response>;
 const ROUTES: Record<string, Handler> = {
@@ -58,6 +59,10 @@ const ROUTES: Record<string, Handler> = {
   "GET /news/confirm": confirm,
   "GET /news/leave": leave,
   "POST /dream": dreamChat,
+  "POST /push/subscribe": subscribePush,
+  "POST /push/state": pushState,
+  "POST /push/unsubscribe": unsubscribePush,
+  "POST /push/open": pushOpened,
 };
 
 const DEV_ORIGINS = ["http://localhost:4321", "http://127.0.0.1:4321"];
@@ -111,9 +116,12 @@ export default {
     for (const [k, v] of Object.entries(h)) res.headers.set(k, v);
     return res;
   },
+  // every minute: the notifications that are due (push.ts)
   // each night (api/wrangler.jsonc triggers): the answers of orders older than 30 days are emptied; unconfirmed
   // newsletter addresses older than 30 days are deleted
-  async scheduled(_event, env, ctx) {
+  async scheduled(event, env, ctx) {
+    if (event.cron === "* * * * *") { ctx.waitUntil(sendDue(env)); return; }
+    ctx.waitUntil(forgetPushSent(env).catch((e) => console.error("forgetPushSent", e instanceof Error ? e.message : String(e))));
     ctx.waitUntil(forgetAnswers(env));
     ctx.waitUntil(forgetUnconfirmed(env).catch((e) => console.error("forgetUnconfirmed", e instanceof Error ? e.message : String(e))));
   },

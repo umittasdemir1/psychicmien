@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 54
+Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 56
 
 ## Senin işlerin
 
@@ -24,6 +24,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 43 · Sıradaki yeni numara: 54
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
+- [ ] **55. Bildirimleri dene:** Telefonda WizyClub menüsünden Bildirimler'i aç; panelde WizyClub → Bildirimler'den "Yalnız bana gönder"e bas.
 
 ## Claude'un işleri
 
@@ -75,3 +76,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **51. Ücretsiz çekimde ters kartlar** (2026-12-23): Kartların yaklaşık üçte biri ters geliyor; adı kartın boş yerine düz yazılıyor, ters anlamı beş dilde.
 - [x] **52. Ücretsiz çekim ve burçlar gerçekçi** (2026-12-23): Olumluya çeken kurallar kalktı; her kartın düştüğü yere göre kendi yorumu var, burçlarda zor gün zor diye yazılıyor.
 - [x] **53. Kalan metinler de gerçekçi** (2026-12-24): 78 kart sayfası, burç özellikleri, kahve sembolleri beş dilde yeniden yazıldı; Wizy rüyayı açık yorumluyor; ücretli okumalar net cevap veriyor.
+- [x] **54. Telefon bildirimleri** (2026-12-24): Müşteri isterse indirim, kupon ve günlük burcunu bildirim olarak alır; panelde WizyClub → Bildirimler'den yönetilir. Dottie sana sipariş, iade, mesaj ve okuma haberlerini bildirir.

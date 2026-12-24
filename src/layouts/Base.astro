@@ -7,6 +7,7 @@ import Header from "../components/site/Header.astro";
 import Footer from "../components/site/Footer.astro";
 import SavedDialog from "../components/site/SavedDialog.astro";
 import AccountKit from "../components/site/AccountKit.astro";
+import PushDialog from "../components/site/PushDialog.astro";
 import CartDrawer from "../components/site/CartDrawer.astro";
 import CartReminder from "../components/site/CartReminder.astro";
 import { cartOn } from "../lib/whop";
@@ -168,6 +169,7 @@ const fontPreload = [
     {!bare && <Footer lang={lang} path={switchPath} />}
     <SavedDialog lang={lang} />
     <AccountKit lang={lang} />
+    <PushDialog lang={lang} />
     {cartOn && <CartDrawer lang={lang} />}
     {cartOn && !bare && <CartReminder lang={lang} />}
     {!bare && <DreamChat lang={lang} />}
