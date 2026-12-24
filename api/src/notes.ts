@@ -28,7 +28,7 @@ export const notesQueries = (db: D1Database, userId: string, now: number) => [
     FROM push_campaigns k JOIN users u ON u.id = ?1
     LEFT JOIN sales s ON k.kind = 'sale' AND s.starts_at <= k.send_at AND s.stopped_at IS NULL AND (s.ends_at IS NULL OR s.ends_at >= ?2)
     LEFT JOIN campaigns g ON k.kind = 'coupon' AND k.path = 'readings/?code=' || g.code AND g.audience = 'public' AND g.archived_at IS NULL AND (g.expires_at IS NULL OR g.expires_at >= ?2)
-    WHERE k.status = 'sent' AND k.send_at > MAX(u.created_at, ?3) AND (k.lang IS NULL OR k.lang = u.lang)
+    WHERE (k.status = 'sent' OR (k.local = 1 AND k.status = 'scheduled' AND k.send_at <= ?2)) AND k.send_at > MAX(u.created_at, ?3) AND (k.lang IS NULL OR k.lang = u.lang)
       AND (k.audience IN ('all', 'members') OR (k.audience = 'buyers' AND EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id)))
       AND (k.kind <> 'sale' OR s.id IS NOT NULL) AND (k.kind <> 'coupon' OR g.id IS NOT NULL)
     ORDER BY k.send_at DESC LIMIT 60`).bind(userId, now, now - DAYS),

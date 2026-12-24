@@ -1,7 +1,7 @@
 # Bildirimler planı (telefon ve bilgisayar bildirimi)
 
 Durum: site tarafı **canlıda** (2026-12-24, #54). Bu plan panelin **WizyClub → Bildirimler** sayfası ve sonrası için (#56).
-1. aşama yayında (2026-12-24); 2. aşama müşteriler bildirimi açmaya başlayınca. **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
+Üç aşama da yapıldı (2026-12-24). **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 
 ## Bugün ne var
 
@@ -36,20 +36,16 @@ Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin t
 - [ ] **[Sen + Ben]** İçeriği: neler görünsün, sıra, sözler, kaç gün dursun (şimdi 30 gün, en çok 20; süresi biten teklif çıkmaz).
 - [x] Dokununca açılma (#55): uygulama arkada açıksa çalışıyor; tamamen kapalıyken Android açmayabiliyor. Kullanıcı böyle bıraktı, geçici kayıt kaldırıldı (2026-12-24).
 
-## 2. aşama: müşteriler bildirimi açmaya başlayınca
+## 2. ve 3. aşama (bitti, 2026-12-24)
 
-- [ ] 2.1 **[Ben]** **Müşterinin yerel saati:** "Herkese kendi saatiyle 19:00'da" seçeneği. Bugün herkese aynı anda gider;
-      Amerika'da gece yarısına düşebilir.
-- [ ] 2.2 **[Ben]** **"Son gün" bildirimi:** İndirim ya da kupon bitmeden önce kendiliğinden hatırlatma; panelden açılıp kapanır,
-      başta kapalı.
-- [ ] 2.3 **[Ben]** **Daha çok kişi açsın:** Sitede bildirimin nerede önerileceğine bakılır (sipariş sonrası, burç sayfası,
-      kuponlar). Kendiliğinden soru çıkmaz (bugünkü kural).
-
-## 3. aşama: gerek olursa
-
-- [ ] 3.1 **[Ben]** **Tekrar kullan, düzenle:** Eski bildirimi kopyalama, planlı olanı düzeltme (bugün yalnız iptal).
-- [ ] 3.2 **[Ben]** **Otomatiklerin sayıları:** Burç, kupon ve "Okuman hazır"dan kaç tane gittiği ve açıldığı.
-- [ ] 3.3 **[Ben]** **"Yalnız şu dilde"** ayarı "Öbür dilleri gör ve düzelt"in içine taşınır.
+- [x] 2.1 **Herkesin kendi saatiyle:** "Hangi saatle" seçimi (`push_campaigns.local`, `sendLocal`). Saati geçmiş ülkeye ertesi gün aynı
+      saatte gider; indirim o saatte bitmişse gitmez.
+- [x] 2.2 **"Son gün":** Panelde ayrı düğme, başta kapalı. İndirim ve bildirimle duyurulmuş kodlar herkesin kendi 11:00'inde, üyenin özel kuponu
+      11:00-21:00 arasında. Yarım gün önceden listede görünür, iptal edilebilir (`planLast`).
+- [x] 2.3 **Öneri:** Burç yorumları sayfası, Siparişlerim, Kuponlarım (`data-push-for`: o tür açıksa görünmez). Kendiliğinden soru çıkmaz.
+- [x] 3.1 **Kopyala, düzelt:** Listede; düzeltme hiç kimseye gitmemiş planlı bildirimde.
+- [x] 3.2 **Otomatiklerin sayıları:** Son 30 gün (`push_counts`).
+- 3.3 "Yalnız şu dilde"nin taşınması silindi: gerek yok (kullanıcı, 2026-12-24). Panelde "öbür" değil "diğer" yazılır.
 
 Kuponların kendiliğinden verilmesi (bekleyen sepet, doğum günü, uzun süredir gelmeyen üye) ayrı iş: #27.
 

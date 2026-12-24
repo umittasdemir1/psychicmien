@@ -181,8 +181,11 @@ function couponRow(c) {
   return row;
 }
 
+const tell = dialog.querySelector(".saved-tell");
+tell.firstElementChild.addEventListener("click", () => dialog.close());
 function drawDialog() {
   title.textContent = title.dataset[kind];
+  tell.hidden = kind !== "coupons";
   if (kind === "coupons") {
     const coupons = couponsGet();
     list.replaceChildren(...(coupons.length ? coupons.map(couponRow) : [empty(list.dataset.couponsEmpty)]));

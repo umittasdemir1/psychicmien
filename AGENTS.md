@@ -143,7 +143,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   time; a member's stand in the account → Contact preferences (the box is moved there), a guest's in the window, both opened from the bell (no row in the menu: user's choice); the first one turned on asks the browser, the last one off deletes the device
    (`/push/horoscope-{lang}.json`), and a member's own order and coupon news. `public/sw.js` only shows them. The members API's
   minute cron sends (`api/src/push.ts`, `npm run api:test`; tables `push_*`, migration 0019); what goes out and which automatic
-  ones are on is set in the panel's WizyClub mode → Bildirimler. The shop's own notices (orders, refunds) go to the panel's app,
+  ones are on is set in the panel's WizyClub mode → Bildirimler. A panel one can go at everybody's own clock (`local`, `sendLocal`), a sale's or told coupon's
+  last day is told by a switch (`last`, `planLast`), the automatic ones are counted by day (`push_counts`; migration 0025); a kind is offered where it matters by a button with `data-push-for`, gone once it is on. The shop's own notices (orders, refunds) go to the panel's app,
   never to WizyClub's. A sale's or coupon's notification carries what it takes off as its large and small picture, written as in "My coupons"
   (`offPicture()`, `src/pages/push/off/`; whole amounts 1 to 100). **The bell** in the header
   (2026-12-24, `NotesDialog.astro`, `src/scripts/site/notes.js`) shows the unread count, as the cart, and lists them in a side panel: a

@@ -89,6 +89,7 @@ function drawList() {
   list.removeAttribute("aria-busy");
   list.replaceChildren(...member.orders.map(card));
   note(member.orders.length ? "" : "empty");
+  listView.querySelector(".orders-tell").hidden = !member.orders.length;
 }
 
 // ---------- one order ----------

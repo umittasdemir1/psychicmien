@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 62
+Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 63
 
 ## Senin işlerin
 
@@ -52,10 +52,10 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 62
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
-- [ ] **56. Panelde Bildirimler'i iyileştir:** İlk bölüm yayında: önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Sırada: müşterinin kendi saatinde gönderme ve "son gün" hatırlatması.
 - [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İstediğin düzen yapıldı (silme, okunmadı, konuya göre resim); telefonda bakman kaldı.
 - [ ] **58. Gizlilik politikasına bildirimler:** Bildirim açan müşterinin hangi bilgisini tuttuğumuz beş dilde yazılacak. En sonda, hepsi birlikte yapılacak.
 - [ ] **61. Uygulamayı kaç kişi kurdu:** Panelde kurulum sayısı ve hangi üyelerin uygulamayı kullandığı görünecek. Sonra bakılacak.
+- [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
 
 ## Sonra karar verilecekler
 
@@ -83,3 +83,4 @@ Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 - [x] **12. Bülten kutusunu dene** (2026-12-24): Sen baktın, tamam.
 - [x] **59. Menüye "Uygulamayı indir"** (2026-12-24): Dokunan, WizyClub'ı telefonuna ya da bilgisayarına uygulama olarak kuruyor; iPhone'da nasıl kurulacağı adım adım gösteriliyor.
 - [x] **60. Uygulama kartı** (2026-12-24): Site açıldıktan 5 saniye sonra sağ üstte "WizyClub'ı yükle" kartı çıkıyor; "Daha fazla" deyince uygulamanın ekran görüntüleri açılıyor.
+- [x] **56. Panelde Bildirimler'i iyileştir** (2026-12-24): Müşterinin kendi saatinde gönderme, "Son gün" hatırlatması, otomatiklerin sayıları, kopyalama ve düzeltme; sitede sipariş, burç ve kupon yanında bildirim önerisi.

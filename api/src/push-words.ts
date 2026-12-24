@@ -17,7 +17,7 @@ const TODAY: Record<Lang, string> = { en: "{sign} today", es: "{sign} hoy", tr: 
 export const dailyWords = (lang: Lang, sign: string, line: string): Words =>
   ({ title: TODAY[lang].replace("{sign}", SIGNS[lang][SIGN_IDS.indexOf(sign)]), body: line });
 
-export const AUTO: Record<"ready" | "refund" | "coupon", Record<Lang, Words>> = {
+export const AUTO: Record<"ready" | "refund" | "coupon" | "last", Record<Lang, Words>> = {
   ready: {
     en: { title: "Your reading is ready", body: "We sent it to your email." },
     es: { title: "Tu lectura está lista", body: "Te la enviamos por correo." },
@@ -39,6 +39,14 @@ export const AUTO: Record<"ready" | "refund" | "coupon", Record<Lang, Words>> = 
     ar: { title: "قسيمة جديدة لك", body: "تجدها في القائمة، ضمن قسائمي." },
     ru: { title: "У вас новый купон", body: "Он в меню, в разделе «Мои купоны»." },
   },
+  // a member's own coupon, on its last day
+  last: {
+    en: { title: "Your coupon ends soon", body: "Last day. It is in the menu, under My coupons." },
+    es: { title: "Tu cupón termina pronto", body: "Último día. Está en el menú, en Mis cupones." },
+    tr: { title: "Kuponun bitiyor", body: "Son gün. Menüde, Kuponlarım bölümünde." },
+    ar: { title: "قسيمتك تنتهي قريبًا", body: "اليوم الأخير. تجدها في القائمة، ضمن قسائمي." },
+    ru: { title: "Ваш купон скоро закончится", body: "Последний день. Он в меню, в разделе «Мои купоны»." },
+  },
 };
 
 /** "{off} off all readings" in each language. The panel offers the same words (its src/lib/wizy/push-words.ts). */
@@ -51,5 +59,24 @@ export function saleWords(type: string, amount: number): Record<Lang, Words> {
     tr: { title: `${type === "percent" ? `%${amount}` : usd} indirim başladı`, body: "Bütün okumalarda geçerli. Fiyatlar sitede düştü." },
     ar: { title: `بدأ خصم ${off}`, body: "على جميع القراءات. الأسعار أقل الآن على الموقع." },
     ru: { title: `Скидка ${off}`, body: "На все чтения. Цены на сайте уже ниже." },
+  };
+}
+
+/** The last day of a sale, or of a public coupon already told about (`code`). */
+export function lastWords(type: string, amount: number, code?: string): Record<Lang, Words> {
+  const usd = `$${amount % 1 ? amount.toFixed(2) : amount}`;
+  const off = type === "percent" ? `${amount}%` : usd, tr = type === "percent" ? `%${amount}` : usd;
+  return code ? {
+    en: { title: `${off} off coupon ends soon`, body: `Last day. Code: ${code}. Tap, and it is applied for you at checkout.` },
+    es: { title: `El cupón de ${off} termina pronto`, body: `Último día. Código: ${code}. Toca y se aplicará solo al pagar.` },
+    tr: { title: `${tr} indirim kuponu bitiyor`, body: `Son gün. Kod: ${code}. Dokun, ödeme sayfasında kendiliğinden uygulansın.` },
+    ar: { title: `قسيمة خصم ${off} تنتهي قريبًا`, body: `اليوم الأخير. الرمز: ${code}. اضغط وسيُطبَّق تلقائيًا عند الدفع.` },
+    ru: { title: `Купон на скидку ${off} скоро закончится`, body: `Последний день. Код: ${code}. Нажмите, и он применится сам при оплате.` },
+  } : {
+    en: { title: `${off} off ends soon`, body: "Last day. After it, prices go back to what they were." },
+    es: { title: `El ${off} de descuento termina pronto`, body: "Último día. Después los precios vuelven a ser los de antes." },
+    tr: { title: `${tr} indirim bitiyor`, body: "Son gün. Bitince fiyatlar eski haline dönecek." },
+    ar: { title: `خصم ${off} ينتهي قريبًا`, body: "اليوم الأخير. بعده تعود الأسعار كما كانت." },
+    ru: { title: `Скидка ${off} скоро закончится`, body: "Последний день. Потом цены станут прежними." },
   };
 }

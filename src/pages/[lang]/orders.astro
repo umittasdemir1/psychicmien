@@ -55,6 +55,7 @@ const words = {
           <a class="btn btn-primary" href={localeUrl(lang, "readings")}>{t("orders.browse")}</a>
         </div>
         <p class="orders-note" data-state="error" hidden>{t("orders.error")}</p>
+        <div class="orders-tell" hidden><button class="push-link" type="button" data-push-open data-push-for="orders">{t("push.thanks")}</button></div>
       </div>
 
       <!-- One order, filled by the script. -->

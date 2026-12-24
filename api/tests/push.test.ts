@@ -6,7 +6,7 @@ import { notesFrom, notesQueries } from "../src/notes.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { nextMorning, sendDue } from "../src/push.ts";
+import { lastCall, nextMorning, pushOpened, sendDue } from "../src/push.ts";
 import { b64u, encrypt, goodDevice, push, unb64u, vapidHeader } from "../src/webpush.ts";
 
 const EC = { name: "ECDH", namedCurve: "P-256" } as const;
@@ -230,4 +230,47 @@ test("the daily horoscope stands in the member's bell, the latest one, for a day
   assert.deepEqual(kept.sort(), ["g daily /push/sign/leo.png", "m undefined /push/sign/leo.png"]);
   const read = async (at: number) => notesFrom(await Promise.all(notesQueries((w.env as any).DB, "u1", at).map((q) => q.all())) as never).notes.map((n) => `${n.kind} ${n.path} ${n.body}`);
   assert.deepEqual(await read(T + 60), ["daily horoscope/leo/ Line."]); assert.deepEqual(await read(T + 86401), []);
+});
+
+test("at everybody's own clock: each time zone in its turn, once; past ones the next day; not after the offer", async () => {
+  const at = (iso: string) => Date.parse(iso) / 1000;
+  const seven = at("2026-12-25T16:00:00Z"); // 19:00 in Türkiye
+  const w = world();
+  for (const [n, tz] of [["tokyo", "Asia/Tokyo"], ["home", "Europe/Istanbul"], ["ny", "America/New_York"], ["la", "America/Los_Angeles"]]) { w.sub(n); w.raw.prepare("UPDATE push_subs SET tz = ? WHERE endpoint = ?").run(tz, n); }
+  const plan = (kind: string, created: number) => w.raw.prepare("INSERT INTO push_campaigns (kind, texts, path, send_at, created_at, local) VALUES (?, ?, 'readings/', ?, ?, 1)").run(kind, JSON.stringify({ en: { title: "Hi", body: "x" } }), seven, created);
+  const go = async () => { const seen: string[] = []; for (let t = seven - 12 * 3600; t < seven + 40 * 3600; t += 900) { w.got.length = 0; await w.run(t); await w.run(t + 60); seen.push(...w.got.map((g) => `${g.to} ${(t - seven) / 3600}`)); } return seen; };
+  const row = () => ({ ...(w.raw.prepare("SELECT status, sent FROM push_campaigns ORDER BY id DESC LIMIT 1").get() as object) });
+  plan("news", seven - 86400);
+  assert.deepEqual(await go(), ["tokyo -6", "home 0", "ny 8", "la 11"]); assert.deepEqual(row(), { status: "sent", sent: 4 });
+  plan("news", seven - 4 * 3600); // written when it was past seven in Tokyo
+  assert.deepEqual((await go()).filter((x) => !x.startsWith("tokyo -")), ["home 0", "ny 8", "la 11", "tokyo 18"]);
+  w.raw.exec("DELETE FROM sales");
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, ends_at, created_at) VALUES ('x', 'percent', 20, 1, ${seven + 9 * 3600}, 1)`);
+  plan("sale", seven - 86400);
+  assert.deepEqual(await go(), ["tokyo -6", "home 0", "ny 8"]); assert.deepEqual(row(), { status: "sent", sent: 3 });
+});
+
+test("the last day: a sale and a told coupon once, at 11:00, only when switched on; a member's own coupon in their day", async () => {
+  const at = (iso: string) => Date.parse(iso) / 1000;
+  const end = at("2026-12-31T20:59:59Z"), eleven = at("2026-12-31T08:00:00Z");
+  assert.equal(lastCall(end), eleven); assert.equal(lastCall(at("2026-12-31T10:00:00Z")), eleven - 86400);
+  const w = world(); w.user("u1"); w.sub("m", { user: "u1", lang: "tr" }); w.sub("g");
+  w.raw.exec("DELETE FROM sales");
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, ends_at, created_at) VALUES ('x', 'percent', 50, 1, ${end}, 1)`);
+  for (const code of ["TOLD", "QUIET"]) w.raw.exec(`INSERT INTO campaigns (name, purpose, type, amount, audience, code, expires_at, created_at) VALUES ('x', 'marketing', 'percent', 10, 'public', '${code}', ${end}, 1)`);
+  w.raw.exec(`INSERT INTO push_campaigns (kind, texts, path, audience, status, send_at, created_at) VALUES ('coupon', '{}', 'readings/?code=TOLD', 'members', 'sent', ${eleven - 5 * 86400}, 1)`);
+  w.raw.exec(`INSERT INTO coupons (whop_id, code, type, amount, expires_at, created_at) VALUES ('p1', 'MINE', 'flat', 5, ${end}, 1)`);
+  w.raw.exec("INSERT INTO member_coupons (user_id, whop_id, given_at) VALUES ('u1', 'p1', 1)");
+  const go = async () => { const seen: string[] = []; for (let t = eleven - 14 * 3600; t < end + 86400; t += 1800) { w.got.length = 0; await w.run(t); seen.push(...w.got.map((g) => `${g.to} ${g.title} ${(t - eleven) / 3600}`)); } return seen.sort(); };
+  assert.deepEqual(await go(), []);
+  w.raw.exec("UPDATE push_auto SET is_on = 1 WHERE kind = 'last'");
+  assert.deepEqual(await go(), ["g 50% off ends soon 0", "m %10 indirim kuponu bitiyor 0", "m %50 indirim bitiyor 0", "m Kuponun bitiyor 0"]);
+  assert.deepEqual({ ...(w.raw.prepare("SELECT kind, sent FROM push_counts").get() as object) }, { kind: "last", sent: 1 });
+});
+
+test("taps on the automatic ones are counted by kind, and nothing else", async () => {
+  const w = world();
+  const tap = (id: unknown) => pushOpened({ env: { ...(w.env as object), KV: { get: async () => null, put: async () => {} }, SESSION_SECRET: "s" }, req: new Request("https://a.test/push/open", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) }) } as never);
+  try { await tap("daily"); await tap("daily"); await tap("x"); } catch (e) { assert.fail(String(e)); }
+  assert.deepEqual(w.raw.prepare("SELECT kind, opened FROM push_counts").all().map((r) => ({ ...r })), [{ kind: "daily", opened: 2 }]);
 });

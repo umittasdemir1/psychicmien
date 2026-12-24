@@ -13,7 +13,10 @@ const KEY = "wz-push", KINDS = ["sales", "coupons", "news", "orders"];
 const read = () => {
   try { const v = JSON.parse(localStorage.getItem(KEY)); return v && !("sales" in v) ? { ...v, sales: v.offers, coupons: v.offers, news: v.offers, orders: true } : v; } catch { return null; }
 };
-const keep = (v) => { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch { /* storage off */ } };
+/** The offers to turn a kind on (data-push-for) go once it is on here. */
+const offers = () => { const was = read(); document.querySelectorAll("[data-push-for]").forEach((b) => { b.hidden = !!(b.dataset.pushFor === "daily" ? was?.sign : was?.[b.dataset.pushFor]); }); };
+const keep = (v) => { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch { /* storage off */ } offers(); };
+offers();
 const signedIn = () => /(?:^|;\s*)wz_in=1/.test(document.cookie);
 const { api, key, lang } = pushBox.dataset;
 const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;

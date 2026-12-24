@@ -151,6 +151,12 @@
   margin: 1rem auto 0;
 }
 
+.push-link[hidden],
+.saved-tell[hidden],
+.saved-tell:has([hidden]) {
+  display: none;
+}
+
 .push-msg:not(:empty) {
   margin-block: 10px 4px;
   color: var(--text);
