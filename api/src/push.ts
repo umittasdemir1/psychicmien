@@ -123,21 +123,23 @@ const AUDIENCE: Record<string, string> = {
 type Off = { type: string; amount: number };
 /** The pictures of a discount, written as in "My coupons" (the site's src/pages/push/off/): the large one, and the small
  * one a closed notification shows. None for an uneven amount. */
-export function offPicture(off: Off | null, lang: string): Pick<PushMessage, "image" | "icon"> {
+export function offPicture(off: Off | null | undefined, lang: string): Pick<PushMessage, "image" | "icon"> {
   if (!off || !Number.isInteger(off.amount) || off.amount < 1 || off.amount > 100) return {};
   const name = `/push/off/${off.type === "percent" ? `p${off.amount}${lang === "tr" ? "-tr" : ""}` : `d${off.amount}`}`;
   return { image: `${name}.png`, icon: `${name}-s.png` };
 }
 
-/** What a sale's or coupon's notification from the panel takes off: the sale running now, or the code in its link. */
-async function offOf(env: Env, k: Campaign, now: number): Promise<Off | null> {
+/** What a sale's or coupon's notification from the panel takes off: the sale running now, or the code in its link. Null:
+ * that offer is over, so the notification does not go out; undefined: it is about something else. */
+async function offOf(env: Env, k: Campaign, now: number): Promise<Off | null | undefined> {
   if (k.kind === "sale") {
-    return env.DB.prepare("SELECT type, amount FROM sales WHERE starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at > ?1) ORDER BY starts_at DESC LIMIT 1")
+    return env.DB.prepare("SELECT type, amount FROM sales WHERE starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at >= ?1) ORDER BY starts_at DESC LIMIT 1")
       .bind(now).first<Off>();
   }
   const code = k.kind === "coupon" ? k.path.split("?code=")[1] : null;
-  if (!code) return null;
-  return env.DB.prepare("SELECT type, amount FROM campaigns WHERE code = ? AND audience = 'public' AND archived_at IS NULL ORDER BY id DESC LIMIT 1").bind(code).first<Off>();
+  if (!code) return undefined;
+  return env.DB.prepare("SELECT type, amount FROM campaigns WHERE code = ?1 AND audience = 'public' AND archived_at IS NULL AND (expires_at IS NULL OR expires_at >= ?2) ORDER BY id DESC LIMIT 1")
+    .bind(code, now).first<Off>();
 }
 
 type Campaign = { id: number; kind: string; texts: string; path: string; audience: string; lang: string | null; test_user: string | null; cursor: number };
@@ -146,6 +148,11 @@ async function sendCampaigns(env: Env, now: number, send: Send) {
   const { results } = await env.DB.prepare("SELECT id, kind, texts, path, audience, lang, test_user, cursor FROM push_campaigns WHERE status = 'scheduled' AND send_at <= ? ORDER BY send_at LIMIT 3")
     .bind(now).all<Campaign>();
   for (const k of results) {
+    const off = await offOf(env, k, now);
+    if (off === null) {
+      await env.DB.prepare("UPDATE push_campaigns SET status = 'expired' WHERE id = ? AND status = 'scheduled'").bind(k.id).run();
+      continue;
+    }
     const where = AUDIENCE[k.audience];
     let texts: Texts;
     try { texts = JSON.parse(k.texts) as Texts; } catch { texts = {}; }
@@ -157,7 +164,6 @@ async function sendCampaigns(env: Env, now: number, send: Send) {
     const claim = await env.DB.prepare("UPDATE push_campaigns SET cursor = ?, status = ? WHERE id = ? AND cursor = ? AND status = 'scheduled'")
       .bind(last, done ? "sent" : "scheduled", k.id, k.cursor).run();
     if (!claim.meta.changes || !subs.length) continue;
-    const off = await offOf(env, k, now);
     const r = await deliver(env, subs, (s) => {
       const t = texts[s.lang] ?? texts.en;
       return t ? { ...t, url: page(s.lang, k.path), ...offPicture(off, s.lang), tag: `c${k.id}`, id: k.id } : null;

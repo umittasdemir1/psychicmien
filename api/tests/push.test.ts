@@ -160,3 +160,15 @@ test("a coupon written in the panel shows what its code takes off; an uneven amo
   add("NEW15", 15); add("ODD", 12.5); await w.run();
   assert.deepEqual(w.got.map((g) => `${g.title} ${g.image}`).sort(), ["NEW15 /push/off/p15.png", "ODD undefined"]);
 });
+
+test("a sale's or coupon's notification does not go out once the offer is over", async () => {
+  const w = world(); w.sub("a");
+  w.raw.exec("DELETE FROM sales"); // the one migration 0007 brought is still open
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, ends_at, created_at) VALUES ('x', 'percent', 20, 1, ${T - 1}, 1)`);
+  w.raw.exec(`INSERT INTO campaigns (name, purpose, type, amount, audience, code, expires_at, created_at) VALUES ('x', 'marketing', 'percent', 20, 'public', 'OLD', ${T - 1}, 1)`);
+  for (const [kind, path] of [["sale", "readings/"], ["coupon", "readings/?code=OLD"], ["news", "readings/"]])
+    w.raw.prepare("INSERT INTO push_campaigns (kind, texts, path, send_at, created_at) VALUES (?, ?, ?, ?, 1)").run(kind, JSON.stringify({ en: { title: kind, body: "x" } }), path, T - 1);
+  await w.run(); await w.run(T + 60);
+  assert.deepEqual(w.got.map((g) => g.title), ["news"]);
+  assert.deepEqual(w.raw.prepare("SELECT status FROM push_campaigns ORDER BY id").all().map((r) => r.status), ["expired", "expired", "sent"]);
+});
