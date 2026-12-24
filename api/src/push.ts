@@ -201,11 +201,18 @@ async function sendDaily(env: Env, now: number, send: Send) {
     part.forEach((s, n) => { if (done[n].meta.changes && now - s.due < 3 * 3600) mine.push(s); });
   }
   const texts = new Map(await Promise.all([...new Set(mine.map((s) => s.lang))].map(async (l) => [l, await horoscopes(env, l)] as const)));
+  // what a member is told also stands in their bell (notes.ts), the latest one only
+  const told = new Map<string, D1PreparedStatement>();
   await deliver(env, mine, (s) => {
     const day = new Intl.DateTimeFormat("sv-SE", { timeZone: s.tz }).format(new Date(now * 1000));
     const line = texts.get(s.lang)?.[day]?.[s.sign!];
-    return line ? { ...dailyWords(s.lang, s.sign!, line), url: page(s.lang, `horoscope/${s.sign}/`), tag: "daily" } : null;
+    if (!line) return null;
+    const w = dailyWords(s.lang, s.sign!, line);
+    if (s.user_id) told.set(s.user_id, env.DB.prepare("INSERT INTO daily_notes (user_id, sign, title, body, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (user_id) DO UPDATE SET sign = ?2, title = ?3, body = ?4, at = ?5").bind(s.user_id, s.sign, w.title, w.body, now));
+    return { ...w, url: page(s.lang, `horoscope/${s.sign}/`), tag: "daily", ...(!s.user_id && { keep: "daily" }) };
   }, { ttl: 10 * 3600 }, send);
+  const rows = [...told.values()];
+  for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50));
 }
 
 /** Something that happened to a member just now, told on their devices, once. */

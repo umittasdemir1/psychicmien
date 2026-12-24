@@ -220,3 +220,14 @@ test("each kind goes by its own switch", async () => {
   await sendDue(w.env, T, (async (d: any, m: any) => (got.push(`${d.endpoint.slice(-1)} ${m.title}`), "ok")) as never);
   assert.deepEqual(got.sort(), ["a wizy", "b Your reading is ready", "b sale"]);
 });
+
+test("the daily horoscope stands in the member's bell, the latest one, for a day", async () => {
+  const w = world(); w.user("u1"); w.sub("m", { user: "u1", sign: "leo", due: T }); w.sub("g", { sign: "leo", due: T });
+  const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date(T * 1000));
+  const real = globalThis.fetch; globalThis.fetch = (async () => new Response(JSON.stringify({ [day]: { leo: "Line." } }))) as never;
+  const kept: string[] = [];
+  try { await sendDue(w.env, T, (async (d: any, m: any) => (kept.push(`${d.endpoint} ${m.keep}`), "ok")) as never); } finally { globalThis.fetch = real; }
+  assert.deepEqual(kept.sort(), ["g daily", "m undefined"]);
+  const read = async (at: number) => notesFrom(await Promise.all(notesQueries((w.env as any).DB, "u1", at).map((q) => q.all())) as never).notes.map((n) => `${n.kind} ${n.path} ${n.body}`);
+  assert.deepEqual(await read(T + 60), ["daily horoscope/leo/ Line."]); assert.deepEqual(await read(T + 86401), []);
+});

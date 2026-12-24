@@ -40,11 +40,13 @@ export const notesQueries = (db: D1Database, userId: string, now: number) => [
     ) n JOIN users u ON u.id = ?1 ORDER BY n.at DESC LIMIT ${MOST}`).bind(userId, now, now - DAYS),
   db.prepare("SELECT notes_seen_at AS seen FROM users WHERE id = ?").bind(userId),
   db.prepare("SELECT note, mark FROM note_marks WHERE user_id = ?").bind(userId),
+  // the latest daily horoscope, for a day
+  db.prepare("SELECT sign, title, body, at FROM daily_notes WHERE user_id = ? AND at > ?").bind(userId, now - 86400),
 ];
 
 /** The answers of notesQueries as the page shows them, newest first; the same offer sent again stands once (and once
  * deleted, its older copies do not come forward). */
-export function notesFrom([sent, own, seen, marks]: D1Result[]): { notes: Note[]; seen: number } {
+export function notesFrom([sent, own, seen, marks, daily]: D1Result[]): { notes: Note[]; seen: number } {
   const icon = (r: Sent | Own) => {
     const i = r.type && r.amount ? offPicture({ type: r.type, amount: r.amount }, r.lang).icon : undefined;
     return i ? { icon: i } : {};
@@ -66,6 +68,7 @@ export function notesFrom([sent, own, seen, marks]: D1Result[]): { notes: Note[]
     const w = AUTO[r.kind][r.lang] ?? AUTO[r.kind].en;
     add({ id: `${r.kind}:${r.ref}`, kind: r.kind === "coupon" ? "mine" : r.kind, at: r.at, ...w, path: r.kind === "coupon" ? "coupons" : `orders/?id=${encodeURIComponent(r.ref)}`, ...icon(r) });
   }
+  for (const r of daily.results as { sign: string; title: string; body: string; at: number }[]) add({ id: `daily:${r.at}`, kind: "daily", at: r.at, title: r.title, body: r.body, path: `horoscope/${r.sign}/` });
   return { notes: notes.sort((a, b) => b.at - a.at).slice(0, MOST), seen: (seen.results as { seen: number | null }[])[0]?.seen ?? 0 };
 }
 

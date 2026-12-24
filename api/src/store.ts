@@ -155,13 +155,13 @@ export async function storeOf(c: Ctx, userId: string, extra: D1PreparedStatement
     c.env.DB.batch([favQuery(c, userId), cartQuery(c, userId), ordersQuery(c, userId), couponsQuery(c, userId), ...notesQueries(c.env.DB, userId, now()), ...extra]),
     orderTag(c, userId),
   ]);
-  const [fav, cart, orders, coupons, sent, own, seen, marks, ...more] = res;
+  const [fav, cart, orders, coupons, sent, own, seen, marks, daily, ...more] = res;
   const store = {
     fav: favFrom(fav.results as { product_id: number }[]),
     cart: cartFrom(cart.results as CartRow[]),
     orders: ordersFrom(orders.results as OrderRow[]),
     coupons: couponsFrom(coupons.results as CouponRow[]),
-    ...notesFrom([sent, own, seen, marks]),
+    ...notesFrom([sent, own, seen, marks, daily]),
     tag,
   };
   return { store, more };
@@ -203,5 +203,6 @@ export const forgetStatements = (c: Ctx, userId: string) => [
   c.env.DB.prepare("DELETE FROM member_coupons WHERE user_id = ?").bind(userId),
   c.env.DB.prepare("DELETE FROM coupon_hidden WHERE user_id = ?").bind(userId),
   c.env.DB.prepare("DELETE FROM note_marks WHERE user_id = ?").bind(userId),
+  c.env.DB.prepare("DELETE FROM daily_notes WHERE user_id = ?").bind(userId),
   c.env.DB.prepare("UPDATE orders SET user_id = NULL WHERE user_id = ?").bind(userId),
 ];
