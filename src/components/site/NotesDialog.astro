@@ -24,6 +24,7 @@ const arts = ["all", "horoscope", ...readingCategories].flatMap((name) => {
   const art = medallions[`/src/assets/medallions/${name}.webp`]?.default;
   return art ? [{ name, art }] : [];
 });
+const signs = Object.entries(import.meta.glob<{ default: ImageMetadata }>("/src/assets/signs/sign-*.webp", { eager: true })).map(([p, m]) => ({ name: p.match(/sign-[a-z]+/)![0], art: m.default }));
 ---
 
 <dialog class="side-drawer notes-drawer" aria-labelledby="notes-title" tabindex="-1" data-sale={SALE.on ? "1" : undefined}>
@@ -38,7 +39,7 @@ const arts = ["all", "horoscope", ...readingCategories].flatMap((name) => {
     <Mail {...icon} data-icon="unread" />
     <MailOpen {...icon} data-icon="read" />
     <Trash {...icon} data-icon="delete" />
-    {arts.map(({ name, art }) => <Image src={art} alt="" width={256} height={256} data-art={name} />)}
+    {[...arts, ...signs].map(({ name, art }) => <Image src={art} alt="" width={256} height={256} data-art={name} />)}
     <Image src={envelope} alt="" width={256} data-art="envelope" />
     <Image src={flowers} alt="" width={256} data-art="flowers" />
   </template>

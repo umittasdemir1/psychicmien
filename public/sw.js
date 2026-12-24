@@ -13,8 +13,8 @@ async function keep(m) {
     const box = await caches.open("wz-notes");
     const old = await box.match("/notes").then((r) => r?.json()).catch(() => null) ?? [];
     const note = { kind: m.keep, at: Math.floor(Date.now() / 1000), title: m.title, body: m.body, path: String(m.url).replace(/^\/[a-z]{2}\//, ""), ...(m.icon && { icon: m.icon }) };
-    // the same offer sent again stands once
-    const rest = old.filter((n) => n.kind !== note.kind || n.path !== note.path || (n.kind === "news" && n.title !== note.title));
+    // the same offer sent again stands once, and only the latest daily horoscope
+    const rest = old.filter((n) => n.kind !== note.kind || (n.kind !== "daily" && n.path !== note.path) || (n.kind === "news" && n.title !== note.title));
     await box.put("/notes", new Response(JSON.stringify([note, ...rest].slice(0, 20)), { headers: { "content-type": "application/json" } }));
   }
   for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) c.postMessage({ note: true });

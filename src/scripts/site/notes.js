@@ -28,7 +28,7 @@ async function readGuest() {
   const notes = await kept();
   try { seen = Number(localStorage.getItem(SEEN)) || 0; } catch { /* storage off */ }
   // an offer may be over by now, which this browser is not told: a week, and a sale only while the site shows one
-  guest = { seen, notes: notes.filter((n) => nowS() - n.at < (OFFERS.includes(n.kind) ? WEEK : MONTH) && (n.kind !== "sale" || dialog.dataset.sale)) };
+  guest = { seen, notes: notes.filter((n) => nowS() - n.at < (n.kind === "daily" ? 86400 : OFFERS.includes(n.kind) ? WEEK : MONTH) && (n.kind !== "sale" || dialog.dataset.sale)) };
 }
 const mine = () => (member.on ? { notes: member.notes ?? [], seen: member.seen ?? 0 } : guest);
 
@@ -67,6 +67,7 @@ function picture(n) {
   const art = (name) => parts.querySelector(`[data-art="${name}"]`)?.cloneNode(true);
   if (n.kind === "ready" || n.kind === "refund") return { how: "is-spot", img: art(n.kind === "ready" ? "envelope" : "flowers") };
   const [page, sub = ""] = n.path.split(/[/?]/);
+  if (page === "horoscope" && sub) return { how: "is-medal", img: art(`sign-${sub}`) ?? art("horoscope") };
   const reading = page === "readings" && data[sub.match(/\d+$/)?.[0]]?.img;
   if (reading) return { how: "is-photo", img: el("img", { src: reading, alt: "" }) };
   const name = { horoscope: "horoscope", "free-tarot": "tarot", "tarot-cards": "tarot", "dream-meanings": "dream", "coffee-reading": "coffee" }[page] ?? sub;

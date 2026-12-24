@@ -147,7 +147,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   never to WizyClub's. A sale's or coupon's notification carries what it takes off as its large and small picture, written as in "My coupons"
   (`offPicture()`, `src/pages/push/off/`; whole amounts 1 to 100). **The bell** in the header
   (2026-12-24, `NotesDialog.astro`, `src/scripts/site/notes.js`) shows the unread count, as the cart, and lists them in a side panel: a
-  member's from the account with their other things (`api/src/notes.ts`: what the panel sent them and their own news, 30 days, open offers only;
+  member's from the account with their other things (`api/src/notes.ts`: what the panel sent them and their own news, 30 days, open offers only, and their latest daily horoscope for a day: `daily_notes`, migration 0023;
   read until `users.notes_seen_at`, migration 0020; one deleted or marked as unread is in `note_marks`, migration 0021), a guest's as this browser was
   sent them (kept by `public/sw.js`). User's choices: every row the same height, a longer text ends in "…" and opens whole in its own window; slid aside on
   phones, under the mouse on the web, a row shows mark-as-unread and delete (on phones the top row leans aside and back at opening, until the visitor has slid one); the picture is always a round-cornered square of what it is about (the
