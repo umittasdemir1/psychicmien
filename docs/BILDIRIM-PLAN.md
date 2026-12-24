@@ -1,0 +1,70 @@
+# Bildirimler planı (telefon ve bilgisayar bildirimi)
+
+Durum: site tarafı **canlıda** (2026-12-24, #54). Bu plan panelin **WizyClub → Bildirimler** sayfası ve sonrası için (#56).
+Taslak 2026-12-24; onay bekliyor. **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
+
+## Bugün ne var
+
+- Müşteri sitede menü → Bildirimler'den açar; indirim ve kupon, günlük burcu (yerel saatiyle 09:00), kendi sipariş haberleri.
+- Panelde: elle ve planlı gönderme, 5 dile çeviri, hedef kitle, otomatikleri açıp kapama, gönderilen ve açan sayısı.
+- İndirim ve kuponda oran büyük görselde ve sağdaki küçük resimde, Kuponlarım'daki yazıyla. Diğerlerinde Android'de sağ taraf boş.
+- Gerçek telefonda görüldü (2026-12-24): iki görsel, dokununca doğru sayfa, "Açan" sayacı.
+
+Değiştiremediklerimiz: bildirimin üstündeki "wizyclub.com" ve ad satırının boyutu, rengi (Chrome ve Android belirler);
+iPhone'da görsel çıkmaz.
+
+## 1. aşama: yanlış gönderimi önlemek (önce bu)
+
+- [ ] 1.1 **[Ben]** **Kısa başlıklar:** Paneldeki hazır indirim başlıkları sitedekilerle aynı olur ("%50 indirim başladı"); kupon
+      ve diğer uzun başlıklar da kısalır.
+- [ ] 1.2 **[Ben]** **Telefon önizlemesi:** Yazdıkça bildirimin kapalı ve açık hali, seçilen dilde, indirim görseliyle. Telefonun
+      kendi görünüşü markaya göre biraz değişir.
+- [ ] 1.3 **[Ben]** **Deneme öne çıkar:** "Yalnız bana gönder", "Gönder"in yanında. E-posta kutusu kalır.
+- [ ] 1.4 **[Ben]** **Sıklık uyarısı:** Son 24 saatte aynı kişilere bildirim gittiyse ikinci basıştan önce söyler; engellemez.
+- [ ] 1.5 **[Ben]** **Biten indirim ve kupon:** Planlı bildirimin saati geldiğinde indirim ya da kupon bitmişse gitmez, listede
+      "Süresi bitti" yazar.
+- [ ] 1.6 **[Ben]** **Sütun adı:** "Giden" → "Gönderilen" (telefonda göründüğünü değil, yola çıktığını sayar).
+- [ ] 1.7 **[Ben]** **Elle gönderilen "Burç yorumları" kalkar;** her sabah 09:00'daki otomatik kalır.
+
+Bitti sayılır: testler geçer; panelden "Yalnız bana gönder" yalnız senin telefonuna gelir; önizleme gelenle aynı sözleri gösterir.
+
+## 2. aşama: müşteriler bildirimi açmaya başlayınca
+
+- [ ] 2.1 **[Ben]** **Müşterinin yerel saati:** "Herkese kendi saatiyle 19:00'da" seçeneği. Bugün herkese aynı anda gider;
+      Amerika'da gece yarısına düşebilir.
+- [ ] 2.2 **[Ben]** **"Son gün" bildirimi:** İndirim ya da kupon bitmeden önce kendiliğinden hatırlatma; panelden açılıp kapanır,
+      başta kapalı.
+- [ ] 2.3 **[Ben]** **Daha çok kişi açsın:** Sitede bildirimin nerede önerileceğine bakılır (sipariş sonrası, burç sayfası,
+      kuponlar). Kendiliğinden soru çıkmaz (bugünkü kural).
+
+## 3. aşama: gerek olursa
+
+- [ ] 3.1 **[Ben]** **Tekrar kullan, düzenle:** Eski bildirimi kopyalama, planlı olanı düzeltme (bugün yalnız iptal).
+- [ ] 3.2 **[Ben]** **Otomatiklerin sayıları:** Burç, kupon ve "Okuman hazır"dan kaç tane gittiği ve açıldığı.
+- [ ] 3.3 **[Ben]** **"Yalnız şu dilde"** ayarı "Öbür dilleri gör ve düzelt"in içine taşınır.
+
+Kuponların kendiliğinden verilmesi (bekleyen sepet, doğum günü, uzun süredir gelmeyen üye) ayrı iş: #27.
+
+## Senin kararların
+
+1. **[Sen]** 1. aşamadaki yedi madde olduğu gibi yapılsın mı? İstemediğinin numarasını söyle.
+2. **[Sen]** İndirim başlayınca kendiliğinden giden bildirim açılsın mı? Şu an kapalı. Öneri: 1. aşama bitince aç.
+3. **[Sen]** Haftada en çok kaç kampanya bildirimi? Öneri: 2; uyarı buna göre yazılır.
+
+## Denemesi kalanlar (#55)
+
+- [ ] **[Sen]** Dottie: Hesap → Bildirimler → "Bu cihazda aç"; eşinin telefonunda da aynısı.
+- [ ] **[Sen]** Telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa".
+- [ ] **[Sen]** WizyClub: menü → Bildirimler'de günlük burcu işaretle; ertesi sabah 09:00'da gelmeli.
+
+## Teknik notlar (Claude için)
+
+- Panel: `src/lib/wizy/{push,push-words}.ts`, `src/app/(dashboard)/wizyclub/notifications/`, `tests/push.test.ts` (panel D76).
+  Buradaki eş: `api/src/{push,push-words}.ts`. `saleTexts()` ile `saleWords()` aynı sözleri taşır.
+- 1.5: `offOf()` (api/src/push.ts) indirimi ve kuponu gönderirken zaten okur, ama kuponun `expires_at`'ine bakmaz; o da eklenir.
+  Yeni durum `expired`: panel bunu `STATUS`'ta bilmezse sayfa bozulur, bu yüzden **önce panel, sonra API** yayına girer.
+- 1.2: görseller `https://wizyclub.com/push/off/{p50|p50-tr|d5}[-s].png`; panelin CSP'si dış resme izin veriyor mu bakılır.
+- 1.4: `push_campaigns`'te son 24 saatte `sent`, `test` olmayan satır; migration gerekmez.
+- 2.1: `push_subs.tz` var. Bir kampanya saat dilimlerine bölünerek gider; tek `cursor` yetmez, migration gerekir (panelin
+  `tests/fixtures/wizyclub-schema.sql`'i de).
+- Panelin yayını elle: `npm run cf:deploy` (panel reposu), kullanıcının onayıyla.

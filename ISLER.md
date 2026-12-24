@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 56
+Son güncelleme: 2026-12-24 · Açık iş: 45 · Sıradaki yeni numara: 57
 
 ## Senin işlerin
 
@@ -24,7 +24,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 56
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **46. İki okumanın adını ayır:** WZ120005 ile WZ120010'un İngilizce adı ve alt satırı aynı; panelden birini değiştir.
-- [ ] **55. Bildirimleri dene:** Dottie'de Hesap → Bildirimler'den aç ve telefonun ayarlarından kasa sesini seç; WizyClub'da menüden Bildirimler'i aç, panelden "Yalnız bana gönder"e bas.
+- [ ] **55. Bildirimleri dene:** WizyClub telefonda çalıştı. Kalan: Dottie'de Hesap → Bildirimler'den aç (eşinin telefonunda da), kasa sesini seç; WizyClub'da günlük burcunu işaretle, sabah 9'da gelsin.
 
 ## Claude'un işleri
 
@@ -56,6 +56,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 44 · Sıradaki yeni numara: 56
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
+- [ ] **56. Panelde Bildirimler'i iyileştir:** Önizleme, kısa başlıklar, yalnız sana deneme, sıklık uyarısı. Plan hazır (docs/BILDIRIM-PLAN.md), onayını bekliyor.
 
 ## Sonra karar verilecekler
 

@@ -6,7 +6,7 @@ en alttaki "Bitenler" bölümüne taşınır. Ayrıntılar bağlantılı dosyala
 **#numara** = işin [ISLER.md](ISLER.md)'deki numarası (kısa liste, kullanıcı oradan takip eder); iki dosya birlikte güncellenir.
 
 Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıradakiler](docs/WHOP-NEXT-PLAN.md) ·
-[Üyelik](docs/UYELIK-PLAN.md) · [SEO / GEO](docs/SEO-GEO.md) · [Durum ve kararlar](docs/STATUS.md)
+[Üyelik](docs/UYELIK-PLAN.md) · [Bildirimler](docs/BILDIRIM-PLAN.md) · [SEO / GEO](docs/SEO-GEO.md) · [Durum ve kararlar](docs/STATUS.md)
 
 ---
 
@@ -51,13 +51,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] #54 **[Ben]** Telefon bildirimleri (2026-12-24): Web Push, D1 `push_*` (migration 0019), `api/src/push.ts` dakikada bir gönderir;
       sitede menü → Bildirimler, burç sayfası, teşekkür sayfası; panelde WizyClub → Bildirimler (elle, planlı, otomatik). Panelin kendi
       bildirimleri (Dottie) ayrı: panel kararı D75, D76.
-- [ ] #55 **[Sen + Ben]** Bildirimleri gerçek telefonda dene. Kod iki depoda da push'landı ve yayında (2026-12-24); gerçek cihaza henüz
-      bildirim gitmedi. Sırayla:
-      1. Dottie: Hesap → Bildirimler → "Bu cihazda aç"; deneme bildirimi kendiliğinden gelir. Eşinin telefonunda da aynısı.
-      2. Ses: telefonun ayarlarında Dottie'nin bildirim sesi "DottieKasa" seçilir (dosya telefonda, `Notifications/DottieKasa.wav`).
-      3. WizyClub: üye girişiyle menü → Bildirimler; sonra panelde WizyClub → Bildirimler → "Yalnız bana gönder".
-      4. ✓ Ben: iki Worker'ın dakikalık görevleri canlı izlendi, hata yok (2026-12-24).
-      5. İndirim ve kupon bildiriminde büyük oran görseli (2026-12-24): telefonda görünüşüne bakılır.
+- [ ] #55 **[Sen]** Bildirim denemeleri. WizyClub gerçek telefonda çalıştı (2026-12-24): oran görselleri, dokununca doğru sayfa,
+      "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Kalan: Dottie'yi iki telefonda açmak, "DottieKasa" sesi,
+      WizyClub'da günlük burcun sabah 09:00'da gelmesi.
+- [ ] #56 **[Sen + Ben]** Panelde Bildirimler'in iyileştirilmesi: üç aşamalı plan [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md),
+      1. aşama kullanıcının onayını bekliyor.
 - [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
