@@ -226,8 +226,8 @@ test("the daily horoscope stands in the member's bell, the latest one, for a day
   const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul" }).format(new Date(T * 1000));
   const real = globalThis.fetch; globalThis.fetch = (async () => new Response(JSON.stringify({ [day]: { leo: "Line." } }))) as never;
   const kept: string[] = [];
-  try { await sendDue(w.env, T, (async (d: any, m: any) => (kept.push(`${d.endpoint} ${m.keep}`), "ok")) as never); } finally { globalThis.fetch = real; }
-  assert.deepEqual(kept.sort(), ["g daily", "m undefined"]);
+  try { await sendDue(w.env, T, (async (d: any, m: any) => (kept.push(`${d.endpoint} ${m.keep} ${m.icon}`), "ok")) as never); } finally { globalThis.fetch = real; }
+  assert.deepEqual(kept.sort(), ["g daily /push/sign/leo.png", "m undefined /push/sign/leo.png"]);
   const read = async (at: number) => notesFrom(await Promise.all(notesQueries((w.env as any).DB, "u1", at).map((q) => q.all())) as never).notes.map((n) => `${n.kind} ${n.path} ${n.body}`);
   assert.deepEqual(await read(T + 60), ["daily horoscope/leo/ Line."]); assert.deepEqual(await read(T + 86401), []);
 });
