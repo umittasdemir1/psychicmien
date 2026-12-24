@@ -17,13 +17,26 @@ self.addEventListener("push", (e) => {
   }));
 });
 
+/** The page of a tapped notification. On Android an installed WizyClub that waits behind other apps may not come forward
+ * when asked for a new window (seen 2026-12-24), so a window still open is brought forward and turned to the page; if that
+ * does not show it, or none is open, a new one is asked for. A checkout is never turned away from. */
+async function show(to) {
+  const soon = (p) => Promise.race([p, new Promise((_, no) => setTimeout(no, 1000))]);
+  try {
+    const all = await soon(self.clients.matchAll({ type: "window", includeUncontrolled: true }));
+    const win = all.find((c) => !new URL(c.url).pathname.includes("/checkout/"));
+    const front = win && await soon(win.focus());
+    if (front && front.visibilityState === "visible" && await soon(front.navigate(to))) return;
+  } catch { /* asked for below */ }
+  await self.clients.openWindow(to);
+}
+
 self.addEventListener("notificationclick", (e) => {
-  e.notification.close();
   const { url, id } = e.notification.data ?? {};
   const to = new URL(url || "/", self.location.origin);
-  if (to.origin !== self.location.origin) return;
-  e.waitUntil(Promise.all([
-    id ? fetch(`${API}/push/open`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) }).catch(() => {}) : null,
-    self.clients.openWindow(to.href),
-  ]));
+  if (to.origin === self.location.origin) {
+    e.waitUntil(show(to.href).catch(() => {}));
+    if (id) e.waitUntil(fetch(`${API}/push/open`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) }).catch(() => {}));
+  }
+  e.notification.close();
 });
