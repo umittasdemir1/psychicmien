@@ -7,4 +7,6 @@ export const el = (tag, attrs = {}, ...kids) => {
 };
 
 export const menu = document.querySelector("details.site-menu");
+/** A side panel opened from the menu slides in over it; the menu closes once it is covered, so nothing flashes between. */
+export const closeMenuUnder = (button) => { if (menu?.contains(button)) setTimeout(() => { menu.open = false; }, 440); };
 export const root = document.documentElement;

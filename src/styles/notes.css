@@ -271,12 +271,27 @@
 }
 
 /* ---------- One notification, whole ---------- */
-.note-dialog[open] {
-  display: grid;
+.note-dialog {
   justify-items: center;
   gap: 10px;
   inline-size: min(400px, calc(100% - 32px));
+  opacity: 0;
   text-align: center;
+  transition: opacity 0.22s ease, overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+}
+
+.note-dialog[open] {
+  display: grid;
+  opacity: 1;
+}
+
+.note-dialog::backdrop {
+  opacity: 0;
+  transition: opacity 0.22s ease, overlay 0.22s allow-discrete, display 0.22s allow-discrete;
+}
+
+.note-dialog[open]::backdrop {
+  opacity: 1;
 }
 
 .note-dialog .ta-close {

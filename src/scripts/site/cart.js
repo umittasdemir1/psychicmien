@@ -5,7 +5,7 @@
 // (saved.js): a reading that can no longer be bought on the site (no plan) drops out of the cart.
 // At most MAX_LINES lines: the whole order travels to Whop as one payment, whose metadata holds up to 40 pairs, and each
 // line's answers take up to 8 of them (src/scripts/checkout.js).
-import { el, menu } from "./dom.js";
+import { closeMenuUnder, el } from "./dom.js";
 import { money } from "./currency.js";
 import { member, memberReady, send, touch } from "./member.js";
 import { data, ready, isLoaded } from "./saved.js";
@@ -168,8 +168,7 @@ export const openCart = (full = false) =>
 
 if (drawer) {
   document.querySelectorAll("[data-cart-open]").forEach((b) => b.addEventListener("click", () => {
-    // from the menu: the menu closes, the cart opens in its place
-    if (menu?.contains(b)) menu.open = false;
+    closeMenuUnder(b);
     openCart();
   }));
   drawer.querySelector(".drawer-x").addEventListener("click", () => drawer.close());

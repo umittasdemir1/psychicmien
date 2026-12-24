@@ -4,7 +4,7 @@
 // The readings' names, pictures and prices come from /data/saved-{lang}.json (src/lib/saved-data.ts), named by the
 // page's <link id="saved-data"> and fetched once; the browser keeps it, so other pages read it from its cache.
 import "./old-ids.js";
-import { el, menu } from "./dom.js";
+import { closeMenuUnder, el } from "./dom.js";
 import { moneyParts, priceNodes } from "./currency.js";
 import { member, memberReady, send } from "./member.js";
 
@@ -200,9 +200,9 @@ export const openSaved = (k) => Promise.all([ready, memberReady]).then(() => {
 });
 
 document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => toggleSaved(b.dataset.save, Number(b.dataset.id))));
-// from the menu: the menu closes, the list opens in its place (as the cart)
+// from the menu: the list slides in over it, then the menu closes (as the cart)
 // (Orders is a link to its own page: it only shows the count here)
-document.querySelectorAll("button[data-saved]").forEach((b) => b.addEventListener("click", () => { if (menu?.contains(b)) menu.open = false; openSaved(b.dataset.saved); }));
+document.querySelectorAll("button[data-saved]").forEach((b) => b.addEventListener("click", () => { closeMenuUnder(b); openSaved(b.dataset.saved); }));
 dialog.querySelector(".drawer-x").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (e) => {
   const r = dialog.getBoundingClientRect();
