@@ -1,7 +1,7 @@
 ---
 // What this device is told about, each with its own switch (.push-box; behaviour: src/scripts/site/push.js). A member sees
 // it in the account's Contact preferences, where the box itself is moved (account/profile.js contactDialog); a visitor
-// without an account in this window. Opened by any [data-push-open]: the bell's list, the menu, a sign's page, the
+// without an account in this window. Opened by any [data-push-open]: the bell's list, a sign's page, the
 // thank-you page.
 import X from "@lucide/astro/icons/x";
 import type { Locale } from "../../i18n/locales";
@@ -29,9 +29,9 @@ const t = useT(lang);
     <label class="push-row push-orders" hidden><span>{t("push.orders")}</span><input class="push-switch" type="checkbox" role="switch" name="orders" /></label>
     <label class="push-row"><span>{t("push.daily")}</span><input class="push-switch" type="checkbox" role="switch" name="daily" /></label>
     <div class="push-sign" inert><div>
-      <label class="push-row"><span>{t("push.sign")}</span>
-        <select name="sign">{SIGN_SLUGS.map((s) => <option value={s}>{SIGN_NAMES[lang][s]}</option>)}</select>
-      </label>
+      <div class="push-signs" role="group" aria-label={t("push.sign")}>
+        {SIGN_SLUGS.map((s) => <button class="hashtag pref-lang" type="button" data-sign={s} aria-pressed="false">{SIGN_NAMES[lang][s]}</button>)}
+      </div>
     </div></div>
     <p class="push-msg" role="status"></p>
   </form>

@@ -83,6 +83,7 @@
   padding-inline: var(--dp);
   padding-block-end: var(--dp);
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: none;
 }
 
@@ -1407,6 +1408,10 @@
 }
 
 /* the contact language: the menu's language pills, on the rows' line */
+.acct-dialog.acct > .ta-body > .ta-content:has(.contact-list) {
+  flex: 1 0 auto; /* longer than the window: it scrolls whole, with the room under its last row */
+}
+
 .contact-langs.pref-langs {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;

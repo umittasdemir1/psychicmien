@@ -22,6 +22,9 @@ const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 const field = pushBox.elements, msg = pushBox.querySelector(".push-msg"), signRow = pushBox.querySelector(".push-sign");
 const say = (text = "") => { msg.textContent = text; };
 let memberSign = null;
+let chosen = "aries"; // the sign among the twelve buttons
+const signs = [...pushBox.querySelectorAll("[data-sign]")];
+const pick = (sign) => { chosen = sign; signs.forEach((b) => { const on = b.dataset.sign === sign; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); };
 
 async function ask(path, body) {
   const r = await fetch(`${api}/push/${path}`, { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -46,7 +49,7 @@ async function stop(sub) {
 function draw(want, sign) {
   for (const k of KINDS) field[k].checked = !!want?.[k];
   field.daily.checked = !!want?.sign;
-  field.sign.value = sign || want?.sign || memberSign || "aries";
+  pick(sign || want?.sign || memberSign || "aries");
   signRow.inert = !field.daily.checked;
 }
 const locked = (on) => { for (const f of field) f.disabled = on; };
@@ -71,7 +74,7 @@ export const pushHome = () => dialog.append(pushBox);
 let line = Promise.resolve();
 function change() {
   signRow.inert = !field.daily.checked;
-  const want = { ...Object.fromEntries(KINDS.map((k) => [k, field[k].checked])), sign: field.daily.checked ? field.sign.value : null };
+  const want = { ...Object.fromEntries(KINDS.map((k) => [k, field[k].checked])), sign: field.daily.checked ? chosen : null };
   line = line.then(() => apply(want));
 }
 async function apply(want) {
@@ -93,6 +96,7 @@ async function apply(want) {
   }
 }
 pushBox.addEventListener("change", change);
+signs.forEach((b) => b.addEventListener("click", () => { if (b.dataset.sign !== chosen) { pick(b.dataset.sign); change(); } }));
 // the sign folds open under the last switch: a window with no room left for it scrolls down to it
 signRow.addEventListener("transitionend", (e) => { if (e.target === signRow && e.propertyName === "grid-template-rows" && !signRow.inert) signRow.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
 pushBox.addEventListener("submit", (e) => e.preventDefault());

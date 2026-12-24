@@ -9,6 +9,7 @@
   padding: 30px;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--dialog-edge);
   border-radius: 28px;
   background: var(--dialog-bg);

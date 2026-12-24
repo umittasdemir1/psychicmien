@@ -13,4 +13,5 @@ import "./anchors.js";
 import "./account.js";
 import "./push.js";
 import "./notes.js";
+import "./hold-page.js";
 import "./dream-chat.js";

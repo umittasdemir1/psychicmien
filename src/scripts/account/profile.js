@@ -248,7 +248,7 @@ function avatarDialog(onDone) {
 /**
  * Contact preferences: when the sign-in code is asked (members with a password; without one, it always is), the
  * language of our emails, the newsletter, and what this device is told about. Each choice is saved at once.
- * `push`: opened for the notifications (the bell, the menu), so the window stands at them; `sign`: a sign's page asked.
+ * `push`: opened for the notifications (the bell), so the window stands at them; `sign`: a sign's page asked.
  */
 export function contactDialog({ push = false, sign } = {}) {
   const u = me();

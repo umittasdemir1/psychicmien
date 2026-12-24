@@ -2,6 +2,7 @@
 // glass frame, the "done" note at the top of the screen, the fixed problem line, fields, the password eye, the six code
 // boxes, "send a new code" with its minute, a two- or three-part choice and the newsletter switch.
 // Icons are Lucide, drawn at build time into <template id="account-kit"> (src/components/site/AccountKit.astro).
+import { holdPage } from "../site/hold-page.js";
 import { t } from "./words.js";
 
 /** An element: h("p", { class: "x", onclick }, child, "text", [more], null). */
@@ -50,6 +51,7 @@ export function modal(titleText, id, { sticky = false, over = false, back = null
     const r = dialog.getBoundingClientRect();
     if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
   });
+  holdPage(dialog);
   document.body.append(dialog);
   dialog.showModal();
   prev?.close();

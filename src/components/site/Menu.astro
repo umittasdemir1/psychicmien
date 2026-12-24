@@ -3,7 +3,6 @@
 // theme, the three menus folding open, and language and currency at the foot, each opening its own page). Wide screens: a
 // settings panel (account, the same lists, theme, language, currency). Orders and coupons are a member's: their rows
 // open once the account's things are here (src/scripts/site/saved.js). Behaviour: src/scripts/site/; the account card opens src/scripts/account/.
-import Bell from "@lucide/astro/icons/bell";
 import Check from "@lucide/astro/icons/check";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
@@ -78,11 +77,6 @@ const off = !ACCOUNTS.enabled;
             <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
           </button>
         </div></div>
-        <button class="menu-saved-row" type="button" data-push-open>
-          <Bell size={20} stroke-width={2} aria-hidden="true" />
-          <span>{t("push.title")}</span>
-          <ChevronRight size={16} stroke-width={2} class="flip menu-push-chev" aria-hidden="true" />
-        </button>
       </div>
       <div class="menu-theme">
         <p class="menu-head">{t("theme.title")}</p>
@@ -187,11 +181,6 @@ const off = !ACCOUNTS.enabled;
         <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
       </button>
     </div></div>
-    <button class="pref-head pref-fold pref-saved" type="button" data-push-open>
-      <Bell size={18} stroke-width={1.9} aria-hidden="true" />
-      <span>{t("push.title")}</span>
-      <ChevronRight size={16} stroke-width={2} class="flip menu-push-chev" aria-hidden="true" />
-    </button>
     <button class="pref-head pref-fold" type="button" aria-expanded="false">
       <LampDesk size={18} stroke-width={1.9} aria-hidden="true" />
       <span>{t("theme.title")}</span>

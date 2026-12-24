@@ -55,20 +55,26 @@
   display: none;
 }
 
-.push-row select {
-  max-inline-size: 60%;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 16px;
+/* the twelve signs, as the language pills: the chosen one ringed */
+.push-signs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px 3px 10px;
+}
+
+.push-signs .hashtag.pref-lang {
+  min-inline-size: 0;
+  padding-inline: 6px;
+  font-family: inherit;
+  font-size: 13.5px;
+  white-space: nowrap;
 }
 
 /* the sign folds open softly under the daily horoscope's switch */
 .push-sign {
   display: grid;
+  scroll-margin-block-end: 24px;
   grid-template-rows: 0fr;
   opacity: 0;
   transition: grid-template-rows 0.28s ease, opacity 0.28s ease;
@@ -148,10 +154,6 @@
 .push-msg:not(:empty) {
   margin-block: 10px 4px;
   color: var(--text);
-}
-
-.menu-push-chev {
-  margin-inline-start: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
