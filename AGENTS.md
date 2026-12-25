@@ -103,7 +103,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written
   by Whop's webhook (`api/src/webhook.ts`); coupons are given in the panel's WizyClub mode.
-- **Paid memberships** (being built, 2026-12-25; plan `docs/ABONELIK-PLAN.md`): Plus and Premium, `MEMBERSHIPS` in `site.ts`; while
+- **Paid memberships** (open to all since 2026-12-25; plan `docs/ABONELIK-PLAN.md`): Plus and Premium, `MEMBERSHIPS` in `site.ts`; while
   `enabled` is false the pages exist only in `npm run dev` and nothing links to them. `/{lang}/membership/` (the plans, and a member's own part
   above them) and `/{lang}/membership/pay/?plan=`; words in `src/i18n/membership.ts`, `?demo=guest|free|plus|premium|late|leaving` shows
   made-up members in dev. Whop's form is one module for the cart and the membership (`src/scripts/whop-form.js`, `PayForm.astro`,

@@ -1,7 +1,7 @@
 ---
 title: "Delivery policy"
 description: "How and when your written reading is delivered: within 1 hour for orders placed between 12:00 and 22:00 Türkiye time, otherwise at the start of the next working day."
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 Every reading on {site} is written for you and delivered in writing. Nothing is shipped. This page explains when and how your reading reaches you. It is part of our [Terms of service]({terms}).
@@ -21,6 +21,7 @@ The time counts from the moment your payment goes through.
 ## How your reading is delivered
 
 - **Readings paid on {domain}** are sent by email to the address you pay with. Please check that it is correct before you pay.
+- **Compass Readings, written for members,** are sent to the email address of your account, within the same times, counted from the moment you ask for one on the Membership page.
 
 ## If your reading has not arrived
 

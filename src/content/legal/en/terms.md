@@ -1,7 +1,7 @@
 ---
 title: "Terms of service"
 description: "The terms for using {site} and ordering a personal reading: who can order, how readings are written and delivered, prices and payment."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 By using {domain} or ordering a reading you agree to these terms. If you do not agree, please do not use the site. Please also read our [Disclaimer]({disclaimer}), [Privacy policy]({privacy}) and [Refund policy]({refunds}), which are part of these terms.
@@ -36,6 +36,21 @@ By using {domain} or ordering a reading you agree to these terms. If you do not 
 ## Cancellations and refunds
 
 **You can cancel for a full refund until your reading is delivered. Once it has been delivered, it cannot be refunded, because it was written for you alone.** When you order, you ask us to start right away and confirm that you understand this. The [Refund policy]({refunds}) gives the details.
+
+## Membership
+
+- **Plans.** Free costs nothing. Plus and Premium are paid; what they include and their prices are on the Membership page.
+- **Renews automatically.** A paid membership lasts 30 days and **renews by itself every 30 days, with the same payment method, until you cancel.** Before you pay you see how much is charged and on which day.
+- **Charged in US dollars.** Your bank may convert the amount at its own rate and may charge a fee.
+- **Compass Reading.** It is written for paid members and not sold on its own. Every 30 days Plus opens 2 readings and Premium 4. You ask for one on the Membership page; it is sent to your email within the same times as our other readings.
+- **Readings do not add up.** At most one reading waits for you at a time. If you have not asked for it when the next one is due, the next one is not added. When your membership ends, a waiting reading ends with it. Readings cannot be exchanged for money or given to someone else.
+- **Member discount.** It is applied by itself when you pay for other readings. One discount counts per payment: if a coupon of yours takes off more, it is used in place of the member discount.
+- **Changing plans.** The new plan and its price start on your next payment day. Until then you can take the change back.
+- **Cancelling.** You can cancel on the Membership page at any time, with one button. You are not charged again, and everything stays open until the days you paid for end.
+- **If a payment fails,** new readings and the discount pause until it goes through. If it cannot be collected at all, the membership ends.
+- **If a price or a plan changes,** we tell you by email at least 30 days before. If you do not agree, you can cancel before the new price starts. The days you have paid for do not change.
+- **If we close memberships,** we refund the days you could not use.
+- **If you delete your account,** your paid membership ends at once and you are not charged again.
 
 ## Your reading
 

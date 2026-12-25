@@ -1,7 +1,7 @@
 ---
 title: "Refund policy"
 description: "Cancel for a full refund until your reading is delivered. Personal readings cannot be refunded after delivery. What to do if something goes wrong."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Every reading on {site} is written for your question alone. This page explains when you can get your money back. It is part of our [Terms of service]({terms}).
@@ -25,9 +25,19 @@ We will also refund you in full, without you having to ask, if we cannot accept 
 
 **Delivered readings cannot be refunded.** A reading is a personal service, written for your question and your details alone, and it is fully performed once it has been sent to you. A refund is not possible because you did not like what the cards showed, or because events turned out differently: readings guarantee no outcome, as our [Disclaimer]({disclaimer}) explains.
 
+## Membership payments
+
+- **If you asked for no Compass Reading in the 30 days you paid for,** write to us while those days are still running: we refund that payment in full and your membership ends. This is the same for a first payment and a renewal.
+- **If you asked for a reading,** that payment is not refunded, because the reading is written for you. You can take your request back while the reading has not been sent yet; it then counts as not asked for.
+- **Past periods** that have already ended are not refunded.
+- **Cancelling is not a refund.** Cancelling stops the next payment.
+- **A payment taken by mistake or twice** is refunded in full.
+
+If the consumer law of the country where you live gives you more rights, those rights apply.
+
 ## Your consent when you order
 
-If you live in the European Union, the United Kingdom, Türkiye or another country that gives consumers a right of withdrawal, you would normally have 14 days to cancel a purchase. **When you order, you ask us to start your reading straight away and confirm that you lose this right once your reading has been delivered.** Until then, you can cancel as described above.
+If you live in the European Union, the United Kingdom, Türkiye or another country that gives consumers a right of withdrawal, you would normally have 14 days to cancel a purchase. **When you order, you ask us to start your reading straight away and confirm that you lose this right once your reading has been delivered.** Until then, you can cancel as described above. For a membership, this consent applies to each Compass Reading you ask for.
 
 ## If something goes wrong
 

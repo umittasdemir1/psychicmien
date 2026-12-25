@@ -150,11 +150,11 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 
 ### 6. Hukuki metinler
 - [x] 6.1 **[Ben]** Şartlar, iade, teslimat ve gizlilik taslağı: `docs/UYELIK-SARTLAR-TASLAK.md` (yayında değil). İade kuralı (Ümit, 2026-12-25): ödenen 30 günde hiç okuma istenmediyse tamamı iade, istendiyse iade yok.
-- [ ] 6.2 **[Sen]** Oku ve onayla. Abonelikte cayma ve otomatik yenileme kuralları ülkeye göre değişir; bir hukukçuya göstermen iyi olur.
+- [x] 6.2 **[Sen]** Oku ve onayla (onaylandı ve yayınlandı, 2026-12-25). Abonelikte cayma ve otomatik yenileme kuralları ülkeye göre değişir; bir hukukçuya göstermen iyi olur.
 
 ### 7. Açılış
-- [ ] 7.0 **[Ben]** Pusula Okuması'nın yazım kalıbı ve örnekleri (kullanıcının isteği: en sona).
-- [ ] 7.1 **[Ben]** Önce yalnız senin hesabında açılır.
+- [ ] 7.0 Pusula Okuması'nın yazım kalıbı yapılmadı (Ümit, 2026-12-25: "uğraşma, canlıya geçelim"); okuma genel okuma kalıbıyla yazılır.
+- [x] 7.1 **[Ben]** Herkese birden açıldı (Ümit, 2026-12-25). Whop: `plan_Spf68IDlY6UO2` (Plus), `plan_F1qm6uhWsUFSs` (Premium).
 - [ ] 7.2 **[Sen]** Gerçek kartla üye ol, Pusula Okuması iste, indirimli okuma al, yükselt, iptal et.
 - [ ] 7.3 **[Ben]** Herkese açılır; ilk ay ödemeler, haklar ve yenilemeler izlenir.
 

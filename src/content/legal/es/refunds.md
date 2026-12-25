@@ -1,7 +1,7 @@
 ---
 title: "Política de reembolso"
 description: "Cancela con reembolso completo hasta que se entregue tu lectura. Las lecturas personales no se reembolsan tras la entrega. Qué hacer si algo sale mal."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Cada lectura de {site} se escribe solo para tu pregunta. Esta página explica cuándo puedes recuperar tu dinero. Forma parte de nuestras [Condiciones del servicio]({terms}).
@@ -25,9 +25,19 @@ También te devolveremos el importe completo, sin que tengas que pedirlo, si no 
 
 **Las lecturas entregadas no se reembolsan.** Una lectura es un servicio personal, escrito solo para tu pregunta y tus datos, y queda completamente prestado en cuanto se te envía. No es posible un reembolso porque no te gustó lo que mostraron las cartas o porque las cosas salieron de otra manera: las lecturas no garantizan ningún resultado, como explica nuestro [Aviso legal]({disclaimer}).
 
+## Pagos de la membresía
+
+- **Si no pediste ninguna Lectura Brújula en los 30 días que pagaste,** escríbenos mientras esos días sigan en curso: te devolvemos ese pago completo y tu membresía termina. Vale igual para el primer pago y para una renovación.
+- **Si pediste una lectura,** ese pago no se reembolsa, porque la lectura se escribe para ti. Puedes retirar tu petición mientras la lectura no se haya enviado; entonces cuenta como no pedida.
+- **Los periodos anteriores** que ya terminaron no se reembolsan.
+- **Cancelar no es un reembolso.** Cancelar detiene el próximo pago.
+- **Un cobro hecho por error o dos veces** se devuelve completo.
+
+Si la ley de consumo del país donde vives te da más derechos, se aplican esos derechos.
+
 ## Tu consentimiento al hacer el pedido
 
-Si vives en la Unión Europea, el Reino Unido, Turquía u otro país que da a los consumidores un derecho de desistimiento, normalmente tendrías 14 días para cancelar una compra. **Al hacer el pedido, nos pides que empecemos tu lectura enseguida y confirmas que pierdes ese derecho una vez entregada tu lectura.** Hasta entonces, puedes cancelar como se explica arriba.
+Si vives en la Unión Europea, el Reino Unido, Turquía u otro país que da a los consumidores un derecho de desistimiento, normalmente tendrías 14 días para cancelar una compra. **Al hacer el pedido, nos pides que empecemos tu lectura enseguida y confirmas que pierdes ese derecho una vez entregada tu lectura.** Hasta entonces, puedes cancelar como se explica arriba. En una membresía, este consentimiento vale para cada Lectura Brújula que pidas.
 
 ## Si algo sale mal
 

@@ -1,6 +1,6 @@
 # Üyelik şartları: taslak
 
-**Bu bir taslaktır, sitede yayında değil.** (25 Aralık 2026.) Sen onaylayınca İngilizcesi ve diğer dilleri yazılır, üyelikle aynı gün yayınlanır.
+**Onaylandı ve 25 Aralık 2026'da beş dilde yayınlandı.** Geçerli metinler `src/content/legal/` içinde; bu dosya yalnız kayıttır.
 Aşağıda yalnız **eklenecek** cümleler var; bugünkü metinlerde başka hiçbir şey değişmiyor.
 
 ---

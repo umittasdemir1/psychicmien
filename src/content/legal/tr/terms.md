@@ -1,7 +1,7 @@
 ---
 title: "Kullanım şartları"
 description: "{site}'ı kullanmanın ve kişisel okuma sipariş etmenin şartları: kimler sipariş verebilir, okumalar nasıl yazılır ve teslim edilir, fiyatlar ve ödeme."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 {domain}'u kullanarak ya da bir okuma sipariş ederek bu şartları kabul etmiş olursun. Kabul etmiyorsan lütfen siteyi kullanma. Bu şartların parçası olan [Sorumluluk reddi]({disclaimer}), [Gizlilik politikası]({privacy}) ve [İade politikası]({refunds}) sayfalarını da lütfen oku.
@@ -36,6 +36,21 @@ updated: 2026-12-18
 ## İptal ve iade
 
 **Okuman teslim edilene kadar iptal edip ücretin tamamını geri alabilirsin. Teslim edildikten sonra iade edilemez, çünkü yalnızca senin için yazılmıştır.** Sipariş verirken hemen başlamamızı istersin ve bunu anladığını onaylarsın. Ayrıntılar [İade politikası]({refunds}) sayfasındadır.
+
+## Üyelik
+
+- **Paketler.** Free ücretsizdir. Plus ve Premium ücretlidir; içlerinde ne olduğu ve fiyatları Üyelik sayfasında yazar.
+- **Otomatik yenilenir.** Ücretli üyelik 30 günlüktür ve **sen iptal edene kadar 30 günde bir, aynı ödeme yönteminden kendiliğinden yenilenir.** Ödemeden önce ne kadar ve hangi gün çekileceğini görürsün.
+- **Ücret ABD doları olarak çekilir.** Bankan tutarı kendi kuruyla çevirebilir ve ücret alabilir.
+- **Pusula Okuması.** Ücretli üyelere yazılan okumadır, tek başına satılmaz. Plus'ta 30 günde 2, Premium'da 4 okuma açılır. Üyelik sayfasından istersin; diğer okumalarla aynı sürede, e-postana gönderilir.
+- **Okumalar birikmez.** Aynı anda en fazla bir okuma seni bekler. Yenisinin günü geldiğinde bekleyeni istemediysen yenisi eklenmez. Üyeliğin bittiğinde bekleyen okuma da biter. Okuma paraya çevrilemez, başkasına verilemez.
+- **Üye indirimi.** Diğer okumalarda ödeme sırasında kendiliğinden uygulanır. Bir ödemede tek indirim geçerlidir: bir kuponun daha çok düşürüyorsa üye indiriminin yerine o uygulanır.
+- **Paket değiştirmek.** Yeni paket ve fiyatı bir sonraki ödeme gününde başlar. O güne kadar vazgeçebilirsin.
+- **İptal.** Üyelik sayfasından istediğin an, tek düğmeyle iptal edersin. Bir daha para çekilmez; ödediğin günler bitene kadar her şey açık kalır.
+- **Ödeme alınamazsa** yeni okuma ve indirim, ödeme geçene kadar durur. Ödeme hiç alınamazsa üyelik biter.
+- **Fiyat ya da paket değişirse** en az 30 gün önceden e-postayla bildiririz. Kabul etmiyorsan yeni fiyat başlamadan iptal edersin. Ödediğin günler değişmez.
+- **Üyelikleri kapatırsak** kullanamadığın günlerin ücretini iade ederiz.
+- **Hesabını silersen** ücretli üyeliğin hemen biter ve bir daha para çekilmez.
 
 ## Okuman
 

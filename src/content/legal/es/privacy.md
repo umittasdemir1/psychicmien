@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
 description: "Qué recoge {site}, por qué, quién trata los datos por nosotros, cuánto tiempo los guardamos y tus derechos. Sin anuncios y sin vender tus datos."
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 {site} ({domain}) ofrece lecturas personales de tarot, videncia y taza de café. Esta página explica, con palabras sencillas, qué datos recogemos, por qué y qué puedes hacer al respecto. Va junto con nuestras [Condiciones del servicio]({terms}), nuestro [Aviso legal]({disclaimer}) y nuestra [Política de reembolso]({refunds}). **No vendemos tus datos ni mostramos anuncios.**
@@ -33,6 +33,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 - **Tus preferencias**: idioma del sitio, moneda, idioma de contacto, cada cuánto pedimos un código de acceso y si quieres nuestro boletín.
 - **Tus favoritos, tu carrito, tus pedidos y tus cupones**, para que sean los mismos en todos tus dispositivos. Se guardan solo en tu cuenta, no en tu navegador. Al iniciar sesión, los favoritos y el carrito que tenía tu navegador pasan a tu cuenta y se borran del navegador. Cuando pagas en el sitio, el proveedor de pagos nos comunica el pedido (qué compraste, cuándo, el importe, cómo pagaste y su estado, y lo que enviaste con cada lectura, que se borra 30 días después del pago); aparece en *Pedidos* si habías iniciado sesión o si tu cuenta usa el correo con el que pagaste. Los cupones son los códigos de descuento que te damos.
 - **Los textos que aceptas**: al crear una cuenta aceptas nuestras condiciones de uso y nuestra política de privacidad, y antes de cada pago nuestras condiciones y las políticas de reembolso y de entrega. Guardamos un registro de cada aceptación (los textos tal como estaban ese día y la frase que marcaste, cuándo, tu nombre, la dirección IP y su ubicación aproximada, y el navegador y el dispositivo que usaste; en un pago, tal como los vio nuestro proveedor de pagos), visible en *Tu cuenta › Acuerdos*.
+- **Tu membresía de pago**, si la tienes: tu plan, los días en que empieza, se renueva y termina, tus pagos y las lecturas abiertas y usadas. Guardamos el **nombre y la situación sentimental** que das para la Lectura Brújula mientras dure tu membresía, para no preguntártelo cada vez; los borramos cuando termina. Quien escribe tu lectura puede consultar tus pedidos anteriores para no repetir lo mismo.
 
 **Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
 
@@ -65,7 +66,7 @@ Los pagos los procesa nuestro proveedor de pagos, que actúa como vendedor regis
 
 ## Correos electrónicos
 
-Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a tus mensajes. Enviamos boletines u ofertas **solo si nos los pides**, y cada uno de esos correos tiene un enlace para dejar de recibirlos al instante. Si tienes una cuenta, también te enviamos los códigos de acceso que pidas y mensajes sobre la seguridad de tu cuenta. El boletín está desactivado salvo que lo actives, y guardamos constancia de cuándo lo hiciste, en qué idioma y con qué texto.
+Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a tus mensajes. Enviamos boletines u ofertas **solo si nos los pides**, y cada uno de esos correos tiene un enlace para dejar de recibirlos al instante. Si tienes una cuenta, también te enviamos los códigos de acceso que pidas y mensajes sobre la seguridad de tu cuenta. El boletín está desactivado salvo que lo actives, y guardamos constancia de cuándo lo hiciste, en qué idioma y con qué texto. Si tienes una membresía de pago, también te enviamos mensajes sobre ella: empezó, se renovó, un pago falló, el plan va a cambiar, se canceló, terminó y se abrió una lectura nueva. No son correos promocionales.
 
 **Boletín sin cuenta.** También puedes suscribirte solo con tu correo en el formulario al final de cada página. Te enviamos un correo para que lo confirmes; solo entras en la lista después de tocar su botón. Guardamos tu correo, el idioma del sitio en que te suscribiste, cuándo te suscribiste y confirmaste, y un registro de tu sí o tu no. Cada boletín tiene un enlace para darte de baja al momento.
 

@@ -1,7 +1,7 @@
 ---
 title: "Gizlilik politikası"
 description: "{site} neleri, neden topluyor, verileri bizim için kim işliyor, ne kadar saklıyoruz ve hakların neler. Reklam yok, verin satılmaz."
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 {site} ({domain}), kişiye özel tarot, medyumluk ve kahve falı okumaları sunar. Bu sayfa neleri topladığımızı, nedenini ve bu konuda neler yapabileceğini sade bir dille anlatır. [Kullanım şartları]({terms}), [Sorumluluk reddi]({disclaimer}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. **Verilerini satmayız ve reklam göstermeyiz.**
@@ -33,6 +33,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 - **Tercihlerin:** site dili, para birimi, iletişim dili, giriş kodunun ne sıklıkla istendiği ve bültenimizi isteyip istemediğin.
 - **Favorilerin, sepetin, siparişlerin ve kuponların**, her cihazda aynı olsun diye. Bunlar tarayıcında değil, yalnızca hesabında tutulur. Giriş yaptığında tarayıcındaki favoriler ve sepet hesabına taşınır ve tarayıcıdan silinir. Sitede ödeme yaptığında ödeme sağlayıcısı siparişi bize bildirir (ne aldığın, ne zaman, tutar, ödeme yöntemi ve durumu; her okuma için gönderdiğin bilgiler de, ödemeden 30 gün sonra silinmek üzere); giriş yapmışsan ya da hesabın ödemedeki e-posta adresini kullanıyorsa *Siparişler* bölümünde görünür. Kuponlar sana verdiğimiz indirim kodlarıdır.
 - **Kabul ettiğin metinler:** hesap açarken kullanım şartlarımızı ve gizlilik politikamızı, her ödemeden önce de kullanım şartlarımızı, iade ve teslimat politikalarımızı kabul edersin. Her kabulün kaydını (metinlerin o günkü hâli ve işaretlediğin cümle, ne zaman, adın, IP adresin ve yaklaşık konumu, kullandığın tarayıcı ve cihaz; bir ödemede bunları ödeme sağlayıcımızın gördüğü hâliyle) tutarız; *Hesabın › Sözleşmeler* bölümünde görünür.
+- **Ücretli üyeliğin**, varsa: paketin, başlangıç, yenilenme ve bitiş günleri, ödemelerin, açılan ve kullandığın okumalar. Pusula Okuması için verdiğin **adı ve ilişki durumunu** üyeliğin sürdükçe saklarız ki her seferinde yeniden sormayalım; üyelik bitince sileriz. Okumayı yazan kişi, sana aynı şeyi tekrarlamamak için önceki siparişlerine bakabilir.
 
 **Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 
@@ -65,7 +66,7 @@ Lütfen yalnızca sorun için gereken bilgileri paylaş. Sorun başka biriyle il
 
 ## E-postalar
 
-Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdiğimiz cevaplar. Bülten ya da kampanya e-postalarını **yalnızca sen istersen** göndeririz ve bu e-postaların her birinde onları hemen durdurmak için bir bağlantı bulunur. Hesabın varsa, istediğin giriş kodlarını ve hesabının güvenliğiyle ilgili mesajları da göndeririz. Bülten, sen açmadıkça kapalıdır; açtığında bunun ne zaman, hangi dilde ve hangi metinle olduğunun kaydını tutarız.
+Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdiğimiz cevaplar. Bülten ya da kampanya e-postalarını **yalnızca sen istersen** göndeririz ve bu e-postaların her birinde onları hemen durdurmak için bir bağlantı bulunur. Hesabın varsa, istediğin giriş kodlarını ve hesabının güvenliğiyle ilgili mesajları da göndeririz. Bülten, sen açmadıkça kapalıdır; açtığında bunun ne zaman, hangi dilde ve hangi metinle olduğunun kaydını tutarız. Ücretli üyeliğin varsa onunla ilgili mesajları da göndeririz: başladı, yenilendi, ödeme alınamadı, paket değişecek, iptal edildi, bitti ve yeni okuman açıldı. Bunlar kampanya e-postası değildir.
 
 **Hesapsız bülten.** Her sayfanın altındaki formdan yalnızca e-posta adresinle de abone olabilirsin. Bunun üzerine onaylaman için bir e-posta göndeririz; listeye ancak içindeki düğmeye dokununca girersin. E-posta adresini, abone olduğun site dilini, ne zaman abone olup onayladığını ve evet ya da hayır kararının kaydını saklarız. Her bültende anında abonelikten çıkma bağlantısı vardır.
 

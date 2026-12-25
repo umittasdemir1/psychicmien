@@ -1,7 +1,7 @@
 ---
 title: "Condiciones del servicio"
 description: "Las condiciones para usar {site} y pedir una lectura personal: quién puede pedir, cómo se escriben y entregan las lecturas, precios y pago."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de acuerdo, no uses el sitio. Lee también nuestro [Aviso legal]({disclaimer}), nuestra [Política de privacidad]({privacy}) y nuestra [Política de reembolso]({refunds}), que forman parte de estas condiciones.
@@ -36,6 +36,21 @@ Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de
 ## Cancelaciones y reembolsos
 
 **Puedes cancelar y recibir el reembolso completo hasta que se entregue tu lectura. Una vez entregada, no se puede reembolsar, porque se escribió solo para ti.** Al hacer el pedido, nos pides que empecemos enseguida y confirmas que lo entiendes. La [Política de reembolso]({refunds}) da los detalles.
+
+## Membresía
+
+- **Planes.** Free es gratis. Plus y Premium son de pago; lo que incluyen y sus precios están en la página Membresía.
+- **Se renueva automáticamente.** Una membresía de pago dura 30 días y **se renueva sola cada 30 días, con el mismo medio de pago, hasta que la canceles.** Antes de pagar ves cuánto se cobra y qué día.
+- **Se cobra en dólares estadounidenses.** Tu banco puede convertir el importe a su propio tipo de cambio y cobrar una comisión.
+- **Lectura Brújula.** Se escribe para los miembros de pago y no se vende por separado. Cada 30 días, Plus abre 2 lecturas y Premium 4. La pides en la página Membresía y llega a tu correo en los mismos plazos que las demás lecturas.
+- **Las lecturas no se acumulan.** Como máximo te espera una lectura a la vez. Si no la has pedido cuando toca la siguiente, esta no se añade. Cuando termina tu membresía, termina también la lectura que esperaba. Las lecturas no se cambian por dinero ni se ceden a otra persona.
+- **Descuento de miembro.** Se aplica solo al pagar otras lecturas. En cada pago cuenta un único descuento: si un cupón tuyo descuenta más, se usa en lugar del descuento de miembro.
+- **Cambiar de plan.** El plan nuevo y su precio empiezan en tu próximo día de pago. Hasta entonces puedes deshacer el cambio.
+- **Cancelar.** Puedes cancelar en la página Membresía cuando quieras, con un solo botón. No se te vuelve a cobrar y todo sigue abierto hasta que terminen los días que pagaste.
+- **Si un pago falla,** las lecturas nuevas y el descuento se detienen hasta que se complete. Si no se puede cobrar, la membresía termina.
+- **Si cambia un precio o un plan,** te avisamos por correo al menos 30 días antes. Si no estás de acuerdo, puedes cancelar antes de que empiece el precio nuevo. Los días que ya pagaste no cambian.
+- **Si cerramos las membresías,** te devolvemos el importe de los días que no pudiste usar.
+- **Si eliminas tu cuenta,** tu membresía de pago termina al momento y no se te vuelve a cobrar.
 
 ## Tu lectura
 

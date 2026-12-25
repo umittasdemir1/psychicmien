@@ -79,10 +79,10 @@ export const PAYMENTS = { enabled: true } as const;
 
 /**
  * Paid memberships (docs/ABONELIK-PLAN.md): monthly prices in US dollars and the discount on other readings, as in the
- * members API (TIERS in api/src/membership.ts) and Whop's two plans. While `enabled` is false the membership pages are not
+ * members API (TIERS in api/src/membership.ts) and Whop's two plans. Open to all since 2026-12-25. While `enabled` is false the membership pages are not
  * built (only in `npm run dev`) and nothing links to them.
  */
-export const MEMBERSHIPS = { enabled: false, plus: { price: 14.99, discount: 15 }, premium: { price: 27.99, discount: 20 } } as const;
+export const MEMBERSHIPS = { enabled: true, plus: { price: 14.99, discount: 15 }, premium: { price: 27.99, discount: 20 } } as const;
 export const membershipsOn: boolean = MEMBERSHIPS.enabled || !!import.meta.env?.DEV;
 
 /**

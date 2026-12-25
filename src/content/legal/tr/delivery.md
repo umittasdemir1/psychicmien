@@ -1,7 +1,7 @@
 ---
 title: "Teslimat politikası"
 description: "Yazılı okuman ne zaman ve nasıl teslim edilir: Türkiye saatiyle 12:00–22:00 arasında verilen siparişler 1 saat içinde, diğerleri bir sonraki iş gününün başında."
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 {site}'daki her okuma senin için yazılır ve yazılı olarak teslim edilir. Kargo yoktur. Bu sayfa okumanın sana ne zaman ve nasıl ulaştığını anlatır. [Kullanım şartları]({terms}) sayfasının bir parçasıdır.
@@ -21,6 +21,7 @@ Süre, ödemenin tamamlandığı andan itibaren başlar.
 ## Okuman nasıl teslim edilir
 
 - **{domain} üzerinden ödenen okumalar**, ödeme yaptığın e-posta adresine gönderilir. Ödemeden önce adresin doğru olduğundan emin ol.
+- **Üyelere yazılan Pusula Okuması**, Üyelik sayfasından istediğin andan başlayarak aynı sürelerde, hesabının e-posta adresine gönderilir.
 
 ## Okuman gelmediyse
 
