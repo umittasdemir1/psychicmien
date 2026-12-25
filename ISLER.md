@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 76
+Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 77
 
 ## Senin işlerin
 
@@ -21,6 +21,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 76
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
 - [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** Whop Destek'e soruldu, kesin cevap gelmedi. 26 Aralık 08:00-15:00 arası ya da 28 Aralık'ta temsilciye yeniden sorulur; o zamana kadar ikisi de açık.
+- [ ] **76. Lirayı Türkiye'de çekmek:** Whop'taki lira bakiyesi dolara çevrilmeden bankaya çekilebiliyor mu, Whop'a sorulur (22 ile birlikte).
 - [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
@@ -53,12 +54,12 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 76
 - [ ] **43. Burca göre e-posta:** İzin verenlere günlük ya da haftalık burç.
 - [ ] **73. Ödemeyi yarım bırakan misafir:** E-postasını yazıp ödemeyene bir hatırlatma. Karar: herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
 - [ ] **74. Ayrılan üyeye teklif:** İptal ederken bir kerelik indirim. Karar: oran (öneri: bir ay %20).
-- [ ] **75. Beş para biriminde sabit fiyat:** Dolar, lira, euro, sterlin, riyal; okumalar, üyelikler ve kuponlar. Müşteri bulunduğu ülkenin parasıyla öder. Yazıldı ve denendi; senin onayınla yayına çıkar, sonra fiyatları panele girersin.
 
 ## Bitenler
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **75. Beş para biriminde sabit fiyat** (2026-12-25): Dolar, lira, euro, sterlin, riyal; müşteri bulunduğu ülkenin parasıyla öder. Fiyatlar panelde Ürünler → Fiyat listesi'nde.
 - [x] **3. İlk kupon kampanyası** (2026-12-25): WELCOME10, ilk alışverişte %10, kişi başı bir kez, indirimin üstüne. Paylaşım: wizyclub.com/?code=WELCOME10
 - [x] **65. Otomatik kuponlar** (2026-12-25): Üçü de açık: bekleyen sepet %10, doğum günü %25, uzun süredir gelmeyen %20.
 - [x] **4. Okumalar sayfasının başlığı** (2026-12-25): "Hangi fal seni çağırıyor?", beş dilde.
