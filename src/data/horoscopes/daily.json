@@ -846,6 +846,10 @@
      "aquarius": {
       "title": "شريكك يريد مشاركتك نشاطك المعتاد",
       "body": "اعتدت أن تفعله وحدك، فلا توافق بدافع الواجب."
+     },
+     "sagittarius": {
+      "title": "من يعجبك يريد علاقة أقل جدية",
+      "body": "لا تراهن على أن الإلحاح سيغيّر جوابه."
      }
     },
     "en": {
@@ -892,6 +896,10 @@
      "sagittarius": {
       "title": "you want more than casual dating",
       "body": "If they say they want to keep it casual, believe them."
+     },
+     "virgo": {
+      "title": "you talk, but don't make plans",
+      "body": "See what happens when you suggest a time to meet."
      }
     },
     "ru": {
@@ -2140,6 +2148,10 @@
      "aries": {
       "title": "te dejan fuera de una reunión",
       "body": "No todos los que van decidieron dejarte fuera."
+     },
+     "libra": {
+      "title": "improvisar mejora la cita",
+      "body": "No hace falta que los dos seáis de hacer planes."
      }
     },
     "ar": {
