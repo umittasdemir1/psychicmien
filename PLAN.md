@@ -188,7 +188,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
 - [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
-- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`, yapılıyor): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
+- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; kalan: gerçek kartla deneme, ilk yenileme ve iade, Whop'un kendi e-postaları): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
 - [ ] #36 Sonra: makbuz tamamen WizyClub'ın, Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
 

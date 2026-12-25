@@ -39,7 +39,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 41 · Sıradaki yeni numara: 67
 - [ ] **32. Üyelik için otomatik testler:** Giriş kodu, deneme sınırı, Google girişi, silinen hesap.
 - [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
-- [ ] **35. Aboneliği kur:** Yapılıyor: Plus ve Premium üyelik, okuma hakları, üyelik sayfası (5 dil).
+- [ ] **35. Aboneliği dene:** Plus ve Premium 25 Aralık'ta herkese açıldı. Kendi kartınla üye ol, Pusula Okuması iste, indirimli okuma al, iptal et; ilk yenilemelere Claude bakar.
 - [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
