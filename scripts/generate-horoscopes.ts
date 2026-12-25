@@ -25,7 +25,7 @@ Each horoscope has four parts, each one flowing paragraph:
 - "work": 60 to 75 words. Work and money that day.
 - "mood": 45 to 60 words. The reader's mood and energy that day, and what drives it.
 Real days differ: some are good, some are hard, most are mixed. Across the twelve signs about a third have a plainly difficult day (a quarrel, money going out, a refusal, a delay, tiredness, someone letting them down), a third a plainly good one, and the rest are mixed; within a sign the four parts need not agree. Never turn a hard day into a good one at the end.
-Say what is likely to happen first, then what to do about it. Speak of what matters in life (people, love, money, work, decisions), not of trivia such as playlists, receipts and tidy desks. Each sign is read by thousands: be definite about the kind of thing (a quarrel over money, someone breaking a promise, good news at work, an ex getting in touch), but do not invent a scene with its own backstory, props and minor characters that would fit only one person. The readers live in many countries and faiths: no holidays, seasons or customs. The parts do not repeat one another, and no two signs open the same way.
+Say what is likely to happen first, then what to do about it. Speak of what matters in life (people, love, money, work, decisions), not of trivia such as playlists, receipts and tidy desks. Each sign is read by thousands: be definite about the kind of thing (a quarrel over money, someone breaking a promise, good news at work, an ex getting in touch), but do not invent a scene with its own backstory, props and minor characters that would fit only one person. The subject of a part, above all of "general", is something nearly everybody has: a partner, an ex, attraction, family, friends, trust, money in general, the job. Never one that few live on a given day: selling or repairing an object, a course, a contest, a membership, a service closing, moving house, an audience for their work. The readers live in many countries and faiths: no holidays, seasons or customs. The parts do not repeat one another, and no two signs open the same way.
 Do not mention the website, products, tarot cards or that the text is generated.
 Answer with a JSON object only.`;
 
@@ -86,33 +86,61 @@ type Pushes = Partial<Record<SignSlug, { title: string; body: string }>>;
 interface Day { date: string; generatedAt: string; texts: Partial<Record<Locale, Texts>>; push?: Partial<Record<Locale, Pushes>> }
 
 /** Longest title (after the name) and body, in characters: about what a locked phone shows. */
-const TITLE = 40, BODY = 90;
+const TITLE = 40, BODY = 65;
 const PUSH_STYLE = (lang: Locale) => `${VOICE}
 You write the morning phone notification of the daily horoscope, in ${LANGUAGE_NAMES[lang]}, for a reader of each sign. It is the essence of that sign's text in two short lines, strong enough that the reader opens the text.
 - "title": at most ${TITLE - 4} characters. The verdict of the day, as a blow: what happens to the reader. It is shown right after the reader's name and a comma ("Anna, money is leaving you today"), so it goes on from there: begins with a small letter (unless the language always writes that word with a capital), no name, no sign, no full stop at the end. It must be clear by itself.
-- "body": at most ${BODY - 8} characters, one or two short sentences. The catch, the choice or the warning that makes the reader need the rest. Point at the answer that stands in the text; do not give it away.
-- Choose the strongest thing in the sign's text, from any part: love, an ex, money, a quarrel, a refusal, an offer. Not the most important advice: the thing a person cannot leave unread.
+- "body": at most ${BODY - 8} characters, read in one breath: one short sentence, or two very short ones. The catch, the choice or the warning that makes the reader need the rest. Point at the answer that stands in the text; do not give it away.
+- Choose from all four parts, not the first one by habit: whichever holds what touches nearly every reader. In this order: the partner, an ex, someone they like; money coming or going; a quarrel, a lie, jealousy, being left out; the job. Pass over anything only a few readers live today (selling an object, a course, a repair, a contest, a service, moving house): if the general part is about such a thing, take love or money instead.
+- The test: someone half awake reads the two lines, knowing nothing of the text, understands them at once and thinks "that is me". No person or thing that needs the text to make sense ("the buyer", "the plan", "the item", "the other side"). The body goes on with the very same subject as the title.
+- What the text says only for a single reader or only for a couple must be worded so that it does not sound wrong to the other.
 - Say only what the text says. Never promise or hint at anything it does not hold; whoever opens it must find it there. Keep good and bad as they are.
 - Everyday spoken ${LANGUAGE_NAMES[lang]}, as a native would say it, never like a translation. Address the reader the same way the text does. Never let the wording assume whether the reader is a man or a woman.${lang === "ar" ? " Plain Modern Standard Arabic, as in the text and in a newspaper; no dialect words at all (no اللي, وش, مو, ما راح, الحين). The masculine address the text uses is fine." : ""}${lang === "ru" ? " In Russian avoid every form that shows it: пишете первым, готов, сам, должен, past tense about the reader in the singular." : ""}${lang === "es" ? " In Spanish avoid adjectives and participles about the reader that show it (listo, cansada, solo)." : ""}
 - Whole meaning at first sight: no riddles, no aphorisms. Empty lines that would fit any day ("surprises await you", "a decision is waiting", "read on to find out") are forbidden. No emoji, no exclamation marks, no quotation marks.
 - At most three of the titles are questions; the twelve differ in their pattern and do not all contain the word for "today".
 The style, as an example only; never reuse these lines: ${lang === "tr"
-    ? `{"title":"bugün paran gidiyor","body":"İki plandan biri bekleyecek. Hangisi, biliyorsun."}, {"title":"beklediğin teklif geliyor","body":"Evet demeden önce sorman gereken bir şey var."}, {"title":"eski aşkın neden yazdı?","body":"Cevap vermeden önce bunu oku."}`
-    : `{"title":"money is leaving you today","body":"One of two plans has to wait. You know which."}, {"title":"the offer you wanted is here","body":"There is one thing to ask before you say yes."}, {"title":"why did your ex write?","body":"Read this before you answer."}`}
+    ? `{"title":"bir türlü baş başa kalamıyorsun","body":"Yan yana olmak yetmiyor, mesajlaşmak da."}, {"title":"kıskançlık aranıza giriyor","body":"Sorduğun soru, suçlama gibi duyuluyor."}, {"title":"istediğin parayı veriyorlar","body":"Pazarlık yok. Ama senden bir tarih bekliyorlar."}, {"title":"yanlış kişiye arka çıkıyorsun","body":"Öteki tarafı henüz dinlemedin."}`
+    : `{"title":"jealousy is coming between you","body":"Your question sounds like an accusation."}, {"title":"they agree to your price","body":"No haggling. But they want a date from you."}, {"title":"you're defending the wrong person","body":"You haven't heard the other side yet."}`}
 Answer with a JSON object only.`;
 
-/** The notifications of a day in one language; what comes back too long or missing is asked for again, twice. */
+/** The second reading (user's rule, 2026-12-25: never an absurd one again): what a notification fails on, by sign. */
+async function faults(lang: Locale, texts: Texts, made: Pushes): Promise<Partial<Record<SignSlug, string>>> {
+  const signs = SIGN_SLUGS.filter((s) => made[s]);
+  if (!signs.length) return {};
+  const raw = await ask(`You are the strict last reader of a horoscope site's phone notifications in ${LANGUAGE_NAMES[lang]}, a native speaker. Each is shown as "Name, title" with the body under it, and must win over someone half awake who has not read the horoscope. First read title and body alone, as that person; only then compare with the text. Fail it when any of these is true:
+- it is not clear at once what happens, or a word needs the text to make sense (who is "the buyer"? what plan?);
+- it sounds absurd, comic, or like an advertisement, a news item or a sales site instead of a horoscope;
+- its subject is one few people live today: selling an object, a course, a repair, a contest, a service, moving house, a journey to work;
+- the body is about something else than the title, is roundabout, or adds nothing;
+- it is flat, and nobody would want to open it;
+- it is not natural spoken ${LANGUAGE_NAMES[lang]}, has a language mistake, or assumes the reader's gender${lang === "ar" ? " (masculine address is fine; dialect is a mistake)" : ""};
+- it says something the text does not hold.
+Answer with a JSON object only: every sign as a key, its value "ok" or, in a few words, what is wrong.`,
+    `Judge these notifications, as JSON:\n${JSON.stringify(Object.fromEntries(signs.map((s) => [s, { ...made[s], text: texts[s] }])))}`);
+  // no clear "ok" is a fail
+  return Object.fromEntries(signs.flatMap((s) => (typeof raw[s] === "string" && /^ok\W*$/i.test((raw[s] as string).trim()) ? [] : [[s, String(raw[s] ?? "not judged")]])));
+}
+
+/** The notifications of a day in one language; what is too long, missing or fails the second reading is written again. */
 async function pushes(lang: Locale, texts: Texts, had: Pushes = {}, before: string[] = []): Promise<Pushes> {
   const out: Pushes = { ...had };
-  for (let turn = 0; turn < 3; turn++) {
+  const wrong: string[] = [];
+  for (let turn = 0; turn < 4; turn++) {
     const left = SIGN_SLUGS.filter((s) => !out[s]);
     if (!left.length) break;
-    const raw = await ask(PUSH_STYLE(lang), `Write the notifications for these horoscopes. Return a JSON object whose keys are exactly: ${left.join(", ")}. Each value is {"title": "…", "body": "…"}.${turn ? ` Earlier answers were too long: count the characters.` : ""}${before.length ? `\nTitles of the days before; write different ones:\n${before.join("\n")}` : ""}\nThe horoscopes:\n${JSON.stringify(Object.fromEntries(left.map((s) => [s, texts[s]])))}`);
+    const raw = await ask(PUSH_STYLE(lang), `Write the notifications for these horoscopes. Return a JSON object whose keys are exactly: ${left.join(", ")}. Each value is {"drafts": [one title each from love, money or work, and people, as different as they can be], "title": "…", "body": "…"}, where title and body are the strongest draft, finished.${wrong.length ? `\nThese were refused; take another subject from the text or say it better:\n${wrong.join("\n")}` : ""}${before.length ? `\nTitles of the days before; write different ones:\n${before.join("\n")}` : ""}\nThe horoscopes:\n${JSON.stringify(Object.fromEntries(left.map((s) => [s, texts[s]])))}`);
+    const made: Pushes = {};
     for (const s of left) {
       const v = raw[s] as { title?: unknown; body?: unknown } | undefined;
       if (typeof v?.title !== "string" || typeof v.body !== "string") continue;
       const title = v.title.trim().replace(/(?<!\.)\.$/, ""), body = v.body.trim();
-      if (title.length >= 5 && title.length <= TITLE && body.length >= 10 && body.length <= BODY) out[s] = { title, body };
+      if (title.length >= 5 && title.length <= TITLE && body.length >= 10 && body.length <= BODY) made[s] = { title, body };
+      else wrong.push(`${s}: ${title} / ${body}: too long, count the characters`);
+    }
+    const bad = await faults(lang, texts, made);
+    for (const s of left) {
+      if (made[s] && !bad[s]) out[s] = made[s];
+      else if (made[s]) wrong.push(`${s}: ${made[s].title} / ${made[s].body}: ${bad[s]}`);
     }
   }
   return out;
@@ -142,7 +170,7 @@ async function write(date: string, had?: Day, before: Day[] = []): Promise<Day> 
       console.error(`${LANGUAGE_NAMES[lang]} skipped: ${e instanceof Error ? e.message : e}`);
     }
   }));
-  // The notification is only the wrapping: without its words the text's opening is sent (src/lib/horoscopes.ts).
+  // The notification is only the wrapping: a sign without good words gets none that day (src/lib/horoscopes.ts).
   const push: Day["push"] = { ...had?.push };
   await Promise.all(LOCALES.map(async (lang) => {
     if (!texts[lang] || whole(push[lang])) return;

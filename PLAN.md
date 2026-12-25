@@ -62,7 +62,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       WizyClub'da günlük burcun sabah 07:30'da gelmesi. Kapalı uygulamayı
       bildirimdeki "Aç" düğmesi açıyor (kullanıcı denedi, 2026-12-24).
 - [x] #56 **[Ben]** (bitti 2026-12-24) Panelde Bildirimler: üç aşama da yapıldı, [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md).
-- [x] #66 **[Ben]** (2026-12-25) Sabah burç bildiriminin kendi metni (kullanıcının kararı): üyeye adıyla, misafire burcuyla; başlık en çok 40, gövde en çok 90 karakter, o günün yorumundan, beş dilde (`push`, `scripts/generate-horoscopes.ts`; yoksa eskisi gibi yorumun ilk cümleleri).
+- [x] #66 **[Ben]** (2026-12-25) Sabah burç bildiriminin kendi metni (kullanıcının kararı): üyeye adıyla, misafire burcuyla; başlık en çok 40, gövde en çok 65 karakter, o günün yorumundan, beş dilde (`push`, `scripts/generate-horoscopes.ts`); ikinci bir okuma saçma ya da anlaşılmaz olanı eler, geçemeyen burca o gün bildirim gitmez.
 - [ ] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı:
       üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. İkinci hali (2026-12-24): eşit boy satırlar, bütününü açan pencere, kaydırınca sil ve okunmadı,
       konuya göre resimler. Bildirim ayarları iletişim tercihlerine taşındı, her tür ayrı düğme.

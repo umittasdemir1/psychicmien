@@ -69,16 +69,5 @@ export function matchesOfDay(sign: SignSlug, date: string): Record<"love" | "fri
   return { love: pick(pools.love), friendship: pick(pools.friendship), work: pick(pools.work) };
 }
 
-/** Every sign's notification for each day written; where its words are missing, the opening of the text (whole sentences). */
-export function horoscopePushes(lang: Locale, room = 170): Record<string, Partial<Record<SignSlug, string | { title: string; body: string }>>> {
-  const opening = (text: string) => {
-    let out = "";
-    for (const { segment } of new Intl.Segmenter(lang, { granularity: "sentence" }).segment(text)) {
-      if (out && (out + segment).trimEnd().length > room) break;
-      out += segment;
-    }
-    return out.trim();
-  };
-  return Object.fromEntries(days.map((d) => [d.date, Object.fromEntries(
-    SIGN_SLUGS.flatMap((s) => { const text = d.texts[lang]?.[s]?.general; return text ? [[s, d.push?.[lang]?.[s] ?? opening(text)]] : []; }))]));
-}
+/** Every sign's morning notification for each day written; a sign without one gets none that day (never the text's opening: user's rule, 2026-12-25). */
+export const horoscopePushes = (lang: Locale) => Object.fromEntries(days.map((d) => [d.date, d.push?.[lang] ?? {}]));

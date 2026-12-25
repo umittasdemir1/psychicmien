@@ -752,254 +752,242 @@
     }
    },
    "push": {
-    "en": {
-     "aries": {
-      "title": "a repair eats into your savings",
-      "body": "You set that money aside for something else. Who's counting on your share?"
-     },
-     "taurus": {
-      "title": "you get your money back",
-      "body": "The payment is enough to cover something you've been putting off."
-     },
-     "gemini": {
-      "title": "someone calls you out in public",
-      "body": "Not every remark deserves an answer. One part matters to more than just you."
-     },
-     "cancer": {
-      "title": "someone you've missed comes by",
-      "body": "They've made time to see you. What have you missed about their life lately?"
-     },
-     "leo": {
-      "title": "a friend gets the spot you wanted",
-      "body": "They want to celebrate with you. They're not the one who made the call."
-     },
-     "virgo": {
-      "title": "you get a fair offer on a sale",
-      "body": "The buyer is ready. Will you end up paying to replace what you sell?"
-     },
-     "libra": {
-      "title": "they commit you without asking",
-      "body": "Find out what they promised in your name and who's already counting on it."
-     },
-     "scorpio": {
-      "title": "you're offered a better job",
-      "body": "You'll have more say in how the work gets done. How much can you decide alone?"
-     },
-     "sagittarius": {
-      "title": "someone close is moving away",
-      "body": "It's the move they wanted. Seeing each other will take more planning now."
-     },
-     "capricorn": {
-      "title": "you're too tired to do it all",
-      "body": "One commitment has to go. Don't wait until someone is expecting you."
-     },
-     "aquarius": {
-      "title": "you quit an unpaid role",
-      "body": "You get your time back. Who from the group do you still want to see?"
-     },
-     "pisces": {
-      "title": "your work finds an audience",
-      "body": "Someone tells you exactly how they'd like to use what you made."
-     }
-    },
     "es": {
      "aries": {
-      "title": "una reparación te cuesta un plan",
-      "body": "Ese dinero ya tenía destino y hay quien aún cuenta con que pagues tu parte."
+      "title": "un gasto te deja sin margen",
+      "body": "Hay gente que todavía cuenta con que pagues tu parte."
      },
      "taurus": {
       "title": "te devuelven dinero que te debían",
-      "body": "El pago te da un respiro. Acuérdate de lo que dejaste sin pagar mientras esperabas."
+      "body": "Hay algo que dejaste sin pagar mientras esperabas."
      },
      "gemini": {
       "title": "te critican delante de todos",
-      "body": "Cuanto más te expliques en el momento, más fácil será que suene a excusa."
+      "body": "Si te defiendes en el acto, sonará a excusa."
      },
      "cancer": {
-      "title": "viene a verte quien echabas de menos",
-      "body": "Por fin podéis hablar sin prisas, si no metes la visita entre dos compromisos."
-     },
-     "leo": {
-      "title": "la plaza se la lleva alguien amigo",
-      "body": "Quiere celebrarlo contigo. No tienes por qué fingir que la plaza te daba igual."
-     },
-     "virgo": {
-      "title": "te pagan bien por algo que aún usas",
-      "body": "El precio es justo. La duda es cuánto te costará arreglártelas sin ello."
+      "title": "te visita alguien a quien extrañas",
+      "body": "Por fin podéis hablar sin mirar el reloj."
      },
      "libra": {
-      "title": "te comprometen sin consultarte",
-      "body": "Te cuentan lo acordado como si ya hubieras dicho que sí. Aún no lo has dicho."
-     },
-     "scorpio": {
-      "title": "te ofrecen un puesto mejor",
-      "body": "Tendrás más voz en el trabajo. Antes de aceptar, averigua hasta dónde llega."
-     },
-     "sagittarius": {
-      "title": "alguien cercano se muda lejos",
-      "body": "Es una buena noticia para esa persona. Para ti se acaban las visitas improvisadas."
+      "title": "deciden por ti sin preguntarte",
+      "body": "Han comprometido tu tiempo o tu dinero sin tu permiso."
      },
      "capricorn": {
       "title": "el cansancio te obliga a cancelar",
-      "body": "No te da para cumplir todo lo prometido. Decide antes de que te estén esperando."
-     },
-     "aquarius": {
-      "title": "dejas un trabajo que no te pagan",
-      "body": "Recuperas tiempo. Lo que vas a echar de menos no es el trabajo."
+      "body": "Hay quien todavía cuenta con que vayas."
      },
      "pisces": {
-      "title": "lo que has creado encuentra público",
-      "body": "Alguien ya sabe qué quiere hacer con ello. Falta saber en qué quedáis."
-     }
-    },
-    "tr": {
-     "aries": {
-      "title": "acil masraf bütçeni bozuyor",
-      "body": "Tamir beklemiyor. Aynı paraya güvenen iki plandan biri aksayacak."
-     },
-     "taurus": {
-      "title": "borç verdiğin para geri geliyor",
-      "body": "Gelen tutar az değil. Borç yüzünden ertelediğin masrafı artık karşılayabilirsin."
-     },
-     "gemini": {
-      "title": "herkesin önünde eleştiriliyorsun",
-      "body": "Seçimini eleştiren kişiye hemen cevap verirsen, haklı sözün bile bahane gibi gelir."
-     },
-     "cancer": {
-      "title": "özlediğin biri seni görmeye geliyor",
-      "body": "Uzaktan bir türlü uzatamadığınız sohbet için bu kez vaktiniz var."
-     },
-     "leo": {
-      "title": "istediğin fırsat arkadaşına gitti",
-      "body": "Sen neden seçilmediğini merak ederken arkadaşın sevincini seninle paylaşmak istiyor."
+      "title": "una charla despierta la atracción",
+      "body": "Esta vez no tienes que tirar tú de la conversación."
      },
      "virgo": {
-      "title": "eşyan ederine alıcı buldu",
-      "body": "Alıcı hazır. Ama sattıktan sonra aynı şeyi yeniden alman gerekebilir."
-     },
-     "libra": {
-      "title": "sana sormadan söz vermişler",
-      "body": "Kararı çoktan almışlar. Şimdi sana düşen payı kabul etmişsin gibi konuşuyorlar."
-     },
-     "scorpio": {
-      "title": "daha iyi bir pozisyon geliyor",
-      "body": "Eskiden üstlerine bıraktığın kararlar artık sende. Peki yetkin nereye kadar?"
-     },
-     "sagittarius": {
-      "title": "bir yakının uzağa taşınıyor",
-      "body": "Onun istediği oluyor, sen de onu canın istediğinde görme rahatlığını kaybediyorsun."
-     },
-     "capricorn": {
-      "title": "yorgunluktan sözünü tutamıyorsun",
-      "body": "Her işe yetişmeye çalışırsan kimin seni boşuna bekleyeceği belli olmayacak."
+      "title": "os falta tiempo para hablar",
+      "body": "A uno le basta la compañía; el otro quiere conversación."
      },
      "aquarius": {
-      "title": "gönüllü işinden ayrılıyorsun",
-      "body": "Saatlerin sana kalıyor. Özleyeceğin şey iş değil, orada seni bekleyen insanlar."
+      "title": "hay coqueteo en una amistad",
+      "body": "Quedar como siempre no es lo mismo que una cita."
      },
-     "pisces": {
-      "title": "ortaya koyduğun iş ilgi görüyor",
-      "body": "Biri sadece beğendiğini söylemiyor. Yaptığın şeyi nasıl kullanacağını da biliyor."
+     "leo": {
+      "title": "los celos te hacen contestar mal",
+      "body": "Un amigo te da una buena noticia y te suena a alarde."
+     },
+     "sagittarius": {
+      "title": "no buscáis lo mismo en el amor",
+      "body": "Quien te gusta quiere algo menos serio que tú."
+     },
+     "scorpio": {
+      "title": "el deseo es mutuo",
+      "body": "Hoy uno de los dos se atreve a decirlo."
      }
     },
     "ar": {
      "aries": {
-      "title": "فاتورة طارئة تستنزف مدخراتك",
-      "body": "الإصلاح لا يحتمل التأجيل، ومن ينتظر حصتك لم يعرف بعد أن المبلغ لم يعد يكفي."
+      "title": "فاتورة مفاجئة تأكل مدخراتك",
+      "body": "المال لا يكفي للفاتورة ولما كنت تدخر من أجله."
+     },
+     "gemini": {
+      "title": "أحدهم ينتقد قرارك أمام الناس",
+      "body": "الرد السريع قد يجعل كلامك يبدو كأنه تبرير."
+     },
+     "leo": {
+      "title": "فرحة صديقك تثير غيرتك",
+      "body": "نال ما كنت تريده، وهو ينتظر أن تحتفل معه."
+     },
+     "scorpio": {
+      "title": "الانجذاب متبادل",
+      "body": "ما كنت تنتظر سماعه يُقال بوضوح هذه المرة."
+     },
+     "pisces": {
+      "title": "حديث ممتع يزيد الانجذاب",
+      "body": "هذه المرة لا يقع عليك وحدك عبء استمرار الحديث."
      },
      "taurus": {
       "title": "يعود إليك مال كنت تنتظره",
-      "body": "الدفعة تكفي لتدبير أمر أجّلته، حتى لو بقي جزء من الدين."
-     },
-     "gemini": {
-      "title": "ينتقد أحدهم قرارك أمام الناس",
-      "body": "الرد السريع سيبدو تبريرًا. ليست كل نقطة في كلامه بحاجة إلى جواب."
+      "body": "قبل أن تنفقه، تذكّر ما أجّلته في انتظار السداد."
      },
      "cancer": {
       "title": "يزورك شخص اشتقت إليه",
-      "body": "قطع الطريق ليراك، ولديكما أخيرًا وقت لحديث أطول من مجرد تبادل الأخبار."
-     },
-     "leo": {
-      "title": "صديقك ينال الفرصة التي أردتها",
-      "body": "يريد أن يحتفل معك، وأنت لا تزال تريد أن تعرف لماذا وقع الاختيار عليه."
-     },
-     "virgo": {
-      "title": "عرض عادل لبيع شيء ستفتقده",
-      "body": "المشتري جاهز، لكن الثمن ليس كل الحساب إن اضطررت إلى شراء مثله من جديد."
+      "body": "لا تحشر الزيارة بين التزامات تجعلك تراقب الساعة."
      },
      "libra": {
-      "title": "يلتزم آخرون نيابة عنك دون إذنك",
-      "body": "يخبرونك بما قرروه وكأنك وافقت على دفع حصتك أو تخصيص وقتك."
-     },
-     "scorpio": {
-      "title": "يعرضون عليك منصبًا أفضل",
-      "body": "ستتخذ قرارات كنت ترفعها إلى غيرك، لكن حدود صلاحيتك لم تتضح بعد."
-     },
-     "sagittarius": {
-      "title": "ينتقل شخص قريب منك إلى مكان بعيد",
-      "body": "حصل على ما أراده، وأنت لن تعود قادرًا على رؤيته متى شئت."
+      "title": "يتخذون قرارًا يخصك دون أن يسألوك",
+      "body": "اسأل عمّا التزموا به باسمك قبل أن يطالبك أحد به."
      },
      "capricorn": {
-      "title": "الإرهاق يجبرك على إلغاء التزام",
-      "body": "لن تفي بكل وعودك اليوم، وبعض من وعدتهم على وشك أن ينتظروك."
+      "title": "لن تفي بكل ما وعدت به",
+      "body": "ليس كل من ينتظرك بحاجة إليك بالقدر نفسه."
+     },
+     "virgo": {
+      "title": "الجلوس مع شريكك لا يكفي",
+      "body": "أحدكما يريد وقتًا تتفرغان فيه للكلام معًا."
      },
      "aquarius": {
-      "title": "تستعيد وقتك بترك دور بلا أجر",
-      "body": "ستفتقد من كانوا ينتظرون حضورك أكثر مما ستفتقد العمل نفسه."
+      "title": "شريكك يريد مشاركتك نشاطك المعتاد",
+      "body": "اعتدت أن تفعله وحدك، فلا توافق بدافع الواجب."
+     }
+    },
+    "en": {
+     "gemini": {
+      "title": "someone calls you out in public",
+      "body": "Not every part of what they said needs an answer."
+     },
+     "leo": {
+      "title": "your friend gets what you wanted",
+      "body": "They want to celebrate with you. You're still stung."
+     },
+     "scorpio": {
+      "title": "the attraction goes both ways",
+      "body": "One of you is ready to stop dropping hints."
+     },
+     "capricorn": {
+      "title": "you're too tired to keep every plan",
+      "body": "Someone will be left waiting if you put off canceling."
+     },
+     "aquarius": {
+      "title": "someone wants to get closer",
+      "body": "The question is whether you want the same thing."
+     },
+     "cancer": {
+      "title": "someone you've missed comes by",
+      "body": "You've got more to catch up on than a quick visit allows."
+     },
+     "libra": {
+      "title": "someone signs you up without asking",
+      "body": "Find out what was promised in your name."
+     },
+     "taurus": {
+      "title": "someone you like takes the lead",
+      "body": "They’re the one who suggests getting together."
      },
      "pisces": {
-      "title": "ما صنعته يجد جمهورًا",
-      "body": "أحد المهتمين لا يكتفي بالمديح، بل يخبرك كيف يريد استخدام ما أنجزته."
+      "title": "you click when you get talking",
+      "body": "You’re not the only one keeping the conversation going."
+     },
+     "aries": {
+      "title": "a bill cuts into your fun money",
+      "body": "Warn anyone who's counting on you to chip in."
+     },
+     "sagittarius": {
+      "title": "you want more than casual dating",
+      "body": "If they say they want to keep it casual, believe them."
      }
     },
     "ru": {
      "aries": {
-      "title": "срочная трата съест накопления",
-      "body": "Ремонт или замена больше не ждут. На то, ради чего вы копили, денег не хватит."
-     },
-     "taurus": {
-      "title": "вам возвращают долг",
-      "body": "Больше не нужно платить за другого. Вспомните, что вам пришлось отложить."
+      "title": "внезапная трата ломает ваши планы",
+      "body": "Деньги уйдут не на то, ради чего вы их отложили."
      },
      "gemini": {
       "title": "ваше решение критикуют при всех",
-      "body": "Если ответить с ходу, даже факты прозвучат как оправдание."
+      "body": "Если ответите сгоряча, это прозвучит как оправдание."
      },
      "cancer": {
-      "title": "к вам приедет тот, кого вы ждали",
-      "body": "Наконец можно поговорить подольше. На расстоянии вы не обо всём успевали спросить."
-     },
-     "leo": {
-      "title": "место достанется другу, не вам",
-      "body": "Друг зовёт праздновать, а вы всё ещё хотите понять, почему выбрали не вас."
+      "title": "вы увидитесь с тем, по кому скучали",
+      "body": "Эту встречу не стоит втискивать между делами."
      },
      "virgo": {
-      "title": "за вашу вещь дают хорошую цену",
-      "body": "Покупатель готов к сделке. Не придётся ли вам потом покупать то же самое?"
-     },
-     "libra": {
-      "title": "за вас уже дали согласие",
-      "body": "Вашим временем или деньгами распорядились без спроса. Молчание примут за согласие."
+      "title": "вам не хватает времени вдвоём",
+      "body": "Даже когда вы рядом, разговор опять откладывается."
      },
      "scorpio": {
-      "title": "вам предлагают должность получше",
-      "body": "Вы сможете решать больше. Вопрос в том, что именно — без согласования."
-     },
-     "sagittarius": {
-      "title": "близкий вам человек уезжает",
-      "body": "Он получил то, чего хотел. А вы больше не сможете видеться, когда захотите."
-     },
-     "capricorn": {
-      "title": "на все обещания сил не хватит",
-      "body": "Одно дело придётся отменить, пока вас не начали ждать."
+      "title": "ваше влечение взаимно",
+      "body": "Кто-то из вас наконец скажет об этом прямо."
      },
      "aquarius": {
-      "title": "вы уходите с неоплачиваемой работы",
-      "body": "Времени станет больше. А с кем вы продолжите видеться без общего дела?"
+      "title": "вашу работу делят на двоих",
+      "body": "Вместе с частью работы может уйти и часть оплаты."
+     },
+     "capricorn": {
+      "title": "вы не выполните одно из обещаний",
+      "body": "Предупредить проще, пока вас ещё не начали ждать."
      },
      "pisces": {
-      "title": "ваша работа нашла свою аудиторию",
-      "body": "Людям нравится то, что вы уже сделали. Кто-то уже знает, как этим воспользоваться."
+      "title": "разговор помогает вам сблизиться",
+      "body": "Интерес заметен по тому, как внимательно вас слушают."
+     },
+     "leo": {
+      "title": "вы принимаете радость за хвастовство",
+      "body": "Из-за зависти легко задеть друга первой же фразой."
+     },
+     "libra": {
+      "title": "шутка над вами зашла слишком далеко",
+      "body": "Если засмеётесь, решат, что вас это не задело."
+     },
+     "sagittarius": {
+      "title": "вы хотите более серьёзных отношений",
+      "body": "Тот, кто вам нравится, не хочет того же."
+     },
+     "taurus": {
+      "title": "вам покажут, что вы небезразличны",
+      "body": "Это станет ясно по тому, кто найдёт для вас время."
+     }
+    },
+    "tr": {
+     "cancer": {
+      "title": "biri sana ilgisini belli ediyor",
+      "body": "Bu kez karşındakinin ne düşündüğünü tahmin etmiyorsun."
+     },
+     "libra": {
+      "title": "senin adına söz veriyorlar",
+      "body": "Sana düşen kısmı çoktan kabul etmişsin gibi konuşuyorlar."
+     },
+     "scorpio": {
+      "title": "istediğin kişi de seni istiyor",
+      "body": "Bu kez ne istediğinizi söylemek daha kolay."
+     },
+     "capricorn": {
+      "title": "bugün bir sözünü tutamıyorsun",
+      "body": "Yorgunluğun yüzünden biri boş yere beklemesin."
+     },
+     "gemini": {
+      "title": "işin artıyor, ücretin aynı kalıyor",
+      "body": "Yeni görevler geldi. Eskilerden hangisi kalkacak?"
+     },
+     "virgo": {
+      "title": "aşkta baş başa kalmak zorlaşıyor",
+      "body": "Mesele sadece buluşmak değil, rahatça konuşabilmek."
+     },
+     "sagittarius": {
+      "title": "aşkta senden net cevap bekleniyor",
+      "body": "Karar vermek için zamana ihtiyacın varsa sebebini söyle."
+     },
+     "pisces": {
+      "title": "sohbet aranızdaki çekimi artırıyor",
+      "body": "Bu kez sohbeti sürdürmek yalnızca sana kalmıyor."
+     },
+     "taurus": {
+      "title": "biri sana vakit ayırıyor",
+      "body": "Bu kez birlikte vakit geçirmek için adımı o atıyor."
+     },
+     "leo": {
+      "title": "herkesin gözdesi seni etkilemiyor",
+      "body": "Baş başa kalınca bir daha görüşmek içinden gelmiyor."
+     },
+     "aquarius": {
+      "title": "arkadaşlık flörte dönüyor",
+      "body": "Bir sonraki buluşmanızın adı randevu mu?"
      }
     }
    }
@@ -1382,252 +1370,252 @@
    "push": {
     "en": {
      "aries": {
-      "title": "the attraction goes both ways",
-      "body": "They want this too. A hint won't get you as far as asking outright."
+      "title": "making the first move pays off",
+      "body": "Give them something more definite than a hint."
      },
      "taurus": {
-      "title": "your family plays favorites",
-      "body": "They excuse what they blamed you for. Don't count on anyone backing you up."
-     },
-     "gemini": {
-      "title": "what you lost turns up intact",
-      "body": "It means more to you than it costs. If it's the only copy, the handover matters."
+      "title": "favoritism starts a family fight",
+      "body": "They'd rather argue about your tone than what they said."
      },
      "cancer": {
-      "title": "a close friend pulls away",
-      "body": "You ask why you're always the one to call. Their reply leaves out one thing."
-     },
-     "leo": {
-      "title": "you spoke for someone else",
-      "body": "They went along with your plan to avoid a scene. There's still time to change it."
+      "title": "you disagree on commitment",
+      "body": "More time together doesn't mean they want more."
      },
      "virgo": {
-      "title": "you got into the course you wanted",
-      "body": "You earned the place. Check what they expect you to know on day one."
+      "title": "they remember what you told them",
+      "body": "You only mentioned it in passing. They ask how it went."
      },
      "libra": {
-      "title": "you get more privacy at home",
-      "body": "Being specific about when you need it gets you a deal you can stick to."
+      "title": "flirting feels easy again",
+      "body": "Pay attention to who makes you laugh."
      },
      "scorpio": {
-      "title": "your move is on hold",
-      "body": "You're ready to go, but another estimate isn't enough to give up your place."
+      "title": "jealousy turns into an accusation",
+      "body": "Don't ask a question just to test their answer."
      },
      "sagittarius": {
-      "title": "a friend takes your objection badly",
-      "body": "The friendship holds. You don't have to change your mind to take back a cheap joke."
-     },
-     "capricorn": {
-      "title": "your apology isn't accepted yet",
-      "body": "They tell you what your choice cost them. Another explanation won't settle it."
+      "title": "an old crush turns up again",
+      "body": "Before you reply, be clear about what you want."
      },
      "aquarius": {
-      "title": "your good news gets out early",
-      "body": "Someone meant well, but now you're fielding questions about plans you haven't set."
+      "title": "love goes better without a crowd",
+      "body": "What would you choose if nobody else had a say?"
      },
      "pisces": {
-      "title": "you backed the wrong person",
-      "body": "One missing fact changes who promised what. A private apology won't undo the claim."
+      "title": "a comparison with an ex does damage",
+      "body": "Saying who did it better won't get you what you want."
+     },
+     "leo": {
+      "title": "they warm up when it's just you two",
+      "body": "It's easier to be honest without an audience."
+     },
+     "capricorn": {
+      "title": "you want to move faster than they do",
+      "body": "Trying to settle the future won't get you closer."
+     },
+     "gemini": {
+      "title": "something you lost turns up intact",
+      "body": "The person who found it has no idea what it means to you."
      }
     },
     "es": {
      "aries": {
-      "title": "las ganas son mutuas",
-      "body": "La indirecta ya no te lleva tan lejos como una propuesta concreta."
+      "title": "hay ganas por las dos partes",
+      "body": "Una indirecta no te lleva tan lejos como una propuesta."
      },
      "taurus": {
-      "title": "estalla una bronca familiar",
-      "body": "Defienden a quien hizo lo mismo que tú. Quien te dio la razón en privado calla."
-     },
-     "gemini": {
-      "title": "reaparece lo que dabas por perdido",
-      "body": "Está intacto. Quien lo encontró no sabe cuánto tiempo llevabas buscándolo."
-     },
-     "cancer": {
-      "title": "una amistad se enfría",
-      "body": "Preguntas por qué siempre escribes tú. Te responde sin proponer cuándo veros."
+      "title": "en tu familia hay un doble rasero",
+      "body": "No cuentes con que te den la razón delante de todos."
      },
      "leo": {
-      "title": "te dicen que decides por los demás",
-      "body": "Alguien aceptó el plan para no llevarte la contraria delante del grupo."
+      "title": "el cariño se nota más a solas",
+      "body": "Sin público, lo que digas no pone a nadie en un aprieto."
      },
      "virgo": {
-      "title": "consigues plaza en el curso",
-      "body": "Te han elegido por lo que ya sabes hacer. Mira qué te pedirán al empezar."
-     },
-     "libra": {
-      "title": "un acuerdo te da más calma en casa",
-      "body": "Poner horas concretas evita que tengáis que negociar lo mismo cada semana."
-     },
-     "scorpio": {
-      "title": "tu mudanza se queda sin fecha",
-      "body": "Ya tienes todo listo, pero quien debe darte acceso aún no confirma cuándo."
+      "title": "te escucharon de verdad",
+      "body": "Alguien retoma eso que le contaste de pasada."
      },
      "sagittarius": {
-      "title": "reaparece alguien que te gustaba",
-      "body": "Te sigue atrayendo. Antes de retomar el contacto, piensa qué buscas."
-     },
-     "capricorn": {
-      "title": "aún no aceptan tus disculpas",
-      "body": "Te cuentan lo que les costó tu decisión. No quieren volver a lo de antes."
+      "title": "vuelve alguien que te gustaba",
+      "body": "Sigue importando por qué dejasteis de veros."
      },
      "aquarius": {
-      "title": "se adelantan a dar tu buena noticia",
-      "body": "Ya te piden detalles de planes que ni siquiera has cerrado."
+      "title": "cuentan tu noticia antes que tú",
+      "body": "Ya te preguntan por fechas que tú no has dado."
      },
      "pisces": {
-      "title": "acusas a quien no debías",
-      "body": "Repetiste una versión sin oír la otra. Un dato cambia quién dio su palabra."
-     }
-    },
-    "tr": {
-     "aries": {
-      "title": "takıldığın konuda yardım geliyor",
-      "body": "Sana gösteren kişi işi elinden almıyor. Asıl sınav, tek başına tekrar etmek."
-     },
-     "taurus": {
-      "title": "ailende kayırma kavga çıkarıyor",
-      "body": "Sende kusur bulan kişi, aynı şeyi yapan akrabanı savunuyor."
+      "title": "das por buena la versión equivocada",
+      "body": "Quien oyó la acusación aún no sabe qué pasó."
      },
      "gemini": {
-      "title": "kaybettiğin eşya ortaya çıkıyor",
-      "body": "Sapasağlam bulunuyor. Onu bulan kişi ne zamandır aradığını bilmiyor."
+      "title": "alguien encuentra lo que perdiste",
+      "body": "Quien lo encontró no sabe lo que significa para ti."
      },
      "cancer": {
-      "title": "yakın bir arkadaşlığın soğuyor",
-      "body": "Neden hep senin aradığını soruyorsun. Cevap kibar ama ortada bir plan yok."
-     },
-     "leo": {
-      "title": "başkaları adına karar vermişsin",
-      "body": "Saygı duyduğun biri bunu yüzüne söylüyor. Plana uyan herkes razı değilmiş."
-     },
-     "virgo": {
-      "title": "istediğin kursa kabul ediliyorsun",
-      "body": "Seni yaptıklarına bakıp seçtiler. İlk haftalarda senden ne bekleniyor?"
+      "title": "esa amistad depende de ti",
+      "body": "Te responde con educación, sin proponer veros."
      },
      "libra": {
-      "title": "evde ortak alan kavgası bitiyor",
-      "body": "Mesele kimin ne zaman sessizliğe ya da yalnız kalmaya ihtiyacı olduğu."
-     },
-     "scorpio": {
-      "title": "taşınman askıda kalıyor",
-      "body": "Sen hazırsın ama karşı taraf net bir tarih vermiyor. Bir tahminle düzenini bozma."
-     },
-     "sagittarius": {
-      "title": "itirazın arkadaşına dokunuyor",
-      "body": "Arkadaşlığınız bitmiyor ama ikiniz de o konuyu yeniden açmak istemiyorsunuz."
+      "title": "en casa recuperas la calma",
+      "body": "Di a qué horas necesitas que no te interrumpan."
      },
      "capricorn": {
-      "title": "özrün henüz kabul edilmiyor",
-      "body": "Seni dinliyor ama her şeyin eskisi gibi olmasına hazır olmadığını söylüyor."
+      "title": "no te aceptan las disculpas",
+      "body": "Por fin te cuentan qué daño hizo tu decisión."
      },
-     "aquarius": {
-      "title": "iyi haberin senden önce yayılıyor",
-      "body": "Tebrikler geliyor ama sana sorulan tarihleri sen bile kesinleştirmedin."
-     },
-     "pisces": {
-      "title": "kavgada yanlış kişiyi tutuyorsun",
-      "body": "Öteki tarafı dinlemeden bir suçlamayı tekrarladın. Şimdi eksik bilgi ortaya çıktı."
+     "scorpio": {
+      "title": "alguien te exige toda tu atención",
+      "body": "Le molestan tus otros planes, pero no se compromete."
      }
     },
     "ru": {
-     "aries": {
-      "title": "вам покажут, где вы застряли",
-      "body": "Трудный шаг за вас не сделают. Вот как понять, что вы его освоили."
-     },
      "taurus": {
-      "title": "в семье вспыхнет ссора",
-      "body": "Родственнику простят то, за что осуждали вас. Кто поддержит вас при всех?"
-     },
-     "gemini": {
-      "title": "найдётся то, что вы уже не ждали",
-      "body": "Пропажа нашлась в целости. О чём договориться, пока она у вас в руках?"
+      "title": "в семье к вам строже, чем к другим",
+      "body": "За тот же поступок другого оправдают."
      },
      "cancer": {
-      "title": "близкий друг отдалится",
-      "body": "Вы спросите, почему всегда пишете раньше. Ответ будет вежливым, но холодным."
-     },
-     "leo": {
-      "title": "вам скажут, в чём вы неправы",
-      "body": "Кто-то согласился с вашим планом, потому что при всех возражать было неловко."
-     },
-     "virgo": {
-      "title": "вас приняли на учёбу",
-      "body": "Вы заслужили это место. Узнайте, что от вас ждут уже в первый день."
+      "title": "в любви вы ждёте разного",
+      "body": "Частые встречи ещё не означают общих планов."
      },
      "libra": {
-      "title": "дома наконец станет спокойнее",
-      "body": "Договориться о тишине и личном времени проще, если назвать конкретные часы."
+      "title": "дома станет проще побыть в тишине",
+      "body": "Достаточно договориться, в какие часы вас не трогать."
      },
      "scorpio": {
-      "title": "переезд откладывается",
-      "body": "Новой даты пока нет. Что выяснить, прежде чем отказываться от нынешнего жилья?"
-     },
-     "sagittarius": {
-      "title": "спор с другом зайдёт слишком далеко",
-      "body": "Друг примет ваш ответ близко к сердцу. Как помириться, не меняя своего мнения?"
+      "title": "ревность испортит разговор",
+      "body": "Обычный вопрос прозвучит как обвинение."
      },
      "capricorn": {
       "title": "ваши извинения пока не примут",
-      "body": "Вас выслушают, но прежних отношений не вернуть одним разговором."
+      "body": "Вас выслушают, но одного разговора не хватит."
      },
      "aquarius": {
-      "title": "хорошую новость расскажут за вас",
-      "body": "Вас уже поздравляют и спрашивают о планах, которых вы ещё не утвердили."
+      "title": "вашу новость расскажут за вас",
+      "body": "Планы ещё не готовы, а вас уже о них спрашивают."
      },
      "pisces": {
-      "title": "вы встанете не на ту сторону",
-      "body": "Обещание давал не тот, кого вы обвинили. Извинений наедине не хватит."
+      "title": "в ссоре вы встанете не на ту сторону",
+      "body": "Вы поверите одной версии, не выслушав другую."
+     },
+     "aries": {
+      "title": "в любви вам пойдут навстречу",
+      "body": "Скажите прямо, чего вам хочется вдвоём."
+     },
+     "leo": {
+      "title": "вы не дали другим высказаться",
+      "body": "Кто-то согласился лишь потому, что спорить было неловко."
+     },
+     "gemini": {
+      "title": "вам вернут дорогую сердцу вещь",
+      "body": "Тот, кто её нашёл, не знает, как долго вы искали."
+     },
+     "virgo": {
+      "title": "вас слушали не из вежливости",
+      "body": "Вспомнят даже то, что вы упомянули вскользь."
+     },
+     "sagittarius": {
+      "title": "вы поспорите с другом",
+      "body": "Друг примет ваше возражение на свой счёт."
      }
     },
     "ar": {
      "aries": {
-      "title": "تتقن ما تعثرت في تعلّمه",
-      "body": "من يعلّمك لن يتولى عنك الجزء الصعب. أخبره أين تتعثر بالضبط."
+      "title": "تقترب ممن يعجبك حين تبادر",
+      "body": "الاهتمام موجود، لكن التلميح لن يرتّب لكما لقاءً."
      },
      "taurus": {
-      "title": "محاباة تشعل خلافًا في العائلة",
-      "body": "يدافع عن قريب فعل ما لامك عليه. لا تعوّل على من وافقك في السر."
-     },
-     "gemini": {
-      "title": "تجد ما ظننت أنه ضاع للأبد",
-      "body": "تجده سليمًا. رتّب لاستلامه قبل أن تضيف شيئًا إلى خطط السبت."
-     },
-     "cancer": {
-      "title": "صداقة وثيقة تفتر",
-      "body": "تسأل لماذا تبادر دائمًا. يأتيك رد مهذب لا يتضمن حتى اقتراحًا للقاء."
+      "title": "عائلتك تكيل بمكيالين",
+      "body": "من لامك على تصرّف يدافع عن قريب فعل الشيء نفسه."
      },
      "leo": {
-      "title": "أجبت عن غيرك فسايرك على مضض",
-      "body": "شخص تحترمه يصارحك بما حدث. أي جزء من الخطة لم يكن ليختاره؟"
+      "title": "تجيب عن غيرك قبل أن يتكلموا",
+      "body": "أحدهم وافقك لأن الاعتراض أمام الجميع كان محرجًا."
      },
      "virgo": {
-      "title": "تنال مقعدًا في الدورة التي أردتها",
-      "body": "قُبلت بجدارتك. اعرف ما ينتظرونه منك قبل أن تبدأ الاستعداد."
-     },
-     "libra": {
-      "title": "اتفاق يمنحك خصوصية في بيتك",
-      "body": "تحديد ساعات الهدوء أو الزيارة أنفع من طلب عام لا يعرف أحد متى يلتزم به."
+      "title": "يتذكّر من يعجبك تفصيلًا عنك",
+      "body": "ما ذكرته عرضًا يفتح بينكما حديثًا لم تتوقعه."
      },
      "scorpio": {
-      "title": "انتقالك إلى السكن الجديد يتأخر",
-      "body": "أنت جاهز للرحيل، لكن الموعد غير مؤكد. لا تلغ ترتيباتك الحالية."
-     },
-     "sagittarius": {
-      "title": "خلاف يهز صداقتك ولا ينهيها",
-      "body": "صديقك يأخذ اعتراضك على محمل شخصي. لا تحوّل النقاش إلى تبادل للعيوب."
-     },
-     "capricorn": {
-      "title": "اعتذارك لا يُقبل بعد",
-      "body": "يخبرك بما كلّفه قرارك. إن وعدت بإصلاح شيء، فحدّد موعدًا ونفّذ وعدك."
+      "title": "الغيرة تجعل السؤال اتهامًا",
+      "body": "أحدكما يستجوب الآخر بدل أن يسمع ما عنده."
      },
      "aquarius": {
       "title": "خبرك السار ينتشر قبل أن تعلنه",
-      "body": "من فرح لك سبقك إلى إعلانه. الآن يسألك الناس عن خطط لم تحسمها."
+      "body": "تتلقى التهاني والأسئلة عن خطط لم تحسمها بعد."
      },
      "pisces": {
-      "title": "تدافع عن الشخص الخطأ",
-      "body": "كررت روايته قبل أن تسمع الطرف الآخر. الاعتذار على انفراد لا يكفي."
+      "title": "مقارنة بشريك سابق تفسد الحديث",
+      "body": "يصعب قول ما تريده حين يتحول الكلام إلى منافسة."
+     },
+     "libra": {
+      "title": "تستمتع بالغزل من جديد",
+      "body": "دع ترتيبات الأسبوع جانبًا واختر مكانًا مختلفًا للقاء."
+     },
+     "sagittarius": {
+      "title": "يعود انجذاب قديم في توقيت سيئ",
+      "body": "قبل أن تستأنف التواصل، تذكّر لماذا توقف أول مرة."
+     },
+     "cancer": {
+      "title": "صداقة تفتر لأنك تبادر وحدك",
+      "body": "تسأل صديقك عن السبب، فلا يقترح حتى موعدًا للقاء."
+     },
+     "capricorn": {
+      "title": "لا يكفي اعتذارك لإنهاء الخلاف",
+      "body": "يخبرك من آذيته بما كلّفه قرارك، ثم يتوقف الحديث."
+     },
+     "gemini": {
+      "title": "تستعيد شيئًا عزيزًا ظننت أنه ضاع",
+      "body": "من وجده لا يعرف كم طال بحثك عنه."
+     }
+    },
+    "tr": {
+     "taurus": {
+      "title": "ailende kavga çıkıyor",
+      "body": "Sana kızdıkları şeyi akrabanda savunuyorlar."
+     },
+     "libra": {
+      "title": "flört etmek yeniden kolay geliyor",
+      "body": "Gündelik işleri konuşmadığınızda sohbet değişiyor."
+     },
+     "sagittarius": {
+      "title": "eskiden hoşlandığın biri dönüyor",
+      "body": "Konuşmak cazip ama eski mesele hâlâ duruyor."
+     },
+     "pisces": {
+      "title": "dinlemeden taraf tutuyorsun",
+      "body": "Eksik bilgi ortaya çıkıyor; suçlamanı herkes duydu."
+     },
+     "leo": {
+      "title": "ilgine sıcak karşılık alıyorsun",
+      "body": "Söyleyeceğini baş başa kaldığınız ana sakla."
+     },
+     "gemini": {
+      "title": "aşkta net bir cevap alıyorsun",
+      "body": "O ne istediğini söylüyor. Sen hâlâ saklıyor musun?"
+     },
+     "virgo": {
+      "title": "sevdiğin kişi anlattığını unutmamış",
+      "body": "Sen laf arasında anlattın, bu kez konuyu o açıyor."
+     },
+     "scorpio": {
+      "title": "aşkta kıskançlık huzurunu kaçırıyor",
+      "body": "Merak etmekle hesap sormak aynı şey değil."
+     },
+     "capricorn": {
+      "title": "özürle konu kapanmıyor",
+      "body": "Seni dinliyor, bu kez neye kırıldığını da söylüyor."
+     },
+     "aquarius": {
+      "title": "iyi haberini başkası duyuruyor",
+      "body": "Tebrik edenlere planlarını anlatmak zorunda değilsin."
+     },
+     "cancer": {
+      "title": "aşkta onun istediği sana yetmiyor",
+      "body": "Sık görüşmeniz onun da ciddi düşündüğünü göstermez."
+     },
+     "aries": {
+      "title": "o da seni istiyor",
+      "body": "İma etmeyi bırak, gününü söyle."
      }
     }
    }
@@ -2010,252 +1998,244 @@
    "push": {
     "en": {
      "aries": {
-      "title": "the host chose not to invite you",
-      "body": "People talk as if you wouldn't have wanted to come. Who should you ask?"
+      "title": "you were left off the guest list",
+      "body": "The host had room and decided not to ask you."
      },
      "taurus": {
-      "title": "your future together gets a date",
-      "body": "They bring up the first step themselves. Find out what matters most to them."
-     },
-     "gemini": {
-      "title": "a relative tells you what was left out",
-      "body": "One detail changes a judgment you've held for years. Did they see it firsthand?"
+      "title": "they bring up a future with you",
+      "body": "They've already thought about the first step."
      },
      "cancer": {
-      "title": "the fix at home finally holds",
-      "body": "You get an hour back. It doesn't have to go to another job around the house."
+      "title": "they say what they like about you",
+      "body": "They say it plainly. Don't laugh it off."
      },
      "leo": {
-      "title": "what you lent comes back damaged",
-      "body": "The borrower acts as if it was already worn. What do you ask them to cover?"
+      "title": "jealousy spoils an easy chat",
+      "body": "How they treat you matters more than who gets attention."
      },
      "virgo": {
-      "title": "you're asked to keep a secret",
-      "body": "It affects someone you care about. How long do they expect you to stay quiet?"
-     },
-     "libra": {
-      "title": "first place is yours",
-      "body": "You did one thing differently from everyone else. Don't call it luck."
+      "title": "someone asks you to keep a secret",
+      "body": "Keeping it quiet is one thing. Lying is another."
      },
      "scorpio": {
-      "title": "a relative threatens to cut you off",
-      "body": "They want a say in a choice that's yours. Find out what refusing would cost."
+      "title": "your pay comes up short",
+      "body": "Find out what they took off before you take more work."
      },
      "sagittarius": {
-      "title": "you meet someone you want as a friend",
-      "body": "Neither of you wants the conversation to end. Make a plan before you part."
-     },
-     "capricorn": {
-      "title": "a service you count on shuts down",
-      "body": "You find out too late to use it once more. What do you need the replacement for?"
-     },
-     "aquarius": {
-      "title": "the plan fails where you said it would",
-      "body": "Now they want your advice. Find out whether they're willing to change the plan."
+      "title": "a new friendship starts today",
+      "body": "Neither of you wants the conversation to end."
      },
      "pisces": {
-      "title": "someone breaks a long silence",
-      "body": "You're glad to hear from them. They want to skip over why they disappeared."
+      "title": "they skip over why they went quiet",
+      "body": "You're glad they're back. You still have a question."
+     },
+     "capricorn": {
+      "title": "you want different things from love",
+      "body": "One good evening won't change what either of you wants."
+     },
+     "aquarius": {
+      "title": "you nearly miss a sign they care",
+      "body": "Their effort is easy to miss if you expect a big gesture."
+     },
+     "libra": {
+      "title": "you see a new side of your date",
+      "body": "What they do for fun tells you more than small talk."
+     },
+     "gemini": {
+      "title": "different tastes make for a fun date",
+      "body": "Take turns picking what to do instead of settling."
      }
     },
     "tr": {
      "aries": {
-      "title": "seni buluşmaya çağırmadılar",
-      "body": "Düzenleyen kişi seni bilerek çağırmadı. Giden herkes bu kararı vermedi."
-     },
-     "taurus": {
-      "title": "ortak geleceğiniz şekilleniyor",
-      "body": "Bu kez konuyu o açıyor ve atmaya hazır olduğu ilk adımı söylüyor."
-     },
-     "gemini": {
-      "title": "aile hikâyesinin eksik yanı çıktı",
-      "body": "Bir akrabanın anlattığı ayrıntı, yıllardır yargıladığın bir kararı değiştiriyor."
-     },
-     "cancer": {
-      "title": "evdeki aksaklık sonunda giderildi",
-      "body": "Geçici çözüme artık gerek yok. Ertelediğin işe ayıracak bir saatin var."
-     },
-     "leo": {
-      "title": "ödünç verdiğin eşya hasarlı döndü",
-      "body": "Ödünç alan kişi hasar zaten varmış gibi konuşuyor. Zarar hâlâ ortada."
+      "title": "seni buluşmaya çağırmıyorlar",
+      "body": "Üstelik sanki sen gitmek istememişsin gibi konuşuyorlar."
      },
      "virgo": {
-      "title": "senden bir sır saklamanı istiyor",
-      "body": "Konu değer verdiğin biri. Senden susmanı değil, bilmiyormuş gibi yapmanı istiyor."
-     },
-     "libra": {
-      "title": "yarışmayı sen kazandın",
-      "body": "Seni birinci yapan şans değil, diğerlerinden farklı yaptığın şey."
+      "title": "senden bir sır saklamanı istiyorlar",
+      "body": "Üstelik hiçbir şey bilmiyormuş gibi davranman bekleniyor."
      },
      "scorpio": {
-      "title": "akraban desteğini kesmekle tehdit ediyor",
-      "body": "Dediğini yapmazsan yardımı keseceğini söylüyor. Blöf diye geçiştirme."
-     },
-     "sagittarius": {
-      "title": "bir sohbetten dostluk doğuyor",
-      "body": "İkiniz de sohbet bitsin istemiyorsunuz. Bir daha görüşmeyi lafta bırakma."
+      "title": "anlaştığından az para yatıyor",
+      "body": "Yeni bir iş almadan önce bu kesintiyi konuş."
      },
      "capricorn": {
-      "title": "güvendiğin hizmet artık yok",
-      "body": "Son kez yararlanmak için geç kaldın. Alternatif ya daha pahalı ya daha uzak."
-     },
-     "aquarius": {
-      "title": "uyarında haklı çıktın ama geç",
-      "body": "Seni dinlemeyen kişi şimdi ne yapacağını soruyor. İlk planı kurtarmak için geç."
+      "title": "aşkta beklentileriniz uyuşmuyor",
+      "body": "Bir kez daha görüşmek aranızdaki farkı kapatmıyor."
      },
      "pisces": {
-      "title": "özlediğin kişiden ses çıktı",
-      "body": "Neden ortadan kaybolduğunu söylemeden kaldığınız yerden devam etmek istiyor."
+      "title": "özlediğin kişi sessizliği bozuyor",
+      "body": "Neden kaybolduğunu söylemeden kaldığı yerden başlıyor."
+     },
+     "gemini": {
+      "title": "zevkleriniz ayrı, buluşma güzel",
+      "body": "Bu kez ortak bir zevk bulmaya çalışmak şart değil."
+     },
+     "cancer": {
+      "title": "sende neyi sevdiğini söylüyor",
+      "body": "Sen de bir şey söylemek istiyorsan şakaya vurma."
+     },
+     "sagittarius": {
+      "title": "buluşma teklifin karşılık buluyor",
+      "body": "Bu kez ne istediğini şakaya vurmadan söyle."
+     },
+     "libra": {
+      "title": "aşkta farklar bu kez işe yarıyor",
+      "body": "İyi bir buluşma için aynı şeyleri sevmeniz şart değil."
+     },
+     "aquarius": {
+      "title": "dinlemediler, şimdi akıl soruyorlar",
+      "body": "Planı değiştirmek mi, yükü sana bırakmak mı istiyorlar?"
+     },
+     "taurus": {
+      "title": "o da seninle gelecek kurmak istiyor",
+      "body": "Konuyu o açıyor. Peki ikinizin önceliği aynı mı?"
+     },
+     "leo": {
+      "title": "kıskançlığın sohbeti geriyor",
+      "body": "Onun kiminle konuştuğu sana olan ilgisini göstermez."
      }
     },
     "es": {
-     "aries": {
-      "title": "te dejan fuera de la reunión",
-      "body": "No fue un despiste. Los demás hablan como si no hubieras querido ir."
-     },
-     "taurus": {
-      "title": "vuestro plan de futuro toma forma",
-      "body": "Sin que se lo pidas, te dice qué paso está dispuesta a dar. Falta ponerle fecha."
-     },
-     "gemini": {
-      "title": "no te contaron todo en tu familia",
-      "body": "Alguien que estuvo allí te da un detalle que cambia cómo ves una vieja decisión."
-     },
      "cancer": {
-      "title": "por fin funciona el arreglo en casa",
-      "body": "Esta vez aguanta el uso diario. Recuperas una hora que no le debes a la casa."
+      "title": "te dicen qué les gusta de ti",
+      "body": "No le quites importancia con un chiste."
      },
      "leo": {
-      "title": "vuelve estropeado lo que prestaste",
-      "body": "Quien te lo devuelve dice que ya estaba así. Reponerlo no es tan fácil."
+      "title": "te devuelven roto lo que prestaste",
+      "body": "Quien lo rompió habla como si ya estuviera así."
      },
      "virgo": {
-      "title": "te piden que guardes un secreto",
-      "body": "Afecta a alguien que te importa. Hay un límite entre callar y mentir."
-     },
-     "libra": {
-      "title": "quedas en primer lugar",
-      "body": "No fue cuestión de suerte. Ganaste por hacer algo distinto a los demás."
+      "title": "te piden guardar un secreto",
+      "body": "Esperar a que lo cuente no es lo mismo que mentir."
      },
      "scorpio": {
-      "title": "un familiar te da un ultimátum",
-      "body": "Amenaza con retirarte una ayuda si no cedes en una decisión que te toca a ti."
+      "title": "te pagan menos de lo pactado",
+      "body": "Aclara qué falta antes de aceptar otro encargo."
      },
      "sagittarius": {
-      "title": "empieza una amistad",
-      "body": "Ninguno quiere dar por acabada la charla. Un plan con fecha vale más que un ya veremos."
-     },
-     "capricorn": {
-      "title": "cierra un servicio que necesitas",
-      "body": "Te enteras tarde. La alternativa te cuesta más dinero o más tiempo."
-     },
-     "aquarius": {
-      "title": "el plan falla como advertiste",
-      "body": "Quien no te hizo caso ahora te pide consejo. Eso no te obliga a arreglarlo."
+      "title": "una charla acaba en amistad",
+      "body": "Os cuesta despediros. Falta poner fecha para veros."
      },
      "pisces": {
-      "title": "vuelve a buscarte tras el silencio",
-      "body": "Echabas de menos a esa persona, pero quiere retomar el trato sin decir por qué se fue."
+      "title": "te escribe quien dejó de dar señales",
+      "body": "Quiere retomar el trato sin decir por qué desapareció."
+     },
+     "gemini": {
+      "title": "una cita va mejor de lo esperado",
+      "body": "Lo mejor sale de lo que no tenéis en común."
+     },
+     "capricorn": {
+      "title": "te toca repetir parte del trabajo",
+      "body": "El fallo es tuyo. No prometas arreglarlo deprisa."
+     },
+     "taurus": {
+      "title": "alguien te busca para hablar a solas",
+      "body": "Hasta ahora solo habíais hablado en grupo."
+     },
+     "aquarius": {
+      "title": "te piden consejo demasiado tarde",
+      "body": "Antes de ayudar, pregunta qué piensan cambiar."
+     },
+     "aries": {
+      "title": "te dejan fuera de una reunión",
+      "body": "No todos los que van decidieron dejarte fuera."
      }
     },
     "ar": {
-     "aries": {
-      "title": "منظّم اللقاء يستبعدك",
-      "body": "كان بإمكانه دعوتك واختار ألّا يفعل. لا تحمّل كل من سيحضر مسؤولية قراره."
-     },
-     "taurus": {
-      "title": "ما تمنّيته معه يصير خطة",
-      "body": "هذه المرة هو من يقترح الخطوة الأولى. بقي أن تتفقا على ما يهمّ كلًا منكما."
-     },
      "gemini": {
-      "title": "تفصيل غائب يغيّر حكاية عائلية",
-      "body": "قريب كان حاضرًا يروي ما يغيّر حكمك على قرار اتُّخذ قبل سنوات."
+      "title": "قريب يكشف ما غاب عن رواية العائلة",
+      "body": "تفصيل لم تسمعه من قبل يغيّر حكمك على قرار قديم."
      },
      "cancer": {
-      "title": "عطل البيت يُصلح أخيرًا",
-      "body": "الحل هذه المرة يصمد مع الاستخدام. والساعة التي استعدتها ليست لواجب منزلي آخر."
-     },
-     "leo": {
-      "title": "ما أعرته يعود إليك تالفًا",
-      "body": "من استعاره يتصرّف كأن التلف قديم. واستبداله ليس سهلًا ولا رخيصًا."
-     },
-     "virgo": {
-      "title": "يطلب منك كتمان سر يمسّ عزيزًا عليك",
-      "body": "يريدك أن تتصرّف كأنك لا تعرف شيئًا. إلى متى يتوقّع منك السكوت؟"
-     },
-     "libra": {
-      "title": "المركز الأول لك على غير توقّع",
-      "body": "اختيارك طريقة مختلفة هو ما حسم النتيجة. لا تنسب الفوز إلى الحظ."
+      "title": "أحدهم يظهر إعجابه بك بوضوح",
+      "body": "لا تحتاج إلى تخمين ما يعنيه، فلا ترد بمزحة."
      },
      "scorpio": {
-      "title": "قريب يهدّد بقطع مساعدته عنك",
-      "body": "يربط المساعدة بقرار يخصّك وحدك. قبل أن تردّ، اعرف كلفة فقدانها."
-     },
-     "sagittarius": {
-      "title": "صداقة تبدأ بحديث لا تريد إنهاءه",
-      "body": "حتى نقاط الخلاف تزيد فضولكما. لا تترك اللقاء الثاني بلا موعد."
+      "title": "يصلك أجر أقل مما اتفقت عليه",
+      "body": "لا تقبل مهمة أخرى قبل أن تعرف لماذا نقص المبلغ."
      },
      "capricorn": {
-      "title": "تتوقّف خدمة تعتمد عليها",
-      "body": "البديل أغلى أو أبعد. حاجتك إليه هذا الأسبوع لا تبرّر الدفع مقدمًا لفترة طويلة."
-     },
-     "aquarius": {
-      "title": "تجاهلوا تحذيرك والآن يطلبون رأيك",
-      "body": "فات أوان إنقاذ الخطة. اسأل عمّا سيغيّرونه قبل أن تقبل بإصلاحها."
+      "title": "تختلفان على ما تريدانه من العلاقة",
+      "body": "لقاء آخر لا يحسم الخلاف على ما يريده كل منكما."
      },
      "pisces": {
-      "title": "من اشتقت إليه يتصل بعد صمت طويل",
-      "body": "يريد أن تتابعا من حيث توقفتما من دون أن يشرح غيابه. لا تتجاوز هذا السؤال."
+      "title": "يتصل بك من انقطع عنك طويلًا",
+      "body": "يريد أن تتابعا من حيث توقفتما من دون أن يشرح غيابه."
+     },
+     "aries": {
+      "title": "شريكك يقف معك في نقاش صعب",
+      "body": "حسبت أنك ستدافع عن نفسك وحدك. ماذا تريد منه الآن؟"
+     },
+     "leo": {
+      "title": "الغيرة تعكّر حديثك مع شريكك",
+      "body": "انزعاجك من الاهتمام الذي ناله لا يعني أنه أخطأ."
+     },
+     "sagittarius": {
+      "title": "تنسجم مع شخص بالكاد تعرفه",
+      "body": "كلاكما يريد إطالة الحديث. هل تقترح موعدًا آخر؟"
+     },
+     "taurus": {
+      "title": "تبدآن التخطيط لمستقبل يجمعكما",
+      "body": "هو من فتح الحديث. قل له ما يهمك أكثر في الخطة."
+     },
+     "libra": {
+      "title": "اختلافكما يجعل الموعد أمتع",
+      "body": "اترك لمن معك فرصة أن يضيف شيئًا لم تخطّط له."
+     },
+     "virgo": {
+      "title": "سر يخص شخصًا عزيزًا يضعك في حرج",
+      "body": "من أسرّ لك لا يطلب الصمت فقط، بل أن تتظاهر بالجهل."
+     },
+     "aquarius": {
+      "title": "أحدهم يتقرّب منك دون أن تنتبه",
+      "body": "تصرّف بسيط منه يستحق اهتمامك أكثر من كلامه."
      }
     },
     "ru": {
-     "aries": {
-      "title": "вас не позвали на встречу",
-      "body": "Организатор решил вас не звать. Остальные говорят так, будто вы и не хотели идти."
-     },
-     "taurus": {
-      "title": "ваш общий план сдвинется с места",
-      "body": "Вам не придётся заводить разговор: другой человек уже продумал первый шаг."
-     },
-     "gemini": {
-      "title": "вам раскрывают семейную тайну",
-      "body": "Одна деталь меняет взгляд на решение, которое вы осуждали годами."
-     },
-     "cancer": {
-      "title": "дома устранят давнюю поломку",
-      "body": "Временное решение больше не нужно. У вас освободится целый час без перерывов."
-     },
-     "leo": {
-      "title": "одолженную вещь вернут испорченной",
-      "body": "Вам скажут, что так и было. Заменить вещь дорого или трудно."
-     },
      "virgo": {
-      "title": "вам доверили неудобную тайну",
-      "body": "Она касается близкого. От вас ждут, что вы будете делать вид, будто ничего не знаете."
-     },
-     "libra": {
-      "title": "вы займёте первое место",
-      "body": "Вы не рассчитывали выиграть. Вас выделило решение, которого другие не приняли."
-     },
-     "scorpio": {
-      "title": "вам грозят отказать в помощи",
-      "body": "Родственник требует, чтобы вы поступили по его воле. Не считайте это блефом."
+      "title": "вас просят хранить чужую тайну",
+      "body": "Промолчать и соврать за другого — разные вещи."
      },
      "sagittarius": {
       "title": "у вас завязывается новая дружба",
-      "body": "Разговор не хочется заканчивать ни вам, ни собеседнику. Что предложите на прощание?"
-     },
-     "capricorn": {
-      "title": "ваш привычный сервис закрывается",
-      "body": "В последний раз им уже не воспользоваться. Замена дороже или дальше."
-     },
-     "aquarius": {
-      "title": "вас просят исправить чужой просчёт",
-      "body": "Ваше предупреждение подтвердилось, когда спасать прежний план уже поздно."
+      "body": "Вам обоим не хочется заканчивать разговор."
      },
      "pisces": {
-      "title": "тот, кто пропал, снова на связи",
-      "body": "Вы рады снова общаться, а человек не объясняет, почему так долго молчал."
+      "title": "с вами свяжутся после долгой паузы",
+      "body": "Человек хочет общаться как раньше, без объяснений."
+     },
+     "taurus": {
+      "title": "с вами хотят поговорить наедине",
+      "body": "До сих пор вы общались с этим человеком только в компании."
+     },
+     "gemini": {
+      "title": "семейная история оказалась неполной",
+      "body": "Очевидец объяснит поступок, который вы годами осуждали."
+     },
+     "cancer": {
+      "title": "вы нравитесь, и это уже не намёк",
+      "body": "Если это взаимно, шутка только собьёт с толку."
+     },
+     "leo": {
+      "title": "вы видите соперников там, где их нет",
+      "body": "Прежде чем обвинять, разберитесь, что вас задело."
+     },
+     "libra": {
+      "title": "вас сблизит то, в чём вы разные",
+      "body": "На свидании есть место и плану, и сюрпризу."
+     },
+     "scorpio": {
+      "title": "в семье вам ставят ультиматум",
+      "body": "Откажетесь уступить — рискуете остаться без помощи."
+     },
+     "aries": {
+      "title": "вас не позвали на встречу",
+      "body": "О ней говорят при вас, будто вы и не хотели идти."
+     },
+     "capricorn": {
+      "title": "вам непросто договориться о встречах",
+      "body": "Дело не в дате, а в том, чего вы ждёте друг от друга."
      }
     }
    }
