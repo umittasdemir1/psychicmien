@@ -217,7 +217,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       - [x] Site, üyelik sunucusu, panel ve testleri yazıldı; sandbox'ta denendi (eşitleme, sepet toplamları beş para biriminde kuruşu kuruşuna, liralı ödeme ve kısmi iade, kod).
       - [x] Yayında: site, API (migration 0030), panel.
       - [x] Fiyatlar Ümit'in tablosundan girildi (Panel → Ürünler → Fiyat listesi); Whop'ta 26 okuma ve iki üyelik beş para biriminde. Bir para birimi ancak bütün okumalarda ve iki üyelikte fiyatı varsa açılır; o zamana kadar herkes dolar öder.
-- [ ] #76 **[Ben]** Whop Destek'e sor (#22 ile birlikte): Türkiye'deki bankaya lira bakiyesi çevrilmeden çekilebiliyor mu (belgelerde yok).
+- [x] #76 Lira bakiyesini Türkiye'deki bankaya çekmek: sorulmayacak, Ümit parayı Solana ile çekecek (2026-12-25).
 - Şimdilik yok: Whop reklamları ve reklam takibi (bütçe olunca), ücretsiz deneme, PayPal (30.000 $ satış şartı), taksit (kategoriye kapalı). Erken itiraz uyarısı olduğu gibi kalır: uyarı başına 29 $, 500 $ altını otomatik iade eder, ama yeni hesabı korur; satış geçmişi oluşunca yeniden bakılır.
 
 ## 5. İçerik (arama trafiği)
