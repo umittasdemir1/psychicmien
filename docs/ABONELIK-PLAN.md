@@ -155,7 +155,7 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 ### 7. Açılış
 - [ ] 7.0 Pusula Okuması'nın yazım kalıbı yapılmadı (Ümit, 2026-12-25: "uğraşma, canlıya geçelim"); okuma genel okuma kalıbıyla yazılır.
 - [x] 7.1 **[Ben]** Herkese birden açıldı (Ümit, 2026-12-25). Whop: `plan_Spf68IDlY6UO2` (Plus), `plan_F1qm6uhWsUFSs` (Premium).
-- [ ] 7.2 **[Sen]** Gerçek kartla üye ol, Pusula Okuması iste, indirimli okuma al, yükselt, iptal et.
+- [x] 7.2 (2026-12-25, Whop deneme ortamında, gerçek kodla) Üye ol, Pusula Okuması iste, indirimli okuma al, yükselt, iptal et, iade.
 - [ ] 7.3 **[Ben]** Herkese açılır; ilk ay ödemeler, haklar ve yenilemeler izlenir.
 
 ## 9. Sonraya bırakılanlar

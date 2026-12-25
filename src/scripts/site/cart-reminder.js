@@ -64,7 +64,7 @@ function fitPic() {
     box.style.setProperty("--pic", `${h}px`);
   }
 }
-addEventListener("resize", () => { if (!box?.hidden) { box.style.removeProperty("--pic"); fitPic(); } });
+addEventListener("resize", () => { if (box && !box.hidden) { box.style.removeProperty("--pic"); fitPic(); } });
 
 const busy = () => menu?.open || !!document.querySelector("dialog[open]");
 

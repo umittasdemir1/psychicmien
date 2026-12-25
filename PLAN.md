@@ -23,8 +23,12 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Ben]** Whop'ta satırlar okunaklı (2026-12-21): her satır okumanın adı, adedi, ara toplamı ve indirimi; yanıtlar
       metadata'da numaralı (`1_name`, `1_questions`…). Ama ödenmiş **iki farklı okumalı** sepet yok: WS5ZFBGP tek okuma
       (×1); ×3'lük deneme ödenmemiş (open). [0b.1]
-- [ ] #1 **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
+- [x] #1 (2026-12-25, Whop deneme ortamında; gerçek para geçmedi) **[Sen]** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı indirim kodu ile küçük gerçek ödeme, sonra iade.
       **[Ben]** Whop'ta satırlar ve kodun karışık sepette nasıl uygulandığı. [0b.1, 0b.2]
+      Sonuç: kod yalnız bağlı olduğu okumanın satırından düşer; okumaya özel indirim Whop fiyatını taşır (8,75 → 7,00 $); boş bırakılan soru "Blind"
+      gider; reddedilen karttan sonra aynı formda başka kartla ödenir; iki kez gelen olay tek sipariş, iki kez basılan iade tek iade. Avro ile ödenince
+      toplam 1 sent oynayabilir (sayfa 28,87, Whop 28,88). Whop'un kendi form yazıları: "kart reddedildi" satırı Türkçe formda da İngilizce;
+      e-postadan sonra açılan Whop giriş kodu penceresini kapatan bir ayar belgelerinde yok.
 - [x] #64 **[Ben]** (2026-12-24) 26 okumanın adı, alt satırı, açıklaması ve etiketleri beş dilde yeniden yazıldı (Google önerilerinden kelimeler); her biri ayrı arama
       niyeti, cevapla başlayan açılış (sayfanın arama açıklaması), sorular, "hangi fal sana uygun". Kurallar: `docs/SEO-GEO.md` → "Reading texts".
 - [x] #63 **[Ben]** (2026-12-24) Her adet 3 soru daha ve bir okuma boyu daha uzun metin; bir okumadan en çok 3 adet (`src/scripts/questions.js`,
@@ -90,7 +94,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       bekleyen iade, üyeler), Siparişler (filtre, arama; tek sipariş: okumalar, gönderilen bilgiler, ödeme), İade
       talepleri (iki dokunuşla tek tuşla iade Whop'tan, reddet), Üyeler (sipariş, harcama). Test + build geçti.
 - [x] **[Ben]** 1. aşama yayında (2026-12-21): panele `WHOP_API_KEY` secret'ı, `npm run cf:deploy` (sürüm 1d237d71).
-- [ ] #7 **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene.
+- [ ] #7 **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene
+      (iade kodu deneme ortamında çalıştı, 2026-12-25; canlı Whop anahtarının iade yetkisi ancak gerçek iadede görülür).
 - [x] **[Ben]** İndirimler ve kuponlar (2026-12-21, panel D67): mağaza indirimi tek yerden (panel → `sales` → eşitleme
       `sale.json` + Whop fiyatları birlikte; Etsy'den ayrı); kupon kampanyaları: herkese açık kod ya da gruptaki her üyeye
       tek kullanımlık kendi kodu (sepet, favori, yeniden gel, hoş geldin, doğum günü, teşekkür, özür, pazarlama), yüzde ya
@@ -176,7 +181,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Sen]** (2026-12-22) Test siparişiyle okuma e-postası denendi: orders@ ve Hotmail'e geldi (Hotmail birkaç dakika geç).
 - [x] **[Ben]** Sipariş e-postaları: müşteriye sipariş onayı, iade talebi alındı, iade yapıldı, iade talebi reddedildi (5 dilde);
       orders@wizyclub.com'a yeni sipariş, iade, itiraz, okuma yazılamadı, teslim sözü geçti. Her biri bir kez gider.
-- [ ] #6 **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
+- [x] #6 (2026-12-25: deneme ortamındaki ödemede gerçek sipariş koduyla ikisi de doğru yazıldı; kutuya ulaşması 2026-12-24 deneme siparişinde görüldü) **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
 - [x] **[Ben]** (2026-12-22) Asistan WizyClub'ın kişisel verilerini de görüyor (`WIZY_PERSONAL` açık, panel D73; sahibin kararı).
 - [x] #40 **[Sen + Ben]** (yayınlandı 2026-12-25; panel WizyClub okumalarını 30 gün sonra siler (D83)) **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
       Acil: politika şu an "sorunu, fotoğraflarını, okumanı veri sağlayıcılara vermeyiz, otomatik sistemleri eğitmekte
@@ -190,7 +195,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
 - [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
-- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; kalan: gerçek kartla deneme, ilk yenileme ve iade, Whop'un kendi e-postaları): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
+- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme, Whop'un kendi e-postaları): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
 - [ ] #36 Sonra: makbuz tamamen WizyClub'ın, Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
 

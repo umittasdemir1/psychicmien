@@ -4,16 +4,14 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 68
+Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
 
 ## Senin işlerin
 
-- [ ] **1. Sepet denemesi:** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı kodla küçük gerçek ödeme, sonra iade. Whop tarafına Claude bakar.
 - [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
 - [ ] **65. Otomatik kuponları aç:** Panel → WizyClub → İndirimler → Otomatik kuponlar; indirimlere bak, istediğini aç.
 - [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
 - [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın).
-- [ ] **6. Sipariş e-postaları kontrolü:** Gerçek ödemede orders@ adresine ve müşteriye e-posta geliyor mu. 1 numarayla birlikte bakılır.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
@@ -39,7 +37,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 68
 - [ ] **32. Üyelik için otomatik testler:** Giriş kodu, deneme sınırı, Google girişi, silinen hesap.
 - [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
-- [ ] **35. Aboneliği dene:** Plus ve Premium 25 Aralık'ta herkese açıldı. Kendi kartınla üye ol, Pusula Okuması iste, indirimli okuma al, iptal et; ilk yenilemelere Claude bakar.
+- [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır) ve Whop'un kendi e-postaları.
 - [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
@@ -61,6 +59,8 @@ Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 68
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **1. Sepet denemesi** (2026-12-25): Whop'un deneme ortamında, gerçek para geçmeden: üç farklı okuma (birinden 2 adet), okumaya bağlı kod, reddedilen kart ve iade doğru çalıştı.
+- [x] **6. Sipariş e-postaları** (2026-12-25): Deneme ödemesinde müşteriye ve orders@ adresine doğru e-postalar hazırlandı; aynı e-postaların kutuya ulaştığı 24 Aralık'taki deneme siparişinde görülmüştü.
 - [x] **28. Okumaya özel form ve indirim** (2026-12-25): Her okumanın kendi formu var; panelden tek bir okumaya indirim verilebiliyor.
 - [x] **40. Gizlilik politikası ve şartlar:** okumanın nasıl hazırlandığı ve bilgilerin kimlerce işlendiği beş dilde düzeltildi; panel, okumaları gönderdikten 30 gün sonra siliyor (2026-12-25).
 - [x] **58. Gizlilik politikasına bildirimler:** beş dilde yazıldı (2026-12-25).
