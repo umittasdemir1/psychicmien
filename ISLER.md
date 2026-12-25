@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 66
+Son güncelleme: 2026-12-25 · Açık iş: 42 · Sıradaki yeni numara: 67
 
 ## Senin işlerin
 
@@ -64,6 +64,7 @@ Son güncelleme: 2026-12-24 · Açık iş: 42 · Sıradaki yeni numara: 66
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **66. Sabah burç bildirimi vurucu oldu** (2026-12-25): Üyeye adıyla sesleniyor; günün en çarpıcı konusunu kısa ve merak uyandıran iki satırda söylüyor, beş dilde.
 - [x] **27. Otomatik kuponlar** (2026-12-24): Bekleyen sepet, doğum günü ve uzun süredir gelmeyen üyeye kendiliğinden kod; e-posta yalnız bülteni isteyene gider. Üçü de kapalı bekliyor (65).
 - [x] **64. Okumaların adları ve metinleri yenilendi** (2026-12-24): 26 okumanın adı, alt satırı, açıklaması ve arama kelimeleri beş dilde Google ve yapay zekâ aramaları için yeniden yazıldı; hepsinin kendi konusu var, eski adresler yenisine gidiyor.
 - [x] **9. Okumaların kapanış metni** (2026-12-24): Yeni kapanış, %25 kupon (COMEBACK25VIP) ve okumanın türüne göre site önerileri kaydedildi.

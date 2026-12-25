@@ -44,6 +44,9 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
     today and the two days after, and each page turns to the new day by itself at midnight (`NextDay.astro`), as GitHub
     starts scheduled jobs hours late (2026-12-23). A sign's day has four parts (overall, love, work and money, mood) and
     the day's best matches (`matchesOfDay()`, worked out, not written); each sign also has `/horoscope/{sign}/tomorrow/`.
+    The morning notification has words of its own (user's choice, 2026-12-25; `push` in the same file, written in each language from that
+    language's texts): a verdict of at most 40 characters after the member's first name (a guest's sign), then a catch of at most 90 that
+    makes them open the text, and nothing the text does not hold.
   After committing, each job calls `.github/workflows/deploy.yml`, which also runs on every push to `main`.
 - **No Etsy** (user's rule, 2026-12-22): the site never calls Etsy's API, links to Etsy, loads Etsy's pictures or names a
   marketplace in its words, and nothing reads the panel's Etsy data (its D1 or OAuth token). Every picture is on

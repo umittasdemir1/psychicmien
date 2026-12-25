@@ -17,6 +17,8 @@ export interface HoroscopeDay {
   date: string;
   generatedAt: string;
   texts: Partial<Record<Locale, Partial<Record<SignSlug, HoroscopeText>>>>;
+  /** The morning notification; its title goes on after the reader's name ("…, money is leaving today"). */
+  push?: Partial<Record<Locale, Partial<Record<SignSlug, { title: string; body: string }>>>>;
 }
 
 /** Whose midnight counts: one clock where a language's readers share it, otherwise each visitor's own. */
@@ -67,8 +69,8 @@ export function matchesOfDay(sign: SignSlug, date: string): Record<"love" | "fri
   return { love: pick(pools.love), friendship: pick(pools.friendship), work: pick(pools.work) };
 }
 
-/** The opening of every sign's text for each day written (whole sentences, about what a notification shows). */
-export function horoscopeOpenings(lang: Locale, room = 170): Record<string, Partial<Record<SignSlug, string>>> {
+/** Every sign's notification for each day written; where its words are missing, the opening of the text (whole sentences). */
+export function horoscopePushes(lang: Locale, room = 170): Record<string, Partial<Record<SignSlug, string | { title: string; body: string }>>> {
   const opening = (text: string) => {
     let out = "";
     for (const { segment } of new Intl.Segmenter(lang, { granularity: "sentence" }).segment(text)) {
@@ -78,5 +80,5 @@ export function horoscopeOpenings(lang: Locale, room = 170): Record<string, Part
     return out.trim();
   };
   return Object.fromEntries(days.map((d) => [d.date, Object.fromEntries(
-    SIGN_SLUGS.flatMap((s) => { const text = d.texts[lang]?.[s]?.general; return text ? [[s, opening(text)]] : []; }))]));
+    SIGN_SLUGS.flatMap((s) => { const text = d.texts[lang]?.[s]?.general; return text ? [[s, d.push?.[lang]?.[s] ?? opening(text)]] : []; }))]));
 }

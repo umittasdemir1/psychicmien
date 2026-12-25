@@ -2,7 +2,8 @@
  * Writes the horoscopes of today and the two days after it (Türkiye's days) in every site language to src/data/horoscopes/daily.json.
  *
  * Runs in GitHub Actions a few times a day; a day already written is left alone, so a second run costs nothing. One
- * OpenAI request writes the English texts, then one request per other language translates them (5 requests a day). A
+ * OpenAI request writes the English texts, then one request per other language translates them; then one
+ * request a language writes the morning notifications from that language's own texts (10 requests a day). A
  * translation that fails is tried again by the next run; the run fails only when the English texts cannot be produced.
  *
  * Env: OPENAI_API_KEY, OPENAI_MODEL (required, no default), optional OPENAI_EFFORT (reasoning effort).
@@ -81,7 +82,42 @@ function complete(raw: Record<string, unknown>, what: string): Texts {
   return out;
 }
 
-interface Day { date: string; generatedAt: string; texts: Partial<Record<Locale, Texts>> }
+type Pushes = Partial<Record<SignSlug, { title: string; body: string }>>;
+interface Day { date: string; generatedAt: string; texts: Partial<Record<Locale, Texts>>; push?: Partial<Record<Locale, Pushes>> }
+
+/** Longest title (after the name) and body, in characters: about what a locked phone shows. */
+const TITLE = 40, BODY = 90;
+const PUSH_STYLE = (lang: Locale) => `${VOICE}
+You write the morning phone notification of the daily horoscope, in ${LANGUAGE_NAMES[lang]}, for a reader of each sign. It is the essence of that sign's text in two short lines, strong enough that the reader opens the text.
+- "title": at most ${TITLE - 4} characters. The verdict of the day, as a blow: what happens to the reader. It is shown right after the reader's name and a comma ("Anna, money is leaving you today"), so it goes on from there: begins with a small letter (unless the language always writes that word with a capital), no name, no sign, no full stop at the end. It must be clear by itself.
+- "body": at most ${BODY - 8} characters, one or two short sentences. The catch, the choice or the warning that makes the reader need the rest. Point at the answer that stands in the text; do not give it away.
+- Choose the strongest thing in the sign's text, from any part: love, an ex, money, a quarrel, a refusal, an offer. Not the most important advice: the thing a person cannot leave unread.
+- Say only what the text says. Never promise or hint at anything it does not hold; whoever opens it must find it there. Keep good and bad as they are.
+- Everyday spoken ${LANGUAGE_NAMES[lang]}, as a native would say it, never like a translation. Address the reader the same way the text does. Never let the wording assume whether the reader is a man or a woman.${lang === "ar" ? " Plain Modern Standard Arabic, as in the text and in a newspaper; no dialect words at all (no اللي, وش, مو, ما راح, الحين). The masculine address the text uses is fine." : ""}${lang === "ru" ? " In Russian avoid every form that shows it: пишете первым, готов, сам, должен, past tense about the reader in the singular." : ""}${lang === "es" ? " In Spanish avoid adjectives and participles about the reader that show it (listo, cansada, solo)." : ""}
+- Whole meaning at first sight: no riddles, no aphorisms. Empty lines that would fit any day ("surprises await you", "a decision is waiting", "read on to find out") are forbidden. No emoji, no exclamation marks, no quotation marks.
+- At most three of the titles are questions; the twelve differ in their pattern and do not all contain the word for "today".
+The style, as an example only; never reuse these lines: ${lang === "tr"
+    ? `{"title":"bugün paran gidiyor","body":"İki plandan biri bekleyecek. Hangisi, biliyorsun."}, {"title":"beklediğin teklif geliyor","body":"Evet demeden önce sorman gereken bir şey var."}, {"title":"eski aşkın neden yazdı?","body":"Cevap vermeden önce bunu oku."}`
+    : `{"title":"money is leaving you today","body":"One of two plans has to wait. You know which."}, {"title":"the offer you wanted is here","body":"There is one thing to ask before you say yes."}, {"title":"why did your ex write?","body":"Read this before you answer."}`}
+Answer with a JSON object only.`;
+
+/** The notifications of a day in one language; what comes back too long or missing is asked for again, twice. */
+async function pushes(lang: Locale, texts: Texts, had: Pushes = {}, before: string[] = []): Promise<Pushes> {
+  const out: Pushes = { ...had };
+  for (let turn = 0; turn < 3; turn++) {
+    const left = SIGN_SLUGS.filter((s) => !out[s]);
+    if (!left.length) break;
+    const raw = await ask(PUSH_STYLE(lang), `Write the notifications for these horoscopes. Return a JSON object whose keys are exactly: ${left.join(", ")}. Each value is {"title": "…", "body": "…"}.${turn ? ` Earlier answers were too long: count the characters.` : ""}${before.length ? `\nTitles of the days before; write different ones:\n${before.join("\n")}` : ""}\nThe horoscopes:\n${JSON.stringify(Object.fromEntries(left.map((s) => [s, texts[s]])))}`);
+    for (const s of left) {
+      const v = raw[s] as { title?: unknown; body?: unknown } | undefined;
+      if (typeof v?.title !== "string" || typeof v.body !== "string") continue;
+      const title = v.title.trim().replace(/(?<!\.)\.$/, ""), body = v.body.trim();
+      if (title.length >= 5 && title.length <= TITLE && body.length >= 10 && body.length <= BODY) out[s] = { title, body };
+    }
+  }
+  return out;
+}
+const whole = (p?: Pushes) => SIGN_SLUGS.every((s) => p?.[s]);
 
 /** Writes what a day still misses: the English texts, then every translation not there yet. */
 async function write(date: string, had?: Day, before: Day[] = []): Promise<Day> {
@@ -106,8 +142,19 @@ async function write(date: string, had?: Day, before: Day[] = []): Promise<Day> 
       console.error(`${LANGUAGE_NAMES[lang]} skipped: ${e instanceof Error ? e.message : e}`);
     }
   }));
-  console.log(`Horoscopes for ${date}: ${Object.keys(texts).join(", ")}`);
-  return { date, generatedAt: new Date().toISOString(), texts };
+  // The notification is only the wrapping: without its words the text's opening is sent (src/lib/horoscopes.ts).
+  const push: Day["push"] = { ...had?.push };
+  await Promise.all(LOCALES.map(async (lang) => {
+    if (!texts[lang] || whole(push[lang])) return;
+    try {
+      push[lang] = await pushes(lang, texts[lang], push[lang], before.flatMap((d) => SIGN_SLUGS.flatMap((s) => d.push?.[lang]?.[s]?.title ?? [])));
+      if (!whole(push[lang])) console.error(`${LANGUAGE_NAMES[lang]} notifications: some signs missing`);
+    } catch (e) {
+      console.error(`${LANGUAGE_NAMES[lang]} notifications skipped: ${e instanceof Error ? e.message : e}`);
+    }
+  }));
+  console.log(`Horoscopes for ${date}: ${Object.keys(texts).join(", ")}; notifications: ${Object.keys(push).join(", ")}`);
+  return { date, generatedAt: had?.generatedAt ?? new Date().toISOString(), texts, push };
 }
 
 /** The day in Türkiye, `add` days from now. */
@@ -125,7 +172,7 @@ async function main() {
   await save();
   for (const date of forced ? [forced] : [day(0), day(1), day(2)]) {
     const had = forced ? undefined : kept.get(date);
-    if (had && LOCALES.every((l) => had.texts[l])) { console.log(`Horoscopes for ${date}: already written`); continue; }
+    if (had && LOCALES.every((l) => had.texts[l] && whole(had.push?.[l]))) { console.log(`Horoscopes for ${date}: already written`); continue; }
     kept.set(date, await write(date, had, [...kept.values()].filter((d) => d.date < date)));
     await save();
   }
