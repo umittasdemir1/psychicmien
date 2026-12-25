@@ -4,12 +4,11 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 42 · Sıradaki yeni numara: 67
+Son güncelleme: 2026-12-25 · Açık iş: 41 · Sıradaki yeni numara: 67
 
 ## Senin işlerin
 
 - [ ] **1. Sepet denemesi:** İki farklı okuma (birinden 2 adet) ve bir okumaya bağlı kodla küçük gerçek ödeme, sonra iade. Whop tarafına Claude bakar.
-- [ ] **2. Abonelik kararı:** Fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi, sorular e-postayla mı sitede formla mı.
 - [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
 - [ ] **65. Otomatik kuponları aç:** Panel → WizyClub → İndirimler → Otomatik kuponlar; indirimlere bak, istediğini aç.
 - [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
@@ -40,7 +39,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 42 · Sıradaki yeni numara: 67
 - [ ] **32. Üyelik için otomatik testler:** Giriş kodu, deneme sınırı, Google girişi, silinen hesap.
 - [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
-- [ ] **35. Aboneliği kur:** 2 numaradaki karardan sonra: plan, sayfa (5 dil), haftalık soru akışı.
+- [ ] **35. Aboneliği kur:** Yapılıyor: Plus ve Premium üyelik, okuma hakları, üyelik sayfası (5 dil).
 - [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
@@ -64,6 +63,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 42 · Sıradaki yeni numara: 67
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **2. Abonelik kararı** (2026-12-25): Plus 14,99 $ (ayda 2 okuma), Premium 27,99 $ (ayda 4 okuma); üyelere özel Pusula Okuması, hak birikmez, üye sınırı yok.
 - [x] **66. Sabah burç bildirimi vurucu oldu** (2026-12-25): Üyeye adıyla sesleniyor; günün en çarpıcı konusunu kısa ve merak uyandıran iki satırda söylüyor, beş dilde.
 - [x] **27. Otomatik kuponlar** (2026-12-24): Bekleyen sepet, doğum günü ve uzun süredir gelmeyen üyeye kendiliğinden kod; e-posta yalnız bülteni isteyene gider. Üçü de kapalı bekliyor (65).
 - [x] **64. Okumaların adları ve metinleri yenilendi** (2026-12-24): 26 okumanın adı, alt satırı, açıklaması ve arama kelimeleri beş dilde Google ve yapay zekâ aramaları için yeniden yazıldı; hepsinin kendi konusu var, eski adresler yenisine gidiyor.
