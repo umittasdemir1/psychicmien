@@ -146,8 +146,8 @@ type Offer = Off & { opens: number; ends: number | null };
 /** The pictures of a discount, written as in "My coupons" (the site's src/pages/push/off/): the large one, and the small
  * one a closed notification shows. None for an uneven amount. */
 export function offPicture(off: Off | null | undefined, lang: string): Pick<PushMessage, "image" | "icon"> {
-  if (!off || !Number.isInteger(off.amount) || off.amount < 1 || off.amount > 100) return {};
-  const name = `/push/off/${off.type === "percent" ? `p${off.amount}${lang === "tr" ? "-tr" : ""}` : `d${off.amount}`}`;
+  if (off?.type !== "percent" || !Number.isInteger(off.amount) || off.amount < 1 || off.amount > 100) return {};
+  const name = `/push/off/p${off.amount}${lang === "tr" ? "-tr" : ""}`;
   return { image: `${name}.png`, icon: `${name}-s.png` };
 }
 

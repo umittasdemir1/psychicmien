@@ -4,8 +4,10 @@
 -- only once every active reading and both memberships have a price in it.
 ALTER TABLE products ADD COLUMN prices TEXT;
 
--- What a flat sale takes off in the other currencies, in the same shape (`amount` is the dollars; a percent needs none).
+-- What a flat sale or coupon takes off in the other currencies, in the same shape (`amount` is the dollars; a percent needs none).
 ALTER TABLE sales ADD COLUMN amounts TEXT;
+ALTER TABLE campaigns ADD COLUMN amounts TEXT;
+ALTER TABLE coupon_rules ADD COLUMN amounts TEXT;
 
 -- The memberships' monthly prices, in all currencies.
 CREATE TABLE tier_prices (

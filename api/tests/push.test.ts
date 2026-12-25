@@ -154,7 +154,7 @@ test("a coupon given is told to those who want offers, a spent one never", async
   w.raw.exec("INSERT INTO coupons (whop_id, code, type, amount, created_at) VALUES ('promo_1', 'HI', 'flat', 5, 1)");
   w.raw.exec(`INSERT INTO member_coupons (user_id, whop_id, given_at, used_at) VALUES ('u1', 'promo_1', ${T - 9}, NULL), ('u2', 'promo_1', ${T - 9}, NULL), ('u3', 'promo_1', ${T - 9}, ${T - 9})`);
   await w.run(); await w.run(T + 60);
-  assert.deepEqual(w.got.map((g) => `${g.to} ${g.image}`), ["a /push/off/d5.png"]);
+  assert.deepEqual(w.got.map((g) => `${g.to} ${g.image}`), ["a undefined"]);
 });
 
 test("a sale is told once, a quarter of an hour after it starts, only when that is switched on", async () => {
@@ -218,7 +218,7 @@ test("the bell: a member sees what was sent to them and their own news, open off
   w.raw.exec(`INSERT INTO member_coupons (user_id, whop_id, given_at) VALUES ('u1', 'promo_1', ${T - 9})`);
   w.raw.exec(`UPDATE users SET notes_seen_at = ${T - 50}`);
   const now = await read();
-  assert.deepEqual(now.notes.slice(0, 2).map((n) => `${n.kind} ${n.path} ${n.icon}`), ["ready orders/?id=pay_1 undefined", "mine coupons /push/off/d5-s.png"]);
+  assert.deepEqual(now.notes.slice(0, 2).map((n) => `${n.kind} ${n.path} ${n.icon}`), ["ready orders/?id=pay_1 undefined", "mine coupons undefined"]);
   assert.ok(now.notes.some((n) => n.path === "c/")); assert.equal(now.seen, T - 50);
   // deleted: gone, and the older copy of the same offer stays away; marked as unread: says so
   const sale = now.notes.find((n) => n.kind === "sale")!;

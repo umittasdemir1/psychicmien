@@ -75,12 +75,19 @@ export const AUTO: Record<"ready" | "refund" | "coupon" | "last" | "credit" | "s
 
 /** "{off} off all readings" in each language. The panel offers the same words (its src/lib/wizy/push-words.ts). */
 export function saleWords(type: string, amount: number): Record<Lang, Words> {
-  const usd = `$${amount % 1 ? amount.toFixed(2) : amount}`;
-  const off = type === "percent" ? `${amount}%` : usd;
+  // a flat one is another amount in every currency (#75): its words name none
+  if (type !== "percent") return {
+    en: { title: "All readings are on sale", body: "The sale has started. Prices are already lower on the site." },
+    es: { title: "Todas las lecturas en oferta", body: "Los precios ya han bajado en la web." },
+    tr: { title: "İndirim başladı", body: "Bütün okumalarda geçerli. Fiyatlar sitede düştü." },
+    ar: { title: "بدأ الخصم", body: "على جميع القراءات. الأسعار أقل الآن على الموقع." },
+    ru: { title: "Скидка началась", body: "На все чтения. Цены на сайте уже ниже." },
+  };
+  const off = `${amount}%`;
   return {
     en: { title: `${off} off all readings`, body: "The sale has started. Prices are already lower on the site." },
     es: { title: `${off} de descuento`, body: "En todas las lecturas. Los precios ya han bajado en la web." },
-    tr: { title: `${type === "percent" ? `%${amount}` : usd} indirim başladı`, body: "Bütün okumalarda geçerli. Fiyatlar sitede düştü." },
+    tr: { title: `%${amount} indirim başladı`, body: "Bütün okumalarda geçerli. Fiyatlar sitede düştü." },
     ar: { title: `بدأ خصم ${off}`, body: "على جميع القراءات. الأسعار أقل الآن على الموقع." },
     ru: { title: `Скидка ${off}`, body: "На все чтения. Цены на сайте уже ниже." },
   };
@@ -88,19 +95,18 @@ export function saleWords(type: string, amount: number): Record<Lang, Words> {
 
 /** The last day of a sale, or of a public coupon already told about (`code`). */
 export function lastWords(type: string, amount: number, code?: string): Record<Lang, Words> {
-  const usd = `$${amount % 1 ? amount.toFixed(2) : amount}`;
-  const off = type === "percent" ? `${amount}%` : usd, tr = type === "percent" ? `%${amount}` : usd;
+  const pct = type === "percent", off = pct ? ` ${amount}%` : "";
   return code ? {
-    en: { title: `${off} off coupon ends soon`, body: `Last day. Code: ${code}. Tap, and it is applied for you at checkout.` },
-    es: { title: `El cupón de ${off} termina pronto`, body: `Último día. Código: ${code}. Toca y se aplicará solo al pagar.` },
-    tr: { title: `${tr} indirim kuponu bitiyor`, body: `Son gün. Kod: ${code}. Dokun, ödeme sayfasında kendiliğinden uygulansın.` },
-    ar: { title: `قسيمة خصم ${off} تنتهي قريبًا`, body: `اليوم الأخير. الرمز: ${code}. اضغط وسيُطبَّق تلقائيًا عند الدفع.` },
-    ru: { title: `Купон на скидку ${off} скоро закончится`, body: `Последний день. Код: ${code}. Нажмите, и он применится сам при оплате.` },
+    en: { title: pct ? `${amount}% off coupon ends soon` : "Your coupon ends soon", body: `Last day. Code: ${code}. Tap, and it is applied for you at checkout.` },
+    es: { title: pct ? `El cupón de ${amount}% termina pronto` : "El cupón termina pronto", body: `Último día. Código: ${code}. Toca y se aplicará solo al pagar.` },
+    tr: { title: `${pct ? `%${amount} indirim` : "İndirim"} kuponu bitiyor`, body: `Son gün. Kod: ${code}. Dokun, ödeme sayfasında kendiliğinden uygulansın.` },
+    ar: { title: `قسيمة خصم${off} تنتهي قريبًا`, body: `اليوم الأخير. الرمز: ${code}. اضغط وسيُطبَّق تلقائيًا عند الدفع.` },
+    ru: { title: `Купон на скидку${off} скоро закончится`, body: `Последний день. Код: ${code}. Нажмите, и он применится сам при оплате.` },
   } : {
-    en: { title: `${off} off ends soon`, body: "Last day. After it, prices go back to what they were." },
-    es: { title: `El ${off} de descuento termina pronto`, body: "Último día. Después los precios vuelven a ser los de antes." },
-    tr: { title: `${tr} indirim bitiyor`, body: "Son gün. Bitince fiyatlar eski haline dönecek." },
-    ar: { title: `خصم ${off} ينتهي قريبًا`, body: "اليوم الأخير. بعده تعود الأسعار كما كانت." },
-    ru: { title: `Скидка ${off} скоро закончится`, body: "Последний день. Потом цены станут прежними." },
+    en: { title: pct ? `${amount}% off ends soon` : "The sale ends soon", body: "Last day. After it, prices go back to what they were." },
+    es: { title: `El${off ? `${off} de` : ""} descuento termina pronto`, body: "Último día. Después los precios vuelven a ser los de antes." },
+    tr: { title: `${pct ? `%${amount} indirim` : "İndirim"} bitiyor`, body: "Son gün. Bitince fiyatlar eski haline dönecek." },
+    ar: { title: `${pct ? `خصم${off}` : "الخصم"} ينتهي قريبًا`, body: "اليوم الأخير. بعده تعود الأسعار كما كانت." },
+    ru: { title: `Скидка${off} скоро закончится`, body: "Последний день. Потом цены станут прежними." },
   };
 }
