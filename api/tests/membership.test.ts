@@ -158,8 +158,8 @@ test("the reading becomes an order: details, emails, name kept; two taps at once
   const o = orders[0];
   assert.deepEqual([o.method, o.total, o.tier, o.status, o.lines], ["credit", 0, "premium", "paid", '[{"id":900001,"qty":1}]']);
   assert.deepEqual(JSON.parse(o.details), [{ name: "Ümit", birth: "1990-01-01", country: "TR", love: "married" }]);
-  assert.equal(x.mails.length, 2);
-  assert.match(x.mails.find((m) => m.to === "11@x.test")!.text, /Pusula Okuması/);
+  assert.equal(x.mails.filter((m) => !/üyeliğin/.test(m.subject)).length, 2);
+  assert.match(x.mails.find((m) => m.to === "11@x.test" && !/üyeliğin/.test(m.subject))!.text, /Pusula Okuması/);
   const shop = x.mails.find((m) => m.to === "orders@x")!.text;
   assert.match(shop, /Üyelik okuması/); assert.match(shop, /Premium · öncelikli/); assert.match(shop, /İlişki durumu: Evli/);
   const seen = await x.call(tok, "GET", `/orders/one?id=${o.id}`);
@@ -272,6 +272,69 @@ test("deleting the account ends the membership at Whop first, or does not delete
   x.w.refuse = 0; await stopMemberships(x.env, U1);
   assert.equal(x.w.members.get("mem_1").status, "canceled"); assert.equal(x.row().status, "canceled");
   await stopMemberships(x.env, U1);
+});
+
+test("the member is told each thing once, whoever changed it, in dollars and with the day", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60, told = () => x.mails.filter((m) => m.to === "11@x.test").map((m) => m.subject);
+  x.member("mem_1", "plan_plus", t);
+  await x.pay("pay_t000001", "mem_1", "plan_plus", t, U1);
+  await x.event("payment.succeeded", { id: "pay_t000001" }); await x.event("membership.activated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.deepEqual(told(), ["Plus üyeliğin başladı"]);
+  const text = x.mails[0].text;
+  assert.match(text, /ABD doları/); assert.match(text, /sonraki ödeme gününde/); assert.match(text, /\$14,99/); assert.match(text, /\/tr\/membership\//); assert.doesNotMatch(text, /\{|undefined|NaN/);
+  await x.call(tok, "POST", "/membership/change", { tier: "premium" });
+  assert.match(told().at(-1)!, /Premium oluyor/); assert.match(x.mails.at(-1)!.text, /\$27,99/);
+  await x.call(tok, "POST", "/membership/change", { tier: "plus" }); assert.equal(told().length, 2);
+  await x.call(tok, "POST", "/membership/change", { tier: "premium" }); assert.equal(told().length, 3); // chosen again, told again
+  x.w.members.get("mem_1").cancel_at_period_end = true; x.w.members.get("mem_1").scheduled_variant_id = null; // cancelled at Whop
+  await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" }); await x.event("membership.cancel_at_period_end_changed", { id: "mem_1", variant_id: "plan_plus" });
+  assert.equal(told().filter((s) => s === "Üyeliğin iptal edildi").length, 1);
+  x.w.members.get("mem_1").status = "past_due"; await x.event("membership.deactivated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.equal(told().at(-1), "Üyelik ödemen alınamadı");
+  x.w.members.get("mem_1").status = "canceled"; await x.event("membership.deactivated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.equal(told().at(-1), "Üyeliğin sona erdi"); assert.equal(told().length, 6);
+});
+
+test("a reading in the middle of the month is told by email, on the phone and in the bell; one not added too", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 14 * DAY - 60;
+  x.member("mem_1", "plan_plus", t);
+  await x.pay("pay_m000001", "mem_1", "plan_plus", t, U1);
+  // paid 14 days ago, so both readings are due at once here: the first waits, the second is not added
+  x.raw.prepare("UPDATE memberships SET created_at = ?").run(t);
+  const { notesQueries, notesFrom } = await import("../src/notes.ts");
+  const bell = async () => notesFrom(await (x.env as any).DB.batch(notesQueries((x.env as any).DB, U1, now()))).notes.map((n) => `${n.kind} ${n.path}`).sort();
+  assert.deepEqual(await bell(), ["credit membership/", "skipped membership/"]);
+  // the first used, the second given: an email of its own
+  x.raw.prepare("DELETE FROM credits WHERE id LIKE '%:14'").run();
+  assert.equal((await x.call(tok, "POST", "/membership/reading", { name: "Ayşe Y", love: "single" })).status, 200);
+  assert.deepEqual(await bell(), []);
+  await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.deepEqual(x.credits(), ["0 used", "14 ready"]);
+  assert.equal(x.mails.filter((m) => m.subject === "Yeni Pusula Okuman açıldı").length, 1);
+  assert.deepEqual(await bell(), ["credit membership/"]);
+});
+
+test("the phone is told once of a waiting reading, not of the one just paid for", async () => {
+  const x = world(); x.user(U1); const t = now() - 60, env = Object.assign(x.env as any, { VAPID_PRIVATE_KEY: "k" });
+  x.raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, lang, tz, user_id, created_at, updated_at, orders) VALUES ('https://p.test/1', 'a', 'b', 'tr', 'Europe/Istanbul', ?, 1, 1, 1)").run(U1);
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_p000001", "mem_1", "plan_plus", t, U1);
+  const { sendDue } = await import("../src/push.ts"); const sent: any[] = [];
+  const send = (async (_to: unknown, m: any) => { sent.push(m); return "ok"; }) as never;
+  await sendDue(env, now(), send); assert.equal(sent.length, 0);
+  x.raw.prepare("UPDATE memberships SET created_at = created_at - 100000").run();
+  await sendDue(env, now(), send); await sendDue(env, now(), send);
+  const words = JSON.stringify(sent); assert.equal(sent.length, 1, words);
+  assert.match(words, /Pusula Okuman seni bekliyor/); assert.match(words, /tr\/membership\//);
+});
+
+test("money back for a month is told to the member and to the shop, once", async () => {
+  const x = world(); x.user(U1); const t = now() - 60;
+  x.member("mem_1", "plan_plus", t);
+  await x.pay("pay_r000001", "mem_1", "plan_plus", t, U1, { customer_email: "11@x.test" });
+  x.w.payments.get("pay_r000001").refunded_amount = { amount: "14.99" };
+  await x.event("refund.created", { id: "re_1", payment: { id: "pay_r000001" } }); await x.event("payment.refunded", { id: "pay_r000001" });
+  assert.equal(x.mails.filter((m) => /14[.,]99/.test(m.text) && /refund/i.test(m.subject)).length, 1);
+  assert.equal(x.mails.filter((m) => m.to === "orders@x").length, 1);
 });
 
 test("while the plans are not set, memberships are closed", async () => {

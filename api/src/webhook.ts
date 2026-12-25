@@ -137,7 +137,13 @@ async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>)
       await keepTexts(c, lang ?? "en", agreed.version).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
     }
   }
-  await recordMembershipPayment(c.env, p, { userId, usd, refunded: num(p.refunded_amount) ?? 0, paidAt });
+  const refunded = num(p.refunded_amount) ?? 0;
+  const before = (await c.env.DB.prepare("SELECT refunded FROM membership_payments WHERE id = ?").bind(p.id).first<{ refunded: number }>())?.refunded ?? 0;
+  await recordMembershipPayment(c.env, p, { userId, usd, refunded, paidAt });
+  if (refunded > before + 0.005) {
+    const r = { id: p.id, email, refunded, currency: "usd", full: refunded >= usd - 0.005, membership: p.membership_id ?? undefined };
+    c.ctx.waitUntil(Promise.allSettled([refundMade(c, { ...r, lang: langOf(meta.lang) }), shopRefund(c, r)]));
+  }
 }
 
 /** Reads the payment from Whop and writes (or updates) its order. Payments not made with the site's cart are left. */

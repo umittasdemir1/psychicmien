@@ -1,7 +1,7 @@
 /**
  * A member's notifications in the site's header bell (src/scripts/site/notes.js), whether or not a device of theirs
  * shows them: what the panel sent to them (push_campaigns) and their own news (a reading ready, a refund answered, a
- * coupon given), of the last 30 days and since they joined. Nothing is copied: both are read from where they stand, with
+ * coupon given, a membership's reading waiting), of the last 30 days and since they joined. Nothing is copied: both are read from where they stand, with
  * the member's other things (store.ts), and an offer that is over is left out. A guest's list is what their own browser
  * was sent (public/sw.js).
  *
@@ -20,7 +20,7 @@ const MOST = 20;
 /** `path` without the language; "coupons" instead of a path opens the member's coupons. */
 export type Note = { id: string; unread?: true; read?: true; kind: string; at: number; title: string; body: string; path: string; icon?: string };
 type Sent = { id: number; kind: string; texts: string; path: string; at: number; lang: Lang; type: string | null; amount: number | null };
-type Own = { kind: "ready" | "refund" | "coupon"; ref: string; at: number; lang: Lang; type: string | null; amount: number | null };
+type Own = { kind: "ready" | "refund" | "coupon" | "credit" | "skipped"; ref: string; at: number; lang: Lang; type: string | null; amount: number | null };
 
 export const notesQueries = (db: D1Database, userId: string, now: number) => [
   // the audiences are those of push.ts; an offer must still be open
@@ -37,6 +37,8 @@ export const notesQueries = (db: D1Database, userId: string, now: number) => [
       UNION ALL SELECT 'refund', order_id, closed_at, NULL, NULL FROM refund_requests WHERE user_id = ?1 AND status <> 'open' AND closed_at > ?3
       UNION ALL SELECT 'coupon', c.whop_id, m.given_at, c.type, c.amount FROM member_coupons m JOIN coupons c ON c.whop_id = m.whop_id
         WHERE m.user_id = ?1 AND m.used_at IS NULL AND m.given_at > ?3 AND (c.expires_at IS NULL OR c.expires_at > ?2)
+      UNION ALL SELECT CASE status WHEN 'ready' THEN 'credit' ELSE 'skipped' END, id, given_at, NULL, NULL FROM credits WHERE user_id = ?1 AND given_at > ?3 AND status IN ('ready', 'skipped')
+        AND EXISTS (SELECT 1 FROM credits r WHERE r.user_id = ?1 AND r.status = 'ready')
     ) n JOIN users u ON u.id = ?1 ORDER BY n.at DESC LIMIT ${MOST}`).bind(userId, now, now - DAYS),
   db.prepare("SELECT notes_seen_at AS seen FROM users WHERE id = ?").bind(userId),
   db.prepare("SELECT note, mark FROM note_marks WHERE user_id = ?").bind(userId),
@@ -66,7 +68,7 @@ export function notesFrom([sent, own, seen, marks, daily]: D1Result[]): { notes:
   }
   for (const r of own.results as Own[]) {
     const w = AUTO[r.kind][r.lang] ?? AUTO[r.kind].en;
-    add({ id: `${r.kind}:${r.ref}`, kind: r.kind === "coupon" ? "mine" : r.kind, at: r.at, ...w, path: r.kind === "coupon" ? "coupons" : `orders/?id=${encodeURIComponent(r.ref)}`, ...icon(r) });
+    add({ id: `${r.kind}:${r.ref}`, kind: r.kind === "coupon" ? "mine" : r.kind, at: r.at, ...w, path: r.kind === "coupon" ? "coupons" : r.kind === "credit" || r.kind === "skipped" ? "membership/" : `orders/?id=${encodeURIComponent(r.ref)}`, ...icon(r) });
   }
   for (const r of daily.results as { sign: string; title: string; body: string; at: number }[]) add({ id: `daily:${r.at}`, kind: "daily", at: r.at, title: r.title, body: r.body, path: `horoscope/${r.sign}/` });
   return { notes: notes.sort((a, b) => b.at - a.at).slice(0, MOST), seen: (seen.results as { seen: number | null }[])[0]?.seen ?? 0 };

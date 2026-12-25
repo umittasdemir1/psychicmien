@@ -89,7 +89,7 @@ export async function unsubscribePush(c: Ctx) {
 }
 
 /** The automatic ones counted by day (push_counts); their notifications carry the kind as their id. */
-const COUNTED = ["daily", "ready", "refund", "coupon", "last"];
+const COUNTED = ["daily", "ready", "refund", "coupon", "last", "credit"];
 const count = (env: Env, kind: string, col: "sent" | "opened", n: number, now = nowS()) =>
   env.DB.prepare(`INSERT INTO push_counts (day, kind, ${col}) VALUES (?1, ?2, ?3) ON CONFLICT (day, kind) DO UPDATE SET ${col} = ${col} + ?3`)
     .bind(new Date(now * 1000).toISOString().slice(0, 10), kind, n).run();
@@ -299,15 +299,16 @@ async function sendDaily(env: Env, now: number, send: Send) {
 
 /** Something that happened to a member just now, told on their devices, once. */
 async function sendNews(env: Env, kind: keyof typeof AUTO, rows: ({ key: string; user_id: string } & Partial<Off>)[], path: string, now: number, send: Send) {
-  const mine = kind === "coupon" || kind === "last"; // else about an order
+  const mine = kind === "coupon" || kind === "last"; // else about an order, or a membership's reading
+  const ms = kind === "credit" || kind === "skipped"; // one switch in the panel, counted together
   for (const r of rows) {
     const first = await env.DB.prepare("INSERT OR IGNORE INTO push_sent (key, at) VALUES (?, ?)").bind(`${kind}:${r.key}`, now).run();
     if (!first.meta.changes) continue;
     const { results } = await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.user_id = ? AND s.${mine ? "coupons" : "orders"} = 1 LIMIT 20`).bind(r.user_id).all<SubRow>();
     const off = r.type && r.amount ? { type: r.type, amount: r.amount } : null;
-    const { sent } = await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], ...offPicture(off, s.lang), url: page(s.lang, path + (mine ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}`, id: kind, note: mine ? `coupon:${r.key.slice(0, r.key.lastIndexOf(":"))}` : `${kind}:${r.key}` }),
+    const { sent } = await deliver(env, results, (s) => ({ ...AUTO[kind][s.lang], ...offPicture(off, s.lang), url: page(s.lang, path + (mine || ms ? "" : `?id=${encodeURIComponent(r.key)}`)), tag: `${kind}:${r.key}`, id: ms ? "credit" : kind, note: mine ? `coupon:${r.key.slice(0, r.key.lastIndexOf(":"))}` : `${kind}:${r.key}` }),
       { ttl: 3 * 86400, urgent: !mine }, send);
-    if (sent) await count(env, kind, "sent", sent, now);
+    if (sent) await count(env, ms ? "credit" : kind, "sent", sent, now);
   }
 }
 
@@ -325,6 +326,13 @@ export async function sendDue(env: Env, now = nowS(), send: Send = push) {
   if (auto.has("refund")) await step("refund", env.DB.prepare(`SELECT r.order_id AS key, r.user_id FROM refund_requests r WHERE r.closed_at > ? AND r.status <> 'open' AND ${has("r.user_id")}
     AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = 'refund:' || r.order_id) LIMIT 50`).bind(since).all<{ key: string; user_id: string }>()
     .then((r) => sendNews(env, "refund", r.results, "orders/", now, send)));
+  // a membership's reading that waits (the very first is told by the payment), or a new one that was not added because of it
+  if (auto.has("credit")) for (const [kind, status] of [["credit", "ready"], ["skipped", "skipped"]] as const) {
+    await step(kind, env.DB.prepare(`SELECT c.id AS key, c.user_id FROM credits c JOIN memberships m ON m.id = c.membership_id WHERE c.given_at > ?1 AND c.status = ?2 AND c.given_at > m.created_at + 3600 AND ${has("c.user_id")}
+      AND EXISTS (SELECT 1 FROM credits r WHERE r.user_id = c.user_id AND r.status = 'ready')
+      AND NOT EXISTS (SELECT 1 FROM push_sent p WHERE p.key = ?3 || ':' || c.id) LIMIT 50`).bind(since, status, kind).all<{ key: string; user_id: string }>()
+      .then((r) => sendNews(env, kind, r.results, "membership/", now, send)));
+  }
   // a coupon that was given and not spent at once (an order paid with a public code also writes its row, already used)
   if (auto.has("coupon")) await step("coupon", env.DB.prepare(`SELECT m.whop_id || ':' || m.user_id AS key, m.user_id, c.type, c.amount FROM member_coupons m LEFT JOIN coupons c ON c.whop_id = m.whop_id WHERE m.given_at > ? AND m.used_at IS NULL
     AND EXISTS (SELECT 1 FROM push_subs s WHERE s.user_id = m.user_id AND s.coupons = 1)

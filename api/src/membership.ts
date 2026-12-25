@@ -18,6 +18,7 @@
 import { signedIn, type User } from "./auth.ts";
 import { fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
 import { langOf, orderReceived, shopNewOrder } from "./mails.ts";
+import { tellMember } from "./membership-mails.ts";
 import { orderTag } from "./store.ts";
 import { whop, WhopError } from "./whop.ts";
 
@@ -134,17 +135,21 @@ export async function giveCredits(env: Env, m: Row, now = nowS()) {
 /** The minute cron: readings that fall due, and memberships to be read again (their month is over, or a day has gone by). */
 export async function membershipsDue(env: Env, now = nowS()) {
   const { results } = await env.DB.prepare(`SELECT * FROM memberships WHERE next_credit_at <= ? AND status IN ${LIVE} LIMIT 50`).bind(now).all<Row>();
-  for (const m of results) await giveCredits(env, m, now).catch((e) => console.error("credits", e instanceof Error ? e.message : String(e)));
+  for (const m of results) {
+    await giveCredits(env, m, now).catch((e) => console.error("credits", e instanceof Error ? e.message : String(e)));
+    await tellMember(env, m.id, TIERS);
+  }
   const again = await env.DB.prepare(`SELECT id FROM memberships WHERE status IN ${LIVE} AND (synced_at < ?1 - ${DAY} OR (period_end <= ?1 AND synced_at < ?1 - 600)) ORDER BY synced_at LIMIT 10`).bind(now).all<{ id: string }>();
   for (const { id } of again.results) {
-    await syncMembership(env, id, null, now).catch((e) => console.error("membership sync", e instanceof Error ? e.message : String(e)));
+    await refreshMembership(env, id, null, now).catch((e) => console.error("membership sync", e instanceof Error ? e.message : String(e)));
   }
 }
 
-/** Read again from Whop, and what is due given at once. */
-export async function refreshMembership(env: Env, id: string, userId: string | null = null) {
-  const m = await syncMembership(env, id, userId);
-  if (m) await giveCredits(env, m);
+/** Read again from Whop, what is due given at once, and the member told what is new (membership-mails.ts). */
+export async function refreshMembership(env: Env, id: string, userId: string | null = null, now = nowS()) {
+  const m = await syncMembership(env, id, userId, now);
+  if (m) await giveCredits(env, m, now);
+  await tellMember(env, id, TIERS);
 }
 
 // ---------- the member's side ----------

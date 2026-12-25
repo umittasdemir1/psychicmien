@@ -11,7 +11,7 @@ const W = JSON.parse(document.getElementById("membership-words").textContent);
 const fold = root.querySelector("[data-mine]");
 const own = fold.querySelector(".ms-own");
 const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (all, k) => vars[k] ?? all);
-const day = (s) => new Intl.DateTimeFormat(W.locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(s * 1000));
+const day = (s) => new Intl.DateTimeFormat(W.locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(s * 1000)).replace(/\s*г\.$/, ""); // Russian's "г." would end the sentence twice
 const money = (n) => new Intl.NumberFormat(W.locale, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(n);
 const LOVE = ["single", "together", "married", "complicated", "apart"];
 

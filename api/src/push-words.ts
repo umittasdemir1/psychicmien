@@ -26,7 +26,7 @@ export const dailyWords = (lang: Lang, sign: string, day: DayWords, name?: strin
   return { title: `${called}${lang === "ar" ? "،" : ","} ${day.title}`, body: day.body };
 };
 
-export const AUTO: Record<"ready" | "refund" | "coupon" | "last", Record<Lang, Words>> = {
+export const AUTO: Record<"ready" | "refund" | "coupon" | "last" | "credit" | "skipped", Record<Lang, Words>> = {
   ready: {
     en: { title: "Your reading is ready", body: "We sent it to your email." },
     es: { title: "Tu lectura está lista", body: "Te la enviamos por correo." },
@@ -55,6 +55,21 @@ export const AUTO: Record<"ready" | "refund" | "coupon" | "last", Record<Lang, W
     tr: { title: "Kuponun bitiyor", body: "Son gün. Menüde, Kuponlarım bölümünde." },
     ar: { title: "قسيمتك تنتهي قريبًا", body: "اليوم الأخير. تجدها في القائمة، ضمن قسائمي." },
     ru: { title: "Ваш купон скоро закончится", body: "Последний день. Он в меню, в разделе «Мои купоны»." },
+  },
+  // a membership's reading (membership.ts): a new one waits; the next was not added because one still waits
+  credit: {
+    en: { title: "Your Compass Reading waits", body: "Ask for it with one tap. It comes by email." },
+    es: { title: "Tu Lectura Brújula te espera", body: "Pídela con un toque. Llega a tu correo." },
+    tr: { title: "Pusula Okuman seni bekliyor", body: "Tek dokunuşla iste, e-postana gelsin." },
+    ar: { title: "قراءة البوصلة في انتظارك", body: "اطلبها بلمسة واحدة وستصلك عبر البريد." },
+    ru: { title: "Чтение «Компас» ждёт вас", body: "Запросите его в одно касание, придёт на почту." },
+  },
+  skipped: {
+    en: { title: "Your reading is still waiting", body: "So the new one was not added. Ask for it now." },
+    es: { title: "Tu lectura sigue esperando", body: "Por eso no se añadió la nueva. Pídela ahora." },
+    tr: { title: "Okuman hâlâ seni bekliyor", body: "Bu yüzden yenisi eklenmedi. Şimdi iste." },
+    ar: { title: "قراءتك ما زالت في انتظارك", body: "لذلك لم تُضف القراءة الجديدة. اطلبها الآن." },
+    ru: { title: "Ваше чтение всё ещё ждёт", body: "Поэтому новое не добавлено. Запросите его сейчас." },
   },
 };
 

@@ -144,8 +144,8 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - [x] 4.5 **[Ben]** Menüde ve ana sayfada kısa tanıtım. Yeri ve görünüşü yapılırken sana gösterilir.
 
 ### 5. Haberler
-- [ ] 5.1 **[Ben]** E-posta, beş dilde: üyelik başladı, yenilendi, ödeme alınamadı, paket değişti, iptal edildi, bitti.
-- [ ] 5.2 **[Ben]** Telefon bildirimi ve zil: yeni okuman hazırlanmayı bekliyor, hakkını kullanmadın (yenisi eklenmeyecek).
+- [x] 5.1 **[Ben]** E-posta, beş dilde: üyelik başladı, yenilendi, ödeme alınamadı, paket değişecek, iptal edildi, bitti; ay ortasında açılan yeni okuma; iade.
+- [x] 5.2 **[Ben]** Telefon bildirimi ve zil: yeni okuman hazırlanmayı bekliyor, hakkını kullanmadın (yenisi eklenmeyecek).
 - [ ] 5.3 **[Ben]** Whop'un kendi e-postalarıyla çift gitmesin (#5 ile birlikte bakılır).
 
 ### 6. Hukuki metinler

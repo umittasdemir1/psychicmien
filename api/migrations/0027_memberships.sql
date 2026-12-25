@@ -73,6 +73,9 @@ CREATE INDEX member_codes_user ON member_codes (user_id, used_at);
 -- The membership the buyer had when ordering: Premium goes first in the panel.
 ALTER TABLE orders ADD COLUMN tier TEXT;
 
+-- The automatic notification about a membership's reading (waiting, or a new one not added), switched in the panel.
+INSERT INTO push_auto (kind, is_on) VALUES ('credit', 1);
+
 -- The members' reading: a product of the catalogue so that orders, emails and the panel know its name, archived so that
 -- it is never on the site, in search or in a cart. The price is never charged.
 INSERT INTO products (id, status, price_cents, position, created_at, updated_at) VALUES (900001, 'archived', 1499, 0, unixepoch(), unixepoch());

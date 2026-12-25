@@ -68,7 +68,7 @@ function picture(n) {
   const off = n.icon?.match(/\/off\/([pd])(\d+)/);
   if (off) return { how: "is-off", img: off[1] === "p" ? percentOff(Number(off[2])) : offFigures([{ type: "currency", value: "$" }, { type: "integer", value: off[2] }]) };
   const art = (name) => parts.querySelector(`[data-art="${name}"]`)?.cloneNode(true);
-  if (n.kind === "ready" || n.kind === "refund") return { how: "is-spot", img: art(n.kind === "ready" ? "envelope" : "flowers") };
+  if (["ready", "refund", "credit", "skipped"].includes(n.kind)) return { how: "is-spot", img: art(n.kind === "refund" ? "flowers" : "envelope") };
   const [page, sub = ""] = n.path.split(/[/?]/);
   if (page === "horoscope" && sub) return { how: "is-medal", img: art(`sign-${sub}`) ?? art("horoscope") };
   const reading = page === "readings" && data[sub.match(/\d+$/)?.[0]]?.img;

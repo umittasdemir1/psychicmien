@@ -189,12 +189,14 @@ const W: Record<Lang, Words> = {
   },
 };
 
-const brandOf = (c: Ctx): Brand => ({ name: c.env.MAIL_NAME, site: c.env.SITE_ORIGIN, contact: "hello@wizyclub.com" });
+/** What an email needs of a request: also given by the cron, which has no request. */
+type Mailer = Pick<Ctx, "env">;
+const brandOf = (c: Mailer): Brand => ({ name: c.env.MAIL_NAME, site: c.env.SITE_ORIGIN, contact: "hello@wizyclub.com" });
 const p = (s: string, cls = "ink", color = "#101c2b", size = 16) =>
   `<tr><td style="padding-top:20px"><p class="${cls}" style="margin:0;font-size:${size}px;line-height:1.6;color:${color}">${s}</p></td></tr>`;
 
 /** Sends once per key: the key is written first and only its writer sends; a failed send lets the key go again. */
-export async function once(c: Ctx, key: string, send: () => Promise<unknown>) {
+export async function once(c: Mailer, key: string, send: () => Promise<unknown>) {
   const now = Math.floor(Date.now() / 1000);
   const r = await c.env.DB.prepare("INSERT OR IGNORE INTO sent_mails (key, sent_at) VALUES (?, ?)").bind(key, now).run();
   if (!r.meta.changes) return false;
@@ -208,24 +210,27 @@ export async function once(c: Ctx, key: string, send: () => Promise<unknown>) {
   }
 }
 
-async function toBuyer(c: Ctx, to: string, lang: Lang, m: { subject: string; html: string; text: string }) {
+export async function toBuyer(c: Mailer, to: string, m: { subject: string; html: string; text: string }) {
   await c.env.EMAIL.send({ from: { email: c.env.MAIL_FROM, name: c.env.MAIL_NAME }, to, replyTo: "hello@wizyclub.com", subject: m.subject, html: m.html, text: m.text });
 }
 
-function buyerMail(c: Ctx, lang: Lang, o: { subject: string; title: string; lines: string[]; list?: string[]; why: string }) {
+export function buyerMail(c: Mailer, lang: Lang, o: { subject: string; title: string; lines: string[]; list?: string[]; why: string; link?: { url: string; text: string } }) {
   const brand = brandOf(c);
   const host = brand.site.replace(/^https?:\/\//, "");
   const list = o.list?.length
     ? `<tr><td style="padding-top:20px"><table role="presentation" cellpadding="0" cellspacing="0">${o.list.map((x) => `<tr><td class="ink" style="padding:4px 0;font-size:16px;line-height:1.5;color:#101c2b;font-weight:600">${esc(x)}</td></tr>`).join("")}</table></td></tr>`
     : "";
   const [lead, ...rest] = o.lines;
-  const rows = p(esc(lead!)) + list + rest.map((l) => p(esc(l), "soft", "#3d4852", 15)).join("");
+  const link = o.link
+    ? `<tr><td style="padding-top:24px"><a class="ink" href="${esc(o.link.url)}" style="font-size:16px;font-weight:600;color:#101c2b;text-decoration:underline">${esc(o.link.text)}</a></td></tr>`
+    : "";
+  const rows = p(esc(lead!)) + list + link + rest.map((l) => p(esc(l), "soft", "#3d4852", 15)).join("");
   const html = frame(lang, brand, { subject: o.subject, preheader: lead!, title: o.title, rows, why: o.why, privacy: W[lang].privacy });
-  const text = [o.title, "", lead!, ...(o.list?.length ? ["", ...o.list.map((x) => `- ${x}`)] : []), "", ...rest, "", "—", o.why, "", `${brand.name} · ${host} · ${brand.contact}`].join("\n");
+  const text = [o.title, "", lead!, ...(o.list?.length ? ["", ...o.list.map((x) => `- ${x}`)] : []), ...(o.link ? ["", `${o.link.text}: ${o.link.url}`] : []), "", ...rest, "", "—", o.why, "", `${brand.name} · ${host} · ${brand.contact}`].join("\n");
   return { subject: o.subject, html, text };
 }
 
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
+export const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
 /** Reading names in a language (English when it has none). */
 async function names(c: Ctx, ids: number[], lang: Lang) {
@@ -260,7 +265,7 @@ export async function orderReceived(c: Ctx, o: OrderFacts) {
     list: o.lines.map((l) => `${n.get(l.id)}${l.qty > 1 ? ` ${fill(w.order.qty, { n: String(l.qty) })}` : ""}`),
     why: fill(w.why, v),
   });
-  await once(c, `order:${o.id}`, () => toBuyer(c, o.email!, o.lang, m));
+  await once(c, `order:${o.id}`, () => toBuyer(c, o.email!, m));
 }
 
 /** To the buyer: their refund request is received. */
@@ -268,7 +273,7 @@ export async function refundAsked(c: Ctx, o: { id: string; email: string; lang: 
   const w = W[o.lang];
   const v = { no: shortNo(o.id), brand: c.env.MAIL_NAME };
   const m = buyerMail(c, o.lang, { subject: fill(w.asked.subject, v), title: w.asked.title, lines: [fill(w.asked.lead, v), w.reply], why: fill(w.asked.why, v) });
-  await once(c, `asked:${o.id}:${o.at}`, () => toBuyer(c, o.email, o.lang, m));
+  await once(c, `asked:${o.id}:${o.at}`, () => toBuyer(c, o.email, m));
 }
 
 /** To the buyer: money went back. `refunded` (in the paid currency) keys it, so a second refund mails again. */
@@ -277,7 +282,7 @@ export async function refundMade(c: Ctx, o: { id: string; email: string | null; 
   const w = W[o.lang];
   const v = { no: shortNo(o.id), brand: c.env.MAIL_NAME, amount: money(o.refunded, o.currency, o.lang) };
   const m = buyerMail(c, o.lang, { subject: fill(w.refunded.subject, v), title: w.refunded.title, lines: [fill(o.full ? w.refunded.full : w.refunded.part, v), w.refunded.bank, w.reply], why: fill(w.why, v) });
-  await once(c, `refunded:${o.id}:${o.refunded.toFixed(2)}`, () => toBuyer(c, o.email!, o.lang, m));
+  await once(c, `refunded:${o.id}:${o.refunded.toFixed(2)}`, () => toBuyer(c, o.email!, m));
 }
 
 // ---------- to the shop (orders@wizyclub.com), in Turkish ----------
@@ -334,16 +339,16 @@ export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null
 }
 
 /** To the shop: money went back (from the panel or from Whop). */
-export async function shopRefund(c: Ctx, o: { id: string; email: string | null; refunded: number; currency: string; full: boolean }) {
+export async function shopRefund(c: Ctx, o: { id: string; email: string | null; refunded: number; currency: string; full: boolean; membership?: string }) {
   await toShop(c, `shop-refund:${o.id}:${o.refunded.toFixed(2)}`, {
     subject: `İade yapıldı #${shortNo(o.id)} · ${money(o.refunded, o.currency, "tr")}${o.full ? "" : " (kısmi)"}`,
     title: o.full ? "İade yapıldı" : "Kısmi iade yapıldı",
     rows: [
-      ["Sipariş", `#${shortNo(o.id)} (${o.id})`],
+      [o.membership ? "Üyelik ödemesi" : "Sipariş", `#${shortNo(o.id)} (${o.id})`],
       ["Müşteri", o.email ?? "-"],
       ["İade edilen", money(o.refunded, o.currency, "tr")],
     ],
-    link: panelLink(c, `/wizyclub/orders/${o.id}`),
+    link: panelLink(c, o.membership ? `/wizyclub/memberships/${o.membership}` : `/wizyclub/orders/${o.id}`),
     replyTo: o.email,
   });
 }
