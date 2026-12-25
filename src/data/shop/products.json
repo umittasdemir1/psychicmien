@@ -1,6 +1,6 @@
 {
  "source": "wizyclub",
- "syncedAt": "2026-12-24T18:43:40.792Z",
+ "syncedAt": "2026-12-25T13:24:21.914Z",
  "listings": [
   {
    "id": 310012,
@@ -230,7 +230,9 @@
     "amount": 17.5,
     "currency": "USD"
    },
-   "categories": [],
+   "categories": [
+    "coffee"
+   ],
    "tags": [
     "turkish coffee reading",
     "coffee cup reading",
@@ -300,7 +302,9 @@
     "amount": 10,
     "currency": "USD"
    },
-   "categories": [],
+   "categories": [
+    "timing"
+   ],
    "tags": [
     "time frame tarot reading",
     "when will it happen tarot",
