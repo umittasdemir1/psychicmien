@@ -2,7 +2,7 @@
  * Keeps one Whop price record per reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
  *
  * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
- * API) whose price is the price the site shows (the reading's price with the site-wide sale taken off), and a second
+ * API) whose price is the price the site shows (the reading's price with the shop's sale or its own taken off), and a second
  * one at the full price (fullPlan), paid instead when a coupon is taken off the full price rather than on top of the sale
  * (coupons.stack = 0, set in the panel; the checkout page chooses). Nothing is listed on
  * Whop's own store. Prices are changed only in the panel (WizyClub mode → Ürünler): this runs after
@@ -70,9 +70,6 @@ interface PlansFile {
   /** Reading code (products.id, e.g. 110008) → its Whop records. */
   plans: Record<string, PlanEntry>;
 }
-
-/** The price with the site-wide sale taken off, to the cent: saleCut() in src/config/site.ts, as the site shows it. */
-const saleAmount = saleCut;
 
 /** The old title split, for a products file from before the reading names (Whop allows 80 chars). */
 function shortTitle(title: string): string {
@@ -144,7 +141,8 @@ let changes = 0;
 for (const l of listings) {
   if (l.price.currency !== "USD") throw new Error(`Listing ${l.id}: price in ${l.price.currency}, expected USD`);
   const id = String(l.id);
-  const price = saleAmount(l.price.amount);
+  // the shop's sale or the reading's own taken off, as the site shows it
+  const price = saleCut(l.price.amount, l.id);
   const title = (l.name ?? shortTitle(l.title)).slice(0, 80);
   const meta: Meta = { product_id: id, sku: l.sku };
   const have = old.plans[id] ?? (l.oldIds ?? []).map((o) => old.plans[String(o)]).find(Boolean);

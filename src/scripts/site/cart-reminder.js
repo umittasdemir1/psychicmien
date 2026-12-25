@@ -29,7 +29,10 @@ function fill() {
   box.querySelector(".cr-pic").href = d.url;
   box.querySelector(".cr-pic img").src = d.img;
   const price = box.querySelector(".price-now");
-  if (price) price.textContent = money(d.usd * first.qty);
+  if (price) {
+    price.textContent = money(d.usd * first.qty);
+    price.classList.toggle("on-sale", d.was != null);
+  }
   drawEnds();
   return true;
 }

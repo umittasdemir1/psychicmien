@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 40 · Sıradaki yeni numara: 68
+Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 68
 
 ## Senin işlerin
 
@@ -32,7 +32,6 @@ Son güncelleme: 2026-12-25 · Açık iş: 40 · Sıradaki yeni numara: 68
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **26. Bülten gönderimi:** Panelde abone listesi ve gönderim.
-- [ ] **28. Okumaya özel indirim:** Tek bir okumaya kendi indirimi. (Okumaya özel formlar 2026-12-25'te bitti.)
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
 - [ ] **29. Panelde ödemeler ekranı:** Reddedilenler, itirazlar, kesinti; WizyClub siparişleri Etsy'ninkilerin yanında.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
@@ -62,6 +61,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 40 · Sıradaki yeni numara: 68
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **28. Okumaya özel form ve indirim** (2026-12-25): Her okumanın kendi formu var; panelden tek bir okumaya indirim verilebiliyor.
 - [x] **40. Gizlilik politikası ve şartlar:** okumanın nasıl hazırlandığı ve bilgilerin kimlerce işlendiği beş dilde düzeltildi; panel, okumaları gönderdikten 30 gün sonra siliyor (2026-12-25).
 - [x] **58. Gizlilik politikasına bildirimler:** beş dilde yazıldı (2026-12-25).
 - [x] **2. Abonelik kararı** (2026-12-25): Plus 14,99 $ (ayda 2 okuma), Premium 27,99 $ (ayda 4 okuma); üyelere özel Pusula Okuması, hak birikmez, üye sınırı yok.

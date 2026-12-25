@@ -167,6 +167,15 @@ test("a sale is told once, a quarter of an hour after it starts, only when that 
   assert.deepEqual(w.got.map((g) => `${g.title} ${g.image} ${g.icon}`), ["%20 indirim başladı /push/off/p20-tr.png /push/off/p20-tr-s.png"]);
 });
 
+test("one reading's own sale is never told as the shop's", async () => {
+  const w = world(); w.sub("a", { lang: "tr" });
+  w.raw.exec("DELETE FROM sales; UPDATE push_auto SET is_on = 1 WHERE kind IN ('sale', 'last')");
+  w.raw.exec(`INSERT INTO sales (name, type, amount, starts_at, ends_at, created_at, product_id) VALUES ('x', 'percent', 60, ${T}, ${T + 90000}, 1, 110008)`);
+  w.raw.exec(`INSERT INTO push_campaigns (kind, texts, path, send_at, created_at) VALUES ('sale', '{"en":{"title":"x","body":"x"}}', 'readings/', ${T + 950}, 1)`);
+  await w.run(T + 1000); await w.run(T + 1060); await w.run(T + 40000);
+  assert.equal(w.got.length, 0);
+});
+
 test("a coupon written in the panel shows what its code takes off; an uneven amount has no picture", async () => {
   const w = world(); w.sub("a");
   const add = (code: string, amount: number) => {

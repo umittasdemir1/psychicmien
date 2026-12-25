@@ -4,8 +4,7 @@
 import type { Locale } from "../i18n/locales";
 import { readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { SALE } from "../config/site";
-import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./shop";
+import { listings, mainCategory, saleAmount, saleOf, popularListings, listingText, categoriesOf } from "./shop";
 import { cartPlan, fullPlan, maxQuantity } from "./whop";
 import { hashedUrl } from "./hashed";
 import { formOf } from "./forms";
@@ -32,9 +31,9 @@ export function savedDataJson(lang: Locale): string {
     const text = listingText(l, lang);
     return [l.id, {
       t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l),
-      // the price after the sale (SALE), and the full price while a sale is on
-      usd: l.price.currency === "USD" ? saleAmount(l.price.amount) : null,
-      was: SALE.on && l.price.currency === "USD" ? l.price.amount : null,
+      // the price after its sale (the shop's or its own), and the full price while it has one
+      usd: l.price.currency === "USD" ? saleAmount(l) : null,
+      was: saleOf(l) && l.price.currency === "USD" ? l.price.amount : null,
       d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
       // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
       // fp: the full-price plan, paid with a coupon taken off the full price instead of the sale

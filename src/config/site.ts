@@ -42,30 +42,32 @@ export const STATS = { clients: 3000, readings: 18000 } as const;
  * the sale ends (ISO, Türkiye time; the panel sets it to the minute), for the cart reminder's time left.
  * The panel's "Siteye gönder" runs the job at once, and so does its minute cron at a sale's start and end.
  */
-const sale = saleData as { type?: "percent" | "flat"; amount?: number; percent?: number; until: string | null };
-const saleType = sale.type ?? "percent";
-const saleOff = sale.amount ?? sale.percent ?? 0;
-export const SALE: { on: boolean; type: "percent" | "flat"; amount: number; until: string | null } = {
-  on: saleOff > 0,
-  type: saleType,
-  amount: saleOff,
-  until: sale.until,
-};
+type SaleEntry = { type: "percent" | "flat"; amount: number; until: string | null };
+const sale = saleData as SaleEntry & { readings?: Record<string, SaleEntry> };
+export const SALE: SaleEntry & { on: boolean } = { on: sale.amount > 0, type: sale.type, amount: sale.amount, until: sale.until };
 
-/** A price in US dollars after the sale, to the cent (the site and the Whop prices both use this). A flat amount that
- * would leave less than $1 leaves the price whole (the panel does not allow such an amount). */
-export function saleCut(usd: number): number {
-  if (!SALE.on) return usd;
-  if (SALE.type === "percent") return Math.round(usd * (100 - SALE.amount)) / 100;
-  const cut = Math.round((usd - SALE.amount) * 100) / 100;
-  return cut >= 1 ? cut : usd;
+const cutBy = (usd: number, s: SaleEntry) => Math.round(s.type === "percent" ? usd * (100 - s.amount) : (usd - s.amount) * 100) / 100;
+
+/** The sale a reading sells at: the shop's or its own (panel: one reading's discount), whichever leaves the lower price;
+ * null when there is none. One that would leave less than $1 is left out (Whop cannot charge it; the panel refuses it). */
+export function saleOn(usd: number, id: number): SaleEntry | null {
+  const own = sale.readings?.[String(id)];
+  return [SALE.on ? SALE : null, own ?? null]
+    .filter((s): s is SaleEntry => s !== null && cutBy(usd, s) >= 1)
+    .reduce<SaleEntry | null>((best, s) => (best && cutBy(usd, best) <= cutBy(usd, s) ? best : s), null);
 }
 
-/** What the sale takes off, as text: "20%" ("%20" in Turkish), or "$5" for a flat amount; `sign`: "-20%". */
-export function saleOffText(localeTag: string, sign = false): string {
-  if (SALE.type === "percent")
-    return new Intl.NumberFormat(localeTag, { style: "percent", signDisplay: sign ? "always" : "never" }).format((sign ? -1 : 1) * SALE.amount / 100);
-  const money = new Intl.NumberFormat(localeTag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: SALE.amount % 1 ? 2 : 0 }).format(SALE.amount);
+/** A reading's price in US dollars after its sale, to the cent (the site and the Whop prices both use this). */
+export function saleCut(usd: number, id: number): number {
+  const s = saleOn(usd, id);
+  return s ? cutBy(usd, s) : usd;
+}
+
+/** What a sale takes off, as text: "20%" ("%20" in Turkish), or "$5" for a flat amount; `sign`: "-20%". */
+export function saleOffText(localeTag: string, sign = false, s: SaleEntry = SALE): string {
+  if (s.type === "percent")
+    return new Intl.NumberFormat(localeTag, { style: "percent", signDisplay: sign ? "always" : "never" }).format((sign ? -1 : 1) * s.amount / 100);
+  const money = new Intl.NumberFormat(localeTag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: s.amount % 1 ? 2 : 0 }).format(s.amount);
   return sign ? `-${money}` : money;
 }
 

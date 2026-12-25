@@ -34,7 +34,7 @@ const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;
 export function sitePlan(listing: Listing): string | null {
   const entry = plans[String(listing.id)];
   if (!entry || listing.price.currency !== "USD") return null;
-  return Math.abs(entry.price - saleAmount(listing.price.amount)) < 0.005 ? entry.plan : null;
+  return Math.abs(entry.price - saleAmount(listing)) < 0.005 ? entry.plan : null;
 }
 
 /** The full-price Whop plan of `listing` (paid with a coupon taken off the full price), or null when its price is not

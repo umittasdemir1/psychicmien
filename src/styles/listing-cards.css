@@ -276,7 +276,7 @@
   color: var(--muted);
 }
 
-/* The price: plain black text; during a sale (html[data-sale]) the sale price in the brand red, right after Etsy's
+/* The price: plain black text; a sale price in the brand red, right after Etsy's
    struck-through price (no button around it). */
 .listing-cta {
   color: var(--text);
@@ -337,7 +337,7 @@
   font-size: 1.2rem;
 }
 
-[data-sale] .listing-cta {
+.price:has(.price-was) + .listing-cta {
   color: var(--ink);
 }
 

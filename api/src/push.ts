@@ -155,7 +155,7 @@ export function offPicture(off: Off | null | undefined, lang: string): Pick<Push
  * that offer is over, so the notification does not go out; undefined: it is about something else. */
 async function offOf(env: Env, k: Campaign, now: number): Promise<Offer | null | undefined> {
   if (k.kind === "sale") {
-    return env.DB.prepare("SELECT type, amount, starts_at AS opens, ends_at AS ends FROM sales WHERE starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at >= ?1) ORDER BY starts_at DESC LIMIT 1")
+    return env.DB.prepare("SELECT type, amount, starts_at AS opens, ends_at AS ends FROM sales WHERE product_id IS NULL AND starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at >= ?1) ORDER BY starts_at DESC LIMIT 1")
       .bind(now).first<Offer>();
   }
   const code = k.kind === "coupon" ? k.path.split("?code=")[1] : null;
@@ -251,7 +251,7 @@ async function planLast(env: Env, now: number) {
     await env.DB.prepare("INSERT INTO push_campaigns (kind, texts, path, audience, lang, send_at, created_at, local, auto) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 'last')")
       .bind(kind, JSON.stringify(texts), path, audience, lang, at, now).run();
   };
-  const s = await env.DB.prepare("SELECT id, type, amount, starts_at, ends_at FROM sales WHERE starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at >= ?1) ORDER BY starts_at DESC LIMIT 1")
+  const s = await env.DB.prepare("SELECT id, type, amount, starts_at, ends_at FROM sales WHERE product_id IS NULL AND starts_at <= ?1 AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at >= ?1) ORDER BY starts_at DESC LIMIT 1")
     .bind(now).first<Off & { id: number; starts_at: number; ends_at: number | null }>();
   if (s?.ends_at) await plan(`sale:${s.id}`, s.ends_at, s.starts_at, "sale", lastWords(s.type, s.amount), "readings/", "all", null);
   const { results } = await env.DB.prepare(`SELECT g.id, g.code, g.type, g.amount, g.expires_at, k.audience, k.lang, MAX(k.send_at) AS told
@@ -351,7 +351,7 @@ export async function sendDue(env: Env, now = nowS(), send: Send = push) {
   }
   // a sale is told 15 minutes after its start: the site and the prices follow it within a few minutes
   if (auto.has("sale")) await step("sale", (async () => {
-    const s = await env.DB.prepare("SELECT id, type, amount FROM sales WHERE starts_at > ? AND starts_at <= ? AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at > ?) ORDER BY starts_at DESC LIMIT 1")
+    const s = await env.DB.prepare("SELECT id, type, amount FROM sales WHERE product_id IS NULL AND starts_at > ? AND starts_at <= ? AND stopped_at IS NULL AND (ends_at IS NULL OR ends_at > ?) ORDER BY starts_at DESC LIMIT 1")
       .bind(since, now - 900, now).first<{ id: number; type: string; amount: number }>();
     if (!s || !(await env.DB.prepare("INSERT OR IGNORE INTO push_sent (key, at) VALUES (?, ?)").bind(`sale:${s.id}`, now).run()).meta.changes) return;
     await env.DB.prepare("INSERT INTO push_campaigns (kind, texts, path, send_at, created_at, auto) VALUES ('sale', ?, 'readings/', ?, ?, 'sale')")

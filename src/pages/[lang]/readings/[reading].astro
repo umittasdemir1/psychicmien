@@ -17,11 +17,11 @@ import ReadingForm from "../../../components/ReadingForm.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl, readingPath, readingUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
-import { SALE, SITE, saleOffText, membershipsOn } from "../../../config/site";
+import { SITE, saleOffText, membershipsOn } from "../../../config/site";
 import MemberPrice from "../../../components/MemberPrice.astro";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
-  categoriesOf, imageSized, listingSeoTitle, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
+  categoriesOf, imageSized, listingSeoTitle, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, saleOf, salePrice,
   type Listing,
 } from "../../../lib/shop";
 import { cartPlan, maxQuantity } from "../../../lib/whop";
@@ -48,8 +48,9 @@ const textLang = LOCALE_META[text.lang].tag;
 const untranslated = lang !== "en" && text.lang === "en";
 const main = mainCategory(listing);
 const usd = listing.price.currency === "USD";
-const now = salePrice(listing.price);
-const off = saleOffText(tag);
+const now = salePrice(listing);
+const sale = saleOf(listing);
+const off = sale ? saleOffText(tag, false, sale) : "";
 // a flat amount stays a [data-usd] amount, so the currency menu converts it as it does the prices
 const [offBefore = "", offAfter = ""] = t("product.percentOff", { percent: "\u0001" }).split("\u0001");
 const rating = listingRating(listing);
@@ -194,10 +195,10 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
           <h1 lang={textLang} dir="auto">{name}</h1>
           <div class="product-price-block">
             <p class="product-price">
-              <span class="price-label">{SALE.on ? t("product.now") : ""}</span>
+              <span class="price-label">{sale ? t("product.now") : ""}</span>
               <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
-              {SALE.on && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
-              {SALE.on && <span class="product-off">{offBefore}{SALE.type === "flat" ? <span data-usd={SALE.amount}>{off}</span> : off}{offAfter}</span>}
+              {sale && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+              {sale && <span class="product-off">{offBefore}{sale.type === "flat" ? <span data-usd={sale.amount}>{off}</span> : off}{offAfter}</span>}
             </p>
             {/* Only for readings paid on the site: their Whop plan is tax-inclusive. */}
             {onSite && <p class="product-tax">{t("product.taxNote")}</p>}

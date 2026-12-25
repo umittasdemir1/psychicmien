@@ -20,7 +20,7 @@ import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
 import { savedDataUrl } from "../lib/saved-data";
 import fx from "../data/fx/rates.json";
-import { SITE, SALE } from "../config/site";
+import { SITE } from "../config/site";
 import { BUILD } from "../lib/build";
 import { fitDescription, pageTitle } from "../lib/seo";
 
@@ -58,7 +58,7 @@ const fontPreload = [
 ---
 
 <!doctype html>
-<html lang={meta.tag} dir={meta.dir} data-sale={SALE.on ? "" : undefined}>
+<html lang={meta.tag} dir={meta.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

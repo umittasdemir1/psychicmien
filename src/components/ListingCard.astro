@@ -1,6 +1,5 @@
 ---
-import { formatPrice, imageSized, listingRating, listingText, salePrice, categoriesOf, type Listing } from "../lib/shop";
-import { SALE } from "../config/site";
+import { formatPrice, imageSized, listingRating, listingText, saleOf, salePrice, categoriesOf, type Listing } from "../lib/shop";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
 import { readingUrl } from "../i18n/url";
@@ -25,10 +24,11 @@ const text = listingText(listing, lang);
 const detail = text.detail;
 const textLang = LOCALE_META[text.lang].tag;
 const categories = categoriesOf(listing);
-// The price: during a sale (SALE), the full price struck through, and the price to pay in the button beside it. Each amount has its own
+// The price: during a sale (the shop's or its own), the full price struck through, and the price to pay in the button beside it. Each amount has its own
 // element, which the menu's currency choice converts in the browser.
 const usd = listing.price.currency === "USD";
-const now = salePrice(listing.price);
+const sale = saleOf(listing);
+const now = salePrice(listing);
 const tag = LOCALE_META[lang].tag;
 // The rating on the picture's top corner: the number with one decimal (5.0, 4.8) and a filled yellow star.
 const rating = listingRating(listing);
@@ -59,7 +59,7 @@ const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${tex
       {detail && <p class="listing-detail" lang={textLang} dir="auto">{detail}</p>}
       <div class="listing-foot">
         <span class="price">
-          {SALE.on && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
+          {sale && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
         </span>
         <span class="listing-cta"><span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span></span>
       </div>

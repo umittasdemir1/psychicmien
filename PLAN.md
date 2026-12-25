@@ -122,7 +122,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [x] **[Ben]** Ürünler → "Hızlı düzenle" (2026-12-22): listede ad ve fiyat yerinde düzenlenir, satırdan çıkınca kendiliğinden
       kaydedilir (dönen halka, sonra tik); her kayıt siteyi eşitler.
 - [x] (2026-12-25, #28'in ilk yarısı) Okumaya özel form: 12 hazır form (`forms`, migration 0028), panelde "Müşteriye sorulacaklar"; numaralı soru kutuları.
-- [ ] #28 **[Ben]** Ürünler, sonra: okumaya özel indirim.
+- [x] #28 **[Ben]** (2026-12-25) Okumaya özel indirim: panelde Yeni indirim → Okuma (`sales.product_id`, migration 0029); mağaza indirimiyle çakışırsa düşük fiyat geçerli.
 - [ ] #67 **[Ben]** (~2027-01-20) Türkçe okuma sayfalarının Google başlık ve açıklamaları: 24 Aralık metinlerinin Search Console rakamlarına bak, zayıf kalanları yenile. [SEO-GEO, "Reading texts"]
 - [x] **[Ben]** (2026-12-22) Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] #29 **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy

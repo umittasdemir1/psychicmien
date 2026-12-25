@@ -6,7 +6,7 @@
 import productsFile from "../data/shop/products.json";
 import reviewsFile from "../data/shop/reviews.json";
 import type { Locale } from "../i18n/locales";
-import { saleCut } from "../config/site";
+import { saleCut, saleOn } from "../config/site";
 import type { ListingForm } from "./forms";
 
 export interface ListingImage {
@@ -82,11 +82,13 @@ export function formatPrice(p: Listing["price"], localeTag: string): string {
   return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency, currencyDisplay: "narrowSymbol" }).format(p.amount);
 }
 
-/** A price with the site-wide sale (SALE in src/config/site.ts) taken off, to the cent. */
-export const saleAmount = (amount: number): number => saleCut(amount);
+/** A reading's price in US dollars with its sale (the shop's or its own) taken off, to the cent. */
+export const saleAmount = (l: Listing): number => saleCut(l.price.amount, l.id);
 
-/** A listing's price after the sale. */
-export const salePrice = (p: Listing["price"]): Listing["price"] => ({ ...p, amount: saleAmount(p.amount) });
+/** A reading's price after its sale. */
+export const salePrice = (l: Listing): Listing["price"] => ({ ...l.price, amount: saleAmount(l) });
+/** The sale it sells at, or null: then only one price is shown. */
+export const saleOf = (l: Listing) => saleOn(l.price.amount, l.id);
 
 /** The reading's English name ("Love Tarot Reading"). */
 export const shortTitle = (listing: Listing): string => listing.name;

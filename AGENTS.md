@@ -180,6 +180,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   D1 tables `sales`, `campaigns`, `coupons`). The sync job (`scripts/sync-shop.ts`) writes the sale in force to
   `src/data/shop/sale.json` (read by `SALE` in `src/config/site.ts`) and `sync-whop.ts` prices the Whop plans from the same
   file in the same run; a sale goes out only together with its Whop prices, so the price shown is the price charged.
+  **One reading's own sale** (2026-12-25, #28; `sales.product_id`, migration 0029; `readings` in sale.json): beside the shop's, never on top of it; the
+  reading sells at the lower price (`saleOn()` in `site.ts`). The announcement bar and the sale notifications speak only of the shop's sale.
   A sale has a name and is a percent or a flat USD amount off each reading (`SALE.type`, `saleCut()` in `site.ts`, used by
   the site and the Whop prices alike). Every price shows the full price struck through and the sale price beside it; the
   announcement text uses `{off}`. Checkout refuses a code that would leave less than $1 (Whop cannot charge it).

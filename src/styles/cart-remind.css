@@ -80,7 +80,7 @@
   font-weight: 600;
 }
 
-[data-sale] .cr-price .price-now {
+.cr-price .price-now.on-sale {
   color: var(--ink);
 }
 
