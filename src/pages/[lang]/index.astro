@@ -9,13 +9,14 @@ import Reply from "@lucide/astro/icons/reply";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Spot from "../../components/Spot.astro";
+import HomeMembership from "../../components/HomeMembership.astro";
 import ListingCard from "../../components/ListingCard.astro";
 import ReviewList from "../../components/ReviewList.astro";
 import SignGrid from "../../components/SignGrid.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
-import { STATS } from "../../config/site";
+import { STATS, membershipsOn } from "../../config/site";
 import { aboutText } from "../../lib/about";
 import { ldGraph, organizationLd, websiteLd } from "../../lib/seo";
 import { featuredListings, featuredReviews, shopRating } from "../../lib/shop";
@@ -174,6 +175,8 @@ const faqLd = {
       </div>
     </section>
   )}
+
+  {membershipsOn && <HomeMembership lang={lang} />}
 
   <section class="section home-part">
     <Spot name="flying-envelopes" side="start" at="2%" size={400} vw={24} tilt={-4} />

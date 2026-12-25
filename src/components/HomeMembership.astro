@@ -1,0 +1,26 @@
+---
+// The home page's short word on the membership, under the reviews: the members' reading, the price it starts at, one
+// button to the membership page. Only while memberships are on (src/config/site.ts).
+import { Image } from "astro:assets";
+import compassArt from "../assets/medallions/psychic.webp";
+import { MEMBERSHIPS } from "../config/site";
+import type { Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { membershipWords, usd } from "../lib/membership";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const m = membershipWords(lang);
+---
+
+<section class="section home-part home-membership">
+  <div class="container ms-home">
+    <Image src={compassArt} alt="" widths={[200, 400]} sizes="(max-width: 760px) 150px, 200px" />
+    <div>
+      <h2>{m("homeTitle")}</h2>
+      <p class="lead">{m("homeText")}</p>
+      <p>{m("homeFrom", { price: usd(lang, MEMBERSHIPS.plus.price) })}</p>
+      <a class="btn btn-primary" href={localeUrl(lang, "membership")}>{m("homeCta")}</a>
+    </div>
+  </div>
+</section>

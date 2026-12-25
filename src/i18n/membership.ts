@@ -92,6 +92,11 @@ const en = {
   memberOff: "Member discount",
   memberBetter: "Your member discount is already better than this code.",
   memberFailed: "Your member discount could not be applied just now. Reload the page before you pay.",
+  // the home page
+  homeTitle: "A reading from Mien every month",
+  homeText: "Plus and Premium members get the Compass Reading: love, work and money, your path, what to watch out for and what to do. Every other reading costs them less.",
+  homeFrom: "From {price} a month, cancel anytime.",
+  homeCta: "See the plans",
 };
 export type MembershipKey = keyof typeof en;
 type Words = Record<MembershipKey, string>;
@@ -180,6 +185,10 @@ const tr: Words = {
   memberOff: "Üye indirimi",
   memberBetter: "Üye indirimin bu koddan zaten daha iyi.",
   memberFailed: "Üye indirimin şu an uygulanamadı. Ödemeden önce sayfayı yenile.",
+  homeTitle: "Mien'den her ay okuma",
+  homeText: "Plus ve Premium üyelere Pusula Okuması yazılır: aşk, iş ve para, yolun, dikkat etmen gereken ve ne yapman gerektiği. Diğer okumalara da daha az öderler.",
+  homeFrom: "Ayda {price} ile başlar, istediğin an iptal edersin.",
+  homeCta: "Paketlere bak",
 };
 
 const es: Words = {
@@ -266,6 +275,10 @@ const es: Words = {
   memberOff: "Descuento de miembro",
   memberBetter: "Tu descuento de miembro ya es mejor que este código.",
   memberFailed: "No se pudo aplicar tu descuento de miembro. Recarga la página antes de pagar.",
+  homeTitle: "Una lectura de Mien cada mes",
+  homeText: "Los miembros Plus y Premium reciben la Lectura Brújula: amor, trabajo y dinero, tu camino, de qué cuidarte y qué hacer. Las demás lecturas les cuestan menos.",
+  homeFrom: "Desde {price} al mes, cancela cuando quieras.",
+  homeCta: "Ver los planes",
 };
 
 const ar: Words = {
@@ -352,6 +365,10 @@ const ar: Words = {
   memberOff: "خصم العضوية",
   memberBetter: "خصم عضويتك أفضل من هذا الرمز.",
   memberFailed: "تعذّر تطبيق خصم عضويتك الآن. أعد تحميل الصفحة قبل الدفع.",
+  homeTitle: "قراءة من Mien كل شهر",
+  homeText: "يحصل أعضاء Plus وPremium على قراءة البوصلة: الحب، العمل والمال، طريقك، ما يجب الحذر منه وما العمل. ويدفعون أقل مقابل القراءات الأخرى.",
+  homeFrom: "ابتداءً من {price} شهريًا، ويمكنك الإلغاء متى شئت.",
+  homeCta: "عرض الباقات",
 };
 
 const ru: Words = {
@@ -438,6 +455,10 @@ const ru: Words = {
   memberOff: "Скидка по подписке",
   memberBetter: "Ваша скидка по подписке уже выгоднее этого кода.",
   memberFailed: "Скидку по подписке сейчас не удалось применить. Обновите страницу перед оплатой.",
+  homeTitle: "Чтение от Mien каждый месяц",
+  homeText: "Подписчики Plus и Premium получают чтение «Компас»: любовь, работа и деньги, ваш путь, чего остерегаться и что делать. Остальные чтения обходятся им дешевле.",
+  homeFrom: "От {price} в месяц, отмена в любой момент.",
+  homeCta: "Посмотреть тарифы",
 };
 
 export const MEMBERSHIP_WORDS: Record<Locale, Words> = { en, es, tr, ar, ru };

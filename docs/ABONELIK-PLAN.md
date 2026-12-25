@@ -141,7 +141,7 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - [x] 4.2 **[Ben]** Üyelik ödeme sayfası: yenilenme tutarı ve günü ödemeden önce açıkça yazar, ayrıca onaylanır.
 - [x] 4.3 **[Ben]** Okuma sayfasında üye fiyatı; sepette ve ödemede üye indirimi.
 - [x] 4.4 **[Ben]** "Üyeliğim" (üyelik sayfasının başında, menüden açılır): "Okumamı iste" düğmesi, sıradaki okumanın günü, paket, sonraki ödeme, geçmiş, yükselt, iptal et.
-- [ ] 4.5 **[Ben]** Menüde ve ana sayfada kısa tanıtım. Yeri ve görünüşü yapılırken sana gösterilir.
+- [x] 4.5 **[Ben]** Menüde ve ana sayfada kısa tanıtım. Yeri ve görünüşü yapılırken sana gösterilir.
 
 ### 5. Haberler
 - [ ] 5.1 **[Ben]** E-posta, beş dilde: üyelik başladı, yenilendi, ödeme alınamadı, paket değişti, iptal edildi, bitti.

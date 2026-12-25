@@ -246,6 +246,30 @@
   margin: 0;
 }
 
+/* the home page's short word on it */
+.ms-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.ms-home img {
+  flex: none;
+  inline-size: 200px;
+}
+
+.ms-home > div {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  max-inline-size: 38rem;
+}
+
+.ms-home p {
+  margin: 0;
+}
+
 /* under a reading's price: the Premium price or the member's own, one fading into the other in one place */
 .product-member {
   display: grid;
@@ -291,6 +315,19 @@
 
   .ms-compass {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ms-home {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ms-home img {
+    inline-size: 150px;
+  }
+
+  .ms-home > div {
+    justify-items: center;
   }
 
   .ms-art {
