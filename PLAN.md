@@ -17,8 +17,8 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 
 - [x] #2 **[Sen]** (2026-12-25) Abonelik kararları: `docs/ABONELIK-PLAN.md`, bölüm 0 (Free / Plus / Premium, taslak 2026-12-25). Eski not: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
-- [ ] #3 **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
-- [ ] #4 **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
+- [x] #3 (2026-12-25: WELCOME10: %10, ilk alışveriş, kişi başı bir kez, indirimin üstüne, süresiz.) **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
+- [x] #4 (2026-12-25: Beş dilde davet sorusu (`readings.heading`).) **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
 
 ## 2. Ödeme: sepeti doğrulamak (önce bu)
 
@@ -65,7 +65,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 - [x] #54 **[Ben]** Telefon bildirimleri (2026-12-24): Web Push, D1 `push_*` (migration 0019), `api/src/push.ts` dakikada bir gönderir;
       sitede menü → Bildirimler, burç sayfası, teşekkür sayfası; panelde WizyClub → Bildirimler (elle, planlı, otomatik). Panelin kendi
       bildirimleri (Dottie) ayrı: panel kararı D75, D76.
-- [ ] #55 **[Sen]** Bildirim denemeleri. WizyClub gerçek telefonda çalıştı (2026-12-24): oran görselleri, dokununca doğru sayfa,
+- [x] #55 (2026-12-25: Kullanıcı tamam dedi.) **[Sen]** Bildirim denemeleri. WizyClub gerçek telefonda çalıştı (2026-12-24): oran görselleri, dokununca doğru sayfa,
       "Açan" sayacı; iki Worker'ın dakikalık kayıtları hatasız. Dottie kullanıcının telefonunda "DottieKasa" sesiyle geldi. Kalan: eşinin telefonu,
       WizyClub'da günlük burcun sabah 07:30'da gelmesi. Kapalı uygulamayı
       bildirimdeki "Aç" düğmesi açıyor (kullanıcı denedi, 2026-12-24).
@@ -114,7 +114,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [x] #27 **[Ben]** (2026-12-24, panel D81) Otomatik kuponlar: `coupon_rules` (migration 0026), panelin dakikalık cron'u 10 dakikada bir verir
       (`src/lib/wizy/auto-coupons.ts`): 24 saat bekleyen sepet (`users.cart_at`), doğum günü, 60 gündür gelmeyen. E-posta (5 dil) yalnız bülten
       listesindekilere, çıkış bağlantısıyla; herkes kodu hesabında, zilde ve izin verdiyse bildirimde görür.
-- [ ] #65 **[Sen]** Panel → İndirimler ve kuponlar → Otomatik kuponlar: tutarlara bak, istediğini aç (üçü de kapalı).
+- [x] #65 (2026-12-25: Üçü de açıldı (sepet %10, doğum günü %25, uzun süre %20).) **[Sen]** Panel → İndirimler ve kuponlar → Otomatik kuponlar: tutarlara bak, istediğini aç (üçü de kapalı).
 - [x] **[Ben]** Ürünler, 1. aşama (2026-12-22, panel D68): `wizyclub` D1'inde `products`, `product_texts` (5 dil),
       `product_images` (migration 0011); Etsy'deki 26 okuma bir kez aktarıldı (aynı id'lerle: sayfalar, sepetler, favoriler,
       siparişler, Whop planları aynı). Site ürünleri D1'den okur (`sync-products.ts` → `src/data/shop/products.json`), çeviri
@@ -196,12 +196,25 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
-- [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün (ya da Whop Destek'e satıcı bölgesi sorulsun). [1]
+- [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün. Whop Destek'e soruldu (2026-12-25, whop.com/support, "Whop Apple Pay and Google Pay…" sohbeti): yapay zekâ yanıtı, belgelerde satıcının ülkesine göre engel yok ama Türkiye için kesin söylenemiyor; temsilci 26 Aralık 08:00-15:00 (Türkiye) ya da 28 Aralık'ta. Sandbox'ta denenemez. [1]
 - [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
-- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme, Whop'un kendi e-postaları): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
+- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
-- [ ] #36 Sonra: Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
+- [ ] #36 Whop ortaklık (affiliate) programı: bağlantı, takip ve ödeme Whop'tan. Whop'un varsayılan payı %30; öneri ilk satıştan %15, **[Sen]** oran. [5, Ödeme 6.3]
+
+**Whop'tan daha çok yararlanma** (Whop belgeleri ve paneli incelendi, 2026-12-25):
+
+- [x] **[Ben]** (2026-12-25) Ekstre adı `WHOP*WIZYCLUB`; ödeme formunda telefon istenmiyor; "Payment orchestration" açık kalıyor (işlem başına %0,8, daha çok onay; kullanıcının kararı).
+- [x] #68 (2026-12-25: Açıldı.) **[Ben]** Dispute Fighter açılsın (Settings → Risk): itirazı Whop savunur, yalnız kazanınca %15.
+- [x] #69 (2026-12-25: Canlıda 75 ve üstü. Deneme ortamı risk puanı vermiyor; kural orada tutar koşuluyla denendi, eşleşti ve ödeme geçti. `.env.local`'daki canlı anahtarın `payment:manage` izni yok, kural panelden eklendi.) **[Ben]** Ödeme kuralı: `risk_score` yüksekse `enforce_3ds` (engelleme yok; öneri 75 ve üstü). Şu an hiç kural yok.
+- [x] #70 (2026-12-25: İngilizce metinler PDF olarak (Settings → Terms and tax); sitede değişirse yeniden yüklenir.) **[Ben]** Kullanım Şartları ve iade politikası Whop'a yüklensin (itirazda kanıt; sitedeki metin aynen).
+- [ ] #71 **[Ben]** Başarısız yenilemede (`payment.failed`, `payment.requires_action`) ödemenin `recovery_url`'i varsa "ödeme alınamadı" e-postasına eklensin.
+- [ ] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele.
+- [ ] #73 **[Sen + Ben]** Yarım kalan ödeme: Whop'un `checkout_started` olayı (`events.created`; e-posta için `member:email:read` izni). Üyelerde `cart_at` kuponu zaten var; bu misafirler için. **[Sen]** herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
+- [ ] #74 **[Sen + Ben]** İptal ekranında bir kerelik indirim teklifi (Whop'ta `existing_memberships_only` kod); istemeyen aynı kolaylıkla iptal eder. **[Sen]** oran (öneri: bir ay %20).
+- [ ] #75 **[Sen]** Üyelikte yerel para (`adaptive_pricing_enabled`): yabancı kart %1,5 ve kur %1 kesintisi kalkar; "yalnız ABD doları" kararı ve sayfa yazıları değişir.
+- Şimdilik yok: Whop reklamları ve reklam takibi (bütçe olunca), ücretsiz deneme, PayPal (30.000 $ satış şartı), taksit (kategoriye kapalı). Erken itiraz uyarısı olduğu gibi kalır: uyarı başına 29 $, 500 $ altını otomatik iade eder, ama yeni hesabı korur; satış geçmişi oluşunca yeniden bakılır.
 
 ## 5. İçerik (arama trafiği)
 

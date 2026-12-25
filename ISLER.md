@@ -5,17 +5,13 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 68
+Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 76
 
 ## Senin işlerin
 
-- [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
-- [ ] **65. Otomatik kuponları aç:** Panel → WizyClub → İndirimler → Otomatik kuponlar; indirimlere bak, istediğini aç.
-- [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
-- [ ] **55. Bildirimleri dene:** WizyClub telefonda çalıştı. Dottie de kasa sesiyle geldi, deneme siparişinin bütün bildirimleri tamam. Kalan: Dottie'yi eşinin telefonunda aç; WizyClub'da günlük burcun sabah 07:30'da geldiğini gör.
 
 ## Claude'un işleri
 
@@ -24,7 +20,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 68
 - [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
 - [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
-- [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlk ödeme Whop'ta görülsün ya da Whop Destek'e sorulsun.
+- [ ] **22. Yurt dışından Apple Pay / Google Pay:** Whop Destek'e soruldu, kesin cevap gelmedi. 26 Aralık 08:00-15:00 arası ya da 28 Aralık'ta temsilciye yeniden sorulur; o zamana kadar ikisi de açık.
 - [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
@@ -37,7 +33,9 @@ Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 68
 - [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
 - [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır).
-- [ ] **36. Ortaklık programı:** Daha sonra.
+- [ ] **36. Ortaklık programı:** Satış getirene pay verilir; Whop'un hazır oranı %30, Claude'un önerisi ilk satıştan %15. Oranı sen söylersin.
+- [ ] **71. Yenilemesi başarısız olan üye:** Banka onayı gerekiyorsa e-postamızda Whop'un onay bağlantısı da olur.
+- [ ] **72. Satış nereden geldi:** Instagram, bülten, Google; panelde siparişin yanında görünür.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
 ## Birlikte
@@ -53,11 +51,21 @@ Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 68
 
 - [ ] **42. Hesapta "Okumalarım":** Gönderilen okumalar üyenin hesabında dursun mu.
 - [ ] **43. Burca göre e-posta:** İzin verenlere günlük ya da haftalık burç.
+- [ ] **73. Ödemeyi yarım bırakan misafir:** E-postasını yazıp ödemeyene bir hatırlatma. Karar: herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
+- [ ] **74. Ayrılan üyeye teklif:** İptal ederken bir kerelik indirim. Karar: oran (öneri: bir ay %20).
+- [ ] **75. Üyelikte yerel para:** Kesinti azalır, ama "yalnız dolar" kararı değişir. Karar senin.
 
 ## Bitenler
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **3. İlk kupon kampanyası** (2026-12-25): WELCOME10, ilk alışverişte %10, kişi başı bir kez, indirimin üstüne. Paylaşım: wizyclub.com/?code=WELCOME10
+- [x] **65. Otomatik kuponlar** (2026-12-25): Üçü de açık: bekleyen sepet %10, doğum günü %25, uzun süredir gelmeyen %20.
+- [x] **4. Okumalar sayfasının başlığı** (2026-12-25): "Hangi fal seni çağırıyor?", beş dilde.
+- [x] **55. Bildirimleri dene** (2026-12-25): Tamam.
+- [x] **68. Banka itirazlarında Whop bizi savunuyor** (2026-12-25).
+- [x] **69. Riskli ödemeye banka onayı** (2026-12-25): Kural önce deneme ortamında çalıştı.
+- [x] **70. Şartlar ve iade politikası Whop'ta** (2026-12-25): Sitede bu iki metin değişirse Whop'takiler de yenilenir.
 - [x] **5. Tek e-posta bizden** (2026-12-25): Whop'un müşteriye gönderdiği e-postalar kapatıldı; ödeme bilgileri bizim e-postamızda. Üyelik yenilenmeden bir gün önce hatırlatma e-postası da eklendi.
 - [x] **14. Kahve falı çizimi** (2026-12-25): Kahve falı sayfalarının üstünde artık fincanlı geniş çizim var; eski harita çizimi ücretsiz tarotta kaldı.
 - [x] **1. Sepet denemesi** (2026-12-25): Whop'un deneme ortamında, gerçek para geçmeden: üç farklı okuma (birinden 2 adet), okumaya bağlı kod, reddedilen kart ve iade doğru çalıştı.
