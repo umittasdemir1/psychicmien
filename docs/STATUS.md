@@ -132,7 +132,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
    8c. Done 2026-12-19, checkout trust and polish:
       - Prices are tax-inclusive: every Whop plan `override_tax_type: "inclusive"` (kept by sync-whop). "Taxes included"
         under the price on readings paid on the site (not Etsy ones: Etsy may add US sales tax) and under the total.
-      - Exchange rate: Whop shows the buyer's currency by IP at its own rate (~2 % over ours, no rate API). Not synced
+      - **Replaced 2026-12-25 (#75): fixed prices in five currencies, nothing converted (`AGENTS.md`).** Before: Whop shows the buyer's currency by IP at its own rate (~2 % over ours, no rate API). Not synced
         (user's choice); a "currency conversion" link under the totals opens a window with each price here and in
         dollars, our rate and date, and why Whop's amount can differ.
       - A digital service confirmation box (terms, refund and delivery policies linked in its sentence, new tab) must be
@@ -160,5 +160,4 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       Analytics, social icons still without links), one newsletter list for the form and the members' switch (migration
       0018), Wizy redefined (`api/src/wizy.ts`), the home page's lower parts only as tall as their content.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
-   Open question: the readings page H1 ("Psychic and tarot readings" / "Tarot ve fal yorumları") may also become an
-   invitation like the home H1.
+   Done 2026-12-25: the readings page H1 is an invitation like the home H1 (#4).

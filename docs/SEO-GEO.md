@@ -155,7 +155,7 @@ caching. Remaining:
 - [x] P0.2 Sitemap: filter `/`, `lastmod`, decide sitemap hreflang
 - [x] P0.3 Reading texts translated in the sync job (`scripts/translate-listings.ts`, cache `src/data/etsy/translations.json`); untranslated pages noindex, no hreflang, not in sitemap
 - [x] P0.4 Titles and descriptions per language (`seo.*` in ui.ts). Home H1 is now an invitation ("What is your heart
-  asking?", 2026-12-16; keywords stay in `<title>`/meta). Open: the readings page H1, the user's call (PLAN.md 1)
+  asking?", 2026-12-16; keywords stay in `<title>`/meta). The readings page H1 too (2026-12-25)
 - [x] P0.5 Default og:image (1200×630) on all pages
 - [x] P0.6 Cloudflare AI crawler settings (nothing blocked); Search Console Domain property + sitemap + generative AI inclusion
 - [x] P1 IndexNow step in `deploy.yml` (`scripts/indexnow.mjs`, key file in public/). Bing Webmaster Tools set up, sitemap submitted

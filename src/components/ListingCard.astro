@@ -36,7 +36,7 @@ const ratingText = rating == null ? "" : rating.toLocaleString(tag, { minimumFra
 const searchText = [listing.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categories.map((c) => t(`filter.${c}` as UiKey))].join(" ").toLowerCase();
 ---
 
-<article class="listing-card" data-categories={categories.join(" ")} data-search={searchText} data-price={now.amount} data-rating={rating ?? 0}>
+<article class="listing-card" data-categories={categories.join(" ")} data-search={searchText} data-cost={now.amount} data-rating={rating ?? 0}>
   <a class="listing" href={readingUrl(lang, listing)}>
     <div class="listing-media">
       {img && <img src={img.small} srcset={img.full !== img.small ? `${imageSized(img.full, "300x300")} 300w, ${img.small} 570w` : undefined} sizes="(max-width: 640px) 46vw, 300px" alt="" width="570" height="570" loading={eager ? "eager" : "lazy"} decoding="async" />}

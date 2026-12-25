@@ -16,6 +16,10 @@
   background: var(--surface);
 }
 
+.ms-estimate {
+  text-align: center;
+}
+
 .ms-plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

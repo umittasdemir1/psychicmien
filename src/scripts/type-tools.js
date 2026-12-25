@@ -16,8 +16,8 @@
   const num = (c, k) => Number(c.dataset[k]) || 0;
   const ORDER = {
     recommended: (a, b) => num(a, "rank") - num(b, "rank"),
-    "price-up": (a, b) => num(a, "price") - num(b, "price") || num(a, "rank") - num(b, "rank"),
-    "price-down": (a, b) => num(b, "price") - num(a, "price") || num(a, "rank") - num(b, "rank"),
+    "price-up": (a, b) => num(a, "cost") - num(b, "cost") || num(a, "rank") - num(b, "rank"),
+    "price-down": (a, b) => num(b, "cost") - num(a, "cost") || num(a, "rank") - num(b, "rank"),
     rating: (a, b) => num(b, "rating") - num(a, "rating") || num(a, "rank") - num(b, "rank"),
   };
 

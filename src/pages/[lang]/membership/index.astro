@@ -60,6 +60,7 @@ const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Que
         <!-- the member's own part, unfolded by the script -->
         <div class="ms-mine" data-mine inert><div><section class="ms-card ms-own" aria-label={m("mine")} aria-live="polite"></section></div></div>
 
+        <p class="price-estimate ms-estimate" data-estimate={t("price.estimate")} hidden></p>
         <ul class="ms-plans">
           {plans.map((p) => {
             const tier = m(p.id);

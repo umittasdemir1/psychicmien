@@ -53,7 +53,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 76
 - [ ] **43. Burca göre e-posta:** İzin verenlere günlük ya da haftalık burç.
 - [ ] **73. Ödemeyi yarım bırakan misafir:** E-postasını yazıp ödemeyene bir hatırlatma. Karar: herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
 - [ ] **74. Ayrılan üyeye teklif:** İptal ederken bir kerelik indirim. Karar: oran (öneri: bir ay %20).
-- [ ] **75. Üyelikte yerel para:** Kesinti azalır, ama "yalnız dolar" kararı değişir. Karar senin.
+- [ ] **75. Beş para biriminde sabit fiyat:** Dolar, lira, euro, sterlin, riyal; okumalar, üyelikler ve kuponlar. Müşteri bulunduğu ülkenin parasıyla öder. Yazıldı ve denendi; senin onayınla yayına çıkar, sonra fiyatları panele girersin.
 
 ## Bitenler
 

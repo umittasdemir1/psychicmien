@@ -170,10 +170,10 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 
 - **Yoğunluk:** 50 Premium üye ayda 200 ayrıntılı okuma eder. Sınır konmadı (karar 2026-12-25); bekleyen okuma sayısı panelde görünür.
 - **%50 indirim biterse:** diğer okumalar 17,50 $ olur, üye indirimi de büyür. İndirimi kaldırmadan önce bu plana bakılır.
-- **Müşteriye söylenecek (Ümit, 2026-12-25):** paket değişikliğinin sonraki ödeme gününde başladığı ve ücretin dolarla çekildiği,
+- **Müşteriye söylenecek (Ümit, 2026-12-25):** paket değişikliğinin sonraki ödeme gününde başladığı ve (o gün) ücretin dolarla çekildiği (2026-12-25'ten sonra: başladığı para biriminde, #75),
   ödeme düğmesinin yanında, "Üyeliğim"de, onay e-postasında ve üyelik şartlarında açıkça yazar.
 - **Whop sınırları (deneme ortamında görüldü, 2026-12-25):** fark ücretiyle hemen yükseltme kapalı (`variant_change_disabled`), iki yöndeki geçiş
-  de sonraki ödemede. Alıcının para birimine çevrilmiş üyelikte hiçbir paket değişikliği olmuyor: iki plan **yalnız dolarla** açılmalı
+  de sonraki ödemede. Alıcının para birimine çevrilmiş üyelikte hiçbir paket değişikliği olmuyor: iki plan **yalnız dolarla** açılmalı (#75 ile: her para biriminin kendi planı var, çevirme kapalı; değişiklik aynı para biriminde çalışır)
   (`adaptive_pricing_enabled: false`). İptal, geçişi de siler. Doğrulananlar: ödeme, reddedilen kart, iptal, geri alma, geçiş, üye
   kodu, hemen bitirme. Doğrulanmayanlar: yenileme (7 günlük bir deneme üyeliği açık, 1 Ocak 2027'de bak), başarısız yenileme (deneme kartı ilk ödemede de reddedildi), iade
   (deneme hesabında bakiye yok), Whop'un kendi gönderdiği olaylar.

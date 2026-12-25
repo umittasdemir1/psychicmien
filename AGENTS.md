@@ -39,7 +39,15 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
     and one-time plan per reading, priced at the site's sale price. Prices change only in the panel (reading price,
     sale); never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
   - `scripts/sync-fx.ts` → `src/data/fx/rates.json` (USD → menu currencies, keyless currency-api), in the same job.
-    Prices stay in USD in the HTML (`data-usd`); the menu's currency choice converts them in the browser.
+    Only for estimates (below).
+  - **Five currencies, fixed prices** (user's choice, 2026-12-25, #75; `src/config/pay.ts`, migration 0030): every reading, membership and flat
+    discount has an amount of its own in USD, TRY, EUR, GBP and SAR, typed in the panel (Ürünler → Fiyat listesi). The visitor's country
+    (Cloudflare's `/cdn-cgi/trace`; `?country=TR` in dev) says which is charged, everywhere else USD; a currency is on only when every reading
+    and both memberships have a price in it (`PAY_LIVE`). Another currency chosen in the menu is only an estimate at the day's rate and says so
+    (`[data-estimate]`); the checkout always shows what is charged. In the HTML a price is a list in `PAY_LIVE`'s order (`data-price`,
+    `data-pay-price`; `site/currency.js`). Whop has a plan per currency and converts nothing (`adaptive_pricing_enabled` off). A flat coupon is one
+    Whop code per currency (WELCOME5, WELCOME5TRY, …: `coupon_amounts`): the buyer writes the first, checkout sends the right one. A member
+    stays in the currency they joined in, at the price they joined at (`tier_plans`). Notifications of a flat discount name no amount.
   - `scripts/generate-horoscopes.ts` → `src/data/horoscopes/daily.json`, daily (OpenAI), ahead: the file holds
     today and the two days after, and each page turns to the new day by itself at midnight (`NextDay.astro`), as GitHub
     starts scheduled jobs hours late (2026-12-23). A sign's day has four parts (overall, love, work and money, mood) and
@@ -118,7 +126,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   above them) and `/{lang}/membership/pay/?plan=`; words in `src/i18n/membership.ts`, `?demo=guest|free|plus|premium|late|leaving` shows
   made-up members in dev. Whop's form is one module for the cart and the membership (`src/scripts/whop-form.js`, `PayForm.astro`,
   `ConsentBox.astro`). A member's discount on other readings goes on by itself at checkout (a single-use code nobody sees; a coupon takes its
-  place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). Charged in US dollars only; another plan starts at the next payment, and the page says both.
+  place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). Charged in the currency it began in; another plan starts at the next payment.
   Its emails (`api/src/membership-mails.ts`) are worked out from how the membership stands, whoever changed it, each sent once; a
   waiting reading, or one not added because of it, is also told on the phone and in the bell (`credit` in `push_auto`).
 - **Emails about an order** (user's rule, 2026-12-22: everything that should come by email does), each sent once
@@ -189,9 +197,9 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   file in the same run; a sale goes out only together with its Whop prices, so the price shown is the price charged.
   **One reading's own sale** (2026-12-25, #28; `sales.product_id`, migration 0029; `readings` in sale.json): beside the shop's, never on top of it; the
   reading sells at the lower price (`saleOn()` in `site.ts`). The announcement bar and the sale notifications speak only of the shop's sale.
-  A sale has a name and is a percent or a flat USD amount off each reading (`SALE.type`, `saleCut()` in `site.ts`, used by
+  A sale has a name and is a percent or a flat amount (one per currency) off each reading (`SALE.type`, `saleCut()` in `site.ts`, used by
   the site and the Whop prices alike). Every price shows the full price struck through and the sale price beside it; the
-  announcement text uses `{off}`. Checkout refuses a code that would leave less than $1 (Whop cannot charge it).
+  announcement text uses `{off}`. Checkout refuses a code that would leave less than the least charge (`MIN_CHARGE`, about $1; Whop cannot charge it).
   A coupon row is known by its Whop promo id (`coupons.whop_id`, migration 0014), not its code: an ended code's name can be made again, never two live ones. A coupon is on top of the sale or off the full price (`coupons.stack`, migration 0009): each reading also has a
   full-price Whop plan (`fullPlan` in plans.json, `fp` in the reading data), paid only with such a code and only when it
   beats the sale price.

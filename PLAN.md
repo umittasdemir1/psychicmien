@@ -213,7 +213,11 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [ ] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele.
 - [ ] #73 **[Sen + Ben]** Yarım kalan ödeme: Whop'un `checkout_started` olayı (`events.created`; e-posta için `member:email:read` izni). Üyelerde `cart_at` kuponu zaten var; bu misafirler için. **[Sen]** herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
 - [ ] #74 **[Sen + Ben]** İptal ekranında bir kerelik indirim teklifi (Whop'ta `existing_memberships_only` kod); istemeyen aynı kolaylıkla iptal eder. **[Sen]** oran (öneri: bir ay %20).
-- [ ] #75 **[Sen]** Üyelikte yerel para (`adaptive_pricing_enabled`): yabancı kart %1,5 ve kur %1 kesintisi kalkar; "yalnız ABD doları" kararı ve sayfa yazıları değişir.
+- [ ] #75 Beş para biriminde sabit fiyat (USD, TRY, EUR, GBP, SAR; Ümit, 2026-12-25): okumalar, üyelikler, tutar indirimleri. Ödenen para birimini ülke belirler (Cloudflare), elle seçim yalnız tahmini gösterir. Kurallar `AGENTS.md`'de, panel kararı D87.
+      - [x] Site, üyelik sunucusu, panel ve testleri yazıldı; sandbox'ta denendi (eşitleme, sepet toplamları beş para biriminde kuruşu kuruşuna, liralı ödeme ve kısmi iade, kod).
+      - [ ] **[Sen]** Yayın onayı. Sıra: site ve API (migration 0030), sonra panel.
+      - [ ] **[Sen]** Panel → Ürünler → Fiyat listesi: fiyatlar girilir. Bir para birimi ancak bütün okumalarda ve iki üyelikte fiyatı varsa açılır; o zamana kadar herkes dolar öder.
+      - [ ] **[Ben]** Whop Destek'e sor: Türkiye'deki bankaya lira bakiyesi çevrilmeden çekilebiliyor mu (belgelerde yok).
 - Şimdilik yok: Whop reklamları ve reklam takibi (bütçe olunca), ücretsiz deneme, PayPal (30.000 $ satış şartı), taksit (kategoriye kapalı). Erken itiraz uyarısı olduğu gibi kalır: uyarı başına 29 $, 500 $ altını otomatik iade eder, ama yeni hesabı korur; satış geçmişi oluşunca yeniden bakılır.
 
 ## 5. İçerik (arama trafiği)
