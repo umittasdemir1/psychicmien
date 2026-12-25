@@ -942,6 +942,7 @@
 
 .acc-row.link {
   inline-size: 100%;
+  text-decoration: none;
   cursor: pointer;
 }
 

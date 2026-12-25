@@ -12,6 +12,8 @@ export const LOCALE = document.documentElement.lang;
 export const LANGS = JSON.parse(kit.dataset.langs);
 /** The legal pages ({ page: { url, name } }) and the texts accepted at sign-up ("terms/tr/2026-12-18 privacy/…"). */
 export const LEGAL = JSON.parse(kit.dataset.legal);
+/** The membership page (its address and name), or null while memberships are off. */
+export const MEMBERSHIP = JSON.parse(kit.dataset.membership ?? "null");
 
 let words = {};
 export const ready = fetch(kit.dataset.words).then((r) => r.json()).then((j) => { words = j; });

@@ -16,8 +16,9 @@ import ShieldCheck from "@lucide/astro/icons/shield-check";
 import Trash from "@lucide/astro/icons/trash";
 import Upload from "@lucide/astro/icons/upload";
 import X from "@lucide/astro/icons/x";
-import { ACCOUNTS } from "../../config/site";
+import { ACCOUNTS, membershipsOn } from "../../config/site";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
+import { MEMBERSHIP_WORDS } from "../../i18n/membership";
 import { accountDataUrl } from "../../lib/account-data";
 import { flagSrc } from "../../lib/currency";
 import { LEGAL_PAGES, acceptance, legalLabel } from "../../lib/legal";
@@ -41,7 +42,8 @@ const legal = {
 ---
 
 <template id="account-kit" data-words={accountDataUrl(lang)} data-api={ACCOUNTS.api} data-turnstile={ACCOUNTS.turnstileKey} data-lang={lang}
-  data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)} data-legal={JSON.stringify(legal)}>
+  data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)} data-legal={JSON.stringify(legal)}
+  data-membership={membershipsOn ? JSON.stringify({ url: localeUrl(lang, "membership"), name: MEMBERSHIP_WORDS[lang].title }) : undefined}>
   {Object.entries(icons).map(([name, Icon]) => <Icon data-icon={name} size={18} stroke-width={2} aria-hidden="true" />)}
   <!-- The newsletter switch (solimbic's), made like the theme switch: off an overcast, rainy sky; on sun, sea and sand. -->
   <button data-icon="mail-toggle" class="mail-toggle" type="button" role="switch" aria-checked="false" dir="ltr">

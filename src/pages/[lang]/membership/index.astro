@@ -38,6 +38,7 @@ const words = {
   prices: { plus: MEMBERSHIPS.plus.prices, premium: MEMBERSHIPS.premium.prices },
   orders: localeUrl(lang, "orders"),
 };
+const FREE = { USD: 0, TRY: 0, EUR: 0, GBP: 0, SAR: 0 };
 const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: m("title"), href: localeUrl(lang, "membership") }]);
 const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
@@ -67,7 +68,7 @@ const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Que
             return (
               <li class="ms-card ms-plan" data-tier={p.id}>
                 <h2>{tier}</h2>
-                <p class="ms-price"><b translate="no" data-price={p.prices ? priceAttr(p.prices) : undefined}>{usd(lang, p.prices?.USD ?? 0)}</b>{p.prices && <span>{m("perMonth")}</span>}</p>
+                <p class="ms-price"><b translate="no" data-price={priceAttr(p.prices ?? FREE)}>{usd(lang, p.prices?.USD ?? 0)}</b>{p.prices && <span>{m("perMonth")}</span>}</p>
                 <ul class="ms-features">
                   {p.features.map((f) => <li><Check size={18} stroke-width={1.75} aria-hidden="true" /><span>{m(f)}</span></li>)}
                 </ul>

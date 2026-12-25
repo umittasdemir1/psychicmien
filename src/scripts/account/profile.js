@@ -1,5 +1,5 @@
 // The signed-in member's windows, as solimbic's, all of one size (moving between them changes nothing):
-//   accountDialog  titled with the @username: the avatar, name and email; Edit your profile, Linked accounts;
+//   accountDialog  titled with the @username: the avatar, name and email; Edit your profile, Membership (its page), Linked accounts;
 //                  "Delete account" and "Sign out" at the foot.
 //   editDialog     the profile head (avatar with its mark, the name and @username edited where they stand), date of
 //                  birth, country; Change (or Add) a password, Contact preferences.
@@ -17,7 +17,7 @@ import { asPerson } from "./person.js";
 import { countryPicker, datePicker } from "./pickers.js";
 import { avatarSrc, fullName, showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, field, h, icon, mailToggle, modal, passwordField, resendLink, segmented, setErr, toast } from "./ui.js";
-import { API, LANG, LANGS, LEGAL, LOCALE, t } from "./words.js";
+import { API, LANG, LANGS, LEGAL, LOCALE, MEMBERSHIP, t } from "./words.js";
 
 const me = () => state.me;
 const PROVIDERS = { google: ["Google", "/images/brand/google-g.svg"] };
@@ -39,6 +39,7 @@ export function accountDialog() {
     h("div", { class: "ta-who" }, h("img", { class: "who-avatar", src: avatarSrc(u), width: "56", height: "56", alt: "" }),
       h("span", { class: "who-text" }, h("b", { translate: "no" }, name || u.email), name ? h("small", { translate: "no" }, u.email) : null)),
     h("div", { class: "acc-list" }, row(t("editProfile"), () => { editDialog(); })),
+    MEMBERSHIP && h("div", { class: "acc-list" }, h("a", { class: "acc-row link", href: MEMBERSHIP.url }, h("span", {}, MEMBERSHIP.name), icon("chevron-right"))),
     h("div", { class: "acc-list" }, row(t("linkedAccounts"), () => { linksDialog(); }, linksPill())),
     h("div", { class: "acc-list" }, row(t("agreements"), () => { agreementsDialog(); })),
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));

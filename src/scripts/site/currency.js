@@ -17,7 +17,7 @@ let chosen = kept(localStorage, KEY);
 if (!rates[chosen]) chosen = null;
 const shown = () => chosen ?? paid;
 
-const format = (n, currency) => new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol" }).format(n); // ₺, €, … not TRY, EUR
+const format = (n, currency) => new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", ...(n === 0 && { minimumFractionDigits: 0 }) }).format(n); // ₺, €, … not TRY, EUR; nothing is "₺0"
 const convert = (n, to) => (to === paid ? n : (n / rates[paid]) * rates[to]);
 
 /** The currency charged here ("USD", "TRY", …), and the least a payment can be in it. */

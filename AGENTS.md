@@ -126,7 +126,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   above them) and `/{lang}/membership/pay/?plan=`; words in `src/i18n/membership.ts`, `?demo=guest|free|plus|premium|late|leaving` shows
   made-up members in dev. Whop's form is one module for the cart and the membership (`src/scripts/whop-form.js`, `PayForm.astro`,
   `ConsentBox.astro`). A member's discount on other readings goes on by itself at checkout (a single-use code nobody sees; a coupon takes its
-  place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). Charged in the currency it began in; another plan starts at the next payment.
+  place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). No row in the menu: a member opens it from their account window, under "Edit your profile" (user's choice, 2026-12-25). Charged in the currency it began in; another plan starts at the next payment.
   Its emails (`api/src/membership-mails.ts`) are worked out from how the membership stands, whoever changed it, each sent once; a
   waiting reading, or one not added because of it, is also told on the phone and in the bell (`credit` in `push_auto`).
 - **Emails about an order** (user's rule, 2026-12-22: everything that should come by email does), each sent once
