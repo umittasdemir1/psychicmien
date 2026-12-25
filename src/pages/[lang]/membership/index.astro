@@ -1,7 +1,7 @@
 ---
 // The membership page: the three plans, what the members' reading holds, the questions. A member with a plan sees their own
 // part above the plans (the waiting reading, the next payment, another plan, cancelling), drawn by src/scripts/membership.js
-// from the members API. Prices are in dollars in every currency: a membership is charged in dollars.
+// from the members API. Each plan has a price of its own per currency; a member's own part stays in the one it began in.
 import Base from "../../../layouts/Base.astro";
 import Check from "@lucide/astro/icons/check";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
@@ -14,6 +14,7 @@ import { LOCALE_META, type Locale } from "../../../i18n/locales";
 import type { MembershipKey } from "../../../i18n/membership";
 import { useT } from "../../../i18n/ui";
 import { localeUrl } from "../../../i18n/url";
+import { priceAttr } from "../../../lib/shop";
 import { membershipPaths, membershipWords, usd } from "../../../lib/membership";
 import { breadcrumbLd, ldGraph } from "../../../lib/seo";
 
@@ -22,9 +23,9 @@ const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const m = membershipWords(lang);
 const plans = [
-  { id: "free", price: 0, features: ["freeF1", "freeF2", "freeF3"] },
-  { id: "plus", price: MEMBERSHIPS.plus.price, features: ["plusF1", "plusF2", "plusF3"] },
-  { id: "premium", price: MEMBERSHIPS.premium.price, features: ["premiumF1", "premiumF2", "premiumF3", "premiumF4"] },
+  { id: "free", prices: null, features: ["freeF1", "freeF2", "freeF3"] },
+  { id: "plus", prices: MEMBERSHIPS.plus.prices, features: ["plusF1", "plusF2", "plusF3"] },
+  { id: "premium", prices: MEMBERSHIPS.premium.prices, features: ["premiumF1", "premiumF2", "premiumF3", "premiumF4"] },
 ] as const;
 const parts = ([1, 2, 3, 4, 5] as const).map((i) => ({ name: m(`c${i}`), text: m(`c${i}t`) }));
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: m(`q${i}`), a: m(`a${i}`) }));
@@ -34,7 +35,7 @@ const keys: MembershipKey[] = ["ready", "yourName", "love", "single", "together"
 const words = {
   ...Object.fromEntries(keys.map((k) => [k, m(k, { hello: SITE.email.hello })])),
   locale: LOCALE_META[lang].tag,
-  prices: { plus: usd(lang, MEMBERSHIPS.plus.price), premium: usd(lang, MEMBERSHIPS.premium.price) },
+  prices: { plus: MEMBERSHIPS.plus.prices, premium: MEMBERSHIPS.premium.prices },
   orders: localeUrl(lang, "orders"),
 };
 const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: m("title"), href: localeUrl(lang, "membership") }]);
@@ -65,7 +66,7 @@ const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Que
             return (
               <li class="ms-card ms-plan" data-tier={p.id}>
                 <h2>{tier}</h2>
-                <p class="ms-price"><b translate="no">{usd(lang, p.price)}</b>{p.price > 0 && <span>{m("perMonth")}</span>}</p>
+                <p class="ms-price"><b translate="no" data-price={p.prices ? priceAttr(p.prices) : undefined}>{usd(lang, p.prices?.USD ?? 0)}</b>{p.prices && <span>{m("perMonth")}</span>}</p>
                 <ul class="ms-features">
                   {p.features.map((f) => <li><Check size={18} stroke-width={1.75} aria-hidden="true" /><span>{m(f)}</span></li>)}
                 </ul>

@@ -1,6 +1,7 @@
 // The membership's payment page (src/pages/[lang]/membership/pay.astro): the plan in the address, the day of the second
 // payment, and Whop's form (whop-form.js) once the members API has said that this member may start one.
 import { call, known, signIn } from "./membership-api.js";
+import { inCurrency, payCurrency, payReady } from "./site/currency.js";
 import { member } from "./site/member.js";
 import { closePayment, consentVersion, openPayment } from "./whop-form.js";
 
@@ -26,7 +27,10 @@ async function start() {
   if (!member.on) return only("out");
   only(null);
   try {
-    const r = await call("membership/start", { tier: plan });
+    await payReady;
+    const r = await call("membership/start", { tier: plan, currency: payCurrency() });
+    // what the form will charge, should the API see another country than the page did
+    sum.querySelectorAll("[data-pay-price]").forEach((n) => { n.textContent = inCurrency(r.price, r.currency); });
     await openPayment({ items: [{ plan: r.plan, quantity: 1 }], metadata: { member: r.member, lang: form.dataset.lang, consent: consentVersion() } });
   } catch (e) {
     only(e.code === "ALREADY_MEMBER" ? "have" : "error");

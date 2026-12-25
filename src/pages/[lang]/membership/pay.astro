@@ -9,6 +9,7 @@ import { MEMBERSHIPS } from "../../../config/site";
 import { LOCALE_META, type Locale } from "../../../i18n/locales";
 import { useT } from "../../../i18n/ui";
 import { localeUrl } from "../../../i18n/url";
+import { priceAttr } from "../../../lib/shop";
 import { membershipPaths, membershipWords, usd } from "../../../lib/membership";
 
 export const getStaticPaths = membershipPaths;
@@ -18,7 +19,8 @@ const m = membershipWords(lang);
 const back = localeUrl(lang, "membership");
 const plans = (["plus", "premium"] as const).map((id) => ({
   id,
-  price: usd(lang, MEMBERSHIPS[id].price),
+  price: usd(lang, MEMBERSHIPS[id].prices.USD),
+  pay: priceAttr(MEMBERSHIPS[id].prices),
   features: id === "plus" ? [m("plusF1"), m("plusF2")] : [m("premiumF1"), m("premiumF2"), m("premiumF3")],
 }));
 ---
@@ -49,13 +51,13 @@ const plans = (["plus", "premium"] as const).map((id) => ({
               <h1>{m("payTitle", { tier: m(p.id) })}</h1>
               <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
               <div class="checkout-sums">
-                <div class="checkout-total"><span>{m("today")}</span><span class="price-now" translate="no">{p.price}</span></div>
-                <div><span data-then={m("then")}></span><span class="price-now" translate="no">{p.price}</span></div>
+                <div class="checkout-total"><span>{m("today")}</span><span class="price-now" translate="no" data-pay-price={p.pay}>{p.price}</span></div>
+                <div><span data-then={m("then")}></span><span class="price-now" translate="no" data-pay-price={p.pay}>{p.price}</span></div>
               </div>
             </div>
           ))}
           <div class="checkout-sums">
-            <p class="checkout-tax">{m("usdNote")} {t("product.taxNote")}</p>
+            <p class="checkout-tax">{m("currencyNote")} {t("product.taxNote")}</p>
             <ConsentBox lang={lang} box="membership" />
           </div>
           <div class="checkout-fine">

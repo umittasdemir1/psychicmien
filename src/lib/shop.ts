@@ -6,7 +6,8 @@
 import productsFile from "../data/shop/products.json";
 import reviewsFile from "../data/shop/reviews.json";
 import type { Locale } from "../i18n/locales";
-import { saleCut, saleOn } from "../config/site";
+import { MEMBERSHIPS, flatOff, saleCut, saleOn } from "../config/site";
+import { soldIn, type Pay, type Prices } from "../config/pay";
 import type { ListingForm } from "./forms";
 
 export interface ListingImage {
@@ -33,6 +34,8 @@ export interface Listing {
   title: string;
   description: string;
   price: { amount: number; currency: string };
+  /** Its prices in the other currencies, set in the panel. */
+  prices?: Partial<Record<Pay, number>>;
   tags: string[];
   images: ListingImage[];
   favorites: number | null;
@@ -82,11 +85,23 @@ export function formatPrice(p: Listing["price"], localeTag: string): string {
   return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency, currencyDisplay: "narrowSymbol" }).format(p.amount);
 }
 
-/** A reading's price in US dollars with its sale (the shop's or its own) taken off, to the cent. */
-export const saleAmount = (l: Listing): number => saleCut(l.price.amount, l.id);
+const everyPrice = (l: Listing): Prices => ({ ...l.prices, USD: l.price.amount });
+/** The currencies the shop sells in now (src/config/pay.ts): those in which every reading and both memberships have a price. */
+export const PAY_LIVE: Pay[] = soldIn([...listings.map(everyPrice), MEMBERSHIPS.plus.prices, MEMBERSHIPS.premium.prices]);
 
-/** A reading's price after its sale. */
-export const salePrice = (l: Listing): Listing["price"] => ({ ...l.price, amount: saleAmount(l) });
+/** A reading's full prices, in the currencies the shop sells in. */
+export const fullPrices = (l: Listing): Prices => Object.fromEntries(PAY_LIVE.map((c) => [c, everyPrice(l)[c]!])) as Prices;
+/** The same with its sale (the shop's or its own) taken off, to the cent. */
+export const salePrices = (l: Listing): Prices => saleCut(fullPrices(l), l.id);
+/** Prices as the browser reads them ([data-price], src/scripts/site/currency.js): a list in PAY_LIVE's order. */
+export const priceList = (p: Partial<Record<Pay, number>>): number[] => PAY_LIVE.map((c) => p[c] ?? 0);
+export const priceAttr = (p: Partial<Record<Pay, number>>): string => JSON.stringify(priceList(p));
+
+/** What a flat sale takes off, in each currency. */
+export const flatPrices = (s: Parameters<typeof flatOff>[0]) => Object.fromEntries(PAY_LIVE.map((c) => [c, flatOff(s, c)])) as Prices;
+
+/** A reading's price after its sale, in US dollars: what the page holds until the browser knows the visitor's country. */
+export const salePrice = (l: Listing): Listing["price"] => ({ ...l.price, amount: salePrices(l).USD });
 /** The sale it sells at, or null: then only one price is shown. */
 export const saleOf = (l: Listing) => saleOn(l.price.amount, l.id);
 

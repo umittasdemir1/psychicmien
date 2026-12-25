@@ -20,7 +20,7 @@ const OUT = new URL("../src/data/shop/products.json", import.meta.url);
 const FORMS = new URL("../src/data/shop/forms.json", import.meta.url);
 const REVIEWS_OUT = new URL("../src/data/shop/reviews.json", import.meta.url);
 
-interface Row { id: number; sku: string; price_cents: number; categories: string; tags: string; form: string; form_fields: string | null }
+interface Row { id: number; sku: string; price_cents: number; prices: string | null; categories: string; tags: string; form: string; form_fields: string | null }
 interface TextRow extends ProductText { product_id: number; lang: Lang; form: string | null }
 interface ImageRow { product_id: number; url: string }
 interface OldRow { old_id: number; product_id: number }
@@ -45,7 +45,7 @@ const smallOf = (url: string) => url.replace(/\/1140\.(webp|jpg)$/, "/570.$1");
 async function main() {
   const q = <T>(sql: string) => d1Query<T>(D1.wizyclub, sql);
   const products = await q<Row>(
-    "SELECT id, sku, price_cents, categories, tags, form, form_fields FROM products WHERE status = 'active' ORDER BY position, id",
+    "SELECT id, sku, price_cents, prices, categories, tags, form, form_fields FROM products WHERE status = 'active' ORDER BY position, id",
   );
   if (!products) return console.log("No Cloudflare keys: the readings on disk stay");
   if (products.length === 0) throw new Error("No active readings in D1; nothing written");
@@ -87,6 +87,8 @@ async function main() {
       title: en.detail ? `${en.name} - ${en.detail}` : en.name,
       description: en.description,
       price: { amount: p.price_cents / 100, currency: "USD" },
+      // its prices in the other currencies it is sold in (src/config/pay.ts)
+      prices: p.prices ? (JSON.parse(p.prices) as Record<string, number>) : {},
       categories: JSON.parse(p.categories) as string[],
       tags: JSON.parse(p.tags) as string[],
       images: images.filter((i) => i.product_id === p.id).map((i) => ({ small: smallOf(i.url), full: i.url })),

@@ -3,6 +3,7 @@
 // next payment, another plan from the next payment day, cancelling and taking it back. What is true comes from the
 // members API each time; nothing is kept in the browser. ?joined=1: back from paying, waits for the payment's confirmation.
 import { call, known, signIn } from "./membership-api.js";
+import { inCurrency as money } from "./site/currency.js";
 import { el } from "./site/dom.js";
 import { member } from "./site/member.js";
 
@@ -12,7 +13,9 @@ const fold = root.querySelector("[data-mine]");
 const own = fold.querySelector(".ms-own");
 const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (all, k) => vars[k] ?? all);
 const day = (s) => new Intl.DateTimeFormat(W.locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(s * 1000)).replace(/\s*г\.$/, ""); // Russian's "г." would end the sentence twice
-const money = (n) => new Intl.NumberFormat(W.locale, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(n);
+// a member's own part is in the currency their membership began in, whatever the page shows
+const priceOf = (m, tier) => money(W.prices[tier][m.currency] ?? W.prices[tier].USD, W.prices[tier][m.currency] ? m.currency : "USD");
+const nextPrice = (m) => (m.price ? money(m.price, m.currency) : priceOf(m, m.nextTier ?? m.tier));
 const LOVE = ["single", "together", "married", "complicated", "apart"];
 
 let state = { membership: null, payments: [] };
@@ -73,7 +76,7 @@ function planPart(m) {
   if (step) {
     const cancel = step === "cancel";
     return el("div", { class: "ms-part" },
-      line(cancel ? fill(W.cancelAsk, { date: until }) : fill(W.switchAsk, { tier: W[step], date: until, price: W.prices[step] })),
+      line(cancel ? fill(W.cancelAsk, { date: until }) : fill(W.switchAsk, { tier: W[step], date: until, price: priceOf(m, step) })),
       el("div", { class: "ms-row" },
         button(cancel ? W.yesCancel : W.yesSwitch, () => (cancel ? act("membership/cancel", {}) : act("membership/change", { tier: step })), "primary"),
         button(W.no, () => { step = null; draw(); })));
@@ -84,8 +87,8 @@ function planPart(m) {
     late ? line(W.late) : null,
     late || m.ready || m.cancel && !m.next ? null : line(fill(W.nextReading, { date: day(m.next) })),
     !late && !m.ready && m.cancel && !m.next ? line(W.noNext) : null,
-    late ? null : line(m.cancel ? fill(W.endsOn, { date: until }) : fill(W.nextPayment, { date: until, price: W.prices[m.nextTier ?? m.tier] })),
-    m.nextTier ? line(fill(W.changeOn, { tier: W[m.nextTier], date: until, price: W.prices[m.nextTier] })) : null,
+    late ? null : line(m.cancel ? fill(W.endsOn, { date: until }) : fill(W.nextPayment, { date: until, price: nextPrice(m) })),
+    m.nextTier ? line(fill(W.changeOn, { tier: W[m.nextTier], date: until, price: nextPrice(m) })) : null,
     el("div", { class: "ms-row" },
       late && m.manage ? el("a", { class: "btn btn-primary", href: m.manage, target: "_blank", rel: "noopener" }, W.fixCard) : null,
       m.nextTier ? button(fill(W.keep, { tier }), () => act("membership/change", { tier: m.tier })) : null,
@@ -94,7 +97,7 @@ function planPart(m) {
 
 const paymentsPart = () => (state.payments.length
   ? el("details", { class: "ms-pays" }, el("summary", {}, W.payments),
-      el("ul", {}, ...state.payments.map((p) => el("li", {}, el("span", {}, day(p.at)), el("span", { translate: "no" }, money(p.usd)), p.refunded > 0 ? el("span", {}, W.refunded) : null))))
+      el("ul", {}, ...state.payments.map((p) => el("li", {}, el("span", {}, day(p.at)), el("span", { translate: "no" }, money(p.amount, p.currency)), p.refunded > 0 ? el("span", {}, W.refunded) : null))))
   : null);
 
 let drawnOnce = false;

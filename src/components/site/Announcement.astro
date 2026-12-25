@@ -6,12 +6,13 @@ import type { Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { ANNOUNCEMENT, SALE, saleOffText } from "../../config/site";
+import { flatPrices, priceAttr } from "../../lib/shop";
 import { LOCALE_META } from "../../i18n/locales";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useT(lang);
-// "{off}" in the text is what comes off: "20%", or a flat amount in dollars that the currency menu converts ([data-usd]).
+// "{off}" in the text is what comes off: "20%", or a flat amount in the visitor's currency ([data-price]).
 const [before = "", after = ""] = t("announcement.text", { off: "\u0001" }).split("\u0001");
 const offText = saleOffText(LOCALE_META[lang].tag);
 ---
@@ -21,9 +22,9 @@ const offText = saleOffText(LOCALE_META[lang].tag);
     <div class="container-wide">
       <p>
         {ANNOUNCEMENT.path !== null ? (
-          <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{before}{SALE.type === "flat" ? <span data-usd={SALE.amount}>{offText}</span> : offText}{after}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a>
+          <a href={localeUrl(lang, ANNOUNCEMENT.path)}>{before}{SALE.type === "flat" ? <span data-price={priceAttr(flatPrices(SALE))}>{offText}</span> : offText}{after}<MoveRight size={16} stroke-width={2.25} class="flip announce-arrow" aria-hidden="true" /></a>
         ) : (
-          <>{before}{SALE.type === "flat" ? <span data-usd={SALE.amount}>{offText}</span> : offText}{after}</>
+          <>{before}{SALE.type === "flat" ? <span data-price={priceAttr(flatPrices(SALE))}>{offText}</span> : offText}{after}</>
         )}
       </p>
     </div>

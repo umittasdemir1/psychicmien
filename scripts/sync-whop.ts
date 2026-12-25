@@ -14,6 +14,12 @@
  * Whop's product and plans of a reading carry its code and SKU in their metadata ({ product_id, sku }); those from
  * before the codes (2026-12-22) carried etsy_listing_id and are moved once, keeping the same Whop records.
  *
+ * Every currency the shop sells in (src/config/pay.ts) has the same two plans of its own (`other` in plans.json), at the
+ * price set for it in the panel; Whop converts nothing (adaptive_pricing_enabled off; plans from before are switched
+ * once): the price on the page is the price in the form, to the cent. The memberships have a plan per currency too: Whop
+ * keeps charging a plan's old price to nobody but its members, so a new price makes a new plan and retires the old one
+ * (D1 `tier_plans`, which the members API reads).
+ *
  * Writes src/data/whop/plans.json (reading code → product, plan, price, title) for the site's build, and
  * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
  * codes themselves never reach the site: only a SHA-256 hash of each (lowercase), with its discount, so the page can
@@ -25,7 +31,8 @@
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { saleCut } from "../src/config/site.ts";
+import { PAY, type Pay, type Prices } from "../src/config/pay.ts";
+import { MEMBERSHIPS, saleCut } from "../src/config/site.ts";
 import { D1, d1Query } from "./lib/d1.ts";
 
 const BASE = "https://api.whop.com/api/v1";
@@ -48,7 +55,10 @@ interface Listing {
   name?: string;
   title: string;
   price: { amount: number; currency: string };
+  prices?: Partial<Record<Pay, number>>;
 }
+/** A reading's two plans in one currency: at the sale price and at the full price. */
+interface Pair { plan: string; price: number; fullPlan: string; fullPrice: number }
 interface PlanEntry {
   product: string;
   plan: string;
@@ -64,6 +74,10 @@ interface PlanEntry {
   fullPrice?: number;
   /** The SKU the Whop records carry in their metadata; missing = still the Etsy listing id. */
   sku?: string;
+  /** Whop converts nothing: the price in the form is the plan's own (adaptive_pricing_enabled off). */
+  fixed?: boolean;
+  /** Its plans in the other currencies. */
+  other?: Partial<Record<Pay, Pair>>;
 }
 interface PlansFile {
   account: string;
@@ -106,7 +120,7 @@ async function whop<T>(method: string, path: string, body?: unknown, idempotency
 type Meta = { product_id: string; sku: string };
 
 /** A hidden one-time plan of `product` at `price` (more than one per order, tax included, no crypto). */
-const newPlan = (product: string, meta: Meta, title: string, price: number, key: string) =>
+const newPlan = (product: string, meta: Meta, title: string, price: number, key: string, currency: Pay = "USD") =>
   whop<{ id: string }>(
     "POST",
     "/variants",
@@ -116,7 +130,8 @@ const newPlan = (product: string, meta: Meta, title: string, price: number, key:
       title,
       billing_type: "one_time",
       initial_price: price,
-      currency: "usd",
+      currency: currency.toLowerCase(),
+      adaptive_pricing_enabled: false,
       visibility: "hidden",
       release_method: "buy_now",
       allow_multiple_quantity: true,
@@ -142,7 +157,9 @@ for (const l of listings) {
   if (l.price.currency !== "USD") throw new Error(`Listing ${l.id}: price in ${l.price.currency}, expected USD`);
   const id = String(l.id);
   // the shop's sale or the reading's own taken off, as the site shows it
-  const price = saleCut(l.price.amount, l.id);
+  const full: Prices = { ...l.prices, USD: l.price.amount };
+  const sale = saleCut(full, l.id);
+  const price = sale.USD;
   const title = (l.name ?? shortTitle(l.title)).slice(0, 80);
   const meta: Meta = { product_id: id, sku: l.sku };
   const have = old.plans[id] ?? (l.oldIds ?? []).map((o) => old.plans[String(o)]).find(Boolean);
@@ -163,8 +180,9 @@ for (const l of listings) {
       `wizyclub-product-${id}`,
     );
     const plan = await newPlan(product.id, meta, title, price, `wizyclub-plan-${id}`);
-    const full = await newPlan(product.id, meta, title, l.price.amount, `wizyclub-plan-full-${id}`);
-    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true, fullPlan: full.id, fullPrice: l.price.amount, sku: l.sku };
+    const fullUsd = await newPlan(product.id, meta, title, l.price.amount, `wizyclub-plan-full-${id}`);
+    plans[id] = { product: product.id, plan: plan.id, price, title, multi: true, taxIncluded: true, fullPlan: fullUsd.id, fullPrice: l.price.amount, sku: l.sku, fixed: true };
+    await otherCurrencies(plans[id]!, l, meta, title, full, sale);
     continue;
   }
 
@@ -220,6 +238,39 @@ for (const l of listings) {
     if (!DRY) await whop("PATCH", `/variants/${have.plan}`, { override_tax_type: "inclusive" });
     plans[id]!.taxIncluded = true;
   }
+  if (!have.fixed) {
+    changes++;
+    console.log(`fixed    ${id}  no conversion by Whop  ${title}`);
+    if (!DRY) for (const plan of [have.plan, plans[id]!.fullPlan]) if (plan) await whop("PATCH", `/variants/${plan}`, { adaptive_pricing_enabled: false });
+    plans[id]!.fixed = true;
+  }
+  if (have.title !== title || have.sku !== l.sku) {
+    for (const pair of Object.values(have.other ?? {})) for (const plan of [pair.plan, pair.fullPlan]) if (!DRY) await whop("PATCH", `/variants/${plan}`, { title, metadata: meta });
+  }
+  await otherCurrencies(plans[id]!, l, meta, title, full, sale);
+}
+
+/** The two plans in each of the other currencies: made the first time the reading has a price in it, then moved to it.
+ * A currency whose price was taken away keeps its plans, unused (the site sells nothing in it). */
+async function otherCurrencies(entry: PlanEntry, l: Listing, meta: Meta, title: string, full: Prices, sale: Prices) {
+  const other: NonNullable<PlanEntry["other"]> = { ...entry.other };
+  await Promise.all(PAY.filter((c) => c !== "USD" && full[c]).map(async (c) => {
+    const was = other[c], price = sale[c]!, fullPrice = full[c]!;
+    if (was && was.price === price && was.fullPrice === fullPrice) return;
+    changes++;
+    console.log(`${was ? "price " : "new   "}   ${l.id}  ${price.toFixed(2)} (${fullPrice.toFixed(2)}) ${c}  ${title}`);
+    if (DRY) return;
+    if (!was) {
+      const plan = await newPlan(entry.product, meta, title, price, `wizyclub-plan-${l.id}-${c}`, c);
+      const fullPlan = await newPlan(entry.product, meta, title, fullPrice, `wizyclub-plan-full-${l.id}-${c}`, c);
+      other[c] = { plan: plan.id, price, fullPlan: fullPlan.id, fullPrice };
+      return;
+    }
+    if (was.price !== price) await whop("PATCH", `/variants/${was.plan}`, { initial_price: price });
+    if (was.fullPrice !== fullPrice) await whop("PATCH", `/variants/${was.fullPlan}`, { initial_price: fullPrice });
+    other[c] = { ...was, price, fullPrice };
+  }));
+  if (Object.keys(other).length) entry.other = Object.fromEntries(PAY.flatMap((c) => (other[c] ? [[c, other[c]]] : [])));
 }
 
 // Readings no longer active: archive their plan, so nobody can pay for them.
@@ -230,7 +281,7 @@ for (const [id, have] of Object.entries(old.plans)) {
   console.log(`archive  ${id}  ${have.title}`);
   if (!DRY) {
     await whop("PATCH", `/variants/${have.plan}`, { visibility: "archived" });
-    if (have.fullPlan) await whop("PATCH", `/variants/${have.fullPlan}`, { visibility: "archived" });
+    for (const plan of [have.fullPlan, ...Object.values(have.other ?? {}).flatMap((p) => [p.plan, p.fullPlan])]) if (plan) await whop("PATCH", `/variants/${plan}`, { visibility: "archived" });
   }
 }
 
@@ -244,6 +295,32 @@ if (DRY) {
   else {
     await writeFile(OUT, json);
     console.log(`Whop plans written: ${Object.keys(sorted).length} readings, ${changes} change(s)`);
+  }
+}
+
+// The memberships' plans, one per currency, in D1 for the members API. A new price is a new plan: who joined at the old one
+// keeps it. Retired plans stay at Whop, hidden, as their members are still charged on them.
+interface TierPlan { plan_id: string; tier: "plus" | "premium"; currency: Pay; price: number }
+const tierPlans = ONLY ? null : await d1Query<TierPlan>(D1.wizyclub, "SELECT plan_id, tier, currency, price FROM tier_plans WHERE retired_at IS NULL");
+if (tierPlans) {
+  const usdPlan = tierPlans.find((p) => p.currency === "USD");
+  if (!usdPlan) throw new Error("No membership plan in dollars in D1");
+  const product = (await whop<{ product: { id: string } }>("GET", `/variants/${usdPlan.plan_id}`)).product.id;
+  const at = Math.floor(Date.now() / 1000);
+  for (const tier of ["plus", "premium"] as const) {
+    for (const [currency, price] of Object.entries(MEMBERSHIPS[tier].prices) as [Pay, number][]) {
+      const have = tierPlans.filter((p) => p.tier === tier && p.currency === currency);
+      if (have.some((p) => p.price === price)) continue;
+      console.log(`member   ${tier}  ${price.toFixed(2)} ${currency}`);
+      if (DRY) continue;
+      const plan = await whop<{ id: string }>("POST", "/variants", {
+        account_id: ACCOUNT_ID, product_id: product, title: `WizyClub ${tier === "plus" ? "Plus" : "Premium"}`, billing_type: "renewal", billing_period: 30,
+        initial_price: 0, renewal_price: price, currency: currency.toLowerCase(), visibility: "hidden", release_method: "buy_now", override_tax_type: "inclusive",
+        adaptive_pricing_enabled: false, payment_method_configuration: PAYMENTS_OFF_CRYPTO, metadata: { tier },
+      }, `wizyclub-tier-${tier}-${currency}-${price}-${have[0]?.plan_id ?? "first"}`);
+      await d1Query(D1.wizyclub, "INSERT OR IGNORE INTO tier_plans (plan_id, tier, currency, price, created_at) VALUES (?1, ?2, ?3, ?4, ?5)", [plan.id, tier, currency, price, at]);
+      if (have.length) await d1Query(D1.wizyclub, "UPDATE tier_plans SET retired_at = ?1 WHERE tier = ?2 AND currency = ?3 AND plan_id <> ?4 AND retired_at IS NULL", [at, tier, currency, plan.id]);
+    }
   }
 }
 

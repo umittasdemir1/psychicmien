@@ -5,7 +5,7 @@ import { MEMBERSHIP_WORDS, type MembershipKey } from "../i18n/membership";
 
 export const membershipPaths = () => (membershipsOn ? LOCALES.map((lang) => ({ params: { lang } })) : []);
 
-/** Always in dollars: a membership is charged in dollars everywhere. */
+/** What the page holds until the browser knows the visitor's country (site/currency.js). */
 export const usd = (lang: Locale, amount: number) =>
   new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", minimumFractionDigits: amount ? 2 : 0 }).format(amount);
 const pct = (lang: Locale, n: number) => new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "percent" }).format(n / 100);

@@ -1,6 +1,6 @@
 ---
 // The menu's currency list (phones' currency page and the wide screens' settings panel): the country's flag and name
-// in the page's language, the code, the currency's own short symbol in a pill, a check on the one in use.
+// in the page's language, the code, the currency's own short symbol in a pill, a check on the one in use; above them, that another currency than the one paid in is an estimate.
 import Check from "@lucide/astro/icons/check";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT } from "../i18n/ui";
@@ -24,6 +24,7 @@ const currencies = CURRENCIES.map(([code, region]) => ({
 ---
 
 <ul class="pref-curs" aria-label={t("menu.currency")} hidden={hidden}>
+  <li class="price-estimate" data-estimate={t("price.estimate")} hidden></li>
   {currencies.map((c) => (
     <li>
       <button class:list={["pref-cur", { on: c.code === BASE_CURRENCY }]} type="button" data-currency={c.code} data-flag={c.flag} aria-pressed={c.code === BASE_CURRENCY ? "true" : "false"}>

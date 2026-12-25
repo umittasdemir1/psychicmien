@@ -61,7 +61,7 @@ const popRow = () => {
   chips.replaceChildren(...popular.map((id) => {
     const d = data[id];
     // The product picture, square with round corners; under it its name (Tarot Reading...), then its price.
-    const c = el("button", { type: "button", class: "nr-card", title: d.t, "aria-label": `${d.t}, ${money(d.usd)}` },
+    const c = el("button", { type: "button", class: "nr-card", title: d.t, "aria-label": `${d.t}, ${money(d.now)}` },
       el("span", { class: "nr-card-img" }, el("img", { src: d.img, alt: "", loading: "lazy" })),
       el("span", { class: "nr-card-type", lang: "en", dir: "auto" }, d.t),
       el("span", { class: "nr-card-price" }, ...priceNodes(d)));

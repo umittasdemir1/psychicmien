@@ -1,7 +1,7 @@
 /**
- * Currencies a visitor can see prices in (menu → currency). Prices are in USD; the others are converted in the
- * browser with the day's rates from src/data/fx/rates.json (scripts/sync-fx.ts, GitHub Actions). Payment is in USD
- * (the payment provider may convert it), so converted prices are a guide.
+ * Currencies a visitor can see prices in (menu → currency). What they pay in follows their country
+ * (src/config/pay.ts); any other currency is an estimate, worked out in the browser with the day's rates from
+ * src/data/fx/rates.json (scripts/sync-fx.ts, GitHub Actions), and said to be one.
  * [code, region for the country name and flag]. "EU" is the euro area.
  */
 export const CURRENCIES = [

@@ -4,8 +4,8 @@
 import type { Locale } from "../i18n/locales";
 import { readingUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
-import { listings, mainCategory, saleAmount, saleOf, popularListings, listingText, categoriesOf } from "./shop";
-import { cartPlan, fullPlan, maxQuantity } from "./whop";
+import { listings, mainCategory, fullPrices, priceList, salePrices, saleOf, popularListings, listingText, categoriesOf } from "./shop";
+import { cartPlans, fullPlans, maxQuantity } from "./whop";
 import { hashedUrl } from "./hashed";
 import { formOf } from "./forms";
 
@@ -31,13 +31,14 @@ export function savedDataJson(lang: Locale): string {
     const text = listingText(l, lang);
     return [l.id, {
       t: text.name, img: l.images[0]?.small ?? "", url: readingUrl(lang, l),
-      // the price after its sale (the shop's or its own), and the full price while it has one
-      usd: l.price.currency === "USD" ? saleAmount(l) : null,
-      was: saleOf(l) && l.price.currency === "USD" ? l.price.amount : null,
+      // the price after its sale (the shop's or its own), and the full price while it has one: lists in PAY_LIVE's order, of
+      // which the browser takes the one the visitor pays in (site/saved.js: `now`, `was`, `plan`, `fp`)
+      p: priceList(salePrices(l)),
+      ...(saleOf(l) ? { w: priceList(fullPrices(l)) } : {}),
       d: text.detail ?? "", c: main ? t(`filter.${main}` as UiKey) : "",
-      // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
-      // fp: the full-price plan, paid with a coupon taken off the full price instead of the sale
-      ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l), ...(fullPlan(l) ? { fp: fullPlan(l) } : {}) } : {}),
+      // the cart (src/scripts/site/cart.js): the Whop plans it is paid with on this site, and the most one order holds
+      // f: the full-price plans, paid with a coupon taken off the full price instead of the sale
+      ...(cartPlans(l) ? { v: cartPlans(l), max: maxQuantity(l), f: fullPlans(l) } : {}),
       // the questions, as the cart shows them (src/scripts/questions.js): m "list" (left out) | "opt" | "text" | "off", and the
       // words that are not the usual ones
       ...questionsOf(l, lang, t),

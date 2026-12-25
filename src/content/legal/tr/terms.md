@@ -29,7 +29,7 @@ updated: 2026-12-25
 
 ## Fiyatlar ve ödeme
 
-- Fiyatlar ABD doları (USD) üzerinden belirlenir ve ödemeyi USD olarak yaparsın. Başka para birimlerinde gösterilen fiyatlar günlük kurlara göre yaklaşık tutarlardır; bankan ya da kart kuruluşun tutarı kendi kuruyla çevirebilir ve ücret alabilir.
+- Her okumanın ve üyeliğin Türk lirası, ABD doları, euro, İngiliz sterlini ve Suudi riyali olarak ayrı, sabit bir fiyatı vardır. Bulunduğun ülkenin para birimiyle ödersin; o para biriminde fiyatımız yoksa ABD dolarıyla. Fiyatları başka bir para biriminde görmeyi seçersen gösterilenler günlük kurlara göre tahminidir. Kartın farklı bir para birimindeyse bankan ya da kart kuruluşun tutarı kendi kuruyla çevirebilir ve ücret alabilir.
 - İndirim olduğunda indirimli fiyat normal fiyatın yanında gösterilir ve indirim sürerken verilen siparişlere uygulanır.
 - Ödeme, satıcı sıfatını taşıyan ödeme sağlayıcımız tarafından işlenir; kanunun gerektirdiği yerlerde satış vergisi ya da KDV ekleyebilir. Ödemeden önce son fiyatı görürsün.
 
@@ -41,7 +41,7 @@ updated: 2026-12-25
 
 - **Paketler.** Free ücretsizdir. Plus ve Premium ücretlidir; içlerinde ne olduğu ve fiyatları Üyelik sayfasında yazar.
 - **Otomatik yenilenir.** Ücretli üyelik 30 günlüktür ve **sen iptal edene kadar 30 günde bir, aynı ödeme yönteminden kendiliğinden yenilenir.** Ödemeden önce ne kadar ve hangi gün çekileceğini görürsün.
-- **Ücret ABD doları olarak çekilir.** Bankan tutarı kendi kuruyla çevirebilir ve ücret alabilir.
+- **Başladığı para biriminde devam eder.** Kartın başka bir para birimindeyse bankan tutarı kendi kuruyla çevirebilir ve ücret alabilir.
 - **Pusula Okuması.** Ücretli üyelere yazılan okumadır, tek başına satılmaz. Plus'ta 30 günde 2, Premium'da 4 okuma açılır. Üyelik sayfasından istersin; diğer okumalarla aynı sürede, e-postana gönderilir.
 - **Okumalar birikmez.** Aynı anda en fazla bir okuma seni bekler. Yenisinin günü geldiğinde bekleyeni istemediysen yenisi eklenmez. Üyeliğin bittiğinde bekleyen okuma da biter. Okuma paraya çevrilemez, başkasına verilemez.
 - **Üye indirimi.** Diğer okumalarda ödeme sırasında kendiliğinden uygulanır. Bir ödemede tek indirim geçerlidir: bir kuponun daha çok düşürüyorsa üye indiriminin yerine o uygulanır.

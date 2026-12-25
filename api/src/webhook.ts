@@ -123,6 +123,9 @@ async function agreementOf(c: Ctx, p: Payment, meta: Record<string, unknown>, bo
   return { row, version };
 }
 
+/** Part of a payment, in dollars: `total` was worth `usd` when it was paid. */
+const inUsd = (part: number, total: number, usd: number) => (total > 0 ? Math.round((part / total) * usd * 100) / 100 : 0);
+
 /** A payment of a membership (membership.ts): not an order. */
 async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>) {
   const usd = num(p.usd_total) ?? num(p.total), paidAt = seconds(p.paid_at);
@@ -138,11 +141,14 @@ async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>)
       await keepTexts(c, lang ?? "en", agreed.version).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
     }
   }
-  const refunded = num(p.refunded_amount) ?? 0;
+  // Whop counts total and refunds in the plan's currency; what is kept of a refund is in dollars, as the payment
+  const total = num(p.total) ?? usd, back = num(p.refunded_amount) ?? 0;
+  const refunded = inUsd(back, total, usd);
+  const amount = num(p.amount_charged) ?? total, currency = (p.amount_charged?.currency ?? p.currency ?? "usd").toUpperCase();
   const before = (await c.env.DB.prepare("SELECT refunded FROM membership_payments WHERE id = ?").bind(p.id).first<{ refunded: number }>())?.refunded ?? 0;
-  await recordMembershipPayment(c.env, p, { userId, usd, refunded, paidAt });
+  await recordMembershipPayment(c.env, p, { userId, usd, refunded, amount, currency, paidAt });
   if (refunded > before + 0.005) {
-    const r = { id: p.id, email, refunded, currency: "usd", full: refunded >= usd - 0.005, membership: p.membership_id ?? undefined };
+    const r = { id: p.id, email, refunded: Math.round((num(p.presentment_refunded_amount) ?? (refunded / usd) * amount) * 100) / 100, currency, full: refunded >= usd - 0.005, membership: p.membership_id ?? undefined };
     c.ctx.waitUntil(Promise.allSettled([refundMade(c, { ...r, lang: langOf(meta.lang) }), shopRefund(c, r)]));
   }
 }
@@ -152,10 +158,10 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const p = await whop<Payment>(c.env, "GET", `/payments/${encodeURIComponent(paymentId)}`);
   if (!p) return;
   const meta = p.metadata ?? {};
-  if (p.membership_id && tierOfPlan(c.env, p.variant_id)) return membershipPaid(c, p, meta);
+  if (p.membership_id && (await tierOfPlan(c.env, p.variant_id))) return membershipPaid(c, p, meta);
   const lines = await oldToCodes(c, linesOf(meta));
   if (!lines.length) return;
-  // total and refunds are in the shop's currency (USD); amount_charged is what the buyer paid, in their currency
+  // total and refunds are in the plan's currency; amount_charged is what the buyer paid. Orders keep the refund in dollars
   const total = num(p.total);
   const paidAt = seconds(p.paid_at);
   if (total === null || paidAt === null) return; // not paid (yet): no order
@@ -181,7 +187,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
         status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at,
         details = CASE WHEN orders.paid_at > excluded.updated_at - 30 * 86400 THEN COALESCE(orders.details, excluded.details) ELSE orders.details END,
         method = COALESCE(excluded.method, orders.method), refunded_charged = excluded.refunded_charged`)
-      .bind(p.id, userId, email, status, currency, charged, refunded, num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now,
+      .bind(p.id, userId, email, status, currency, charged, inUsd(refunded, total, num(p.usd_total) ?? total), num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now,
         details.some((d) => Object.keys(d).length) ? JSON.stringify(details) : null, p.payment_method_type ?? null, Math.round(refundedCharged * 100) / 100),
     // a refund closes the member's open request for it (the panel's tap, or one made at Whop)
     ...(refunded > 0 ? [c.env.DB.prepare("UPDATE refund_requests SET status = 'refunded', closed_at = ? WHERE order_id = ? AND status = 'open'").bind(now, p.id)] : []),
@@ -198,7 +204,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   if (p.promo_code_id) stmts.push(c.env.DB.prepare("UPDATE member_codes SET used_at = COALESCE(used_at, ?) WHERE whop_id = ?").bind(paidAt, p.promo_code_id));
   // a coupon of the member's that this order used is spent (a coupon for every member gets its row here)
   if (userId && p.promo_code_id) {
-    const coupon = await c.env.DB.prepare("SELECT whop_id FROM coupons WHERE whop_id = ?").bind(p.promo_code_id).first<{ whop_id: string }>();
+    const coupon = await c.env.DB.prepare("SELECT whop_id FROM coupons WHERE whop_id = ?1 UNION SELECT coupon_id FROM coupon_amounts WHERE whop_id = ?1").bind(p.promo_code_id).first<{ whop_id: string }>();
     if (coupon) {
       stmts.push(c.env.DB.prepare(`INSERT INTO member_coupons (user_id, whop_id, given_at, used_at) VALUES (?1, ?2, ?3, ?3)
         ON CONFLICT (user_id, whop_id) DO UPDATE SET used_at = COALESCE(member_coupons.used_at, excluded.used_at)`).bind(userId, coupon.whop_id, paidAt));
@@ -234,11 +240,11 @@ function paymentOf(type: string, data: Record<string, unknown> | undefined) {
 }
 
 /** The membership an event is about, when it is on one of our two plans (a one-time reading is a membership at Whop too). */
-function membershipOf(env: Env, type: string, data: Record<string, unknown> | undefined) {
+async function membershipOf(env: Env, type: string, data: Record<string, unknown> | undefined) {
   const id = type.startsWith("membership.") ? data?.id : null;
   if (typeof id !== "string" || !id.startsWith("mem_")) return null;
   const plan = data!.variant_id ?? data!.plan_id;
-  return plan === undefined || tierOfPlan(env, plan) ? id : null;
+  return plan === undefined || (await tierOfPlan(env, plan)) ? id : null;
 }
 
 export async function whopWebhook(c: Ctx) {
@@ -251,7 +257,7 @@ export async function whopWebhook(c: Ctx) {
   // disputes and memberships (membership.ts) are looked at; the rest are answered and left, without a read or a write.
   const ev = JSON.parse(raw) as { type?: string; data?: Record<string, unknown> };
   const payment = paymentOf(ev.type ?? "", ev.data);
-  const membership = membershipOf(c.env, ev.type ?? "", ev.data);
+  const membership = await membershipOf(c.env, ev.type ?? "", ev.data);
   if (!payment && !membership) return json({ ok: true, ignored: true });
   const seen = `wh:${id}`;
   if (await c.env.KV.get(seen)) return json({ ok: true, seen: true });

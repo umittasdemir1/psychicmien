@@ -20,6 +20,8 @@ import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
 import { savedDataUrl } from "../lib/saved-data";
 import fx from "../data/fx/rates.json";
+import { COUNTRY_PAY, MIN_CHARGE } from "../config/pay";
+import { PAY_LIVE } from "../lib/shop";
 import { SITE } from "../config/site";
 import { BUILD } from "../lib/build";
 import { fitDescription, pageTitle } from "../lib/seo";
@@ -181,8 +183,9 @@ const fontPreload = [
     {cartOn && <CartDrawer lang={lang} />}
     {cartOn && !bare && <CartReminder lang={lang} />}
     {!bare && <DreamChat lang={lang} />}
-    <!-- The day's exchange rates (scripts/sync-fx.ts): small, and needed at once to show prices in the chosen currency. -->
-    <script type="application/json" id="fx-rates" set:html={JSON.stringify(fx.rates)} />
+    <!-- The currencies sold in, the countries that pay in them (src/config/pay.ts), and the day's rates for the estimates in
+         any other currency (scripts/sync-fx.ts): small, and needed at once (site/currency.js). -->
+    <script type="application/json" id="pay-data" set:html={JSON.stringify({ pay: PAY_LIVE, countries: COUNTRY_PAY, min: MIN_CHARGE, rates: fx.rates })} />
     <script>import "../scripts/site/index.js";</script>
   </body>
 </html>

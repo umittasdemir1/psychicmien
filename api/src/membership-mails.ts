@@ -3,7 +3,7 @@
  * chosen, cancelled, ended, a new reading open in the middle of the month, and the day before it renews (Whop's own
  * reminder is off with its other customer emails, 2026-12-25). They are worked out from how the
  * membership stands now, not from who changed it (the site, the panel or Whop), and each goes out once (sent_mails).
- * Prices are always in US dollars, and an email about money says so.
+ * Amounts are in the membership's own currency, the one it began in.
  */
 import { buyerMail, fill, langOf, money, once, receiptFor, toBuyer, type Lang } from "./mails.ts";
 import type { PaidPayment } from "./receipt.ts";
@@ -21,18 +21,18 @@ const W: Record<Lang, Words> = {
     reply: "Questions? Just reply to this email.",
     started: { subject: "Your {tier} membership has started", title: "Your {tier} membership has started", button: "My membership", lines: [
       "Your first Compass Reading is waiting. Ask for it on your membership page and it comes by email.",
-      "Charged today: {paid}. Next payment: {price} on {date}, then every 30 days. You are always charged in US dollars.",
+      "Charged today: {paid}. Next payment: {price} on {date}, then every 30 days. Your membership stays in this currency.",
       "If you change your plan, the new one starts on your next payment day. You can cancel anytime on the same page and keep everything until {date}."] },
     renewed: { subject: "Your {tier} membership was renewed", title: "Your {tier} membership was renewed", button: "My membership", lines: [
       "Your Compass Reading is waiting. Ask for it on your membership page and it comes by email.",
-      "Charged: {paid}, in US dollars. Next payment: {price} on {date}.",
+      "Charged: {paid}. Next payment: {price} on {date}.",
       "You can change your plan or cancel on the same page."] },
     late: { subject: "Your membership payment did not go through", title: "Your payment did not go through", button: "Update my card", lines: [
       "We could not charge your card for your {tier} membership.",
       "Readings and the discount wait until the payment goes through. If your card has changed or expired, update it."] },
     change: { subject: "Your plan changes to {next} on {date}", title: "{next} starts on {date}", button: "My membership", lines: [
       "Until {date} you keep {tier} and nothing changes.",
-      "On {date} {price} is charged, in US dollars, then every 30 days.",
+      "On {date} {price} is charged, then every 30 days.",
       "Changed your mind? You can take it back on your membership page until then."] },
     cancelled: { subject: "Your membership is cancelled", title: "Your membership is cancelled", button: "My membership", lines: [
       "You will not be charged again. Everything stays open until {date}.",
@@ -45,7 +45,7 @@ const W: Record<Lang, Words> = {
       "Ask for it on your membership page and it comes by email.",
       "One reading waits at most. If you have not asked for it when the next is due, the next one is not added."] },
     soon: { subject: "Your membership renews on {date}", title: "Your membership renews on {date}", button: "My membership", lines: [
-      "On {date} {price} is charged for your {plan} membership, in US dollars, for the next 30 days.",
+      "On {date} {price} is charged for your {plan} membership, for the next 30 days.",
       "If you want to stay, there is nothing to do. You can change your plan or cancel on your membership page before then."] },
   },
   es: {
@@ -53,18 +53,18 @@ const W: Record<Lang, Words> = {
     reply: "¿Tienes alguna pregunta? Responde a este correo.",
     started: { subject: "Tu membresía {tier} ha empezado", title: "Tu membresía {tier} ha empezado", button: "Mi membresía", lines: [
       "Tu primera Lectura Brújula te espera. Pídela en la página de tu membresía y llegará a tu correo.",
-      "Cobrado hoy: {paid}. Próximo pago: {price} el {date}, y luego cada 30 días. Siempre se cobra en dólares estadounidenses.",
+      "Cobrado hoy: {paid}. Próximo pago: {price} el {date}, y luego cada 30 días. Tu membresía sigue siempre en esta moneda.",
       "Si cambias de plan, el nuevo empieza en tu próximo día de pago. Puedes cancelar cuando quieras en la misma página y lo conservas todo hasta el {date}."] },
     renewed: { subject: "Tu membresía {tier} se ha renovado", title: "Tu membresía {tier} se ha renovado", button: "Mi membresía", lines: [
       "Tu Lectura Brújula te espera. Pídela en la página de tu membresía y llegará a tu correo.",
-      "Cobrado: {paid}, en dólares estadounidenses. Próximo pago: {price} el {date}.",
+      "Cobrado: {paid}. Próximo pago: {price} el {date}.",
       "Puedes cambiar de plan o cancelar en la misma página."] },
     late: { subject: "El pago de tu membresía no se completó", title: "Tu pago no se completó", button: "Actualizar mi tarjeta", lines: [
       "No pudimos cobrar tu membresía {tier} en tu tarjeta.",
       "Las lecturas y el descuento quedan en espera hasta que se complete el pago. Si tu tarjeta cambió o caducó, actualízala."] },
     change: { subject: "Tu plan cambia a {next} el {date}", title: "{next} empieza el {date}", button: "Mi membresía", lines: [
       "Hasta el {date} conservas {tier} y no cambia nada.",
-      "El {date} se cobran {price}, en dólares estadounidenses, y luego cada 30 días.",
+      "El {date} se cobran {price}, y luego cada 30 días.",
       "¿Cambiaste de idea? Hasta entonces puedes deshacerlo en la página de tu membresía."] },
     cancelled: { subject: "Tu membresía está cancelada", title: "Tu membresía está cancelada", button: "Mi membresía", lines: [
       "No se te volverá a cobrar. Todo sigue abierto hasta el {date}.",
@@ -77,7 +77,7 @@ const W: Record<Lang, Words> = {
       "Pídela en la página de tu membresía y llegará a tu correo.",
       "Como máximo te espera una lectura. Si no la has pedido cuando toca la siguiente, esa no se añade."] },
     soon: { subject: "Tu membresía se renueva el {date}", title: "Tu membresía se renueva el {date}", button: "Mi membresía", lines: [
-      "El {date} se cobrarán {price} por tu membresía {plan}, en dólares estadounidenses, por los próximos 30 días.",
+      "El {date} se cobrarán {price} por tu membresía {plan}, por los próximos 30 días.",
       "Si quieres seguir, no tienes que hacer nada. Antes de ese día puedes cambiar de plan o cancelar en la página de tu membresía."] },
   },
   tr: {
@@ -85,18 +85,18 @@ const W: Record<Lang, Words> = {
     reply: "Bir sorun mu var? Bu e-postayı yanıtlaman yeterli.",
     started: { subject: "{tier} üyeliğin başladı", title: "{tier} üyeliğin başladı", button: "Üyeliğim", lines: [
       "İlk Pusula Okuman seni bekliyor. Üyelik sayfandan iste, e-postana gelsin.",
-      "Bugün çekilen: {paid}. Sonraki ödeme: {date}, {price}; sonra 30 günde bir. Ücret her zaman ABD doları olarak çekilir.",
+      "Bugün çekilen: {paid}. Sonraki ödeme: {date}, {price}; sonra 30 günde bir. Üyeliğin hep bu para biriminde devam eder.",
       "Paketini değiştirirsen yenisi sonraki ödeme gününde başlar. Aynı sayfadan istediğin an iptal edersin, {date} gününe kadar her şey açık kalır."] },
     renewed: { subject: "{tier} üyeliğin yenilendi", title: "{tier} üyeliğin yenilendi", button: "Üyeliğim", lines: [
       "Pusula Okuman seni bekliyor. Üyelik sayfandan iste, e-postana gelsin.",
-      "Çekilen: {paid}, ABD doları olarak. Sonraki ödeme: {date}, {price}.",
+      "Çekilen: {paid}. Sonraki ödeme: {date}, {price}.",
       "Paketini aynı sayfadan değiştirebilir ya da üyeliğini iptal edebilirsin."] },
     late: { subject: "Üyelik ödemen alınamadı", title: "Ödemen alınamadı", button: "Kartımı güncelle", lines: [
       "{tier} üyeliğinin ücretini kartından çekemedik.",
       "Ödeme geçene kadar yeni okuma ve indirim yok. Kartın değiştiyse ya da süresi dolduysa güncelle."] },
     change: { subject: "Paketin {date} günü {next} oluyor", title: "{next} {date} günü başlıyor", button: "Üyeliğim", lines: [
       "{date} gününe kadar {tier} sürer, hiçbir şey değişmez.",
-      "{date} günü ABD doları olarak {price} çekilir, sonra 30 günde bir yenilenir.",
+      "{date} günü {price} çekilir, sonra 30 günde bir yenilenir.",
       "Fikrin değişirse o güne kadar üyelik sayfandan vazgeçebilirsin."] },
     cancelled: { subject: "Üyeliğin iptal edildi", title: "Üyeliğin iptal edildi", button: "Üyeliğim", lines: [
       "Bir daha para çekilmeyecek. {date} gününe kadar her şey açık kalır.",
@@ -109,7 +109,7 @@ const W: Record<Lang, Words> = {
       "Üyelik sayfandan iste, e-postana gelsin.",
       "En fazla bir okuma seni bekler. Sıradakinin günü geldiğinde bunu istemediysen yenisi eklenmez."] },
     soon: { subject: "Üyeliğin {date} günü yenileniyor", title: "Üyeliğin {date} günü yenileniyor", button: "Üyeliğim", lines: [
-      "{date} günü {plan} üyeliğinin sonraki 30 günü için {price} çekilecek (ABD doları).",
+      "{date} günü {plan} üyeliğinin sonraki 30 günü için {price} çekilecek.",
       "Devam etmek istiyorsan bir şey yapman gerekmez. O güne kadar üyelik sayfandan paketini değiştirebilir ya da iptal edebilirsin."] },
   },
   ar: {
@@ -117,18 +117,18 @@ const W: Record<Lang, Words> = {
     reply: "لديك سؤال؟ فقط ردّ على هذه الرسالة.",
     started: { subject: "بدأت عضويتك {tier}", title: "بدأت عضويتك {tier}", button: "عضويتي", lines: [
       "قراءة البوصلة الأولى في انتظارك. اطلبها من صفحة عضويتك وستصلك عبر البريد الإلكتروني.",
-      "المبلغ المخصوم اليوم: {paid}. الدفعة التالية: {price} في {date}، ثم كل 30 يومًا. يُخصم المبلغ دائمًا بالدولار الأمريكي.",
+      "المبلغ المخصوم اليوم: {paid}. الدفعة التالية: {price} في {date}، ثم كل 30 يومًا. تبقى عضويتك بهذه العملة.",
       "إذا غيّرت باقتك فستبدأ الجديدة في يوم الدفع التالي. يمكنك الإلغاء متى شئت من الصفحة نفسها، ويبقى كل شيء متاحًا حتى {date}."] },
     renewed: { subject: "تم تجديد عضويتك {tier}", title: "تم تجديد عضويتك {tier}", button: "عضويتي", lines: [
       "قراءة البوصلة في انتظارك. اطلبها من صفحة عضويتك وستصلك عبر البريد الإلكتروني.",
-      "المبلغ المخصوم: {paid} بالدولار الأمريكي. الدفعة التالية: {price} في {date}.",
+      "المبلغ المخصوم: {paid}. الدفعة التالية: {price} في {date}.",
       "يمكنك تغيير باقتك أو الإلغاء من الصفحة نفسها."] },
     late: { subject: "لم تكتمل دفعة عضويتك", title: "لم تكتمل دفعتك", button: "تحديث بطاقتي", lines: [
       "تعذّر خصم رسوم عضويتك {tier} من بطاقتك.",
       "تتوقف القراءات والخصم حتى تكتمل الدفعة. إذا تغيّرت بطاقتك أو انتهت صلاحيتها فحدّثها."] },
     change: { subject: "تتغير باقتك إلى {next} في {date}", title: "تبدأ باقة {next} في {date}", button: "عضويتي", lines: [
       "تبقى باقة {tier} حتى {date} ولا يتغير شيء.",
-      "في {date} يُخصم {price} بالدولار الأمريكي، ثم كل 30 يومًا.",
+      "في {date} يُخصم {price}، ثم كل 30 يومًا.",
       "إذا غيّرت رأيك يمكنك التراجع من صفحة عضويتك قبل ذلك اليوم."] },
     cancelled: { subject: "تم إلغاء عضويتك", title: "تم إلغاء عضويتك", button: "عضويتي", lines: [
       "لن يُخصم منك شيء بعد الآن. يبقى كل شيء متاحًا حتى {date}.",
@@ -141,7 +141,7 @@ const W: Record<Lang, Words> = {
       "اطلبها من صفحة عضويتك وستصلك عبر البريد الإلكتروني.",
       "تنتظرك قراءة واحدة على الأكثر. إذا لم تطلبها قبل موعد التالية فلن تُضاف التالية."] },
     soon: { subject: "تتجدد عضويتك في {date}", title: "تتجدد عضويتك في {date}", button: "عضويتي", lines: [
-      "في {date} سيُخصم {price} بالدولار الأمريكي مقابل عضوية {plan} عن الثلاثين يومًا التالية.",
+      "في {date} سيُخصم {price} مقابل عضوية {plan} عن الثلاثين يومًا التالية.",
       "إذا أردت الاستمرار فلا حاجة إلى أي إجراء. يمكنك قبل ذلك اليوم تغيير باقتك أو إلغاء العضوية من صفحة عضويتك."] },
   },
   ru: {
@@ -149,18 +149,18 @@ const W: Record<Lang, Words> = {
     reply: "Есть вопрос? Просто ответьте на это письмо.",
     started: { subject: "Ваша подписка {tier} началась", title: "Ваша подписка {tier} началась", button: "Моя подписка", lines: [
       "Первое чтение «Компас» ждёт вас. Запросите его на странице подписки, и оно придёт на почту.",
-      "Списано сегодня: {paid}. Следующая оплата: {price}, {date}, затем каждые 30 дней. Оплата всегда списывается в долларах США.",
+      "Списано сегодня: {paid}. Следующая оплата: {price}, {date}, затем каждые 30 дней. Подписка всегда остаётся в этой валюте.",
       "Если вы смените тариф, новый начнётся в день следующей оплаты. Отменить подписку можно в любой момент на той же странице, всё остаётся до {date}."] },
     renewed: { subject: "Ваша подписка {tier} продлена", title: "Ваша подписка {tier} продлена", button: "Моя подписка", lines: [
       "Чтение «Компас» ждёт вас. Запросите его на странице подписки, и оно придёт на почту.",
-      "Списано: {paid}, в долларах США. Следующая оплата: {price}, {date}.",
+      "Списано: {paid}. Следующая оплата: {price}, {date}.",
       "Сменить тариф или отменить подписку можно на той же странице."] },
     late: { subject: "Оплата подписки не прошла", title: "Оплата не прошла", button: "Обновить карту", lines: [
       "Нам не удалось списать с карты оплату подписки {tier}.",
       "Чтения и скидка приостановлены, пока оплата не пройдёт. Если карта сменилась или истёк её срок, обновите её."] },
     change: { subject: "{date} ваш тариф сменится на {next}", title: "{next} начнётся {date}", button: "Моя подписка", lines: [
       "До {date} остаётся {tier}, ничего не меняется.",
-      "{date} спишется {price} в долларах США, затем каждые 30 дней.",
+      "{date} спишется {price}, затем каждые 30 дней.",
       "Передумали? До этого дня смену можно отменить на странице подписки."] },
     cancelled: { subject: "Ваша подписка отменена", title: "Ваша подписка отменена", button: "Моя подписка", lines: [
       "Деньги больше не спишутся. Всё остаётся доступным до {date}.",
@@ -173,14 +173,14 @@ const W: Record<Lang, Words> = {
       "Запросите его на странице подписки, и оно придёт на почту.",
       "Вас ждёт не больше одного чтения. Если вы не запросите его к сроку следующего, следующее не добавится."] },
     soon: { subject: "Ваша подписка продлится {date}", title: "Ваша подписка продлится {date}", button: "Моя подписка", lines: [
-      "{date} за подписку {plan} на следующие 30 дней спишется {price} (в долларах США).",
+      "{date} за подписку {plan} на следующие 30 дней спишется {price}.",
       "Если хотите остаться, ничего делать не нужно. До этого дня можно сменить тариф или отменить подписку на странице подписки."] },
   },
 };
 
 type Row = {
   id: string; tier: Tier; status: string; start: number | null; until: number | null; cancel: number; next: Tier | null; manage: string | null; email: string; lang: string;
-  pay: string | null; paid: number | null; reason: string | null; credit: string | null; ever: number;
+  currency: string; price: number | null; pay: string | null; paid: number | null; paidIn: string | null; reason: string | null; credit: string | null; ever: number;
 };
 
 /** The payment's receipt, read from Whop; without an answer the email goes without it (it says the amount itself). */
@@ -190,12 +190,12 @@ async function receiptAt(env: Env, id: string, lang: Lang) {
 }
 
 /** Tells the member what they have not been told yet about this membership. Never throws: nothing waits for an email. */
-export async function tellMember(env: Env, id: string, prices: Record<Tier, { price: number }>, now = Math.floor(Date.now() / 1000)) {
+export async function tellMember(env: Env, id: string, now = Math.floor(Date.now() / 1000)) {
   try {
     const month = "p.membership_id = m.id AND p.paid_at >= m.period_start - 86400 AND p.refunded < p.usd - 0.005 AND COALESCE(p.reason, '') <> 'variant_change' ORDER BY p.paid_at DESC LIMIT 1";
-    const m = await env.DB.prepare(`SELECT m.id, m.tier, m.status, m.period_start AS start, m.period_end AS until, m.cancel_at_end AS cancel, m.next_tier AS next, m.manage_url AS manage,
+    const m = await env.DB.prepare(`SELECT m.id, m.tier, m.status, m.period_start AS start, m.period_end AS until, m.cancel_at_end AS cancel, m.next_tier AS next, m.currency, m.price, m.manage_url AS manage,
         u.email, COALESCE(u.contact_lang, u.lang) AS lang,
-        (SELECT p.id FROM membership_payments p WHERE ${month}) AS pay, (SELECT p.usd FROM membership_payments p WHERE ${month}) AS paid, (SELECT p.reason FROM membership_payments p WHERE ${month}) AS reason,
+        (SELECT p.id FROM membership_payments p WHERE ${month}) AS pay, (SELECT COALESCE(p.amount, p.usd) FROM membership_payments p WHERE ${month}) AS paid, (SELECT p.currency FROM membership_payments p WHERE ${month}) AS paidIn, (SELECT p.reason FROM membership_payments p WHERE ${month}) AS reason,
         (SELECT c.id FROM credits c WHERE c.membership_id = m.id AND c.status = 'ready' LIMIT 1) AS credit,
         EXISTS (SELECT 1 FROM membership_payments p WHERE p.membership_id = m.id) AS ever
       FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.id = ?`).bind(id).first<Row>();
@@ -204,7 +204,7 @@ export async function tellMember(env: Env, id: string, prices: Record<Tier, { pr
     const day = m.until ? new Intl.DateTimeFormat(TAG[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(m.until * 1000)).replace(/\s*г\.$/, "") : ""; // Russian's "г." would end the sentence twice
     const v: Record<string, string> = {
       brand: env.MAIL_NAME, tier: NAME[m.tier], next: m.next ? NAME[m.next] : "", plan: NAME[m.next ?? m.tier], date: day,
-      price: money(prices[m.next ?? m.tier].price, "usd", lang), paid: money(m.paid ?? prices[m.tier].price, "usd", lang),
+      price: money(m.price ?? 0, m.currency, lang), paid: money(m.paid ?? m.price ?? 0, m.paidIn ?? m.currency, lang),
     };
     const page = `${env.SITE_ORIGIN}/${lang}/membership/`;
     const tell = (key: string, mail: Mail, url = page, payment?: string) => once({ env }, `ms:${key}`, async () => toBuyer({ env }, m.email, buyerMail({ env }, lang, {

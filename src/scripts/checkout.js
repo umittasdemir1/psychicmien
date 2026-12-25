@@ -1,10 +1,10 @@
 // The checkout page (src/pages/[lang]/checkout/index.astro): the cart (site/cart.js) as the order summary, and Whop's
 // embedded payment form for the whole cart: one item per reading, with its quantity, in one payment. The answers go
 // with the payment as metadata, line by line, so Mien finds them on the order. An empty cart shows the way back to the
-// readings. A change to the cart (in its panel, here or in another tab) draws the page again.
+// readings. Every amount here is what is charged, in the currency of the visitor's country, whatever the menu shows. A change to the cart (in its panel, here or in another tab) draws the page again.
 import { BLIND } from "./questions.js";
 import { el } from "./site/dom.js";
-import { currencyCode, money } from "./site/currency.js";
+import { flatOff, minCharge, payCurrency, payMoney as money } from "./site/currency.js";
 import { data } from "./site/saved.js";
 import { call } from "./membership-api.js";
 import { cartGet, cartReady } from "./site/cart.js";
@@ -27,7 +27,7 @@ const discountRow = document.getElementById("checkout-discount");
 const totalEl = document.getElementById("checkout-total");
 
 let lines = [];
-let promo = null; // the code taken: { code, entry }
+let promo = null; // the code taken: { code (as written), send (the one Whop gets), entry }
 // A member's own discount (api/src/membership.ts): on by itself, unless a code gives more (Whop takes one code a payment).
 // Its code is made for this member at the payment, and never shown.
 let perk = null; // { code, entry }
@@ -38,7 +38,7 @@ const promoName = discountName.textContent;
 const round = (n) => Math.round(n * 100) / 100;
 // Two ways to price the cart: at the sale price (the usual plans), or at the full price (fp: the full-price plans),
 // paid when a coupon is taken off the full price instead of the sale (entry.full). `full` picks the way.
-const unitOf = (l, full) => (full ? (data[l.id].was ?? data[l.id].usd) : data[l.id].usd);
+const unitOf = (l, full) => (full ? (data[l.id].was ?? data[l.id].now) : data[l.id].now);
 const lineSumOf = (l, full) => round(unitOf(l, full) * l.qty);
 const subtotalOf = (full) => round(lines.reduce((sum, l) => sum + lineSumOf(l, full), 0));
 const fullNow = () => !!promo?.entry.full;
@@ -70,8 +70,6 @@ function metadata() {
   return meta;
 }
 
-/** The least a payment can be (USD): below it Whop offers no way to pay. */
-const MIN_CHARGE = 1;
 /** Whop's form for the cart as it is now (whop-form.js), opened again with a promo code. */
 async function openPayment() {
   const mine = perk;
@@ -94,7 +92,7 @@ async function openPayment() {
   if (!lines.length) return;
   return openForm({
     items: lines.map((l) => ({ plan: fullNow() ? data[l.id].fp : data[l.id].plan, quantity: l.qty })),
-    promoCode: deal()?.code,
+    promoCode: promo?.send ?? perk?.code,
     metadata: metadata(),
   });
 }
@@ -103,7 +101,7 @@ async function openPayment() {
 function setPerk() {
   const percent = (member.on && member.membership?.discount) || 0;
   const entry = { type: "percent", amount: percent, currency: "usd", product: null };
-  if (!percent || round(subtotalOf(false) - discountOf(entry)) < MIN_CHARGE) perk = null;
+  if (!percent || round(subtotalOf(false) - discountOf(entry)) < minCharge()) perk = null;
   else if (perk?.entry.amount !== percent) perk = { code: null, entry };
 }
 
@@ -134,12 +132,11 @@ function drawAnswers() {
         el("div", {}, el("dt", {}, (k === "questions" && data[l.id].q?.l) || label), el("dd", { dir: "auto" }, l.a[k])))))));
 }
 
-/** The discount a promo code gives this cart: on every line, or only on its own reading's lines. A flat discount in
- * another currency than dollars: Whop applies it, the page cannot show its size. */
+/** The discount a promo code gives this cart: on every line, or only on its own reading's lines. */
 function discountOf(entry) {
   const base = round(lines.filter((l) => entry.product === null || products[l.id] === entry.product).reduce((s, l) => s + lineSumOf(l, !!entry.full), 0));
   if (entry.type === "percent") return round((base * entry.amount) / 100);
-  return entry.currency === "usd" ? Math.min(base, entry.amount) : 0;
+  return Math.min(base, flatOff(entry, true));
 }
 
 function drawTotals() {
@@ -229,18 +226,25 @@ function memberEntry(code) {
   const c = member.on ? member.coupons.find((x) => !x.used && x.code.toLowerCase() === code.toLowerCase()) : null;
   if (!c) return null;
   return {
-    type: c.type, amount: c.amount, currency: (c.currency ?? "usd").toLowerCase(),
+    type: c.type, amount: c.amount, currency: (c.currency ?? "usd").toLowerCase(), amounts: c.amounts,
     product: c.product ? (products[c.product] ?? "none") : null,
     expires: c.expires ? new Date(c.expires * 1000).toISOString() : null, newOnly: false,
     ...(c.stack === false ? { full: true } : {}),
   };
 }
 
+/** A flat code belongs to one currency at Whop: WELCOME5 (dollars) has WELCOME5TRY, WELCOME5EUR, ... beside it. The buyer
+ * writes the first; Whop gets the one of the currency paid here. */
+const ownCode = (entry, code) => (entry.type === "flat" && entry.currency.toUpperCase() !== payCurrency() ? code + payCurrency() : code);
+
 async function findEntry(code) {
   const own = memberEntry(code);
-  if (own) return live(own) && fitsCart(own) ? own : null;
-  const hash = await sha256(code.toLowerCase());
-  return promos.find((p) => p.hash === hash && live(p) && fitsCart(p)) ?? null;
+  if (own) return live(own) && fitsCart(own) ? { ...own, send: ownCode(own, code) } : null;
+  const known = async (text) => { const hash = await sha256(text.toLowerCase()); return promos.find((p) => p.hash === hash && live(p) && fitsCart(p)) ?? null; };
+  const entry = await known(code);
+  if (!entry || ownCode(entry, code) === code) return entry;
+  const other = await known(ownCode(entry, code));
+  return other && { ...other, send: ownCode(entry, code) };
 }
 
 /**
@@ -250,9 +254,10 @@ async function findEntry(code) {
  * the full price for a reading without a full-price plan yet; "member": it gives no more than the member's own discount.
  */
 function whyNot(entry) {
+  if (entry.type === "flat" && !flatOff(entry, true)) return "invalid"; // not for this currency
   if (entry.full && lines.some((l) => !data[l.id].fp)) return "invalid";
   const total = round(subtotalOf(!!entry.full) - discountOf(entry));
-  if (total < MIN_CHARGE) return "low";
+  if (total < minCharge()) return "low";
   if (perk && total >= round(subtotalOf(false) - discountOf(perk.entry))) return "member";
   return entry.full && total >= subtotalOf(false) ? "better" : null;
 }
@@ -272,7 +277,7 @@ async function applyCode(code, quiet = false) {
   }
   promoMsg.hidden = true;
   input.removeAttribute("aria-invalid");
-  promo = { code, entry };
+  promo = { code, send: entry.send ?? code, entry };
   promoChip.querySelector("[data-code]").textContent = code.toUpperCase();
   promoKind.textContent = entry.full ? promoKind.dataset.full : promoKind.dataset.top;
   promoForm.hidden = true;
@@ -288,12 +293,6 @@ promoForm.addEventListener("submit", (e) => {
 });
 promoChip.querySelector("button").addEventListener("click", () => removePromo());
 
-document.addEventListener("wizy:currency", () => {
-  if (lines.length) {
-    drawItems();
-    drawTotals();
-  }
-});
 document.addEventListener("wizy:cart", () => cartReady.then(draw));
 document.addEventListener("wizy:member", () => cartReady.then(draw)); // the member's discount came or went
 cartReady.then(draw, draw);
@@ -305,29 +304,3 @@ if (linkCode) {
   cartReady.then(tryLink, () => {});
   document.addEventListener("wizy:member", tryLink);
 }
-
-// The exchange rate window (the underlined words under the totals): each reading's price in the chosen currency and in
-// dollars, the total, the site's rate and its date, then why Whop's form can show a slightly different amount. Drawn
-// when it opens, so it follows the cart, the code and the currency of that moment. In dollars only one price column.
-const fxDialog = document.querySelector(".fx-dialog");
-const usdFmt = new Intl.NumberFormat(document.documentElement.lang, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" });
-function drawFx() {
-  const local = currencyCode() !== "USD";
-  const row = (name, amount, tag = "td") => el("tr", {},
-    el(tag === "th" ? "th" : "td", tag === "th" ? { scope: "row" } : { lang: "en", dir: "auto" }, name),
-    local ? el("td", { class: "fx-local" }, money(amount)) : null,
-    el("td", {}, usdFmt.format(amount)));
-  fxDialog.querySelectorAll(".fx-local").forEach((n) => { n.hidden = !local; });
-  fxDialog.querySelector("tbody").replaceChildren(...lines.map((l) =>
-    row(l.qty > 1 ? `${data[l.id].t} × ${l.qty}` : data[l.id].t, lineSum(l))));
-  const discount = deal() ? discountOf(deal().entry) : 0;
-  fxDialog.querySelector("tfoot").replaceChildren(row(fxDialog.dataset.total, Math.max(0, round(subtotal() - discount)), "th"));
-  const date = new Intl.DateTimeFormat(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" })
-    .format(new Date(`${fxDialog.dataset.fxDate}T12:00:00Z`));
-  const rate = fxDialog.querySelector(".fx-rate");
-  rate.hidden = !local;
-  rate.textContent = fxDialog.dataset.rateLabel.replace("{rate}", `1 USD = ${money(1)}`).replace("{date}", date);
-}
-document.querySelector(".checkout-fx-open")?.addEventListener("click", () => { drawFx(); fxDialog.showModal(); });
-fxDialog.querySelector(".fx-dialog-x").addEventListener("click", () => fxDialog.close());
-fxDialog.addEventListener("click", (e) => { if (e.target === fxDialog) fxDialog.close(); });

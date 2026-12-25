@@ -7,26 +7,27 @@
  *   - a discount on every other reading: a single-use Whop code made for the member at checkout.
  *
  *   GET  /membership             the membership with its history
- *   POST /membership/start       { tier }: what the payment page needs; refused while one is running
+ *   POST /membership/start       { tier, currency }: what the payment page needs; refused while one is running. The currency is
+ *                                the visitor's country's (src/config/pay.ts of the site), and only that one or dollars
  *   POST /membership/cancel      it does not renew; everything stays until the month ends. /membership/resume takes it back
  *   POST /membership/change      { tier }: the plan it moves to at the next payment, up or down; its own plan = stay. Whop does not charge
- *                                a difference at once for this shop, and changes nothing in a membership billed in another
- *                                currency: the plans are charged in dollars only (sandbox, 2026-12-25)
+ *                                a difference at once for this shop, and a membership stays in the currency it began in
  *   POST /membership/reading     { name, love }: uses the waiting reading (the two are kept after the first time)
  *   POST /membership/discount    the code for this member's checkout
  */
 import { signedIn, type User } from "./auth.ts";
 import { fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
+import { COUNTRY_PAY } from "../../src/config/pay.ts";
 import { langOf, orderReceived, shopNewOrder } from "./mails.ts";
 import { tellMember } from "./membership-mails.ts";
 import { orderTag } from "./store.ts";
 import { whop, WhopError } from "./whop.ts";
 
 export type Tier = "plus" | "premium";
-/** Monthly price (USD), the days of the paid month a reading falls due, the discount on other readings (percent). */
-export const TIERS: Record<Tier, { price: number; days: number[]; discount: number }> = {
-  plus: { price: 14.99, days: [0, 14], discount: 15 },
-  premium: { price: 27.99, days: [0, 7, 14, 21], discount: 20 },
+/** The days of the paid month a reading falls due, the discount on other readings (percent). The prices: `tier_plans`. */
+export const TIERS: Record<Tier, { days: number[]; discount: number }> = {
+  plus: { days: [0, 14], discount: 15 },
+  premium: { days: [0, 7, 14, 21], discount: 20 },
 };
 /** The members' reading in the catalogue (migration 0027). */
 export const COMPASS = 900001;
@@ -38,16 +39,20 @@ const seconds = (iso: unknown) => (typeof iso === "string" && !Number.isNaN(Date
 const tierOf = (v: unknown): Tier | null => (v === "plus" || v === "premium" ? v : null);
 
 // ---------- Whop's plans ----------
-const planOf = (env: Env, tier: Tier) => (tier === "plus" ? env.WHOP_PLUS_PLAN : env.WHOP_PREMIUM_PLAN) as string;
-export const tierOfPlan = (env: Env, plan: unknown): Tier | null =>
-  typeof plan !== "string" || !plan ? null : plan === planOf(env, "plus") ? "plus" : plan === planOf(env, "premium") ? "premium" : null;
+// One per membership and currency (`tier_plans`, written by the site's sync job); a retired one still tells what its members have.
+type Plan = { plan_id: string; tier: Tier; currency: string; price: number };
+const planOf = (env: Env, tier: Tier, currency: string) =>
+  env.DB.prepare("SELECT * FROM tier_plans WHERE tier = ? AND currency = ? AND retired_at IS NULL ORDER BY created_at DESC LIMIT 1").bind(tier, currency).first<Plan>();
+const planAt = async (env: Env, plan: unknown) =>
+  typeof plan === "string" && plan ? env.DB.prepare("SELECT * FROM tier_plans WHERE plan_id = ?").bind(plan).first<Plan>() : null;
+export const tierOfPlan = async (env: Env, plan: unknown): Promise<Tier | null> => (await planAt(env, plan))?.tier ?? null;
 
 type WhopMembership = {
   id: string; status: string; variant_id: string | null; scheduled_variant_id?: string | null; cancel_at_period_end?: boolean;
   current_period_start?: string | null; current_period_end?: string | null; metadata?: Record<string, unknown> | null; manage_url?: string | null;
 };
 type Row = {
-  id: string; user_id: string | null; tier: Tier; status: string; period_start: number | null; period_end: number | null;
+  id: string; user_id: string | null; tier: Tier; currency: string; price: number | null; status: string; period_start: number | null; period_end: number | null;
   cancel_at_end: number; next_tier: Tier | null; profile: string | null; manage_url: string | null; next_credit_at: number | null; synced_at: number; created_at: number;
 };
 /** Still the member's: paid up, or waiting for a payment that failed. */
@@ -61,8 +66,8 @@ const log = (env: Env, id: string, by: string, what: string, note: string | null
 export async function syncMembership(env: Env, id: string, userId: string | null = null, now = nowS()): Promise<Row | null> {
   const m = await whop<WhopMembership>(env, "GET", `/memberships/${encodeURIComponent(id)}`);
   const old = await env.DB.prepare("SELECT * FROM memberships WHERE id = ?").bind(id).first<Row>();
-  const tier = m ? tierOfPlan(env, m.variant_id) : null;
-  if (!m || !tier) {
+  const plan = m ? await planAt(env, m.variant_id) : null, tier = plan?.tier;
+  if (!m || !plan || !tier) {
     // one of ours that Whop no longer knows (or that sits on a plan that is not ours) gives nothing more
     if (old && isLive(old.status)) await env.DB.batch([...endOf(env, id, "gone", now), log(env, id, "whop", "ended", "gone")]);
     return null;
@@ -70,14 +75,15 @@ export async function syncMembership(env: Env, id: string, userId: string | null
   let start = seconds(m.current_period_start);
   // the month's start names its readings: a start moved by less than two days is still the same month
   if (old?.period_start && start !== null && Math.abs(start - old.period_start) < 2 * DAY) start = old.period_start;
-  const next = tierOfPlan(env, m.scheduled_variant_id);
+  const then = await planAt(env, m.scheduled_variant_id), next = then?.tier ?? null;
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO memberships (id, user_id, tier, status, period_start, period_end, cancel_at_end, next_tier, manage_url, next_credit_at, synced_at, created_at)
-      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, 0, ?9, ?9)
+    env.DB.prepare(`INSERT INTO memberships (id, user_id, tier, status, period_start, period_end, cancel_at_end, next_tier, manage_url, next_credit_at, synced_at, created_at, currency, price)
+      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, 0, ?9, ?9, ?11, ?12)
       ON CONFLICT (id) DO UPDATE SET user_id = COALESCE(memberships.user_id, excluded.user_id), tier = excluded.tier, status = excluded.status,
         period_start = excluded.period_start, period_end = excluded.period_end, cancel_at_end = excluded.cancel_at_end, next_tier = excluded.next_tier, manage_url = excluded.manage_url,
+        currency = excluded.currency, price = excluded.price,
         next_credit_at = 0, synced_at = excluded.synced_at`)
-      .bind(id, userId, tier, m.status, start, seconds(m.current_period_end), m.cancel_at_period_end ? 1 : 0, next, now, m.manage_url ?? null),
+      .bind(id, userId, tier, m.status, start, seconds(m.current_period_end), m.cancel_at_period_end ? 1 : 0, next, now, m.manage_url ?? null, plan.currency, (then ?? plan).price),
     ...(isLive(m.status) ? [] : endOf(env, id, m.status, now)),
     ...(!old ? [log(env, id, "whop", "started", tier)] : []),
     ...(old && old.tier !== tier ? [log(env, id, "whop", "plan", `${old.tier} > ${tier}`)] : []),
@@ -96,12 +102,12 @@ const endOf = (env: Env, id: string, status: string, now: number) => [
 // ---------- payments ----------
 export type MembershipPayment = { id: string; membership_id?: string | null; variant_id?: string | null; billing_reason?: string | null };
 /** Writes a payment of one of the two plans (webhook.ts has read it from Whop). The membership is read again with it. */
-export async function recordMembershipPayment(env: Env, p: MembershipPayment, o: { userId: string | null; usd: number; refunded: number; paidAt: number }) {
+export async function recordMembershipPayment(env: Env, p: MembershipPayment, o: { userId: string | null; usd: number; refunded: number; amount: number; currency: string; paidAt: number }) {
   if (!p.membership_id) return;
   const now = nowS();
-  await env.DB.prepare(`INSERT INTO membership_payments (id, membership_id, user_id, reason, usd, refunded, paid_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+  await env.DB.prepare(`INSERT INTO membership_payments (id, membership_id, user_id, reason, usd, refunded, paid_at, updated_at, amount, currency) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
     ON CONFLICT (id) DO UPDATE SET user_id = COALESCE(membership_payments.user_id, excluded.user_id), refunded = excluded.refunded, updated_at = excluded.updated_at`)
-    .bind(p.id, p.membership_id, o.userId, p.billing_reason ?? null, o.usd, o.refunded, o.paidAt, now).run();
+    .bind(p.id, p.membership_id, o.userId, p.billing_reason ?? null, o.usd, o.refunded, o.paidAt, now, o.amount, o.currency).run();
   await refreshMembership(env, p.membership_id, o.userId);
 }
 
@@ -137,7 +143,7 @@ export async function membershipsDue(env: Env, now = nowS()) {
   const { results } = await env.DB.prepare(`SELECT * FROM memberships WHERE next_credit_at <= ? AND status IN ${LIVE} LIMIT 50`).bind(now).all<Row>();
   for (const m of results) {
     await giveCredits(env, m, now).catch((e) => console.error("credits", e instanceof Error ? e.message : String(e)));
-    await tellMember(env, m.id, TIERS);
+    await tellMember(env, m.id);
   }
   const again = await env.DB.prepare(`SELECT id FROM memberships WHERE status IN ${LIVE} AND (synced_at < ?1 - ${DAY} OR (period_end <= ?1 AND synced_at < ?1 - 600)) ORDER BY synced_at LIMIT 10`).bind(now).all<{ id: string }>();
   // renewing within a day and not told yet: read again first, so that one cancelled meanwhile gets no reminder
@@ -152,7 +158,7 @@ export async function membershipsDue(env: Env, now = nowS()) {
 export async function refreshMembership(env: Env, id: string, userId: string | null = null, now = nowS()) {
   const m = await syncMembership(env, id, userId, now);
   if (m) await giveCredits(env, m, now);
-  await tellMember(env, id, TIERS, now);
+  await tellMember(env, id, now);
 }
 
 // ---------- the member's side ----------
@@ -170,7 +176,8 @@ export function membershipFrom(m: Live | undefined | null, now = nowS()) {
   if (!m) return null;
   const next = (m.next_credit_at ?? 0) > now ? m.next_credit_at : m.cancel_at_end ? null : m.period_end;
   return {
-    tier: m.tier, status: m.status, start: m.period_start, until: m.period_end, cancel: !!m.cancel_at_end, nextTier: m.next_tier, manage: m.status === "past_due" ? m.manage_url : null,
+    // `price`: what the next payment takes, in the membership's own currency
+    tier: m.tier, currency: m.currency, price: m.price, status: m.status, start: m.period_start, until: m.period_end, cancel: !!m.cancel_at_end, nextTier: m.next_tier, manage: m.status === "past_due" ? m.manage_url : null,
     ready: !!m.ready && holds(m, now), next, discount: holds(m, now) ? TIERS[m.tier].discount : 0, profile: m.profile ? JSON.parse(m.profile) : null,
   };
 }
@@ -179,7 +186,7 @@ async function answer(c: Ctx, u: User) {
   const m = await liveOf(c, u.id);
   const [credits, payments] = await c.env.DB.batch([
     c.env.DB.prepare("SELECT status, given_at AS at, used_at AS used, order_id AS \"order\" FROM credits WHERE user_id = ? ORDER BY given_at DESC, id DESC LIMIT 60").bind(u.id),
-    c.env.DB.prepare("SELECT id, usd, refunded, reason, paid_at AS at FROM membership_payments WHERE user_id = ? ORDER BY paid_at DESC LIMIT 60").bind(u.id),
+    c.env.DB.prepare("SELECT id, COALESCE(amount, usd) AS amount, currency, refunded, reason, paid_at AS at FROM membership_payments WHERE user_id = ? ORDER BY paid_at DESC LIMIT 60").bind(u.id),
   ]);
   return json({ membership: membershipFrom(m), credits: credits.results, payments: payments.results });
 }
@@ -188,11 +195,13 @@ export const getMembership = signedIn((c, u) => answer(c, u));
 
 export const startMembership = signedIn(async (c, u, b) => {
   const tier = tierOf(b.tier);
-  const plan = tier && planOf(c.env, tier);
+  // the page asks for the currency it showed; another country's cheaper one is not given
+  const mine = COUNTRY_PAY[String((c.req.cf as { country?: string } | undefined)?.country)] ?? "USD";
+  const plan = tier && ((b.currency === mine ? await planOf(c.env, tier, mine) : null) ?? (await planOf(c.env, tier, "USD")));
   if (!tier) return fail("BAD_REQUEST", "Choose a membership.", 400);
   if (!plan) return fail("CLOSED", "Memberships are not open yet.", 503);
   if (await liveOf(c, u.id)) return fail("ALREADY_MEMBER", "A membership is already running.", 409);
-  return json({ plan, member: await orderTag(c, u.id), price: TIERS[tier].price });
+  return json({ plan: plan.plan_id, member: await orderTag(c, u.id), price: plan.price, currency: plan.currency });
 });
 
 /** Changes the membership at Whop, then reads it back. */
@@ -228,8 +237,10 @@ export const changeMembership = signedIn(async (c, u, b) => {
   if (!holds(m)) return fail("NO_MEMBERSHIP", "No membership is running.", 404);
   if (m.cancel_at_end) return fail("CANCELLED", "Take the cancellation back first.", 409);
   if (to === (m.next_tier ?? m.tier)) return answer(c, u);
+  const plan = to === m.tier ? null : await planOf(c.env, to, m.currency);
+  if (to !== m.tier && !plan) return fail("CLOSED", "This membership is not open now.", 503);
   // null takes a planned move back
-  return atWhop(c, u, m, "change", () => whop(c.env, "PATCH", `/memberships/${m.id}`, { scheduled_variant_id: to === m.tier ? null : planOf(c.env, to) }), to);
+  return atWhop(c, u, m, "change", () => whop(c.env, "PATCH", `/memberships/${m.id}`, { scheduled_variant_id: plan?.plan_id ?? null }), to);
 });
 
 /** The waiting reading becomes an order, both in one step: neither can happen without the other, nor twice. */

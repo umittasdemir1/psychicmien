@@ -323,7 +323,7 @@ const METHOD: Record<string, string> = { card: "Kart", apple_pay: "Apple Pay", g
 /** To the shop: a new order, every reading with what was sent with it. Replies go to the buyer. */
 export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null; charged: number; currency: string; usd: number | null; method: string | null; promo: string | null; details: Record<string, string>[]; tier?: string | null }) {
   const n = await names(c, o.lines.map((l) => l.id), "en");
-  const coupon = o.promo ? (await c.env.DB.prepare("SELECT code FROM coupons WHERE whop_id = ?").bind(o.promo).first<{ code: string }>())?.code ?? o.promo : null;
+  const coupon = o.promo ? (await c.env.DB.prepare("SELECT code FROM coupons WHERE whop_id = ?1 OR whop_id = (SELECT coupon_id FROM coupon_amounts WHERE whop_id = ?1)").bind(o.promo).first<{ code: string }>())?.code ?? o.promo : null;
   const own = o.promo ? await c.env.DB.prepare("SELECT percent FROM member_codes WHERE whop_id = ?").bind(o.promo).first<{ percent: number }>() : null;
   const tier = o.tier ?? (await c.env.DB.prepare("SELECT tier FROM orders WHERE id = ?").bind(o.id).first<{ tier: string | null }>())?.tier;
   const pr = promiseOf(o.paidAt);

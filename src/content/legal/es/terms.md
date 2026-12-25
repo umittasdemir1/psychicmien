@@ -29,7 +29,7 @@ Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de
 
 ## Precios y pago
 
-- Los precios se fijan en dólares estadounidenses (USD) y pagas en USD. Los precios mostrados en otras monedas son estimaciones según el tipo de cambio diario; tu banco o el emisor de tu tarjeta puede convertir el importe a su propio cambio y cobrar una comisión.
+- Cada lectura y cada membresía tiene su propio precio fijo en dólares estadounidenses, euros, libras esterlinas, liras turcas y riales saudíes. Pagas en la moneda del país en el que estás, y en dólares estadounidenses donde no tenemos precio en ella. Si eliges ver los precios en otra moneda, son estimaciones según el tipo de cambio diario. Si tu tarjeta está en otra moneda, tu banco o el emisor de tu tarjeta puede convertir el importe a su propio cambio y cobrar una comisión.
 - Cuando hay una oferta, el precio rebajado aparece junto al precio normal y se aplica a los pedidos hechos mientras dure.
 - El pago lo procesa nuestro proveedor de pagos, que actúa como vendedor registrado y puede añadir impuestos sobre las ventas o IVA cuando la ley lo exija. Ves el precio final antes de pagar.
 
@@ -41,7 +41,7 @@ Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de
 
 - **Planes.** Free es gratis. Plus y Premium son de pago; lo que incluyen y sus precios están en la página Membresía.
 - **Se renueva automáticamente.** Una membresía de pago dura 30 días y **se renueva sola cada 30 días, con el mismo medio de pago, hasta que la canceles.** Antes de pagar ves cuánto se cobra y qué día.
-- **Se cobra en dólares estadounidenses.** Tu banco puede convertir el importe a su propio tipo de cambio y cobrar una comisión.
+- **Sigue en la moneda en la que empezó.** Si tu tarjeta está en otra, tu banco puede convertir el importe a su propio tipo de cambio y cobrar una comisión.
 - **Lectura Brújula.** Se escribe para los miembros de pago y no se vende por separado. Cada 30 días, Plus abre 2 lecturas y Premium 4. La pides en la página Membresía y llega a tu correo en los mismos plazos que las demás lecturas.
 - **Las lecturas no se acumulan.** Como máximo te espera una lectura a la vez. Si no la has pedido cuando toca la siguiente, esta no se añade. Cuando termina tu membresía, termina también la lectura que esperaba. Las lecturas no se cambian por dinero ni se ceden a otra persona.
 - **Descuento de miembro.** Se aplica solo al pagar otras lecturas. En cada pago cuenta un único descuento: si un cupón tuyo descuenta más, se usa en lugar del descuento de miembro.

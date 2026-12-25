@@ -21,9 +21,6 @@
     // the model of Wizy, the dream chat (src/dream.ts)
     "DREAM_MODEL": "gpt-6-luna",
     "MAIL_NAME": "WizyClub",
-    // the two membership plans at Whop (src/membership.ts); empty = memberships are closed. Charged in USD only, tax included
-    "WHOP_PLUS_PLAN": "plan_Spf68IDlY6UO2",
-    "WHOP_PREMIUM_PLAN": "plan_F1qm6uhWsUFSs",
     // where a member's refund request is told (orders.ts)
     "ORDERS_EMAIL": "orders@wizyclub.com",
     // notifications: the public half of the key pair (also PUSH_KEY in src/config/site.ts)

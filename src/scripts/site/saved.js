@@ -5,7 +5,7 @@
 // page's <link id="saved-data"> and fetched once; the browser keeps it, so other pages read it from its cache.
 import "./old-ids.js";
 import { closeMenuUnder, el } from "./dom.js";
-import { moneyParts, priceNodes } from "./currency.js";
+import { flatOff, moneyParts, payPrice, payReady, priceNodes } from "./currency.js";
 import { member, memberReady, send } from "./member.js";
 
 export let data = {};
@@ -14,8 +14,18 @@ let loaded = false;
 export const isLoaded = () => loaded;
 export const ready = fetch(document.getElementById("saved-data").href)
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-  .then((j) => { data = j.items; popular = j.popular.filter((id) => data[id]); loaded = true; drawSaved(); })
+  .then(async (j) => { await payReady; data = j.items; settle(); popular = j.popular.filter((id) => data[id]); loaded = true; drawSaved(); })
   .catch(() => {});
+
+/** Each reading's price and Whop plan in the currency paid here (src/lib/saved-data.ts keeps them for every one):
+ * `now`, `was` (the full price during a sale), `plan` and `fp` (the full-price plan). */
+function settle() {
+  for (const d of Object.values(data)) {
+    d.now = payPrice(d.p);
+    d.was = d.w && payPrice(d.w) > d.now ? payPrice(d.w) : null;
+    if (d.v) { d.plan = payPrice(d.v); d.fp = payPrice(d.f); }
+  }
+}
 
 // ---------- the lists: a guest's in this browser, a member's in the account ----------
 const STORE = { fav: "wizy.saved.fav" };
@@ -127,7 +137,7 @@ const pctParts = new Intl.NumberFormat(lang, { style: "percent", maximumFraction
 
 /** What a coupon takes off, large: the number, its sign (% or the currency) smaller ("%70", "$5", "₺215"). */
 function couponOff(c) {
-  return offFigures(c.type === "percent" ? pctParts.formatToParts(c.amount / 100) : moneyParts(c.amount));
+  return offFigures(c.type === "percent" ? pctParts.formatToParts(c.amount / 100) : moneyParts(flatOff(c)));
 }
 /** The same figures for a percent (the bell's list, notes.js). */
 export const percentOff = (n) => offFigures(pctParts.formatToParts(n / 100));

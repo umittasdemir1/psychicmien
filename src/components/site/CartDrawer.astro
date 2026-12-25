@@ -29,6 +29,7 @@ const t = useT(lang);
   <div class="cart-foot" hidden>
     <div class="cart-sub"><span>{t("checkout.subtotal")}</span><span data-cart-sub></span></div>
     <div class="cart-sub" data-cart-member hidden><span>{MEMBERSHIP_WORDS[lang].memberOff}</span><span></span></div>
+    <p class="price-estimate" data-estimate={t("price.estimate")} hidden></p>
     <a class="btn btn-primary btn-lg cart-go" href={localeUrl(lang, "checkout")}>{t("cart.checkout")}</a>
   </div>
   <!-- Icons the script copies into each line. -->

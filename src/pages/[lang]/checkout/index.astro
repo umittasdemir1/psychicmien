@@ -14,7 +14,6 @@ import { MEMBERSHIP_WORDS } from "../../../i18n/membership";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { allPromos, productIds } from "../../../lib/whop";
-import fx from "../../../data/fx/rates.json";
 import ConsentBox from "../../../components/ConsentBox.astro";
 import PayForm from "../../../components/PayForm.astro";
 
@@ -105,30 +104,12 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
           </div>
 
           <div class="checkout-fine">
-            {/* The charge is in dollars; Whop's form may show it in the buyer's currency at its own rate (adaptive pricing),
-                 a little off the site's. The underlined words open the window below, filled in by checkout.js. */}
-            <p class="checkout-currency">{t("checkout.currency").split("{link}").map((part, i) => <>{i > 0 && <button class="link-btn checkout-fx-open" type="button" aria-haspopup="dialog">{t("checkout.currencyLink")}</button>}{part}</>)}</p>
+            <p class="checkout-currency">{t("checkout.currency")}</p>
           </div>
         </div>
       </aside>
     </div>
   </section>
-
-  <!-- The exchange rate, explained: each reading's price here and in dollars, the site's rate and its date, then why
-       the payment form's amount can differ. -->
-  <dialog class="glass-dialog fx-dialog" aria-labelledby="fx-title" data-rate-label={t("checkout.fxRate")} data-total={t("checkout.total")} data-fx-date={fx.date}>
-    <button class="ta-close fx-dialog-x" type="button" aria-label={t("nav.close")}>
-      <X size={18} stroke-width={2} aria-hidden="true" />
-    </button>
-    <h2 id="fx-title">{t("checkout.fxTitle")}</h2>
-    <table class="fx-table">
-      <thead><tr><th scope="col"></th><th scope="col" class="fx-local">{t("checkout.fxPrice")}</th><th scope="col">USD</th></tr></thead>
-      <tbody></tbody>
-      <tfoot></tfoot>
-    </table>
-    <p class="fx-rate"></p>
-    <p class="fx-text">{t("checkout.fxText")}</p>
-  </dialog>
 
   <script>import "../../../scripts/checkout.js";</script>
 </Base>

@@ -6,6 +6,7 @@ import compassArt from "../assets/medallions/psychic.webp";
 import { MEMBERSHIPS } from "../config/site";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
+import { priceAttr } from "../lib/shop";
 import { membershipWords, usd } from "../lib/membership";
 
 interface Props { lang: Locale }
@@ -19,7 +20,7 @@ const m = membershipWords(lang);
     <div>
       <h2>{m("homeTitle")}</h2>
       <p class="lead">{m("homeText")}</p>
-      <p>{m("homeFrom", { price: usd(lang, MEMBERSHIPS.plus.price) })}</p>
+      <p>{m("homeFrom", { price: "\u0001" }).split("\u0001").map((part, i) => <>{i > 0 && <span data-price={priceAttr(MEMBERSHIPS.plus.prices)}>{usd(lang, MEMBERSHIPS.plus.prices.USD)}</span>}{part}</>)}</p>
       <a class="btn btn-primary" href={localeUrl(lang, "membership")}>{m("homeCta")}</a>
     </div>
   </div>

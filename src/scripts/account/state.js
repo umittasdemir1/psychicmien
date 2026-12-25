@@ -1,7 +1,7 @@
 // Who is signed in on this browser (`me`, as the API's publicUser gives it) and which step of signing up or in it is at
 // (`pending`). showMe() applies a new answer everywhere: the menu's account cards, the member's own things (lists, cart,
 // orders, coupons: only in the account, site/member.js), and the site language and currency the member uses.
-import { chooseCurrency, currencyCode } from "../site/currency.js";
+import { chooseCurrency, chosenCurrency, currencyCode } from "../site/currency.js";
 import { rememberLang, savedLang } from "../site/lang.js";
 import { avatarSrc as cardAvatar, drawCards, fullName as cardName, rememberCard } from "../site/account-card.js";
 import { forgetGuestCart, guestCart } from "../site/cart.js";
@@ -56,7 +56,7 @@ export function showMe(user, store) {
     if (!chosen && user.lang) rememberLang(user.lang);
     else if (chosen && chosen !== user.lang) api("account/lang", { lang: chosen }).then(() => { user.lang = chosen; }).catch(() => {});
     if (user.currency && user.currency !== currencyCode()) chooseCurrency(user.currency);
-    else if (!user.currency && currencyCode() !== "USD") api("account/currency", { currency: currencyCode() }).catch(() => {});
+    else if (!user.currency && chosenCurrency()) api("account/currency", { currency: chosenCurrency() }).catch(() => {});
     // no acceptance of the terms on record (accounts from before 2026-12-20): asked once, here
     if (!user.terms) state.askTerms?.();
   }
@@ -66,6 +66,6 @@ export function showMe(user, store) {
 }
 
 document.addEventListener("wizy:currency", () => {
-  const u = state.me, code = currencyCode();
-  if (u && u.currency !== code) api("account/currency", { currency: code }).then(() => { u.currency = code; }).catch(() => {});
+  const u = state.me, code = chosenCurrency();
+  if (u && (u.currency ?? null) !== code) api("account/currency", { currency: code }).then(() => { u.currency = code; }).catch(() => {});
 });

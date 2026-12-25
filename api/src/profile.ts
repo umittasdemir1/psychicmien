@@ -110,9 +110,10 @@ export const setLang = signedIn(async (c, u, b) => {
   return json({ ok: true, lang: b.lang });
 });
 
-/** The menu's currency, kept with the account (three capital letters; the site knows which it offers). */
+/** The currency the member chose to see prices in, kept with the account (three capital letters; the site knows which it
+ * offers); null: the one they pay in. */
 export const setCurrency = signedIn(async (c, u, b) => {
-  if (typeof b.currency !== "string" || !/^[A-Z]{3}$/.test(b.currency)) return fail("BAD_CURRENCY", "Unknown currency.", 400);
+  if (b.currency !== null && (typeof b.currency !== "string" || !/^[A-Z]{3}$/.test(b.currency))) return fail("BAD_CURRENCY", "Unknown currency.", 400);
   await c.env.DB.prepare("UPDATE users SET currency = ? WHERE id = ?").bind(b.currency, u.id).run();
   return json({ ok: true, currency: b.currency });
 });

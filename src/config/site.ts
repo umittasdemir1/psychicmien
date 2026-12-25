@@ -1,6 +1,8 @@
 /** Brand and shop settings in one place, so a rename touches only this file. */
 // `with`: the sync scripts import this file in Node, which needs the attribute for JSON.
 import saleData from "../data/shop/sale.json" with { type: "json" };
+import tierData from "../data/shop/tiers.json" with { type: "json" };
+import { MIN_CHARGE, type Pay, type Prices } from "./pay.ts";
 
 export const SITE = {
   name: "WizyClub",
@@ -38,29 +40,37 @@ export const STATS = { clients: 3000, readings: 18000 } as const;
  * The sync job (scripts/sync-shop.ts) writes the sale in force to src/data/shop/sale.json and, in the same run, prices
  * the Whop plans at it (sync-whop.ts), so the price shown is always the price charged. Every price on the site shows
  * the full price struck through and the sale price beside it; the announcement says what comes off ("{off}").
- * `type`: a percent off, or a flat amount of US dollars off each reading. `on` false: no sale. `until` is the moment
+ * `type`: a percent off, or a flat amount off each reading: `amount` in US dollars, `amounts` in the other currencies. `on` false: no sale. `until` is the moment
  * the sale ends (ISO, Türkiye time; the panel sets it to the minute), for the cart reminder's time left.
  * The panel's "Siteye gönder" runs the job at once, and so does its minute cron at a sale's start and end.
  */
-type SaleEntry = { type: "percent" | "flat"; amount: number; until: string | null };
+type SaleEntry = { type: "percent" | "flat"; amount: number; amounts?: Partial<Record<Pay, number>>; until: string | null };
 const sale = saleData as SaleEntry & { readings?: Record<string, SaleEntry> };
-export const SALE: SaleEntry & { on: boolean } = { on: sale.amount > 0, type: sale.type, amount: sale.amount, until: sale.until };
+export const SALE: SaleEntry & { on: boolean } = { on: sale.amount > 0, type: sale.type, amount: sale.amount, amounts: sale.amounts, until: sale.until };
 
-const cutBy = (usd: number, s: SaleEntry) => Math.round(s.type === "percent" ? usd * (100 - s.amount) : (usd - s.amount) * 100) / 100;
+/** What a flat sale takes off, in `cur`; 0 where the panel has no amount for it. */
+export const flatOff = (s: SaleEntry, cur: Pay): number => (cur === "USD" ? s.amount : (s.amounts?.[cur] ?? 0));
+const cutBy = (price: number, s: SaleEntry, cur: Pay) => Math.round(s.type === "percent" ? price * (100 - s.amount) : (price - flatOff(s, cur)) * 100) / 100;
 
-/** The sale a reading sells at: the shop's or its own (panel: one reading's discount), whichever leaves the lower price;
- * null when there is none. One that would leave less than $1 is left out (Whop cannot charge it; the panel refuses it). */
+/** The sale a reading sells at: the shop's or its own (panel: one reading's discount), whichever leaves the lower price in
+ * dollars; the same one in every currency. Null when there is none. One that would leave less than $1 is left out (Whop
+ * cannot charge it; the panel refuses it). */
 export function saleOn(usd: number, id: number): SaleEntry | null {
   const own = sale.readings?.[String(id)];
   return [SALE.on ? SALE : null, own ?? null]
-    .filter((s): s is SaleEntry => s !== null && cutBy(usd, s) >= 1)
-    .reduce<SaleEntry | null>((best, s) => (best && cutBy(usd, best) <= cutBy(usd, s) ? best : s), null);
+    .filter((s): s is SaleEntry => s !== null && cutBy(usd, s, "USD") >= MIN_CHARGE.USD)
+    .reduce<SaleEntry | null>((best, s) => (best && cutBy(usd, best, "USD") <= cutBy(usd, s, "USD") ? best : s), null);
 }
 
-/** A reading's price in US dollars after its sale, to the cent (the site and the Whop prices both use this). */
-export function saleCut(usd: number, id: number): number {
-  const s = saleOn(usd, id);
-  return s ? cutBy(usd, s) : usd;
+/** A reading's prices after its sale, to the cent (the site and the Whop prices both use this). A currency the sale would
+ * leave too little to charge in keeps its full price. */
+export function saleCut(prices: Prices, id: number): Prices {
+  const s = saleOn(prices.USD, id);
+  if (!s) return prices;
+  return Object.fromEntries(Object.entries(prices).map(([c, n]) => {
+    const cut = cutBy(n, s, c as Pay);
+    return [c, cut >= MIN_CHARGE[c as Pay] ? cut : n];
+  })) as Prices;
 }
 
 /** What a sale takes off, as text: "20%" ("%20" in Turkish), or "$5" for a flat amount; `sign`: "-20%". */
@@ -80,11 +90,12 @@ export function saleOffText(localeTag: string, sign = false, s: SaleEntry = SALE
 export const PAYMENTS = { enabled: true } as const;
 
 /**
- * Paid memberships (docs/ABONELIK-PLAN.md): monthly prices in US dollars and the discount on other readings, as in the
- * members API (TIERS in api/src/membership.ts) and Whop's two plans. Open to all since 2026-12-25. While `enabled` is false the membership pages are not
+ * Paid memberships (docs/ABONELIK-PLAN.md): the monthly prices, set in the panel (D1 `tier_prices`, written to tiers.json by
+ * scripts/sync-shop.ts, Whop's plans by sync-whop.ts), and the discount on other readings, as in the
+ * members API (TIERS in api/src/membership.ts). Open to all since 2026-12-25. While `enabled` is false the membership pages are not
  * built (only in `npm run dev`) and nothing links to them.
  */
-export const MEMBERSHIPS = { enabled: true, plus: { price: 14.99, discount: 15 }, premium: { price: 27.99, discount: 20 } } as const;
+export const MEMBERSHIPS = { enabled: true, plus: { prices: tierData.plus as Prices, discount: 15 }, premium: { prices: tierData.premium as Prices, discount: 20 } };
 export const membershipsOn: boolean = MEMBERSHIPS.enabled || !!import.meta.env?.DEV;
 
 /**

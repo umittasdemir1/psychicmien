@@ -113,15 +113,17 @@ const ordersFrom = (rows: OrderRow[]): Order[] =>
 
 // ---------- coupons ----------
 /** `stack` false: taken off the full price instead of the shop-wide sale (migration 0009). */
-type Coupon = { code: string; type: string; amount: number; currency: string | null; product: number | null; expires: number | null; used: number | null; stack: boolean };
-type CouponRow = { code: string; type: string; amount: number; currency: string | null; product_id: number | null; expires_at: number | null; used_at: number | null; stack: number };
+/** `amounts`: a flat coupon in the other currencies, each paid with its own code at Whop (its name + the currency). */
+type Coupon = { code: string; type: string; amount: number; currency: string | null; amounts?: Record<string, number>; product: number | null; expires: number | null; used: number | null; stack: boolean };
+type CouponRow = { code: string; type: string; amount: number; currency: string | null; amounts: string | null; product_id: number | null; expires_at: number | null; used_at: number | null; stack: number };
 const couponsQuery = (c: Ctx, userId: string) =>
-  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.product_id, c.expires_at, c.stack, mc.used_at, COALESCE(mc.given_at, c.created_at) AS given
+  c.env.DB.prepare(`SELECT c.code, c.type, c.amount, c.currency, c.product_id, c.expires_at, c.stack, mc.used_at,
+      (SELECT json_group_object(a.currency, a.amount) FROM coupon_amounts a WHERE a.coupon_id = c.whop_id) AS amounts, COALESCE(mc.given_at, c.created_at) AS given
     FROM coupons c LEFT JOIN member_coupons mc ON mc.whop_id = c.whop_id AND mc.user_id = ?1
     WHERE (c.everyone = 1 OR mc.user_id IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM coupon_hidden h WHERE h.user_id = ?1 AND h.whop_id = c.whop_id)
     ORDER BY given DESC`).bind(userId);
 const couponsFrom = (rows: CouponRow[]): Coupon[] =>
-  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, product: r.product_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
+  rows.map((r) => ({ code: r.code, type: r.type, amount: r.amount, currency: r.currency, ...(r.type === "percent" || !r.amounts || r.amounts === "{}" ? {} : { amounts: JSON.parse(r.amounts) }), product: r.product_id, expires: r.expires_at, used: r.used_at, stack: r.stack !== 0 }));
 
 /**
  * POST /coupons/hide { code }: a used or expired coupon out of "My coupons" for good (a live one stays: it can still

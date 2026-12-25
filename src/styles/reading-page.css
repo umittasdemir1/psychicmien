@@ -181,6 +181,22 @@ main > .product-related {
   color: var(--muted);
 }
 
+/* Prices shown in another currency than the one paid in (reading page, cart, currency menu). */
+.price-estimate {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.price-estimate[hidden] {
+  display: none;
+}
+
+.pref-curs .price-estimate {
+  padding: 0.4rem 0.75rem 0.6rem;
+}
+
 .product-price {
   display: flex;
   flex-wrap: wrap;

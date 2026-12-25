@@ -213,11 +213,11 @@ function drawLines() {
       el("div", { class: "cart-side" },
         el("span", { class: "cart-price" },
           d.was != null ? el("s", { class: "price-was" }, money(d.was * l.qty)) : null,
-          el("span", { class: "price-now" }, money(d.usd * l.qty))),
+          el("span", { class: "price-now" }, money(d.now * l.qty))),
         remove),
       (l.qty > 1 && d.q?.m !== "off") || extra(l) ? askBox(l) : null);
   }));
-  const sum = lines.reduce((s, l) => s + (data[l.id]?.usd ?? 0) * l.qty, 0);
+  const sum = lines.reduce((s, l) => s + (data[l.id]?.now ?? 0) * l.qty, 0);
   drawer.querySelector("[data-cart-sub]").textContent = money(sum);
   // a member's discount comes off at checkout by itself (checkout.js)
   const off = (member.on && member.membership?.discount) || 0;

@@ -29,7 +29,7 @@ By using {domain} or ordering a reading you agree to these terms. If you do not 
 
 ## Prices and payment
 
-- Prices are set in US dollars (USD) and you pay in USD. Prices shown in other currencies are estimates from daily exchange rates; your bank or card issuer may convert the amount at its own rate and may charge a fee.
+- Each reading and membership has its own fixed price in US dollars, euros, British pounds, Turkish lira and Saudi riyals. You pay in the currency of the country you are in, and in US dollars where we have no price in it. If you choose to see prices in another currency, those are estimates from daily exchange rates. If your card is in a different currency, your bank or card issuer may convert the amount at its own rate and may charge a fee.
 - A sale price, when there is one, is shown next to the regular price and applies to orders placed while the sale runs.
 - Payment is processed by our payment provider, which acts as the seller of record and may add sales tax or VAT where the law requires. You see the final price before you pay.
 
@@ -41,7 +41,7 @@ By using {domain} or ordering a reading you agree to these terms. If you do not 
 
 - **Plans.** Free costs nothing. Plus and Premium are paid; what they include and their prices are on the Membership page.
 - **Renews automatically.** A paid membership lasts 30 days and **renews by itself every 30 days, with the same payment method, until you cancel.** Before you pay you see how much is charged and on which day.
-- **Charged in US dollars.** Your bank may convert the amount at its own rate and may charge a fee.
+- **It stays in the currency it began in.** If your card is in a different one, your bank may convert the amount at its own rate and may charge a fee.
 - **Compass Reading.** It is written for paid members and not sold on its own. Every 30 days Plus opens 2 readings and Premium 4. You ask for one on the Membership page; it is sent to your email within the same times as our other readings.
 - **Readings do not add up.** At most one reading waits for you at a time. If you have not asked for it when the next one is due, the next one is not added. When your membership ends, a waiting reading ends with it. Readings cannot be exchanged for money or given to someone else.
 - **Member discount.** It is applied by itself when you pay for other readings. One discount counts per payment: if a coupon of yours takes off more, it is used in place of the member discount.

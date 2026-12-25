@@ -1,7 +1,7 @@
 ---
 import X from "@lucide/astro/icons/x";
 import Stars from "./Stars.astro";
-import { formatPrice, listingById, mainCategory, saleOf, salePrice, listingText, type Review } from "../lib/shop";
+import { flatPrices, formatPrice, fullPrices, listingById, mainCategory, priceAttr, saleOf, salePrice, salePrices, listingText, type Review } from "../lib/shop";
 import { saleOffText } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";
 import { useT, type UiKey } from "../i18n/ui";
@@ -26,7 +26,6 @@ const tag = LOCALE_META[lang].tag;
     const listing = listingById(r.productId);
     const img = listing?.images[0];
     const category = listing ? mainCategory(listing) : undefined;
-    const usd = listing?.price.currency === "USD";
     const now = listing ? salePrice(listing) : null;
     const sale = listing ? saleOf(listing) : null;
     return (
@@ -46,11 +45,11 @@ const tag = LOCALE_META[lang].tag;
                 {img && <img src={img.small} alt={listingText(listing, lang).name} width="570" height="570" loading="lazy" decoding="async" />}
                 <span class="review-listing-text">
                   {category && <span class="review-listing-name">{t(`type.${category}` as UiKey)}</span>}
-                  {now && (
+                  {listing && now && (
                     <span class="review-price">
-                      {sale && <s class="price-was" data-usd={usd ? listing.price.amount : undefined}>{formatPrice(listing.price, tag)}</s>}
-                      <span class="price-now" data-usd={usd ? now.amount : undefined}>{formatPrice(now, tag)}</span>
-                      {sale && <span class="review-off">{saleOffText(tag, true, sale)}</span>}
+                      {sale && <s class="price-was" data-price={priceAttr(fullPrices(listing))}>{formatPrice(listing.price, tag)}</s>}
+                      <span class="price-now" data-price={priceAttr(salePrices(listing))}>{formatPrice(now, tag)}</span>
+                      {sale && <span class="review-off">{sale.type === "flat" ? <>-<span data-price={priceAttr(flatPrices(sale))}>{saleOffText(tag, false, sale)}</span></> : saleOffText(tag, true, sale)}</span>}
                     </span>
                   )}
                 </span>

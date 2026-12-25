@@ -7,7 +7,8 @@ import plansFile from "../data/whop/plans.json";
 import promosFile from "../data/whop/promos.json";
 import type { Locale } from "../i18n/locales";
 import { PAYMENTS } from "../config/site";
-import { saleAmount, type Listing } from "./shop";
+import type { Pay } from "../config/pay";
+import { PAY_LIVE, fullPrices, salePrices, type Listing } from "./shop";
 
 interface PlanEntry {
   product: string;
@@ -22,34 +23,40 @@ interface PlanEntry {
   /** The same reading at its full price, for coupons taken off the full price. */
   fullPlan?: string;
   fullPrice?: number;
+  /** The same two in the other currencies. */
+  other?: Partial<Record<Pay, OtherPlans>>;
 }
+interface OtherPlans { plan: string; price: number; fullPlan: string; fullPrice: number }
 
 const plans = (plansFile as { plans: Record<string, PlanEntry> }).plans;
 
+const inCurrency = (e: PlanEntry | undefined, c: Pay): Partial<OtherPlans> | undefined => (c === "USD" ? e : e?.other?.[c]);
+const same = (a: number | undefined, b: number | undefined) => a !== undefined && b !== undefined && Math.abs(a - b) < 0.005;
+
 /**
- * The Whop plan that sells `listing` on this site, or null. Null too when the plan's price is not the price the site
- * shows (the reading's price with the site-wide sale off): the buyer must never pay another price than the one on the
- * page. That happens only between a price change and the next Whop sync; the page then says to try again soon.
+ * The Whop plans that sell `listing` on this site, one per currency in PAY_LIVE's order, or null. Null too when a plan's
+ * price is not the price the site shows (the reading's price with the sale off): the buyer must never pay another price
+ * than the one on the page. That happens only between a price change and the next Whop sync; the page then says to try
+ * again soon.
  */
-export function sitePlan(listing: Listing): string | null {
-  const entry = plans[String(listing.id)];
-  if (!entry || listing.price.currency !== "USD") return null;
-  return Math.abs(entry.price - saleAmount(listing)) < 0.005 ? entry.plan : null;
+export function sitePlans(listing: Listing): string[] | null {
+  const entry = plans[String(listing.id)], now = salePrices(listing);
+  const ids = PAY_LIVE.map((c) => { const e = inCurrency(entry, c); return e?.plan && same(e.price, now[c]) ? e.plan : null; });
+  return ids.every((id) => id !== null) ? ids : null;
 }
 
-/** The full-price Whop plan of `listing` (paid with a coupon taken off the full price), or null when its price is not
- * the reading's full price (between a price change and the next Whop sync). */
-export function fullPlan(listing: Listing): string | null {
-  const entry = plans[String(listing.id)];
-  if (!entry?.fullPlan || entry.fullPrice === undefined || listing.price.currency !== "USD") return null;
-  return Math.abs(entry.fullPrice - listing.price.amount) < 0.005 ? entry.fullPlan : null;
+/** The full-price Whop plans of `listing` (paid with a coupon taken off the full price), in PAY_LIVE's order; null where the
+ * plan's price is not the reading's full price (between a price change and the next Whop sync). */
+export function fullPlans(listing: Listing): (string | null)[] {
+  const entry = plans[String(listing.id)], full = fullPrices(listing);
+  return PAY_LIVE.map((c) => { const e = inCurrency(entry, c); return e?.fullPlan && same(e.fullPrice, full[c]) ? e.fullPlan : null; });
 }
 
 /** Payments on the site, and so the cart, are on (PAYMENTS.enabled; always in `npm run dev`). */
 export const cartOn: boolean = PAYMENTS.enabled || import.meta.env.DEV;
 
-/** The plan to sell `listing` with on this site now: its sitePlan while the cart is on. */
-export const cartPlan = (listing: Listing): string | null => (cartOn ? sitePlan(listing) : null);
+/** The plans to sell `listing` with on this site now: its sitePlans while the cart is on. */
+export const cartPlans = (listing: Listing): string[] | null => (cartOn ? sitePlans(listing) : null);
 
 /** How many of `listing` one order may hold: MAX_QUANTITY once its Whop plan allows more than one, else 1. */
 export const maxQuantity = (listing: Listing): number => (plans[String(listing.id)]?.multi ? MAX_QUANTITY : 1);
