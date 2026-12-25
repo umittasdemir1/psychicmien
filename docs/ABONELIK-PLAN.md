@@ -119,13 +119,14 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - [x] 0.6 **[Sen]** Üye sayısında sınır yok (2026-12-25).
 
 ### 1. Whop denemesi (müşteri görmez)
-- [ ] 1.1 **[Ben]** Gizli bir deneme planıyla doğrula: sitenin içinde abonelik ödemesi, Whop hesabı gerekip gerekmediği, bizim sayfadan iptal,
+- [ ] 1.0 **[Sen]** Whop'un deneme ortamından (sandbox.whop.com, gerçek para geçmez) bir API anahtarı.
+- [ ] 1.1 **[Ben]** Deneme ortamında doğrula: sitenin içinde abonelik ödemesi, Whop hesabı gerekip gerekmediği, bizim sayfadan iptal,
       fark ücretiyle yükseltme, başarısız ödeme, gelen olaylar. Bu aşama bitmeden gerisi kesinleşmiş sayılmaz.
 - [ ] 1.2 **[Sen]** O planla küçük bir gerçek ödeme, iptal ve iade.
 
 ### 2. Temel
-- [ ] 2.1 **[Ben]** Tablolar, webhook, hak verme ve harcama, gece karşılaştırması.
-- [ ] 2.2 **[Ben]** Otomatik testler: başarılı ve başarısız ödeme, yenileme, iptal, yükseltme, düşürme, iki kez gelen olay, aynı anda iki harcama,
+- [x] 2.1 **[Ben]** (2026-12-25, `uyelik` dalında, yayında değil) Tablolar, webhook, hak verme ve harcama, gece karşılaştırması.
+- [x] 2.2 **[Ben]** (2026-12-25, `api/tests/membership.test.ts`, sahte Whop ile) Otomatik testler: başarılı ve başarısız ödeme, yenileme, iptal, yükseltme, düşürme, iki kez gelen olay, aynı anda iki harcama,
       iade, silinen hesap.
 
 ### 3. Panel

@@ -25,10 +25,12 @@ const orderRow = (c: Ctx, id: string, userId: string) =>
   c.env.DB.prepare("SELECT id, status, currency, total, refunded, refunded_charged, lines, paid_at, details, method, delivered_at FROM orders WHERE id = ? AND user_id = ?").bind(id, userId).first<Row>();
 
 const PAYMENT = /^pay_[A-Za-z0-9]{6,40}$/;
+/** An order: a payment, or a reading of a membership (membership.ts). */
+const ORDER = /^(pay|cr)_[A-Za-z0-9]{6,40}$/;
 
 export const getOrder = signedIn(async (c, u) => {
   const id = c.url.searchParams.get("id") ?? "";
-  if (!PAYMENT.test(id)) return fail("NOT_FOUND", "No such order.", 404);
+  if (!ORDER.test(id)) return fail("NOT_FOUND", "No such order.", 404);
   let o = await orderRow(c, id, u.id);
   if (!o) return fail("NOT_FOUND", "No such order.", 404);
   const now = Math.floor(Date.now() / 1000);
@@ -92,7 +94,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&
 
 /** The shop is told of a refund request (in Turkish: it is for the shop, not the buyer). */
 export async function tellOrders(c: Ctx, r: { order: Row; email: string; name: string; reason: (typeof REASONS)[number]; note: string | null }) {
-  const no = r.order.id.replace(/^pay_/, "").slice(0, 8).toUpperCase();
+  const no = r.order.id.replace(/^(pay|cr)_/, "").slice(0, 8).toUpperCase();
   const paid = `${r.order.total.toFixed(2)} ${r.order.currency.toUpperCase()}`;
   const rows: [string, string][] = [
     ["Sipariş", `#${no} (${r.order.id})`],

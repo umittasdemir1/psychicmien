@@ -21,7 +21,7 @@
     "gws": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/google-workspace.ts",
     "api:types": "wrangler types -c api/wrangler.jsonc api/worker-configuration.d.ts",
     "api:check": "npm run api:types && tsc -p api",
-    "api:test": "node --experimental-strip-types --test api/tests/push.test.ts",
+    "api:test": "node --experimental-strip-types --test api/tests/*.test.ts",
     "api:dev": "wrangler dev -c api/wrangler.jsonc --var DEV:1",
     "gen:dreams": "node --experimental-strip-types scripts/write-dreams.ts",
     "gen:guides": "node --experimental-strip-types scripts/write-guides.ts"

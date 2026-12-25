@@ -1,0 +1,271 @@
+// Memberships against a stand-in for Whop, on the real schema (every migration, in node:sqlite) and through the real
+// routes and the signed webhook (docs/ABONELIK-PLAN.md).
+import assert from "node:assert/strict";
+import { createHash, createHmac } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { afterEach, test } from "node:test";
+import api from "../src/index.ts";
+import { giveCredits, membershipsDue, syncMembership, upgradeCost } from "../src/membership.ts";
+import { orderTag } from "../src/store.ts";
+
+const DAY = 86400, SITE = "https://wizyclub.com";
+const real = globalThis.fetch;
+afterEach(() => { globalThis.fetch = real; });
+const iso = (s: number) => new Date(s * 1000).toISOString();
+const now = () => Math.floor(Date.now() / 1000);
+
+function world() {
+  const raw = new DatabaseSync(":memory:");
+  const dir = new URL("../migrations/", import.meta.url);
+  for (const f of readdirSync(dir).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
+  const stmt = (sql: string, params: unknown[] = []): any => ({
+    bind: (...p: unknown[]) => stmt(sql, p),
+    all: async () => ({ results: raw.prepare(sql).all(...(params as never[])) }),
+    first: async () => raw.prepare(sql).get(...(params as never[])) ?? null,
+    run: async () => stmt(sql, params).now(),
+    now: () => /^\s*(SELECT|WITH)/i.test(sql) ? { results: raw.prepare(sql).all(...(params as never[])), meta: { changes: 0 } } : { results: [], meta: { changes: Number(raw.prepare(sql).run(...(params as never[])).changes) } },
+  });
+  // as D1: a batch is one transaction
+  const DB = { prepare: (s: string) => stmt(s), batch: async (l: any[]) => {
+    raw.exec("BEGIN");
+    try { const r = l.map((x) => x.now()); raw.exec("COMMIT"); return r; } catch (e) { raw.exec("ROLLBACK"); throw e; }
+  } };
+  const kv = new Map<string, string>();
+  const mails: { to: string; subject: string; text: string }[] = [];
+  const env = {
+    DB, KV: { get: async (k: string) => kv.get(k) ?? null, put: async (k: string, v: string) => void kv.set(k, v), delete: async (k: string) => void kv.delete(k) },
+    EMAIL: { send: async (m: any) => void mails.push(m) }, SITE_ORIGIN: SITE, SESSION_SECRET: "s", WHOP_API_KEY: "k", WHOP_WEBHOOK_SECRET: "ws_x",
+    MAIL_FROM: "n@x", MAIL_NAME: "WizyClub", ORDERS_EMAIL: "orders@x", WHOP_PLUS_PLAN: "plan_plus", WHOP_PREMIUM_PLAN: "plan_premium",
+  } as never;
+
+  // Whop: its records, what it was asked to change, and what it refuses
+  const w = { members: new Map<string, any>(), payments: new Map<string, any>(), calls: [] as string[], refuse: 0 };
+  globalThis.fetch = (async (input: string, init: any = {}) => {
+    const path = String(input).replace("https://api.whop.com/api/v1", ""), method = init.method ?? "GET", b = init.body ? JSON.parse(init.body) : {};
+    if (method !== "GET") { w.calls.push(`${method} ${path} ${JSON.stringify(b)}`); if (w.refuse) return new Response("no", { status: w.refuse }); }
+    const [, kind, id, act] = path.split("/");
+    if (kind === "payments") return w.payments.has(id) ? Response.json(w.payments.get(id)) : new Response("", { status: 404 });
+    if (kind === "promo_codes") return Response.json({ id: `promo_${w.calls.length}` });
+    const m = w.members.get(id);
+    if (!m) return new Response("", { status: 404 });
+    if (method === "PATCH") Object.assign(m, b);
+    if (act === "cancel") m.status = "canceled";
+    if (act === "change_variant") m.variant_id = b.variant_id;
+    return Response.json(m);
+  }) as never;
+
+  const user = (id: string, lang = "tr") => {
+    raw.prepare("INSERT INTO users (id, email, lang, created_at, last_login, birth_date, country) VALUES (?, ?, ?, 1, 1, '1990-01-01', 'TR')").run(id, `${id.slice(0, 2)}@x.test`, lang);
+    const token = createHash("sha256").update(id).digest("hex");
+    raw.prepare("INSERT INTO auth_sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, 1, ?)").run(createHash("sha256").update(token).digest("hex"), id, now() + DAY);
+    return token;
+  };
+  const waits: Promise<unknown>[] = [];
+  const ctx = { waitUntil: (p: Promise<unknown>) => void waits.push(p), passThroughOnException() {} } as never;
+  const run = async (req: Request) => { const r = await (api as any).fetch(req, env, ctx); await Promise.all(waits.splice(0)); return { status: r.status as number, body: (await r.json()) as any }; };
+  const cookie = readFileSync(new URL("../src/auth.ts", import.meta.url), "utf8").match(/const COOKIE = "([^"]+)"/)![1];
+  const call = (token: string, method: string, path: string, body?: unknown) => run(new Request(`https://api.wizyclub.com${path}`, {
+    method, headers: { origin: SITE, cookie: `${cookie}=${token}`, ...(method === "GET" ? {} : { "content-type": "application/json" }) }, ...(method === "GET" ? {} : { body: JSON.stringify(body ?? {}) }),
+  }));
+  let n = 0;
+  const event = (type: string, data: object, id = `msg_${++n}`, secret = "ws_x") => {
+    const body = JSON.stringify({ type, data }), ts = String(now());
+    const sig = createHmac("sha256", secret).update(`${id}.${ts}.${body}`).digest("base64");
+    return run(new Request("https://api.wizyclub.com/webhooks/whop", { method: "POST", body, headers: { "webhook-id": id, "webhook-timestamp": ts, "webhook-signature": `v1,${sig}` } }));
+  };
+  const member = (id: string, plan: string, start: number, o: object = {}) =>
+    w.members.set(id, { id, status: "active", variant_id: plan, scheduled_variant_id: null, cancel_at_period_end: false, current_period_start: iso(start), current_period_end: iso(start + 30 * DAY), ...o });
+  const pay = async (id: string, mem: string, plan: string, at: number, uid: string, o: object = {}) => {
+    w.payments.set(id, { id, membership_id: mem, variant_id: plan, billing_reason: "subscription_create", total: { amount: "14.99" }, usd_total: { amount: "14.99" }, refunded_amount: { amount: "0" }, paid_at: iso(at), metadata: { member: await orderTag({ env } as never, uid) }, ...o });
+    return event("payment.succeeded", { id });
+  };
+  const credits = () => (raw.prepare("SELECT id, status FROM credits ORDER BY CAST(substr(id, instr(id, ':') + 1) AS INTEGER), CAST(replace(id, rtrim(id, '0123456789'), '') AS INTEGER)").all() as { id: string; status: string }[]).map((c) => `${c.id.split(":").at(-1)} ${c.status}`);
+  const row = (id = "mem_1") => raw.prepare("SELECT * FROM memberships WHERE id = ?").get(id) as any;
+  return { raw, env, w, mails, user, call, event, member, pay, credits, row };
+}
+const U1 = "11111111-1111-4111-8111-111111111111", U2 = "22222222-2222-4222-8222-222222222222";
+
+test("a paid membership starts and gives its first reading at once; the same event again changes nothing", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_plus", t);
+  assert.equal((await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1)).status, 200);
+  await x.event("payment.succeeded", { id: "pay_abcdef1" }); await x.event("membership.activated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.deepEqual(x.credits(), ["0 ready"]);
+  const { body } = await x.call(tok, "GET", "/membership");
+  assert.equal(body.membership.tier, "plus"); assert.equal(body.membership.ready, true); assert.equal(body.membership.discount, 15);
+  assert.equal(body.membership.next, t + 14 * DAY); assert.equal(body.payments.length, 1);
+  assert.equal((x.raw.prepare("SELECT COUNT(*) AS n FROM orders").get() as any).n, 0); // a membership is not an order
+});
+
+test("without a payment that stands nothing is given: unpaid, failed, forged, or an upgrade's difference alone", async () => {
+  const x = world(); x.user(U1); const t = now() - 60;
+  x.member("mem_1", "plan_plus", t);
+  await x.event("membership.activated", { id: "mem_1", variant_id: "plan_plus" });
+  await x.pay("pay_failed1", "mem_1", "plan_plus", t, U1, { paid_at: null });
+  await x.pay("pay_diff001", "mem_1", "plan_plus", t, U1, { billing_reason: "variant_change" });
+  assert.deepEqual(x.credits(), []);
+  assert.equal((await x.event("membership.activated", { id: "mem_1" }, "msg_f", "ws_other")).status, 401);
+});
+
+test("readings fall due on their days, never two waiting, and a used one makes room", async () => {
+  for (const [plan, days] of [["plan_plus", [0, 14]], ["plan_premium", [0, 7, 14, 21]]] as const) {
+    const x = world(); const tok = x.user(U1); const t = now() - 60;
+    x.member("mem_1", plan, t); await x.pay("pay_abcdef1", "mem_1", plan, t, U1);
+    const at = async (d: number) => { await giveCredits(x.env, x.row(), t + d * DAY + 60); await giveCredits(x.env, x.row(), t + d * DAY + 120); };
+    await at(days[1]);
+    assert.deepEqual(x.credits(), ["0 ready", `${days[1]} skipped`]);
+    assert.equal((await x.call(tok, "POST", "/membership/reading", { name: "Ümit", love: "single" })).status, 200);
+    for (let d = days[1] + 1; d < 30; d++) await at(d);
+    const want = days.length === 2 ? ["0 used", "14 skipped"] : ["0 used", "7 skipped", "14 ready", "21 skipped"];
+    assert.deepEqual(x.credits(), want);
+  }
+});
+
+test("a renewal opens a new month once, whatever order its events come in; a start moved a little is the same month", async () => {
+  const x = world(); x.user(U1); const t = now() - 30 * DAY - 60, t2 = t + 30 * DAY;
+  x.member("mem_1", "plan_plus", t);
+  x.raw.exec("UPDATE users SET created_at = 1"); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  assert.deepEqual(x.credits(), []); // that month is already over
+  // Whop has moved on, the payment is not in yet
+  x.member("mem_1", "plan_plus", t2); await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.deepEqual(x.credits(), []);
+  await x.pay("pay_abcdef2", "mem_1", "plan_plus", t2 + 5, U1, { billing_reason: "subscription_cycle", metadata: {} });
+  assert.deepEqual(x.credits(), ["0 ready"]);
+  x.member("mem_1", "plan_plus", t2 + 3600); await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.deepEqual(x.credits(), ["0 ready"]);
+});
+
+test("the reading becomes an order: details, emails, name kept; two taps at once make one order", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_premium", t); await x.pay("pay_abcdef1", "mem_1", "plan_premium", t, U1);
+  assert.equal((await x.call(tok, "POST", "/membership/reading", { name: "Ümit" })).status, 400);
+  const both = await Promise.all([1, 2].map(() => x.call(tok, "POST", "/membership/reading", { name: "Ümit", love: "married" })));
+  assert.deepEqual(both.map((r) => r.status).sort(), [200, 409]);
+  const orders = x.raw.prepare("SELECT * FROM orders").all() as any[];
+  assert.equal(orders.length, 1);
+  const o = orders[0];
+  assert.deepEqual([o.method, o.total, o.tier, o.status, o.lines], ["credit", 0, "premium", "paid", '[{"id":900001,"qty":1}]']);
+  assert.deepEqual(JSON.parse(o.details), [{ name: "Ümit", birth: "1990-01-01", country: "TR", love: "married" }]);
+  assert.equal(x.mails.length, 2);
+  assert.match(x.mails.find((m) => m.to === "11@x.test")!.text, /Pusula Okuması/);
+  const shop = x.mails.find((m) => m.to === "orders@x")!.text;
+  assert.match(shop, /Üyelik okuması/); assert.match(shop, /Premium · öncelikli/); assert.match(shop, /İlişki durumu: Evli/);
+  const seen = await x.call(tok, "GET", `/orders/one?id=${o.id}`);
+  assert.equal(seen.body.order.method, "credit");
+  // the next one needs nothing typed
+  x.raw.exec("UPDATE credits SET status = 'ready', order_id = NULL");
+  assert.equal((await x.call(tok, "POST", "/membership/reading")).status, 200);
+});
+
+test("when the order cannot be written the reading is not lost", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  x.raw.exec("CREATE TRIGGER broken BEFORE INSERT ON orders BEGIN SELECT RAISE(ABORT, 'broken'); END");
+  assert.equal((await x.call(tok, "POST", "/membership/reading", { name: "A", love: "single" })).status, 500);
+  assert.deepEqual(x.credits(), ["0 ready"]);
+});
+
+test("cancelling keeps the month and can be taken back; when it ends the waiting reading ends", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  let m = (await x.call(tok, "POST", "/membership/cancel")).body.membership;
+  assert.deepEqual([m.cancel, m.ready, m.discount, m.next], [true, true, 15, t + 14 * DAY]);
+  assert.equal((await x.call(tok, "POST", "/membership/change", { tier: "premium" })).status, 409);
+  m = (await x.call(tok, "POST", "/membership/resume")).body.membership; assert.equal(m.cancel, false);
+  x.w.members.get("mem_1").status = "canceled";
+  await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" });
+  assert.deepEqual(x.credits(), ["0 ended"]);
+  assert.equal((await x.call(tok, "GET", "/membership")).body.membership, null);
+  assert.equal((await x.call(tok, "POST", "/membership/reading", { name: "A", love: "single" })).status, 404);
+  assert.equal((await x.call(tok, "POST", "/membership/start", { tier: "plus" })).body.plan, "plan_plus");
+});
+
+test("a failed payment stops new readings and the discount until it is paid", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_plus", t, { status: "past_due" }); await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" });
+  x.raw.prepare("UPDATE memberships SET user_id = ?").run(U1);
+  const m = (await x.call(tok, "GET", "/membership")).body.membership;
+  assert.deepEqual([m.status, m.ready, m.discount], ["past_due", false, 0]);
+  assert.equal((await x.call(tok, "POST", "/membership/discount")).status, 404);
+  assert.equal((await x.call(tok, "POST", "/membership/start", { tier: "plus" })).status, 409); // no second one beside it
+  x.w.members.get("mem_1").status = "active"; await x.pay("pay_abcdef2", "mem_1", "plan_plus", t + 30, U1);
+  assert.deepEqual(x.credits(), ["0 ready"]);
+});
+
+test("up: charged now and never more than four readings in the month; down: at the next payment", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 10 * DAY;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  await x.call(tok, "POST", "/membership/reading", { name: "A", love: "single" });
+  const cost = (await x.call(tok, "GET", "/membership")).body.upgrade;
+  assert.ok(Math.abs(cost - 13 * (20 / 30)) < 0.02, String(cost));
+  const up = await x.call(tok, "POST", "/membership/change", { tier: "premium" });
+  assert.equal(up.body.membership.tier, "premium");
+  assert.match(x.w.calls.at(-1)!, /change_variant .*plan_premium.*charge_now/);
+  for (let d = 10; d < 30; d++) await giveCredits(x.env, x.row(), t + d * DAY + 60);
+  assert.equal(x.credits().length, 4);
+  const down = await x.call(tok, "POST", "/membership/change", { tier: "plus" });
+  assert.deepEqual([down.body.membership.tier, down.body.membership.nextTier], ["premium", "plus"]);
+  const stay = await x.call(tok, "POST", "/membership/change", { tier: "premium" });
+  assert.equal(stay.body.membership.nextTier, null);
+  x.w.refuse = 402; assert.equal((await x.call(tok, "POST", "/membership/change", { tier: "plus" })).status, 409);
+  assert.equal(upgradeCost({ period_start: t, period_end: t + 30 * DAY }, t + 31 * DAY), 0);
+});
+
+test("a refunded month takes its waiting reading back", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1, { refunded_amount: { amount: "14.99" } });
+  assert.deepEqual(x.credits(), ["0 ended"]);
+  assert.equal((await x.call(tok, "POST", "/membership/reading", { name: "A", love: "single" })).status, 409);
+});
+
+test("the member's code: made once, given again until used, marked by the order that used it", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_premium", t); await x.pay("pay_abcdef1", "mem_1", "plan_premium", t, U1);
+  const a = (await x.call(tok, "POST", "/membership/discount")).body, b = (await x.call(tok, "POST", "/membership/discount")).body;
+  assert.deepEqual(a, b); assert.equal(a.percent, 20);
+  assert.match(x.w.calls.at(-1)!, /"amount_off":20.*"stock":1/);
+  const promo = (x.raw.prepare("SELECT whop_id FROM member_codes").get() as any).whop_id;
+  await x.pay("pay_reading", null as never, "plan_other", t, U1, { membership_id: null, promo_code_id: promo, metadata: { member: await orderTag({ env: x.env } as never, U1), "1_reading": "310012 x1" } });
+  assert.notEqual((await x.call(tok, "POST", "/membership/discount")).body.code, a.code);
+  assert.equal((x.raw.prepare("SELECT tier FROM orders WHERE id = 'pay_reading'").get() as any).tier, "premium");
+  assert.match(x.mails.find((m) => m.to === "orders@x")!.text, /Üye indirimi %20/);
+});
+
+test("one member never sees or uses another's; a one-time reading at Whop is no membership", async () => {
+  const x = world(), other = x.user(U2); x.user(U1); const t = now() - 60;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  assert.deepEqual((await x.call(other, "GET", "/membership")).body, { membership: null, upgrade: null, credits: [], payments: [] });
+  for (const [p, b] of [["cancel", {}], ["reading", { name: "A", love: "single" }], ["discount", {}]] as const) assert.equal((await x.call(other, "POST", `/membership/${p}`, b)).status, 404);
+  x.member("mem_9", "plan_reading", t, { status: "completed" });
+  assert.equal((await x.event("membership.activated", { id: "mem_9", variant_id: "plan_reading" })).body.ignored, true);
+  assert.equal(await syncMembership(x.env, "mem_9"), null);
+  assert.equal(x.row("mem_9"), undefined);
+});
+
+test("the cron gives what is due and looks again at a membership whose month is over", async () => {
+  const x = world(); x.user(U1); const t = now() - 60;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  await membershipsDue(x.env, t + 14 * DAY + 60);
+  assert.deepEqual(x.credits(), ["0 ready", "14 skipped"]);
+  x.w.members.get("mem_1").status = "expired";
+  await membershipsDue(x.env, t + 31 * DAY);
+  assert.equal(x.row().status, "expired"); assert.deepEqual(x.credits(), ["0 ended", "14 skipped"]);
+});
+
+test("deleting the account ends the membership at Whop first, or does not delete", async () => {
+  const { stopMemberships } = await import("../src/membership.ts");
+  const x = world(); x.user(U1); const t = now() - 60;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
+  x.w.refuse = 503; await assert.rejects(stopMemberships(x.env, U1)); assert.equal(x.row().status, "active");
+  x.w.refuse = 0; await stopMemberships(x.env, U1);
+  assert.equal(x.w.members.get("mem_1").status, "canceled"); assert.equal(x.row().status, "canceled");
+  await stopMemberships(x.env, U1);
+});
+
+test("while the plans are not set, memberships are closed", async () => {
+  const x = world(), tok = x.user(U1); (x.env as any).WHOP_PLUS_PLAN = "";
+  assert.equal((await x.call(tok, "POST", "/membership/start", { tier: "plus" })).status, 503);
+  assert.equal((await x.call(tok, "GET", "/store")).body.membership, null);
+});

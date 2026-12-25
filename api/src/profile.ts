@@ -4,6 +4,7 @@
  * newsletter), the site language and currency kept with the account, and deleting the account for good. The member's
  * lists, cart, orders and coupons: store.ts.
  */
+import { stopMemberships } from "./membership.ts";
 import { CODE_SECONDS, checkPassword, details, endCookies, issueCode, LANGS, publicUser, signedIn, useCode } from "./auth.ts";
 import { consentRow } from "./account.ts";
 import { fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
@@ -136,6 +137,13 @@ export const deleteAccount = signedIn(async (c, u, b) => {
   } else {
     const err = await useCode(c, "delete", u.email, b.code);
     if (err) return err;
+  }
+  // a running membership ends first: an account that is gone must never be charged
+  try {
+    await stopMemberships(c.env, u.id);
+  } catch (e) {
+    console.error("stop membership", e instanceof Error ? e.message : String(e));
+    return fail("TRY_LATER", "Your membership could not be ended. Try again shortly.", 502);
   }
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE consents SET user_id = NULL WHERE user_id = ?").bind(u.id),

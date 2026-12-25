@@ -9,11 +9,11 @@
  */
 import { agreementRow, keepTexts, versionsOf } from "./agreements.ts";
 import { fail, json, type Ctx } from "./http.ts";
+import { recordMembershipPayment, refreshMembership, tierOfPlan } from "./membership.ts";
 import { tagUser } from "./store.ts";
+import { whop } from "./whop.ts";
 import { langOf, orderReceived, refundMade, shopDispute, shopNewOrder, shopRefund } from "./mails.ts";
 
-const WHOP_API = "https://api.whop.com/api/v1";
-const WHOP_VERSION = "2026-12-16-2"; // the same as scripts/sync-whop.ts: the payment's fields as read on 2026-12-20
 const TOLERANCE = 5 * 60;
 
 const enc = new TextEncoder();
@@ -46,6 +46,7 @@ const seconds = (iso: unknown) => (typeof iso === "string" && !Number.isNaN(Date
 type Payment = {
   id: string; status?: string; currency?: string; total?: Money; amount_charged?: { currency?: string; amount?: string } | null;
   usd_total?: Money; refunded_amount?: Money;
+  membership_id?: string | null; variant_id?: string | null; billing_reason?: string | null;
   paid_at?: string | null; created_at?: string; promo_code_id?: string | null; customer_email?: string | null;
   user?: { email?: string | null; name?: string | null } | null; metadata?: Record<string, unknown> | null;
   // who paid, from where and on what: kept with the acceptance of the policies (agreements.ts)
@@ -103,15 +104,26 @@ function detailsOf(meta: Record<string, unknown>) {
   });
 }
 
+/** Whose payment it is: the signed tag the page sent, else the member with the buyer's email. */
+async function buyerOf(c: Ctx, tag: unknown, email: string | null) {
+  return (await tagUser(c, tag))
+    ?? (email ? (await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>())?.id ?? null : null);
+}
+
+/** A payment of a membership (membership.ts): not an order. */
+async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>) {
+  const usd = num(p.usd_total) ?? num(p.total), paidAt = seconds(p.paid_at);
+  if (usd === null || usd <= 0 || paidAt === null) return; // not paid (yet)
+  const email = (p.customer_email ?? p.user?.email ?? null)?.trim().toLowerCase() || null;
+  await recordMembershipPayment(c.env, p, { userId: await buyerOf(c, meta.member, email), usd, refunded: num(p.refunded_amount) ?? 0, paidAt });
+}
+
 /** Reads the payment from Whop and writes (or updates) its order. Payments not made with the site's cart are left. */
 export async function recordPayment(c: Ctx, paymentId: string) {
-  const r = await fetch(`${WHOP_API}/payments/${encodeURIComponent(paymentId)}`, {
-    headers: { authorization: `Bearer ${c.env.WHOP_API_KEY}`, accept: "application/json", "api-version-date": WHOP_VERSION },
-  });
-  if (r.status === 404) return;
-  if (!r.ok) throw new Error(`Whop payment ${paymentId}: HTTP ${r.status}`);
-  const p = (await r.json()) as Payment;
+  const p = await whop<Payment>(c.env, "GET", `/payments/${encodeURIComponent(paymentId)}`);
+  if (!p) return;
   const meta = p.metadata ?? {};
+  if (p.membership_id && tierOfPlan(c.env, p.variant_id)) return membershipPaid(c, p, meta);
   const lines = await oldToCodes(c, linesOf(meta));
   if (!lines.length) return;
   // total and refunds are in the shop's currency (USD); amount_charged is what the buyer paid, in their currency
@@ -126,16 +138,16 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const currency = (p.amount_charged?.currency ?? p.currency ?? "usd").toLowerCase();
   const email = (p.customer_email ?? p.user?.email ?? null)?.trim().toLowerCase() || null;
   const byTag = await tagUser(c, meta.member);
-  const userId = byTag
-    ?? (email ? (await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>())?.id ?? null : null);
+  const userId = byTag ?? (await buyerOf(c, null, email));
   const lang = typeof meta.lang === "string" ? meta.lang.slice(0, 5) : null;
   const now = Math.floor(Date.now() / 1000);
   // what the order was before this event: a new order and a new refund are emailed (mails.ts, once each)
   const before = await c.env.DB.prepare("SELECT refunded_charged FROM orders WHERE id = ?").bind(p.id).first<{ refunded_charged: number }>();
   const stmts = [
     // the answers are written while the order is under 30 days old, never again after they were emptied
-    c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at, details, method, refunded_charged)
-      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, CASE WHEN ?12 > ?13 - 30 * 86400 THEN ?14 END, ?15, ?16)
+    c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at, details, method, refunded_charged, tier)
+      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, CASE WHEN ?12 > ?13 - 30 * 86400 THEN ?14 END, ?15, ?16,
+        (SELECT m.tier FROM memberships m WHERE m.user_id = ?2 AND m.status = 'active' AND m.period_end > ?12 ORDER BY m.tier = 'premium' DESC LIMIT 1))
       ON CONFLICT (id) DO UPDATE SET user_id = COALESCE(orders.user_id, excluded.user_id), email = COALESCE(excluded.email, orders.email),
         status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at,
         details = CASE WHEN orders.paid_at > excluded.updated_at - 30 * 86400 THEN COALESCE(orders.details, excluded.details) ELSE orders.details END,
@@ -160,6 +172,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
     stmts.push(c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(byTag));
     stmts.push(c.env.DB.prepare("UPDATE users SET cart_at = NULL WHERE id = ?").bind(byTag));
   }
+  if (p.promo_code_id) stmts.push(c.env.DB.prepare("UPDATE member_codes SET used_at = COALESCE(used_at, ?) WHERE whop_id = ?").bind(paidAt, p.promo_code_id));
   // a coupon of the member's that this order used is spent (a coupon for every member gets its row here)
   if (userId && p.promo_code_id) {
     const coupon = await c.env.DB.prepare("SELECT whop_id FROM coupons WHERE whop_id = ?").bind(p.promo_code_id).first<{ whop_id: string }>();
@@ -197,22 +210,33 @@ function paymentOf(type: string, data: Record<string, unknown> | undefined) {
   return typeof id === "string" && id.startsWith("pay_") ? id : null;
 }
 
+/** The membership an event is about, when it is on one of our two plans (a one-time reading is a membership at Whop too). */
+function membershipOf(env: Env, type: string, data: Record<string, unknown> | undefined) {
+  const id = type.startsWith("membership.") ? data?.id : null;
+  if (typeof id !== "string" || !id.startsWith("mem_")) return null;
+  const plan = data!.variant_id ?? data!.plan_id;
+  return plan === undefined || tierOfPlan(env, plan) ? id : null;
+}
+
 export async function whopWebhook(c: Ctx) {
   const raw = await c.req.text();
   const id = c.req.headers.get("webhook-id");
   if (!(await signedByWhop(c.env.WHOP_WEBHOOK_SECRET, id, c.req.headers.get("webhook-timestamp"), c.req.headers.get("webhook-signature"), raw))) {
     return fail("BAD_SIGNATURE", "Not signed by Whop.", 401);
   }
-  // The webhook takes every event type (user's choice, 2026-12-20, for later use): only payments, refunds and
-  // disputes concern orders; the rest are answered and left, without a read or a write.
+  // The webhook takes every event type (user's choice, 2026-12-20, for later use): payments, refunds,
+  // disputes and memberships (membership.ts) are looked at; the rest are answered and left, without a read or a write.
   const ev = JSON.parse(raw) as { type?: string; data?: Record<string, unknown> };
   const payment = paymentOf(ev.type ?? "", ev.data);
-  if (!payment) return json({ ok: true, ignored: true });
+  const membership = membershipOf(c.env, ev.type ?? "", ev.data);
+  if (!payment && !membership) return json({ ok: true, ignored: true });
   const seen = `wh:${id}`;
   if (await c.env.KV.get(seen)) return json({ ok: true, seen: true });
-  await recordPayment(c, payment); // a failure answers 500: Whop tries again
+  // a failure answers 500: Whop tries again
+  if (membership) await refreshMembership(c.env, membership);
+  if (payment) await recordPayment(c, payment);
   // a dispute (chargeback) is told to the shop at once: it has a deadline
-  if ((ev.type ?? "").startsWith("dispute")) c.ctx.waitUntil(shopDispute(c, { payment, type: ev.type ?? "dispute", dispute: ev.data ?? {} }).catch(() => undefined));
+  if (payment && (ev.type ?? "").startsWith("dispute")) c.ctx.waitUntil(shopDispute(c, { payment, type: ev.type ?? "dispute", dispute: ev.data ?? {} }).catch(() => undefined));
   await c.env.KV.put(seen, "1", { expirationTtl: 7 * 24 * 3600 });
   return json({ ok: true });
 }

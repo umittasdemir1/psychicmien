@@ -17,7 +17,7 @@ export type Lang = "en" | "es" | "tr" | "ar" | "ru";
 export const langOf = (v: unknown): Lang => (["en", "es", "tr", "ar", "ru"].includes(String(v)) ? (v as Lang) : "en");
 const TAG: Record<Lang, string> = { en: "en-US", es: "es-ES", tr: "tr-TR", ar: "ar", ru: "ru-RU" };
 
-export const shortNo = (id: string) => id.replace(/^pay_/, "").slice(0, 8).toUpperCase();
+export const shortNo = (id: string) => id.replace(/^(pay|cr)_/, "").slice(0, 8).toUpperCase();
 export const money = (amount: number, currency: string, lang: Lang = "en") => {
   try {
     return new Intl.NumberFormat(TAG[lang], { style: "currency", currency: currency.toUpperCase() }).format(amount);
@@ -293,18 +293,21 @@ async function toShop(c: Ctx, key: string, o: { subject: string; title: string; 
   );
 }
 
-const LABEL: Record<string, string> = { name: "Ad", birth: "Doğum tarihi ve cinsiyet", country: "Ülke", questions: "Sorular", second: "İkinci kişi" };
-const METHOD: Record<string, string> = { card: "Kart", apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link", klarna: "Klarna", cashapp: "Cash App" };
+const LABEL: Record<string, string> = { name: "Ad", birth: "Doğum tarihi ve cinsiyet", country: "Ülke", questions: "Sorular", second: "İkinci kişi", love: "İlişki durumu" };
+const LOVE_TR: Record<string, string> = { single: "Bekâr", together: "İlişkisi var", married: "Evli", complicated: "Karışık", apart: "Yeni ayrılmış" };
+const METHOD: Record<string, string> = { card: "Kart", apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link", klarna: "Klarna", cashapp: "Cash App", credit: "Üyelik okuması" };
 
 /** To the shop: a new order, every reading with what was sent with it. Replies go to the buyer. */
-export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null; charged: number; currency: string; usd: number | null; method: string | null; promo: string | null; details: Record<string, string>[] }) {
+export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null; charged: number; currency: string; usd: number | null; method: string | null; promo: string | null; details: Record<string, string>[]; tier?: string | null }) {
   const n = await names(c, o.lines.map((l) => l.id), "en");
   const coupon = o.promo ? (await c.env.DB.prepare("SELECT code FROM coupons WHERE whop_id = ?").bind(o.promo).first<{ code: string }>())?.code ?? o.promo : null;
+  const own = o.promo ? await c.env.DB.prepare("SELECT percent FROM member_codes WHERE whop_id = ?").bind(o.promo).first<{ percent: number }>() : null;
+  const tier = o.tier ?? (await c.env.DB.prepare("SELECT tier FROM orders WHERE id = ?").bind(o.id).first<{ tier: string | null }>())?.tier;
   const pr = promiseOf(o.paidAt);
   const at = (s: number) => new Date((s + 3 * 3600) * 1000).toISOString().slice(0, 16).replace("T", " ");
   const parts = o.lines.map((l, i) => {
     const d = o.details[i] ?? {};
-    const answers = Object.entries(d).filter(([, v]) => String(v).trim()).map(([k, v]) => `${LABEL[k] ?? k}: ${v}`).join("\n") || "Bilgi gönderilmemiş.";
+    const answers = Object.entries(d).filter(([, v]) => String(v).trim()).map(([k, v]) => `${LABEL[k] ?? k}: ${k === "love" ? (LOVE_TR[v] ?? v) : v}`).join("\n") || "Bilgi gönderilmemiş.";
     return { head: `WZ${l.id} · ${n.get(l.id) ?? ""}${l.qty > 1 ? ` × ${l.qty}` : ""}`, answers };
   });
   const lines = parts.map((x) => `<p style="margin:16px 0 4px"><b>${esc(x.head)}</b></p><p style="margin:0;white-space:pre-wrap">${esc(x.answers)}</p>`);
@@ -317,7 +320,8 @@ export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null
       ["Müşteri", `${o.name || "-"} <${o.email ?? "-"}>${o.member ? " · üye" : " · misafir"}`],
       ["Tutar", total],
       ["Ödeme", o.method ? (METHOD[o.method] ?? o.method) : "-"],
-      ["Kupon", coupon ?? "-"],
+      ["Kupon", own ? `Üye indirimi %${own.percent}` : (coupon ?? "-")],
+      ...(tier ? [["Üyelik", tier === "premium" ? "Premium · öncelikli" : "Plus"] as [string, string]] : []),
       ["Site dili", o.lang.toUpperCase()],
       ["Ödeme zamanı", `${at(o.paidAt)} (Türkiye)`],
       ["Teslim sözü", `${pr.soon ? "1 saat içinde" : "sonraki iş gününün başında"}, en geç ${at(pr.by)}`],
