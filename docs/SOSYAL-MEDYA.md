@@ -1,0 +1,70 @@
+# Sosyal medya hesapları (#13)
+
+25 Aralık 2026. **Öneri**, son karar Ümit'in.
+
+## 1. İsimler
+
+Kural: `wizyclub` + dilin ya da ülkenin adı. Bitişik, küçük harf; nokta, alt çizgi, Türkçe karakter yok. Böylece aynı isim her ağda yazılabilir.
+
+| Site dili | Kullanıcı adı | Görünen ad | Profildeki bağlantı |
+|---|---|---|---|
+| İngilizce (ana hesap) | `wizyclub` | WizyClub | wizyclub.com |
+| Türkçe | `wizyclubturkiye` | WizyClub Türkiye | wizyclub.com/tr/ |
+| İspanyolca | `wizyclubespanol` | WizyClub Español | wizyclub.com/es/ |
+| Arapça | `wizyclubarabic` | WizyClub بالعربية | wizyclub.com/ar/ |
+| Rusça | `wizyclubrussian` | WizyClub на русском | wizyclub.com/ru/ |
+
+- **En dar sınır 15 harf** (X ve Snapchat). `wizyclubturkiye` tam 15, hepsine sığar.
+- **"Spain" değil "español":** İspanyolca okuyanların çoğu İspanya'da değil, Latin Amerika'da ve ABD'de. Arapça ve Rusça da tek ülke değil, bu yüzden dil adı.
+- `wizyclub` bir ağda doluysa ana hesabın yedeği: `wizyclubcom`.
+
+## 2. Bugünkü durum (herkese açık sayfalardan bakıldı)
+
+| Ağ | Bulunan |
+|---|---|
+| Instagram | `wizyclub` var: "PsychicMien" Pinterest hesabına bağlı görünüyor. **Ümit'in hesabı mı?** |
+| Pinterest | `pinterest.com/wizyclub`, "PsychicMien" hesabını açıyor (6 pin, 1 takipçi). Adı `psychicmien`, bağlantısı Etsy mağazası. |
+| YouTube | `@WizyClub` dolu: "Wizy Club", 1-2 video. **Bizim mi, başkasının mı?** Diğer dört isim için sayfa yok, boş görünüyor. |
+| TikTok, X, Facebook, Snapchat, Telegram | Dışarıdan anlaşılmıyor; isim kayıt sırasında denenecek. |
+
+"Sayfa yok" ismin kesin alınabileceği anlamına gelmez (kapatılmış ya da ayrılmış olabilir).
+
+## 3. Kaç hesap
+
+5 dil × 8 ağ = 40 hesap; bir kişi bakamaz, boş duran hesap güven kırar. Sırayla:
+
+1. **Şimdi, paylaşım yapılacak 6 hesap:** `wizyclub` ve `wizyclubturkiye`; Instagram, TikTok, Pinterest.
+2. **Şimdi, yalnız adı ayırmak için:** ana hesap YouTube, X, Facebook'ta; `wizyclubespanol` Instagram ve TikTok'ta. Resim ve bağlantı konur, siteye eklenmez.
+3. **İlk 6 hesap düzenli yürüyünce:** İspanyolca açılır. Arapça (Instagram, TikTok, Snapchat) ve Rusça (Telegram) en son.
+
+Kendi hesabı olmayan dilde site ana hesabın bağlantısını gösterir, eksik görünmez.
+
+## 4. Açarken
+
+- **E-posta:** kişisel adres değil, `social@wizyclub.com`. Aynı ağda ikinci hesap için `social+tr@wizyclub.com` denenir; kabul etmezse ayrı adres.
+- **Hesap türü:** işletme (Pinterest'te site doğrulaması için şart). **İki adımlı giriş** açık, şifreler şifre kasasında.
+- **Resim:** her hesapta logonun sarmal işareti.
+- **Etsy'ye bağlantı yok**, Etsy adı geçmez.
+
+Tanıtım yazıları (80 harfin altında, TikTok'a da sığar):
+
+| Hesap | Yazı |
+|---|---|
+| `wizyclub` | Tarot, coffee cup readings and daily horoscopes by Mien. 18+ |
+| `wizyclubturkiye` | Mien'den tarot, kahve falı ve günlük burç yorumu. 18+ |
+| `wizyclubespanol` | Tarot, lectura del café y horóscopo diario con Mien. 18+ |
+
+## 5. Kararlar
+
+- [ ] İsimler bu tablodaki gibi mi?
+- [ ] Instagram `wizyclub` ve YouTube `@WizyClub` bizim mi?
+- [ ] Pinterest: "PsychicMien" hesabı WizyClub'a mı çevrilsin, yoksa yeni hesap mı? Öneri: çevrilsin (ad, resim, bağlantı); `wizyclub` adresi zaten oraya gidiyor. Etsy için kullanılıyorsa yeni hesap.
+- [ ] Haftada kaç paylaşım, kim hazırlıyor?
+
+## 6. Açılan hesaplar
+
+Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/site.ts`).
+
+| Hesap | Bağlantı |
+|---|---|
+| | |

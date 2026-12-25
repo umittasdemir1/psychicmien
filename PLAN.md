@@ -259,7 +259,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       oklu. Alt bilgi yeniden: yasal sayfalar logonun altında, en çok açılan okumalar, burçlar ve Keşfet (sıra Cloudflare
       Web Analytics'ten, günde bir), bülten, 8 sosyal ikon, yukarı açılan diller; telefonda listeler açılıp kapanır.
 - [x] **[Ben]** (2026-12-22) Ana sayfada fazla boşluklar kapandı; Mien'in metninden restorasyon mezuniyeti çıktı (5 dil).
-- [ ] #13 **[Sen]** Sosyal hesaplar, dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
+- [ ] #13 **[Sen]** Sosyal hesaplar (isim önerisi ve sıra: `docs/SOSYAL-MEDYA.md`), dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
       TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
 - [ ] #18 **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
 - [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
