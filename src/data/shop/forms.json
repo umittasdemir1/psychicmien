@@ -1,0 +1,559 @@
+{
+ "forms": {
+  "general": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "name": {
+      "l": "Your name",
+      "h": "Your first name and surname"
+     },
+     "birth": {
+      "l": "Your date of birth and gender",
+      "h": "Please write the month in words (e.g., January 18, 1990, female)"
+     },
+     "country": {
+      "l": "Your country (and state)",
+      "h": "Add your state if you live in the US, Canada or Australia (e.g., Germany, or United States, Texas)"
+     },
+     "questions": {
+      "l": "Your questions",
+      "h": "Ask up to {n} questions about love, work, money, a decision or a person."
+     },
+     "second": {
+      "l": "Second person",
+      "h": "If your question involves someone else, add their name, gender and date of birth if you know it"
+     }
+    },
+    "es": {
+     "name": {
+      "l": "Tu nombre",
+      "h": "Tu nombre y apellido"
+     },
+     "birth": {
+      "l": "Tu fecha de nacimiento y género",
+      "h": "Escribe el mes con letras (p. ej., 18 de enero de 1990, mujer)"
+     },
+     "country": {
+      "l": "Tu país (y estado)",
+      "h": "Añade tu estado si vives en EE. UU., Canadá o Australia (p. ej., España, o Estados Unidos, Texas)"
+     },
+     "questions": {
+      "l": "Tus preguntas",
+      "h": "Haz hasta {n} preguntas sobre amor, trabajo, dinero, una decisión o una persona."
+     },
+     "second": {
+      "l": "Segunda persona",
+      "h": "Si tu pregunta trata sobre otra persona, añade su nombre, género y fecha de nacimiento si la sabes"
+     }
+    },
+    "tr": {
+     "name": {
+      "l": "Adın",
+      "h": "Adın ve soyadın"
+     },
+     "birth": {
+      "l": "Doğum tarihin ve cinsiyetin",
+      "h": "Ayı yazıyla yaz (ör. 18 Ocak 1990, kadın)"
+     },
+     "country": {
+      "l": "Ülken (ve eyaletin)",
+      "h": "ABD, Kanada ya da Avustralya'da yaşıyorsan eyaletini de ekle (ör. Türkiye ya da ABD, Teksas)"
+     },
+     "questions": {
+      "l": "Soruların",
+      "h": "Aşk, iş, para, bir karar ya da bir kişi hakkında en çok {n} soru sor."
+     },
+     "second": {
+      "l": "İkinci kişi",
+      "h": "Sorun başka birini de ilgilendiriyorsa adını, cinsiyetini ve biliyorsan doğum tarihini ekle"
+     }
+    },
+    "ar": {
+     "name": {
+      "l": "اسمك",
+      "h": "اسمك الأول واسم العائلة"
+     },
+     "birth": {
+      "l": "تاريخ ميلادك وجنسك",
+      "h": "اكتب الشهر بالحروف (مثلًا: 18 يناير 1990، أنثى)"
+     },
+     "country": {
+      "l": "بلدك (والولاية)",
+      "h": "أضف ولايتك إذا كنت تعيش في الولايات المتحدة أو كندا أو أستراليا (مثلًا: مصر، أو الولايات المتحدة، تكساس)"
+     },
+     "questions": {
+      "l": "أسئلتك",
+      "h": "اسأل عن الحب أو العمل أو المال أو قرار أو شخص. عدد الأسئلة: حتى {n}."
+     },
+     "second": {
+      "l": "شخص ثانٍ",
+      "h": "إذا كان سؤالك يخص شخصًا آخر، أضف اسمه وجنسه وتاريخ ميلاده إن كنت تعرفه"
+     }
+    },
+    "ru": {
+     "name": {
+      "l": "Ваше имя",
+      "h": "Имя и фамилия"
+     },
+     "birth": {
+      "l": "Дата рождения и пол",
+      "h": "Напишите месяц словами (например, 18 января 1990, женский)"
+     },
+     "country": {
+      "l": "Ваша страна (и штат)",
+      "h": "Укажите штат, если живёте в США, Канаде или Австралии (например, Германия или США, Техас)"
+     },
+     "questions": {
+      "l": "Ваши вопросы",
+      "h": "Спросите о любви, работе, деньгах, решении или человеке. Вопросов: до {n}."
+     },
+     "second": {
+      "l": "Второй человек",
+      "h": "Если вопрос касается другого человека, добавьте его имя, пол и дату рождения, если знаете"
+     }
+    }
+   }
+  },
+  "love": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Ask up to {n} questions about your love life."
+     },
+     "second": {
+      "h": "If you have someone in mind, add their name, gender and date of birth if you know it"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Haz hasta {n} preguntas sobre tu vida amorosa."
+     },
+     "second": {
+      "h": "Si piensas en alguien, añade su nombre, género y fecha de nacimiento si la sabes"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "Aşk hayatınla ilgili en çok {n} soru sor."
+     },
+     "second": {
+      "h": "Aklında biri varsa adını, cinsiyetini ve biliyorsan doğum tarihini ekle"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اسأل عن حياتك العاطفية. عدد الأسئلة: حتى {n}."
+     },
+     "second": {
+      "h": "إذا كان في بالك شخص، أضف اسمه وجنسه وتاريخ ميلاده إن كنت تعرفه"
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Спросите о своей личной жизни. Вопросов: до {n}."
+     },
+     "second": {
+      "h": "Если вы думаете о ком-то, добавьте его имя, пол и дату рождения, если знаете"
+     }
+    }
+   }
+  },
+  "person": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "req",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Ask up to {n} questions about this person. In the first one, also say what there is between you now."
+     },
+     "second": {
+      "h": "The person you ask about: their name, and their gender and date of birth if you know it"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Haz hasta {n} preguntas sobre esta persona. En la primera, di también qué hay entre vosotros ahora."
+     },
+     "second": {
+      "h": "La persona por la que preguntas: su nombre, y su género y fecha de nacimiento si la sabes"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "Bu kişi hakkında en çok {n} soru sor. İlkinde şu an aranızda ne olduğunu da yaz."
+     },
+     "second": {
+      "h": "Sorduğun kişi: adı, biliyorsan cinsiyeti ve doğum tarihi"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اسأل عن هذا الشخص. عدد الأسئلة: حتى {n}. وفي السؤال الأول اذكر أيضًا ما بينكما الآن."
+     },
+     "second": {
+      "h": "الشخص الذي تسأل عنه: اسمه، وجنسه وتاريخ ميلاده إن كنت تعرفه"
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Спросите об этом человеке. Вопросов: до {n}. В первом напишите и о том, что между вами сейчас."
+     },
+     "second": {
+      "h": "Человек, о котором вы спрашиваете: имя, а также пол и дата рождения, если знаете"
+     }
+    }
+   }
+  },
+  "soulmate": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "What do you want to know about the person meant for you, or about marriage? Up to {n} questions."
+     },
+     "second": {
+      "h": "If you have someone in mind, add their name, gender and date of birth if you know it"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "¿Qué quieres saber sobre la persona destinada a ti o sobre el matrimonio? Hasta {n} preguntas."
+     },
+     "second": {
+      "h": "Si piensas en alguien, añade su nombre, género y fecha de nacimiento si la sabes"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "Ruh eşin ya da evlilik hakkında neyi bilmek istiyorsun? En çok {n} soru."
+     },
+     "second": {
+      "h": "Aklında biri varsa adını, cinsiyetini ve biliyorsan doğum tarihini ekle"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "ماذا تريد أن تعرف عن توأم روحك أو عن الزواج؟ عدد الأسئلة: حتى {n}."
+     },
+     "second": {
+      "h": "إذا كان في بالك شخص، أضف اسمه وجنسه وتاريخ ميلاده إن كنت تعرفه"
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Что вы хотите узнать о своей половинке или о браке? Вопросов: до {n}."
+     },
+     "second": {
+      "h": "Если вы думаете о ком-то, добавьте его имя, пол и дату рождения, если знаете"
+     }
+    }
+   }
+  },
+  "career": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "off",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Ask up to {n} questions about your work. In the first one, also say what you do now."
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Haz hasta {n} preguntas sobre tu trabajo. En la primera, di también a qué te dedicas ahora."
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "İşinle ilgili en çok {n} soru sor. İlkinde şu an ne iş yaptığını da yaz."
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اسأل عن عملك. عدد الأسئلة: حتى {n}. وفي السؤال الأول اذكر أيضًا عملك الحالي."
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Спросите о работе. Вопросов: до {n}. В первом напишите и о том, чем занимаетесь сейчас."
+     }
+    }
+   }
+  },
+  "yesno": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Ask up to {n} questions that a yes or a no can answer (e.g., Will I get this job?)"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Haz hasta {n} preguntas que se puedan responder con sí o no (p. ej., ¿Conseguiré este trabajo?)"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "Evet ya da hayır diye cevaplanabilecek en çok {n} soru sor (ör. Bu işi alacak mıyım?)"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اطرح أسئلة يمكن الإجابة عنها بنعم أو لا (مثلًا: هل سأحصل على هذه الوظيفة؟). عدد الأسئلة: حتى {n}."
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Задайте вопросы, на которые можно ответить «да» или «нет» (например: получу ли я эту работу?). Вопросов: до {n}."
+     }
+    }
+   }
+  },
+  "timing": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "What do you want to know the time of? Up to {n} questions (e.g., When will I find a new job?)"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "¿De qué quieres saber el momento? Hasta {n} preguntas (p. ej., ¿Cuándo encontraré un nuevo trabajo?)"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "Neyin ne zaman olacağını soruyorsun? En çok {n} soru (ör. Ne zaman yeni bir iş bulurum?)"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "ما الذي تريد معرفة وقته؟ عدد الأسئلة: حتى {n} (مثلًا: متى سأجد وظيفة جديدة؟)"
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Время какого события вы хотите узнать? Вопросов: до {n} (например: когда я найду новую работу?)"
+     }
+    }
+   }
+  },
+  "future": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Ask up to {n} questions and name the period you want to know about (e.g., the next 3 months)."
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Haz hasta {n} preguntas e indica el periodo que te interesa (p. ej., los próximos 3 meses)."
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "En çok {n} soru sor ve merak ettiğin dönemi yaz (ör. önümüzdeki 3 ay)."
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اطرح أسئلتك واذكر الفترة التي تهمك (مثلًا: الأشهر الثلاثة القادمة). عدد الأسئلة: حتى {n}."
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Задайте вопросы и назовите период, который вас интересует (например, ближайшие 3 месяца). Вопросов: до {n}."
+     }
+    }
+   }
+  },
+  "intuitive": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "text"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Write a few lines about how things have been lately, or one loose question.",
+      "l": "What is on your mind"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Escribe unas líneas sobre cómo han ido las cosas últimamente, o una pregunta abierta.",
+      "l": "Lo que tienes en mente"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "Son zamanların nasıl geçtiğini birkaç satırla anlat ya da tek bir genel soru yaz.",
+      "l": "Aklındakiler"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اكتب بضعة أسطر عن أحوالك في الفترة الأخيرة، أو سؤالًا عامًا واحدًا.",
+      "l": "ما يشغل بالك"
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Напишите несколько строк о том, как у вас дела в последнее время, или один общий вопрос.",
+      "l": "Что у вас на душе"
+     }
+    }
+   }
+  },
+  "akashic": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "opt",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Ask up to {n} questions. Those that begin with \"why\" suit this reading best (e.g., Why does this keep happening to me?)"
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Haz hasta {n} preguntas. A esta lectura le van mejor las que empiezan por «por qué» (p. ej., ¿Por qué me pasa siempre lo mismo?)"
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "En çok {n} soru sor. Bu okumaya en çok “neden” diye başlayanlar uyar (ör. Neden hep aynı şeyi yaşıyorum?)"
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اطرح أسئلتك، والأنسب لهذه القراءة ما يبدأ بـ«لماذا» (مثلًا: لماذا يتكرر معي الأمر نفسه؟). عدد الأسئلة: حتى {n}."
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Задайте вопросы. Лучше всего подходят те, что начинаются с «почему» (например: почему это со мной повторяется?). Вопросов: до {n}."
+     }
+    }
+   }
+  },
+  "dream": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "off",
+    "questions": "list"
+   },
+   "texts": {
+    "en": {
+     "questions": {
+      "h": "Write up to {n} dreams, each with everything you remember: who was there, how it ended, how you felt on waking.",
+      "l": "Your dreams",
+      "item": "Dream {n}",
+      "add": "Add a dream",
+      "qty": "Each one more adds 3 dreams and makes your reading longer."
+     }
+    },
+    "es": {
+     "questions": {
+      "h": "Escribe hasta {n} sueños, cada uno con todo lo que recuerdes: quién aparecía, cómo terminó y cómo te sentiste al despertar.",
+      "l": "Tus sueños",
+      "item": "Sueño {n}",
+      "add": "Añadir un sueño",
+      "qty": "Cada unidad más añade 3 sueños y alarga tu lectura."
+     }
+    },
+    "tr": {
+     "questions": {
+      "h": "En çok {n} rüya yaz; her birini hatırladığın her şeyle anlat: kim vardı, nasıl bitti, uyandığında ne hissettin.",
+      "l": "Rüyaların",
+      "item": "{n}. rüya",
+      "add": "Rüya ekle",
+      "qty": "Her ek adet 3 rüya daha ekler, okuman da uzar."
+     }
+    },
+    "ar": {
+     "questions": {
+      "h": "اكتب أحلامك، كل حلم بكل ما تتذكره: من كان فيه، وكيف انتهى، وكيف شعرت عند الاستيقاظ. عدد الأحلام: حتى {n}.",
+      "l": "أحلامك",
+      "item": "الحلم {n}",
+      "add": "إضافة حلم",
+      "qty": "كل وحدة إضافية تمنحك 3 أحلام أخرى وقراءة أطول."
+     }
+    },
+    "ru": {
+     "questions": {
+      "h": "Опишите сны, каждый со всем, что помните: кто там был, чем закончилось, что вы почувствовали после пробуждения. Снов: до {n}.",
+      "l": "Ваши сны",
+      "item": "Сон {n}",
+      "add": "Добавить сон",
+      "qty": "Каждая дополнительная единица — ещё 3 сна и более длинный ответ."
+     }
+    }
+   }
+  },
+  "blind": {
+   "fields": {
+    "birth": "req",
+    "country": "req",
+    "second": "off",
+    "questions": "off"
+   },
+   "texts": {
+    "en": {},
+    "es": {},
+    "tr": {},
+    "ar": {},
+    "ru": {}
+   }
+  }
+ }
+}

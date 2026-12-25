@@ -209,7 +209,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
           </p>
 
           {onSite ? (
-            <ReadingForm lang={lang} id="product-form" submit={t("product.addToCart")} listingId={listing.id} maxQuantity={maxQuantity(listing)} />
+            <ReadingForm lang={lang} id="product-form" submit={t("product.addToCart")} listing={listing} maxQuantity={maxQuantity(listing)} />
           ) : (
             <p class="product-note">{t("product.unavailable")}</p>
           )}

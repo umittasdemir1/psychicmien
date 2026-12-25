@@ -32,7 +32,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 67
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **26. Bülten gönderimi:** Panelde abone listesi ve gönderim.
-- [ ] **28. Okumaya özel form ve indirim:** Her okumanın kendi soruları ve kendi indirimi.
+- [ ] **28. Okumaya özel indirim:** Tek bir okumaya kendi indirimi. (Okumaya özel formlar 2026-12-25'te bitti.)
 - [ ] **29. Panelde ödemeler ekranı:** Reddedilenler, itirazlar, kesinti; WizyClub siparişleri Etsy'ninkilerin yanında.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
 - [ ] **31. "Verini indir" özelliği:** Üye kendi verisini hesabından indirir.

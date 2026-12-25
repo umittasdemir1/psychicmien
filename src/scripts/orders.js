@@ -119,7 +119,7 @@ function sent(o) {
   const many = o.lines.length > 1;
   return o.details.map((d, i) => {
     const l = o.lines[i];
-    const rows = Object.entries(d).filter(([k, v]) => W.fields[k] && v).map(([k, v]) => [W.fields[k], h("span", { class: "os-answer", dir: "auto" }, k === "love" ? W.love[v] ?? v : v)]);
+    const rows = Object.entries(d).filter(([k, v]) => W.fields[k] && v && !(k === "questions" && data[l?.id]?.q?.m === "off")).map(([k, v]) => [W.fields[k], h("span", { class: "os-answer", dir: "auto" }, k === "love" ? W.love[v] ?? v : v)]);
     return h("div", { class: "os-sent" }, many && l && data[l.id] ? h("h3", { lang: "en", dir: "auto" }, data[l.id].t) : null, pairs(rows));
   });
 }

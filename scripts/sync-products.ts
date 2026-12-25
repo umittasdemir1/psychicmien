@@ -17,10 +17,11 @@ import { D1, d1Query } from "./lib/d1.ts";
 import { LANGS, type Lang, type ProductText } from "./lib/products.ts";
 
 const OUT = new URL("../src/data/shop/products.json", import.meta.url);
+const FORMS = new URL("../src/data/shop/forms.json", import.meta.url);
 const REVIEWS_OUT = new URL("../src/data/shop/reviews.json", import.meta.url);
 
-interface Row { id: number; sku: string; price_cents: number; categories: string; tags: string }
-interface TextRow extends ProductText { product_id: number; lang: Lang }
+interface Row { id: number; sku: string; price_cents: number; categories: string; tags: string; form: string; form_fields: string | null }
+interface TextRow extends ProductText { product_id: number; lang: Lang; form: string | null }
 interface ImageRow { product_id: number; url: string }
 interface OldRow { old_id: number; product_id: number }
 interface ReviewRow { product_id: number | null; rating: number; text: string; name: string | null; date: string }
@@ -44,13 +45,13 @@ const smallOf = (url: string) => url.replace(/\/1140\.(webp|jpg)$/, "/570.$1");
 async function main() {
   const q = <T>(sql: string) => d1Query<T>(D1.wizyclub, sql);
   const products = await q<Row>(
-    "SELECT id, sku, price_cents, categories, tags FROM products WHERE status = 'active' ORDER BY position, id",
+    "SELECT id, sku, price_cents, categories, tags, form, form_fields FROM products WHERE status = 'active' ORDER BY position, id",
   );
   if (!products) return console.log("No Cloudflare keys: the readings on disk stay");
   if (products.length === 0) throw new Error("No active readings in D1; nothing written");
   const ids = new Set(products.map((p) => p.id));
   // all rows of the active readings; a catalogue of a few dozen readings fits one answer
-  const texts = (await q<TextRow>("SELECT product_id, lang, name, detail, description FROM product_texts"))!.filter((t) => ids.has(t.product_id));
+  const texts = (await q<TextRow>("SELECT product_id, lang, name, detail, description, form FROM product_texts"))!.filter((t) => ids.has(t.product_id));
   const images = (await q<ImageRow>("SELECT product_id, url FROM product_images ORDER BY product_id, position, id"))!.filter((i) => ids.has(i.product_id));
   const oldIds = (await q<OldRow>("SELECT old_id, product_id FROM product_old_ids ORDER BY old_id"))!;
   const old = await readFile(OUT, "utf8").then((s) => JSON.parse(s) as { listings?: Written[] }, () => null);
@@ -90,14 +91,29 @@ async function main() {
       tags: JSON.parse(p.tags) as string[],
       images: images.filter((i) => i.product_id === p.id).map((i) => ({ small: smallOf(i.url), full: i.url })),
       favorites: null,
+      // what it asks the client: its form and what the panel changed for it (src/lib/forms.ts)
+      form: {
+        kind: p.form,
+        ...(p.form_fields ? { fields: JSON.parse(p.form_fields) as unknown } : {}),
+        ...(en.form ? { texts: Object.fromEntries(LANGS.flatMap((l) => { const f = own.find((t) => t.lang === l)?.form; return f ? [[l, JSON.parse(f) as unknown]] : []; })) } : {}),
+      },
       texts: other,
     }];
   });
 
+  await writeForms(q);
   await writeReviews(q);
   if (old && JSON.stringify(old.listings) === JSON.stringify(listings)) return console.log(`${listings.length} readings, unchanged`);
   await writeFile(OUT, `${JSON.stringify({ source: "wizyclub", syncedAt: new Date().toISOString(), listings }, null, 1)}\n`);
   console.log(`${listings.length} readings written`);
+}
+
+/** The ready forms (D1 forms, migration 0028) into src/data/shop/forms.json, when they changed. */
+async function writeForms(q: <T>(sql: string) => Promise<T[] | null>) {
+  const rows = (await q<{ id: string; fields: string; texts: string }>("SELECT id, fields, texts FROM forms ORDER BY position"))!;
+  if (!rows.some((r) => r.id === "general")) throw new Error("No general form in D1; nothing written");
+  const json = `${JSON.stringify({ forms: Object.fromEntries(rows.map((r) => [r.id, { fields: JSON.parse(r.fields), texts: JSON.parse(r.texts) }])) }, null, 1)}\n`;
+  if (json !== (await readFile(FORMS, "utf8").catch(() => ""))) await writeFile(FORMS, json);
 }
 
 /**

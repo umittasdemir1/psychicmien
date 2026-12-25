@@ -1,12 +1,13 @@
 // The reading form on a reading's page (src/components/ReadingForm.astro): character counters, the quantity box, and
 // "Add to cart": it checks the required fields, puts the reading with its answers in the cart (site/cart.js), opens
 // the cart and empties the form for the next one. Nothing leaves the browser until payment.
+import { questionBoxes } from "./question-boxes.js";
 import { questionsFor, roomFor } from "./questions.js";
 import { cartAdd, openCart } from "./site/cart.js";
 
 /** Live "12/256" counters under each field. */
 function counters(form) {
-  form.querySelectorAll("textarea").forEach((ta) => {
+  form.querySelectorAll("label textarea").forEach((ta) => {
     const out = ta.closest("label")?.querySelector("[data-count]");
     const update = () => out && (out.textContent = String(ta.value.length));
     ta.addEventListener("input", update);
@@ -14,14 +15,31 @@ function counters(form) {
   });
 }
 
+let boxes = null; // the numbered question boxes, when the form asks so
+
+/** Draws them; what is written goes into the hidden "questions" field, sent as one text. */
+function numbered(form) {
+  const host = form.querySelector("[data-questions]");
+  if (!host) return;
+  const icons = form.querySelector("template[data-icons]").content.children;
+  boxes = questionBoxes(host, {
+    words: host.dataset,
+    icons: { plus: () => icons[0].cloneNode(true), cross: () => icons[1].cloneNode(true) },
+    describedby: `${form.id}-questions-hint`,
+    onInput: (text) => { form.elements.namedItem("questions").value = text; },
+  });
+  form.addEventListener("reset", () => boxes.set(""));
+}
+
 /** The questions field follows the quantity: how many may be asked, the room for them, its height. What was already
  * written is never cut. */
 function questions(form, qty) {
-  const ta = form.elements.namedItem("questions");
-  const field = ta?.closest("label");
-  const hint = field?.querySelector("[data-hint]");
+  const hint = form.querySelector("[data-hint]");
   if (!hint) return;
   hint.textContent = hint.dataset.hint.replace("{n}", String(questionsFor(qty)));
+  if (boxes) return boxes.setQty(qty);
+  const ta = form.elements.namedItem("questions");
+  const field = ta.closest("label");
   ta.maxLength = roomFor(qty);
   ta.style.minBlockSize = qty > 1 ? `${4 + 3 * qty}lh` : "";
   field.querySelector("[data-max]").textContent = String(roomFor(qty));
@@ -58,6 +76,11 @@ function valid(form) {
     ta.setAttribute("aria-invalid", String(empty));
     if (empty && !first) first = ta;
   });
+  if (boxes && (!boxes.value() || boxes.isOver())) {
+    const box = boxes.first();
+    if (!boxes.value()) box.setAttribute("aria-invalid", "true");
+    if (!first || box.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) first = box;
+  }
   // A closed fold hides the fields: open it so the empty one can be seen and typed in.
   const fold = first?.closest("details");
   if (fold) fold.open = true;
@@ -68,6 +91,7 @@ function valid(form) {
 const form = document.getElementById("product-form");
 if (form) {
   counters(form);
+  numbered(form);
   quantity(form);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -80,7 +104,7 @@ if (form) {
       const button = form.querySelector('[type="submit"]');
       const before = button.getBoundingClientRect().top;
       form.reset();
-      form.querySelectorAll("textarea").forEach((ta) => ta.dispatchEvent(new Event("input")));
+      form.querySelectorAll("label textarea").forEach((ta) => ta.dispatchEvent(new Event("input")));
       const fold = form.querySelector("details");
       fold?.classList.add("fold-now"); // at once, not softly, so the scroll below is right
       fold?.removeAttribute("open");

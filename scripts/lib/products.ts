@@ -21,6 +21,10 @@ export interface ProductText {
 export const textHash = (en: ProductText): string =>
   createHash("sha256").update(`${en.name}\n${en.detail ?? ""}\n${en.description}`).digest("hex").slice(0, 16);
 
+/** The hash of a form's own English words as stored (product_texts.form, JSON), kept beside each translation (form_hash);
+ * the panel computes the same. */
+export const jsonHash = (json: string): string => createHash("sha256").update(json).digest("hex").slice(0, 16);
+
 /** Etsy's title split as the site always showed it: the name before " - " / " | " (without "Same Hour"), then the rest. */
 export function splitEtsyTitle(title: string): { name: string; detail: string | null } {
   const parts = title.split(/\s+[-|–]\s+/);

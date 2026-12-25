@@ -121,7 +121,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       104 resmi de R2'ye taşındı (2026-12-22); artık hiçbir resim Etsy'den gelmiyor.
 - [x] **[Ben]** Ürünler → "Hızlı düzenle" (2026-12-22): listede ad ve fiyat yerinde düzenlenir, satırdan çıkınca kendiliğinden
       kaydedilir (dönen halka, sonra tik); her kayıt siteyi eşitler.
-- [ ] #28 **[Ben]** Ürünler, sonra: okumaya özel form soruları (şimdi bütün okumalarda aynı alanlar); okumaya özel indirim.
+- [x] (2026-12-25, #28'in ilk yarısı) Okumaya özel form: 12 hazır form (`forms`, migration 0028), panelde "Müşteriye sorulacaklar"; numaralı soru kutuları.
+- [ ] #28 **[Ben]** Ürünler, sonra: okumaya özel indirim.
 - [x] **[Ben]** (2026-12-22) Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
 - [ ] #29 **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
       siparişlerinin yanında (Genel bakış, Analiz).

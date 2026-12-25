@@ -99,6 +99,12 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs; each quantity of a reading is 3 questions more and a longer reading, at most 3: `src/scripts/questions.js`, user's choice, 2026-12-24) and are paid together on
   `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). Only between a price change and its Whop sync
   can a reading not be bought; its page then says to try again in a few minutes.
+- **What a reading asks** (user's choice, 2026-12-25, #28): each reading has one of twelve ready forms (D1 `forms`, migration 0028: which of
+  the five fields are required, optional or not asked, and their words in five languages) and may change it in the panel (Ürünler →
+  "Müşteriye sorulacaklar": `products.form`, `form_fields`, `product_texts.form`, translated by the sync job). Read by `src/lib/forms.ts`
+  from `src/data/shop/forms.json` and each reading's `form`. The questions are numbered boxes opened one by one
+  (`src/scripts/question-boxes.js`, also in the cart), one box, or none ("Blind" is sent); they travel as one text, "1. …\n2. …"
+  (`joinQuestions()`). The five field names never change and no sixth is added: carts, Whop's 40 pairs, orders and the panel read them.
 - **A member's things live only in D1** (user's rule, 2026-12-20): favorites, cart, orders, coupons
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written

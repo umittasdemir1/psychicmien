@@ -22,6 +22,7 @@
 @import "./about.css"; /* Meet Mien */
 @import "./zodiac.css"; /* sign cards, horoscope pages */
 @import "./reading-page.css"; /* a reading's own page */
+@import "./questions.css"; /* the numbered question boxes: the reading's form and the cart */
 @import "./free-tarot.css"; /* the free tarot reading */
 @import "./guides.css"; /* tarot card meanings, zodiac profiles, Turkish coffee reading, the quiz */
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */

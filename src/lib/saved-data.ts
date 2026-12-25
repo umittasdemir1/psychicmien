@@ -8,8 +8,18 @@ import { SALE } from "../config/site";
 import { listings, mainCategory, saleAmount, popularListings, listingText, categoriesOf } from "./shop";
 import { cartPlan, fullPlan, maxQuantity } from "./whop";
 import { hashedUrl } from "./hashed";
+import { formOf } from "./forms";
 
 const cache = new Map<Locale, string>();
+
+function questionsOf(l: (typeof listings)[number], lang: Locale, t: ReturnType<typeof useT>) {
+  const f = formOf(l, lang);
+  const q = {
+    ...(f.fields.questions === "list" ? {} : { m: f.fields.questions }),
+    ...Object.fromEntries((["l", "item", "add"] as const).map((k) => [k, f.word("questions", k)]).filter(([k, v]) => v && v !== (k === "l" ? t("form.questions") : undefined))),
+  };
+  return Object.keys(q).length ? { q } : {};
+}
 
 /** The file's text: each reading's name, picture, link, price, detail line and type (in the language), its Whop plan
  * when it can be bought on the site, the words search matches, and the ids of the ten most popular, in order. */
@@ -29,6 +39,9 @@ export function savedDataJson(lang: Locale): string {
       // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
       // fp: the full-price plan, paid with a coupon taken off the full price instead of the sale
       ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l), ...(fullPlan(l) ? { fp: fullPlan(l) } : {}) } : {}),
+      // the questions, as the cart shows them (src/scripts/questions.js): m "list" (left out) | "text" | "off", and the
+      // words that are not the usual ones
+      ...questionsOf(l, lang, t),
       s: [l.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),
     }];
   }));

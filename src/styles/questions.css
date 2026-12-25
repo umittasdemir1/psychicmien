@@ -1,0 +1,88 @@
+/* The numbered question boxes (src/scripts/question-boxes.js), in the reading's form and in the cart. */
+.q-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The gap between boxes is inside each, so one opens and closes without a jump. */
+.q-box {
+  padding-block-end: 0.75rem;
+}
+
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.q-x {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-inline-end: -0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.q-box textarea {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 4.5rem;
+  margin: 0;
+}
+
+.q-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 2.25rem;
+}
+
+.q-foot .reading-field-count {
+  margin-inline-start: auto;
+}
+
+.q-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.q-add svg {
+  flex: none;
+}
+
+.q-left {
+  color: var(--muted);
+}
+
+.q-over {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.q-add[hidden],
+.q-x[hidden],
+.q-over[hidden] {
+  display: none;
+}

@@ -9,6 +9,9 @@
  * reading whose translation fails keeps its old one; its pages show the English text in a missing language (and are not
  * indexed in it, see src/pages/[lang]/readings/[reading].astro). Archived readings are skipped.
  *
+ * The words a reading's form says in its own way (product_texts.form, migration 0028) are translated the same way, after
+ * the texts: a language is made again when its form_hash is not the hash of the English ones (jsonHash()).
+ *
  * Four readings are translated at a time, each written to D1 as soon as it is done, so a run cut short keeps its work.
  * A run stops starting new readings after TRANSLATE_BUDGET_SECONDS (default 600); the next sync carries on.
  *
@@ -16,7 +19,7 @@
  * CLOUDFLARE_ACCOUNT_ID. Optional --force to translate everything, --only=<id> for one reading.
  */
 import { D1, d1Query } from "./lib/d1.ts";
-import { LANGS, now, textHash, type Lang, type ProductText } from "./lib/products.ts";
+import { jsonHash, LANGS, now, textHash, type Lang, type ProductText } from "./lib/products.ts";
 
 const LANGUAGE_NAMES: Record<Lang, string> = { en: "English", es: "Spanish", tr: "Turkish", ar: "Arabic", ru: "Russian" };
 const TARGETS = LANGS.filter((l) => l !== "en");
@@ -89,6 +92,64 @@ async function translate(id: number, source: ProductText, langs: Lang[]): Promis
   return out;
 }
 
+type FormWords = Record<string, Record<string, string>>;
+
+/** A reading's own form words in all languages; only the languages that came back whole, with every "{n}" in place. */
+async function translateForm(id: number, source: FormWords, langs: Lang[]): Promise<Partial<Record<Lang, FormWords>>> {
+  const raw = await ask(
+    `These are the labels ("l") and hints ("h") of an order form's fields. Translate this JSON object into each of these ` +
+      `languages: ${langs.join(", ")}. Return a JSON object whose keys are exactly ${langs.map((t) => `"${t}"`).join(", ")}; each ` +
+      `value is an object with the same keys as the input. Keep "{n}" (a number) as it is.\n${JSON.stringify(source)}`,
+  );
+  const out: Partial<Record<Lang, FormWords>> = {};
+  for (const lang of langs) {
+    const v = raw[lang] as FormWords | undefined;
+    const words: FormWords = {};
+    let whole = true;
+    for (const [field, own] of Object.entries(source)) {
+      words[field] = {};
+      for (const [key, en] of Object.entries(own)) {
+        const w = v?.[field]?.[key];
+        if (typeof w !== "string" || !w.trim() || en.includes("{n}") !== w.includes("{n}")) whole = false;
+        else words[field]![key] = w.trim();
+      }
+    }
+    if (whole) out[lang] = words;
+    else console.error(`${id} form ${LANGUAGE_NAMES[lang]}: incomplete answer, skipped`);
+  }
+  return out;
+}
+
+/** The forms' own words, where the English changed or a language has none. */
+async function translateForms(force: boolean, only: number | null, deadline: number) {
+  const rows = (await d1Query<{ product_id: number; lang: Lang; form: string | null; form_hash: string | null }>(
+    D1.wizyclub,
+    `SELECT t.product_id, t.lang, t.form, t.form_hash FROM product_texts t JOIN products p ON p.id = t.product_id WHERE p.status != 'archived'`,
+  ))!;
+  let done = 0;
+  for (const en of rows.filter((r) => r.lang === "en" && r.form && (!only || r.product_id === only))) {
+    const hash = jsonHash(en.form!);
+    // (a language without a row has no texts yet: it follows once those are translated)
+    const langs = rows.filter((r) => r.product_id === en.product_id && r.lang !== "en" && (force || !r.form || r.form_hash !== hash)).map((r) => r.lang);
+    if (!langs.length || Date.now() > deadline) continue;
+    try {
+      for (const [lang, words] of Object.entries(await translateForm(en.product_id, JSON.parse(en.form!) as FormWords, langs))) {
+        // only if the English is still the one translated
+        await d1Query(
+          D1.wizyclub,
+          `UPDATE product_texts SET form = ?3, form_hash = ?4, updated_at = ?5 WHERE product_id = ?1 AND lang = ?2
+             AND EXISTS (SELECT 1 FROM product_texts e WHERE e.product_id = ?1 AND e.lang = 'en' AND e.form = ?6)`,
+          [en.product_id, lang, JSON.stringify(words), hash, now(), en.form!],
+        );
+      }
+      done++;
+    } catch (e) {
+      console.error(`${en.product_id} form: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  console.log(`Forms: ${done} translated now`);
+}
+
 interface TextRow extends ProductText { product_id: number; lang: Lang; source_hash: string | null }
 
 async function main() {
@@ -138,6 +199,7 @@ async function main() {
   };
   await Promise.all(Array.from({ length: 4 }, worker));
   console.log(`Translations: ${done} readings translated now, ${failed} failed, ${skipped} left for the next run`);
+  await translateForms(force, only, deadline);
 }
 
 main().catch((e: unknown) => {

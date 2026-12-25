@@ -129,8 +129,8 @@ function drawAnswers() {
   document.getElementById("checkout-answers").replaceChildren(...lines.map((l) =>
     el("div", { class: "checkout-answers-line" },
       lines.length > 1 ? el("h3", { lang: "en", dir: "auto" }, data[l.id].t) : null,
-      el("dl", {}, ...Object.entries(fieldNames).filter(([k]) => l.a?.[k]).map(([k, label]) =>
-        el("div", {}, el("dt", {}, label), el("dd", { dir: "auto" }, l.a[k])))))));
+      el("dl", {}, ...Object.entries(fieldNames).filter(([k]) => l.a?.[k] && !(k === "questions" && data[l.id].q?.m === "off")).map(([k, label]) =>
+        el("div", {}, el("dt", {}, (k === "questions" && data[l.id].q?.l) || label), el("dd", { dir: "auto" }, l.a[k])))))));
 }
 
 /** The discount a promo code gives this cart: on every line, or only on its own reading's lines. A flat discount in

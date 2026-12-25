@@ -7,6 +7,7 @@ import productsFile from "../data/shop/products.json";
 import reviewsFile from "../data/shop/reviews.json";
 import type { Locale } from "../i18n/locales";
 import { saleCut } from "../config/site";
+import type { ListingForm } from "./forms";
 
 export interface ListingImage {
   /** ~570 px wide, for cards. */
@@ -37,6 +38,8 @@ export interface Listing {
   favorites: number | null;
   /** Reading types set in the panel; empty = found from the name (categoriesOf). */
   categories: string[];
+  /** What it asks the client (src/lib/forms.ts); missing = the general form. */
+  form?: ListingForm;
   /** The other languages' words (scripts/translate-products.ts or the panel); a missing one shows the English. */
   texts: Partial<Record<Locale, Omit<ListingText, "lang">>>;
 }

@@ -5,7 +5,8 @@
 // (saved.js): a reading that can no longer be bought on the site (no plan) drops out of the cart.
 // At most MAX_LINES lines: the whole order travels to Whop as one payment, whose metadata holds up to 40 pairs, and each
 // line's answers take up to 9 of them (src/scripts/checkout.js).
-import { questionsFor, roomFor } from "../questions.js";
+import { questionBoxes } from "../question-boxes.js";
+import { questionsFor, roomFor, splitQuestions } from "../questions.js";
 import { closeMenuUnder, el } from "./dom.js";
 import { money } from "./currency.js";
 import { member, memberReady, send, touch } from "./member.js";
@@ -98,7 +99,7 @@ export const cartAdd = (id, qty, answers) =>
 
 /** Lines whose questions stand open in the cart, by key: kept open when the list is drawn again. */
 const asking = new Set();
-const setQty = (k, qty) => cartSet(cartGet().map((l) => (l.k === k ? { ...l, qty: Math.min(maxOf(l.id), Math.max(1, qty)) } : l)));
+const setQty = (k, qty) => { keepWritten(); cartSet(cartGet().map((l) => (l.k === k ? { ...l, qty: Math.min(maxOf(l.id), Math.max(1, qty)) } : l))); };
 /** The questions as written in the cart (an emptied box keeps the old ones). The list is not drawn again: the visitor may
  * be on their way to another button of it. */
 function setQuestions(k, text) {
@@ -111,12 +112,36 @@ function setQuestions(k, text) {
 }
 const removeLine = (k) => cartSet(cartGet().filter((l) => l.k !== k));
 
-/** Under a line of more than one: the questions, to add those the quantity gives. */
+/** How many questions a line has more than its quantity covers (after the quantity went down). */
+const extra = (l) => (data[l.id]?.q?.m ? 0 : Math.max(0, splitQuestions(l.a?.questions).length - questionsFor(l.qty)));
+/** What is written in the open question boxes, by line: read when the cart closes. */
+const written = new Map();
+const keepWritten = () => written.forEach((text, k) => setQuestions(k, text()));
+
+/** Under a line of more than one: the questions, to add those the quantity gives, asked as in the reading's form
+ * (numbered boxes, or one box; data's `q`, src/lib/saved-data.ts). */
 function askBox(l) {
-  const ta = el("textarea", { rows: "4", maxlength: String(roomFor(l.qty)), dir: "auto", "aria-label": drawer.dataset.ask.replace("{n}", String(questionsFor(l.qty))) });
-  ta.value = l.a?.questions ?? "";
-  ta.addEventListener("change", () => setQuestions(l.k, ta.value));
-  const box = el("details", { class: "cart-ask" }, el("summary", {}, el("span", {}, drawer.dataset.ask.replace("{n}", String(questionsFor(l.qty)))), icon(1), icon(0)), ta);
+  const w = drawer.dataset;
+  const q = data[l.id].q ?? {};
+  const one = q.m === "text";
+  const title = one ? q.l ?? w.ask : `${q.l ?? w.ask} ${w.upTo.replace("{n}", String(questionsFor(l.qty)))}`;
+  let body;
+  if (one) {
+    body = el("textarea", { rows: "4", maxlength: String(roomFor(l.qty)), dir: "auto", "aria-label": title });
+    body.value = l.a?.questions ?? "";
+    written.set(l.k, () => body.value);
+  } else {
+    body = el("div", { class: "cart-questions", role: "group", "aria-label": title });
+    const boxes = questionBoxes(body, {
+      qty: l.qty,
+      text: l.a?.questions,
+      words: { item: q.item ?? w.item, add: q.add ?? w.add, left: w.left, over: w.over, remove: w.removeItem },
+      icons: { plus: () => icon(1), cross: () => icon(2) },
+    });
+    written.set(l.k, boxes.value);
+  }
+  body.addEventListener("change", () => setQuestions(l.k, written.get(l.k)()));
+  const box = el("details", { class: "cart-ask" }, el("summary", {}, el("span", {}, title), icon(1), icon(0)), body);
   box.open = asking.has(l.k);
   box.addEventListener("toggle", () => (box.open ? asking.add(l.k) : asking.delete(l.k)));
   return box;
@@ -144,12 +169,20 @@ function drawCount() {
 
 const icon = (i) => drawer.querySelector("#cart-icons").content.children[i].cloneNode(true);
 
+/** Opens a line's questions, softly, once the list is drawn. */
+function openAsk(k) {
+  const box = [...drawer.querySelectorAll(".cart-row")].find((r) => r.dataset.k === k)?.querySelector(".cart-ask");
+  if (box) requestAnimationFrame(() => requestAnimationFrame(() => (box.open = true)));
+  return box;
+}
+
 function drawLines() {
   if (!drawer) return;
   const lines = cartGet();
   const list = drawer.querySelector(".cart-list");
   drawer.querySelector(".cart-empty").hidden = lines.length > 0;
   drawer.querySelector(".cart-foot").hidden = lines.length === 0;
+  written.clear();
   list.replaceChildren(...lines.map((l) => {
     const d = data[l.id];
     if (!d) return "";
@@ -157,12 +190,14 @@ function drawLines() {
     const up = el("button", { type: "button", "aria-label": drawer.dataset.up, title: drawer.dataset.up }, icon(1));
     down.disabled = l.qty <= 1;
     up.disabled = l.qty >= maxOf(l.id);
-    down.addEventListener("click", () => setQty(l.k, l.qty - 1));
-    // one more is three more questions: their box opens at once
+    down.addEventListener("click", () => {
+      setQty(l.k, l.qty - 1);
+      if (cartGet().some((x) => x.k === l.k && extra(x))) openAsk(l.k);
+    });
+    // one more is three more questions: their boxes open at once
     up.addEventListener("click", () => {
       setQty(l.k, l.qty + 1);
-      const box = [...drawer.querySelectorAll(".cart-row")].find((r) => r.dataset.k === l.k)?.querySelector(".cart-ask");
-      if (box) requestAnimationFrame(() => requestAnimationFrame(() => (box.open = true)));
+      openAsk(l.k);
     });
     const remove = el("button", { type: "button", class: "cart-remove", "aria-label": drawer.dataset.remove, title: drawer.dataset.remove }, icon(2));
     remove.addEventListener("click", () => removeLine(l.k));
@@ -178,7 +213,7 @@ function drawLines() {
           d.was != null ? el("s", { class: "price-was" }, money(d.was * l.qty)) : null,
           el("span", { class: "price-now" }, money(d.usd * l.qty))),
         remove),
-      l.qty > 1 ? askBox(l) : null);
+      (l.qty > 1 && d.q?.m !== "off") || extra(l) ? askBox(l) : null);
   }));
   const sum = lines.reduce((s, l) => s + (data[l.id]?.usd ?? 0) * l.qty, 0);
   drawer.querySelector("[data-cart-sub]").textContent = money(sum);
@@ -211,12 +246,17 @@ if (drawer) {
     closeMenuUnder(b);
     openCart();
   }));
+  // more questions than the quantity covers: the extra ones go first
+  drawer.querySelector(".cart-go").addEventListener("click", (e) => {
+    keepWritten();
+    const l = cartGet().find(extra);
+    if (!l) return;
+    e.preventDefault();
+    openAsk(l.k)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
   drawer.querySelector(".drawer-x").addEventListener("click", () => drawer.close());
   drawer.addEventListener("close", () => {
-    drawer.querySelectorAll(".cart-row").forEach((r) => {
-      const ta = r.querySelector(".cart-ask textarea");
-      if (ta) setQuestions(r.dataset.k, ta.value);
-    });
+    keepWritten();
     asking.clear();
   });
   // A click on the dimmed page beside the panel closes it.
