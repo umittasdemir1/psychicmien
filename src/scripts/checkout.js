@@ -5,6 +5,7 @@
 import { el } from "./site/dom.js";
 import { currencyCode, money } from "./site/currency.js";
 import { data } from "./site/saved.js";
+import { call } from "./membership-api.js";
 import { cartGet, cartReady } from "./site/cart.js";
 import { member } from "./site/member.js";
 import { promoLinkCode } from "./site/promo-link.js";
@@ -26,6 +27,12 @@ const totalEl = document.getElementById("checkout-total");
 
 let lines = [];
 let promo = null; // the code taken: { code, entry }
+// A member's own discount (api/src/membership.ts): on by itself, unless a code gives more (Whop takes one code a payment).
+// Its code is made for this member at the payment, and never shown.
+let perk = null; // { code, entry }
+const deal = () => promo ?? perk;
+const discountName = document.getElementById("checkout-discount-name");
+const promoName = discountName.textContent;
 
 const round = (n) => Math.round(n * 100) / 100;
 // Two ways to price the cart: at the sale price (the usual plans), or at the full price (fp: the full-price plans),
@@ -65,11 +72,39 @@ function metadata() {
 /** The least a payment can be (USD): below it Whop offers no way to pay. */
 const MIN_CHARGE = 1;
 /** Whop's form for the cart as it is now (whop-form.js), opened again with a promo code. */
-const openPayment = () => openForm({
-  items: lines.map((l) => ({ plan: fullNow() ? data[l.id].fp : data[l.id].plan, quantity: l.qty })),
-  promoCode: promo?.code,
-  metadata: metadata(),
-});
+async function openPayment() {
+  const mine = perk;
+  if (!promo && mine && !mine.code) {
+    closePayment(); // no form at another price meanwhile
+    mine.asked ??= call("membership/discount", {});
+    try { mine.code = (await mine.asked).code; } catch (e) {
+      console.error("member discount:", e);
+      if (perk !== mine) return;
+      // the total must be what the form charges: without the discount, and said so
+      perk = null;
+      if (!promo) {
+        promoMsg.textContent = promoMsg.dataset.failed;
+        promoMsg.hidden = false;
+        drawTotals();
+      }
+    }
+    if (perk !== mine && perk) return; // the member changed meanwhile: a newer call opens the form
+  }
+  if (!lines.length) return;
+  return openForm({
+    items: lines.map((l) => ({ plan: fullNow() ? data[l.id].fp : data[l.id].plan, quantity: l.qty })),
+    promoCode: deal()?.code,
+    metadata: metadata(),
+  });
+}
+
+/** The member's discount for the cart as it is, or none (no membership running, or too little left to charge). */
+function setPerk() {
+  const percent = (member.on && member.membership?.discount) || 0;
+  const entry = { type: "percent", amount: percent, currency: "usd", product: null };
+  if (!percent || round(subtotalOf(false) - discountOf(entry)) < MIN_CHARGE) perk = null;
+  else if (perk?.entry.amount !== percent) perk = { code: null, entry };
+}
 
 /** The readings, as shop checkouts list them: picture with the quantity on it, name, SKU, price for the line. */
 function drawItems() {
@@ -108,9 +143,11 @@ function discountOf(entry) {
 
 function drawTotals() {
   const sub = subtotal();
-  const discount = promo ? discountOf(promo.entry) : 0;
+  const discount = deal() ? discountOf(deal().entry) : 0;
   document.getElementById("checkout-subtotal").textContent = money(sub);
-  discountRow.hidden = !promo;
+  discountRow.hidden = !deal();
+  discountName.textContent = promo ? promoName : discountName.dataset.member;
+  promoChip.hidden = promoKind.hidden = !promo;
   discountRow.querySelector("[data-discount]").textContent = discount > 0 ? `−${money(discount)}` : "";
   totalEl.textContent = money(Math.max(0, round(sub - discount)));
 }
@@ -149,7 +186,7 @@ function showSummary() {
 let drawn = null;
 function draw() {
   // the same cart again (an answer of the account that changed nothing): Whop's form stays as it is
-  const now = JSON.stringify(cartGet());
+  const now = JSON.stringify([cartGet(), (member.on && member.membership?.discount) || 0]);
   if (now === drawn) return;
   drawn = now;
   lines = cartGet().filter((l) => data[l.id]?.plan);
@@ -161,6 +198,7 @@ function draw() {
     closePayment();
     return;
   }
+  setPerk();
   // A code limited to a reading that left the cart no longer counts.
   if (promo && !lines.some((l) => promo.entry.product === null || products[l.id] === promo.entry.product)) removePromo(false);
   // nor one that no longer suits the cart as it is now (too low, or no longer better than the sale)
@@ -208,12 +246,13 @@ async function findEntry(code) {
  * Why a code cannot be taken for this cart, or null. The total with it is the sale price less the code, or (a code off
  * the full price) the full price less the code. "low": under what Whop can charge, so the form could not be paid;
  * "better": a code off the full price that does not beat the sale price the buyer already has; "invalid": a code off
- * the full price for a reading without a full-price plan yet.
+ * the full price for a reading without a full-price plan yet; "member": it gives no more than the member's own discount.
  */
 function whyNot(entry) {
   if (entry.full && lines.some((l) => !data[l.id].fp)) return "invalid";
   const total = round(subtotalOf(!!entry.full) - discountOf(entry));
   if (total < MIN_CHARGE) return "low";
+  if (perk && total >= round(subtotalOf(false) - discountOf(perk.entry))) return "member";
   return entry.full && total >= subtotalOf(false) ? "better" : null;
 }
 
@@ -255,6 +294,7 @@ document.addEventListener("wizy:currency", () => {
   }
 });
 document.addEventListener("wizy:cart", () => cartReady.then(draw));
+document.addEventListener("wizy:member", () => cartReady.then(draw)); // the member's discount came or went
 cartReady.then(draw, draw);
 // A code brought in a link (?code=…, kept by site/promo-link.js) is tried once the cart is drawn; a member's own
 // coupons arrive with the account, so it is tried again then.
@@ -279,7 +319,7 @@ function drawFx() {
   fxDialog.querySelectorAll(".fx-local").forEach((n) => { n.hidden = !local; });
   fxDialog.querySelector("tbody").replaceChildren(...lines.map((l) =>
     row(l.qty > 1 ? `${data[l.id].t} × ${l.qty}` : data[l.id].t, lineSum(l))));
-  const discount = promo ? discountOf(promo.entry) : 0;
+  const discount = deal() ? discountOf(deal().entry) : 0;
   fxDialog.querySelector("tfoot").replaceChildren(row(fxDialog.dataset.total, Math.max(0, round(subtotal() - discount)), "th"));
   const date = new Intl.DateTimeFormat(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" })
     .format(new Date(`${fxDialog.dataset.fxDate}T12:00:00Z`));

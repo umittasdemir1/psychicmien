@@ -107,7 +107,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   `enabled` is false the pages exist only in `npm run dev` and nothing links to them. `/{lang}/membership/` (the plans, and a member's own part
   above them) and `/{lang}/membership/pay/?plan=`; words in `src/i18n/membership.ts`, `?demo=guest|free|plus|premium|late|leaving` shows
   made-up members in dev. Whop's form is one module for the cart and the membership (`src/scripts/whop-form.js`, `PayForm.astro`,
-  `ConsentBox.astro`). Charged in US dollars only; another plan starts at the next payment, and the page says both.
+  `ConsentBox.astro`). A member's discount on other readings goes on by itself at checkout (a single-use code nobody sees; a coupon takes its
+  place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). Charged in US dollars only; another plan starts at the next payment, and the page says both.
 - **Emails about an order** (user's rule, 2026-12-22: everything that should come by email does), each sent once
   (`sent_mails`, migration 0016): to the buyer in their site language (order received, refund request received,
   refund made; the panel sends the reading, a turned-down refund request) and to `orders@wizyclub.com` in Turkish

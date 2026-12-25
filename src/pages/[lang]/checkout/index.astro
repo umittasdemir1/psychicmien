@@ -10,6 +10,7 @@ import Plus from "@lucide/astro/icons/plus";
 import Minus from "@lucide/astro/icons/minus";
 import X from "@lucide/astro/icons/x";
 import { LOCALES, type Locale } from "../../../i18n/locales";
+import { MEMBERSHIP_WORDS } from "../../../i18n/membership";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
 import { allPromos, productIds } from "../../../lib/whop";
@@ -69,7 +70,7 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
               <input name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={t("checkout.promoPlaceholder")} aria-label={t("checkout.promoPlaceholder")} />
               <button type="submit">{t("checkout.promoApply")}</button>
             </form>
-            <p id="checkout-promo-msg" class="checkout-promo-msg" role="status" data-invalid={t("checkout.promoInvalid")} data-low={t("checkout.promoTooLow")} data-better={t("checkout.promoNoBetter")} hidden>{t("checkout.promoInvalid")}</p>
+            <p id="checkout-promo-msg" class="checkout-promo-msg" role="status" data-invalid={t("checkout.promoInvalid")} data-low={t("checkout.promoTooLow")} data-better={t("checkout.promoNoBetter")} data-member={MEMBERSHIP_WORDS[lang].memberBetter} data-failed={MEMBERSHIP_WORDS[lang].memberFailed} hidden>{t("checkout.promoInvalid")}</p>
             <script type="application/json" id="checkout-promos" set:html={JSON.stringify({ promos: allPromos(), products: productIds() })} />
           </div>
 
@@ -87,7 +88,7 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
             <div><span>{t("checkout.subtotal")}</span><span class="price-now" id="checkout-subtotal"></span></div>
             <div id="checkout-discount" class="checkout-discount" hidden>
               <span>
-                {t("checkout.promoDiscount")}
+                <span id="checkout-discount-name" data-member={MEMBERSHIP_WORDS[lang].memberOff}>{t("checkout.promoDiscount")}</span>
                 <span id="checkout-promo-chip" class="checkout-promo-code">
                   <span data-code></span>
                   <button type="button" aria-label={t("checkout.promoRemove")} title={t("checkout.promoRemove")}><X size={13} stroke-width={2} aria-hidden="true" /></button>

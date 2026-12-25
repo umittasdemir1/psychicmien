@@ -6,6 +6,7 @@ import Minus from "@lucide/astro/icons/minus";
 import Plus from "@lucide/astro/icons/plus";
 import type { Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
+import { MEMBERSHIP_WORDS } from "../../i18n/membership";
 import { useT } from "../../i18n/ui";
 
 interface Props { lang: Locale }
@@ -27,6 +28,7 @@ const t = useT(lang);
   </div>
   <div class="cart-foot" hidden>
     <div class="cart-sub"><span>{t("checkout.subtotal")}</span><span data-cart-sub></span></div>
+    <div class="cart-sub" data-cart-member hidden><span>{MEMBERSHIP_WORDS[lang].memberOff}</span><span></span></div>
     <a class="btn btn-primary btn-lg cart-go" href={localeUrl(lang, "checkout")}>{t("cart.checkout")}</a>
   </div>
   <!-- Icons the script copies into each line. -->

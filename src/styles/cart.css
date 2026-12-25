@@ -258,6 +258,10 @@
   font-size: 1.05rem;
 }
 
+.cart-sub[hidden] {
+  display: none;
+}
+
 .cart-go {
   inline-size: 100%;
 }

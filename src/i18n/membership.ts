@@ -86,6 +86,12 @@ const en = {
   welcome: "Your membership is open",
   errRefused: "The payment provider did not accept this change. Write to {hello}.",
   errOther: "That did not work. Try again in a moment.",
+  // prices and the discount on other readings
+  memberPrice: "Your member price: {price}",
+  premiumPrice: "{price} with Premium",
+  memberOff: "Member discount",
+  memberBetter: "Your member discount is already better than this code.",
+  memberFailed: "Your member discount could not be applied just now. Reload the page before you pay.",
 };
 export type MembershipKey = keyof typeof en;
 type Words = Record<MembershipKey, string>;
@@ -169,6 +175,11 @@ const tr: Words = {
   welcome: "Üyeliğin açıldı",
   errRefused: "Ödeme sağlayıcısı bu değişikliği kabul etmedi. {hello} adresine yaz.",
   errOther: "Olmadı. Biraz sonra yeniden dene.",
+  memberPrice: "Üye fiyatın: {price}",
+  premiumPrice: "Premium üyelere {price}",
+  memberOff: "Üye indirimi",
+  memberBetter: "Üye indirimin bu koddan zaten daha iyi.",
+  memberFailed: "Üye indirimin şu an uygulanamadı. Ödemeden önce sayfayı yenile.",
 };
 
 const es: Words = {
@@ -250,6 +261,11 @@ const es: Words = {
   welcome: "Tu membresía está abierta",
   errRefused: "El proveedor de pagos no aceptó este cambio. Escribe a {hello}.",
   errOther: "No funcionó. Inténtalo de nuevo en un momento.",
+  memberPrice: "Tu precio de miembro: {price}",
+  premiumPrice: "{price} con Premium",
+  memberOff: "Descuento de miembro",
+  memberBetter: "Tu descuento de miembro ya es mejor que este código.",
+  memberFailed: "No se pudo aplicar tu descuento de miembro. Recarga la página antes de pagar.",
 };
 
 const ar: Words = {
@@ -331,6 +347,11 @@ const ar: Words = {
   welcome: "تم فتح عضويتك",
   errRefused: "لم يقبل مزوّد الدفع هذا التغيير. راسلنا على {hello}.",
   errOther: "لم ينجح ذلك. حاول مرة أخرى بعد قليل.",
+  memberPrice: "سعرك كعضو: {price}",
+  premiumPrice: "{price} مع Premium",
+  memberOff: "خصم العضوية",
+  memberBetter: "خصم عضويتك أفضل من هذا الرمز.",
+  memberFailed: "تعذّر تطبيق خصم عضويتك الآن. أعد تحميل الصفحة قبل الدفع.",
 };
 
 const ru: Words = {
@@ -412,6 +433,11 @@ const ru: Words = {
   welcome: "Ваша подписка открыта",
   errRefused: "Платёжный провайдер не принял это изменение. Напишите на {hello}.",
   errOther: "Не получилось. Попробуйте ещё раз чуть позже.",
+  memberPrice: "Ваша цена по подписке: {price}",
+  premiumPrice: "{price} с Premium",
+  memberOff: "Скидка по подписке",
+  memberBetter: "Ваша скидка по подписке уже выгоднее этого кода.",
+  memberFailed: "Скидку по подписке сейчас не удалось применить. Обновите страницу перед оплатой.",
 };
 
 export const MEMBERSHIP_WORDS: Record<Locale, Words> = { en, es, tr, ar, ru };

@@ -106,7 +106,9 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - **0 $'lık sipariş:** bugün siparişler yalnız Whop ödemesinden doğuyor. Hakla alınan sipariş aynı `orders` tablosuna, ödeme türü "okuma hakkı"
   olarak API'den yazılır; e-postaları, sipariş sayfası ve panelde görünüşü aynı kalır. Panelin "İade et"i burada para değil hak iade eder.
 - **Üye indirimi:** ucuz fiyatı sayfaya koymak güvenli değil, üye olmayan da kullanabilir. API üyeliği doğrular ve o ödeme için tek kullanımlık,
-  görünmez bir indirim kodu üretir. Bugünkü "üyeye özel kupon" düzeninin aynısıdır.
+  görünmez bir indirim kodu üretir. Bugünkü "üyeye özel kupon" düzeninin aynısıdır. Whop bir ödemede tek kod alır: başka bir kupon
+  yalnız üye indiriminden daha çok düşürüyorsa onun yerine geçer. Deneme ortamında dolarla ödenince tutar sayfadakiyle kuruşu kuruşuna aynı;
+  başka para biriminde kur çevrimi yüzünden 1 sent oynayabilir (2026-12-25).
 
 ## 8. Aşamalar
 
@@ -137,7 +139,7 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 ### 4. Site
 - [x] 4.1 **[Ben]** `/{dil}/membership/`: üç paket, karşılaştırma, sorular; üyenin paketinde "Mevcut paketin".
 - [x] 4.2 **[Ben]** Üyelik ödeme sayfası: yenilenme tutarı ve günü ödemeden önce açıkça yazar, ayrıca onaylanır.
-- [ ] 4.3 **[Ben]** Okuma sayfasında üye fiyatı; sepette ve ödemede üye indirimi.
+- [x] 4.3 **[Ben]** Okuma sayfasında üye fiyatı; sepette ve ödemede üye indirimi.
 - [x] 4.4 **[Ben]** "Üyeliğim" (üyelik sayfasının başında, menüden açılır): "Okumamı iste" düğmesi, sıradaki okumanın günü, paket, sonraki ödeme, geçmiş, yükselt, iptal et.
 - [ ] 4.5 **[Ben]** Menüde ve ana sayfada kısa tanıtım. Yeri ve görünüşü yapılırken sana gösterilir.
 

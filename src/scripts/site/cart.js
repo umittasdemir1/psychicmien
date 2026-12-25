@@ -180,7 +180,13 @@ function drawLines() {
         remove),
       l.qty > 1 ? askBox(l) : null);
   }));
-  drawer.querySelector("[data-cart-sub]").textContent = money(lines.reduce((sum, l) => sum + (data[l.id]?.usd ?? 0) * l.qty, 0));
+  const sum = lines.reduce((s, l) => s + (data[l.id]?.usd ?? 0) * l.qty, 0);
+  drawer.querySelector("[data-cart-sub]").textContent = money(sum);
+  // a member's discount comes off at checkout by itself (checkout.js)
+  const off = (member.on && member.membership?.discount) || 0;
+  const row = drawer.querySelector("[data-cart-member]");
+  row.hidden = !off;
+  row.lastElementChild.textContent = `−${money(Math.round(sum * off) / 100)}`;
 }
 
 function draw() {

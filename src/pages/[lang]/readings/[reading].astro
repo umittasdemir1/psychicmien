@@ -17,7 +17,8 @@ import ReadingForm from "../../../components/ReadingForm.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl, readingPath, readingUrl } from "../../../i18n/url";
 import { useT, type UiKey } from "../../../i18n/ui";
-import { SALE, SITE, saleOffText } from "../../../config/site";
+import { SALE, SITE, saleOffText, membershipsOn } from "../../../config/site";
+import MemberPrice from "../../../components/MemberPrice.astro";
 import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
 import {
   categoriesOf, imageSized, listingSeoTitle, listingText, formatPrice, listingRating, listings, mainCategory, popularListings, reviews, salePrice,
@@ -200,6 +201,7 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
             </p>
             {/* Only for readings paid on the site: their Whop plan is tax-inclusive. */}
             {onSite && <p class="product-tax">{t("product.taxNote")}</p>}
+            {onSite && usd && membershipsOn && <MemberPrice lang={lang} usd={now.amount} />}
           </div>
           <p class="product-rating">
             {rating != null && <Stars rating={rating} label={t("rating.label", { rating: ratingText })} size={15} />}

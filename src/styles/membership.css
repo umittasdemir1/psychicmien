@@ -246,6 +246,24 @@
   margin: 0;
 }
 
+/* under a reading's price: the Premium price or the member's own, one fading into the other in one place */
+.product-member {
+  display: grid;
+  margin: 0;
+}
+
+.product-member > * {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--text);
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.product-member > [inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* the payment page's summary */
 .ms-sum {
   display: grid;

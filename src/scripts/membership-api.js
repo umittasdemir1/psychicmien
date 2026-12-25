@@ -17,5 +17,5 @@ export async function call(path, body) {
 }
 
 /** Settles once it is known who this is. */
-export const known = Promise.all([memberReady, demo]).then(([, d]) => { if (d) Object.assign(member, d.demoMember()); });
+export const known = Promise.all([memberReady, demo]).then(([, d]) => { if (d) { Object.assign(member, d.demoMember()); document.dispatchEvent(new Event("wizy:member")); } });
 export const signIn = () => document.querySelector(".menu-profile")?.click();
