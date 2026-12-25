@@ -1,6 +1,6 @@
 {
  "source": "wizyclub",
- "syncedAt": "2026-12-25T19:22:45.140Z",
+ "syncedAt": "2026-12-25T20:23:56.921Z",
  "listings": [
   {
    "id": 310012,
@@ -19,6 +19,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [
     "career",
@@ -95,6 +101,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [
     "career",
@@ -200,6 +212,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "soulmate psychic reading",
@@ -268,6 +286,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [
     "coffee"
@@ -344,6 +368,12 @@
     "amount": 10,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 500,
+    "EUR": 9.5,
+    "GBP": 8,
+    "SAR": 45
+   },
    "categories": [
     "timing",
     "tarot"
@@ -419,6 +449,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [
     "love",
     "soulmate",
@@ -492,6 +528,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "love psychic reading",
@@ -564,6 +606,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "career tarot reading",
@@ -633,6 +681,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [
     "career",
@@ -708,6 +762,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "future tarot reading",
@@ -776,6 +836,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [],
    "tags": [
@@ -846,6 +912,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "blind tarot reading",
@@ -913,6 +985,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [],
    "tags": [
@@ -982,6 +1060,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "intuitive reading",
@@ -1049,6 +1133,12 @@
    "price": {
     "amount": 5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 250,
+    "EUR": 4.5,
+    "GBP": 4,
+    "SAR": 25
    },
    "categories": [],
    "tags": [
@@ -1122,6 +1212,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "love and career tarot reading",
@@ -1189,6 +1285,12 @@
    "price": {
     "amount": 5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 250,
+    "EUR": 4.5,
+    "GBP": 4,
+    "SAR": 25
    },
    "categories": [],
    "tags": [
@@ -1259,6 +1361,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "soulmate tarot reading",
@@ -1327,6 +1435,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [],
    "tags": [
@@ -1400,6 +1514,12 @@
     "amount": 25,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 1250,
+    "EUR": 23.5,
+    "GBP": 20,
+    "SAR": 120
+   },
    "categories": [],
    "tags": [
     "how does he feel about me tarot",
@@ -1472,6 +1592,12 @@
     "amount": 5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 250,
+    "EUR": 4.5,
+    "GBP": 4,
+    "SAR": 25
+   },
    "categories": [],
    "tags": [
     "pendulum reading",
@@ -1539,6 +1665,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [],
    "tags": [
@@ -1608,6 +1740,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [],
    "tags": [
@@ -1681,6 +1819,12 @@
     "amount": 17.5,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
+   },
    "categories": [],
    "tags": [
     "relationship psychic reading",
@@ -1753,6 +1897,12 @@
     "amount": 25,
     "currency": "USD"
    },
+   "prices": {
+    "TRY": 1250,
+    "EUR": 23.5,
+    "GBP": 20,
+    "SAR": 120
+   },
    "categories": [],
    "tags": [
     "marriage tarot reading",
@@ -1821,6 +1971,12 @@
    "price": {
     "amount": 17.5,
     "currency": "USD"
+   },
+   "prices": {
+    "TRY": 900,
+    "EUR": 16.5,
+    "GBP": 14,
+    "SAR": 75
    },
    "categories": [
     "career",

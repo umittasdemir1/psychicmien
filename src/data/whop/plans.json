@@ -10,7 +10,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_IGj4Ov4oTL0u6",
       "fullPrice": 25,
-      "sku": "WZ110003"
+      "sku": "WZ110003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_n13a80rSzoJTG",
+          "price": 625,
+          "fullPlan": "plan_hg3DKCn29hqJp",
+          "fullPrice": 1250
+        },
+        "EUR": {
+          "plan": "plan_mo3jfbQy6YW2i",
+          "price": 11.75,
+          "fullPlan": "plan_p0n0nM8i1PgRS",
+          "fullPrice": 23.5
+        },
+        "GBP": {
+          "plan": "plan_m5BWm8DH0kW5R",
+          "price": 10,
+          "fullPlan": "plan_3LHbH86bu5WAO",
+          "fullPrice": 20
+        },
+        "SAR": {
+          "plan": "plan_X6T5rsOg0U4hx",
+          "price": 60,
+          "fullPlan": "plan_7QAVe39sRTGMQ",
+          "fullPrice": 120
+        }
+      }
     },
     "110006": {
       "product": "prod_q7lIbQN62JgSF",
@@ -21,7 +48,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_lcOk07HPdgOkm",
       "fullPrice": 25,
-      "sku": "WZ110006"
+      "sku": "WZ110006",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_EKtpfiAuhwpUA",
+          "price": 625,
+          "fullPlan": "plan_F4E5iYRJazeKL",
+          "fullPrice": 1250
+        },
+        "EUR": {
+          "plan": "plan_bK8d8uLr7mcPM",
+          "price": 11.75,
+          "fullPlan": "plan_ETv1JYZG44h7g",
+          "fullPrice": 23.5
+        },
+        "GBP": {
+          "plan": "plan_PPUa2JJ25c7d5",
+          "price": 10,
+          "fullPlan": "plan_FzyBywCXmwFMw",
+          "fullPrice": 20
+        },
+        "SAR": {
+          "plan": "plan_GfZ4YoUenvUvK",
+          "price": 60,
+          "fullPlan": "plan_UbrjXJ2z35fSZ",
+          "fullPrice": 120
+        }
+      }
     },
     "110008": {
       "product": "prod_FraXoD3XLy643",
@@ -32,7 +86,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_CW71w29G2EYTF",
       "fullPrice": 17.5,
-      "sku": "WZ110008"
+      "sku": "WZ110008",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_aOxrRbEgSpx5c",
+          "price": 450,
+          "fullPlan": "plan_jCptomoVR0u1p",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_vrsEwUAK6UUtU",
+          "price": 8.25,
+          "fullPlan": "plan_DVvMztmAOdJN7",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_6gGZPmBNvaxGA",
+          "price": 7,
+          "fullPlan": "plan_H2Nh5CwdflvPu",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_SbE2PPdFKxG4H",
+          "price": 37.5,
+          "fullPlan": "plan_xYTmkZHAQPdPx",
+          "fullPrice": 75
+        }
+      }
     },
     "110009": {
       "product": "prod_W5YPzoPHHQb7u",
@@ -43,7 +124,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_kPBvA7HeIvHNI",
       "fullPrice": 17.5,
-      "sku": "WZ110009"
+      "sku": "WZ110009",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_LVCitKGuT8Tfe",
+          "price": 450,
+          "fullPlan": "plan_HdR3lV8bqF4e6",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_u0jSVT28b2D8w",
+          "price": 8.25,
+          "fullPlan": "plan_fPq1LLoBq7Jj5",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_OKMmQte6broJO",
+          "price": 7,
+          "fullPlan": "plan_xB0N8WCeRM8ea",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_fyMUyO7dXFDdV",
+          "price": 37.5,
+          "fullPlan": "plan_hCFM8nHeRyYzt",
+          "fullPrice": 75
+        }
+      }
     },
     "110010": {
       "product": "prod_R5plHZ6jCEKPy",
@@ -54,7 +162,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_Mgko9RJHXFQpd",
       "fullPrice": 17.5,
-      "sku": "WZ110010"
+      "sku": "WZ110010",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_OiQ78aJWPwfQR",
+          "price": 450,
+          "fullPlan": "plan_xBeBA9e7XqRO7",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_PyIW1gI4aTEq0",
+          "price": 8.25,
+          "fullPlan": "plan_mTckUQMonhvJh",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_Js2cVr8ZYtYGp",
+          "price": 7,
+          "fullPlan": "plan_qUmeIwN8yOp3n",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_1LFaOehBFz9Ur",
+          "price": 37.5,
+          "fullPlan": "plan_o43wb5D5le5ao",
+          "fullPrice": 75
+        }
+      }
     },
     "120005": {
       "product": "prod_1zKiTAlOeYDKD",
@@ -65,7 +200,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_g1F2rDoNmOwpj",
       "fullPrice": 17.5,
-      "sku": "WZ120005"
+      "sku": "WZ120005",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_e7fYMJW0DxYpx",
+          "price": 450,
+          "fullPlan": "plan_dPnSezZoOGIkO",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_yG9NRUGuKQN6L",
+          "price": 8.25,
+          "fullPlan": "plan_ScsxJC868AzsP",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_Sp7bzc7tXpX7N",
+          "price": 7,
+          "fullPlan": "plan_7xWz2wUdMFeeG",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_myfileaLmFSTK",
+          "price": 37.5,
+          "fullPlan": "plan_Q546NzClWJWwB",
+          "fullPrice": 75
+        }
+      }
     },
     "120009": {
       "product": "prod_poorwg9xmLASj",
@@ -76,7 +238,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_jE738luXGIkrD",
       "fullPrice": 17.5,
-      "sku": "WZ120009"
+      "sku": "WZ120009",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_iikbNmu0FNqOx",
+          "price": 450,
+          "fullPlan": "plan_Uu6O6X9sBdd0n",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_tZcbGEtArphqo",
+          "price": 8.25,
+          "fullPlan": "plan_SWKoLTLQDml7z",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_P7qQarfStgYmU",
+          "price": 7,
+          "fullPlan": "plan_eU7OTrtfX1lqF",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_IZdT3tUk271A0",
+          "price": 37.5,
+          "fullPlan": "plan_p1QMU6H2TMo2i",
+          "fullPrice": 75
+        }
+      }
     },
     "120010": {
       "product": "prod_s9pCP2d0hSoGC",
@@ -87,7 +276,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_oShZvECemX317",
       "fullPrice": 17.5,
-      "sku": "WZ120010"
+      "sku": "WZ120010",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_u7arFrzSCss3h",
+          "price": 450,
+          "fullPlan": "plan_GeNnkn9yR4kbR",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_J6yXM1cvJygqI",
+          "price": 8.25,
+          "fullPlan": "plan_G1bifqXW95giy",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_6sZbaRCOtw2Am",
+          "price": 7,
+          "fullPlan": "plan_k9dwRHgKNbw9s",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_b7nx80nVHDj1G",
+          "price": 37.5,
+          "fullPlan": "plan_p8Jq4x7tPS3zz",
+          "fullPrice": 75
+        }
+      }
     },
     "120011": {
       "product": "prod_twxtn8I2izksm",
@@ -98,7 +314,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_sizmjcP7hg2zB",
       "fullPrice": 17.5,
-      "sku": "WZ120011"
+      "sku": "WZ120011",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_a2ygp9PxnzUgE",
+          "price": 450,
+          "fullPlan": "plan_gkqSupStat3JJ",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_TrYuug9ND9qel",
+          "price": 8.25,
+          "fullPlan": "plan_V14h99UsIrxoH",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_dpUknk1ug0Kyk",
+          "price": 7,
+          "fullPlan": "plan_XzNkfBnA4GoPS",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_eGSgPfz1Evkpj",
+          "price": 37.5,
+          "fullPlan": "plan_pYqs3T7zlMSX6",
+          "fullPrice": 75
+        }
+      }
     },
     "120012": {
       "product": "prod_DWrUdNamo3bEZ",
@@ -109,7 +352,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_LjQYlOGSZyMDM",
       "fullPrice": 17.5,
-      "sku": "WZ120012"
+      "sku": "WZ120012",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_w4XZT4oISOUvO",
+          "price": 450,
+          "fullPlan": "plan_5J85BUJrGI0Ly",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_O7bTXUdxZcTAy",
+          "price": 8.25,
+          "fullPlan": "plan_wFNbqb1l1pxbL",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_W1sIcamBj3suz",
+          "price": 7,
+          "fullPlan": "plan_y0WrFl10TZj0w",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_jQfFBGv7CUCd9",
+          "price": 37.5,
+          "fullPlan": "plan_SKMowO8z4SeIX",
+          "fullPrice": 75
+        }
+      }
     },
     "210003": {
       "product": "prod_0I5J155WV2BSF",
@@ -120,7 +390,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_VvlXHxpb1W2ra",
       "fullPrice": 17.5,
-      "sku": "WZ210003"
+      "sku": "WZ210003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_lJLjPLDGjXD6V",
+          "price": 450,
+          "fullPlan": "plan_KMwby0ygyJ2qB",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_ZJiEtf4bQxIJ1",
+          "price": 8.25,
+          "fullPlan": "plan_ce5ltUjEMBht7",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_bjzJCnBu0oxyW",
+          "price": 7,
+          "fullPlan": "plan_GYSjNLidcpEda",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_2opi2XdrGnt4e",
+          "price": 37.5,
+          "fullPlan": "plan_nG4QLScDYoREf",
+          "fullPrice": 75
+        }
+      }
     },
     "220002": {
       "product": "prod_ZgDl0qenqm2kG",
@@ -131,7 +428,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_H3Xfob1QZEn2L",
       "fullPrice": 17.5,
-      "sku": "WZ220002"
+      "sku": "WZ220002",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_lvq5YOC3zyyIR",
+          "price": 450,
+          "fullPlan": "plan_mRKPqzt3MUo5x",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_jHxYlg90rrPYk",
+          "price": 8.25,
+          "fullPlan": "plan_Qpk0dymuR59iK",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_25quiUvlxbY0G",
+          "price": 7,
+          "fullPlan": "plan_xCCu1E95yeQoN",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_VOCHC15t1Wttk",
+          "price": 37.5,
+          "fullPlan": "plan_V7jqOHABWxDmK",
+          "fullPrice": 75
+        }
+      }
     },
     "310002": {
       "product": "prod_F4WzkCSzMglRY",
@@ -142,7 +466,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_xikFsFyGvq3EK",
       "fullPrice": 17.5,
-      "sku": "WZ310002"
+      "sku": "WZ310002",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_IkdPBCsehh3nn",
+          "price": 450,
+          "fullPlan": "plan_SDnOM6PAsQIKI",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_DtaLicFU7YBb5",
+          "price": 8.25,
+          "fullPlan": "plan_WEkfch6wOIBXt",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_RJMZbPjxeD72X",
+          "price": 7,
+          "fullPlan": "plan_JbUHc1WJfhjfx",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_lhzqkn4nrmjFC",
+          "price": 37.5,
+          "fullPlan": "plan_VHWLuhFD2MjAQ",
+          "fullPrice": 75
+        }
+      }
     },
     "310003": {
       "product": "prod_1P9jQnmeL1RL2",
@@ -153,7 +504,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_cDBkBnfugEzQL",
       "fullPrice": 17.5,
-      "sku": "WZ310003"
+      "sku": "WZ310003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_uEQvOAOxinAW9",
+          "price": 450,
+          "fullPlan": "plan_S9flVbNdjFdnl",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_G1GE8NZijBfMz",
+          "price": 8.25,
+          "fullPlan": "plan_TSJ24U9vKGx7k",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_T1BqhMkapXrW4",
+          "price": 7,
+          "fullPlan": "plan_gyocnrXjRxY99",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_bfRmFHtD2aOBM",
+          "price": 37.5,
+          "fullPlan": "plan_xZPU2Ima7hSIE",
+          "fullPrice": 75
+        }
+      }
     },
     "310012": {
       "product": "prod_YrPrt3IZiHV7M",
@@ -164,7 +542,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_AM3AvATxZIwW4",
       "fullPrice": 17.5,
-      "sku": "WZ310012"
+      "sku": "WZ310012",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_b0m2AGBckTojl",
+          "price": 450,
+          "fullPlan": "plan_7JoTZm6RgJBcc",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_ii7O9LaYXuVxf",
+          "price": 8.25,
+          "fullPlan": "plan_Puot2Sna2xQo6",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_j51s3PlaBTxiE",
+          "price": 7,
+          "fullPlan": "plan_TWznmXVTjtH2E",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_drMnYiYBLB8mc",
+          "price": 37.5,
+          "fullPlan": "plan_FF4wTWWLBBxtR",
+          "fullPrice": 75
+        }
+      }
     },
     "320003": {
       "product": "prod_Rs8fPt7Bu4djh",
@@ -175,7 +580,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_jPFz3bdHUrH0H",
       "fullPrice": 17.5,
-      "sku": "WZ320003"
+      "sku": "WZ320003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_9g1Fb8nRayk3D",
+          "price": 450,
+          "fullPlan": "plan_BTQWkTjGnAgOd",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_chSfYVy1uQEpu",
+          "price": 8.25,
+          "fullPlan": "plan_NBaULHy6p63qp",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_wgX39n1wyaGdh",
+          "price": 7,
+          "fullPlan": "plan_S8zv4Pbimu6Gn",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_BAh8GrkRyGatd",
+          "price": 37.5,
+          "fullPlan": "plan_j8y8YePwPVSIl",
+          "fullPrice": 75
+        }
+      }
     },
     "320010": {
       "product": "prod_S4pbaJWGUSRV1",
@@ -186,7 +618,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_hRbnyKRrogrZM",
       "fullPrice": 17.5,
-      "sku": "WZ320010"
+      "sku": "WZ320010",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_nd5dvJhbS61al",
+          "price": 450,
+          "fullPlan": "plan_cNViyhgUk7sF0",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_f1LqLQHopLdiO",
+          "price": 8.25,
+          "fullPlan": "plan_D3naA95WqFmzL",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_yuwCxAmOgpflX",
+          "price": 7,
+          "fullPlan": "plan_NakZo5TdWy4tp",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_9QnNy7x3cs0MZ",
+          "price": 37.5,
+          "fullPlan": "plan_1oTzpHS7iBaxc",
+          "fullPrice": 75
+        }
+      }
     },
     "320013": {
       "product": "prod_wxl0kOfRsHbue",
@@ -197,7 +656,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_RyZZ4JanYkBcw",
       "fullPrice": 17.5,
-      "sku": "WZ320013"
+      "sku": "WZ320013",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_XIoUiRDZ1HcX8",
+          "price": 450,
+          "fullPlan": "plan_0E9sMYviMG3yR",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_2h48SRWDwGpMD",
+          "price": 8.25,
+          "fullPlan": "plan_D4ruOU5yFXIPf",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_TWqytnrLioPYW",
+          "price": 7,
+          "fullPlan": "plan_j7fcJNbl9B28w",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_tiNWnFBRJ4AVT",
+          "price": 37.5,
+          "fullPlan": "plan_d78kXJ6UgjJl0",
+          "fullPrice": 75
+        }
+      }
     },
     "320014": {
       "product": "prod_Hfhz8hBkDQJTE",
@@ -208,7 +694,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_dZWc8t1e9iCHJ",
       "fullPrice": 17.5,
-      "sku": "WZ320014"
+      "sku": "WZ320014",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_aq2NmDpvJ3xT1",
+          "price": 450,
+          "fullPlan": "plan_ypYlL5KQeABtV",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_d82cff7EuSl85",
+          "price": 8.25,
+          "fullPlan": "plan_BgWgavIbuX5Ls",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_ajhplTa0BGwif",
+          "price": 7,
+          "fullPlan": "plan_3xPgEBOiUm2In",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_B4leuODvfkKwQ",
+          "price": 37.5,
+          "fullPlan": "plan_hibW6STpjXsn1",
+          "fullPrice": 75
+        }
+      }
     },
     "320015": {
       "product": "prod_2dAyaFk9gydSL",
@@ -219,7 +732,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_sOLCo2zcmtz1Y",
       "fullPrice": 17.5,
-      "sku": "WZ320015"
+      "sku": "WZ320015",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_u8igDQaVbF5z3",
+          "price": 450,
+          "fullPlan": "plan_gO3Oi4iOg5OAk",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_6cljLR2DKkIOB",
+          "price": 8.25,
+          "fullPlan": "plan_6uN1ph1LT8VTW",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_j9Di5q8VLtszx",
+          "price": 7,
+          "fullPlan": "plan_cgOLA6aZsayHu",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_sv3HUu4xEwLmG",
+          "price": 37.5,
+          "fullPlan": "plan_uY3OKhu55NYZc",
+          "fullPrice": 75
+        }
+      }
     },
     "330003": {
       "product": "prod_wuhKZWUxLkncD",
@@ -230,7 +770,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_znQLUbu9Jyx7S",
       "fullPrice": 17.5,
-      "sku": "WZ330003"
+      "sku": "WZ330003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_9HETdDuj5yKfJ",
+          "price": 450,
+          "fullPlan": "plan_AbRHI1migU4X1",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_lZexfebHHO10c",
+          "price": 8.25,
+          "fullPlan": "plan_EHa28XpOTC537",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_IAMIaLY3GkEor",
+          "price": 7,
+          "fullPlan": "plan_jP4BNTGGT1nrq",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_2Zz0nYEx2ZHLN",
+          "price": 37.5,
+          "fullPlan": "plan_6eK6DmLzgB9zb",
+          "fullPrice": 75
+        }
+      }
     },
     "410003": {
       "product": "prod_ZdjWKG3CXe375",
@@ -241,7 +808,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_Pu9FClFbbhlAv",
       "fullPrice": 5,
-      "sku": "WZ410003"
+      "sku": "WZ410003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_daITsvYvkL1l3",
+          "price": 125,
+          "fullPlan": "plan_KWFoc7rcZnjFK",
+          "fullPrice": 250
+        },
+        "EUR": {
+          "plan": "plan_PISnDMLmXprta",
+          "price": 2.25,
+          "fullPlan": "plan_a7Yt6RO4DxHW0",
+          "fullPrice": 4.5
+        },
+        "GBP": {
+          "plan": "plan_UpCf7K5Xak7Ze",
+          "price": 2,
+          "fullPlan": "plan_0YGJDxHLU1HCf",
+          "fullPrice": 4
+        },
+        "SAR": {
+          "plan": "plan_AwawjRJ8nxZl5",
+          "price": 12.5,
+          "fullPlan": "plan_xOx9kIXjQuXdG",
+          "fullPrice": 25
+        }
+      }
     },
     "440001": {
       "product": "prod_WCz7PqpEWEGKl",
@@ -252,7 +846,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_aI5K9lhshzCGP",
       "fullPrice": 5,
-      "sku": "WZ440001"
+      "sku": "WZ440001",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_lmBo1mEdQ3mLZ",
+          "price": 125,
+          "fullPlan": "plan_t2sezTdjYGZoF",
+          "fullPrice": 250
+        },
+        "EUR": {
+          "plan": "plan_GK7HU4BpLMWzQ",
+          "price": 2.25,
+          "fullPlan": "plan_xjpMUm6foRDbI",
+          "fullPrice": 4.5
+        },
+        "GBP": {
+          "plan": "plan_nMmMfMSQHIO6G",
+          "price": 2,
+          "fullPlan": "plan_Dkwpwk8nbY24r",
+          "fullPrice": 4
+        },
+        "SAR": {
+          "plan": "plan_89eGCX1UqnEar",
+          "price": 12.5,
+          "fullPlan": "plan_HyigWWCzeVO6w",
+          "fullPrice": 25
+        }
+      }
     },
     "440002": {
       "product": "prod_YIGiaISCmhOBG",
@@ -263,7 +884,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_d8rQAKuIQuW4O",
       "fullPrice": 5,
-      "sku": "WZ440002"
+      "sku": "WZ440002",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_tlMDIGJuPhc95",
+          "price": 125,
+          "fullPlan": "plan_jS8nCVGJbL81A",
+          "fullPrice": 250
+        },
+        "EUR": {
+          "plan": "plan_tqYVf0fQxZ38i",
+          "price": 2.25,
+          "fullPlan": "plan_HIYIcGCzS1imC",
+          "fullPrice": 4.5
+        },
+        "GBP": {
+          "plan": "plan_yUS7NfbBjUzAc",
+          "price": 2,
+          "fullPlan": "plan_zCETYf6Az1V65",
+          "fullPrice": 4
+        },
+        "SAR": {
+          "plan": "plan_5epO8Ao7EvKCj",
+          "price": 12.5,
+          "fullPlan": "plan_L8fFGQBLHSpMm",
+          "fullPrice": 25
+        }
+      }
     },
     "510003": {
       "product": "prod_Wj1ctkMAGWm6n",
@@ -274,7 +922,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_OvX7sRXZj4IvV",
       "fullPrice": 10,
-      "sku": "WZ510003"
+      "sku": "WZ510003",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_MM9Yi2iASqDr0",
+          "price": 250,
+          "fullPlan": "plan_KXthczlWF8cc5",
+          "fullPrice": 500
+        },
+        "EUR": {
+          "plan": "plan_fSIQbM3kkbENL",
+          "price": 4.75,
+          "fullPlan": "plan_oe6ka4uwWwly2",
+          "fullPrice": 9.5
+        },
+        "GBP": {
+          "plan": "plan_Bu93jyzrw3G60",
+          "price": 4,
+          "fullPlan": "plan_XryawKOVnZsMI",
+          "fullPrice": 8
+        },
+        "SAR": {
+          "plan": "plan_xBRpxEoQWkP4y",
+          "price": 22.5,
+          "fullPlan": "plan_OttrWwawqxjNc",
+          "fullPrice": 45
+        }
+      }
     },
     "610004": {
       "product": "prod_uzzb7JzT6G8VR",
@@ -285,7 +960,34 @@
       "taxIncluded": true,
       "fullPlan": "plan_vzM9Pf7b1oJEG",
       "fullPrice": 17.5,
-      "sku": "WZ610004"
+      "sku": "WZ610004",
+      "fixed": true,
+      "other": {
+        "TRY": {
+          "plan": "plan_Wr1t2U2Gxmqeh",
+          "price": 450,
+          "fullPlan": "plan_jA8wy6LRpoFr9",
+          "fullPrice": 900
+        },
+        "EUR": {
+          "plan": "plan_P2kQ8vZCS7R0U",
+          "price": 8.25,
+          "fullPlan": "plan_P6sH0BrMyBo64",
+          "fullPrice": 16.5
+        },
+        "GBP": {
+          "plan": "plan_mdR41lXRWDjTP",
+          "price": 7,
+          "fullPlan": "plan_EPazdyNTRO4o4",
+          "fullPrice": 14
+        },
+        "SAR": {
+          "plan": "plan_kL059jmEJvUmp",
+          "price": 37.5,
+          "fullPlan": "plan_mwHs5IZ0YImdd",
+          "fullPrice": 75
+        }
+      }
     }
   }
 }
