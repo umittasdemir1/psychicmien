@@ -6,10 +6,12 @@
  *     waiting at once, and only for a month whose payment stands. Asked for with one tap, it becomes an order of 0 $.
  *   - a discount on every other reading: a single-use Whop code made for the member at checkout.
  *
- *   GET  /membership             the membership with its history and what an upgrade costs now
+ *   GET  /membership             the membership with its history
  *   POST /membership/start       { tier }: what the payment page needs; refused while one is running
  *   POST /membership/cancel      it does not renew; everything stays until the month ends. /membership/resume takes it back
- *   POST /membership/change      { tier }: up at once (the difference is charged), down at the next payment
+ *   POST /membership/change      { tier }: the plan it moves to at the next payment, up or down; its own plan = stay. Whop does not charge
+ *                                a difference at once for this shop, and changes nothing in a membership billed in another
+ *                                currency: the plans are charged in dollars only (sandbox, 2026-12-25)
  *   POST /membership/reading     { name, love }: uses the waiting reading (the two are kept after the first time)
  *   POST /membership/discount    the code for this member's checkout
  */
@@ -165,20 +167,13 @@ export function membershipFrom(m: Live | undefined | null, now = nowS()) {
   };
 }
 
-/** The difference for the days left of this month, as Whop charges it at an upgrade. */
-export function upgradeCost(m: { period_start: number | null; period_end: number | null }, now = nowS()) {
-  if (!m.period_start || !m.period_end || m.period_end <= m.period_start) return null;
-  const left = Math.min(1, Math.max(0, (m.period_end - now) / (m.period_end - m.period_start)));
-  return Math.round((TIERS.premium.price - TIERS.plus.price) * left * 100) / 100;
-}
-
 async function answer(c: Ctx, u: User) {
   const m = await liveOf(c, u.id);
   const [credits, payments] = await c.env.DB.batch([
     c.env.DB.prepare("SELECT status, given_at AS at, used_at AS used, order_id AS \"order\" FROM credits WHERE user_id = ? ORDER BY given_at DESC, id DESC LIMIT 60").bind(u.id),
     c.env.DB.prepare("SELECT id, usd, refunded, reason, paid_at AS at FROM membership_payments WHERE user_id = ? ORDER BY paid_at DESC LIMIT 60").bind(u.id),
   ]);
-  return json({ membership: membershipFrom(m), upgrade: holds(m) && m.tier === "plus" ? upgradeCost(m) : null, credits: credits.results, payments: payments.results });
+  return json({ membership: membershipFrom(m), credits: credits.results, payments: payments.results });
 }
 
 export const getMembership = signedIn((c, u) => answer(c, u));
@@ -224,14 +219,9 @@ export const changeMembership = signedIn(async (c, u, b) => {
   if (!to) return fail("BAD_REQUEST", "Choose a membership.", 400);
   if (!holds(m)) return fail("NO_MEMBERSHIP", "No membership is running.", 404);
   if (m.cancel_at_end) return fail("CANCELLED", "Take the cancellation back first.", 409);
-  const path = `/memberships/${m.id}`;
-  const unschedule = () => whop(c.env, "PATCH", path, { scheduled_variant_id: null });
-  if (to === m.tier) return m.next_tier ? atWhop(c, u, m, "stay", unschedule, to) : answer(c, u);
-  if (to === "plus") return atWhop(c, u, m, "down", () => whop(c.env, "PATCH", path, { scheduled_variant_id: planOf(c.env, "plus") }), to);
-  return atWhop(c, u, m, "up", async () => {
-    if (m.next_tier) await unschedule();
-    await whop(c.env, "POST", `${path}/change_variant`, { variant_id: planOf(c.env, "premium"), proration_behavior: "charge_now" });
-  }, to);
+  if (to === (m.next_tier ?? m.tier)) return answer(c, u);
+  // null takes a planned move back
+  return atWhop(c, u, m, "change", () => whop(c.env, "PATCH", `/memberships/${m.id}`, { scheduled_variant_id: to === m.tier ? null : planOf(c.env, to) }), to);
 });
 
 /** The waiting reading becomes an order, both in one step: neither can happen without the other, nor twice. */

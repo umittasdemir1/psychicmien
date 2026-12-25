@@ -87,7 +87,7 @@ Sayfada "okuman sıranın önüne geçer" denir; daha kısa bir süre söz veril
 | Üye ol | Ödeme sitenin içinde, sepetten ayrı bir sayfada. Üyelik, Whop ödemeyi doğrulayınca başlar. |
 | İptal | Hesaptan tek düğme. Yenileme durur, ödenen dönemin sonuna kadar her şey açık kalır, sonra Free olur. |
 | Vazgeç | Dönem bitmeden iptal geri alınabilir. |
-| Plus → Premium | Hemen geçer, kalan günlerin farkı alınır; tutar önceden gösterilir. O dönemdeki toplam hak 4'ü geçmez. |
+| Plus → Premium | Sonraki ödeme gününde geçer, o güne kadar vazgeçilebilir (Whop farkı hemen çekmeyi bu hesapta açmıyor; denendi, 2026-12-25). |
 | Premium → Plus | Bir sonraki ödeme gününde geçer. |
 | Ödeme başarısız | Yeni hak verilmez, üyeye haber gider. Ödeme düzelince kaldığı yerden sürer. |
 | Hesabı sil | Önce abonelik iptal edilir; silinen hesaptan para çekilmeye devam etmemeli. |
@@ -119,8 +119,8 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - [x] 0.6 **[Sen]** Üye sayısında sınır yok (2026-12-25).
 
 ### 1. Whop denemesi (müşteri görmez)
-- [ ] 1.0 **[Sen]** Whop'un deneme ortamından (sandbox.whop.com, gerçek para geçmez) bir API anahtarı.
-- [ ] 1.1 **[Ben]** Deneme ortamında doğrula: sitenin içinde abonelik ödemesi, Whop hesabı gerekip gerekmediği, bizim sayfadan iptal,
+- [x] 1.0 **[Sen]** (2026-12-25) Whop'un deneme ortamından (sandbox.whop.com, gerçek para geçmez) bir API anahtarı.
+- [x] 1.1 **[Ben]** (2026-12-25, sonuçlar aşağıda) Deneme ortamında doğrula: sitenin içinde abonelik ödemesi, Whop hesabı gerekip gerekmediği, bizim sayfadan iptal,
       fark ücretiyle yükseltme, başarısız ödeme, gelen olaylar. Bu aşama bitmeden gerisi kesinleşmiş sayılmaz.
 - [ ] 1.2 **[Sen]** O planla küçük bir gerçek ödeme, iptal ve iade.
 
@@ -168,6 +168,10 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 
 - **Yoğunluk:** 50 Premium üye ayda 200 ayrıntılı okuma eder. Sınır konmadı (karar 2026-12-25); bekleyen okuma sayısı panelde görünür.
 - **%50 indirim biterse:** diğer okumalar 17,50 $ olur, üye indirimi de büyür. İndirimi kaldırmadan önce bu plana bakılır.
-- **Whop sınırları:** fark ücretiyle yükseltme, kart ek onay isterse yapılamaz; o zaman yükseltme sonraki ödeme gününe kalır.
+- **Whop sınırları (deneme ortamında görüldü, 2026-12-25):** fark ücretiyle hemen yükseltme kapalı (`variant_change_disabled`), iki yöndeki geçiş
+  de sonraki ödemede. Alıcının para birimine çevrilmiş üyelikte hiçbir paket değişikliği olmuyor: iki plan **yalnız dolarla** açılmalı
+  (`adaptive_pricing_enabled: false`). İptal, geçişi de siler. Doğrulananlar: ödeme, reddedilen kart, iptal, geri alma, geçiş, üye
+  kodu, hemen bitirme. Doğrulanmayanlar: yenileme ve başarısız yenileme (7 günlük iki deneme üyeliği açık, 1 Ocak 2027'de bak), iade
+  (deneme hesabında bakiye yok), Whop'un kendi gönderdiği olaylar.
 
 Kaynak: Whop, üyelikleri değiştirme ve iptal: https://docs.whop.com/developer/guides/memberships

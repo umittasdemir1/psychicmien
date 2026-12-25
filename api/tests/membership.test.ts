@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, test } from "node:test";
 import api from "../src/index.ts";
-import { giveCredits, membershipsDue, syncMembership, upgradeCost } from "../src/membership.ts";
+import { giveCredits, membershipsDue, syncMembership } from "../src/membership.ts";
 import { orderTag } from "../src/store.ts";
 
 const DAY = 86400, SITE = "https://wizyclub.com";
@@ -51,7 +51,6 @@ function world() {
     if (!m) return new Response("", { status: 404 });
     if (method === "PATCH") Object.assign(m, b);
     if (act === "cancel") m.status = "canceled";
-    if (act === "change_variant") m.variant_id = b.variant_id;
     return Response.json(m);
   }) as never;
 
@@ -193,23 +192,22 @@ test("a failed payment stops new readings and the discount until it is paid", as
   assert.deepEqual(x.credits(), ["0 ready"]);
 });
 
-test("up: charged now and never more than four readings in the month; down: at the next payment", async () => {
-  const x = world(), tok = x.user(U1), t = now() - 10 * DAY;
-  x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
-  await x.call(tok, "POST", "/membership/reading", { name: "A", love: "single" });
-  const cost = (await x.call(tok, "GET", "/membership")).body.upgrade;
-  assert.ok(Math.abs(cost - 13 * (20 / 30)) < 0.02, String(cost));
-  const up = await x.call(tok, "POST", "/membership/change", { tier: "premium" });
-  assert.equal(up.body.membership.tier, "premium");
-  assert.match(x.w.calls.at(-1)!, /change_variant .*plan_premium.*charge_now/);
-  for (let d = 10; d < 30; d++) await giveCredits(x.env, x.row(), t + d * DAY + 60);
-  assert.equal(x.credits().length, 4);
-  const down = await x.call(tok, "POST", "/membership/change", { tier: "plus" });
-  assert.deepEqual([down.body.membership.tier, down.body.membership.nextTier], ["premium", "plus"]);
-  const stay = await x.call(tok, "POST", "/membership/change", { tier: "premium" });
-  assert.equal(stay.body.membership.nextTier, null);
-  x.w.refuse = 402; assert.equal((await x.call(tok, "POST", "/membership/change", { tier: "plus" })).status, 409);
-  assert.equal(upgradeCost({ period_start: t, period_end: t + 30 * DAY }, t + 31 * DAY), 0);
+test("another plan starts at the next payment, up or down, and can be taken back until then", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 30 * DAY - 60, t2 = t + 30 * DAY;
+  x.member("mem_1", "plan_plus", t2); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t2, U1);
+  const to = async (tier: string) => (await x.call(tok, "POST", "/membership/change", { tier })).body.membership;
+  let m = await to("premium"); assert.deepEqual([m.tier, m.nextTier, m.discount], ["plus", "premium", 15]);
+  assert.match(x.w.calls.at(-1)!, /PATCH .*"scheduled_variant_id":"plan_premium"/);
+  const asked = x.w.calls.length; await to("premium"); assert.equal(x.w.calls.length, asked); // the same again asks nothing
+  m = await to("plus"); assert.equal(m.nextTier, null);
+  await to("premium");
+  x.w.refuse = 400; assert.equal((await x.call(tok, "POST", "/membership/change", { tier: "plus" })).status, 409); x.w.refuse = 0;
+  // the next month begins as Premium, four readings
+  const t3 = t2 + 30 * DAY; x.member("mem_1", "plan_premium", t3);
+  await x.pay("pay_abcdef2", "mem_1", "plan_premium", t3, U1, { billing_reason: "subscription_cycle" });
+  for (let d = 0; d < 30; d++) await giveCredits(x.env, x.row(), t3 + d * DAY + 60);
+  assert.equal((x.raw.prepare("SELECT COUNT(*) AS n FROM credits WHERE id LIKE ?").get(`mem_1:${t3}:%`) as any).n, 4);
+  assert.deepEqual([x.row().tier, x.row().next_tier], ["premium", null]);
 });
 
 test("a refunded month takes its waiting reading back", async () => {
@@ -236,7 +234,7 @@ test("the member's code: made once, given again until used, marked by the order 
 test("one member never sees or uses another's; a one-time reading at Whop is no membership", async () => {
   const x = world(), other = x.user(U2); x.user(U1); const t = now() - 60;
   x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1);
-  assert.deepEqual((await x.call(other, "GET", "/membership")).body, { membership: null, upgrade: null, credits: [], payments: [] });
+  assert.deepEqual((await x.call(other, "GET", "/membership")).body, { membership: null, credits: [], payments: [] });
   for (const [p, b] of [["cancel", {}], ["reading", { name: "A", love: "single" }], ["discount", {}]] as const) assert.equal((await x.call(other, "POST", `/membership/${p}`, b)).status, 404);
   x.member("mem_9", "plan_reading", t, { status: "completed" });
   assert.equal((await x.event("membership.activated", { id: "mem_9", variant_id: "plan_reading" })).body.ignored, true);
