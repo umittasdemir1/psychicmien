@@ -23,7 +23,7 @@ By using {domain} or ordering a reading you agree to these terms. If you do not 
 ## How a reading works
 
 - **Your question.** When you order, you write your question and any details the reading needs. Clear questions get clear readings.
-- **Written by a real person.** Every question is read and every reading is written personally. Readings are never produced automatically.
+- **How your reading is prepared.** Your reading is prepared for you personally, from your question and the details you give.
 - **Delivery.** Orders placed during our working hours, 12:00–22:00 Türkiye time (UTC+3), are delivered within 1 hour. Orders placed outside those hours are read as soon as the next working day begins. Your reading is sent in writing to your email address.
 - **Coffee cup photos.** For a coffee cup reading you may send photos of your cup. They must be your own photos and show only your cup.
 

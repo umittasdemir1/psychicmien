@@ -23,7 +23,7 @@ Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de
 ## Cómo funciona una lectura
 
 - **Tu pregunta.** Al hacer el pedido, escribes tu pregunta y los datos que necesita la lectura. Las preguntas claras traen lecturas claras.
-- **La escribe una persona real.** Cada pregunta se lee y cada lectura se escribe en persona. Las lecturas nunca se producen de forma automática.
+- **Cómo se prepara tu lectura.** Tu lectura se prepara de forma personal para ti, a partir de tu pregunta y de los datos que das.
 - **Entrega.** Los pedidos hechos en nuestro horario, de 12:00 a 22:00 hora de Turquía (UTC+3), se entregan en 1 hora. Los pedidos hechos fuera de ese horario se leen en cuanto empieza el siguiente día de trabajo. Tu lectura se envía por escrito a tu correo electrónico.
 - **Fotos de la taza de café.** Para una lectura de la taza puedes enviar fotos de tu taza. Deben ser fotos tuyas y mostrar solo tu taza.
 

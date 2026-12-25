@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 41 · Sıradaki yeni numara: 67
+Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 67
 
 ## Senin işlerin
 
@@ -47,10 +47,8 @@ Son güncelleme: 2026-12-25 · Açık iş: 41 · Sıradaki yeni numara: 67
 
 - [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
-- [ ] **40. Gizlilik politikasına yapay zekâ maddesi:** Zamanını sen söylersin.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İstediğin düzen yapıldı (silme, okunmadı, konuya göre resim); telefonda bakman kaldı.
-- [ ] **58. Gizlilik politikasına bildirimler:** Bildirim açan müşterinin hangi bilgisini tuttuğumuz beş dilde yazılacak. En sonda, hepsi birlikte yapılacak.
 - [ ] **61. Uygulamayı kaç kişi kurdu:** Panelde kurulum sayısı ve hangi üyelerin uygulamayı kullandığı görünecek. Sonra bakılacak.
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
 
@@ -63,6 +61,8 @@ Son güncelleme: 2026-12-25 · Açık iş: 41 · Sıradaki yeni numara: 67
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **40. Gizlilik politikası ve şartlar:** okumanın nasıl hazırlandığı ve bilgilerin kimlerce işlendiği beş dilde düzeltildi; panel, okumaları gönderdikten 30 gün sonra siliyor (2026-12-25).
+- [x] **58. Gizlilik politikasına bildirimler:** beş dilde yazıldı (2026-12-25).
 - [x] **2. Abonelik kararı** (2026-12-25): Plus 14,99 $ (ayda 2 okuma), Premium 27,99 $ (ayda 4 okuma); üyelere özel Pusula Okuması, hak birikmez, üye sınırı yok.
 - [x] **66. Sabah burç bildirimi vurucu oldu** (2026-12-25): Üyeye adıyla sesleniyor; günün en çarpıcı konusunu kısa ve merak uyandıran iki satırda söylüyor, beş dilde.
 - [x] **27. Otomatik kuponlar** (2026-12-24): Bekleyen sepet, doğum günü ve uzun süredir gelmeyen üyeye kendiliğinden kod; e-posta yalnız bülteni isteyene gider. Üçü de kapalı bekliyor (65).

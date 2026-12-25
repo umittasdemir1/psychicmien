@@ -23,7 +23,7 @@ updated: 2026-12-25
 ## Bir okuma nasıl hazırlanır
 
 - **Sorun.** Sipariş verirken sorunu ve okumanın gerektirdiği bilgileri yazarsın. Açık sorular açık okumalar getirir.
-- **Gerçek bir kişi yazar.** Her soru gerçek bir kişi tarafından okunur, her okuma kişisel olarak yazılır. Okumalar asla otomatik üretilmez.
+- **Okuman nasıl hazırlanır.** Okuman, sorun ve verdiğin bilgilerle sana özel hazırlanır.
 - **Teslim.** Çalışma saatlerimizde, Türkiye saatiyle 12:00–22:00 (UTC+3) arasında verilen siparişler 1 saat içinde teslim edilir. Bu saatler dışındaki siparişler bir sonraki çalışma gününün başında okunur. Okuman yazılı olarak e-posta adresine gönderilir.
 - **Kahve fincanı fotoğrafları.** Kahve falı için fincanının fotoğraflarını gönderebilirsin. Fotoğraflar senin kendi fotoğrafların olmalı ve yalnızca fincanını göstermelidir.
 

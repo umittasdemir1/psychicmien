@@ -1,7 +1,7 @@
 ---
 title: "Disclaimer"
 description: "What {site} is and is not. Readings are for entertainment and reflection, never medical, psychological, legal or financial advice."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Please read this page before you rely on anything you see on {domain}. It sits alongside our [Terms of service]({terms}), [Privacy policy]({privacy}) and [Refund policy]({refunds}). By using {site} you accept it.
@@ -9,7 +9,7 @@ Please read this page before you rely on anything you see on {domain}. It sits a
 ## In short
 
 - {site} offers personal written readings in tarot, intuitive psychic insight and Turkish coffee cup reading, and free tools such as daily horoscopes and a tarot draw.
-- Every reading is written by a real person. Daily horoscopes and some translations on the site are prepared automatically with the help of our data and service providers, and we say so where it matters.
+- Every reading is prepared for you personally, from your question and the details you give. Daily horoscopes and some translations on the site are prepared automatically with the help of our data and service providers, and we say so where it matters.
 - Readings are for entertainment and personal reflection. They do not predict the future with certainty and they guarantee no outcome.
 - Nothing on {site} is medical, psychological, legal, financial or any other professional advice.
 - Every decision you make after a reading is yours alone.

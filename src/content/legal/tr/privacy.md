@@ -33,7 +33,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 - **Tercihlerin:** site dili, para birimi, iletişim dili, giriş kodunun ne sıklıkla istendiği ve bültenimizi isteyip istemediğin.
 - **Favorilerin, sepetin, siparişlerin ve kuponların**, her cihazda aynı olsun diye. Bunlar tarayıcında değil, yalnızca hesabında tutulur. Giriş yaptığında tarayıcındaki favoriler ve sepet hesabına taşınır ve tarayıcıdan silinir. Sitede ödeme yaptığında ödeme sağlayıcısı siparişi bize bildirir (ne aldığın, ne zaman, tutar, ödeme yöntemi ve durumu; her okuma için gönderdiğin bilgiler de, ödemeden 30 gün sonra silinmek üzere); giriş yapmışsan ya da hesabın ödemedeki e-posta adresini kullanıyorsa *Siparişler* bölümünde görünür. Kuponlar sana verdiğimiz indirim kodlarıdır.
 - **Kabul ettiğin metinler:** hesap açarken kullanım şartlarımızı ve gizlilik politikamızı, her ödemeden önce de kullanım şartlarımızı, iade ve teslimat politikalarımızı kabul edersin. Her kabulün kaydını (metinlerin o günkü hâli ve işaretlediğin cümle, ne zaman, adın, IP adresin ve yaklaşık konumu, kullandığın tarayıcı ve cihaz; bir ödemede bunları ödeme sağlayıcımızın gördüğü hâliyle) tutarız; *Hesabın › Sözleşmeler* bölümünde görünür.
-- **Ücretli üyeliğin**, varsa: paketin, başlangıç, yenilenme ve bitiş günleri, ödemelerin, açılan ve kullandığın okumalar. Pusula Okuması için verdiğin **adı ve ilişki durumunu** üyeliğin sürdükçe saklarız ki her seferinde yeniden sormayalım; üyelik bitince sileriz. Okumayı yazan kişi, sana aynı şeyi tekrarlamamak için önceki siparişlerine bakabilir.
+- **Ücretli üyeliğin**, varsa: paketin, başlangıç, yenilenme ve bitiş günleri, ödemelerin, açılan ve kullandığın okumalar. Pusula Okuması için verdiğin **adı ve ilişki durumunu** üyeliğin sürdükçe saklarız ki her seferinde yeniden sormayalım; üyelik bitince sileriz. Okuman hazırlanırken, aynı şeyleri tekrarlamamak için önceki siparişlerin dikkate alınabilir.
 
 **Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 
@@ -52,7 +52,7 @@ Okumanı yazıp sana ulaştırmak için şunları alırız:
 - **Kahve fincanının fotoğrafları**, kahve falı için göndermeyi seçersen. Fotoğraf göndermek her zaman isteğe bağlıdır.
 - **Sipariş bilgileri:** ne sipariş ettiğin, ne zaman, fiyat, para birimi ve ödemenin yapıldığı ülke.
 
-Bunları yalnızca okumanı hazırlayıp göndermek, okumayla ilgili mesajlarını cevaplamak, iadeleri yürütmek ve kanunun gerektirdiği kayıtları tutmak için kullanırız. Sorunu yalnızca okumanı yazan kişi okur; başka kimseyle paylaşılmaz ve **sorunu, fotoğraflarını ya da okumanı asla veri sağlayıcılarına vermeyiz, otomatik sistemleri eğitmek için kullanmayız.**
+Bunları yalnızca okumanı hazırlayıp göndermek, okumayla ilgili mesajlarını cevaplamak, iadeleri yürütmek ve kanunun gerektirdiği kayıtları tutmak için kullanırız. Okumanı hazırlamak ve siparişini yürütmek için gereken bilgileri (adın, doğum tarihin, soruların gibi) birlikte çalıştığımız yapay zekâ, mesajlaşma ve altyapı hizmetleri bizim adımıza işler. Bu bilgileri satmayız, reklam için kullanmayız.
 
 Lütfen yalnızca sorun için gereken bilgileri paylaş. Sorun başka biriyle ilgiliyse, yalnızca paylaşmaya hakkın olan bilgileri paylaş.
 
@@ -70,6 +70,17 @@ Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdi
 
 **Hesapsız bülten.** Her sayfanın altındaki formdan yalnızca e-posta adresinle de abone olabilirsin. Bunun üzerine onaylaman için bir e-posta göndeririz; listeye ancak içindeki düğmeye dokununca girersin. E-posta adresini, abone olduğun site dilini, ne zaman abone olup onayladığını ve evet ya da hayır kararının kaydını saklarız. Her bültende anında abonelikten çıkma bağlantısı vardır.
 
+## Bildirimler
+
+Bildirimler sen açana kadar kapalıdır ve her türünü kendin seçersin. Bildirimleri açık olan bir cihaz için şunları saklarız:
+
+- tarayıcının o cihaza verdiği bildirim adresi ve anahtarları;
+- site dilin, saat dilimin ve seçtiğin türler;
+- günlük burç yorumunu istersen burcun;
+- o cihazda giriş yaptıysan hesabın.
+
+Bildirimleri tarayıcının kendi bildirim hizmeti (Google, Apple ya da Mozilla'nınki gibi) iletir. Hesabın varsa, bildirimlerini en son ne zaman açtığını ve hangilerini okundu, okunmadı ya da silindi olarak işaretlediğini de saklarız; böylece her cihazda aynı görünürler. Hesabın yoksa bu liste yalnızca tarayıcında durur. Kaç bildirimin gönderildiğini ve açıldığını sayarız, kimin açtığını not etmeyiz.
+
 ## Verileri bizim için kim işliyor
 
 Az sayıda hizmet sağlayıcıyla çalışırız; her biri yalnızca kendi işi için:
@@ -78,7 +89,8 @@ Az sayıda hizmet sağlayıcıyla çalışırız; her biri yalnızca kendi işi 
 - **Ödemeler:** yukarıda anlatılan ödeme sağlayıcısı.
 - **E-posta:** e-postalarımızı ileten ve gelen kutumuzu barındıran sağlayıcı.
 - **Google ile giriş:** Google, yalnızca kullanmayı seçersen.
-- **Yapay zekâ:** ücretsiz rüya yorumlarını yazan sağlayıcı, yalnızca gönderdiğin rüya için.
+- **Yapay zekâ:** ücretsiz rüya yorumları ve yukarıda anlatıldığı gibi okumanın hazırlanması için.
+- **Mesajlaşma:** sipariş bilgilerinin ve okumaların bize ulaştığı hizmet.
 
 Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere senin ülken dışında işleyebilir. Kanunun gerektirdiği yerlerde bunu Avrupa Komisyonu'nun standart sözleşme maddeleri gibi güvencelerle yaparlar. Kanun zorunlu kılmadıkça verilerini başka hiç kimseye vermeyiz.
 
@@ -92,6 +104,7 @@ Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere 
 - **Tarayıcı ayarları:** sen temizleyene kadar cihazında kalır.
 - **Hesapsız bülten:** e-posta adresin abonelikten çıkana kadar listede kalır; hiç onaylanmayan bir adres 30 gün sonra silinir. Abonelikten çıktıktan sonra yalnızca kararının kaydını saklarız ki ona uyulsun.
 - **Ücretsiz rüya yorumu:** rüyanı ve cevabını kaydetmeyiz; o günün yorumunu kullandığına dair not 2 gün sonra silinir.
+- **Bildirimler:** cihazın kaydı, son türü kapattığında, o cihazda giriş yapmışken hesabını sildiğinde ya da cihaza artık ulaşılamadığında silinir. Okundu ve silindi işaretlerin yaklaşık 30 gün sonra silinir.
 
 ## Hakların
 

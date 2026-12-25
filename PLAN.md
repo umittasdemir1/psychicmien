@@ -67,7 +67,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. İkinci hali (2026-12-24): eşit boy satırlar, bütününü açan pencere, kaydırınca sil ve okunmadı,
       konuya göre resimler. Bildirim ayarları iletişim tercihlerine taşındı, her tür ayrı düğme.
       Kalan: kullanıcının bakması.
-- [ ] #58 **[Ben]** Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
+- [x] #58 **[Ben]** (yayınlandı 2026-12-25) Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
       Otomatik kuponlar da eklenecek (#27): doğum tarihi doğum günü koduna, sepetin son değiştiği an bekleyen sepet koduna kullanılır.
       Kullanıcının kararı (2026-12-24): politika en sonda, hepsi bir arada; o zamana kadar sorma.
 - [ ] #61 **[Ben]** Uygulama kurulumlarının sayımı (sonra): uygulama bir cihazda ilk açıldığında bir kez sayılır (iPhone kurulumu haber vermez);
@@ -176,7 +176,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       orders@wizyclub.com'a yeni sipariş, iade, itiraz, okuma yazılamadı, teslim sözü geçti. Her biri bir kez gider.
 - [ ] #6 **[Sen]** Gerçek ödemede orders@'a "Yeni sipariş" ve müşteri adresine "Siparişin için teşekkürler" gelsin.
 - [x] **[Ben]** (2026-12-22) Asistan WizyClub'ın kişisel verilerini de görüyor (`WIZY_PERSONAL` açık, panel D73; sahibin kararı).
-- [ ] #40 **[Sen + Ben]** **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
+- [x] #40 **[Sen + Ben]** (yayınlandı 2026-12-25; panel WizyClub okumalarını 30 gün sonra siler (D83)) **Son adım:** gizlilik politikasına (5 dil) yapay zekâ hizmeti maddesi (asistan zaten açık).
       Acil: politika şu an "sorunu, fotoğraflarını, okumanı veri sağlayıcılara vermeyiz, otomatik sistemleri eğitmekte
       kullanmayız" diyor, oysa paneldeki okuma taslakları (D71) ve asistan bunları yapay zekâ hizmetine gönderiyor.
       Rüya yorumu için madde 2026-12-22'de eklendi; okumalar için eklenecek.

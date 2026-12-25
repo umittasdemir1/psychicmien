@@ -1,7 +1,7 @@
 ---
 title: "Aviso legal"
 description: "Qué es {site} y qué no es. Las lecturas son para entretenimiento y reflexión, nunca asesoramiento médico, psicológico, legal ni financiero."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Lee esta página antes de confiar en cualquier cosa que veas en {domain}. Va junto con nuestras [Condiciones del servicio]({terms}), nuestra [Política de privacidad]({privacy}) y nuestra [Política de reembolso]({refunds}). Al usar {site}, la aceptas.
@@ -9,7 +9,7 @@ Lee esta página antes de confiar en cualquier cosa que veas en {domain}. Va jun
 ## En resumen
 
 - {site} ofrece lecturas personales por escrito de tarot, videncia intuitiva y lectura de la taza de café turco, y herramientas gratuitas como el horóscopo diario y una tirada de tarot.
-- Cada lectura la escribe una persona real. El horóscopo diario y algunas traducciones del sitio se preparan de forma automática con la ayuda de nuestros proveedores de datos y servicios, y lo indicamos donde importa.
+- Cada lectura se prepara de forma personal para ti, a partir de tu pregunta y de los datos que das. El horóscopo diario y algunas traducciones del sitio se preparan de forma automática con la ayuda de nuestros proveedores de datos y servicios, y lo indicamos donde importa.
 - Las lecturas son para entretenimiento y reflexión personal. No predicen el futuro con certeza ni garantizan ningún resultado.
 - Nada en {site} es asesoramiento médico, psicológico, legal, financiero ni de ningún otro tipo profesional.
 - Cada decisión que tomes después de una lectura es solo tuya.

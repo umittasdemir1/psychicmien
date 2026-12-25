@@ -1,7 +1,7 @@
 ---
 title: "Sorumluluk reddi"
 description: "{site} nedir, ne değildir. Okumalar eğlence ve iç gözlem içindir; asla tıbbi, psikolojik, hukuki ya da mali tavsiye değildir."
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 {domain} üzerinde gördüğün herhangi bir şeye güvenmeden önce lütfen bu sayfayı oku. Bu sayfa [Kullanım şartları]({terms}), [Gizlilik politikası]({privacy}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. {site}'ı kullanarak bu sayfayı kabul etmiş olursun.
@@ -9,7 +9,7 @@ updated: 2026-12-18
 ## Kısaca
 
 - {site}; tarot, sezgisel medyumluk ve Türk kahvesi falı alanlarında kişiye özel yazılı okumalar sunar. Ayrıca günlük burç yorumları ve tarot çekimi gibi ücretsiz araçlar da vardır.
-- Her okumayı gerçek bir kişi yazar. Günlük burç yorumları ve sitedeki bazı çeviriler, veri ve hizmet sağlayıcılarımızın yardımıyla otomatik olarak hazırlanır; bunu gerektiği yerde belirtiriz.
+- Her okuma, sorun ve verdiğin bilgilerle sana özel hazırlanır. Günlük burç yorumları ve sitedeki bazı çeviriler, veri ve hizmet sağlayıcılarımızın yardımıyla otomatik olarak hazırlanır; bunu gerektiği yerde belirtiriz.
 - Okumalar eğlence ve iç gözlem içindir. Geleceği kesin olarak söylemez, hiçbir sonucu garanti etmez.
 - {site}'daki hiçbir şey tıbbi, psikolojik, hukuki, mali ya da başka bir alanda profesyonel tavsiye değildir.
 - Bir okumadan sonra verdiğin her karar yalnızca sana aittir.

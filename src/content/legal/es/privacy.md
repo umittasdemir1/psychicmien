@@ -33,7 +33,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 - **Tus preferencias**: idioma del sitio, moneda, idioma de contacto, cada cuánto pedimos un código de acceso y si quieres nuestro boletín.
 - **Tus favoritos, tu carrito, tus pedidos y tus cupones**, para que sean los mismos en todos tus dispositivos. Se guardan solo en tu cuenta, no en tu navegador. Al iniciar sesión, los favoritos y el carrito que tenía tu navegador pasan a tu cuenta y se borran del navegador. Cuando pagas en el sitio, el proveedor de pagos nos comunica el pedido (qué compraste, cuándo, el importe, cómo pagaste y su estado, y lo que enviaste con cada lectura, que se borra 30 días después del pago); aparece en *Pedidos* si habías iniciado sesión o si tu cuenta usa el correo con el que pagaste. Los cupones son los códigos de descuento que te damos.
 - **Los textos que aceptas**: al crear una cuenta aceptas nuestras condiciones de uso y nuestra política de privacidad, y antes de cada pago nuestras condiciones y las políticas de reembolso y de entrega. Guardamos un registro de cada aceptación (los textos tal como estaban ese día y la frase que marcaste, cuándo, tu nombre, la dirección IP y su ubicación aproximada, y el navegador y el dispositivo que usaste; en un pago, tal como los vio nuestro proveedor de pagos), visible en *Tu cuenta › Acuerdos*.
-- **Tu membresía de pago**, si la tienes: tu plan, los días en que empieza, se renueva y termina, tus pagos y las lecturas abiertas y usadas. Guardamos el **nombre y la situación sentimental** que das para la Lectura Brújula mientras dure tu membresía, para no preguntártelo cada vez; los borramos cuando termina. Quien escribe tu lectura puede consultar tus pedidos anteriores para no repetir lo mismo.
+- **Tu membresía de pago**, si la tienes: tu plan, los días en que empieza, se renueva y termina, tus pagos y las lecturas abiertas y usadas. Guardamos el **nombre y la situación sentimental** que das para la Lectura Brújula mientras dure tu membresía, para no preguntártelo cada vez; los borramos cuando termina. Al preparar tu lectura se pueden tener en cuenta tus pedidos anteriores para no repetir lo mismo.
 
 **Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
 
@@ -52,7 +52,7 @@ Para escribir y entregarte tu lectura recibimos:
 - **Fotos de tu taza de café**, si decides enviarlas para una lectura de la taza. Enviar fotos siempre es opcional.
 - **Datos del pedido:** qué pediste, cuándo, el precio, la moneda y el país de tu pago.
 
-Los usamos solo para preparar y enviar tu lectura, responder a tus mensajes sobre ella, tramitar reembolsos y conservar los registros que exige la ley. Tu pregunta la lee solo la persona que escribe tu lectura; no se comparte con nadie más y **nunca damos tu pregunta, tus fotos ni tu lectura a proveedores de datos ni las usamos para entrenar sistemas automáticos.**
+Los usamos solo para preparar y enviar tu lectura, responder a tus mensajes sobre ella, tramitar reembolsos y conservar los registros que exige la ley. Los datos necesarios para preparar tu lectura y gestionar tu pedido (como tu nombre, tu fecha de nacimiento y tus preguntas) los tratan en nuestro nombre los servicios de IA, mensajería e infraestructura con los que trabajamos. No vendemos estos datos ni los usamos para publicidad.
 
 Comparte solo lo necesario para tu pregunta. Si tu pregunta trata de otra persona, comparte solo lo que tengas derecho a compartir.
 
@@ -70,6 +70,17 @@ Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a t
 
 **Boletín sin cuenta.** También puedes suscribirte solo con tu correo en el formulario al final de cada página. Te enviamos un correo para que lo confirmes; solo entras en la lista después de tocar su botón. Guardamos tu correo, el idioma del sitio en que te suscribiste, cuándo te suscribiste y confirmaste, y un registro de tu sí o tu no. Cada boletín tiene un enlace para darte de baja al momento.
 
+## Notificaciones
+
+Las notificaciones están desactivadas hasta que las activas, y tú eliges cada tipo. De un dispositivo con notificaciones activadas guardamos:
+
+- la dirección de notificación y las claves que tu navegador da a ese dispositivo;
+- el idioma del sitio, tu zona horaria y los tipos que elegiste;
+- tu signo del zodiaco, si quieres el horóscopo diario;
+- tu cuenta, si has iniciado sesión en ese dispositivo.
+
+Las entrega el servicio de notificaciones de tu propio navegador (como el de Google, Apple o Mozilla). Si tienes una cuenta, también guardamos cuándo abriste por última vez tus notificaciones y cuáles marcaste como leídas o no leídas o borraste, para que se vean igual en todos tus dispositivos. Sin cuenta, esa lista queda solo en tu navegador. Contamos cuántas notificaciones se enviaron y se abrieron, sin anotar quién las abrió.
+
 ## Quién trata los datos por nosotros
 
 Trabajamos con pocos proveedores de servicios, cada uno solo para su tarea:
@@ -78,7 +89,8 @@ Trabajamos con pocos proveedores de servicios, cada uno solo para su tarea:
 - **Pagos:** el proveedor de pagos descrito arriba.
 - **Correo electrónico:** el proveedor que entrega nuestros correos y aloja nuestra bandeja de entrada.
 - **Inicio de sesión con Google:** Google, solo si eliges usarlo.
-- **IA:** el proveedor que escribe las interpretaciones de sueños gratuitas, solo para el sueño que envías.
+- **IA:** para las interpretaciones de sueños gratuitas y, como se explica arriba, para preparar tu lectura.
+- **Mensajería:** el servicio por el que nos llegan los datos de los pedidos y las lecturas.
 
 Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley lo exige, lo hacen con garantías como las cláusulas contractuales tipo de la Comisión Europea. No damos tus datos a nadie más, salvo que la ley nos obligue.
 
@@ -92,6 +104,7 @@ Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley
 - **Ajustes del navegador:** se quedan en tu dispositivo hasta que los borres.
 - **Boletín sin cuenta:** tu correo sigue en la lista hasta que te des de baja; una dirección que nunca se confirma se borra a los 30 días. Después de darte de baja solo guardamos el registro de tu decisión, para respetarla.
 - **Interpretación de sueños gratis:** no guardamos tu sueño ni su respuesta; la nota de que usaste la interpretación del día se borra a los 2 días.
+- **Notificaciones:** el registro del dispositivo se borra cuando desactivas el último tipo, cuando eliminas tu cuenta con la sesión iniciada en él o cuando ya no se puede llegar al dispositivo. Tus marcas de leído y borrado se eliminan tras unos 30 días.
 
 ## Tus derechos
 

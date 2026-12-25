@@ -33,7 +33,7 @@ An account is optional: everything on the site works without one. If you create 
 - **Your choices**: site language, currency, contact language, how often we ask for a sign-in code, and whether you want our newsletter.
 - **Your favorites, cart, orders and coupons**, so they are the same on every device. They are kept only in your account, not in your browser. When you sign in, the favorites and cart your browser held are moved into your account and removed from the browser. When you pay on the site, the payment provider tells us the order (what you bought, when, the amount, how you paid and its status, and what you sent with each reading, which is deleted 30 days after the payment); it appears under *Orders* if you were signed in, or if your account uses the email you paid with. Coupons are the discount codes we give you.
 - **The texts you accepted**: when you create an account you accept our terms of service and privacy policy, and before each payment our terms, refund and delivery policies. We keep a record of each acceptance (the texts as they read that day and the sentence you ticked, when, your name, the IP address and its approximate place, and the browser and device you used; for a payment, as our payment provider saw them), shown under *Your account › Agreements*.
-- **Your paid membership**, if you have one: your plan, the days it starts, renews and ends, your payments, and the readings opened and used. We keep the **name and relationship status** you give for the Compass Reading while your membership runs, so that we do not ask each time; we delete them when it ends. The person who writes your reading may look at your earlier orders, so as not to repeat the same things.
+- **Your paid membership**, if you have one: your plan, the days it starts, renews and ends, your payments, and the readings opened and used. We keep the **name and relationship status** you give for the Compass Reading while your membership runs, so that we do not ask each time; we delete them when it ends. Your earlier orders may be taken into account when your reading is prepared, so as not to repeat the same things.
 
 **Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
 
@@ -52,7 +52,7 @@ To write and deliver your reading we receive:
 - **Photos of your coffee cup**, if you choose to send them for a coffee cup reading. Sending photos is always optional.
 - **Order details:** what you ordered, when, the price, the currency and the country of your payment.
 
-We use these only to prepare and send your reading, to answer your messages about it, to handle refunds and to keep the records the law requires. Your question is read only by the person who writes your reading; it is not shared with anyone else, and **we never give your question, your photos or your reading to data providers or use them to train automated systems.**
+We use these only to prepare and send your reading, to answer your messages about it, to handle refunds and to keep the records the law requires. The details needed to prepare your reading and handle your order (such as your name, date of birth and questions) are processed on our behalf by the AI, messaging and infrastructure services we work with. We do not sell these details or use them for advertising.
 
 Please only share what is needed for your question. If your question is about another person, share only what you are entitled to share.
 
@@ -70,6 +70,17 @@ We email you about your order: the confirmation, your reading and replies to you
 
 **Newsletter without an account.** You can also sign up with only your email address in the form at the bottom of every page. We then send one email asking you to confirm; you are on the list only after you tap its button. We keep your email address, the site language you signed up in, when you signed up and confirmed, and a record of your yes or no. Every newsletter has a link to unsubscribe at once.
 
+## Notifications
+
+Notifications are off until you turn them on, and you choose each kind yourself. For a device with notifications on we keep:
+
+- the notification address and keys your browser gives that device;
+- the site language, your time zone and the kinds you chose;
+- your zodiac sign, if you want the daily horoscope;
+- your account, if you are signed in on that device.
+
+Your browser's own notification service (such as Google's, Apple's or Mozilla's) delivers them. If you have an account, we also keep when you last opened your notifications and which ones you marked as read or unread or deleted, so that they look the same on every device. Without an account, that list stays only in your browser. We count how many notifications were sent and opened, without noting who opened them.
+
 ## Who handles the data for us
 
 We work with a small number of service providers, each only for its own task:
@@ -78,7 +89,8 @@ We work with a small number of service providers, each only for its own task:
 - **Payments:** the payment provider described above.
 - **Email:** the provider that delivers our emails and our email inbox.
 - **Sign in with Google:** Google, only if you choose to use it.
-- **AI:** the provider that writes the free dream readings, only for the dream you send.
+- **AI:** for the free dream readings and, as described above, to prepare your reading.
+- **Messaging:** the service through which order details and readings reach us.
 
 They may process data outside your country, including in the United States. Where the law requires, they do so under safeguards such as the European Commission's standard contractual clauses. We do not give your data to anyone else unless the law requires us to.
 
@@ -92,6 +104,7 @@ They may process data outside your country, including in the United States. Wher
 - **Browser settings:** they stay on your device until you clear them.
 - **Newsletter without an account:** your email address stays on the list until you unsubscribe; an address never confirmed is deleted after 30 days. After you unsubscribe we keep only the record of your choice, so that it is respected.
 - **Free dream reading:** we do not save your dream or its answer; the note that you used the day's reading is deleted after 2 days.
+- **Notifications:** the device's record is deleted when you turn off the last kind, delete your account while signed in on it, or when the device can no longer be reached. Your read and deleted marks go after about 30 days.
 
 ## Your rights
 
