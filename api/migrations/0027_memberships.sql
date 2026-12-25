@@ -74,7 +74,7 @@ ALTER TABLE orders ADD COLUMN tier TEXT;
 
 -- The members' reading: a product of the catalogue so that orders, emails and the panel know its name, archived so that
 -- it is never on the site, in search or in a cart. The price is never charged.
-INSERT INTO products (id, status, price_cents, position, created_at, updated_at) VALUES (900001, 'archived', 1499, 9999, unixepoch(), unixepoch());
+INSERT INTO products (id, status, price_cents, position, created_at, updated_at) VALUES (900001, 'archived', 1499, 0, unixepoch(), unixepoch());
 INSERT INTO product_texts (product_id, lang, name, detail, description, updated_at) VALUES
   (900001, 'en', 'Compass Reading', 'Love, work, money and the road ahead', 'The reading written for WizyClub members: love, work and money, your path, what to watch out for and what to do.', unixepoch()),
   (900001, 'es', 'Lectura Brújula', 'Amor, trabajo, dinero y tu camino', 'La lectura escrita para los miembros de WizyClub: amor, trabajo y dinero, tu camino, de qué cuidarte y qué hacer.', unixepoch()),

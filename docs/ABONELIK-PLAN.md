@@ -130,9 +130,9 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
       iade, silinen hesap.
 
 ### 3. Panel
-- [ ] 3.1 **[Ben]** WizyClub → Üyelikler: üye listesi, durum süzgeci, hak geçmişi, elle hak verme (nedeni yazılır).
-- [ ] 3.2 **[Ben]** Siparişte ödeme türü, paket, üyenin önceki Pusula okuması, Öncelikli etiketi ve süzgeci.
-- [ ] 3.3 **[Ben]** Sade sayılar: aktif Plus / Premium, aylık gelir, bu ay gelen ve ayrılan, verilen ve kullanılan hak.
+- [x] 3.1 **[Ben]** (2026-12-25, panelin `uyelik` dalında, yayında değil) WizyClub → Üyelikler: üye listesi, durum süzgeci, hak geçmişi, elle hak verme (nedeni yazılır).
+- [x] 3.2 **[Ben]** (2026-12-25, panelin `uyelik` dalında, yayında değil) Siparişte ödeme türü, paket, üyenin önceki Pusula okuması, Öncelikli etiketi ve süzgeci.
+- [x] 3.3 **[Ben]** (2026-12-25, panelin `uyelik` dalında, yayında değil) Sade sayılar: aktif Plus / Premium, aylık gelir, bu ay gelen ve ayrılan, verilen ve kullanılan hak.
 
 ### 4. Site
 - [ ] 4.1 **[Ben]** `/{dil}/membership/`: üç paket, karşılaştırma, sorular; üyenin paketinde "Mevcut paketin".
@@ -168,6 +168,8 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 
 - **Yoğunluk:** 50 Premium üye ayda 200 ayrıntılı okuma eder. Sınır konmadı (karar 2026-12-25); bekleyen okuma sayısı panelde görünür.
 - **%50 indirim biterse:** diğer okumalar 17,50 $ olur, üye indirimi de büyür. İndirimi kaldırmadan önce bu plana bakılır.
+- **Müşteriye söylenecek (Ümit, 2026-12-25):** paket değişikliğinin sonraki ödeme gününde başladığı ve ücretin dolarla çekildiği,
+  ödeme düğmesinin yanında, "Üyeliğim"de, onay e-postasında ve üyelik şartlarında açıkça yazar.
 - **Whop sınırları (deneme ortamında görüldü, 2026-12-25):** fark ücretiyle hemen yükseltme kapalı (`variant_change_disabled`), iki yöndeki geçiş
   de sonraki ödemede. Alıcının para birimine çevrilmiş üyelikte hiçbir paket değişikliği olmuyor: iki plan **yalnız dolarla** açılmalı
   (`adaptive_pricing_enabled: false`). İptal, geçişi de siler. Doğrulananlar: ödeme, reddedilen kart, iptal, geri alma, geçiş, üye
