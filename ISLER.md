@@ -2,6 +2,7 @@
 
 Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen yeter** ("16'yı yap", "39'u kapat").
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
+Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
 Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
@@ -11,7 +12,6 @@ Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
 - [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
 - [ ] **65. Otomatik kuponları aç:** Panel → WizyClub → İndirimler → Otomatik kuponlar; indirimlere bak, istediğini aç.
 - [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
-- [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın). Whop'un deneme ortamı e-posta gönderiyor; hello@ adresiyle bir deneme ödemesi yapılıp kutuya bakılacak.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
@@ -20,6 +20,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
 
 ## Claude'un işleri
 
+- [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın). Whop'un deneme ortamı e-posta gönderiyor; hello@ adresiyle bir deneme ödemesi yapılır, sen kutuya gelen e-postayı söylersin.
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
 - [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.

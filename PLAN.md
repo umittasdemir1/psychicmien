@@ -10,6 +10,9 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 
 ---
 
+**Ödeme denemeleri (Ümit, 2026-12-25):** deneme ortamında (Whop sandbox) yapılabilen her şeyi **[Ben]** orada denerim; kural ve sınırları `AGENTS.md`'de.
+Sıradakiler: #5 makbuz, #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anahtarın iade yetkisi, #19 gerçek telefon, #20 gerçek kesinti, #22 Apple/Google Pay.
+
 ## 1. Şimdi: senin kararların
 
 - [x] #2 **[Sen]** (2026-12-25) Abonelik kararları: `docs/ABONELIK-PLAN.md`, bölüm 0 (Free / Plus / Premium, taslak 2026-12-25). Eski not: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
@@ -36,7 +39,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
       okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
 - [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
-- [ ] #5 **[Sen]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
+- [ ] #5 **[Ben]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
 - [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]

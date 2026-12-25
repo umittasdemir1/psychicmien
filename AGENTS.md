@@ -99,6 +99,10 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (`src/scripts/site/cart.js`, at most 4 lines: Whop takes 40 metadata pairs; each quantity of a reading is 3 questions more and a longer reading, at most 3: `src/scripts/questions.js`, user's choice, 2026-12-24) and are paid together on
   `/{lang}/checkout/` (`src/scripts/checkout.js`, Whop Elements `items`). Only between a price change and its Whop sync
   can a reading not be bought; its page then says to try again in a few minutes.
+- **Payment tests go to Whop's sandbox first** (user's rule, 2026-12-25): whatever it can show (cart, codes, sales, declined card, refund,
+  membership) Claude tries there itself, with `WHOP_SANDBOX_KEY` (`.env.local`), `https://sandbox-api.whop.com/api/v1`, `environment: "sandbox"` in
+  `WhopElements`, Whop's test cards and example.com buyers, in a separate copy of the repo with a local database: never the live key, plans or D1.
+  Not there: Apple/Google Pay, real fees, payouts, the live key's permissions; only those are left to a real payment.
 - **What a reading asks** (user's choice, 2026-12-25, #28): each reading has one of twelve ready forms (D1 `forms`, migration 0028: which of
   the five fields are required, optional or not asked, and their words in five languages) and may change it in the panel (Ürünler →
   "Müşteriye sorulacaklar": `products.form`, `form_fields`, `product_texts.form`, translated by the sync job). Read by `src/lib/forms.ts`
