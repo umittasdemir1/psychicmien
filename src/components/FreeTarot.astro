@@ -35,7 +35,7 @@ import cardBack from "../assets/tarot/back.png";
 import locketArt from "../assets/banners/locket.webp";
 import yesnoArt from "../assets/banners/yesno.webp";
 import loveArt from "../assets/banners/love.webp";
-import coffeeArt from "../assets/banners/coffee.webp";
+import guideArt from "../assets/banners/guide.webp";
 import type { Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT } from "../i18n/ui";
@@ -69,7 +69,7 @@ const spreads = [
   { id: "time", art: locketArt, name: t("tarot.spread.time"), positions: [t("tarot.past"), t("tarot.present"), t("tarot.future")], places: ["past", "present", "future"] as Place[] },
   { id: "yesno", art: yesnoArt, name: t("tarot.spread.yesno"), positions: [t("tarot.card1"), t("tarot.card2"), t("tarot.card3")], places: ["answer", "answer", "answer"] as Place[] },
   { id: "love", art: loveArt, name: t("tarot.spread.love"), positions: [t("tarot.you"), t("tarot.them"), t("tarot.bond")], places: ["you", "them", "bond"] as Place[] },
-  { id: "guide", art: coffeeArt, name: t("tarot.spread.guide"), positions: [t("tarot.situation"), t("tarot.obstacle"), t("tarot.advice")], places: ["situation", "obstacle", "advice"] as Place[] },
+  { id: "guide", art: guideArt, name: t("tarot.spread.guide"), positions: [t("tarot.situation"), t("tarot.obstacle"), t("tarot.advice")], places: ["situation", "obstacle", "advice"] as Place[] },
 ];
 
 // What the script needs, in this language: each card's name (for screen readers: the face shows it but is hidden from

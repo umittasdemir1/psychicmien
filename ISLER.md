@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
+Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 68
 
 ## Senin işlerin
 
@@ -14,7 +14,6 @@ Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
 - [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
-- [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 - [ ] **55. Bildirimleri dene:** WizyClub telefonda çalıştı. Dottie de kasa sesiyle geldi, deneme siparişinin bütün bildirimleri tamam. Kalan: Dottie'yi eşinin telefonunda aç; WizyClub'da günlük burcun sabah 07:30'da geldiğini gör.
 
@@ -60,6 +59,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **14. Kahve falı çizimi** (2026-12-25): Kahve falı sayfalarının üstünde artık fincanlı geniş çizim var; eski harita çizimi ücretsiz tarotta kaldı.
 - [x] **1. Sepet denemesi** (2026-12-25): Whop'un deneme ortamında, gerçek para geçmeden: üç farklı okuma (birinden 2 adet), okumaya bağlı kod, reddedilen kart ve iade doğru çalıştı.
 - [x] **6. Sipariş e-postaları** (2026-12-25): Deneme ödemesinde müşteriye ve orders@ adresine doğru e-postalar hazırlandı; aynı e-postaların kutuya ulaştığı 24 Aralık'taki deneme siparişinde görülmüştü.
 - [x] **28. Okumaya özel form ve indirim** (2026-12-25): Her okumanın kendi formu var; panelden tek bir okumaya indirim verilebiliyor.
