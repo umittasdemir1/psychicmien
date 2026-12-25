@@ -11,7 +11,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 ---
 
 **Ödeme denemeleri (Ümit, 2026-12-25):** deneme ortamında (Whop sandbox) yapılabilen her şeyi **[Ben]** orada denerim; kural ve sınırları `AGENTS.md`'de.
-Sıradakiler: #5 makbuz, #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anahtarın iade yetkisi, #19 gerçek telefon, #20 gerçek kesinti, #22 Apple/Google Pay.
+Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anahtarın iade yetkisi, #19 gerçek telefon, #20 gerçek kesinti, #22 Apple/Google Pay.
 
 ## 1. Şimdi: senin kararların
 
@@ -39,7 +39,7 @@ Sıradakiler: #5 makbuz, #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
       okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
 - [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
-- [ ] #5 **[Sen + Ben]** Tek e-posta bizden (Ümit, 2026-12-25). Sandbox: Whop kendi makbuzunu da gönderiyor (`send_customer_emails`, canlıda da açık). Bizim sipariş ve üyelik ödemesi e-postalarında artık "Ödeme bilgileri" var (`api/src/receipt.ts`). Kalan: ayarı Whop panelinden kapatmak (API anahtarı değiştiremiyor): önce sandbox'ta, bir ödemeyle makbuzun kesildiğini gör, sonra canlıda. [Ödeme 4A]
+- [x] #5 **[Sen + Ben]** (2026-12-25) Tek e-posta bizden: sipariş ve üyelik ödemesi e-postalarında "Ödeme bilgileri" (`api/src/receipt.ts`), yenilemeden bir gün önce hatırlatma (`soon`, `membership-mails.ts`). Whop'un bütün müşteri e-postaları kapalı (Whop paneli → Settings → Checkout → Member emails → All emails; API anahtarı değiştiremiyor), sandbox ve canlıda. Sandbox ödemesinde makbuz gelmediği görüldü. [Ödeme 4A]
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
 - [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
@@ -201,7 +201,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
 - [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme, Whop'un kendi e-postaları): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
-- [ ] #36 Sonra: makbuz tamamen WizyClub'ın, Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
+- [ ] #36 Sonra: Whop ortaklık (affiliate) programı. [5, Ödeme 6.3]
 
 ## 5. İçerik (arama trafiği)
 

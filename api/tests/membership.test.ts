@@ -380,3 +380,19 @@ test("a member's own reading costs nothing: its email has no receipt; a payment 
   await tellMember(y.env, "mem_1", { plus: { price: 14.99 }, premium: { price: 27.99 } });
   assert.equal(y.mails.length, 1); assert.doesNotMatch(y.mails[0].text, /Ödeme bilgileri/);
 });
+
+test("the day before it renews the member is reminded, once a month, with the plan and price to come; never a cancelled one", async () => {
+  const x = world(); x.user(U1); x.user(U2, "en"); const t = now() - 60, end = t + 30 * DAY;
+  const soon = () => x.mails.filter((m) => /yenileniyor|renews on/.test(m.subject));
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_s000001", "mem_1", "plan_plus", t, U1);
+  x.member("mem_2", "plan_plus", t); await x.pay("pay_s000002", "mem_2", "plan_plus", t, U2);
+  await membershipsDue(x.env, end - DAY - 3600); assert.equal(soon().length, 0);
+  // cancelled at Whop without a word to us: read again before the reminder
+  x.w.members.get("mem_2").cancel_at_period_end = true; x.w.members.get("mem_1").scheduled_variant_id = "plan_premium";
+  await membershipsDue(x.env, end - DAY + 60); await membershipsDue(x.env, end - DAY + 1200); await membershipsDue(x.env, end - 60);
+  assert.equal(soon().length, 1); assert.equal(soon()[0].to, "11@x.test");
+  assert.match(soon()[0].text, /Premium üyeliğinin sonraki 30 günü için \$27,99/); assert.doesNotMatch(soon()[0].text, /\{|undefined|NaN|Ödeme bilgileri/);
+  // the next month has its own
+  x.member("mem_1", "plan_premium", end); await x.pay("pay_s000003", "mem_1", "plan_premium", end, U1, { billing_reason: "subscription_cycle" });
+  await membershipsDue(x.env, end + 29 * DAY + 60); assert.equal(soon().length, 2);
+});

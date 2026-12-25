@@ -132,7 +132,7 @@ export async function giveCredits(env: Env, m: Row, now = nowS()) {
   ]);
 }
 
-/** The minute cron: readings that fall due, and memberships to be read again (their month is over, or a day has gone by). */
+/** The minute cron: readings that fall due, and memberships to be read again (their month is over or about to be, or a day has gone by). */
 export async function membershipsDue(env: Env, now = nowS()) {
   const { results } = await env.DB.prepare(`SELECT * FROM memberships WHERE next_credit_at <= ? AND status IN ${LIVE} LIMIT 50`).bind(now).all<Row>();
   for (const m of results) {
@@ -140,7 +140,10 @@ export async function membershipsDue(env: Env, now = nowS()) {
     await tellMember(env, m.id, TIERS);
   }
   const again = await env.DB.prepare(`SELECT id FROM memberships WHERE status IN ${LIVE} AND (synced_at < ?1 - ${DAY} OR (period_end <= ?1 AND synced_at < ?1 - 600)) ORDER BY synced_at LIMIT 10`).bind(now).all<{ id: string }>();
-  for (const { id } of again.results) {
+  // renewing within a day and not told yet: read again first, so that one cancelled meanwhile gets no reminder
+  const soon = await env.DB.prepare(`SELECT m.id FROM memberships m WHERE m.status = 'active' AND m.cancel_at_end = 0 AND m.user_id IS NOT NULL AND m.period_end > ?1 AND m.period_end <= ?1 + ${DAY}
+    AND m.synced_at < ?1 - 600 AND NOT EXISTS (SELECT 1 FROM sent_mails s WHERE s.key = 'ms:soon:' || m.id || ':' || m.period_start) LIMIT 10`).bind(now).all<{ id: string }>();
+  for (const id of new Set([...again.results, ...soon.results].map((r) => r.id))) {
     await refreshMembership(env, id, null, now).catch((e) => console.error("membership sync", e instanceof Error ? e.message : String(e)));
   }
 }
@@ -149,7 +152,7 @@ export async function membershipsDue(env: Env, now = nowS()) {
 export async function refreshMembership(env: Env, id: string, userId: string | null = null, now = nowS()) {
   const m = await syncMembership(env, id, userId, now);
   if (m) await giveCredits(env, m, now);
-  await tellMember(env, id, TIERS);
+  await tellMember(env, id, TIERS, now);
 }
 
 // ---------- the member's side ----------

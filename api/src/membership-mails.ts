@@ -1,6 +1,7 @@
 /**
  * The emails about a membership, to the member in their contact language: started, renewed, payment failed, another plan
- * chosen, cancelled, ended, and a new reading open in the middle of the month. They are worked out from how the
+ * chosen, cancelled, ended, a new reading open in the middle of the month, and the day before it renews (Whop's own
+ * reminder is off with its other customer emails, 2026-12-25). They are worked out from how the
  * membership stands now, not from who changed it (the site, the panel or Whop), and each goes out once (sent_mails).
  * Prices are always in US dollars, and an email about money says so.
  */
@@ -10,7 +11,7 @@ import { whop } from "./whop.ts";
 
 type Tier = "plus" | "premium";
 type Mail = { subject: string; title: string; lines: string[]; button: string };
-type Words = { why: string; started: Mail; renewed: Mail; late: Mail; change: Mail; cancelled: Mail; ended: Mail; ready: Mail; reply: string };
+type Words = { why: string; started: Mail; renewed: Mail; late: Mail; change: Mail; cancelled: Mail; ended: Mail; ready: Mail; soon: Mail; reply: string };
 const TAG: Record<Lang, string> = { en: "en-US", es: "es-ES", tr: "tr-TR", ar: "ar", ru: "ru-RU" };
 export const NAME: Record<Tier, string> = { plus: "Plus", premium: "Premium" };
 
@@ -43,6 +44,9 @@ const W: Record<Lang, Words> = {
     ready: { subject: "Your new Compass Reading is open", title: "Your new Compass Reading is open", button: "Ask for my reading", lines: [
       "Ask for it on your membership page and it comes by email.",
       "One reading waits at most. If you have not asked for it when the next is due, the next one is not added."] },
+    soon: { subject: "Your membership renews on {date}", title: "Your membership renews on {date}", button: "My membership", lines: [
+      "On {date} {price} is charged for your {plan} membership, in US dollars, for the next 30 days.",
+      "If you want to stay, there is nothing to do. You can change your plan or cancel on your membership page before then."] },
   },
   es: {
     why: "Recibiste este correo porque tienes una membresía en {brand}.",
@@ -72,6 +76,9 @@ const W: Record<Lang, Words> = {
     ready: { subject: "Tu nueva Lectura Brújula está disponible", title: "Tu nueva Lectura Brújula está disponible", button: "Pedir mi lectura", lines: [
       "Pídela en la página de tu membresía y llegará a tu correo.",
       "Como máximo te espera una lectura. Si no la has pedido cuando toca la siguiente, esa no se añade."] },
+    soon: { subject: "Tu membresía se renueva el {date}", title: "Tu membresía se renueva el {date}", button: "Mi membresía", lines: [
+      "El {date} se cobrarán {price} por tu membresía {plan}, en dólares estadounidenses, por los próximos 30 días.",
+      "Si quieres seguir, no tienes que hacer nada. Antes de ese día puedes cambiar de plan o cancelar en la página de tu membresía."] },
   },
   tr: {
     why: "Bu e-postayı {brand}’da üyeliğin olduğu için aldın.",
@@ -101,6 +108,9 @@ const W: Record<Lang, Words> = {
     ready: { subject: "Yeni Pusula Okuman açıldı", title: "Yeni Pusula Okuman açıldı", button: "Okumamı iste", lines: [
       "Üyelik sayfandan iste, e-postana gelsin.",
       "En fazla bir okuma seni bekler. Sıradakinin günü geldiğinde bunu istemediysen yenisi eklenmez."] },
+    soon: { subject: "Üyeliğin {date} günü yenileniyor", title: "Üyeliğin {date} günü yenileniyor", button: "Üyeliğim", lines: [
+      "{date} günü {plan} üyeliğinin sonraki 30 günü için {price} çekilecek (ABD doları).",
+      "Devam etmek istiyorsan bir şey yapman gerekmez. O güne kadar üyelik sayfandan paketini değiştirebilir ya da iptal edebilirsin."] },
   },
   ar: {
     why: "وصلتك هذه الرسالة لأن لديك عضوية على {brand}.",
@@ -130,6 +140,9 @@ const W: Record<Lang, Words> = {
     ready: { subject: "قراءة البوصلة الجديدة متاحة", title: "قراءة البوصلة الجديدة متاحة", button: "اطلب قراءتي", lines: [
       "اطلبها من صفحة عضويتك وستصلك عبر البريد الإلكتروني.",
       "تنتظرك قراءة واحدة على الأكثر. إذا لم تطلبها قبل موعد التالية فلن تُضاف التالية."] },
+    soon: { subject: "تتجدد عضويتك في {date}", title: "تتجدد عضويتك في {date}", button: "عضويتي", lines: [
+      "في {date} سيُخصم {price} بالدولار الأمريكي مقابل عضوية {plan} عن الثلاثين يومًا التالية.",
+      "إذا أردت الاستمرار فلا حاجة إلى أي إجراء. يمكنك قبل ذلك اليوم تغيير باقتك أو إلغاء العضوية من صفحة عضويتك."] },
   },
   ru: {
     why: "Вы получили это письмо, потому что у вас есть подписка на {brand}.",
@@ -159,6 +172,9 @@ const W: Record<Lang, Words> = {
     ready: { subject: "Открыто новое чтение «Компас»", title: "Открыто новое чтение «Компас»", button: "Запросить чтение", lines: [
       "Запросите его на странице подписки, и оно придёт на почту.",
       "Вас ждёт не больше одного чтения. Если вы не запросите его к сроку следующего, следующее не добавится."] },
+    soon: { subject: "Ваша подписка продлится {date}", title: "Ваша подписка продлится {date}", button: "Моя подписка", lines: [
+      "{date} за подписку {plan} на следующие 30 дней спишется {price} (в долларах США).",
+      "Если хотите остаться, ничего делать не нужно. До этого дня можно сменить тариф или отменить подписку на странице подписки."] },
   },
 };
 
@@ -174,7 +190,7 @@ async function receiptAt(env: Env, id: string, lang: Lang) {
 }
 
 /** Tells the member what they have not been told yet about this membership. Never throws: nothing waits for an email. */
-export async function tellMember(env: Env, id: string, prices: Record<Tier, { price: number }>) {
+export async function tellMember(env: Env, id: string, prices: Record<Tier, { price: number }>, now = Math.floor(Date.now() / 1000)) {
   try {
     const month = "p.membership_id = m.id AND p.paid_at >= m.period_start - 86400 AND p.refunded < p.usd - 0.005 AND COALESCE(p.reason, '') <> 'variant_change' ORDER BY p.paid_at DESC LIMIT 1";
     const m = await env.DB.prepare(`SELECT m.id, m.tier, m.status, m.period_start AS start, m.period_end AS until, m.cancel_at_end AS cancel, m.next_tier AS next, m.manage_url AS manage,
@@ -187,7 +203,7 @@ export async function tellMember(env: Env, id: string, prices: Record<Tier, { pr
     const lang = langOf(m.lang), w = W[lang];
     const day = m.until ? new Intl.DateTimeFormat(TAG[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(m.until * 1000)).replace(/\s*г\.$/, "") : ""; // Russian's "г." would end the sentence twice
     const v: Record<string, string> = {
-      brand: env.MAIL_NAME, tier: NAME[m.tier], next: m.next ? NAME[m.next] : "", date: day,
+      brand: env.MAIL_NAME, tier: NAME[m.tier], next: m.next ? NAME[m.next] : "", plan: NAME[m.next ?? m.tier], date: day,
       price: money(prices[m.next ?? m.tier].price, "usd", lang), paid: money(m.paid ?? prices[m.tier].price, "usd", lang),
     };
     const page = `${env.SITE_ORIGIN}/${lang}/membership/`;
@@ -206,6 +222,8 @@ export async function tellMember(env: Env, id: string, prices: Record<Tier, { pr
     if (m.credit && !m.credit.endsWith(":0")) await tell(`ready:${m.credit}`, w.ready);
     if (m.cancel) await tell(`cancel:${m.id}`, w.cancelled);
     else if (m.next) await tell(`change:${m.id}:${m.next}`, w.change);
+    // named by the month's start, which stays the same however often it is read again
+    if (!m.cancel && m.until && m.until > now && m.until <= now + 86400) await tell(`soon:${m.id}:${m.start}`, w.soon);
   } catch (e) {
     console.error("membership mail", e instanceof Error ? e.message : String(e));
   }

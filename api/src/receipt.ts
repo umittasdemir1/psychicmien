@@ -1,5 +1,5 @@
 /**
- * The receipt in our own emails (order received, membership started or renewed). Whop's customer emails are to be off
+ * The receipt in our own emails (order received, membership started or renewed). Whop's customer emails are off
  * (user's choice, 2026-12-25: one email, ours), so what its receipt said stands here: the amount, the tax in it, the
  * card, the day, the payment's number, the name on the card statement and who the seller is on paper (Whop is the
  * merchant of record), under the title "Payment details", not "Receipt" (user's choice). All of it is read from the payment at Whop, in the currency the buyer paid in.

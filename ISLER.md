@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 68
+Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 68
 
 ## Senin işlerin
 
@@ -19,7 +19,6 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 68
 
 ## Claude'un işleri
 
-- [ ] **5. Tek e-posta bizden gitsin:** Denendi: Whop müşteriye kendi makbuzunu da gönderiyor. Artık bizim e-postamızda ödeme bilgileri de var (tutar, vergi, kart, tarih). Kalan: Whop'un e-postalarını önce deneme hesabında, sonra gerçek hesapta kapatmak.
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
 - [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.
@@ -37,8 +36,8 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 68
 - [ ] **32. Üyelik için otomatik testler:** Giriş kodu, deneme sınırı, Google girişi, silinen hesap.
 - [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
-- [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır) ve Whop'un kendi e-postaları.
-- [ ] **36. Kendi makbuzumuz, ortaklık programı:** Daha sonra.
+- [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır).
+- [ ] **36. Ortaklık programı:** Daha sonra.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
 ## Birlikte
@@ -59,6 +58,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 68
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **5. Tek e-posta bizden** (2026-12-25): Whop'un müşteriye gönderdiği e-postalar kapatıldı; ödeme bilgileri bizim e-postamızda. Üyelik yenilenmeden bir gün önce hatırlatma e-postası da eklendi.
 - [x] **14. Kahve falı çizimi** (2026-12-25): Kahve falı sayfalarının üstünde artık fincanlı geniş çizim var; eski harita çizimi ücretsiz tarotta kaldı.
 - [x] **1. Sepet denemesi** (2026-12-25): Whop'un deneme ortamında, gerçek para geçmeden: üç farklı okuma (birinden 2 adet), okumaya bağlı kod, reddedilen kart ve iade doğru çalıştı.
 - [x] **6. Sipariş e-postaları** (2026-12-25): Deneme ödemesinde müşteriye ve orders@ adresine doğru e-postalar hazırlandı; aynı e-postaların kutuya ulaştığı 24 Aralık'taki deneme siparişinde görülmüştü.
