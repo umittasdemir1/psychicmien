@@ -10,7 +10,7 @@ Every reading on {site} is written for you and delivered in writing. Nothing is 
 
 - **Orders placed between 12:00 and 22:00 Türkiye time (UTC+3)** are delivered within 1 hour.
 - **Orders placed outside those hours** are delivered at the start of the next working day.
-- **Your reading is sent in writing** to the email address you pay with. A PDF copy is available on request, at no extra cost.
+- **Your reading is sent in writing** to the email address you pay with.
 
 ## When your reading is delivered
 

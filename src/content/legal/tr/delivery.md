@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 - **Türkiye saatiyle (UTC+3) 12:00–22:00 arasında verilen siparişler** 1 saat içinde teslim edilir.
 - **Bu saatler dışında verilen siparişler** bir sonraki iş gününün başında teslim edilir.
-- **Okuman yazılı olarak**, ödeme yaptığın e-posta adresine gönderilir. İstersen ücretsiz PDF kopyası da alırsın.
+- **Okuman yazılı olarak**, ödeme yaptığın e-posta adresine gönderilir.
 
 ## Okuman ne zaman teslim edilir
 

@@ -41,7 +41,7 @@ const fields = [
   { name: "questions", max: roomFor(1), rows: 4, state: ask === "off" ? "off" : "req" },
   { name: "second", max: 512, rows: 2, state: states.second },
 ] as const;
-const askHint = `${hint("questions")} ${t("form.pdf")}`.trim();
+const askHint = hint("questions");
 const quantityNote = ask === "list" ? word("questions", "qty") ?? t("form.quantityNote") : t("form.quantityLonger");
 ---
 

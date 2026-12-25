@@ -23,7 +23,7 @@
      },
      "questions": {
       "l": "Your questions",
-      "h": "Ask up to {n} questions about love, work, money, a decision or a person."
+      "h": "You can ask {n} questions in this reading: love, work, money, a decision or a person."
      },
      "second": {
       "l": "Second person",
@@ -45,7 +45,7 @@
      },
      "questions": {
       "l": "Tus preguntas",
-      "h": "Haz hasta {n} preguntas sobre amor, trabajo, dinero, una decisión o una persona."
+      "h": "En esta lectura puedes hacer {n} preguntas: amor, trabajo, dinero, una decisión o una persona."
      },
      "second": {
       "l": "Segunda persona",
@@ -67,7 +67,7 @@
      },
      "questions": {
       "l": "Soruların",
-      "h": "Aşk, iş, para, bir karar ya da bir kişi hakkında en çok {n} soru sor."
+      "h": "Bu okumada {n} soru sorabilirsin: aşk, iş, para, bir karar ya da bir kişi."
      },
      "second": {
       "l": "İkinci kişi",
@@ -89,7 +89,7 @@
      },
      "questions": {
       "l": "أسئلتك",
-      "h": "اسأل عن الحب أو العمل أو المال أو قرار أو شخص. عدد الأسئلة: حتى {n}."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة: عن الحب أو العمل أو المال أو قرار أو شخص."
      },
      "second": {
       "l": "شخص ثانٍ",
@@ -111,7 +111,7 @@
      },
      "questions": {
       "l": "Ваши вопросы",
-      "h": "Спросите о любви, работе, деньгах, решении или человеке. Вопросов: до {n}."
+      "h": "Вы можете спросить о любви, работе, деньгах, решении или человеке. Вопросов в этом раскладе: {n}."
      },
      "second": {
       "l": "Второй человек",
@@ -130,7 +130,7 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Ask up to {n} questions about your love life."
+      "h": "You can ask {n} questions about your love life in this reading."
      },
      "second": {
       "h": "If you have someone in mind, add their name, gender and date of birth if you know it"
@@ -138,7 +138,7 @@
     },
     "es": {
      "questions": {
-      "h": "Haz hasta {n} preguntas sobre tu vida amorosa."
+      "h": "En esta lectura puedes hacer {n} preguntas sobre tu vida amorosa."
      },
      "second": {
       "h": "Si piensas en alguien, añade su nombre, género y fecha de nacimiento si la sabes"
@@ -146,7 +146,7 @@
     },
     "tr": {
      "questions": {
-      "h": "Aşk hayatınla ilgili en çok {n} soru sor."
+      "h": "Bu okumada aşk hayatınla ilgili {n} soru sorabilirsin."
      },
      "second": {
       "h": "Aklında biri varsa adını, cinsiyetini ve biliyorsan doğum tarihini ekle"
@@ -154,7 +154,7 @@
     },
     "ar": {
      "questions": {
-      "h": "اسأل عن حياتك العاطفية. عدد الأسئلة: حتى {n}."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة عن حياتك العاطفية."
      },
      "second": {
       "h": "إذا كان في بالك شخص، أضف اسمه وجنسه وتاريخ ميلاده إن كنت تعرفه"
@@ -162,7 +162,7 @@
     },
     "ru": {
      "questions": {
-      "h": "Спросите о своей личной жизни. Вопросов: до {n}."
+      "h": "Вы можете спросить о своей личной жизни. Вопросов в этом раскладе: {n}."
      },
      "second": {
       "h": "Если вы думаете о ком-то, добавьте его имя, пол и дату рождения, если знаете"
@@ -180,7 +180,7 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Ask up to {n} questions about this person. In the first one, also say what there is between you now."
+      "h": "You can ask {n} questions about this person in this reading. In the first one, please also say what there is between you now."
      },
      "second": {
       "h": "The person you ask about: their name, and their gender and date of birth if you know it"
@@ -188,7 +188,7 @@
     },
     "es": {
      "questions": {
-      "h": "Haz hasta {n} preguntas sobre esta persona. En la primera, di también qué hay entre vosotros ahora."
+      "h": "En esta lectura puedes hacer {n} preguntas sobre esta persona. En la primera, cuenta también qué hay entre vosotros ahora."
      },
      "second": {
       "h": "La persona por la que preguntas: su nombre, y su género y fecha de nacimiento si la sabes"
@@ -196,7 +196,7 @@
     },
     "tr": {
      "questions": {
-      "h": "Bu kişi hakkında en çok {n} soru sor. İlkinde şu an aranızda ne olduğunu da yaz."
+      "h": "Bu okumada bu kişi hakkında {n} soru sorabilirsin. İlk soruda şu an aranızda ne olduğunu da yazar mısın?"
      },
      "second": {
       "h": "Sorduğun kişi: adı, biliyorsan cinsiyeti ve doğum tarihi"
@@ -204,7 +204,7 @@
     },
     "ar": {
      "questions": {
-      "h": "اسأل عن هذا الشخص. عدد الأسئلة: حتى {n}. وفي السؤال الأول اذكر أيضًا ما بينكما الآن."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة عن هذا الشخص. وفي السؤال الأول اذكر أيضًا ما بينكما الآن من فضلك."
      },
      "second": {
       "h": "الشخص الذي تسأل عنه: اسمه، وجنسه وتاريخ ميلاده إن كنت تعرفه"
@@ -212,7 +212,7 @@
     },
     "ru": {
      "questions": {
-      "h": "Спросите об этом человеке. Вопросов: до {n}. В первом напишите и о том, что между вами сейчас."
+      "h": "Вы можете спросить об этом человеке. Вопросов в этом раскладе: {n}. В первом, пожалуйста, напишите и о том, что между вами сейчас."
      },
      "second": {
       "h": "Человек, о котором вы спрашиваете: имя, а также пол и дата рождения, если знаете"
@@ -230,7 +230,7 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "What do you want to know about the person meant for you, or about marriage? Up to {n} questions."
+      "h": "You can ask {n} questions in this reading, about the person meant for you or about marriage."
      },
      "second": {
       "h": "If you have someone in mind, add their name, gender and date of birth if you know it"
@@ -238,7 +238,7 @@
     },
     "es": {
      "questions": {
-      "h": "¿Qué quieres saber sobre la persona destinada a ti o sobre el matrimonio? Hasta {n} preguntas."
+      "h": "En esta lectura puedes hacer {n} preguntas sobre la persona destinada a ti o sobre el matrimonio."
      },
      "second": {
       "h": "Si piensas en alguien, añade su nombre, género y fecha de nacimiento si la sabes"
@@ -246,7 +246,7 @@
     },
     "tr": {
      "questions": {
-      "h": "Ruh eşin ya da evlilik hakkında neyi bilmek istiyorsun? En çok {n} soru."
+      "h": "Bu okumada ruh eşin ya da evlilik hakkında {n} soru sorabilirsin."
      },
      "second": {
       "h": "Aklında biri varsa adını, cinsiyetini ve biliyorsan doğum tarihini ekle"
@@ -254,7 +254,7 @@
     },
     "ar": {
      "questions": {
-      "h": "ماذا تريد أن تعرف عن توأم روحك أو عن الزواج؟ عدد الأسئلة: حتى {n}."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة عن توأم روحك أو عن الزواج."
      },
      "second": {
       "h": "إذا كان في بالك شخص، أضف اسمه وجنسه وتاريخ ميلاده إن كنت تعرفه"
@@ -262,7 +262,7 @@
     },
     "ru": {
      "questions": {
-      "h": "Что вы хотите узнать о своей половинке или о браке? Вопросов: до {n}."
+      "h": "Вы можете спросить о своей половинке или о браке. Вопросов в этом раскладе: {n}."
      },
      "second": {
       "h": "Если вы думаете о ком-то, добавьте его имя, пол и дату рождения, если знаете"
@@ -280,27 +280,27 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Ask up to {n} questions about your work. In the first one, also say what you do now."
+      "h": "You can ask {n} questions about your work in this reading. In the first one, please also say what you do now."
      }
     },
     "es": {
      "questions": {
-      "h": "Haz hasta {n} preguntas sobre tu trabajo. En la primera, di también a qué te dedicas ahora."
+      "h": "En esta lectura puedes hacer {n} preguntas sobre tu trabajo. En la primera, cuenta también a qué te dedicas ahora."
      }
     },
     "tr": {
      "questions": {
-      "h": "İşinle ilgili en çok {n} soru sor. İlkinde şu an ne iş yaptığını da yaz."
+      "h": "Bu okumada işinle ilgili {n} soru sorabilirsin. İlk soruda şu an ne iş yaptığını da yazar mısın?"
      }
     },
     "ar": {
      "questions": {
-      "h": "اسأل عن عملك. عدد الأسئلة: حتى {n}. وفي السؤال الأول اذكر أيضًا عملك الحالي."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة عن عملك. وفي السؤال الأول اذكر أيضًا عملك الحالي من فضلك."
      }
     },
     "ru": {
      "questions": {
-      "h": "Спросите о работе. Вопросов: до {n}. В первом напишите и о том, чем занимаетесь сейчас."
+      "h": "Вы можете спросить о работе. Вопросов в этом раскладе: {n}. В первом, пожалуйста, напишите и о том, чем занимаетесь сейчас."
      }
     }
    }
@@ -315,27 +315,27 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Ask up to {n} questions that a yes or a no can answer (e.g., Will I get this job?)"
+      "h": "You can ask {n} questions in this reading that a yes or a no can answer (e.g., Will I get this job?)"
      }
     },
     "es": {
      "questions": {
-      "h": "Haz hasta {n} preguntas que se puedan responder con sí o no (p. ej., ¿Conseguiré este trabajo?)"
+      "h": "En esta lectura puedes hacer {n} preguntas que se respondan con sí o no (p. ej., ¿Conseguiré este trabajo?)"
      }
     },
     "tr": {
      "questions": {
-      "h": "Evet ya da hayır diye cevaplanabilecek en çok {n} soru sor (ör. Bu işi alacak mıyım?)"
+      "h": "Bu okumada evet ya da hayır diye cevaplanabilecek {n} soru sorabilirsin (ör. Bu işi alacak mıyım?)"
      }
     },
     "ar": {
      "questions": {
-      "h": "اطرح أسئلة يمكن الإجابة عنها بنعم أو لا (مثلًا: هل سأحصل على هذه الوظيفة؟). عدد الأسئلة: حتى {n}."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة يُجاب عنها بنعم أو لا (مثلًا: هل سأحصل على هذه الوظيفة؟)"
      }
     },
     "ru": {
      "questions": {
-      "h": "Задайте вопросы, на которые можно ответить «да» или «нет» (например: получу ли я эту работу?). Вопросов: до {n}."
+      "h": "Задайте вопросы, на которые можно ответить «да» или «нет» (например: получу ли я эту работу?). Вопросов в этом раскладе: {n}."
      }
     }
    }
@@ -350,27 +350,27 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "What do you want to know the time of? Up to {n} questions (e.g., When will I find a new job?)"
+      "h": "You can ask {n} questions in this reading about when something will happen (e.g., When will I find a new job?)"
      }
     },
     "es": {
      "questions": {
-      "h": "¿De qué quieres saber el momento? Hasta {n} preguntas (p. ej., ¿Cuándo encontraré un nuevo trabajo?)"
+      "h": "En esta lectura puedes hacer {n} preguntas sobre cuándo ocurrirá algo (p. ej., ¿Cuándo encontraré un nuevo trabajo?)"
      }
     },
     "tr": {
      "questions": {
-      "h": "Neyin ne zaman olacağını soruyorsun? En çok {n} soru (ör. Ne zaman yeni bir iş bulurum?)"
+      "h": "Bu okumada neyin ne zaman olacağıyla ilgili {n} soru sorabilirsin (ör. Ne zaman yeni bir iş bulurum?)"
      }
     },
     "ar": {
      "questions": {
-      "h": "ما الذي تريد معرفة وقته؟ عدد الأسئلة: حتى {n} (مثلًا: متى سأجد وظيفة جديدة؟)"
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة عن موعد حدوث أمر ما (مثلًا: متى سأجد وظيفة جديدة؟)"
      }
     },
     "ru": {
      "questions": {
-      "h": "Время какого события вы хотите узнать? Вопросов: до {n} (например: когда я найду новую работу?)"
+      "h": "Вы можете спросить, когда что-то произойдёт (например: когда я найду новую работу?). Вопросов в этом раскладе: {n}."
      }
     }
    }
@@ -385,27 +385,27 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Ask up to {n} questions and name the period you want to know about (e.g., the next 3 months)."
+      "h": "You can ask {n} questions in this reading. Please also name the period you want to know about (e.g., the next 3 months)."
      }
     },
     "es": {
      "questions": {
-      "h": "Haz hasta {n} preguntas e indica el periodo que te interesa (p. ej., los próximos 3 meses)."
+      "h": "En esta lectura puedes hacer {n} preguntas. Indica también el periodo que te interesa (p. ej., los próximos 3 meses)."
      }
     },
     "tr": {
      "questions": {
-      "h": "En çok {n} soru sor ve merak ettiğin dönemi yaz (ör. önümüzdeki 3 ay)."
+      "h": "Bu okumada {n} soru sorabilirsin. Merak ettiğin dönemi de yazar mısın (ör. önümüzdeki 3 ay)?"
      }
     },
     "ar": {
      "questions": {
-      "h": "اطرح أسئلتك واذكر الفترة التي تهمك (مثلًا: الأشهر الثلاثة القادمة). عدد الأسئلة: حتى {n}."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة. واذكر أيضًا الفترة التي تهمك من فضلك (مثلًا: الأشهر الثلاثة القادمة)."
      }
     },
     "ru": {
      "questions": {
-      "h": "Задайте вопросы и назовите период, который вас интересует (например, ближайшие 3 месяца). Вопросов: до {n}."
+      "h": "Задайте свои вопросы и, пожалуйста, назовите период, который вас интересует (например, ближайшие 3 месяца). Вопросов в этом раскладе: {n}."
      }
     }
    }
@@ -460,27 +460,27 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Ask up to {n} questions. Those that begin with \"why\" suit this reading best (e.g., Why does this keep happening to me?)"
+      "h": "You can ask {n} questions in this reading. Those that begin with \"why\" suit it best (e.g., Why does this keep happening to me?)"
      }
     },
     "es": {
      "questions": {
-      "h": "Haz hasta {n} preguntas. A esta lectura le van mejor las que empiezan por «por qué» (p. ej., ¿Por qué me pasa siempre lo mismo?)"
+      "h": "En esta lectura puedes hacer {n} preguntas. Le van mejor las que empiezan por «por qué» (p. ej., ¿Por qué me pasa siempre lo mismo?)"
      }
     },
     "tr": {
      "questions": {
-      "h": "En çok {n} soru sor. Bu okumaya en çok “neden” diye başlayanlar uyar (ör. Neden hep aynı şeyi yaşıyorum?)"
+      "h": "Bu okumada {n} soru sorabilirsin. En iyi “neden” diye başlayan sorular uyar (ör. Neden hep aynı şeyi yaşıyorum?)"
      }
     },
     "ar": {
      "questions": {
-      "h": "اطرح أسئلتك، والأنسب لهذه القراءة ما يبدأ بـ«لماذا» (مثلًا: لماذا يتكرر معي الأمر نفسه؟). عدد الأسئلة: حتى {n}."
+      "h": "يمكنك في هذه القراءة طرح {n} أسئلة، والأنسب ما يبدأ بـ«لماذا» (مثلًا: لماذا يتكرر معي الأمر نفسه؟)"
      }
     },
     "ru": {
      "questions": {
-      "h": "Задайте вопросы. Лучше всего подходят те, что начинаются с «почему» (например: почему это со мной повторяется?). Вопросов: до {n}."
+      "h": "Лучше всего подходят вопросы, которые начинаются с «почему» (например: почему это со мной повторяется?). Вопросов в этом раскладе: {n}."
      }
     }
    }
@@ -495,7 +495,7 @@
    "texts": {
     "en": {
      "questions": {
-      "h": "Write up to {n} dreams, each with everything you remember: who was there, how it ended, how you felt on waking.",
+      "h": "You can write {n} dreams in this reading. Please tell each one with everything you remember: who was there, how it ended, how you felt on waking.",
       "l": "Your dreams",
       "item": "Dream {n}",
       "add": "Add a dream",
@@ -504,7 +504,7 @@
     },
     "es": {
      "questions": {
-      "h": "Escribe hasta {n} sueños, cada uno con todo lo que recuerdes: quién aparecía, cómo terminó y cómo te sentiste al despertar.",
+      "h": "En esta lectura puedes escribir {n} sueños. Cuenta cada uno con todo lo que recuerdes: quién aparecía, cómo terminó y cómo te sentiste al despertar.",
       "l": "Tus sueños",
       "item": "Sueño {n}",
       "add": "Añadir un sueño",
@@ -513,7 +513,7 @@
     },
     "tr": {
      "questions": {
-      "h": "En çok {n} rüya yaz; her birini hatırladığın her şeyle anlat: kim vardı, nasıl bitti, uyandığında ne hissettin.",
+      "h": "Bu okumada {n} rüya yazabilirsin. Her birini hatırladığın her şeyle anlat: kim vardı, nasıl bitti, uyandığında ne hissettin.",
       "l": "Rüyaların",
       "item": "{n}. rüya",
       "add": "Rüya ekle",
@@ -522,7 +522,7 @@
     },
     "ar": {
      "questions": {
-      "h": "اكتب أحلامك، كل حلم بكل ما تتذكره: من كان فيه، وكيف انتهى، وكيف شعرت عند الاستيقاظ. عدد الأحلام: حتى {n}.",
+      "h": "يمكنك في هذه القراءة كتابة {n} أحلام. احكِ كل حلم بكل ما تتذكره: من كان فيه، وكيف انتهى، وكيف شعرت عند الاستيقاظ.",
       "l": "أحلامك",
       "item": "الحلم {n}",
       "add": "إضافة حلم",
@@ -531,7 +531,7 @@
     },
     "ru": {
      "questions": {
-      "h": "Опишите сны, каждый со всем, что помните: кто там был, чем закончилось, что вы почувствовали после пробуждения. Снов: до {n}.",
+      "h": "Опишите каждый сон со всем, что помните: кто там был, чем закончилось, что вы почувствовали после пробуждения. Снов в этом раскладе: {n}.",
       "l": "Ваши сны",
       "item": "Сон {n}",
       "add": "Добавить сон",

@@ -383,8 +383,10 @@ main > .product-related {
 }
 
 .reading-field textarea:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 1px;
+  outline: 2px solid transparent; /* seen in high contrast mode */
+  outline-offset: -2px;
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
 }
 
 .reading-field textarea[aria-invalid="true"] {

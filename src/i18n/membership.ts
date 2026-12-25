@@ -134,7 +134,7 @@ const tr: Words = {
   c5: "Ne yapmalı", c5t: "Bir sonraki okumana kadar atacağın net adımlar.",
   questions: "Sorular",
   q1: "Okumalarım ne zaman gelir?", a1: "İlkini öder ödemez isteyebilirsin. Plus'ta ikincisi 14 gün sonra açılır. Premium'da 7 günde bir, toplam 4 okuma açılır. Tek dokunuşla istersin, e-postana gelir.",
-  q2: "Kullanmadığım okumalar birikir mi?", a2: "Hayır. En fazla bir okuma seni bekler. Yenisinin günü geldiğinde bekleyeni istemediysen yenisi eklenmez.",
+  q2: "Kullanmadığım okumalar birikir mi?", a2: "Hayır. Seni bekleyen tek bir okuma olur. Yenisinin günü geldiğinde bekleyeni istemediysen yenisi eklenmez.",
   q3: "Paketimi değiştirebilir miyim?", a3: "Evet. Yeni paket ve fiyatı bir sonraki ödeme gününde başlar. O güne kadar şimdiki paketin sürer, dilersen vazgeçersin.",
   q4: "Hangi para birimiyle öderim?", a4: "Üyelik ücreti her ülkede ABD doları olarak çekilir. Bankan tutarı kendi kuruyla çevirir ve ayrıca ücret alabilir.",
   q5: "Nasıl iptal ederim?", a5: "Bu sayfadan, tek düğmeyle. Bir daha para çekilmez; ödediğin günler bitene kadar her şey açık kalır.",

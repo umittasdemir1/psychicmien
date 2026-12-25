@@ -5,12 +5,16 @@ import { joinQuestions, questionsFor, roomFor, splitQuestions } from "./question
 import { el } from "./site/dom.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const fold = (box, open) => {
+const EASE = "cubic-bezier(0.3, 0, 0.2, 1)";
+/** Opens or closes a box, height and look in one even move. A closed one stays closed (`fill`) until it is taken out. */
+function fold(box, open) {
   if (still.matches) return Promise.resolve();
+  const whole = { blockSize: `${box.getBoundingClientRect().height}px`, opacity: 1 };
+  const shut = { blockSize: "0px", opacity: 0 };
   box.style.overflow = "clip";
-  const frames = [{ blockSize: "0px", opacity: 0 }, { blockSize: `${box.offsetHeight}px`, opacity: 1 }];
-  return box.animate(open ? frames : frames.reverse(), { duration: 280, easing: "ease" }).finished.then(() => { box.style.overflow = ""; }, () => {});
-};
+  return box.animate(open ? [shut, whole] : [whole, shut], { duration: 300, easing: EASE, fill: open ? "none" : "forwards" })
+    .finished.then(() => { if (open) box.style.overflow = ""; }, () => {});
+}
 
 /**
  * Fills `host` with the boxes. `words`: item ("Question {n}"), add, left ("({n} left)"), over, remove. `icons`: a
@@ -46,7 +50,7 @@ export function questionBoxes(host, { qty = 1, text = "", words, icons, describe
       x.setAttribute("aria-label", `${words.remove}: ${name}`);
       x.title = words.remove;
     });
-    count.textContent = `${Math.min(used, room)}/${room}`;
+    count.textContent = `${all.reduce((s, t) => s + t.value.length, 0)}/${room}`;
     // the last few characters are not worth another box
     add.hidden = all.length >= max || room - used < 24;
     left.textContent = words.left.replace("{n}", String(max - all.length));
@@ -65,7 +69,7 @@ export function questionBoxes(host, { qty = 1, text = "", words, icons, describe
       const at = boxes().indexOf(box);
       box.dataset.going = "1";
       changed();
-      areas()[Math.max(0, at - 1)]?.focus();
+      areas()[Math.max(0, at - 1)]?.focus({ preventScroll: true });
       host.dispatchEvent(new Event("change", { bubbles: true }));
       fold(box, false).then(() => box.remove());
     });

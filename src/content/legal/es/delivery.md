@@ -10,7 +10,7 @@ Cada lectura de {site} se escribe para ti y se entrega por escrito. No se envía
 
 - **Los pedidos hechos entre las 12:00 y las 22:00, hora de Turquía (UTC+3),** se entregan en 1 hora.
 - **Los pedidos hechos fuera de ese horario** se entregan al empezar el siguiente día laborable.
-- **Tu lectura se envía por escrito** al correo con el que pagas. Si la pides, te enviamos una copia en PDF sin coste.
+- **Tu lectura se envía por escrito** al correo con el que pagas.
 
 ## Cuándo se entrega tu lectura
 
