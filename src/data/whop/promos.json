@@ -1,6 +1,24 @@
 {
   "promos": [
     {
+      "hash": "245efc02f81656c60be4fd2b73977a207aaf6b9ef091ad4678910e8b65620898",
+      "type": "percent",
+      "amount": 10,
+      "currency": "usd",
+      "product": null,
+      "expires": "2026-12-28T20:59:59.000Z",
+      "newOnly": false
+    },
+    {
+      "hash": "2f2d97245e3d4938edfcb0188f62258bf0d3af77a2e767426f3c59c6bd03195a",
+      "type": "percent",
+      "amount": 10,
+      "currency": "usd",
+      "product": null,
+      "expires": null,
+      "newOnly": true
+    },
+    {
       "hash": "4b3e3d8de238cddd9ab4671a72cd16836d44162e5179da35d986ec95efe0fe28",
       "type": "flat",
       "amount": 2,
