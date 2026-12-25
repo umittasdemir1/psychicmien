@@ -6,7 +6,7 @@
 // At most MAX_LINES lines: the whole order travels to Whop as one payment, whose metadata holds up to 40 pairs, and each
 // line's answers take up to 9 of them (src/scripts/checkout.js).
 import { questionBoxes } from "../question-boxes.js";
-import { questionsFor, roomFor, splitQuestions } from "../questions.js";
+import { BLIND, questionsFor, roomFor, splitQuestions } from "../questions.js";
 import { closeMenuUnder, el } from "./dom.js";
 import { money } from "./currency.js";
 import { member, memberReady, send, touch } from "./member.js";
@@ -105,15 +105,17 @@ const setQty = (k, qty) => { keepWritten(); cartSet(cartGet().map((l) => (l.k ==
 function setQuestions(k, text) {
   const lines = cartGet();
   const l = lines.find((x) => x.k === k);
-  if (!l || !text.trim() || l.a?.questions === text.trim()) return;
+  // emptied where it may be: an open reading
+  text = text.trim() || (data[l?.id]?.q?.m === "opt" ? BLIND : "");
+  if (!l || !text || l.a?.questions === text) return;
   still = true;
-  cartSet(lines.map((x) => (x.k === k ? { ...x, a: { ...x.a, questions: text.trim() } } : x)));
+  cartSet(lines.map((x) => (x.k === k ? { ...x, a: { ...x.a, questions: text } } : x)));
   still = false;
 }
 const removeLine = (k) => cartSet(cartGet().filter((l) => l.k !== k));
 
 /** How many questions a line has more than its quantity covers (after the quantity went down). */
-const extra = (l) => (data[l.id]?.q?.m ? 0 : Math.max(0, splitQuestions(l.a?.questions).length - questionsFor(l.qty)));
+const extra = (l) => (["text", "off"].includes(data[l.id]?.q?.m) ? 0 : Math.max(0, splitQuestions(l.a?.questions).length - questionsFor(l.qty)));
 /** What is written in the open question boxes, by line: read when the cart closes. */
 const written = new Map();
 const keepWritten = () => written.forEach((text, k) => setQuestions(k, text()));
@@ -134,7 +136,7 @@ function askBox(l) {
     body = el("div", { class: "cart-questions", role: "group", "aria-label": title });
     const boxes = questionBoxes(body, {
       qty: l.qty,
-      text: l.a?.questions,
+      text: l.a?.questions === BLIND ? "" : l.a?.questions,
       words: { item: q.item ?? w.item, add: q.add ?? w.add, left: w.left, over: w.over, remove: w.removeItem },
       icons: { plus: () => icon(1), cross: () => icon(2) },
     });

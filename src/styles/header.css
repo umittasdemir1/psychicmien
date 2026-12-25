@@ -241,7 +241,7 @@ main {
   white-space: nowrap;
 }
 
-/* Narrower screens: the three words closer together, so the logo stays in the middle (Russian's are longer). */
+/* Narrower screens: the three words closer together, so the logo stays in the middle (Russian's and Turkish's are longer). */
 @media (max-width: 1420px) {
   .header-pages {
     gap: 0;
@@ -261,20 +261,26 @@ main {
 }
 
 @media (max-width: 1560px) {
-  :lang(ru) .header-pages {
+  :is(:lang(ru), :lang(tr)) .header-pages {
     gap: 0;
     margin-inline-end: 0.25rem;
   }
 
-  :lang(ru) .header-pages .hp-drop > :is(a, button) {
+  :is(:lang(ru), :lang(tr)) .header-pages .hp-drop > :is(a, button) {
     gap: 0.15rem;
     padding-inline: 0.5rem;
     font-size: 1rem;
   }
 
-  :lang(ru) .hp-chev {
+  :is(:lang(ru), :lang(tr)) .hp-chev {
     inline-size: 16px;
     block-size: 16px;
+  }
+}
+
+@media (max-width: 1240px) {
+  :lang(tr) .header-pages .hp-chev {
+    display: none;
   }
 }
 
@@ -285,13 +291,17 @@ main {
 }
 
 /* Where the words no longer fit beside a logo in the middle, they stand only in the menu (which always lists them);
-   Arabic's and Russian's are longer. */
+   Arabic's, Turkish's and Russian's are longer. */
 @media (max-width: 1050px) {
   .header-pages { display: none; }
 }
 
 @media (max-width: 1080px) {
   :lang(ar) .header-pages { display: none; }
+}
+
+@media (max-width: 1110px) {
+  :lang(tr) .header-pages { display: none; }
 }
 
 @media (max-width: 1280px) {

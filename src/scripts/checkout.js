@@ -2,6 +2,7 @@
 // embedded payment form for the whole cart: one item per reading, with its quantity, in one payment. The answers go
 // with the payment as metadata, line by line, so Mien finds them on the order. An empty cart shows the way back to the
 // readings. A change to the cart (in its panel, here or in another tab) draws the page again.
+import { BLIND } from "./questions.js";
 import { el } from "./site/dom.js";
 import { currencyCode, money } from "./site/currency.js";
 import { data } from "./site/saved.js";
@@ -129,7 +130,7 @@ function drawAnswers() {
   document.getElementById("checkout-answers").replaceChildren(...lines.map((l) =>
     el("div", { class: "checkout-answers-line" },
       lines.length > 1 ? el("h3", { lang: "en", dir: "auto" }, data[l.id].t) : null,
-      el("dl", {}, ...Object.entries(fieldNames).filter(([k]) => l.a?.[k] && !(k === "questions" && data[l.id].q?.m === "off")).map(([k, label]) =>
+      el("dl", {}, ...Object.entries(fieldNames).filter(([k]) => l.a?.[k] && !(k === "questions" && l.a[k] === BLIND)).map(([k, label]) =>
         el("div", {}, el("dt", {}, (k === "questions" && data[l.id].q?.l) || label), el("dd", { dir: "auto" }, l.a[k])))))));
 }
 

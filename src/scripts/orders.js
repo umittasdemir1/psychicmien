@@ -2,6 +2,7 @@
 // GET /me); one order in full (?id=pay_…) from GET /orders/one: its readings, what was sent with them, how it was
 // paid, the accepted policies (the agreement window of the account screens) and help: a refund request, or a mail.
 // A member's orders are never kept in the browser; the page holds them only while it is open.
+import { BLIND } from "./questions.js";
 import { member, memberReady, fill } from "./site/member.js";
 import { data, popular, ready } from "./site/saved.js";
 
@@ -119,7 +120,7 @@ function sent(o) {
   const many = o.lines.length > 1;
   return o.details.map((d, i) => {
     const l = o.lines[i];
-    const rows = Object.entries(d).filter(([k, v]) => W.fields[k] && v && !(k === "questions" && data[l?.id]?.q?.m === "off")).map(([k, v]) => [W.fields[k], h("span", { class: "os-answer", dir: "auto" }, k === "love" ? W.love[v] ?? v : v)]);
+    const rows = Object.entries(d).filter(([k, v]) => W.fields[k] && v && !(k === "questions" && v === BLIND)).map(([k, v]) => [W.fields[k], h("span", { class: "os-answer", dir: "auto" }, k === "love" ? W.love[v] ?? v : v)]);
     return h("div", { class: "os-sent" }, many && l && data[l.id] ? h("h3", { lang: "en", dir: "auto" }, data[l.id].t) : null, pairs(rows));
   });
 }

@@ -4,7 +4,7 @@ Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen ye
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 67
+Son güncelleme: 2026-12-25 · Açık iş: 40 · Sıradaki yeni numara: 68
 
 ## Senin işlerin
 
@@ -33,6 +33,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 39 · Sıradaki yeni numara: 67
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **26. Bülten gönderimi:** Panelde abone listesi ve gönderim.
 - [ ] **28. Okumaya özel indirim:** Tek bir okumaya kendi indirimi. (Okumaya özel formlar 2026-12-25'te bitti.)
+- [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
 - [ ] **29. Panelde ödemeler ekranı:** Reddedilenler, itirazlar, kesinti; WizyClub siparişleri Etsy'ninkilerin yanında.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
 - [ ] **31. "Verini indir" özelliği:** Üye kendi verisini hesabından indirir.

@@ -30,6 +30,7 @@ const t = useT(lang);
 
 const { fields: states, word } = formOf(listing, lang);
 const ask = states.questions;
+const boxed = ask === "list" || ask === "opt";
 const label = (f: "name" | "birth" | "country" | "questions" | "second") => word(f, "l") ?? t(`form.${f}`);
 const hint = (f: string) => word(f, "h") ?? "";
 
@@ -42,7 +43,7 @@ const fields = [
   { name: "second", max: 512, rows: 2, state: states.second },
 ] as const;
 const askHint = hint("questions");
-const quantityNote = ask === "list" ? word("questions", "qty") ?? t("form.quantityNote") : t("form.quantityLonger");
+const quantityNote = boxed ? word("questions", "qty") ?? t("form.quantityNote") : t("form.quantityLonger");
 ---
 
 <form id={id} class="reading-form" data-id={listing.id} novalidate>
@@ -64,12 +65,12 @@ const quantityNote = ask === "list" ? word("questions", "qty") ?? t("form.quanti
       <Minus size={18} stroke-width={1.5} class="faq-icon faq-minus" aria-hidden="true" />
     </summary>
     <div class="reading-form-fields">
-      {fields.filter((f) => f.state !== "off").map((f) => f.name === "questions" && ask === "list" ? (
+      {fields.filter((f) => f.state !== "off").map((f) => f.name === "questions" && boxed ? (
         <div class="reading-field" role="group" aria-labelledby={`${id}-questions-label`}>
-          <span class="reading-field-label" id={`${id}-questions-label`}>{label("questions")}</span>
+          <span class="reading-field-label" id={`${id}-questions-label`}>{label("questions")}{ask === "opt" && <span class="reading-field-optional"> {t("form.optional")}</span>}</span>
           <span class="reading-field-hint" id={`${id}-questions-hint`} data-hint={askHint}>{askHint.replace("{n}", String(questionsFor(1)))}</span>
           <input type="hidden" name="questions" />
-          <div data-questions data-item={word("questions", "item") ?? t("form.item")} data-add={word("questions", "add") ?? t("form.add")}
+          <div data-questions data-optional={ask === "opt" ? "" : undefined} data-item={word("questions", "item") ?? t("form.item")} data-add={word("questions", "add") ?? t("form.add")}
             data-left={t("form.left")} data-over={t("form.over")} data-remove={t("form.removeItem")}></div>
         </div>
       ) : (

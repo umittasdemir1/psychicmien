@@ -39,7 +39,7 @@ export function savedDataJson(lang: Locale): string {
       // the cart (src/scripts/site/cart.js): the Whop plan it is paid with on this site, and the most one order holds
       // fp: the full-price plan, paid with a coupon taken off the full price instead of the sale
       ...(cartPlan(l) ? { plan: cartPlan(l), max: maxQuantity(l), ...(fullPlan(l) ? { fp: fullPlan(l) } : {}) } : {}),
-      // the questions, as the cart shows them (src/scripts/questions.js): m "list" (left out) | "text" | "off", and the
+      // the questions, as the cart shows them (src/scripts/questions.js): m "list" (left out) | "opt" | "text" | "off", and the
       // words that are not the usual ones
       ...questionsOf(l, lang, t),
       s: [l.title, text.lang === "en" ? "" : `${text.name} ${text.detail ?? ""}`, ...categoriesOf(l).map((c) => t(`filter.${c}` as UiKey))].join(" "),

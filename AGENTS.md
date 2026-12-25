@@ -103,7 +103,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   the five fields are required, optional or not asked, and their words in five languages) and may change it in the panel (Ürünler →
   "Müşteriye sorulacaklar": `products.form`, `form_fields`, `product_texts.form`, translated by the sync job). Read by `src/lib/forms.ts`
   from `src/data/shop/forms.json` and each reading's `form`. The questions are numbered boxes opened one by one
-  (`src/scripts/question-boxes.js`, also in the cart), one box, or none ("Blind" is sent); they travel as one text, "1. …\n2. …"
+  (`src/scripts/question-boxes.js`, also in the cart), the same but may be left empty, one box, or none (for nothing asked or written, "Blind" is sent, hidden from the client); they travel as one text, "1. …\n2. …"
   (`joinQuestions()`). Wording (user's rule, 2026-12-25): never "up to 3" / "en çok 3" but kindly "you can ask 3 questions in this reading"; a PDF is never mentioned on the site (every reading is sent with one). The five field names never change and no sixth is added: carts, Whop's 40 pairs, orders and the panel read them.
 - **A member's things live only in D1** (user's rule, 2026-12-20): favorites, cart, orders, coupons
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the

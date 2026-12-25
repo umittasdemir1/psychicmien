@@ -213,7 +213,10 @@ eleven shared a name). Keep these rules when a reading is added or edited in the
 - Then: what it does, four questions people ask, "which reading is right for you" (names the neighbouring readings), what you
   get, how to order, about PsychicMien, before you order. Headings in capitals (in Arabic, a short line), at most 40 characters.
 - `<title>` is the name with its line when both fit 60 characters (`listingSeoTitle`).
-- PDF only in English and Spanish. No "same day/hour", no claim that is not true of every order.
+- Turkish (2026-12-25, from an outside review the user brought): the shop is "Fal ve Yorumlar", never "Okumalar" as a heading; types
+  by topic ("Aşk ve İlişkiler", "Sorusuz Fal"), names keep "… Tarot Falı", the searched words. Its 26 new titles and descriptions wait
+  until the texts of 24 December have 3 to 4 weeks of Search Console figures (PLAN #67).
+- One figure for clients everywhere: over 3,000 (`STATS`). No PDF, no "up to 3". No "same day/hour", no claim that is not true of every order.
 - A new English name changes the address; the old one redirects by itself.
 
 ## Sources

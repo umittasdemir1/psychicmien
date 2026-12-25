@@ -9,8 +9,9 @@ import type { Locale } from "../i18n/locales";
 import type { Listing } from "./shop";
 
 export type FieldState = "req" | "opt" | "off";
-/** The questions: numbered boxes (3 a unit), one box, or none ("Blind" is sent). */
-export type Ask = "list" | "text" | "off";
+/** The questions: numbered boxes (3 a unit), the same but may be left empty ("Blind" is sent), one box, or none ("Blind"
+ * is sent). */
+export type Ask = "list" | "opt" | "text" | "off";
 type Words = { l?: string; h?: string; item?: string; add?: string; qty?: string };
 type Texts = Partial<Record<string, Words>>;
 type States = { birth: FieldState; country: FieldState; second: FieldState; questions: Ask };

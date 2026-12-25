@@ -2,7 +2,7 @@
 // "Add to cart": it checks the required fields, puts the reading with its answers in the cart (site/cart.js), opens
 // the cart and empties the form for the next one. Nothing leaves the browser until payment.
 import { questionBoxes } from "./question-boxes.js";
-import { questionsFor, roomFor } from "./questions.js";
+import { BLIND, questionsFor, roomFor } from "./questions.js";
 import { cartAdd, openCart } from "./site/cart.js";
 
 /** Live "12/256" counters under each field. */
@@ -65,8 +65,11 @@ function quantity(form) {
 }
 
 /** The answers as a plain object, trimmed, the empty ones left out (the quantity is not an answer). */
-const answersOf = (form) =>
-  Object.fromEntries([...new FormData(form)].filter(([k, v]) => k !== "quantity" && String(v).trim()).map(([k, v]) => [k, String(v).trim()]));
+const answersOf = (form) => ({
+  // questions that may be left empty, and were: an open reading
+  ...(form.querySelector("[data-questions][data-optional]") ? { questions: BLIND } : {}),
+  ...Object.fromEntries([...new FormData(form)].filter(([k, v]) => k !== "quantity" && String(v).trim()).map(([k, v]) => [k, String(v).trim()])),
+});
 
 /** Checks the required fields; marks and focuses the first empty one. */
 function valid(form) {
@@ -76,9 +79,10 @@ function valid(form) {
     ta.setAttribute("aria-invalid", String(empty));
     if (empty && !first) first = ta;
   });
-  if (boxes && (!boxes.value() || boxes.isOver())) {
+  const asked = boxes?.value() || form.querySelector("[data-questions][data-optional]");
+  if (boxes && (!asked || boxes.isOver())) {
     const box = boxes.first();
-    if (!boxes.value()) box.setAttribute("aria-invalid", "true");
+    if (!asked) box.setAttribute("aria-invalid", "true");
     if (!first || box.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) first = box;
   }
   // A closed fold hides the fields: open it so the empty one can be seen and typed in.
