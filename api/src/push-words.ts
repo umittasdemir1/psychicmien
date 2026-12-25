@@ -14,8 +14,17 @@ const SIGNS: Record<Lang, string[]> = {
 export const SIGN_IDS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
 
 const TODAY: Record<Lang, string> = { en: "{sign} today", es: "{sign} hoy", tr: "{sign} burcu bugün", ar: "برج {sign} اليوم", ru: "{sign} сегодня" };
-export const dailyWords = (lang: Lang, sign: string, line: string): Words =>
-  ({ title: TODAY[lang].replace("{sign}", SIGNS[lang][SIGN_IDS.indexOf(sign)]), body: line });
+/** The day's words for a sign as the site publishes them: a title that goes on after the reader's name, or only the text's opening. */
+export type DayWords = Words | string;
+/** A member is called by their first name, anybody else by their sign: "Ümit, bugün paran gidiyor". */
+export const dailyWords = (lang: Lang, sign: string, day: DayWords, name?: string | null): Words => {
+  const its = SIGNS[lang][SIGN_IDS.indexOf(sign)];
+  if (typeof day === "string") return { title: TODAY[lang].replace("{sign}", its), body: day };
+  const whole = name?.trim() ?? "";
+  // of a long name only the first word, so that the title still shows
+  const called = (whole.length > 14 ? whole.split(/\s+/)[0] : whole) || (lang === "ar" ? `برج ${its}` : its);
+  return { title: `${called}${lang === "ar" ? "،" : ","} ${day.title}`, body: day.body };
+};
 
 export const AUTO: Record<"ready" | "refund" | "coupon" | "last", Record<Lang, Words>> = {
   ready: {

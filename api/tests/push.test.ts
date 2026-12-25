@@ -122,6 +122,22 @@ test("the morning horoscope: the sign's words of the day, once a day, and not ho
   } finally { globalThis.fetch = real; }
 });
 
+test("the morning horoscope calls a member by name, a guest by the sign", async () => {
+  const real = globalThis.fetch;
+  const day = { leo: { title: "bugün paran gidiyor", body: "Biri bekleyecek." } };
+  globalThis.fetch = (async () => Response.json({ "2026-12-24": day })) as typeof fetch;
+  try {
+    const w = world(); for (const u of ["u1", "u2", "u3"]) w.user(u);
+    w.raw.exec("UPDATE users SET first_name = 'Ümit' WHERE id = 'u1'; UPDATE users SET first_name = 'Nizamettin Ümit' WHERE id = 'u2'");
+    const o = { lang: "tr", sign: "leo", due: T - 30 };
+    w.sub("named", { ...o, user: "u1" }); w.sub("long", { ...o, user: "u2" }); w.sub("nameless", { ...o, user: "u3" }); w.sub("guest", o); w.sub("arabic", { ...o, lang: "ar" });
+    await w.run();
+    assert.deepEqual(w.got.map((g) => `${g.to}: ${g.title}`).sort(), ["arabic: برج الأسد، bugün paran gidiyor", "guest: Aslan, bugün paran gidiyor", "long: Nizamettin, bugün paran gidiyor", "named: Ümit, bugün paran gidiyor", "nameless: Aslan, bugün paran gidiyor"]);
+    assert.equal(w.got[0]!.body, "Biri bekleyecek.");
+    assert.equal((w.raw.prepare("SELECT title FROM daily_notes WHERE user_id = 'u1'").get() as { title: string }).title, "Ümit, bugün paran gidiyor");
+  } finally { globalThis.fetch = real; }
+});
+
 test("a member's own news reach only their devices, once, and only while switched on", async () => {
   const w = world(); w.user("u1"); w.user("u2"); w.sub("a", { user: "u1", offers: 0 }); w.sub("b", { user: "u2" }); w.sub("guest");
   const order = (id: string, u: string, at: number | null) => w.raw.prepare("INSERT INTO orders (id, user_id, status, currency, total, lines, paid_at, updated_at, delivered_at) VALUES (?, ?, 'paid', 'usd', 8, '[]', 1, 1, ?)").run(id, u, at);

@@ -10,7 +10,7 @@
 import { currentUser, langIn } from "./auth.ts";
 import { body, fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
 import type { Lang } from "./mails.ts";
-import { AUTO, dailyWords, lastWords, saleWords, SIGN_IDS, type Texts } from "./push-words.ts";
+import { AUTO, dailyWords, type DayWords, lastWords, saleWords, SIGN_IDS, type Texts } from "./push-words.ts";
 import { goodDevice, push, type PushMessage, type Vapid } from "./webpush.ts";
 
 export type SubRow = { id: number; endpoint: string; p256dh: string; auth: string; lang: Lang; tz: string; sign: string | null; user_id: string | null };
@@ -107,7 +107,7 @@ export async function pushOpened(c: Ctx) {
 
 type Send = typeof push;
 /** Sends to many devices, a few at a time; the ones that no longer exist are deleted. */
-async function deliver(env: Env, subs: SubRow[], make: (s: SubRow) => PushMessage | null, o: { ttl?: number; urgent?: boolean }, send: Send) {
+async function deliver<S extends SubRow>(env: Env, subs: S[], make: (s: S) => PushMessage | null, o: { ttl?: number; urgent?: boolean }, send: Send) {
   const keys = vapid(env), auth = new Map<string, Promise<string>>();
   const gone: number[] = [];
   let sent = 0, failed = 0, at = 0;
@@ -261,19 +261,20 @@ async function planLast(env: Env, now: number) {
   for (const g of results) await plan(`code:${g.id}`, g.expires_at, g.told, "coupon", lastWords(g.type, g.amount, g.code), `readings/?code=${g.code}`, g.audience, g.lang);
 }
 
-/** Today's first sentences for every sign, as the site publishes them (/push/horoscope-{lang}.json). */
-async function horoscopes(env: Env, lang: string): Promise<Record<string, Record<string, string>>> {
+/** The day's notification for every sign, as the site publishes them (/push/horoscope-{lang}.json). */
+async function horoscopes(env: Env, lang: string): Promise<Record<string, Record<string, DayWords>>> {
   try {
     const r = await fetch(`${env.SITE_ORIGIN}/push/horoscope-${lang}.json`, { signal: AbortSignal.timeout(10_000) });
     return r.ok ? await r.json() : {};
   } catch { return {}; }
 }
 
+type DailyRow = SubRow & { due: number; name: string | null };
 async function sendDaily(env: Env, now: number, send: Send) {
-  const { results } = await env.DB.prepare(`SELECT ${COLS}, s.next_daily AS due FROM push_subs s WHERE s.next_daily <= ? AND s.sign IS NOT NULL ORDER BY s.next_daily LIMIT ${BATCH}`)
-    .bind(now).all<SubRow & { due: number }>();
+  const { results } = await env.DB.prepare(`SELECT ${COLS}, s.next_daily AS due, u.first_name AS name FROM push_subs s LEFT JOIN users u ON u.id = s.user_id WHERE s.next_daily <= ? AND s.sign IS NOT NULL ORDER BY s.next_daily LIMIT ${BATCH}`)
+    .bind(now).all<DailyRow>();
   if (!results.length) return;
-  const mine: SubRow[] = [];
+  const mine: DailyRow[] = [];
   for (let i = 0; i < results.length; i += 50) {
     const part = results.slice(i, i + 50);
     const done = await env.DB.batch(part.map((s) => env.DB.prepare("UPDATE push_subs SET next_daily = ? WHERE id = ? AND next_daily = ?").bind(nextMorning(s.tz, now), s.id, s.due)));
@@ -287,7 +288,7 @@ async function sendDaily(env: Env, now: number, send: Send) {
     const day = new Intl.DateTimeFormat("sv-SE", { timeZone: s.tz }).format(new Date(now * 1000));
     const line = texts.get(s.lang)?.[day]?.[s.sign!];
     if (!line) return null;
-    const w = dailyWords(s.lang, s.sign!, line);
+    const w = dailyWords(s.lang, s.sign!, line, s.name);
     if (s.user_id) told.set(s.user_id, env.DB.prepare("INSERT INTO daily_notes (user_id, sign, title, body, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (user_id) DO UPDATE SET sign = ?2, title = ?3, body = ?4, at = ?5").bind(s.user_id, s.sign, w.title, w.body, now));
     return { ...w, url: page(s.lang, `horoscope/${s.sign}/`), icon: `/push/sign/${s.sign}.png`, tag: "daily", id: "daily", ...(s.user_id ? { note: `daily:${now}` } : { keep: "daily" }) };
   }, { ttl: 10 * 3600 }, send);
