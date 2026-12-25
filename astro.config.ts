@@ -149,7 +149,7 @@ export default defineConfig({
         const m = path.match(/^\/([a-z]{2})\/readings\/[a-z0-9-]+-(\d+)\/?$/);
         const legal = path.match(/^\/([a-z]{2})\/(privacy|terms|disclaimer|refunds)\/?$/);
         if (/^\/([a-z]{2}\/)?checkout\//.test(path)) return false; // checkout and thank-you pages: noindex
-        if (/^\/[a-z]{2}\/(orders|newsletter)\//.test(path)) return false; // noindex too
+        if (/^\/[a-z]{2}\/(orders|newsletter|membership\/pay)\//.test(path)) return false; // noindex too
         return path !== "/" && !(m && m[1] !== "en" && !translated.has(`${m[1]}:${m[2]}`)) && !(legal && !legalTexts.has(`${legal[1]}:${legal[2]}`));
       },
       // The horoscope pages change every day: tell crawlers when. So do the dream pages, rewritten on a known day. Other pages get no lastmod rather than a made-up one.

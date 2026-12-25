@@ -26,6 +26,7 @@
 @import "./guides.css"; /* tarot card meanings, zodiac profiles, Turkish coffee reading, the quiz */
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
 @import "./checkout.css"; /* checkout and thank-you pages */
+@import "./membership.css"; /* the membership page and its payment page */
 @import "./orders.css"; /* the orders page: order cards, one order, the refund request */
 @import "./push.css"; /* the notifications window and its buttons */
 @import "./notes.css"; /* the header's bell and its list */

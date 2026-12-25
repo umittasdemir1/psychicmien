@@ -8,6 +8,7 @@ import { DEFAULT_LOCALE, type Locale } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
 import { useT, type UiKey } from "../i18n/ui";
 import { ACCOUNT_WORDS } from "../i18n/account";
+import { MEMBERSHIP_WORDS } from "../i18n/membership";
 import { SITE } from "../config/site";
 
 export const LEGAL_PAGES = ["privacy", "terms", "disclaimer", "refunds", "delivery"] as const;
@@ -59,15 +60,20 @@ export function legalVersion(page: LegalPage, lang: Locale) {
 /** The texts accepted together, e.g. at checkout: "terms/tr/2026-12-18 refunds/tr/2026-12-18 delivery/tr/2026-12-20". */
 export const legalVersions = (pages: LegalPage[], lang: Locale) => pages.map((p) => legalVersion(p, lang)).join(" ");
 
-/** The two boxes a visitor ticks: on the checkout page (checkout.consent) and when making an account (termsAccept). */
-export type ConsentBox = "checkout" | "signup";
+/** The boxes a visitor ticks: before paying for readings (checkout.consent) or a membership (its own sentence), and when
+ * making an account (termsAccept). */
+export type PayBox = "checkout" | "membership";
+export type ConsentBox = PayBox | "signup";
+export const CONSENT_BOXES: ConsentBox[] = ["checkout", "membership", "signup"];
+/** The sentence before a payment, with its {page} places. */
+export const payConsent = (box: PayBox, lang: Locale) => (box === "checkout" ? useT(lang)("checkout.consent") : MEMBERSHIP_WORDS[lang].consent);
 
 /** The sentence beside a box as plain text, the page names in it as the page shows them. */
 export function boxSentence(box: ConsentBox, lang: Locale) {
   const t = useT(lang);
   const name = (p: string) => t(legalLabel(p as LegalPage)).toLocaleLowerCase(lang);
-  return box === "checkout"
-    ? t("checkout.consent").replace(/\{(terms|refunds|delivery)(?:\|([^}]*))?\}/g, (_, p: string, own?: string) => own ?? name(p))
+  return box !== "signup"
+    ? payConsent(box, lang).replace(/\{(terms|refunds|delivery)(?:\|([^}]*))?\}/g, (_, p: string, own?: string) => own ?? name(p))
     : ACCOUNT_WORDS[lang].termsAccept.replace(/\{(terms|privacy)\}/g, (_, p: string) => name(p));
 }
 

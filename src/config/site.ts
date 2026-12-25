@@ -78,6 +78,14 @@ export function saleOffText(localeTag: string, sign = false): string {
 export const PAYMENTS = { enabled: true } as const;
 
 /**
+ * Paid memberships (docs/ABONELIK-PLAN.md): monthly prices in US dollars and the discount on other readings, as in the
+ * members API (TIERS in api/src/membership.ts) and Whop's two plans. While `enabled` is false the membership pages are not
+ * built (only in `npm run dev`) and nothing links to them.
+ */
+export const MEMBERSHIPS = { enabled: false, plus: { price: 14.99, discount: 15 }, premium: { price: 27.99, discount: 20 } } as const;
+export const membershipsOn: boolean = MEMBERSHIPS.enabled || !!import.meta.env?.DEV;
+
+/**
  * The campaign / announcement bar above the header. Its text is in src/i18n/ui.ts ("announcement.text"),
  * so it can be changed per language. The whole text is the link; `path` is the page it opens (without the language
  * prefix, "" for home), or null for plain text. Set `enabled: false` to hide the bar.

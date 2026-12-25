@@ -2,7 +2,7 @@
  * What members and buyers accepted, kept as proof in consents (on account deletion the rows stay without the member,
  * as the newsletter's):
  *   'terms'  the terms of service and privacy policy: at sign-up (account.ts finish), or later (POST /account/terms)
- *   'order'  the terms, refund and delivery policies, ticked on the checkout page; ref = the payment (webhook.ts)
+ *   'order'  the terms, refund and delivery policies, ticked before paying for readings or a membership; ref = the payment (webhook.ts)
  * Each names the texts as the site showed them, and the sentence beside the box:
  * "terms/tr/2026-12-18 privacy/tr/2026-12-20 signup/tr/0123abcd" (page/language/updated, box/language/hash of its words).
  * With it, who accepted and from where: the name, the IP address and its approximate place, the browser's user agent
@@ -19,13 +19,13 @@ import { recordPayment } from "./webhook.ts";
 
 const PAGES = ["privacy", "terms", "disclaimer", "refunds", "delivery"] as const;
 const TEXT = /^(privacy|terms|disclaimer|refunds|delivery)\/(en|es|tr|ar|ru)\/(\d{4}-\d{2}-\d{2})$/;
-const BOX = /^(checkout|signup)\/(en|es|tr|ar|ru)\/([0-9a-f]{8})$/;
+const BOX = /^(checkout|membership|signup)\/(en|es|tr|ar|ru)\/([0-9a-f]{8})$/;
 
 /**
  * The texts named in `v` if it names each of `need` (and at most the one sentence of `box`), else null. Pages opened
  * before 2026-12-21 name no sentence: their acceptance is kept all the same.
  */
-export function versionsOf(v: unknown, need: (typeof PAGES)[number][], box: "checkout" | "signup"): string | null {
+export function versionsOf(v: unknown, need: (typeof PAGES)[number][], box: "checkout" | "membership" | "signup"): string | null {
   if (typeof v !== "string" || v.length > 300) return null;
   const parts = v.trim().split(/\s+/);
   const texts = parts.filter((p) => TEXT.test(p));

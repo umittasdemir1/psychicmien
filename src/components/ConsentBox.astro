@@ -1,0 +1,22 @@
+---
+// The box a buyer ticks before the payment form opens (src/scripts/whop-form.js), the policies linked in its sentence, in a
+// new tab so the page stays. Which texts and which sentence were accepted (data-version) go with the payment and are kept.
+// In the sentence: {terms}, {refunds}, {delivery}, or {refunds|text} where the language needs another form of the name.
+import type { Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+import { acceptance, legalLabel, payConsent, type LegalPage, type PayBox } from "../lib/legal";
+
+interface Props { lang: Locale; box: PayBox }
+const { lang, box } = Astro.props;
+const t = useT(lang);
+const parts = payConsent(box, lang).split(/(\{(?:terms|refunds|delivery)(?:\|[^}]*)?\})/).filter(Boolean);
+---
+
+<label class="checkout-consent">
+  <input type="checkbox" id="checkout-consent" data-version={acceptance(["terms", "refunds", "delivery"], box, lang)} />
+  <span>{parts.map((part) => {
+    const m = part.match(/^\{(terms|refunds|delivery)(?:\|([^}]*))?\}$/);
+    return m ? <a href={localeUrl(lang, m[1] as LegalPage)} target="_blank" rel="noopener">{m[2] ?? t(legalLabel(m[1] as LegalPage)).toLocaleLowerCase(lang)}</a> : part;
+  })}</span>
+</label>

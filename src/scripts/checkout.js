@@ -8,28 +8,13 @@ import { data } from "./site/saved.js";
 import { cartGet, cartReady } from "./site/cart.js";
 import { member } from "./site/member.js";
 import { promoLinkCode } from "./site/promo-link.js";
+import { closePayment, consentVersion, openPayment as openForm } from "./whop-form.js";
 
-const WHOP_SCRIPT = "https://cdn.whop.com/elements/amber/elements.js";
 // Whop's metadata: at most 40 string pairs, each value at most 512 characters (tried against Whop, 2026-12-19). A
 // longer answer is cut into parts: per line at most 9 pairs (reading, name, birth, country, questions in 4, second
 // person), so the cart's 4 lines, the language, the member's tag and the accepted texts take at most 39.
 const PART = 512;
-// Whop's form starts with its own header (seller logo and name, "Details", the readings and prices) and offers a
-// "buying for a company" box: our page already shows the order, so those parts are hidden (appearance.classes).
-// The form's own top spacing goes too, so its first field lines up with the order summary beside it.
-const HIDE = {
-  ...Object.fromEntries(
-    ["whop-CheckoutSeller", "whop-CheckoutSummary", "whop-CheckoutDetailsToggle", "whop-CheckoutCompanyPurchase"].map((c) => [c, { display: "none" }]),
-  ),
-  "whop-Checkout": { paddingTop: "0", marginTop: "0" },
-  "whop-CheckoutLayout": { paddingTop: "0", marginTop: "0", gap: "0" },
-  "whop-CheckoutCollection": { paddingTop: "0", marginTop: "0" },
-  "whop-CheckoutDetails": { paddingTop: "0", marginTop: "0" },
-};
-
 const root = document.getElementById("checkout");
-const errorBox = document.getElementById("checkout-error");
-const frameWrap = document.getElementById("checkout-frame-wrap");
 const { promos, products } = JSON.parse(document.getElementById("checkout-promos").textContent);
 const fieldNames = JSON.parse(document.getElementById("checkout-answers").dataset.fields);
 const promoForm = document.getElementById("checkout-promo-form");
@@ -41,7 +26,6 @@ const totalEl = document.getElementById("checkout-total");
 
 let lines = [];
 let promo = null; // the code taken: { code, entry }
-let handle = null;
 
 const round = (n) => Math.round(n * 100) / 100;
 // Two ways to price the cart: at the sale price (the usual plans), or at the full price (fp: the full-price plans),
@@ -58,19 +42,6 @@ try {
   sessionStorage.setItem("wizy-last-checkout", JSON.stringify({ lang: root.dataset.lang }));
 } catch {}
 
-function loadWhop() {
-  if (window.WhopElements) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = WHOP_SCRIPT;
-    s.async = true;
-    s.setAttribute("data-whop-elements", "");
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error("Whop script did not load"));
-    document.head.append(s);
-  });
-}
-
 /** The answers as Whop metadata: per line n, "n_reading" (listing id × quantity) and its
  * answers as "n_name", ...; a long answer in parts ("n_questions_1", "n_questions_2", ...). A member's payment also
  * carries their signed tag, so the order lands in their account (Orders; api/src/webhook.ts). */
@@ -78,7 +49,7 @@ function metadata() {
   const meta = { lang: root.dataset.lang };
   if (member.on && member.tag) meta.member = member.tag;
   // the terms, refund and delivery texts the buyer accepted (the payment form opens only after the box is ticked)
-  meta.consent = document.getElementById("checkout-consent").dataset.version;
+  meta.consent = consentVersion();
   lines.forEach((l, i) => {
     const n = i + 1;
     meta[`${n}_reading`] = `${l.id} x${l.qty}`;
@@ -91,74 +62,14 @@ function metadata() {
   return meta;
 }
 
-// Whop's reason goes to the console, and in `npm run dev` beside the message too; the buyer sees the plain message.
-const showError = (err) => {
-  if (err) console.error("Whop checkout:", err);
-  if (err && import.meta.env.DEV) errorBox.dataset.reason = err.message ?? String(err);
-  errorBox.hidden = false;
-  frameWrap.classList.add("is-ready");
-};
-
-/** Opens Whop's form for the cart, or opens it again with a promo code (Whop fixes the code when the form is made).
- * Calls can overlap (the cart drawn, then a code from a link at once): only the latest one makes a form, so the page
- * never holds two. */
-let paymentRun = 0;
 /** The least a payment can be (USD): below it Whop offers no way to pay. */
 const MIN_CHARGE = 1;
-async function openPayment() {
-  const run = ++paymentRun;
-  try {
-    handle?.destroy();
-  } catch {}
-  handle = null;
-  errorBox.hidden = true;
-  frameWrap.classList.remove("is-ready");
-  document.getElementById("whop-checkout").replaceChildren();
-  try {
-    await loadWhop();
-    if (run !== paymentRun) return; // a newer call makes the form
-    document.getElementById("whop-checkout").replaceChildren();
-    const dark = document.documentElement.dataset.theme === "dark";
-    const returnUrl = new URL(root.dataset.thanks, location.origin);
-    handle = window.WhopElements({ locale: root.dataset.locale }).checkout.create({
-      items: lines.map((l) => ({ plan: fullNow() ? data[l.id].fp : data[l.id].plan, quantity: l.qty })),
-      ...(promo ? { promoCode: promo.code } : {}),
-      metadata: metadata(),
-      returnUrl: returnUrl.href,
-      locale: root.dataset.locale,
-      appearance: { theme: { appearance: dark ? "dark" : "light", accentColor: "red" }, classes: HIDE },
-      onError: showError,
-      // Paid: straight on to our thank-you page. Whop's own next screen ("check your e-mail to claim your access") is
-      // for its memberships; our buyer gets the reading by e-mail from us and needs no Whop account.
-      onComplete: (done) => {
-        if (done?.result !== "payment") return;
-        const to = new URL(returnUrl);
-        to.searchParams.set("status", "succeeded");
-        if (done.paymentId) to.searchParams.set("payment", done.paymentId);
-        location.assign(to.href);
-      },
-    });
-    // Our skeleton stands in for Whop's own loading face until the whole form is in: Whop says it is ready, then its
-    // card fields, address search and payment buttons load inside it (they tell us nothing, but Whop's frame keeps
-    // talking to the page and resizing while they do). So: once ready, wait for 1.2 s without a word or a resize
-    // from Whop. At worst the form shows after 12 s.
-    const shown = handle;
-    const reveal = () => { if (handle === shown) frameWrap.classList.add("is-ready"); };
-    setTimeout(reveal, 12000);
-    const settle = () => {
-      let timer = setTimeout(done, 1200);
-      const again = () => { clearTimeout(timer); timer = setTimeout(done, 1200); };
-      const onMessage = (e) => { if (/\.whop\.com$/.test(new URL(e.origin || "null", location.href).hostname)) again(); };
-      const watch = new ResizeObserver(again);
-      function done() { watch.disconnect(); removeEventListener("message", onMessage); reveal(); }
-      watch.observe(document.getElementById("whop-checkout"));
-      addEventListener("message", onMessage);
-    };
-    handle.create("checkout", { onReady: settle }).mount("#whop-checkout");
-  } catch (err) {
-    showError(err);
-  }
-}
+/** Whop's form for the cart as it is now (whop-form.js), opened again with a promo code. */
+const openPayment = () => openForm({
+  items: lines.map((l) => ({ plan: fullNow() ? data[l.id].fp : data[l.id].plan, quantity: l.qty })),
+  promoCode: promo?.code,
+  metadata: metadata(),
+});
 
 /** The readings, as shop checkouts list them: picture with the quantity on it, name, SKU, price for the line. */
 function drawItems() {
@@ -247,9 +158,7 @@ function draw() {
   document.getElementById("checkout-empty").hidden = !empty;
   document.querySelector(".checkout-sum-col").hidden = empty;
   if (empty) {
-    try {
-      handle?.destroy();
-    } catch {}
+    closePayment();
     return;
   }
   // A code limited to a reading that left the cart no longer counts.
@@ -381,32 +290,3 @@ function drawFx() {
 document.querySelector(".checkout-fx-open")?.addEventListener("click", () => { drawFx(); fxDialog.showModal(); });
 fxDialog.querySelector(".fx-dialog-x").addEventListener("click", () => fxDialog.close());
 fxDialog.addEventListener("click", (e) => { if (e.target === fxDialog) fxDialog.close(); });
-
-// The digital-reading confirmation under the totals: the payment form stays dimmed and unusable until it is ticked.
-const consent = document.getElementById("checkout-consent");
-const frame = document.getElementById("whop-checkout");
-const payLine = document.getElementById("checkout-pay-line");
-const hint = document.getElementById("checkout-lock-hint");
-const lock = () => {
-  payLine.classList.toggle("is-open", consent.checked);
-  hint.inert = consent.checked;
-  payLine.querySelector(".checkout-secure").setAttribute("aria-hidden", String(!consent.checked));
-  frame.classList.toggle("is-locked", !consent.checked);
-  frame.inert = !consent.checked;
-  frame.setAttribute("aria-disabled", String(!consent.checked));
-};
-consent.addEventListener("change", lock);
-// The hint, or a click on the dimmed form, shows the tick box and puts the focus on it.
-// The page scrolls only when the box is out of sight; either way the box glows softly for a moment.
-const toConsent = () => {
-  const box = consent.closest("label");
-  const r = box.getBoundingClientRect();
-  if (r.top < 0 || r.bottom > innerHeight) box.scrollIntoView({ behavior: "smooth", block: "center" });
-  consent.focus({ preventScroll: true });
-  box.classList.remove("is-called");
-  void box.offsetWidth;
-  box.classList.add("is-called");
-};
-hint.addEventListener("click", toConsent);
-document.getElementById("checkout-frame-wrap").addEventListener("click", () => { if (!consent.checked) toConsent(); });
-lock();

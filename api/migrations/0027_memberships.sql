@@ -12,6 +12,7 @@ CREATE TABLE memberships (
   cancel_at_end INTEGER NOT NULL DEFAULT 0, -- 1 = it does not renew
   next_tier TEXT,                          -- the plan it moves to at the next payment, or NULL
   profile TEXT,                            -- JSON { name, love }: given once, used for every reading; emptied when it ends
+  manage_url TEXT,                         -- Whop's page where the member changes the card
   next_credit_at INTEGER,                  -- when the cron looks at its readings next; 0 = now, NULL = nothing to give
   synced_at INTEGER NOT NULL,              -- last read from Whop
   created_at INTEGER NOT NULL

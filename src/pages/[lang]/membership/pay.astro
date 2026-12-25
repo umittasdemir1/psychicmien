@@ -1,0 +1,71 @@
+---
+// The membership's payment page (?plan=plus|premium): what is charged today and every 30 days after, the confirmation, and
+// Whop's form for that plan (src/scripts/membership-pay.js). Whop comes back to the membership page, which waits there for the
+// payment to be confirmed. Members only: a visitor signs in first. Never indexed, not in the sitemap.
+import Base from "../../../layouts/Base.astro";
+import ConsentBox from "../../../components/ConsentBox.astro";
+import PayForm from "../../../components/PayForm.astro";
+import { MEMBERSHIPS } from "../../../config/site";
+import { LOCALE_META, type Locale } from "../../../i18n/locales";
+import { useT } from "../../../i18n/ui";
+import { localeUrl } from "../../../i18n/url";
+import { membershipPaths, membershipWords, usd } from "../../../lib/membership";
+
+export const getStaticPaths = membershipPaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const m = membershipWords(lang);
+const back = localeUrl(lang, "membership");
+const plans = (["plus", "premium"] as const).map((id) => ({
+  id,
+  price: usd(lang, MEMBERSHIPS[id].price),
+  features: id === "plus" ? [m("plusF1"), m("plusF2")] : [m("premiumF1"), m("premiumF2"), m("premiumF3")],
+}));
+---
+
+<Base lang={lang} title={m("title")} description={m("lead")} path="membership/pay" alternates={[]} bare>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="checkout">
+    <div class="checkout-split" id="membership-pay" data-locale-tag={LOCALE_META[lang].tag}>
+      <div class="checkout-pay-col">
+        <div class="checkout-pay-inner">
+          <PayForm lang={lang} thanks={`${back}?joined=1`} hint={m("lockHint")} />
+          <div class="checkout-unavailable" data-note="out" hidden>
+            <p class="checkout-lead">{m("signFirst")}</p>
+            <button class="btn btn-primary btn-lg" type="button" data-sign-in>{m("signIn")}</button>
+          </div>
+          <div class="checkout-unavailable" data-note="have" hidden>
+            <p class="checkout-lead">{m("already")}</p>
+            <a class="btn btn-primary btn-lg" href={back}>{m("toMine")}</a>
+          </div>
+          <p class="checkout-unavailable" data-note="error" hidden>{m("errOther")}</p>
+        </div>
+      </div>
+
+      <aside class="checkout-sum-col" aria-label={t("checkout.summary")}>
+        <div class="checkout-sum-inner">
+          {plans.map((p) => (
+            <div class="ms-sum" data-plan={p.id} hidden>
+              <h1>{m("payTitle", { tier: m(p.id) })}</h1>
+              <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+              <div class="checkout-sums">
+                <div class="checkout-total"><span>{m("today")}</span><span class="price-now" translate="no">{p.price}</span></div>
+                <div><span data-then={m("then")}></span><span class="price-now" translate="no">{p.price}</span></div>
+              </div>
+            </div>
+          ))}
+          <div class="checkout-sums">
+            <p class="checkout-tax">{m("usdNote")} {t("product.taxNote")}</p>
+            <ConsentBox lang={lang} box="membership" />
+          </div>
+          <div class="checkout-fine">
+            <p>{m("changeNote")}</p>
+            <p><a href={back}>{m("otherPlan")}</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>import "../../../scripts/membership-pay.js";</script>

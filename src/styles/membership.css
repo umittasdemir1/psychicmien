@@ -1,0 +1,282 @@
+/* ---------- Membership (src/pages/[lang]/membership/) ----------
+   Three plans side by side, all one height; a member's own part above them unfolds softly. The payment page is the
+   checkout's (checkout.css) with its own summary. */
+.ms [hidden] {
+  display: none !important;
+}
+
+.ms-stack {
+  display: grid;
+}
+
+.ms-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.ms-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-plan {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.ms-plan.is-mine {
+  border-color: var(--text);
+}
+
+.ms-card h2 {
+  font-size: 1.5rem;
+}
+
+.ms-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.ms-price b {
+  font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ms-features {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+}
+
+.ms-features li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ms-features svg {
+  flex: none;
+  margin-block-start: 0.2em;
+}
+
+.ms-act {
+  display: grid;
+  align-items: center;
+  min-block-size: 3rem;
+}
+
+.ms-act .btn {
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.ms-current {
+  font-weight: 400;
+  text-align: center;
+}
+
+.ms-terms {
+  margin-block-start: var(--rhythm);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* the member's own part */
+.ms-mine {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s ease, opacity 0.45s ease, margin 0.45s ease;
+}
+
+.ms-mine > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.ms-mine.is-on {
+  grid-template-rows: 1fr;
+  margin-block-end: var(--rhythm);
+  opacity: 1;
+}
+
+.ms-own {
+  display: grid;
+  gap: 1.5rem;
+  transition: opacity 0.25s ease;
+}
+
+.ms-own[aria-busy] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ms-part {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.ms-part + .ms-part,
+.ms-part + .ms-pays {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.ms-part input {
+  inline-size: min(100%, 24rem);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.ms-part input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+  border-radius: 999px;
+}
+
+.ms-love,
+.ms-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ms-love button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ms-love button[aria-checked="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--on-text);
+}
+
+.ms-part .btn {
+  transition: opacity 0.25s ease;
+}
+
+.ms-part .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ms-error {
+  color: var(--problem);
+}
+
+.ms-welcome {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.ms-pays summary {
+  cursor: pointer;
+}
+
+.ms-pays ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-pays li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+/* the members' reading: its picture and its five parts */
+.ms-compass {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.ms-art {
+  inline-size: 100%;
+}
+
+.ms-compass .lead {
+  margin-block-start: 0.5rem;
+}
+
+.ms-parts {
+  display: grid;
+  gap: 0.9rem;
+  margin: var(--rhythm) 0 0;
+}
+
+.ms-parts dt {
+  font-weight: 400;
+}
+
+.ms-parts dd {
+  margin: 0;
+}
+
+/* the payment page's summary */
+.ms-sum {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.ms-sum h1 {
+  font-size: 1.5rem;
+}
+
+.ms-sum ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  .ms-plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* one above the other: no room kept for a button that is not there */
+  .ms-act:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+
+  .ms-compass {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ms-art {
+    inline-size: 180px;
+    margin-inline: auto;
+  }
+}

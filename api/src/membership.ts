@@ -43,11 +43,11 @@ export const tierOfPlan = (env: Env, plan: unknown): Tier | null =>
 
 type WhopMembership = {
   id: string; status: string; variant_id: string | null; scheduled_variant_id?: string | null; cancel_at_period_end?: boolean;
-  current_period_start?: string | null; current_period_end?: string | null; metadata?: Record<string, unknown> | null;
+  current_period_start?: string | null; current_period_end?: string | null; metadata?: Record<string, unknown> | null; manage_url?: string | null;
 };
 type Row = {
   id: string; user_id: string | null; tier: Tier; status: string; period_start: number | null; period_end: number | null;
-  cancel_at_end: number; next_tier: Tier | null; profile: string | null; next_credit_at: number | null; synced_at: number; created_at: number;
+  cancel_at_end: number; next_tier: Tier | null; profile: string | null; manage_url: string | null; next_credit_at: number | null; synced_at: number; created_at: number;
 };
 /** Still the member's: paid up, or waiting for a payment that failed. */
 const LIVE = "('active', 'trialing', 'past_due')";
@@ -71,12 +71,12 @@ export async function syncMembership(env: Env, id: string, userId: string | null
   if (old?.period_start && start !== null && Math.abs(start - old.period_start) < 2 * DAY) start = old.period_start;
   const next = tierOfPlan(env, m.scheduled_variant_id);
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO memberships (id, user_id, tier, status, period_start, period_end, cancel_at_end, next_tier, next_credit_at, synced_at, created_at)
-      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 0, ?9, ?9)
+    env.DB.prepare(`INSERT INTO memberships (id, user_id, tier, status, period_start, period_end, cancel_at_end, next_tier, manage_url, next_credit_at, synced_at, created_at)
+      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, 0, ?9, ?9)
       ON CONFLICT (id) DO UPDATE SET user_id = COALESCE(memberships.user_id, excluded.user_id), tier = excluded.tier, status = excluded.status,
-        period_start = excluded.period_start, period_end = excluded.period_end, cancel_at_end = excluded.cancel_at_end, next_tier = excluded.next_tier,
+        period_start = excluded.period_start, period_end = excluded.period_end, cancel_at_end = excluded.cancel_at_end, next_tier = excluded.next_tier, manage_url = excluded.manage_url,
         next_credit_at = 0, synced_at = excluded.synced_at`)
-      .bind(id, userId, tier, m.status, start, seconds(m.current_period_end), m.cancel_at_period_end ? 1 : 0, next, now),
+      .bind(id, userId, tier, m.status, start, seconds(m.current_period_end), m.cancel_at_period_end ? 1 : 0, next, now, m.manage_url ?? null),
     ...(isLive(m.status) ? [] : endOf(env, id, m.status, now)),
     ...(!old ? [log(env, id, "whop", "started", tier)] : []),
     ...(old && old.tier !== tier ? [log(env, id, "whop", "plan", `${old.tier} > ${tier}`)] : []),
@@ -162,7 +162,7 @@ export function membershipFrom(m: Live | undefined | null, now = nowS()) {
   if (!m) return null;
   const next = (m.next_credit_at ?? 0) > now ? m.next_credit_at : m.cancel_at_end ? null : m.period_end;
   return {
-    tier: m.tier, status: m.status, start: m.period_start, until: m.period_end, cancel: !!m.cancel_at_end, nextTier: m.next_tier,
+    tier: m.tier, status: m.status, start: m.period_start, until: m.period_end, cancel: !!m.cancel_at_end, nextTier: m.next_tier, manage: m.status === "past_due" ? m.manage_url : null,
     ready: !!m.ready && holds(m, now), next, discount: holds(m, now) ? TIERS[m.tier].discount : 0, profile: m.profile ? JSON.parse(m.profile) : null,
   };
 }

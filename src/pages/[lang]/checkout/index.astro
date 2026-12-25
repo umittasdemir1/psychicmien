@@ -9,23 +9,19 @@ import Base from "../../../layouts/Base.astro";
 import Plus from "@lucide/astro/icons/plus";
 import Minus from "@lucide/astro/icons/minus";
 import X from "@lucide/astro/icons/x";
-import Lock from "@lucide/astro/icons/lock";
-import Info from "@lucide/astro/icons/info";
 import { LOCALES, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
-import { allPromos, productIds, whopLocale } from "../../../lib/whop";
+import { allPromos, productIds } from "../../../lib/whop";
 import fx from "../../../data/fx/rates.json";
-import { acceptance, legalLabel, type LegalPage } from "../../../lib/legal";
+import ConsentBox from "../../../components/ConsentBox.astro";
+import PayForm from "../../../components/PayForm.astro";
 
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 // The answers shown in the summary, in the form's order (src/components/ReadingForm.astro).
-// The confirmation sentence, cut around its links: {terms}, {refunds}, {delivery}, or {refunds|text} where the
-// language needs another form of the page's name.
-const consentParts = t("checkout.consent").split(/(\{(?:terms|refunds|delivery)(?:\|[^}]*)?\})/).filter(Boolean);
 const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.country"), questions: t("form.questions"), second: t("form.second") };
 ---
 
@@ -36,48 +32,7 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
       <div class="checkout-pay-col">
         <div class="checkout-pay-inner">
           <h1 class="sr-only">{t("checkout.heading")}</h1>
-          <div
-            id="checkout"
-            data-lang={lang}
-            data-locale={whopLocale(lang)}
-            data-thanks={localeUrl(lang, "checkout/thanks")}
-            data-sku={t("checkout.sku")}
-          >
-            <!-- One line above the payment form, in two states that fade into each other: until the digital service
-                 confirmation (under the totals) is ticked, why the form is dimmed, as a button that takes the buyer to
-                 the tick box; then, that card details go to the payment provider, never to us. -->
-            <div class="checkout-pay-line" id="checkout-pay-line">
-              <button class="checkout-lock-hint" type="button" id="checkout-lock-hint">
-                <Info size={15} stroke-width={1.75} aria-hidden="true" />{t("checkout.lockHint")}
-              </button>
-              <p class="checkout-secure" aria-hidden="true"><Lock size={15} stroke-width={1.75} aria-hidden="true" />{t("checkout.secure")}</p>
-            </div>
-            <div class="checkout-frame-wrap" id="checkout-frame-wrap">
-              <!-- Shown while Whop's form loads: Whop's own layout (measured from its form, card only), its texts as soft
-                   bars. It fades into the form only once the form is ready and done growing (checkout.js). -->
-              <div class="checkout-skel" aria-hidden="true">
-                <i class="sk-t" style="--y:32px;--w:46px"></i>
-                <i class="sk-in" style="--y:50px"></i>
-                <i class="sk-t" style="--y:115px;--w:122px"></i>
-                <i class="sk-in" style="--y:134px"></i>
-                <i class="sk-box">
-                  <i class="sk-dot"></i><i class="sk-ico"></i><i class="sk-t" style="--y:21px;--x:89px;--w:30px"></i>
-                  <i class="sk-t" style="--y:59px;--w:86px"></i>
-                  <i class="sk-group sk-g2" style="--y:80px"></i>
-                  <i class="sk-t" style="--y:183px;--w:96px"></i>
-                  <i class="sk-group sk-g3" style="--y:204px"></i>
-                  <i class="sk-t sk-small" style="--y:349px;--w:141px"></i>
-                </i>
-                <i class="sk-pay"></i>
-                <i class="sk-t sk-mid" style="--y:670px;--w:86%"></i>
-                <i class="sk-t sk-mid" style="--y:701px;--w:56%"></i>
-                <i class="sk-t sk-mid" style="--y:716px;--w:50%"></i>
-                <i class="sk-t sk-mid" style="--y:741px;--w:46%"></i>
-              </div>
-              <div id="whop-checkout" class="checkout-frame is-locked" aria-live="polite" aria-disabled="true" inert></div>
-            </div>
-            <p id="checkout-error" class="checkout-error" hidden>{t("checkout.error")}</p>
-          </div>
+          <PayForm lang={lang} thanks={localeUrl(lang, "checkout/thanks")} hint={t("checkout.lockHint")} data-sku={t("checkout.sku")} />
           <div id="checkout-empty" class="checkout-unavailable" hidden>
             <p class="checkout-lead">{t("cart.empty")}</p>
             <a class="btn btn-primary btn-lg" href={localeUrl(lang, "readings")}>{t("cart.browse")}</a>
@@ -144,16 +99,8 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
             <div class="checkout-total"><span>{t("checkout.total")}</span><span class="price-now" id="checkout-total"></span></div>
             <!-- Every reading paid here has a tax-inclusive Whop plan (scripts/sync-whop.ts), as on the reading page. -->
             <p class="checkout-tax">{t("product.taxNote")}</p>
-            <!-- The buyer confirms the reading is digital and accepts the terms, refund and delivery policies (linked in
-                 the sentence, opened in a new tab so the cart stays); until then the payment form stays dimmed and cannot be used.
-                 Which texts and which sentence were accepted (data-version) go with the payment, and are kept with the order. -->
-            <label class="checkout-consent">
-              <input type="checkbox" id="checkout-consent" data-version={acceptance(["terms", "refunds", "delivery"], "checkout", lang)} />
-              <span>{consentParts.map((part) => {
-                const m = part.match(/^\{(terms|refunds|delivery)(?:\|([^}]*))?\}$/);
-                return m ? <a href={localeUrl(lang, m[1] as LegalPage)} target="_blank" rel="noopener">{m[2] ?? t(legalLabel(m[1] as LegalPage)).toLocaleLowerCase(lang)}</a> : part;
-              })}</span>
-            </label>
+            <!-- The buyer confirms the reading is digital and accepts the terms, refund and delivery policies. -->
+            <ConsentBox lang={lang} box="checkout" />
           </div>
 
           <div class="checkout-fine">

@@ -9,6 +9,7 @@ import Package from "@lucide/astro/icons/package";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT, type UiKey } from "../../i18n/ui";
+import { MEMBERSHIP_WORDS } from "../../i18n/membership";
 import { SITE } from "../../config/site";
 
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
@@ -22,7 +23,11 @@ const keys = ["number", "all", "paid", "delivered", "deliveredNote", "asked", "p
   "reason.wrong_order", "reason.not_happy", "reason.other", "note", "notePh", "send", "cancel", "pickReason", "requestSent", "failed", "error"];
 const words = {
   ...Object.fromEntries(keys.map((k) => [k, t(`orders.${k}` as UiKey)])),
-  fields: { name: t("form.name"), birth: t("form.birth"), country: t("form.country"), questions: t("form.questions"), second: t("form.second") },
+  fields: { name: t("form.name"), birth: t("form.birth"), country: t("form.country"), questions: t("form.questions"), second: t("form.second"), love: MEMBERSHIP_WORDS[lang].love },
+  love: Object.fromEntries((["single", "together", "married", "complicated", "apart"] as const).map((k) => [k, MEMBERSHIP_WORDS[lang][k]])),
+  // a reading of the membership: not in the catalogue, nothing paid, no refund (api/src/membership.ts)
+  compass: MEMBERSHIP_WORDS[lang].compass,
+  membership: MEMBERSHIP_WORDS[lang].title,
   locale: LOCALE_META[lang].tag,
   support: SITE.email.hello,
 };

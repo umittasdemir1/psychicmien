@@ -121,6 +121,18 @@ test("readings fall due on their days, never two waiting, and a used one makes r
   }
 });
 
+test("what was accepted before paying is kept once, at the first payment; a renewal accepts nothing new", async () => {
+  const x = world(); x.user(U1);
+  x.member("mem_1", "plan_plus", now());
+  const consent = "terms/tr/2026-12-18 refunds/tr/2026-12-18 delivery/tr/2026-12-22 membership/tr/996a5681";
+  const metadata = { member: await orderTag({ env: x.env } as never, U1), lang: "tr", consent };
+  await x.pay("pay_first01", "mem_1", "plan_plus", now(), U1, { metadata });
+  await x.event("payment.succeeded", { id: "pay_first01" });
+  await x.pay("pay_renew01", "mem_1", "plan_plus", now(), U1, { metadata, billing_reason: "subscription_cycle" });
+  const kept = x.raw.prepare("SELECT user_id, ref, lang, text_version FROM consents WHERE kind = 'order'").all().map((r) => ({ ...r }));
+  assert.deepEqual(kept, [{ user_id: U1, ref: "pay_first01", lang: "tr", text_version: consent }]);
+});
+
 test("a renewal opens a new month once, whatever order its events come in; a start moved a little is the same month", async () => {
   const x = world(); x.user(U1); const t = now() - 30 * DAY - 60, t2 = t + 30 * DAY;
   x.member("mem_1", "plan_plus", t);

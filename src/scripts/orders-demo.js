@@ -13,6 +13,8 @@ export function demoOrders(ids) {
       method: "apple_pay", details: [sent("Ayşe Yılmaz")], agreement: 2, request: { reason: "not_received", note: null, status: "open", at: now - 86400, closedAt: null } },
     { id: "pay_Zt4Nw9PqHs3Fd6", status: "refunded", currency: "eur", total: 19.9, refunded: 21.5, refundedCharged: 19.9, lines: [{ id: b, qty: 1 }], at: now - 86400 * 45, asked: null,
       method: "google_pay", details: null, agreement: null, request: { reason: "wrong_order", note: null, status: "refunded", at: now - 86400 * 44, closedAt: now - 86400 * 43 } },
+    { id: "cr_9f3b27aa61c04d18", status: "paid", currency: "usd", total: 0, refunded: 0, refundedCharged: 0, lines: [{ id: 900001, qty: 1 }], at: now - 86400 * 2, asked: null,
+      method: "credit", details: [{ name: "Ayşe Yılmaz", birth: "18 Ocak 1990", country: "Türkiye", love: "married" }], agreement: null },
   ];
   return orders.map(listed);
 }

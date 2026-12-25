@@ -33,7 +33,9 @@ const dayTime = new Intl.DateTimeFormat(W.locale, { day: "numeric", month: "long
 const money = (amount, currency) => {
   try { return new Intl.NumberFormat(W.locale, { style: "currency", currency: currency.toUpperCase() }).format(amount); } catch { return `${amount} ${currency.toUpperCase()}`; }
 };
-const shortNo = (id) => id.replace(/^pay_/, "").slice(0, 8).toUpperCase();
+/** A reading of the membership (api/src/membership.ts): not in the catalogue, no payment, no refund. */
+const isCredit = (o) => o.id.startsWith("cr_");
+const shortNo = (id) => id.replace(/^(pay|cr)_/, "").slice(0, 8).toUpperCase();
 const METHODS = { apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link", klarna: "Klarna", cashapp: "Cash App" };
 const methodName = (m) => (!m ? null : m === "card" ? W.card : METHODS[m] ?? m.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()));
 
@@ -67,9 +69,9 @@ function card(o) {
       h("span", { class: "oc-pics", "aria-hidden": "true" },
         lines.length ? lines.slice(0, 3).map((l) => h("img", { src: data[l.id].img, alt: "", width: "48", height: "48", loading: "lazy" })) : icon("package")),
       h("span", { class: "oc-main" },
-        h("span", { class: "oc-title", lang: "en", dir: "auto" }, names.join(", ") || fmt(W.number, { n: shortNo(o.id) })),
+        h("span", { class: "oc-title", lang: isCredit(o) ? null : "en", dir: "auto" }, (isCredit(o) ? W.compass : names.join(", ")) || fmt(W.number, { n: shortNo(o.id) })),
         h("span", { class: "oc-sub" }, `${day.format(new Date(o.at * 1000))} · #${shortNo(o.id)}`)),
-      h("span", { class: "oc-end" }, h("b", { translate: "no" }, money(o.total, o.currency)), statusPill(o)),
+      h("span", { class: "oc-end" }, h("b", { translate: "no" }, isCredit(o) ? W.membership : money(o.total, o.currency)), statusPill(o)),
       icon("chevron-right")));
 }
 
@@ -117,18 +119,18 @@ function sent(o) {
   const many = o.lines.length > 1;
   return o.details.map((d, i) => {
     const l = o.lines[i];
-    const rows = Object.entries(d).filter(([k, v]) => W.fields[k] && v).map(([k, v]) => [W.fields[k], h("span", { class: "os-answer", dir: "auto" }, v)]);
+    const rows = Object.entries(d).filter(([k, v]) => W.fields[k] && v).map(([k, v]) => [W.fields[k], h("span", { class: "os-answer", dir: "auto" }, k === "love" ? W.love[v] ?? v : v)]);
     return h("div", { class: "os-sent" }, many && l && data[l.id] ? h("h3", { lang: "en", dir: "auto" }, data[l.id].t) : null, pairs(rows));
   });
 }
 
 /** Help: a refund request (while none is open and the order is not refunded) and a mail to support. */
 function help(o) {
-  const canAsk = o.status !== "refunded" && !(o.request && o.request.status === "open");
+  const canAsk = !isCredit(o) && o.status !== "refunded" && !(o.request && o.request.status === "open");
   const form = canAsk ? refundForm(o) : null;
   const ask = canAsk ? h("button", { type: "button", class: "btn btn-outline", onclick: () => form.open() }, W.requestRefund) : null;
   const mail = h("a", { class: "btn btn-outline", href: `mailto:${W.support}?subject=${encodeURIComponent(fmt(W.number, { n: shortNo(o.id) }))}` }, W.contact);
-  return section(W.help, h("p", { class: "os-muted" }, W.helpLead), h("div", { class: "os-actions" }, ask, mail), form?.el);
+  return section(W.help, isCredit(o) ? null : h("p", { class: "os-muted" }, W.helpLead), h("div", { class: "os-actions" }, ask, mail), form?.el);
 }
 
 function refundForm(o) {
@@ -193,10 +195,10 @@ function sheet(o, done = "") {
       const d = data[l.id];
       return h("li", {},
         d ? h("img", { src: d.img, alt: "", width: "56", height: "56", loading: "lazy" }) : h("span", { class: "os-pic" }, icon("package")),
-        h("div", {}, d ? h("a", { href: d.url, lang: "en", dir: "auto" }, d.t) : h("span", {}, `#${l.id}`), h("small", {}, fmt(W.qty, { n: l.qty }))));
+        h("div", {}, d ? h("a", { href: d.url, lang: "en", dir: "auto" }, d.t) : h("span", {}, isCredit(o) ? W.compass : `#${l.id}`), h("small", {}, fmt(W.qty, { n: l.qty }))));
     }))),
     section(W.sent, sent(o)),
-    section(W.payment, pairs([
+    isCredit(o) ? null : section(W.payment, pairs([
       [W.paidAmount, h("b", { translate: "no" }, money(o.total, o.currency))],
       [W.refundedAmount, o.refundedCharged > 0 ? h("span", { translate: "no" }, money(o.refundedCharged, o.currency)) : null],
       [W.method, methodName(o.method)],

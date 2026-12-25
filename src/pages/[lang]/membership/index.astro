@@ -1,0 +1,116 @@
+---
+// The membership page: the three plans, what the members' reading holds, the questions. A member with a plan sees their own
+// part above the plans (the waiting reading, the next payment, another plan, cancelling), drawn by src/scripts/membership.js
+// from the members API. Prices are in dollars in every currency: a membership is charged in dollars.
+import Base from "../../../layouts/Base.astro";
+import Check from "@lucide/astro/icons/check";
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Minus from "@lucide/astro/icons/minus";
+import Plus from "@lucide/astro/icons/plus";
+import { Image } from "astro:assets";
+import compassArt from "../../../assets/medallions/psychic.webp";
+import { MEMBERSHIPS, SITE } from "../../../config/site";
+import { LOCALE_META, type Locale } from "../../../i18n/locales";
+import type { MembershipKey } from "../../../i18n/membership";
+import { useT } from "../../../i18n/ui";
+import { localeUrl } from "../../../i18n/url";
+import { membershipPaths, membershipWords, usd } from "../../../lib/membership";
+import { breadcrumbLd, ldGraph } from "../../../lib/seo";
+
+export const getStaticPaths = membershipPaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const m = membershipWords(lang);
+const plans = [
+  { id: "free", price: 0, features: ["freeF1", "freeF2", "freeF3"] },
+  { id: "plus", price: MEMBERSHIPS.plus.price, features: ["plusF1", "plusF2", "plusF3"] },
+  { id: "premium", price: MEMBERSHIPS.premium.price, features: ["premiumF1", "premiumF2", "premiumF3", "premiumF4"] },
+] as const;
+const parts = ([1, 2, 3, 4, 5] as const).map((i) => ({ name: m(`c${i}`), text: m(`c${i}t`) }));
+const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: m(`q${i}`), a: m(`a${i}`) }));
+const keys: MembershipKey[] = ["ready", "yourName", "love", "single", "together", "married", "complicated", "apart", "ask", "asked", "seeOrder", "nextReading", "noNext", "nextPayment",
+  "endsOn", "changeOn", "keep", "switchAsk", "yesSwitch", "cancel", "cancelAsk", "yesCancel", "no", "resume", "late", "fixCard", "payments", "refunded", "confirming", "slow", "welcome",
+  "errRefused", "errOther", "plus", "premium"];
+const words = {
+  ...Object.fromEntries(keys.map((k) => [k, m(k, { hello: SITE.email.hello })])),
+  locale: LOCALE_META[lang].tag,
+  prices: { plus: usd(lang, MEMBERSHIPS.plus.price), premium: usd(lang, MEMBERSHIPS.premium.price) },
+  orders: localeUrl(lang, "orders"),
+};
+const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: m("title"), href: localeUrl(lang, "membership") }]);
+const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+---
+
+<Base lang={lang} title={m("seoTitle")} description={m("seoDescription")} path="membership">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd, faqLd)} />
+  <div class="screen">
+    <section class="page-hero">
+      <div class="container-wide crumbs-row">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{m("title")}</span></nav>
+      </div>
+      <div class="container">
+        <h1>{m("title")}</h1>
+        <p class="lead">{m("lead")}</p>
+      </div>
+    </section>
+    <section class="section ms" id="membership">
+      <script type="application/json" id="membership-words" set:html={JSON.stringify(words)} />
+      <div class="container ms-stack">
+        <!-- the member's own part, unfolded by the script -->
+        <div class="ms-mine" data-mine inert><div><section class="ms-card ms-own" aria-label={m("mine")} aria-live="polite"></section></div></div>
+
+        <ul class="ms-plans">
+          {plans.map((p) => {
+            const tier = m(p.id);
+            return (
+              <li class="ms-card ms-plan" data-tier={p.id}>
+                <h2>{tier}</h2>
+                <p class="ms-price"><b translate="no">{usd(lang, p.price)}</b>{p.price > 0 && <span>{m("perMonth")}</span>}</p>
+                <ul class="ms-features">
+                  {p.features.map((f) => <li><Check size={18} stroke-width={1.75} aria-hidden="true" /><span>{m(f)}</span></li>)}
+                </ul>
+                <div class="ms-act">
+                  {p.id === "free"
+                    ? <button class="btn btn-outline" type="button" data-join>{m("join")}</button>
+                    : <a class="btn btn-primary" href={`${localeUrl(lang, "membership/pay")}?plan=${p.id}`} data-choose>{m("choose", { tier })}</a>}
+                  {p.id !== "free" && <button class="btn btn-primary" type="button" data-switch hidden>{m("switchTo", { tier })}</button>}
+                  <p class="ms-current" data-current hidden>{m("current")}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="ms-terms">{m("terms")}</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="container ms-compass">
+      <Image src={compassArt} alt="" widths={[240, 480]} sizes="(max-width: 760px) 180px, 300px" class="ms-art" />
+      <div>
+        <h2>{m("compass")}</h2>
+        <p class="lead">{m("compassLead")}</p>
+        <dl class="ms-parts">
+          {parts.map((p) => <div><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center"><h2>{m("questions")}</h2></div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}<Plus size={16} stroke-width={1.5} class="faq-icon faq-plus" aria-hidden="true" /><Minus size={16} stroke-width={1.5} class="faq-icon faq-minus" aria-hidden="true" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>import "../../../scripts/membership.js";</script>

@@ -110,12 +110,34 @@ async function buyerOf(c: Ctx, tag: unknown, email: string | null) {
     ?? (email ? (await c.env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>())?.id ?? null : null);
 }
 
+/** The texts ticked before paying, as a row to write (kept once per payment, also for guests: by email). */
+async function agreementOf(c: Ctx, p: Payment, meta: Record<string, unknown>, box: "checkout" | "membership", o: { userId: string | null; email: string | null; lang: string | null; at: number }) {
+  const version = versionsOf(meta.consent, ["terms", "refunds", "delivery"], box);
+  if (!version) return null;
+  const place = [p.risk_analysis?.ip_city, p.risk_analysis?.ip_country].filter(Boolean).join(", ") || null;
+  const row = await agreementRow(c, {
+    userId: o.userId, email: o.email, kind: "order", version, lang: o.lang ?? "en", at: o.at, ref: p.id,
+    name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, ip: p.ip_address ?? null, place, device: p.user_agent?.slice(0, 500) ?? null,
+  });
+  return { row, version };
+}
+
 /** A payment of a membership (membership.ts): not an order. */
 async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>) {
   const usd = num(p.usd_total) ?? num(p.total), paidAt = seconds(p.paid_at);
   if (usd === null || usd <= 0 || paidAt === null) return; // not paid (yet)
   const email = (p.customer_email ?? p.user?.email ?? null)?.trim().toLowerCase() || null;
-  await recordMembershipPayment(c.env, p, { userId: await buyerOf(c, meta.member, email), usd, refunded: num(p.refunded_amount) ?? 0, paidAt });
+  const userId = await buyerOf(c, meta.member, email);
+  // accepted at the first payment; a renewal only carries its metadata again
+  if (p.billing_reason === "subscription_create") {
+    const lang = typeof meta.lang === "string" && /^(en|es|tr|ar|ru)$/.test(meta.lang) ? meta.lang : null;
+    const agreed = await agreementOf(c, p, meta, "membership", { userId, email, lang, at: paidAt });
+    if (agreed) {
+      await agreed.row.run();
+      await keepTexts(c, lang ?? "en", agreed.version).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
+    }
+  }
+  await recordMembershipPayment(c.env, p, { userId, usd, refunded: num(p.refunded_amount) ?? 0, paidAt });
 }
 
 /** Reads the payment from Whop and writes (or updates) its order. Payments not made with the site's cart are left. */
@@ -159,14 +181,8 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   ];
   // the terms, refund and delivery texts ticked before paying (kept once per payment, also for guests: by email)
   // (with who paid: the card holder's name, the IP address and its place, the browser, as Whop saw them)
-  const accepted = versionsOf(meta.consent, ["terms", "refunds", "delivery"], "checkout");
-  if (accepted) {
-    const place = [p.risk_analysis?.ip_city, p.risk_analysis?.ip_country].filter(Boolean).join(", ") || null;
-    stmts.push(await agreementRow(c, {
-      userId, email, kind: "order", version: accepted, lang: lang ?? "en", at: paidAt, ref: p.id,
-      name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, ip: p.ip_address ?? null, place, device: p.user_agent?.slice(0, 500) ?? null,
-    }));
-  }
+  const agreed = await agreementOf(c, p, meta, "checkout", { userId, email, lang, at: paidAt });
+  if (agreed) stmts.push(agreed.row);
   // a member's cart is paid: it empties in the account (also when the tab closed before the thank-you page)
   if (byTag && !(await c.env.DB.prepare("SELECT 1 FROM orders WHERE id = ?").bind(p.id).first())) {
     stmts.push(c.env.DB.prepare("DELETE FROM cart_lines WHERE user_id = ?").bind(byTag));
@@ -183,7 +199,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   }
   await c.env.DB.batch(stmts);
   // the texts and the sentence accepted, as the site serves them, kept once each (a failure leaves the order written)
-  if (accepted) await keepTexts(c, lang ?? "en", accepted).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
+  if (agreed) await keepTexts(c, lang ?? "en", agreed.version).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
 
   const lg = langOf(lang);
   const paidBack = Math.round(refundedCharged * 100) / 100;
