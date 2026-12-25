@@ -171,7 +171,7 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - **Whop sınırları (deneme ortamında görüldü, 2026-12-25):** fark ücretiyle hemen yükseltme kapalı (`variant_change_disabled`), iki yöndeki geçiş
   de sonraki ödemede. Alıcının para birimine çevrilmiş üyelikte hiçbir paket değişikliği olmuyor: iki plan **yalnız dolarla** açılmalı
   (`adaptive_pricing_enabled: false`). İptal, geçişi de siler. Doğrulananlar: ödeme, reddedilen kart, iptal, geri alma, geçiş, üye
-  kodu, hemen bitirme. Doğrulanmayanlar: yenileme ve başarısız yenileme (7 günlük iki deneme üyeliği açık, 1 Ocak 2027'de bak), iade
+  kodu, hemen bitirme. Doğrulanmayanlar: yenileme (7 günlük bir deneme üyeliği açık, 1 Ocak 2027'de bak), başarısız yenileme (deneme kartı ilk ödemede de reddedildi), iade
   (deneme hesabında bakiye yok), Whop'un kendi gönderdiği olaylar.
 
 Kaynak: Whop, üyelikleri değiştirme ve iptal: https://docs.whop.com/developer/guides/memberships
