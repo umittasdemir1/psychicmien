@@ -37,6 +37,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
       okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
 - [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
 - [ ] #5 **[Sen]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
+      Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
 - [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
 

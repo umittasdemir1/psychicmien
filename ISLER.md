@@ -11,7 +11,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 37 · Sıradaki yeni numara: 68
 - [ ] **3. İlk kupon kampanyası:** Panel → WizyClub → İndirimler → Yeni kampanya.
 - [ ] **65. Otomatik kuponları aç:** Panel → WizyClub → İndirimler → Otomatik kuponlar; indirimlere bak, istediğini aç.
 - [ ] **4. Okumalar sayfasının başlığı:** Ana sayfadaki gibi davet cümlesi olsun mu, karar ver.
-- [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın).
+- [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın). Whop'un deneme ortamı e-posta gönderiyor; hello@ adresiyle bir deneme ödemesi yapılıp kutuya bakılacak.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **14. Kahve falı çizimi:** Sayfanın üstüne fincanlı geniş çizim.
