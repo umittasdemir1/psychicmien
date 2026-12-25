@@ -149,7 +149,7 @@ Mevcut düzen korunur: site statik kalır, işin tamamı üyelik API'sinde (`api
 - [ ] 5.3 **[Ben]** Whop'un kendi e-postalarıyla çift gitmesin (#5 ile birlikte bakılır).
 
 ### 6. Hukuki metinler
-- [ ] 6.1 **[Ben]** Şartlar, iade, teslimat ve gizlilik taslakları: yenileme, iptal, hakların bitişi, kullanılmış hakta iade.
+- [x] 6.1 **[Ben]** Şartlar, iade, teslimat ve gizlilik taslağı: `docs/UYELIK-SARTLAR-TASLAK.md` (yayında değil). İade kuralı (Ümit, 2026-12-25): ödenen 30 günde hiç okuma istenmediyse tamamı iade, istendiyse iade yok.
 - [ ] 6.2 **[Sen]** Oku ve onayla. Abonelikte cayma ve otomatik yenileme kuralları ülkeye göre değişir; bir hukukçuya göstermen iyi olur.
 
 ### 7. Açılış
