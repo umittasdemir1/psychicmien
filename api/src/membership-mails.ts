@@ -4,7 +4,9 @@
  * membership stands now, not from who changed it (the site, the panel or Whop), and each goes out once (sent_mails).
  * Prices are always in US dollars, and an email about money says so.
  */
-import { buyerMail, fill, langOf, money, once, toBuyer, type Lang } from "./mails.ts";
+import { buyerMail, fill, langOf, money, once, receiptFor, toBuyer, type Lang } from "./mails.ts";
+import type { PaidPayment } from "./receipt.ts";
+import { whop } from "./whop.ts";
 
 type Tier = "plus" | "premium";
 type Mail = { subject: string; title: string; lines: string[]; button: string };
@@ -165,6 +167,12 @@ type Row = {
   pay: string | null; paid: number | null; reason: string | null; credit: string | null; ever: number;
 };
 
+/** The payment's receipt, read from Whop; without an answer the email goes without it (it says the amount itself). */
+async function receiptAt(env: Env, id: string, lang: Lang) {
+  const p = await whop<PaidPayment>(env, "GET", `/payments/${encodeURIComponent(id)}`).catch(() => null);
+  return p && receiptFor({ env }, p, lang);
+}
+
 /** Tells the member what they have not been told yet about this membership. Never throws: nothing waits for an email. */
 export async function tellMember(env: Env, id: string, prices: Record<Tier, { price: number }>) {
   try {
@@ -183,8 +191,8 @@ export async function tellMember(env: Env, id: string, prices: Record<Tier, { pr
       price: money(prices[m.next ?? m.tier].price, "usd", lang), paid: money(m.paid ?? prices[m.tier].price, "usd", lang),
     };
     const page = `${env.SITE_ORIGIN}/${lang}/membership/`;
-    const tell = (key: string, mail: Mail, url = page) => once({ env }, `ms:${key}`, () => toBuyer({ env }, m.email, buyerMail({ env }, lang, {
-      subject: fill(mail.subject, v), title: fill(mail.title, v), lines: [...mail.lines.map((l) => fill(l, v)), w.reply], why: fill(w.why, v), link: { url, text: mail.button },
+    const tell = (key: string, mail: Mail, url = page, payment?: string) => once({ env }, `ms:${key}`, async () => toBuyer({ env }, m.email, buyerMail({ env }, lang, {
+      subject: fill(mail.subject, v), title: fill(mail.title, v), lines: [...mail.lines.map((l) => fill(l, v)), w.reply], why: fill(w.why, v), link: { url, text: mail.button }, receipt: payment ? await receiptAt(env, payment, lang) : null,
     })));
 
     // what was taken back can be chosen again, and is told again
@@ -193,7 +201,7 @@ export async function tellMember(env: Env, id: string, prices: Record<Tier, { pr
 
     if (m.status === "past_due") { await tell(`late:${m.id}:${m.until}`, w.late, m.manage ?? page); return; }
     if (m.status !== "active" && m.status !== "trialing") { await tell(`ended:${m.id}`, w.ended); return; }
-    if (m.pay) await tell(`paid:${m.pay}`, m.reason === "subscription_create" ? w.started : w.renewed);
+    if (m.pay) await tell(`paid:${m.pay}`, m.reason === "subscription_create" ? w.started : w.renewed, page, m.pay);
     // the month's first reading is in the email about its payment
     if (m.credit && !m.credit.endsWith(":0")) await tell(`ready:${m.credit}`, w.ready);
     if (m.cancel) await tell(`cancel:${m.id}`, w.cancelled);

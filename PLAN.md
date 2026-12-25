@@ -39,7 +39,7 @@ Sıradakiler: #5 makbuz, #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
       okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
 - [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
-- [ ] #5 **[Ben]** Whop'un kendi makbuz e-postası müşteriye gidiyor mu (bizim "Siparişin için teşekkürler" ile çift olmasın). [Ödeme 4A]
+- [ ] #5 **[Sen + Ben]** Tek e-posta bizden (Ümit, 2026-12-25). Sandbox: Whop kendi makbuzunu da gönderiyor (`send_customer_emails`, canlıda da açık). Bizim sipariş ve üyelik ödemesi e-postalarında artık "Ödeme bilgileri" var (`api/src/receipt.ts`). Kalan: ayarı Whop panelinden kapatmak (API anahtarı değiştiremiyor): önce sandbox'ta, bir ödemeyle makbuzun kesildiğini gör, sonra canlıda. [Ödeme 4A]
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
 - [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]

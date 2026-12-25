@@ -12,6 +12,7 @@ import { fail, json, type Ctx } from "./http.ts";
 import { recordMembershipPayment, refreshMembership, tierOfPlan } from "./membership.ts";
 import { tagUser } from "./store.ts";
 import { whop } from "./whop.ts";
+import type { PaidPayment } from "./receipt.ts";
 import { langOf, orderReceived, refundMade, shopDispute, shopNewOrder, shopRefund } from "./mails.ts";
 
 const TOLERANCE = 5 * 60;
@@ -43,7 +44,7 @@ const num = (m: Money) => {
 };
 const seconds = (iso: unknown) => (typeof iso === "string" && !Number.isNaN(Date.parse(iso)) ? Math.floor(Date.parse(iso) / 1000) : null);
 
-type Payment = {
+type Payment = PaidPayment & {
   id: string; status?: string; currency?: string; total?: Money; amount_charged?: { currency?: string; amount?: string } | null;
   usd_total?: Money; refunded_amount?: Money;
   membership_id?: string | null; variant_id?: string | null; billing_reason?: string | null;
@@ -212,7 +213,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const mails: Promise<unknown>[] = [];
   if (!before && status !== "refunded") {
     const facts = { id: p.id, email, lang: lg, member: !!userId, lines, paidAt };
-    mails.push(orderReceived(c, facts));
+    mails.push(orderReceived(c, { ...facts, payment: p }));
     mails.push(shopNewOrder(c, {
       ...facts, name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, charged, currency, usd: num(p.usd_total) ?? total,
       method: p.payment_method_type ?? null, promo: p.promo_code_id ?? null, details,

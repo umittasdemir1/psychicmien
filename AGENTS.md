@@ -125,7 +125,9 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (`sent_mails`, migration 0016): to the buyer in their site language (order received, refund request received,
   refund made; the panel sends the reading, a turned-down refund request) and to `orders@wizyclub.com` in Turkish
   (new order, refund, dispute; the panel: a reading not written, an order past the delivery promise). `api/src/mails.ts`
-  and the panel's `src/lib/wizy/{delivery,mails}.ts`; the shared look is `frame()` in `api/src/email.ts`. A promise
+  and the panel's `src/lib/wizy/{delivery,mails}.ts`; the shared look is `frame()` in `api/src/email.ts`. The order and the
+  membership payment emails carry the payment details (`api/src/receipt.ts`; amount, tax, card, statement name, Whop as seller), called
+  "Payment details", never "receipt": Whop's own customer emails are to be switched off (user's choice, 2026-12-25, #5). A promise
   in an email must match the delivery and refund policies.
 - **Guides** (2026-12-22): tarot card meanings (`/{lang}/tarot-cards/`, `/{lang}/tarot-cards/{card}/`; all 78 cards since
   2026-12-23: numbers and slugs in `guides-source.ts`, names and yes-or-no answers in `src/data/tarot.ts`; the free draw uses the 22 majors, about one in three reversed, with a text for every place a card can fall in: `src/data/draw/{lang}.json`, `scripts/write-draw.ts`; yes-or-no answers follow the published majority, never our own idea: `docs/yes-no-tarot.md`), the zodiac

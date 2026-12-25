@@ -342,3 +342,41 @@ test("while the plans are not set, memberships are closed", async () => {
   assert.equal((await x.call(tok, "POST", "/membership/start", { tier: "plus" })).status, 503);
   assert.equal((await x.call(tok, "GET", "/store")).body.membership, null);
 });
+
+const PAID_WITH = {
+  tax: { presentment_amount: { amount: "61.42", currency: "try" } }, amount_charged: { amount: "368.53", currency: "try" },
+  payment_instrument: { display_name: "Visa •••• 4242" }, statement_descriptor: "WHOP*WIZYCLUB",
+};
+
+test("our own emails carry the receipt, in the currency paid: an order's, once; a membership's payment", async () => {
+  const x = world(), t = Date.parse("2026-12-25T16:56:27Z") / 1000;
+  const order = { id: "pay_order001", total: { amount: "7.00" }, usd_total: { amount: "7.00" }, refunded_amount: { amount: "0" }, paid_at: iso(t), customer_email: "b@x.test", ...PAID_WITH };
+  for (const lang of ["tr", "en", "es", "ar", "ru"]) {
+    x.w.payments.set(`pay_order_${lang}`, { ...order, id: `pay_order_${lang}`, metadata: { "1_reading": "110008 x1", "1_name": "A", lang } });
+    await x.event("payment.succeeded", { id: `pay_order_${lang}` }); await x.event("payment.succeeded", { id: `pay_order_${lang}` });
+  }
+  const mine = x.mails.filter((m) => m.to === "b@x.test") as any[];
+  assert.equal(mine.length, 5);
+  for (const m of mine) for (const part of [m.text, m.html]) { assert.match(part, /Visa •••• 4242/); assert.match(part, /WHOP\*WIZYCLUB/); assert.match(part, /Whop Inc\./); assert.doesNotMatch(part, /undefined|NaN|\{brand\}/); }
+  assert.match(mine[0].text, /Ödenen tutar: ₺368,53\nVergi \(dahil\): ₺61,42\n[^\n]+\nTarih: 25 Aralık 2026\nÖdeme numarası: order_tr/);
+
+  x.user(U1); const now0 = now() - 60; x.member("mem_1", "plan_plus", now0);
+  await x.pay("pay_member1", "mem_1", "plan_plus", now0, U1, { ...PAID_WITH, amount_charged: { amount: "14.99", currency: "usd" }, tax: null });
+  const started = x.mails.find((m) => m.to === "11@x.test")!.text;
+  assert.match(started, /Ödenen tutar: \$14,99/); assert.match(started, /Ödeme numarası: member1/); assert.doesNotMatch(started, /Vergi/);
+});
+
+test("a member's own reading costs nothing: its email has no receipt; a payment Whop does not answer for still gets its email", async () => {
+  const x = world(), tok = x.user(U1), t = now() - 60;
+  x.member("mem_1", "plan_plus", t);
+  await x.pay("pay_member1", "mem_1", "plan_plus", t, U1, PAID_WITH);
+  await x.call(tok, "POST", "/membership/reading", { name: "A", love: "single" });
+  const own = x.mails.find((m) => m.to === "11@x.test" && /Pusula Okuması/.test(m.text) && !/üyeliğin/.test(m.subject));
+  assert.ok(own); assert.doesNotMatch(own.text, /Ödeme bilgileri/);
+
+  const { tellMember } = await import("../src/membership-mails.ts");
+  const y = world(); y.user(U1); y.member("mem_1", "plan_plus", t); await y.pay("pay_member1", "mem_1", "plan_plus", t, U1);
+  y.raw.exec("DELETE FROM sent_mails"); y.mails.length = 0; y.w.payments.clear();
+  await tellMember(y.env, "mem_1", { plus: { price: 14.99 }, premium: { price: 27.99 } });
+  assert.equal(y.mails.length, 1); assert.doesNotMatch(y.mails[0].text, /Ödeme bilgileri/);
+});

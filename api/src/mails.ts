@@ -10,6 +10,7 @@
  * To the shop, orders@wizyclub.com, in Turkish, replies to the buyer:
  *   new order, refund made, dispute opened or changed (the refund request has its own, orders.ts)
  */
+import { receiptOf, type PaidPayment, type Receipt } from "./receipt.ts";
 import { esc, frame, type Brand } from "./email.ts";
 import type { Ctx } from "./http.ts";
 
@@ -189,6 +190,9 @@ const W: Record<Lang, Words> = {
   },
 };
 
+/** The receipt of a payment, in the buyer's language. */
+export const receiptFor = (c: Mailer, payment: PaidPayment, lang: Lang) => receiptOf(payment, lang, c.env.MAIL_NAME, money, TAG[lang]);
+
 /** What an email needs of a request: also given by the cron, which has no request. */
 type Mailer = Pick<Ctx, "env">;
 const brandOf = (c: Mailer): Brand => ({ name: c.env.MAIL_NAME, site: c.env.SITE_ORIGIN, contact: "hello@wizyclub.com" });
@@ -214,7 +218,18 @@ export async function toBuyer(c: Mailer, to: string, m: { subject: string; html:
   await c.env.EMAIL.send({ from: { email: c.env.MAIL_FROM, name: c.env.MAIL_NAME }, to, replyTo: "hello@wizyclub.com", subject: m.subject, html: m.html, text: m.text });
 }
 
-export function buyerMail(c: Mailer, lang: Lang, o: { subject: string; title: string; lines: string[]; list?: string[]; why: string; link?: { url: string; text: string } }) {
+/** The receipt under the email's words: a line, its title, a row for each fact. */
+function receiptRows(r: Receipt, lang: Lang) {
+  const end = lang === "ar" ? "left" : "right";
+  const row = (x: Receipt["rows"][number], i: number) => {
+    const size = i ? 15 : 18, weight = i ? 400 : 700;
+    return `<tr><td class="soft" style="padding:6px 0;font-size:15px;line-height:1.5;color:#3d4852;vertical-align:top">${esc(x.label)}</td><td class="ink" align="${end}" style="padding:6px 0;padding-${end === "right" ? "left" : "right"}:16px;font-size:${size}px;line-height:1.5;font-weight:${weight};color:#101c2b;text-align:${end};vertical-align:top">${x.code ? `<span dir="ltr">${esc(x.value)}</span>` : esc(x.value)}</td></tr>`;
+  };
+  return `<tr><td style="padding-top:32px"><div class="rule" style="height:1px;line-height:1px;font-size:1px;background:#d3dbe1">&nbsp;</div></td></tr>
+<tr><td style="padding-top:24px"><h2 class="ink" style="margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:700;color:#101c2b">${esc(r.title)}</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${r.rows.map(row).join("")}</table></td></tr>${r.notes.map((n) => p(esc(n), "faint", "#66717a", 14)).join("")}`;
+}
+
+export function buyerMail(c: Mailer, lang: Lang, o: { subject: string; title: string; lines: string[]; list?: string[]; why: string; link?: { url: string; text: string }; receipt?: Receipt | null }) {
   const brand = brandOf(c);
   const host = brand.site.replace(/^https?:\/\//, "");
   const list = o.list?.length
@@ -224,9 +239,9 @@ export function buyerMail(c: Mailer, lang: Lang, o: { subject: string; title: st
   const link = o.link
     ? `<tr><td style="padding-top:24px"><a class="ink" href="${esc(o.link.url)}" style="font-size:16px;font-weight:600;color:#101c2b;text-decoration:underline">${esc(o.link.text)}</a></td></tr>`
     : "";
-  const rows = p(esc(lead!)) + list + link + rest.map((l) => p(esc(l), "soft", "#3d4852", 15)).join("");
+  const rows = p(esc(lead!)) + list + link + rest.map((l) => p(esc(l), "soft", "#3d4852", 15)).join("") + (o.receipt ? receiptRows(o.receipt, lang) : "");
   const html = frame(lang, brand, { subject: o.subject, preheader: lead!, title: o.title, rows, why: o.why, privacy: W[lang].privacy });
-  const text = [o.title, "", lead!, ...(o.list?.length ? ["", ...o.list.map((x) => `- ${x}`)] : []), ...(o.link ? ["", `${o.link.text}: ${o.link.url}`] : []), "", ...rest, "", "—", o.why, "", `${brand.name} · ${host} · ${brand.contact}`].join("\n");
+  const text = [o.title, "", lead!, ...(o.list?.length ? ["", ...o.list.map((x) => `- ${x}`)] : []), ...(o.link ? ["", `${o.link.text}: ${o.link.url}`] : []), "", ...rest, ...(o.receipt ? ["", o.receipt.title, ...o.receipt.rows.map((r) => `${r.label}: ${r.value}`), ...o.receipt.notes] : []), "", "—", o.why, "", `${brand.name} · ${host} · ${brand.contact}`].join("\n");
   return { subject: o.subject, html, text };
 }
 
@@ -247,6 +262,8 @@ export interface OrderFacts {
   member: boolean;
   lines: { id: number; qty: number }[];
   paidAt: number;
+  /** The payment as Whop has it, for the receipt; none for a member's own reading, which costs nothing. */
+  payment?: PaidPayment;
 }
 
 /** To the buyer: the order is received. */
@@ -264,6 +281,7 @@ export async function orderReceived(c: Ctx, o: OrderFacts) {
     lines: [fill(w.order.lead, v), when, w.order.spam, ...(o.member ? [fill(w.order.account, v)] : []), w.reply],
     list: o.lines.map((l) => `${n.get(l.id)}${l.qty > 1 ? ` ${fill(w.order.qty, { n: String(l.qty) })}` : ""}`),
     why: fill(w.why, v),
+    receipt: o.payment ? receiptFor(c, o.payment, o.lang) : null,
   });
   await once(c, `order:${o.id}`, () => toBuyer(c, o.email!, m));
 }

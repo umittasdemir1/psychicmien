@@ -19,7 +19,7 @@ Son güncelleme: 2026-12-25 · Açık iş: 36 · Sıradaki yeni numara: 68
 
 ## Claude'un işleri
 
-- [ ] **5. Whop makbuzu kontrolü:** Whop müşteriye kendi makbuzunu da gönderiyor mu (bizimkiyle çift olmasın). Whop'un deneme ortamı e-posta gönderiyor; hello@ adresiyle bir deneme ödemesi yapılır, sen kutuya gelen e-postayı söylersin.
+- [ ] **5. Tek e-posta bizden gitsin:** Denendi: Whop müşteriye kendi makbuzunu da gönderiyor. Artık bizim e-postamızda ödeme bilgileri de var (tutar, vergi, kart, tarih). Kalan: Whop'un e-postalarını önce deneme hesabında, sonra gerçek hesapta kapatmak.
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
 - [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.
