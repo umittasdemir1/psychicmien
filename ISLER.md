@@ -5,12 +5,12 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-26 · Açık iş: 28 · Sıradaki yeni numara: 77
+Son güncelleme: 2026-12-26 · Açık iş: 28 · Sıradaki yeni numara: 78
 
 ## Senin işlerin
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
-- [ ] **19. Telefonda sepet ve ödeme:** Claude iPhone ve Android ekranlarında denedi, bulduklarını düzeltti. Kendi telefonunda bir kez sepete ekleyip ödeme sayfasına kadar git.
+- [ ] **77. Whop'taki şartları yenile:** Kullanım Şartları değişti; Claude yeni PDF'i hazırlar, sen Whop'a yüklersin.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
@@ -51,6 +51,7 @@ Son güncelleme: 2026-12-26 · Açık iş: 28 · Sıradaki yeni numara: 77
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **19. Telefonda sepet ve ödeme** (2026-12-26): Claude iPhone ve Android ekranlarında denedi, bulduklarını düzeltti; sen de kendi telefonunda baktın.
 - [x] **26. Bülten gönderimi** (2026-12-26): Panelde WizyClub → Bülten: aboneleri görüyor, bülteni Türkçe yazıp beş dilde gönderiyorsun; her bültende çıkış bağlantısı var, kaç satış getirdiği yanında yazıyor.
 - [x] **29. Panelde ödemeler ekranı** (2026-12-26): WizyClub → Ödemeler: kesinti, eline kalan, reddedilenler ve nedeni, itirazlar; WizyClub satışları Etsy'ninkilerin yanında da görünüyor.
 - [x] **31. "Verini indir" özelliği** (2026-12-26): Üye, hesap penceresindeki "Verilerimi indir" ile kendi verisini dosya olarak alıyor.

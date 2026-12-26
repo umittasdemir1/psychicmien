@@ -11,7 +11,7 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıra
 ---
 
 **Ödeme denemeleri (Ümit, 2026-12-25):** deneme ortamında (Whop sandbox) yapılabilen her şeyi **[Ben]** orada denerim; kural ve sınırları `AGENTS.md`'de.
-Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anahtarın iade yetkisi, #19 gerçek telefon, #20 gerçek kesinti, #22 Apple/Google Pay.
+Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anahtarın iade yetkisi, #20 gerçek kesinti, #22 Apple/Google Pay.
 
 ## 1. Şimdi: senin kararların
 
@@ -38,7 +38,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
       panel kararı D79). Soru metni en çok 2048, ikinci kişi 512 karakter: 4 satır Whop'un 40 alanına sığar.
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
       okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
-- [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3] *(26 Aralık 2026: iPhone ve Android motorlarında baştan sona denendi, bulunanlar düzeltildi; kalan: **[Sen]** gerçek telefonda son bakış)*
+- [x] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3] *(26 Aralık 2026: iPhone ve Android motorlarında baştan sona denendi, bulunanlar düzeltildi; gerçek telefonda son bakışı sen yaptın)*
 - [x] #5 **[Sen + Ben]** (2026-12-25) Tek e-posta bizden: sipariş ve üyelik ödemesi e-postalarında "Ödeme bilgileri" (`api/src/receipt.ts`), yenilemeden bir gün önce hatırlatma (`soon`, `membership-mails.ts`). Whop'un bütün müşteri e-postaları kapalı (Whop paneli → Settings → Checkout → Member emails → All emails; API anahtarı değiştiremiyor), sandbox ve canlıda. Sandbox ödemesinde makbuz gelmediği görüldü. [Ödeme 4A]
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
@@ -208,6 +208,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-25) Ekstre adı `WHOP*WIZYCLUB`; ödeme formunda telefon istenmiyor; "Payment orchestration" açık kalıyor (işlem başına %0,8, daha çok onay; kullanıcının kararı).
 - [x] #68 (2026-12-25: Açıldı.) **[Ben]** Dispute Fighter açılsın (Settings → Risk): itirazı Whop savunur, yalnız kazanınca %15.
 - [x] #69 (2026-12-25: Canlıda 75 ve üstü. Deneme ortamı risk puanı vermiyor; kural orada tutar koşuluyla denendi, eşleşti ve ödeme geçti. Kural Whop panelinden eklendi.) **[Ben]** Ödeme kuralı: `risk_score` yüksekse `enforce_3ds` (engelleme yok; öneri 75 ve üstü). Şu an hiç kural yok.
+- [ ] #77 **[Ben + Sen]** Kullanım Şartları 26 Aralık'ta değişti (hesap bölümü): yeni İngilizce PDF hazırlansın, Whop'a yüklensin (Settings → Terms and tax).
 - [x] #70 (2026-12-25: İngilizce metinler PDF olarak (Settings → Terms and tax); sitede değişirse yeniden yüklenir.) **[Ben]** Kullanım Şartları ve iade politikası Whop'a yüklensin (itirazda kanıt; sitedeki metin aynen).
 - [x] #71 **[Ben]** Başarısız yenilemede (`payment.failed`, `payment.requires_action`) ödemenin `recovery_url`'i varsa "ödeme alınamadı" e-postasına eklensin. *(26 Aralık 2026)*
 - [x] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele. *(26 Aralık 2026; `src/scripts/site/source.js`, migration 0031)*
