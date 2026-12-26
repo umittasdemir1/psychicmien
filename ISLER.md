@@ -5,12 +5,11 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-26 · Açık iş: 22 · Sıradaki yeni numara: 78
+Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
 
 ## Senin işlerin
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
-- [ ] **77. Whop'taki şartları yenile:** Kullanım Şartları değişti; Claude yeni PDF'i hazırlar, sen Whop'a yüklersin.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
@@ -20,15 +19,13 @@ Son güncelleme: 2026-12-26 · Açık iş: 22 · Sıradaki yeni numara: 78
 - [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
 - [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
-- [ ] **22. Yurt dışından Apple Pay / Google Pay:** Whop Destek'e soruldu, kesin cevap gelmedi. 26 Aralık 08:00-15:00 arası ya da 28 Aralık'ta temsilciye yeniden sorulur; o zamana kadar ikisi de açık.
-- [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
+- [ ] **22. Yurt dışından Apple Pay / Google Pay:** Ayarlar hazır, Whop engel görmüyor. Kalan: Fiverr'dan bir kişiye (ABD, iPhone, yaklaşık 10 $) 2,50 $'lık gerçek alışveriş yaptırmak; sonra panelden iade.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
 - [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır).
-- [ ] **36. Ortaklık programı:** Satış getirene pay verilir; Whop'un hazır oranı %30, Claude'un önerisi ilk satıştan %15. Oranı sen söylersin.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
 ## Birlikte
@@ -38,10 +35,16 @@ Son güncelleme: 2026-12-26 · Açık iş: 22 · Sıradaki yeni numara: 78
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
 
+## En sona bırakılanlar
+
+- [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
+- [ ] **36. Ortaklık programı:** Satış getirene pay verilir; Whop'un hazır oranı %30, Claude'un önerisi ilk satıştan %15. Oranı sen söylersin.
+
 ## Bitenler
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **77. Whop'taki şartlar yenilendi** (2026-12-26): Kullanım Şartları'nın yeni PDF'ini sen yükledin.
 - [x] **57. Sitede bildirim ikonu (zil)** (2026-12-26): Yayında; sen de telefonunda baktın.
 - [x] **61. Uygulamayı kaç kişi kurdu** (2026-12-26): Panelde WizyClub → Üyeler: kurulu cihaz sayısı ve hangi üyenin uygulamayı ne zaman açtığı.
 - [x] **42. Hesapta okumalar** (2026-12-26): Üyeye gönderilen okuma, siparişinin sayfasında 30 gün açık kalıyor, sonra siliniyor.

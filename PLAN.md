@@ -196,19 +196,19 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
-- [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün. Whop Destek'e soruldu (2026-12-25, whop.com/support, "Whop Apple Pay and Google Pay…" sohbeti): yapay zekâ yanıtı, belgelerde satıcının ülkesine göre engel yok ama Türkiye için kesin söylenemiyor; temsilci 26 Aralık 08:00-15:00 (Türkiye) ya da 28 Aralık'ta. Sandbox'ta denenemez. [1]
+- [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün. Whop Destek'e soruldu (2026-12-25, whop.com/support, "Whop Apple Pay and Google Pay…" sohbeti): yapay zekâ yanıtı, belgelerde satıcının ülkesine göre engel yok ama Türkiye için kesin söylenemiyor; temsilci 26 Aralık 08:00-15:00 (Türkiye) ya da 28 Aralık'ta. Sandbox'ta denenemez. [1] Hesaba bakan yanıt (2026-12-26, yapay zekâ): kısıtlı ödeme yöntemi ya da uyarı yok, satıcının ülkesi cüzdanları kapatmıyor, açılacak ayar yok; `OR_BIBED_10` büyük olasılıkla deneyenin Türk Google hesabı/kartı yüzünden. Kalan: ilk yurt dışı cüzdan ödemesi. Whop kaydı (2026-12-26): wizyclub.com `apple_pay: ready`, ilişkilendirme dosyası Whop'unkiyle aynı; canlı anahtara `domain:read` eklendi. Şimdiye kadarki 7 ödemenin hepsi Türkiye'den, kartla. Deneme: Fiverr'dan önce ABD'den iPhone + Apple Pay, sonra gerekirse İngiltere/Almanya'dan Android + Google Pay; "Yes or No Tarot Reading" (indirimle 2,50 $), kupon yok, yorum istenmez, okuma gönderilmeden panelden iade (#7'nin iade denemesi de olur).
 - [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
       indirimin üstüne ya da tam fiyattan, 5 dilde. [3]
 - [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
-- [ ] #36 Whop ortaklık (affiliate) programı: bağlantı, takip ve ödeme Whop'tan. Whop'un varsayılan payı %30; öneri ilk satıştan %15, **[Sen]** oran. [5, Ödeme 6.3]
+- [ ] #36 *(en sona: kullanıcının kararı, 2026-12-26)* Whop ortaklık (affiliate) programı: bağlantı, takip ve ödeme Whop'tan. Whop'un varsayılan payı %30; öneri ilk satıştan %15, **[Sen]** oran. [5, Ödeme 6.3]
 
 **Whop'tan daha çok yararlanma** (Whop belgeleri ve paneli incelendi, 2026-12-25):
 
 - [x] **[Ben]** (2026-12-25) Ekstre adı `WHOP*WIZYCLUB`; ödeme formunda telefon istenmiyor; "Payment orchestration" açık kalıyor (işlem başına %0,8, daha çok onay; kullanıcının kararı).
 - [x] #68 (2026-12-25: Açıldı.) **[Ben]** Dispute Fighter açılsın (Settings → Risk): itirazı Whop savunur, yalnız kazanınca %15.
 - [x] #69 (2026-12-25: Canlıda 75 ve üstü. Deneme ortamı risk puanı vermiyor; kural orada tutar koşuluyla denendi, eşleşti ve ödeme geçti. Kural Whop panelinden eklendi.) **[Ben]** Ödeme kuralı: `risk_score` yüksekse `enforce_3ds` (engelleme yok; öneri 75 ve üstü). Şu an hiç kural yok.
-- [ ] #77 **[Ben + Sen]** Kullanım Şartları 26 Aralık'ta değişti (hesap bölümü): yeni İngilizce PDF hazırlansın, Whop'a yüklensin (Settings → Terms and tax).
+- [x] #77 **[Ben + Sen]** Kullanım Şartları 26 Aralık'ta değişti (hesap bölümü): yeni İngilizce PDF hazırlansın, Whop'a yüklensin (Settings → Terms and tax). *(2026-12-26: yüklendi.)*
 - [x] #70 (2026-12-25: İngilizce metinler PDF olarak (Settings → Terms and tax); sitede değişirse yeniden yüklenir.) **[Ben]** Kullanım Şartları ve iade politikası Whop'a yüklensin (itirazda kanıt; sitedeki metin aynen).
 - [x] #71 **[Ben]** Başarısız yenilemede (`payment.failed`, `payment.requires_action`) ödemenin `recovery_url`'i varsa "ödeme alınamadı" e-postasına eklensin. *(26 Aralık 2026)*
 - [x] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele. *(26 Aralık 2026; `src/scripts/site/source.js`, migration 0031)*
@@ -243,7 +243,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Rüya tabirleri sözlüğü (`/dream-meanings/`, 5 dil): ~1.200 rüya kısa anlamıyla, harf
       sayfaları, arama kutusu; en çok aranan 178 rüyaya ayrı sayfa. Liste: Miller 1901 (CC0, yalnızca konu listesi) ve
       Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
-- [ ] #23 **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
+- [ ] #23 *(en sona: kullanıcının kararı, 2026-12-26)* **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
       başlat deyince): şimdikiler psikolojik yorum ("yansıtabilir, olabilir"), insanların aradığı tabir değil. Yazım
       talimatı: [docs/DREAM-TEXTS.md](docs/DREAM-TEXTS.md) (net hüküm, iyi ya da kötü olduğu gibi, akan tek paragraf; 5 dilin
       her biri kendi geleneğinden, çeviri değil). Önce harf sayfalarındaki 1.029 kısa rüya: küçük bir deneme, kullanıcı
