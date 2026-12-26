@@ -1,0 +1,21 @@
+---
+// One button in the menu (phones: under Explore; wide screens: the last row): the app's icon, "Get the app" and the marks of Google, Apple and Microsoft in their own colours
+// (user's choice, 2026-12-26; the app itself installs from the site, it is in no store yet). Behaviour: src/scripts/site/app.js.
+import Apple from "../../assets/platforms/apple.svg";
+import Google from "../../assets/platforms/google.svg";
+import Microsoft from "../../assets/platforms/microsoft.svg";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+import { SITE } from "../../config/site";
+
+interface Props { lang: Locale }
+const t = useT(Astro.props.lang);
+// one after the other (app.css): each fades in from below as the last one fades out above
+const words = ["www.wizyclub.com", SITE.name, t("app.get")];
+---
+
+<button class="menu-app" type="button" data-app-get aria-label={t("app.get")}>
+  <span class="menu-app-swirl"></span>
+  <span class="menu-app-turn" aria-hidden="true">{words.map((w) => <span>{w}</span>)}</span>
+  <span class="menu-app-marks" aria-hidden="true"><Google width={19} height={19} /><Apple width={20} height={20} /><Microsoft width={19} height={19} /></span>
+</button>

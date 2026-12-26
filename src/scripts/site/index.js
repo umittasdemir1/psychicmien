@@ -17,3 +17,4 @@ import "./notes.js";
 import "./app.js";
 import "./hold-page.js";
 import "./dream-chat.js";
+import "./to-top.js";

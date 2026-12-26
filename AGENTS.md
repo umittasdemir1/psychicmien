@@ -203,7 +203,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   sent them (kept by `public/sw.js`). User's choices: every row the same height, a longer text ends in "…" and opens whole in its own window; slid aside on
   phones, under the mouse on the web, a row shows mark-as-unread and delete (on phones the top row leans aside and back at opening, until the visitor has slid one); the picture is always a round-cornered square of what it is about (the
   type's medallion, the reading's own picture, a discount's red figures alone, at one size, no box behind them). **The logo stands in the middle of the header at every width.** A new key pair (`PUSH_KEY` in `site.ts`, `VAPID_*` of the API) would silence every device.
-- **The app** (2026-12-24): the menu's "Get the app" (`[data-app-get]`, `src/scripts/site/app.js`, `AppDialog.astro`) asks the browser to install the site, or shows the steps
+- **The app** (2026-12-24): the menu's button (phones: under Explore; wide screens: last) with the app's icon, "Get the app" and the marks of Google, Apple and Microsoft (`MenuApp.astro`, user's choice; the app installs from the site, it is in no store yet; `[data-app-get]`, `src/scripts/site/app.js`, `AppDialog.astro`) asks the browser to install the site, or shows the steps
   by hand (iPhone, Safari, Firefox); hidden inside the installed app.
   Five seconds after the site opens a card at the top end corner offers the same (`AppCard.astro`), with the app's screens under "More"
   (`src/assets/app/`, `scripts/make-app-shots.mjs`): once a visit, closed for a day (user's choice: not longer), not where it is installed or cannot be; `?app=1` shows it at once.
@@ -265,6 +265,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   line box; a multi-line clamp keeps a line height that leaves room for them.
 - **The page stays still behind a window** (user's rule, 2026-12-24): while a dialog or side panel is open only it scrolls (`src/scripts/site/hold-page.js`; a dialog made in
   the browser calls `holdPage()` itself). No native drop-down lists in them: choices are pills, as the languages and the twelve signs.
+- **Back to the top** (user's choice, 2026-12-26): a round chevron-up button over Wizy's, on every page but bare ones, once one screen down (`ToTop.astro`).
 - **Logo:** `public/images/logo-light.svg` (light backgrounds) and `logo-dark.svg` (dark); the favicon is its swirl.
 
 ## Commands

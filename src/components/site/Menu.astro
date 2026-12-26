@@ -3,7 +3,6 @@
 // theme, the three menus folding open, and language and currency at the foot, each opening its own page). Wide screens: a
 // settings panel (account, the same lists, theme, language, currency). Orders and coupons are a member's: their rows
 // open once the account's things are here (src/scripts/site/saved.js). Behaviour: src/scripts/site/; the account card opens src/scripts/account/.
-import Smartphone from "@lucide/astro/icons/smartphone";
 import Check from "@lucide/astro/icons/check";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
@@ -19,6 +18,7 @@ import TextAlignStart from "@lucide/astro/icons/text-align-start";
 import UserRound from "@lucide/astro/icons/user-round";
 import X from "@lucide/astro/icons/x";
 import CurrencyRows from "../CurrencyRows.astro";
+import MenuApp from "./MenuApp.astro";
 import ThemeToggle from "../ThemeToggle.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
@@ -78,10 +78,6 @@ const off = !ACCOUNTS.enabled;
             <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
           </button>
         </div></div>
-        <button class="menu-saved-row" type="button" data-app-get>
-          <Smartphone size={20} stroke-width={2} aria-hidden="true" />
-          <span>{t("app.get")}</span>
-        </button>
       </div>
       <div class="menu-theme">
         <p class="menu-head">{t("theme.title")}</p>
@@ -108,6 +104,7 @@ const off = !ACCOUNTS.enabled;
           </div>
         ))}
       </nav>
+      <MenuApp lang={lang} />
     </div>
     <div class="menu-prefs">
       <button class="menu-pref" type="button" data-open="lang" aria-label={`${t("nav.language")}: ${meta.name}`}>
@@ -186,10 +183,6 @@ const off = !ACCOUNTS.enabled;
         <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
       </button>
     </div></div>
-    <button class="pref-head pref-fold pref-saved" type="button" data-app-get>
-      <Smartphone size={18} stroke-width={1.9} aria-hidden="true" />
-      <span>{t("app.get")}</span>
-    </button>
     <button class="pref-head pref-fold" type="button" aria-expanded="false">
       <LampDesk size={18} stroke-width={1.9} aria-hidden="true" />
       <span>{t("theme.title")}</span>
@@ -227,5 +220,6 @@ const off = !ACCOUNTS.enabled;
       <ChevronDown size={16} stroke-width={2} aria-hidden="true" />
     </button>
     <CurrencyRows lang={lang} hidden />
+    <MenuApp lang={lang} />
   </div>
 </details>

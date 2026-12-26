@@ -1,13 +1,148 @@
-/* ---------- "Get the app": the menu's row and the window that says how (AppDialog.astro) ---------- */
+/* ---------- "Get the app": the menu's last row (MenuApp.astro) and the window that says how (AppDialog.astro) ---------- */
 @media (display-mode: standalone) {
-  [data-app-get] {
+  [data-app-get],
+  .menu-app {
     display: none !important;
   }
 }
 
-/* as tall as the rows with a count beside them */
-.menu-saved-row[data-app-get] {
-  min-block-size: 54px;
+/* one button, with nothing round it but a hairline between it and the rows above */
+.menu-app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* the logo's swirl in the text's colour, so white on dark */
+.menu-app-swirl {
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
+  background: currentColor;
+  mask: url("/images/brand/swirl-white.svg") center / contain no-repeat;
+}
+
+/* The words turn in one place, each fading in from below while the last one fades out above: the address and the name 2.8 seconds
+   each, then "Get the app" 5.4 seconds, when the marks come to their places from the words' side, one after the other, the far
+   one first. All on one clock of 11 seconds, begun half a second in, so the first word is there from the start. */
+.menu-app-turn {
+  display: grid;
+  block-size: 30px;
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+.menu-app-turn > span {
+  grid-area: 1 / 1;
+}
+
+.menu-app-turn > span,
+.menu-app-marks svg {
+  animation: 11s ease-in-out -0.5s infinite;
+}
+
+.menu-app-turn > :nth-child(1) { animation-name: menu-app-address; }
+.menu-app-turn > :nth-child(2) { animation-name: menu-app-name; }
+.menu-app-turn > :nth-child(3) { animation-name: menu-app-get; }
+.menu-app-marks > :nth-child(3) { animation-name: menu-app-mark-1; }
+.menu-app-marks > :nth-child(2) { animation-name: menu-app-mark-2; }
+.menu-app-marks > :nth-child(1) { animation-name: menu-app-mark-3; }
+
+@keyframes menu-app-address {
+  0% { opacity: 0; transform: translateY(22px); }
+  4.5%, 25.5% { opacity: 1; transform: none; }
+  30%, 100% { opacity: 0; transform: translateY(-22px); }
+}
+
+@keyframes menu-app-name {
+  0%, 25.5% { opacity: 0; transform: translateY(22px); }
+  30%, 50.9% { opacity: 1; transform: none; }
+  55.5%, 100% { opacity: 0; transform: translateY(-22px); }
+}
+
+@keyframes menu-app-get {
+  0% { opacity: 1; transform: none; }
+  4.5% { opacity: 0; transform: translateY(-22px); }
+  4.6%, 50.9% { opacity: 0; transform: translateY(22px); }
+  55.5%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes menu-app-mark-1 {
+  0% { opacity: 1; transform: none; }
+  4.5% { opacity: 0; transform: none; }
+  4.6%, 54.5% { opacity: 0; transform: translateX(var(--mark-from)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  60.5%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes menu-app-mark-2 {
+  0% { opacity: 1; transform: none; }
+  4.5% { opacity: 0; transform: none; }
+  4.6%, 57.5% { opacity: 0; transform: translateX(var(--mark-from)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  63.5%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes menu-app-mark-3 {
+  0% { opacity: 1; transform: none; }
+  4.5% { opacity: 0; transform: none; }
+  4.6%, 60.5% { opacity: 0; transform: translateX(var(--mark-from)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  66.5%, 100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-app-turn > :nth-child(n),
+  .menu-app-marks > :nth-child(n) {
+    animation: none;
+  }
+
+  .menu-app-turn > :not(:last-child) {
+    visibility: hidden; /* "Get the app" stays */
+  }
+}
+
+.menu-app-marks {
+  --mark-from: -36px;
+  display: flex;
+  margin-inline-start: auto;
+  flex: none;
+  align-items: center;
+  gap: 11px;
+}
+
+[dir="rtl"] .menu-app-marks {
+  --mark-from: 36px;
+}
+
+.menu-app-marks svg:nth-child(2) {
+  translate: 0 -1px; /* the apple's leaf makes it look low */
+}
+
+/* phones: under the last of the menus, scrolling with them */
+.menu-home .menu-app {
+  inline-size: calc(100% - 44px);
+  margin: 0 22px 24px;
+  padding-block-start: 16px;
+}
+
+@media (max-width: 380px) {
+  .menu-home .menu-app {
+    font-size: 15px; /* the Russian words whole on a narrow phone */
+  }
+}
+
+.prefs-pop .menu-app {
+  margin: 2px 6px 4px;
+  padding-block-start: 12px;
+  font-size: 15px;
 }
 
 .app-icon {

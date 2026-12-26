@@ -1,0 +1,12 @@
+---
+// Back to the top (user's choice, 2026-12-26): a round button over Wizy's, there once the visitor is one screen down
+// (src/scripts/site/to-top.js).
+import ChevronUp from "@lucide/astro/icons/chevron-up";
+import type { Locale } from "../../i18n/locales";
+import { useT } from "../../i18n/ui";
+
+interface Props { lang: Locale }
+const t = useT(Astro.props.lang);
+---
+
+<button class="to-top" type="button" aria-label={t("nav.top")} title={t("nav.top")}><ChevronUp size={22} stroke-width={1.75} aria-hidden="true" /></button>

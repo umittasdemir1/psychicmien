@@ -1,5 +1,6 @@
 ---
 import DreamChat from "../components/site/DreamChat.astro";
+import ToTop from "../components/site/ToTop.astro";
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import Announcement from "../components/site/Announcement.astro";
@@ -182,6 +183,7 @@ const fontPreload = [
     {!bare && <AppCard lang={lang} />}
     {cartOn && <CartDrawer lang={lang} />}
     {cartOn && !bare && <CartReminder lang={lang} />}
+    {!bare && <ToTop lang={lang} />}
     {!bare && <DreamChat lang={lang} />}
     <!-- The currencies sold in, the countries that pay in them (src/config/pay.ts), and the day's rates for the estimates in
          any other currency (scripts/sync-fx.ts): small, and needed at once (site/currency.js). -->

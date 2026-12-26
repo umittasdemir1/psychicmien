@@ -1,0 +1,77 @@
+/* ---------- Back to the top (ToTop.astro, src/scripts/site/to-top.js) ----------
+   As round and as large as Wizy's button, 10px above it and always the same distance from it. */
+.to-top {
+  position: fixed;
+  inset-block-end: 74px;
+  inset-inline-end: 24px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 20%), 0 2px 5px rgb(var(--shadow-rgb) / 18%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, inset-block-end 0.3s ease;
+}
+
+.to-top.is-in {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top.is-in:hover {
+  transform: translateY(-2px);
+}
+
+/* Wizy's window or invitation stands in its place */
+body:has(.dream-chat.open, .dream-hint.in) .to-top {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .to-top {
+    inset-block-end: 66px;
+    inset-inline-end: 16px;
+  }
+
+  body:has(.cart-remind.is-in) .to-top {
+    inset-block-end: 210px;
+  }
+}
+
+/* the phone's menu covers the page: this and Wizy's button step aside, off its last row */
+.dream-fab {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease, inset-block-end 0.3s ease, opacity 0.2s ease, visibility 0.2s;
+}
+
+@media (max-width: 820px) {
+  html.menu-open :is(.to-top, .dream-fab, .dream-hint) {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+:root[data-theme="dark"] .to-top {
+  border: 1px solid var(--line); /* its shadow does not show on black */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top {
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0.2s;
+  }
+
+  .dream-fab {
+    transition: none;
+  }
+}
