@@ -291,7 +291,12 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Ana sayfada fazla boşluklar kapandı; Mien'in metninden restorasyon mezuniyeti çıktı (5 dil).
 - [ ] #13 **[Sen]** Sosyal hesaplar (isim önerisi ve sıra: `docs/SOSYAL-MEDYA.md`), dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
       TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
-- [ ] #18 **[Ben]** ~27 Aralık: DMARC `p=none` → `quarantine`, raporlar bir adrese (Google Workspace postası 2026-12-20'den beri).
+- [ ] #18 DMARC, önce rapor sonra sıkılaştırma (kullanıcı kararı, 2026-12-26; yarın doğrudan `quarantine` yapılmaz):
+      1. Bitti (2026-12-26): Cloudflare DMARC Management açık, ana alan adının kaydında rapor adresi (`rua`) var, `p=none`.
+      2. Bitti (2026-12-26): aynı `rua` `_dmarc.mail` kaydında da, `p=reject`. Cloudflare'in ekranı yalnız ana alan adını
+         destekler; mail'in raporları orada görünmeyebilir, bakılacak.
+      3. **[Ben]** En az bir hafta rapor (~5 Ocak; az posta varsa daha uzun), sorun yoksa ana alan adı `p=quarantine; pct=10`, sonra
+         %100. Sipariş ve kod e-postaları `mail.wizyclub.com`'dan gider, bundan etkilenmez; etkilenen Google Workspace postasıdır.
 - [x] **[Ben]** (2026-12-22) Teknik SEO kontrolü (canlı): canonical, hreflang (5 dil + x-default), tek H1, yapısal
       bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası
       rüya sayfalarına gerçek güncelleme günü (`list.json` "updated") verir. Kod tarafında eksik yok.

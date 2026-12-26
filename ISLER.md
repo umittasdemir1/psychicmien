@@ -16,7 +16,7 @@ Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
 ## Claude'un işleri
 
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
-- [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
+- [ ] **18. E-posta güvenliği (DMARC):** Raporlar açıldı ve en az bir hafta izlenir, sorun yoksa sahte e-postalara karşı ayar ~5 Ocak'tan sonra yavaş yavaş sıkılaşır.
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
 - [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** Ayarlar hazır, Whop engel görmüyor. Kalan: Fiverr'dan bir kişiye (ABD, iPhone, yaklaşık 10 $) 2,50 $'lık gerçek alışveriş yaptırmak; sonra panelden iade.
