@@ -132,6 +132,8 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). No row in the menu: a member opens it from their account window, under "Edit your profile" (user's choice, 2026-12-25). Charged in the currency it began in; another plan starts at the next payment.
   Its emails (`api/src/membership-mails.ts`) are worked out from how the membership stands, whoever changed it, each sent once; a
   waiting reading, or one not added because of it, is also told on the phone and in the bell (`credit` in `push_auto`).
+- **The membership page's cards** (user's choice, 2026-12-26): WizyFree, WizyPlus, WizyPremium, each listing all it holds with an icon (the site's own icon for the thing first);
+  on phones the fullest first, one open at a time, the others folded to two features (`src/scripts/plan-cards.js`). In the words `**…**` marks what is bold.
 - **Emails about an order** (user's rule, 2026-12-22: everything that should come by email does), each sent once
   (`sent_mails`, migration 0016): to the buyer in their site language (order received, refund request received,
   refund made; the panel sends the reading, a turned-down refund request) and to `orders@wizyclub.com` in Turkish
@@ -227,9 +229,12 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   and end minute (set to the minute in the panel; `until` in sale.json is that moment); otherwise it runs every 6 h and at
   00:01 Türkiye.
 - **Icons:** Lucide only, via `@lucide/astro` with per-icon imports (`import Star from "@lucide/astro/icons/star"`).
-  No emoji or text glyphs (→ ★ ⚡) as icons. No arrow icons on buttons or links (exceptions, asked for: the
+  No emoji or text glyphs (→ ★ ⚡) as icons. Never Sparkles or a four-pointed sparkle shape: a star is always `Star` (user's rule, 2026-12-26). No arrow icons on buttons or links (exceptions, asked for: the
   announcement link shows a move-right arrow on mouse hover; on the home page the tarot's closing button shows
   chevrons-down, hopping gently, as it scrolls down to the readings).
+- **The Wizy swirl** ("Wizy kıvrımı", user's style, 2026-12-26): the logo's swirl in seven colours, red → orange → yellow → green → blue →
+  purple → pink from its tail to its top, `src/components/Swirl.astro` (`<Swirl size={24} />`). It is the Compass Reading's own sign, wherever it is named with an icon; the icons beside it stay black.
+  `SwirlRays.astro` (`<SwirlRays />`, no settings; `swirl-rays.css`) is the large drawing, one and the same on the home and the membership page: the site's icons scattered around the swirl in its colours, no box behind them, on thin lines that fade out; they drift slowly with their lines (`src/scripts/swirl-rays.js`). The colours: `src/lib/spectrum.ts`.
 - **Illustrations:** masters in `src/assets/banners/` (wide banners, WebP 2172 px, named after the page that shows them:
   `love.webp` on /readings/love/, `horoscope.webp` on /horoscope/) and `src/assets/spots/` (small objects, WebP ≤ 900 px,
   scattered at page edges by `Spot.astro`) and `src/assets/medallions/` (round medallions, WebP 600 px, named after the
@@ -249,7 +254,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   Exception (user's choice, 2026-12-20): the home page's reviews band (red) is only as tall as its content.
   Exception (user's choice, 2026-12-22): so are the home page's parts under it (signs, Meet Mien, questions:
   `.home-part`), one gap apart; only its hero still fills the screen.
-  Exception (user's choice, 2026-12-26): so are a sign page's last parts (its readings, the other signs), with the same `.home-part`.
+  Exception (user's choice, 2026-12-26): so are a sign page's last parts (its readings, the other signs), with the same `.home-part`; and the membership page's parts under its plans.
 - **One gap** (user's rule, 2026-12-22): on every inner page the parts that follow one another (breadcrumb, title, text,
   search box, letters, lists, a guide's parts) stand the same distance apart: `--rhythm` in `src/styles/rhythm.css`
   (loaded last). Never give a part its own gap; only a heading and its text stay closer. Cards of one list are all one

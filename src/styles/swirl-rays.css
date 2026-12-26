@@ -1,0 +1,65 @@
+/* The Wizy swirl with its icons drifting around it (SwirlRays.astro, scripts/swirl-rays.js): one drawing, the same wherever it
+   stands. Never mirrored: its places are the drawing's own. */
+.swirl-rays {
+  position: relative;
+  flex: none;
+  direction: ltr;
+  inline-size: min(100%, 20rem);
+  margin-inline: auto;
+  aspect-ratio: 480 / 440;
+}
+
+.swirl-rays > svg:first-child {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.swirl-rays-mark,
+.swirl-rays-icon {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.swirl-rays-mark {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 20%;
+  block-size: auto;
+}
+
+/* a soft shadow in each icon's own colour, so that it stands off the page and is not a bare line */
+.swirl-rays-icon {
+  filter: drop-shadow(0 3px 3px color-mix(in srgb, currentColor 38%, transparent));
+}
+
+/* the front heart is filled, so its shadow would be darker than the others' */
+.swirl-rays-icon:has(.hearts) {
+  filter: drop-shadow(0 3px 3px color-mix(in srgb, currentColor 16%, transparent));
+}
+
+/* the double heart has a size of its own; here it shrinks with the drawing */
+.swirl-rays-icon .hearts {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+/* the upper heart stands further over the lower one than in the small icon */
+.swirl-rays-icon .hearts .hearts-back {
+  inset-block-start: 9%;
+  inset-inline-start: 11%;
+}
+
+.swirl-rays-icon svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+@media (max-width: 760px) {
+  .swirl-rays {
+    inline-size: min(100%, 15rem);
+  }
+}

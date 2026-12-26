@@ -1,0 +1,21 @@
+---
+// The faint drawing at the top of a plan's card (the membership page): stars, a constellation, the zodiac wheel. Its colour
+// and the soft tint behind it are the plan's (.ms-art-top in src/styles/membership.css).
+interface Props { plan: "free" | "plus" | "premium" }
+const { plan } = Astro.props;
+// five points, as the Star icon; never the four-pointed sparkle (user's rule, 2026-12-26)
+const star = (x: number, y: number, r: number) =>
+  `M${Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5, d = i % 2 ? r * 0.45 : r; return `${(x + d * Math.sin(a)).toFixed(1)} ${(y - d * Math.cos(a)).toFixed(1)}`; }).join("L")}Z`;
+const field = [[40, 38, 5], [92, 84, 8], [128, 26, 4], [168, 62, 11], [204, 118, 5], [222, 30, 7], [140, 128, 5], [66, 136, 4], [186, 160, 4]] as const;
+const signs = [[34, 60], [78, 30], [118, 66], [170, 44], [214, 82], [182, 132], [126, 116]] as const;
+const at = (r: number, deg: number) => [170 + r * Math.cos((deg * Math.PI) / 180), 60 + r * Math.sin((deg * Math.PI) / 180)].map((n) => n.toFixed(1)).join(" ");
+const ticks = (step: number, from: number, to: number) => Array.from({ length: 360 / step }, (_, i) => `M${at(from, i * step)}L${at(to, i * step)}`).join("");
+---
+
+<div class="ms-art-top" aria-hidden="true">
+  <svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+    {plan === "free" && <path d={field.map(([x, y, r]) => star(x, y, r)).join("")} />}
+    {plan === "plus" && <><path stroke-dasharray="3 4" d={`M${signs.map((p) => p.join(" ")).join("L")}L118 66`} />{signs.map(([x, y], i) => <path fill="currentColor" stroke="none" d={star(x, y, i % 3 ? 6 : 10)} />)}</>}
+    {plan === "premium" && <><circle cx="170" cy="60" r="46" /><circle cx="170" cy="60" r="78" /><circle cx="170" cy="60" r="96" /><path d={ticks(30, 46, 96)} /><path d={ticks(6, 90, 96)} /><path fill="currentColor" stroke="none" d={star(170, 60, 24)} /></>}
+  </svg>
+</div>

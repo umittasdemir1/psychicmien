@@ -1,5 +1,5 @@
 /* ---------- Membership (src/pages/[lang]/membership/) ----------
-   Three plans side by side, all one height; a member's own part above them unfolds softly. The payment page is the
+   Three plans side by side, all one height, each with a soft tint and a faint drawing at its top (PlanArt.astro); a member's own part above them unfolds softly. The payment page is the
    checkout's (checkout.css) with its own summary. */
 .ms [hidden] {
   display: none !important;
@@ -7,6 +7,25 @@
 
 .ms-stack {
   display: grid;
+}
+
+/* 40px between the heading and the cards */
+.page-hero:has(.ms-head) {
+  margin-block-end: calc(2.5rem - var(--rhythm));
+}
+
+/* the heading at the start, its text at the end, on the cards' edges */
+.page-hero .ms-head {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  justify-items: start;
+  max-inline-size: var(--max);
+  text-align: start;
+}
+
+.ms-head .lead {
+  justify-self: end;
+  max-inline-size: 24rem;
 }
 
 .ms-card {
@@ -24,17 +43,109 @@
 .ms-plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem);
+  gap: clamp(0.9rem, 2.2vw, 1.5rem);
+  overflow-anchor: none; /* plan-cards.js keeps the tapped card in place */
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* a card's parts stand in the same rows in all three: name, price, a word on it, button, line, list */
 .ms-plan {
+  --tint: var(--text);
+  --tint-part: 7%;
+  position: relative;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 1rem;
+  grid-template-rows: subgrid;
+  grid-row: span 6;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  --round: 24px;
+  border-radius: var(--round);
+  /* the tint is the card's own ground, under its border too, so nothing white shows at the corners */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) var(--tint-part), var(--surface)), var(--surface) 18rem) border-box;
+  box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / 5%), 0 18px 34px -18px rgb(var(--shadow-rgb) / 28%);
   transition: border-color 0.3s ease;
+}
+
+.ms-plan[data-tier="plus"] {
+  --tint: var(--accent);
+  --tint-part: 13%;
+}
+
+.ms-plan[data-tier="premium"] {
+  --tint: #9a2a33;
+  --tint-part: 30%;
+  border-color: color-mix(in srgb, var(--btn) 55%, var(--line));
+  box-shadow: 0 2px 8px rgb(114 47 55 / 8%), 0 24px 44px -20px rgb(114 47 55 / 45%);
+}
+
+:root[data-theme="dark"] .ms-plan[data-tier="premium"] {
+  --tint: #d8505a;
+}
+
+/* the faint drawing at a card's top */
+.ms-art-top {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--round) - 1px);
+  color: var(--tint);
+  pointer-events: none;
+}
+
+.ms-art-top svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: clamp(10rem, 17vw, 13.5rem);
+  opacity: 0.45;
+  mask-image: radial-gradient(farthest-side at 70% 30%, #000 20%, transparent);
+}
+
+:dir(rtl) > .ms-art-top svg {
+  transform: scaleX(-1);
+}
+
+.ms-plan > :not(.ms-art-top, .ms-badge) {
+  position: relative;
+}
+
+.ms-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: fit-content;
+  margin: 0 auto;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--btn-gradient); /* as the card's button */
+  box-shadow: 0 10px 24px -12px rgb(114 47 55 / 55%);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+
+.ms-text {
+  line-height: 1.5;
+}
+
+.ms-list-head {
+  margin-block-start: 0.6rem;
+  padding-block-start: 1.7rem;
+  border-block-start: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  font-variation-settings: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
 }
 
 .ms-plan.is-mine {
@@ -53,30 +164,42 @@
 }
 
 .ms-price b {
-  font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
+/* what the plan holds. The room between two stands inside each row, so a folded one leaves none */
 .ms-features {
-  display: grid;
   align-content: start;
-  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
   line-height: 1.45;
 }
 
-.ms-features li {
+.ms-features li > div {
   display: flex;
-  gap: 0.6rem;
+  gap: 12px;
+}
+
+.ms-features li + li > div {
+  padding-block-start: 16px;
 }
 
 .ms-features svg {
   flex: none;
-  margin-block-start: 0.2em;
+  block-size: 1.45em; /* centred on the text's first line */
+}
+
+.ms-features strong {
+  color: inherit;
+  font-weight: 500;
+}
+
+.ms-fold {
+  display: none;
 }
 
 .ms-act {
@@ -90,15 +213,31 @@
   text-align: center;
 }
 
+.ms-act .btn-outline {
+  background: var(--surface);
+}
+
+.ms-act .btn-outline:hover {
+  background: var(--bg-soft);
+}
+
 .ms-current {
   font-weight: 400;
   text-align: center;
 }
 
 .ms-terms {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
   margin-block-start: var(--rhythm);
   font-size: 0.9375rem;
-  text-align: center;
+  line-height: 1.5;
+}
+
+.ms-terms svg {
+  flex: none;
+  block-size: 1.5em;
 }
 
 /* the member's own part */
@@ -221,34 +360,35 @@
   gap: 0.25rem 1.25rem;
 }
 
-/* the members' reading: its picture and its five parts */
+/* the members' reading: its picture, what it is and its three topics */
 .ms-compass {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 4rem);
-}
-
-.ms-art {
-  inline-size: 100%;
 }
 
 .ms-compass .lead {
   margin-block-start: 0.5rem;
 }
 
-.ms-parts {
+.ms-topics {
   display: grid;
-  gap: 0.9rem;
-  margin: var(--rhythm) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.ms-parts dt {
-  font-weight: 400;
+.ms-topics li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
 }
 
-.ms-parts dd {
-  margin: 0;
+.ms-topics h3 {
+  font-size: 1.2rem;
 }
 
 /* the home page's short word on it */
@@ -259,12 +399,7 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-.ms-home img {
-  flex: none;
-  inline-size: 200px;
-}
-
-.ms-home > div {
+.ms-home-text {
   display: grid;
   justify-items: start;
   gap: 0.9rem;
@@ -308,9 +443,146 @@
   padding-inline-start: 1.1rem;
 }
 
+/* the recommended card stands a little larger: wider, and out above and below by as much as its own room grows, so its rows
+   stay level with the others' */
+@media (min-width: 761px) {
+  .ms-plans {
+    grid-template-columns: 1fr 1fr 1.1fr;
+  }
+
+  .ms-plan[data-tier="premium"] {
+    --out: 16px;
+    margin-block: calc(-1 * var(--out));
+    padding-block: calc(clamp(1.25rem, 2.6vw, 2rem) + var(--out));
+  }
+
+  .ms-terms {
+    margin-block-start: calc(var(--rhythm) + 16px);
+  }
+}
+
 @media (max-width: 760px) {
   .ms-plans {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* the fullest plan first; plan-cards.js puts them in this order in the page too */
+  .ms-plan[data-tier="premium"] {
+    order: -2;
+  }
+
+  .ms-plan[data-tier="plus"] {
+    order: -1;
+  }
+
+  .ms-plan {
+    grid-template-rows: none;
+    grid-row: auto;
+    gap: 14px;
+    padding: 24px;
+    --round: 20px;
+  }
+
+  .ms-plan h2 {
+    font-size: 20px;
+  }
+
+  .ms-price b {
+    font-size: 36px;
+  }
+
+  .ms-text,
+  .ms-features {
+    font-size: 15px;
+  }
+
+  .ms-list-head {
+    margin-block-start: 0.25rem;
+    padding-block-start: 1.25rem;
+  }
+
+  /* a folded card: the first two features whole, the rest folded away, and the button that says there is more */
+  .ms-extra {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.225s ease, opacity 0.225s ease, visibility 0.225s;
+  }
+
+  .ms-features .ms-extra > div {
+    min-block-size: 0;
+    padding-block-start: 0;
+    overflow: hidden;
+    transition: padding 0.225s ease;
+  }
+
+  .ms-plan[data-open] .ms-extra {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ms-features li:nth-child(n) + .ms-extra > div {
+    padding-block-start: 0;
+  }
+
+  .ms-plan[data-open] .ms-features li:nth-child(n) + .ms-extra > div {
+    padding-block-start: 16px;
+  }
+
+  .ms-fold {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    margin-block-end: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .ms-fold-words {
+    display: grid;
+    text-align: end; /* both words end at the chevron */
+  }
+
+  .ms-fold-words > span {
+    grid-area: 1 / 1;
+    transition: opacity 0.225s ease, visibility 0.225s;
+  }
+
+  .ms-fold[aria-expanded="true"] .ms-fold-words > :first-child,
+  .ms-fold[aria-expanded="false"] .ms-fold-words > :last-child {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .ms-fold svg {
+    transition: rotate 0.225s ease;
+  }
+
+  .ms-fold[aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+
+  .ms-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-hero .ms-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ms-head .lead {
+    justify-self: start;
   }
 
   /* one above the other: no room kept for a button that is not there */
@@ -327,16 +599,7 @@
     text-align: center;
   }
 
-  .ms-home img {
-    inline-size: 150px;
-  }
-
-  .ms-home > div {
+  .ms-home-text {
     justify-items: center;
-  }
-
-  .ms-art {
-    inline-size: 180px;
-    margin-inline: auto;
   }
 }

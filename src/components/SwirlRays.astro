@@ -1,0 +1,51 @@
+---
+// The Wizy swirl with what WizyClub reads about scattered around it (user's idea, 2026-12-26): thin lines leave the swirl and
+// fade away before they reach the icons, which stand freely, in the swirl's colours, with no box behind them. A drawing only: the
+// page says all of it in words.
+import Hourglass from "@lucide/astro/icons/hourglass";
+import MoonStar from "@lucide/astro/icons/moon-star";
+import Orbit from "@lucide/astro/icons/orbit";
+import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
+import Regex from "@lucide/astro/icons/regex"; // the coffee readings' icon (src/lib/nav.ts)
+import Wallet from "@lucide/astro/icons/wallet";
+import Hearts from "./Hearts.astro";
+import Swirl from "./Swirl.astro";
+import { SPECTRUM } from "../lib/spectrum";
+
+const W = 480, H = 440;
+const LINE = 1.9; // every icon's line, whatever its size
+// x, y: the icon's middle; size: its width, larger the nearer it stands to the swirl; line: from the swirl's edge, bending, to just before the icon.
+const icons = [
+  { icon: Hearts, x: 122, y: 150, size: 60, colour: 0, line: "M206 204C186 172 172 186 158 170" },
+  { icon: Hourglass, x: 362, y: 140, size: 42, colour: 4, line: "M285 194C312 160 318 184 334 160" },
+  { icon: Wallet, x: 306, y: 350, size: 54, colour: 3, line: "M261 268C258 302 290 296 294 318" },
+  { icon: MoonStar, x: 212, y: 52, size: 40, colour: 5, line: "M237 169C254 126 198 112 211 78" },
+  { icon: Regex, x: 434, y: 264, size: 38, colour: 6, line: "M294 233C346 214 364 282 410 266" },
+  { icon: PlayingCardsFan, x: 46, y: 338, size: 32, colour: 2, line: "M200 254C150 242 128 330 68 332" },
+  { icon: Orbit, x: 448, y: 40, size: 26, colour: 1, line: "M272 174C300 80 372 112 430 50" },
+];
+const id = `rays-${crypto.randomUUID().slice(0, 8)}`;
+/** A line's first and last point, for its fading. */
+const ends = (line: string) => { const n = line.match(/\d+/g)!.map(Number); return { x1: n[0], y1: n[1], x2: n.at(-2), y2: n.at(-1) }; };
+---
+
+<div class="swirl-rays" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`}>
+    {icons.map(({ line, colour }, i) => (
+      <linearGradient id={`${id}-${i}`} gradientUnits="userSpaceOnUse" {...ends(line)}>
+        <stop offset="0" stop-color={SPECTRUM[colour]} stop-opacity="0.6" />
+        <stop offset="0.55" stop-color={SPECTRUM[colour]} stop-opacity="0.28" />
+        <stop offset="1" stop-color={SPECTRUM[colour]} stop-opacity="0" />
+      </linearGradient>
+    ))}
+    {icons.map(({ line }, i) => <path data-ray d={line} fill="none" stroke={`url(#${id}-${i})`} stroke-width="1.6" stroke-linecap="round" />)}
+  </svg>
+  <Swirl size={96} class="swirl-rays-mark" />
+  {icons.map(({ icon: Icon, x, y, size, colour }) => (
+    <span class="swirl-rays-icon" style={`inset-inline-start:${((100 * x) / W).toFixed(2)}%;inset-block-start:${((100 * y) / H).toFixed(2)}%;inline-size:${((100 * size) / W).toFixed(2)}%;color:${SPECTRUM[colour]}`}><Icon size={size} stroke-width={+((LINE * 24) / size).toFixed(2)} /></span>
+  ))}
+</div>
+
+<script>
+  import "../scripts/swirl-rays.js";
+</script>

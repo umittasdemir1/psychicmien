@@ -19,7 +19,7 @@ main > :first-child {
 
 /* An exception (user's choice, 2026-12-22): the home page's last parts (the signs, Meet Mien, the questions) are only as
    tall as their content, one gap apart, and the same gap stands before the footer. So are a sign page's last parts (its
-   readings, the other signs; 2026-12-26). */
+   readings, the other signs; 2026-12-26) and the membership page's under its plans. */
 main > .home-part {
   --home-gap: clamp(3.5rem, 6vw, 5.5rem);
   min-block-size: 0;

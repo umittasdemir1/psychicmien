@@ -21,7 +21,7 @@ const plans = (["plus", "premium"] as const).map((id) => ({
   id,
   price: usd(lang, MEMBERSHIPS[id].prices.USD),
   pay: priceAttr(MEMBERSHIPS[id].prices),
-  features: id === "plus" ? [m("plusF1"), m("plusF2")] : [m("premiumF1"), m("premiumF2"), m("premiumF3")],
+  features: (id === "plus" ? [m("plusF1"), m("plusF2")] : [m("premiumF1"), m("premiumF2"), m("premiumF3")]).map((x) => x.replaceAll("**", "")),
 }));
 ---
 
