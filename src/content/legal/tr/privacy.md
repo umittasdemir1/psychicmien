@@ -70,6 +70,10 @@ Siparişinle ilgili sana e-posta göndeririz: onay, okuman ve mesajlarına verdi
 
 **Hesapsız bülten.** Her sayfanın altındaki formdan yalnızca e-posta adresinle de abone olabilirsin. Bunun üzerine onaylaman için bir e-posta göndeririz; listeye ancak içindeki düğmeye dokununca girersin. E-posta adresini, abone olduğun site dilini, ne zaman abone olup onayladığını ve evet ya da hayır kararının kaydını saklarız. Her bültende anında abonelikten çıkma bağlantısı vardır.
 
+**E-postayla haftalık burç.** Hesabında sen açana kadar kapalıdır. Her pazartesi hangi metnin geleceğini, doğum tarihinden bulunan burcun ve e-postalarımızın dili belirler. Her e-postada onu durduran bir bağlantı vardır. Ne zaman açıp kapattığını ve en son hangi haftanın gönderildiğini saklarız.
+
+**Sepet hatırlatması.** Ödeme sayfasında istersen e-posta adresini, site dilini ve sepetindeki okumaların adlarını saklarız, ödemediysen onlarla ilgili tek bir e-posta göndeririz ve hepsini 7 gün içinde sileriz. Okumalar için yazdıkların bize bununla birlikte gelmez.
+
 ## Bildirimler
 
 Bildirimler sen açana kadar kapalıdır ve her türünü kendin seçersin. Bildirimleri açık olan bir cihaz için şunları saklarız:
@@ -80,6 +84,8 @@ Bildirimler sen açana kadar kapalıdır ve her türünü kendin seçersin. Bild
 - o cihazda giriş yaptıysan hesabın.
 
 Bildirimleri tarayıcının kendi bildirim hizmeti (Google, Apple ya da Mozilla'nınki gibi) iletir. Hesabın varsa, bildirimlerini en son ne zaman açtığını ve hangilerini okundu, okunmadı ya da silindi olarak işaretlediğini de saklarız; böylece her cihazda aynı görünürler. Hesabın yoksa bu liste yalnızca tarayıcında durur. Kaç bildirimin gönderildiğini ve açıldığını sayarız, kimin açtığını not etmeyiz.
+
+**Yüklenen uygulama.** Siteyi telefonuna ya da bilgisayarına uygulama olarak eklersen o cihazı bir kez sayarız: cihazın kendi ürettiği rastgele bir numara, cihaz türü, dil, ilk açıldığı gün ve orada giriş yaptıysan hesabın.
 
 ## Verileri bizim için kim işliyor
 
@@ -96,7 +102,7 @@ Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere 
 
 ## Ne kadar saklıyoruz
 
-- **Sorun ve okuman:** teslimden 30 gün sonra silinir; bu süre içinde okumanla ilgili bize dönebilirsin. Daha önce silinmesini isteyebilirsin.
+- **Sorun ve okuman:** teslimden 30 gün sonra silinir; bu süre içinde okumanla ilgili bize dönebilirsin. Daha önce silinmesini isteyebilirsin. Gönderdiğimiz okuma da bu 30 gün boyunca hesabında durur; siparişinin sayfasından yeniden açabilirsin.
 - **Kahve fincanı fotoğrafları:** teslimden 7 gün sonra silinir.
 - **Sipariş ve ödeme kayıtları:** vergi ve muhasebe mevzuatının gerektirdiği süre boyunca.
 - **Seninle yazışmalarımız:** son mesajımızdan 30 gün sonra silinir, çünkü sorunu ve okumanı içerebilir.
@@ -105,6 +111,7 @@ Bu sağlayıcılar verileri, Amerika Birleşik Devletleri de dahil olmak üzere 
 - **Hesapsız bülten:** e-posta adresin abonelikten çıkana kadar listede kalır; hiç onaylanmayan bir adres 30 gün sonra silinir. Abonelikten çıktıktan sonra yalnızca kararının kaydını saklarız ki ona uyulsun.
 - **Ücretsiz rüya yorumu:** rüyanı ve cevabını kaydetmeyiz; o günün yorumunu kullandığına dair not 2 gün sonra silinir.
 - **Bildirimler:** cihazın kaydı, son türü kapattığında, o cihazda giriş yapmışken hesabını sildiğinde ya da cihaza artık ulaşılamadığında silinir. Okundu ve silindi işaretlerin yaklaşık 30 gün sonra silinir.
+- **Yüklenen uygulama:** cihazın sayım kaydı kalır; seninle bağı hesabını sildiğinde silinir.
 
 ## Hakların
 

@@ -298,6 +298,17 @@ export function contactDialog({ push = false, sign } = {}) {
     catch (e) { news.setAttribute("aria-checked", String(!on)); toast(friendly(e), "alert"); }
     finally { news.disabled = false; }
   });
+  // the sign's week, every Monday: a choice of its own
+  const weekly = mailToggle(!!u.weekly);
+  weekly.setAttribute("aria-label", t("weekly"));
+  weekly.addEventListener("click", async () => {
+    const on = weekly.getAttribute("aria-checked") !== "true";
+    weekly.setAttribute("aria-checked", String(on));
+    weekly.disabled = true;
+    try { const r = await api("account/weekly", { on }); showMe(r.user); toast(t(on ? "weeklyOn" : "weeklyOff")); }
+    catch (e) { weekly.setAttribute("aria-checked", String(!on)); toast(friendly(e), "alert"); }
+    finally { weekly.disabled = false; }
+  });
   body.append(h("div", { class: "ta-content acc" },
     h("div", { class: "acc-list contact-list" },
       h("div", { class: "acc-row tall" }, h("span", {}, t("signInCode")), twofa),
@@ -305,6 +316,7 @@ export function contactDialog({ push = false, sign } = {}) {
       h("div", { class: "acc-row tall" }, h("span", {}, t("contactLang")), langs),
       h("p", { class: "ta-why acc-note" }, t("contactLangNote")),
       h("div", { class: "acc-row" }, h("span", {}, t("newsletter")), news),
+      h("div", { class: "acc-row" }, h("span", {}, t("weekly")), weekly),
       pushBox)));
   // the box is the page's own (PushDialog.astro): it goes back when this window closes, unless a newer one took it
   dialog.addEventListener("close", () => { if (dialog.contains(pushBox)) pushHome(); });

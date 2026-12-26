@@ -71,14 +71,14 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
       bildirimdeki "Aç" düğmesi açıyor (kullanıcı denedi, 2026-12-24).
 - [x] #56 **[Ben]** (bitti 2026-12-24) Panelde Bildirimler: üç aşama da yapıldı, [docs/BILDIRIM-PLAN.md](docs/BILDIRIM-PLAN.md).
 - [x] #66 **[Ben]** (2026-12-25) Sabah burç bildiriminin kendi metni (kullanıcının kararı): üyeye adıyla, misafire burcuyla; başlık en çok 40, gövde en çok 65 karakter, o günün yorumundan, beş dilde (`push`, `scripts/generate-horoscopes.ts`); ikinci bir okuma saçma ya da anlaşılmaz olanı eler, geçemeyen burca o gün bildirim gitmez.
-- [ ] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı:
+- [x] #57 **[Sen + Ben]** Zil ikonu wizyclub.com'un üst çubuğunda, sepet gibi okunmamış sayısıyla (2026-12-24). İlk hali yapıldı: *(2026-12-26: kullanıcı onayladı.)*
       üyeninki hesabından, üye olmayanınki o tarayıcıya gelenler; açınca okunmuş sayılır. İkinci hali (2026-12-24): eşit boy satırlar, bütününü açan pencere, kaydırınca sil ve okunmadı,
       konuya göre resimler. Bildirim ayarları iletişim tercihlerine taşındı, her tür ayrı düğme.
       Kalan: kullanıcının bakması.
 - [x] #58 **[Ben]** (yayınlandı 2026-12-25) Gizlilik politikasında telefon bildirimleri yok: cihaz adresi, dil, saat dilimi, seçilen burç, okunma zamanı (5 dil).
       Otomatik kuponlar da eklenecek (#27): doğum tarihi doğum günü koduna, sepetin son değiştiği an bekleyen sepet koduna kullanılır.
       Kullanıcının kararı (2026-12-24): politika en sonda, hepsi bir arada; o zamana kadar sorma.
-- [ ] #61 **[Ben]** Uygulama kurulumlarının sayımı (sonra): uygulama bir cihazda ilk açıldığında bir kez sayılır (iPhone kurulumu haber vermez);
+- [x] #61 **[Ben]** Uygulama kurulumlarının sayımı (sonra): uygulama bir cihazda ilk açıldığında bir kez sayılır (iPhone kurulumu haber vermez); *(2026-12-26: `installs` (0033), `api/src/app.ts`: rastgele cihaz numarası, tür, dil, üye; panelde Üyeler.)*
       üyede ilk açılış tarihi ve cihaz türü, panelde toplam / üye / cihaz. Üye olmayanın kim olduğu bilinemez. #58'e de girer.
 - [x] #59 **[Ben]** (bitti 2026-12-24) Menüde "Uygulamayı indir": tarayıcının kurma penceresi, olmayan yerde adımlar (`AppDialog.astro`).
 - [x] #60 **[Ben]** (bitti 2026-12-24) Açılıştan 5 sn sonra sağ üstte uygulama kartı, ekran görüntüleriyle (`AppCard.astro`).
@@ -212,8 +212,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] #70 (2026-12-25: İngilizce metinler PDF olarak (Settings → Terms and tax); sitede değişirse yeniden yüklenir.) **[Ben]** Kullanım Şartları ve iade politikası Whop'a yüklensin (itirazda kanıt; sitedeki metin aynen).
 - [x] #71 **[Ben]** Başarısız yenilemede (`payment.failed`, `payment.requires_action`) ödemenin `recovery_url`'i varsa "ödeme alınamadı" e-postasına eklensin. *(26 Aralık 2026)*
 - [x] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele. *(26 Aralık 2026; `src/scripts/site/source.js`, migration 0031)*
-- [ ] #73 **[Sen + Ben]** Yarım kalan ödeme: Whop'un `checkout_started` olayı (`events.created`; e-posta için `member:email:read` izni). Üyelerde `cart_at` kuponu zaten var; bu misafirler için. **[Sen]** herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
-- [ ] #74 **[Sen + Ben]** İptal ekranında bir kerelik indirim teklifi (Whop'ta `existing_memberships_only` kod); istemeyen aynı kolaylıkla iptal eder. **[Sen]** oran (öneri: bir ay %20).
+- [x] #73 **[Sen + Ben]** Yarım kalan ödeme: Whop'un `checkout_started` olayı (`events.created`; e-posta için `member:email:read` izni). Üyelerde `cart_at` kuponu zaten var; bu misafirler için. **[Sen]** herkese mi, yalnız izin verene mi (öneri: yalnız izin veren). *(2026-12-26: Whop'un olayı izin ve dil taşımadığı için kendimiz: ödeme sayfasında "Hatırlat" (`api/src/remind.ts`, 0035), 3 saat sonra tek e-posta.)*
+- [x] #74 **[Sen + Ben]** İptal ekranında bir kerelik indirim teklifi (Whop'ta `existing_memberships_only` kod); istemeyen aynı kolaylıkla iptal eder. **[Sen]** oran (öneri: bir ay %20). *(2026-12-26: %20, bir ödeme, üye başına bir kez (`/membership/stay`, 0034). Whop'ta `existing_memberships_only` kod API'den uygulanamıyor; tek kullanımlık kod üyeliğe uygulanıyor (sandbox'ta denendi).)*
 - [x] #75 (2026-12-25, yayında) Beş para biriminde sabit fiyat (USD, TRY, EUR, GBP, SAR; Ümit, 2026-12-25): okumalar, üyelikler, tutar indirimleri. Ödenen para birimini ülke belirler (Cloudflare), elle seçim yalnız tahmini gösterir. Kurallar `AGENTS.md`'de, panel kararı D87.
       - [x] Site, üyelik sunucusu, panel ve testleri yazıldı; sandbox'ta denendi (eşitleme, sepet toplamları beş para biriminde kuruşu kuruşuna, liralı ödeme ve kısmi iade, kod).
       - [x] Yayında: site, API (migration 0030), panel.
@@ -311,8 +311,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 ## 7. Sonra (ayrıca karar)
 
-- [ ] #42 "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar).
-- [ ] #43 Burca göre günlük/haftalık burç e-postası (sadece izin verenlere).
+- [x] #42 "Okumalarım": panelde gönderilen okumalar üyenin hesabında (kişisel veri: önce karar). *(2026-12-26: 30 gün (`order_texts`, 0036; panel e-postayla birlikte yazar, gece silinir).)*
+- [x] #43 Burca göre günlük/haftalık burç e-postası (sadece izin verenlere). *(2026-12-26: Haftalık, pazartesi 08:00 TR (`api/src/weekly.ts`, `scripts/generate-weekly.ts`, 0037); hesapta ayrı düğme.)*
 
 ---
 

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { forgetAnswers } from "../src/orders.ts";
 import { DAY, now, world } from "./world.ts";
 
 const API = "https://api.wizyclub.com", SITE = "https://wizyclub.com";
@@ -190,6 +191,8 @@ async function full(x: World) {
     INSERT INTO coupon_hidden (user_id, whop_id, hidden_at) VALUES ('${id}', 'promo_1', ${t});
     INSERT INTO push_subs (id, endpoint, p256dh, auth, user_id, lang, tz, created_at, updated_at) VALUES (1, 'https://push.example/GIZLIADRES', 'k', 'a', '${id}', 'tr', 'Europe/Istanbul', ${t}, ${t});
     INSERT INTO note_marks (user_id, note, mark, at) VALUES ('${id}', 'c1', 'read', ${t});
+    INSERT INTO order_texts (order_id, item, user_id, lang, text, sent_at) VALUES ('pay_1', 0, '${id}', 'tr', 'GONDERILENOKUMA', ${t});
+    INSERT INTO installs (id, kind, user_id, at) VALUES ('device-1', 'ios', '${id}', ${t});
     INSERT INTO daily_notes (user_id, sign, title, body, at) VALUES ('${id}', 'taurus', 'BURCBASLIK', 'x', ${t});
     INSERT INTO memberships (id, user_id, tier, status, period_start, period_end, profile, synced_at, created_at) VALUES ('mem_1', '${id}', 'plus', 'canceled', ${t - 40 * DAY}, ${t - 10 * DAY}, NULL, ${t}, ${t});
     INSERT INTO membership_payments (id, membership_id, user_id, usd, refunded, paid_at, updated_at) VALUES ('pay_2', 'mem_1', '${id}', 14.99, 0, ${t}, ${t});
@@ -206,7 +209,7 @@ test("the data a member downloads has everything of theirs and none of our keys"
   const r = await b.get("/me/export");
   assert.equal(r.status, 200); assert.match(r.headers.get("content-disposition")!, /attachment/);
   const all = JSON.stringify(r.body);
-  for (const word of [MAIL, "Ayşe", "SEPETSORUSU", "SIPARISSORUSU", "IADENOTU", "KUPONUM", "UYEKODU", "BURCBASLIK", "Compass Reading", TERMS]) assert.ok(all.includes(word), word);
+  for (const word of [MAIL, "Ayşe", "SEPETSORUSU", "SIPARISSORUSU", "IADENOTU", "GONDERILENOKUMA", "KUPONUM", "UYEKODU", "BURCBASLIK", "Compass Reading", TERMS]) assert.ok(all.includes(word), word);
   for (const word of ["baska@x.test", "GIZLIADRES", "pbkdf2", "g-9", ...(x.raw.prepare("SELECT token_hash AS t FROM auth_sessions").all() as any[]).map((s) => s.t)]) assert.ok(!all.includes(word), `leaks ${word}`);
   assert.equal((await browser(x).get("/me/export")).code, "SIGNED_OUT");
   // a table added later must be in the file too (or be named here, with why not)
@@ -230,4 +233,29 @@ test("a deleted account: only with the code, and nothing names the member any mo
   for (const t of [b, other]) assert.equal((await t.get("/me")).body.user, null);
   const back = browser(x); await back.post("/auth/start", { email: MAIL });
   assert.equal((await back.get("/me")).body.pending.kind, "signup"); // the address is new again
+});
+
+test("the installed app: a device counts once, a member's is theirs, and stays counted without them", async () => {
+  const x = world(), b = browser(x), id = "0123abcd-0000-4000-8000-000000000000";
+  const rows = () => x.raw.prepare("SELECT kind, lang, user_id FROM installs").all().map((r) => ({ ...r }));
+  assert.equal((await b.post("/app/open", { id: "x", kind: "ios" })).code, "BAD_REQUEST");
+  assert.equal((await b.post("/app/open", { id, kind: "ios", lang: "tr" })).body.member, false);
+  assert.deepEqual(rows(), [{ kind: "ios", lang: "tr", user_id: null }]);
+  const me = await join(x, b);
+  assert.equal((await b.post("/app/open", { id, kind: "ios", lang: "tr" })).body.member, true);
+  assert.deepEqual(rows(), [{ kind: "ios", lang: "tr", user_id: me.id }]);
+  assert.equal((await b.get("/me/export")).body.installedApps[0].device, "ios");
+});
+
+test("a reading sent is open on its order for 30 days, for its own member only, then deleted", async () => {
+  const x = world(), { b } = await full(x), id = "pay_abcdef12";
+  x.raw.exec(`INSERT INTO orders (id, user_id, email, status, currency, total, usd_total, lines, paid_at, updated_at, method) SELECT '${id}', user_id, email, status, currency, total, usd_total, lines, paid_at, updated_at, 'card' FROM orders WHERE id = 'pay_1'; UPDATE order_texts SET order_id = '${id}'`);
+  const open = async (who: typeof b) => (await who.get(`/orders/one?id=${id}`)).body;
+  assert.equal((await open(b)).order.readings[0].text, "GONDERILENOKUMA");
+  const other = await join(x, browser(x), "baska@x.test");
+  assert.equal((await open(other.b)).error.code, "NOT_FOUND");
+  x.raw.exec(`UPDATE order_texts SET sent_at = ${now() - 30 * DAY}`);
+  assert.deepEqual((await open(b)).order.readings, []);
+  await forgetAnswers(x.env);
+  assert.equal((x.raw.prepare("SELECT COUNT(*) AS n FROM order_texts").get() as any).n, 0);
 });

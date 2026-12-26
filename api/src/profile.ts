@@ -152,7 +152,9 @@ export const deleteAccount = signedIn(async (c, u, b) => {
     c.env.DB.prepare("DELETE FROM oauth_links WHERE user_id = ?").bind(u.id),
     ...forgetStatements(c, u.id),
     c.env.DB.prepare("DELETE FROM subscribers WHERE email = ?").bind(u.email.toLowerCase()),
+    c.env.DB.prepare("DELETE FROM order_texts WHERE user_id = ?").bind(u.id),
     c.env.DB.prepare("DELETE FROM push_subs WHERE user_id = ?").bind(u.id),
+    c.env.DB.prepare("UPDATE installs SET user_id = NULL WHERE user_id = ?").bind(u.id), // still counted, nobody's
     c.env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id),
   ]);
   await c.env.KV.delete(`avatar:${u.id}`);

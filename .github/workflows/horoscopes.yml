@@ -38,6 +38,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
+      # the weekly email's texts, from Thursday for the next Monday; the daily ones are committed whatever happens here
+      - run: npm run gen:weekly
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_EFFORT: ${{ vars.OPENAI_EFFORT }}
       - name: Commit changes
         id: commit
         run: |

@@ -16,6 +16,7 @@
     "sync:popular": "node --experimental-strip-types scripts/sync-popular.ts",
     "sync:products": "node --experimental-strip-types scripts/sync-products.ts",
     "gen:horoscopes": "node --experimental-strip-types scripts/generate-horoscopes.ts",
+    "gen:weekly": "node --experimental-strip-types scripts/generate-weekly.ts",
     "sync:whop": "node --experimental-strip-types scripts/sync-whop.ts",
     "sync:shop": "node --experimental-strip-types scripts/sync-shop.ts",
     "gws": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/google-workspace.ts",

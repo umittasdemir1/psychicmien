@@ -211,6 +211,33 @@ function draw() {
   openPayment();
 }
 
+// "Remind me", for a visitor without an account (api/src/remind.ts); the thank-you page takes it back once they have paid.
+const remind = document.getElementById("checkout-remind");
+const showRemind = () => { remind.hidden = member.on; };
+const remindForm = remind.querySelector("form"), remindMsg = remind.querySelector(".checkout-remind-msg");
+remindForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const say = (k) => { remindMsg.textContent = remindMsg.dataset[k]; };
+  if (!remindForm.email.value.trim() || !remindForm.email.checkValidity()) { say("bad"); remindForm.email.focus(); return; }
+  const button = remindForm.querySelector("button");
+  button.disabled = true;
+  try {
+    const r = await fetch(`${remindForm.dataset.api}/cart/remind`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: remindForm.email.value, website: remindForm.website.value, lang: remindForm.dataset.lang, lines: lines.map((l) => ({ id: l.id, qty: l.qty })) }),
+    });
+    const a = await r.json().catch(() => null);
+    if (r.ok) {
+      try { if (a?.token) localStorage.setItem("wz-remind", a.token); } catch {}
+      remindForm.hidden = true;
+    }
+    say(r.ok ? "done" : { BAD_EMAIL: "bad", ALREADY_SENT: "sent" }[a?.error?.code] ?? "error");
+  } catch { say("error"); }
+  button.disabled = false;
+});
+document.addEventListener("wizy:member", showRemind);
+showRemind();
+
 async function sha256(text) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");

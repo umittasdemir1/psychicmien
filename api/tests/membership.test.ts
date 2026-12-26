@@ -392,3 +392,25 @@ test("where a sale came from is kept with the order and the membership, and only
   x.member("mem_1", "plan_plus", t); await x.pay("pay_abcdef1", "mem_1", "plan_plus", t, U1, { metadata: { source: "google" } });
   assert.equal(x.row().source, "google");
 });
+
+test("the cancel screen's offer: 20% off the next payment, once per member; refused at Whop it is not spent", async () => {
+  const x = world(), tok = x.user(U1), t = now() - DAY;
+  x.member("mem_1", "plan_plus", t); await x.pay("pay_1", "mem_1", "plan_plus", t, U1);
+  const get = async () => (await x.call(tok, "GET", "/membership")).body.membership;
+  assert.deepEqual((await get()).offer, { percent: 20, price: 11.99 });
+  x.w.refuse = 400;
+  assert.equal((await x.call(tok, "POST", "/membership/stay")).body.error.code, "REFUSED");
+  x.w.refuse = 0;
+  assert.ok((await get()).offer);
+  const both = await Promise.all([x.call(tok, "POST", "/membership/stay"), x.call(tok, "POST", "/membership/stay")]);
+  assert.deepEqual(both.map((r) => r.status).sort(), [200, 409]);
+  assert.equal(x.w.calls.filter((c) => c.includes("apply_promo_code")).length, 1);
+  let m = await get();
+  assert.deepEqual([m.price, m.cancel, m.offer], [11.99, false, null]);
+  assert.equal((await x.call(tok, "POST", "/membership/cancel")).body.membership.cancel, true); // still free to go
+  assert.equal((await x.call(tok, "POST", "/membership/resume")).body.membership.offer, null);
+  // the month after costs the full price again
+  x.member("mem_1", "plan_plus", t + 30 * DAY, { promo_code_id: "promo_s", renewal_price: { amount: "14.99" } });
+  await x.event("membership.updated", { id: "mem_1", variant_id: "plan_plus" });
+  m = await get(); assert.deepEqual([m.price, m.offer], [14.99, null]);
+});

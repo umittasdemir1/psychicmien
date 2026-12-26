@@ -62,6 +62,7 @@ export function world() {
     if (!m) return new Response("", { status: 404 });
     if (method === "PATCH") Object.assign(m, b);
     if (act === "cancel") m.status = "canceled";
+    if (act === "apply_promo_code") Object.assign(m, { promo_code_id: "promo_s", renewal_price: { amount: "11.99" } });
     return Response.json(m);
   }) as never;
 

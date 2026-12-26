@@ -1,5 +1,5 @@
 ---
-// Where the newsletter's confirm and unsubscribe links land (api/src/news.ts sends people here with ?s=on|off|bad):
+// Where the newsletter's confirm and unsubscribe links land (api/src/news.ts sends people here with ?s=on|off|bad; api/src/weekly.ts with ?s=weekly):
 // the words for each are in the page, src/scripts/newsletter-page.js shows the one asked for. Not for search engines.
 import Base from "../../layouts/Base.astro";
 import { localePaths, type Locale } from "../../i18n/locales";
@@ -11,6 +11,7 @@ const t = useT(lang);
 const states = [
   ["on", t("news.onTitle"), t("news.onText")],
   ["off", t("news.offTitle"), t("news.offText")],
+  ["weekly", t("news.weeklyTitle"), t("news.weeklyText")],
   ["bad", t("news.badTitle"), t("news.badText")],
 ] as const;
 ---
@@ -30,6 +31,6 @@ const states = [
 </Base>
 <script>
   const s = new URLSearchParams(location.search).get("s");
-  const want = ["on", "off", "bad"].includes(s ?? "") ? s : "on";
+  const want = ["on", "off", "weekly", "bad"].includes(s ?? "") ? s : "on";
   for (const el of document.querySelectorAll<HTMLElement>("[data-news-states] [data-state]")) el.hidden = el.dataset.state !== want;
 </script>

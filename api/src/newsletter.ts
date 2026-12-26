@@ -60,7 +60,7 @@ async function sendOne(env: Env, n: Row, texts: Partial<Record<string, NewsWords
 }
 
 /** Cloudflare's own sending limits (E_RATE_LIMIT_EXCEEDED, E_DAILY_LIMIT_EXCEEDED): the rest waits, nobody is skipped. */
-const limitReached = (e: unknown) => /limit/i.test(`${(e as { code?: string })?.code ?? ""} ${e instanceof Error ? e.message : ""}`);
+export const limitReached = (e: unknown) => /limit/i.test(`${(e as { code?: string })?.code ?? ""} ${e instanceof Error ? e.message : ""}`);
 
 /** The tries the owner sends to themselves: one address, in the language chosen, then the row is gone. */
 async function sendTests(env: Env, now: number) {

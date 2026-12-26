@@ -175,6 +175,13 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   both together (`setList` in `api/src/news.ts`, migration 0018), and the browser remembers it (`newsletter.js`). Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
   Newsletters (2026-12-26, #26) are written in the panel (WizyClub mode → Bülten: table `newsletters`, migration 0032) and sent by the
   minute cron, `api/src/newsletter.ts`: 40 a minute, each reader in their language, never twice; at Cloudflare's sending limit the rest waits.
+- **Emails asked for one by one** (user's choices, 2026-12-26): the weekly horoscope (#43, `api/src/weekly.ts`, `users.weekly`; Mondays from 08:00 Türkiye, texts
+  written from Thursday by `scripts/generate-weekly.ts` → `weekly.json` → `/push/weekly-{lang}.json`; its own switch in the account and its own signed leave link, apart
+  from the newsletter) and the checkout reminder for a guest (#73, `api/src/remind.ts`, `cart_reminders`: one email 3 hours later unless paid, a day apart, gone in 7 days).
+- **Readings kept for the member** (#42, 2026-12-26): the panel writes what it emails to `order_texts` (members' orders only); open on the order's page for 30 days,
+  as the privacy policy says, then deleted at night.
+- **The cancel screen's offer** (#74, 2026-12-26): once per member, `OFFER` (20) percent off the next payment (`POST /membership/stay`, a single-use Whop code put on the
+  membership); cancelling stays one tap away beside it. **Installs** (#61): the app's first opening on a device, `POST /app/open` → `installs`.
 - **Where a sale came from** (2026-12-26, #72): `src/scripts/site/source.js` keeps the visit's first link or site ("instagram|bio|yaz": `utm_source`,
   `utm_medium`, `utm_campaign`, or the referring site, "direct") in the tab's sessionStorage; it goes with the payment as Whop metadata
   `source` to `orders.source` / `memberships.source` (migration 0031), the shop's email and the panel. Every link we share carries `utm_source`.

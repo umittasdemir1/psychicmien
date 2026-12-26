@@ -249,6 +249,34 @@ main > section.checkout {
   font-size: 0.85rem;
 }
 
+/* "Remind me", a quiet line that folds open. */
+.checkout-remind {
+  margin-block: 1rem;
+  font-size: 0.9rem;
+}
+
+.checkout-remind summary {
+  inline-size: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.checkout-remind summary::-webkit-details-marker {
+  display: none;
+}
+
+.checkout-remind form {
+  margin-block-start: 0.75rem;
+}
+
+.checkout-remind-msg {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* Under "Discount": the code as plain text with a small cross to remove it. */
 .checkout-discount {
   align-items: flex-start !important;

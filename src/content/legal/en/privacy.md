@@ -70,6 +70,10 @@ We email you about your order: the confirmation, your reading and replies to you
 
 **Newsletter without an account.** You can also sign up with only your email address in the form at the bottom of every page. We then send one email asking you to confirm; you are on the list only after you tap its button. We keep your email address, the site language you signed up in, when you signed up and confirmed, and a record of your yes or no. Every newsletter has a link to unsubscribe at once.
 
+**Weekly horoscope by email.** Off until you turn it on in your account. Your sign, worked out from your date of birth, and the language of our emails decide which text you get, every Monday. Each email has a link that stops it. We keep when you turned it on or off and the week of the last one sent.
+
+**A reminder of your cart.** If you ask for it on the checkout page, we keep your email address, the site language and the names of the readings in your cart, send you one email about them if you have not paid, and delete all of it within 7 days. What you wrote for the readings is not sent to us with it.
+
 ## Notifications
 
 Notifications are off until you turn them on, and you choose each kind yourself. For a device with notifications on we keep:
@@ -80,6 +84,8 @@ Notifications are off until you turn them on, and you choose each kind yourself.
 - your account, if you are signed in on that device.
 
 Your browser's own notification service (such as Google's, Apple's or Mozilla's) delivers them. If you have an account, we also keep when you last opened your notifications and which ones you marked as read or unread or deleted, so that they look the same on every device. Without an account, that list stays only in your browser. We count how many notifications were sent and opened, without noting who opened them.
+
+**The installed app.** If you add the site to your phone or computer as an app, we count that device once: a random number it makes up, the kind of device, the language and the day it was first opened, and your account if you are signed in there.
 
 ## Who handles the data for us
 
@@ -96,7 +102,7 @@ They may process data outside your country, including in the United States. Wher
 
 ## How long we keep it
 
-- **Your question and your reading:** deleted 30 days after delivery, so you can come back to us about it in that time. You can ask us to delete them sooner.
+- **Your question and your reading:** deleted 30 days after delivery, so you can come back to us about it in that time. You can ask us to delete them sooner. What we send is also kept in your account for those 30 days, so that you can open your reading again on your order's page.
 - **Coffee cup photos:** deleted 7 days after delivery.
 - **Order and payment records:** as long as tax and accounting law requires.
 - **Emails with you:** deleted 30 days after our last message, as they may contain your question and your reading.
@@ -105,6 +111,7 @@ They may process data outside your country, including in the United States. Wher
 - **Newsletter without an account:** your email address stays on the list until you unsubscribe; an address never confirmed is deleted after 30 days. After you unsubscribe we keep only the record of your choice, so that it is respected.
 - **Free dream reading:** we do not save your dream or its answer; the note that you used the day's reading is deleted after 2 days.
 - **Notifications:** the device's record is deleted when you turn off the last kind, delete your account while signed in on it, or when the device can no longer be reached. Your read and deleted marks go after about 30 days.
+- **The installed app:** the count of the device stays; its link to you goes when you delete your account.
 
 ## Your rights
 

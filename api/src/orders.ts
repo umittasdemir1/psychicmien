@@ -38,9 +38,10 @@ export const getOrder = signedIn(async (c, u) => {
   if (!o.method && o.paid_at > now - KEEP) {
     try { await recordPayment(c, id); o = (await orderRow(c, id, u.id)) ?? o; } catch (e) { console.error("order backfill", e instanceof Error ? e.message : String(e)); }
   }
-  const [agreement, request] = await Promise.all([
+  const [agreement, request, texts] = await Promise.all([
     c.env.DB.prepare("SELECT id FROM consents WHERE kind = 'order' AND ref = ? AND user_id = ?").bind(id, u.id).first<{ id: number }>(),
     c.env.DB.prepare("SELECT reason, note, status, created_at, closed_at FROM refund_requests WHERE order_id = ? ORDER BY id DESC LIMIT 1").bind(id).first<Request>(),
+    c.env.DB.prepare("SELECT item, lang, text, sent_at AS at FROM order_texts WHERE order_id = ? AND user_id = ? AND sent_at > ? ORDER BY item").bind(id, u.id, now - KEEP).all<{ item: number; lang: string; text: string; at: number }>(),
   ]);
   return json({
     order: {
@@ -57,6 +58,7 @@ export const getOrder = signedIn(async (c, u) => {
       details: o.details ? JSON.parse(o.details) : null,
       forgotten: o.paid_at <= now - KEEP, // the answers were emptied after 30 days
       agreement: agreement?.id ?? null,
+      readings: texts.results.map((t) => ({ item: t.item, lang: t.lang, text: t.text, until: t.at + KEEP })), // written by the panel as it emails them
       request: request ? { reason: request.reason, note: request.note, status: request.status, at: request.created_at, closedAt: request.closed_at } : null,
     },
   });
@@ -116,8 +118,9 @@ export async function tellOrders(c: Ctx, r: { order: Row; email: string; name: s
   });
 }
 
-/** Each night: the answers sent with orders older than 30 days are emptied (privacy policy). */
+/** Each night: the answers sent with orders older than 30 days are emptied, and the readings sent 30 days ago deleted (privacy policy). */
 export async function forgetAnswers(env: Env) {
   const before = Math.floor(Date.now() / 1000) - KEEP;
   await env.DB.prepare("UPDATE orders SET details = NULL WHERE details IS NOT NULL AND paid_at <= ?").bind(before).run();
+  await env.DB.prepare("DELETE FROM order_texts WHERE sent_at <= ?").bind(before).run();
 }

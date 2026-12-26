@@ -249,7 +249,7 @@ export function buyerMail(c: Mailer, lang: Lang, o: { subject: string; title: st
 export const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
 /** Reading names in a language (English when it has none). */
-async function names(c: Ctx, ids: number[], lang: Lang) {
+export async function names(c: Mailer, ids: number[], lang: Lang) {
   if (!ids.length) return new Map<number, string>();
   const rows = (await c.env.DB.prepare(`SELECT product_id, lang, name FROM product_texts WHERE product_id IN (${ids.map(() => "?").join(",")}) AND lang IN (?, 'en')`)
     .bind(...ids, lang).all<{ product_id: number; lang: string; name: string }>()).results;

@@ -13,6 +13,7 @@ import { LOCALES, type Locale } from "../../../i18n/locales";
 import { MEMBERSHIP_WORDS } from "../../../i18n/membership";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
+import { ACCOUNTS } from "../../../config/site";
 import { allPromos, productIds } from "../../../lib/whop";
 import ConsentBox from "../../../components/ConsentBox.astro";
 import PayForm from "../../../components/PayForm.astro";
@@ -102,6 +103,17 @@ const fields = { name: t("form.name"), birth: t("form.birth"), country: t("form.
             <!-- The buyer confirms the reading is digital and accepts the terms, refund and delivery policies. -->
             <ConsentBox lang={lang} box="checkout" />
           </div>
+
+          <!-- For a visitor without an account: one email about this cart, only when asked for (api/src/remind.ts). -->
+          <details class="checkout-remind" id="checkout-remind" hidden>
+            <summary>{t("remind.ask")}</summary>
+            <form class="checkout-promo-form" novalidate data-api={ACCOUNTS.api} data-lang={lang}>
+              <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder={t("remind.email")} aria-label={t("remind.email")} />
+              <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
+              <button type="submit">{t("remind.send")}</button>
+            </form>
+            <p class="checkout-remind-msg" role="status" data-lead={t("remind.lead")} data-done={t("remind.done")} data-bad={t("remind.bad")} data-sent={t("remind.sent")} data-error={t("remind.error")}>{t("remind.lead")}</p>
+          </details>
 
           <div class="checkout-fine">
             <p class="checkout-currency">{t("checkout.currency")}</p>

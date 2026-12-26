@@ -163,4 +163,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
    Done 2026-12-25: the readings page H1 is an invitation like the home H1 (#4).
    Done 2026-12-26: the account section in the terms (#33), the bank's approval link in the "payment failed" email (#71), where a sale
       came from (#72, migration 0031), "download my data" (#31), account tests before every API deploy (#32), the panel's Ödemeler (#29)
-      and Bülten (#26, migration 0032). Left of #19: the user's own look at cart and checkout on a real phone.
+      and Bülten (#26, migration 0032). #19 done too.
+      Then: installs counted (#61, 0033), the cancel screen's 20% offer (#74, 0034), a guest's checkout reminder (#73, 0035), sent readings
+      open in the account for 30 days (#42, 0036), the weekly horoscope email (#43, 0037; first one Monday 2026-12-28). The panel (D91) needs
+      0033-0037 live first. Not tried with the live Whop key: whether it may put the offer's code on a membership (`member:manage`).

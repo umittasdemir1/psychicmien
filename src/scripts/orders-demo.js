@@ -8,7 +8,8 @@ export function demoOrders(ids) {
   const sent = (name) => ({ name, birth: "18 Ocak 1990, kadın", country: "Türkiye", questions: "1. Bu ilişki nereye gidiyor?\n2. İş değişikliği bana iyi gelir mi?\n3. Önümüzdeki üç ayda beni ne bekliyor?" });
   orders = [
     { id: "pay_wS5zFBGpydJ4Sr", status: "paid", currency: "try", total: 1249.9, refunded: 0, refundedCharged: 0, lines: [{ id: a, qty: 1 }, { id: b, qty: 2 }], at: now - 3600 * 5, asked: null,
-      method: "card", details: [sent("Ayşe Yılmaz"), sent("Ayşe Yılmaz")], agreement: 1 },
+      method: "card", details: [sent("Ayşe Yılmaz"), sent("Ayşe Yılmaz")], agreement: 1, delivered: now - 3600 * 4,
+      readings: [0, 1].map((item) => ({ item, lang: "tr", until: now + 86400 * 29, text: "Sevgili Ayşe,\n\nKartların ilk söylediği şey şu: bu ilişkide söylenmeyenler, söylenenlerden fazla. Karşındaki geri çekiliyor ve sen bunu görüyorsun.\n\nÖnümüzdeki üç hafta içinde açık bir konuşma geliyor. Gel, o konuşmayı erteleme.\n\nSana uygun olabilecek bir okuma: https://wizyclub.com/tr/readings/" })) },
     { id: "pay_Q8mLx2RtVb7Kc1", status: "paid", currency: "usd", total: 24.5, refunded: 0, refundedCharged: 0, lines: [{ id: c, qty: 1 }], at: now - 86400 * 3, asked: now - 86400,
       method: "apple_pay", details: [sent("Ayşe Yılmaz")], agreement: 2, request: { reason: "not_received", note: null, status: "open", at: now - 86400, closedAt: null } },
     { id: "pay_Zt4Nw9PqHs3Fd6", status: "refunded", currency: "eur", total: 19.9, refunded: 21.5, refundedCharged: 19.9, lines: [{ id: b, qty: 1 }], at: now - 86400 * 45, asked: null,
@@ -19,7 +20,7 @@ export function demoOrders(ids) {
   return orders.map(listed);
 }
 
-const listed = (o) => ({ id: o.id, status: o.status, currency: o.currency, total: o.total, refunded: o.refunded, refundedCharged: o.refundedCharged, lines: o.lines, at: o.at, asked: o.asked });
+const listed = (o) => ({ id: o.id, status: o.status, currency: o.currency, total: o.total, refunded: o.refunded, refundedCharged: o.refundedCharged, delivered: o.delivered ?? null, lines: o.lines, at: o.at, asked: o.asked });
 
 /** The members API's two calls, answered from the made-up orders. */
 export async function demoCall(path, body) {

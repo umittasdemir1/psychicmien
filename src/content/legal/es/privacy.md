@@ -70,6 +70,10 @@ Te escribimos sobre tu pedido: la confirmación, tu lectura y las respuestas a t
 
 **Boletín sin cuenta.** También puedes suscribirte solo con tu correo en el formulario al final de cada página. Te enviamos un correo para que lo confirmes; solo entras en la lista después de tocar su botón. Guardamos tu correo, el idioma del sitio en que te suscribiste, cuándo te suscribiste y confirmaste, y un registro de tu sí o tu no. Cada boletín tiene un enlace para darte de baja al momento.
 
+**Horóscopo semanal por correo.** Está desactivado hasta que lo activas en tu cuenta. Tu signo, calculado a partir de tu fecha de nacimiento, y el idioma de nuestros correos deciden qué texto recibes cada lunes. Cada correo tiene un enlace para dejar de recibirlo. Guardamos cuándo lo activaste o desactivaste y la semana del último envío.
+
+**Un recordatorio de tu carrito.** Si lo pides en la página de pago, guardamos tu correo, el idioma del sitio y los nombres de las lecturas de tu carrito, te enviamos un solo correo sobre ellas si no has pagado y lo borramos todo en un plazo de 7 días. Lo que escribiste para las lecturas no se nos envía con ello.
+
 ## Notificaciones
 
 Las notificaciones están desactivadas hasta que las activas, y tú eliges cada tipo. De un dispositivo con notificaciones activadas guardamos:
@@ -80,6 +84,8 @@ Las notificaciones están desactivadas hasta que las activas, y tú eliges cada 
 - tu cuenta, si has iniciado sesión en ese dispositivo.
 
 Las entrega el servicio de notificaciones de tu propio navegador (como el de Google, Apple o Mozilla). Si tienes una cuenta, también guardamos cuándo abriste por última vez tus notificaciones y cuáles marcaste como leídas o no leídas o borraste, para que se vean igual en todos tus dispositivos. Sin cuenta, esa lista queda solo en tu navegador. Contamos cuántas notificaciones se enviaron y se abrieron, sin anotar quién las abrió.
+
+**La aplicación instalada.** Si añades el sitio a tu teléfono u ordenador como aplicación, contamos ese dispositivo una vez: un número aleatorio que él mismo genera, el tipo de dispositivo, el idioma, el día en que se abrió por primera vez y tu cuenta, si has iniciado sesión en él.
 
 ## Quién trata los datos por nosotros
 
@@ -96,7 +102,7 @@ Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley
 
 ## Cuánto tiempo los guardamos
 
-- **Tu pregunta y tu lectura:** se borran 30 días después de la entrega, para que puedas escribirnos sobre ella en ese plazo. Puedes pedirnos que las borremos antes.
+- **Tu pregunta y tu lectura:** se borran 30 días después de la entrega, para que puedas escribirnos sobre ella en ese plazo. Puedes pedirnos que las borremos antes. La lectura que te enviamos también se guarda en tu cuenta durante esos 30 días, para que puedas abrirla de nuevo en la página de tu pedido.
 - **Fotos de la taza de café:** se borran 7 días después de la entrega.
 - **Registros de pedidos y pagos:** el tiempo que exija la ley fiscal y contable.
 - **Correos contigo:** se borran 30 días después de nuestro último mensaje, porque pueden contener tu pregunta y tu lectura.
@@ -105,6 +111,7 @@ Pueden tratar datos fuera de tu país, también en Estados Unidos. Cuando la ley
 - **Boletín sin cuenta:** tu correo sigue en la lista hasta que te des de baja; una dirección que nunca se confirma se borra a los 30 días. Después de darte de baja solo guardamos el registro de tu decisión, para respetarla.
 - **Interpretación de sueños gratis:** no guardamos tu sueño ni su respuesta; la nota de que usaste la interpretación del día se borra a los 2 días.
 - **Notificaciones:** el registro del dispositivo se borra cuando desactivas el último tipo, cuando eliminas tu cuenta con la sesión iniciada en él o cuando ya no se puede llegar al dispositivo. Tus marcas de leído y borrado se eliminan tras unos 30 días.
+- **La aplicación instalada:** el recuento del dispositivo se conserva; su vínculo contigo se borra cuando eliminas tu cuenta.
 
 ## Tus derechos
 

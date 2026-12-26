@@ -1,5 +1,7 @@
 // "Get the app" (AppDialog.astro): the browser's own install question where it has one (Chrome, Edge and Samsung on Android
 // and computers; its event is caught in Base.astro's head, as it may come before this file), the steps by hand elsewhere.
+import { member } from "./member.js";
+
 const dialog = document.querySelector(".app-dialog");
 const agent = navigator.userAgent;
 const apple = /iPhone|iPad|iPod/.test(agent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -24,6 +26,26 @@ dialog.addEventListener("click", (e) => {
   const r = dialog.getBoundingClientRect();
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 });
+
+// Opened as the installed app: this device is counted once, and once more when a member has signed in on it (an iPhone
+// says nothing at the install itself). The mark is left only after the API has taken it.
+const kit = document.querySelector("#account-kit");
+if (kit && (matchMedia("(display-mode: standalone)").matches || navigator.standalone)) {
+  const KEY = "wz-app-id";
+  let mark = null;
+  try { mark = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (!mark?.id) mark = { id: crypto.randomUUID(), told: "" };
+  const stand = member.on ? "member" : "guest";
+  if (mark.told !== "member" && mark.told !== stand) {
+    try { localStorage.setItem(KEY, JSON.stringify(mark)); } catch {}
+    fetch(`${kit.dataset.api}/app/open`, {
+      method: "POST", credentials: "include", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: mark.id, kind: way, lang: kit.dataset.lang }),
+    }).then((r) => (r.ok ? r.json() : null)).then((a) => {
+      if (a) localStorage.setItem(KEY, JSON.stringify({ id: mark.id, told: a.member ? "member" : stand }));
+    }).catch(() => {});
+  }
+}
 
 // The card at the top end corner (AppCard.astro), five seconds after the site opens.
 const card = document.querySelector(".app-card");

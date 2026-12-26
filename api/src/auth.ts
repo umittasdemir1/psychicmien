@@ -201,10 +201,11 @@ export type User = {
   password_hash: string | null;
   twofa: number;
   news: number;
+  weekly: number;
   currency: string | null;
   terms_at: number | null;
 };
-export const USER_COLS = "u.id, u.email, u.lang, u.contact_lang, u.first_name, u.last_name, u.birth_date, u.country, u.username, u.avatar, u.password_hash, u.twofa, u.news, u.currency, u.terms_at";
+export const USER_COLS = "u.id, u.email, u.lang, u.contact_lang, u.first_name, u.last_name, u.birth_date, u.country, u.username, u.avatar, u.password_hash, u.twofa, u.news, u.currency, u.terms_at, u.weekly";
 
 /** The signed-in member of this request, or null. */
 export async function currentUser(c: Ctx): Promise<User | null> {
@@ -235,6 +236,7 @@ export const publicUser = (u: User) => ({
   contactLang: u.contact_lang,
   currency: u.currency,
   news: !!u.news,
+  weekly: !!u.weekly,
   hasPassword: !!u.password_hash,
   twofa: !!u.twofa,
   terms: !!u.terms_at, // accepted the terms and privacy policy (members from before 2026-12-20 are asked once)

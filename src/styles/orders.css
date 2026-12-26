@@ -356,6 +356,49 @@ main > section.orders {
   white-space: pre-line;
 }
 
+/* a reading the member was sent, folded under its name */
+.os-reading {
+  border-block-end: 1px solid var(--line);
+}
+
+.os-reading summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.os-reading summary::-webkit-details-marker {
+  display: none;
+}
+
+.os-reading summary svg {
+  flex: none;
+  transition: rotate 0.25s ease;
+}
+
+.os-reading[open] summary svg {
+  rotate: 90deg;
+}
+
+[dir="rtl"] .os-reading:not([open]) summary svg {
+  rotate: 180deg;
+}
+
+.os-reading .os-answer {
+  padding-block-end: 1.25rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.os-reading + .os-muted {
+  margin-block-start: 0.85rem;
+}
+
 /* the accepted policies: one row that opens the agreement */
 .os-row {
   display: flex;

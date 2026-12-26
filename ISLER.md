@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-26 · Açık iş: 28 · Sıradaki yeni numara: 78
+Son güncelleme: 2026-12-26 · Açık iş: 22 · Sıradaki yeni numara: 78
 
 ## Senin işlerin
 
@@ -36,21 +36,18 @@ Son güncelleme: 2026-12-26 · Açık iş: 28 · Sıradaki yeni numara: 78
 - [ ] **38. Facebook ve Microsoft ile giriş:** Facebook için senin Meta geliştirici hesabın gerekir.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
-- [ ] **57. Sitede bildirim ikonu (zil):** Sepetteki gibi okunmamış sayısını gösterir, basınca liste açılır. İstediğin düzen yapıldı (silme, okunmadı, konuya göre resim); telefonda bakman kaldı.
-- [ ] **61. Uygulamayı kaç kişi kurdu:** Panelde kurulum sayısı ve hangi üyelerin uygulamayı kullandığı görünecek. Sonra bakılacak.
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
-
-## Sonra karar verilecekler
-
-- [ ] **42. Hesapta "Okumalarım":** Gönderilen okumalar üyenin hesabında dursun mu.
-- [ ] **43. Burca göre e-posta:** İzin verenlere günlük ya da haftalık burç.
-- [ ] **73. Ödemeyi yarım bırakan misafir:** E-postasını yazıp ödemeyene bir hatırlatma. Karar: herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
-- [ ] **74. Ayrılan üyeye teklif:** İptal ederken bir kerelik indirim. Karar: oran (öneri: bir ay %20).
 
 ## Bitenler
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **57. Sitede bildirim ikonu (zil)** (2026-12-26): Yayında; sen de telefonunda baktın.
+- [x] **61. Uygulamayı kaç kişi kurdu** (2026-12-26): Panelde WizyClub → Üyeler: kurulu cihaz sayısı ve hangi üyenin uygulamayı ne zaman açtığı.
+- [x] **42. Hesapta okumalar** (2026-12-26): Üyeye gönderilen okuma, siparişinin sayfasında 30 gün açık kalıyor, sonra siliniyor.
+- [x] **43. Burca göre e-posta** (2026-12-26): İsteyen üyeye her pazartesi burcunun haftası; hesaptaki iletişim tercihlerinden açılıyor.
+- [x] **73. Ödemeyi yarım bırakan misafir** (2026-12-26): Ödeme sayfasında isteyen e-postasını yazıyor; 3 saat içinde ödemezse tek bir hatırlatma gidiyor.
+- [x] **74. Ayrılan üyeye teklif** (2026-12-26): İptal ekranında bir kez, sonraki ödemede %20 indirim; iptal düğmesi yanında duruyor.
 - [x] **19. Telefonda sepet ve ödeme** (2026-12-26): Claude iPhone ve Android ekranlarında denedi, bulduklarını düzeltti; sen de kendi telefonunda baktın.
 - [x] **26. Bülten gönderimi** (2026-12-26): Panelde WizyClub → Bülten: aboneleri görüyor, bülteni Türkçe yazıp beş dilde gönderiyorsun; her bültende çıkış bağlantısı var, kaç satış getirdiği yanında yazıyor.
 - [x] **29. Panelde ödemeler ekranı** (2026-12-26): WizyClub → Ödemeler: kesinti, eline kalan, reddedilenler ve nedeni, itirazlar; WizyClub satışları Etsy'ninkilerin yanında da görünüyor.

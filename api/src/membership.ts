@@ -10,6 +10,7 @@
  *   POST /membership/start       { tier, currency }: what the payment page needs; refused while one is running. The currency is
  *                                the visitor's country's (src/config/pay.ts of the site), and only that one or dollars
  *   POST /membership/cancel      it does not renew; everything stays until the month ends. /membership/resume takes it back
+ *   POST /membership/stay        once per member, offered on the cancel screen: OFFER percent off the next payment, and it goes on
  *   POST /membership/change      { tier }: the plan it moves to at the next payment, up or down; its own plan = stay. Whop does not charge
  *                                a difference at once for this shop, and a membership stays in the currency it began in
  *   POST /membership/reading     { name, love }: uses the waiting reading (the two are kept after the first time)
@@ -33,6 +34,9 @@ export const TIERS: Record<Tier, { days: number[]; discount: number }> = {
 export const COMPASS = 900001;
 export const LOVE = ["single", "together", "married", "complicated", "apart"] as const;
 
+/** The cancel screen's one-time offer: percent off the next payment. */
+export const OFFER = 20;
+
 const DAY = 86400;
 const nowS = () => Math.floor(Date.now() / 1000);
 const seconds = (iso: unknown) => (typeof iso === "string" && !Number.isNaN(Date.parse(iso)) ? Math.floor(Date.parse(iso) / 1000) : null);
@@ -50,10 +54,12 @@ export const tierOfPlan = async (env: Env, plan: unknown): Promise<Tier | null> 
 type WhopMembership = {
   id: string; status: string; variant_id: string | null; scheduled_variant_id?: string | null; cancel_at_period_end?: boolean;
   current_period_start?: string | null; current_period_end?: string | null; metadata?: Record<string, unknown> | null; manage_url?: string | null;
+  promo_code_id?: string | null; renewal_price?: { amount: string } | null;
 };
 type Row = {
   id: string; user_id: string | null; tier: Tier; currency: string; price: number | null; status: string; period_start: number | null; period_end: number | null;
   cancel_at_end: number; next_tier: Tier | null; profile: string | null; manage_url: string | null; next_credit_at: number | null; synced_at: number; created_at: number;
+  offer_at: number | null; offer_start: number | null;
 };
 /** Still the member's: paid up, or waiting for a payment that failed. */
 const LIVE = "('active', 'trialing', 'past_due')";
@@ -76,6 +82,8 @@ export async function syncMembership(env: Env, id: string, userId: string | null
   // the month's start names its readings: a start moved by less than two days is still the same month
   if (old?.period_start && start !== null && Math.abs(start - old.period_start) < 2 * DAY) start = old.period_start;
   const then = await planAt(env, m.scheduled_variant_id), next = then?.tier ?? null;
+  // the offer taken this month: Whop's own figure for the next payment
+  const less = !then && m.promo_code_id && old?.offer_start && old.offer_start === start ? Number(m.renewal_price?.amount) || null : null;
   await env.DB.batch([
     env.DB.prepare(`INSERT INTO memberships (id, user_id, tier, status, period_start, period_end, cancel_at_end, next_tier, manage_url, next_credit_at, synced_at, created_at, currency, price)
       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?10, 0, ?9, ?9, ?11, ?12)
@@ -83,7 +91,7 @@ export async function syncMembership(env: Env, id: string, userId: string | null
         period_start = excluded.period_start, period_end = excluded.period_end, cancel_at_end = excluded.cancel_at_end, next_tier = excluded.next_tier, manage_url = excluded.manage_url,
         currency = excluded.currency, price = excluded.price,
         next_credit_at = 0, synced_at = excluded.synced_at`)
-      .bind(id, userId, tier, m.status, start, seconds(m.current_period_end), m.cancel_at_period_end ? 1 : 0, next, now, m.manage_url ?? null, plan.currency, (then ?? plan).price),
+      .bind(id, userId, tier, m.status, start, seconds(m.current_period_end), m.cancel_at_period_end ? 1 : 0, next, now, m.manage_url ?? null, plan.currency, less ?? (then ?? plan).price),
     ...(isLive(m.status) ? [] : endOf(env, id, m.status, now)),
     ...(!old ? [log(env, id, "whop", "started", tier)] : []),
     ...(old && old.tier !== tier ? [log(env, id, "whop", "plan", `${old.tier} > ${tier}`)] : []),
@@ -163,9 +171,10 @@ export async function refreshMembership(env: Env, id: string, userId: string | n
 
 // ---------- the member's side ----------
 export const membershipQuery = (db: D1Database, userId: string) =>
-  db.prepare(`SELECT m.*, EXISTS (SELECT 1 FROM credits c WHERE c.user_id = m.user_id AND c.status = 'ready') AS ready
+  db.prepare(`SELECT m.*, EXISTS (SELECT 1 FROM credits c WHERE c.user_id = m.user_id AND c.status = 'ready') AS ready,
+    EXISTS (SELECT 1 FROM memberships o WHERE o.user_id = m.user_id AND o.offer_at IS NOT NULL) AS offered
     FROM memberships m WHERE m.user_id = ? AND m.status IN ${LIVE} ORDER BY m.status = 'active' DESC, m.created_at DESC LIMIT 1`).bind(userId);
-type Live = Row & { ready: number };
+type Live = Row & { ready: number; offered: number };
 const liveOf = (c: Ctx, userId: string) => membershipQuery(c.env.DB, userId).first<Live>();
 
 /** Has its benefits now: the month is paid (a renewal being charged has an hour to come through). */
@@ -174,11 +183,12 @@ const holds = (m: Live | null, now = nowS()): m is Live => !!m && m.status === "
 /** What the pages show of it; null without one. `next`: when the next reading comes, once the waiting one is used. */
 export function membershipFrom(m: Live | undefined | null, now = nowS()) {
   if (!m) return null;
+  const offer = holds(m, now) && !m.offered && !m.cancel_at_end && !m.next_tier && m.price ? { percent: OFFER, price: Math.round(m.price * (100 - OFFER)) / 100 } : null;
   const next = (m.next_credit_at ?? 0) > now ? m.next_credit_at : m.cancel_at_end ? null : m.period_end;
   return {
     // `price`: what the next payment takes, in the membership's own currency
     tier: m.tier, currency: m.currency, price: m.price, status: m.status, start: m.period_start, until: m.period_end, cancel: !!m.cancel_at_end, nextTier: m.next_tier, manage: m.status === "past_due" ? m.manage_url : null,
-    ready: !!m.ready && holds(m, now), next, discount: holds(m, now) ? TIERS[m.tier].discount : 0, profile: m.profile ? JSON.parse(m.profile) : null,
+    ready: !!m.ready && holds(m, now), next, discount: holds(m, now) ? TIERS[m.tier].discount : 0, profile: m.profile ? JSON.parse(m.profile) : null, offer,
   };
 }
 
@@ -228,6 +238,29 @@ const renewal = (what: "cancel" | "resume") => signedIn(async (c, u) => {
 });
 export const cancelMembership = renewal("cancel");
 export const resumeMembership = renewal("resume");
+
+/** Stays for the offer: a single-use code put on the membership at Whop. Taken once, whatever is tapped twice. */
+export const stayMember = signedIn(async (c, u) => {
+  if (await limited(c, "membership", 6)) return RATE_LIMITED();
+  const m = await liveOf(c, u.id), now = nowS();
+  if (!membershipFrom(m, now)?.offer) return fail("NO_OFFER", "There is no offer now.", 409);
+  const mine = await c.env.DB.prepare(`UPDATE memberships SET offer_at = ?1, offer_start = period_start WHERE id = ?2
+    AND NOT EXISTS (SELECT 1 FROM memberships o WHERE o.user_id = ?3 AND o.offer_at IS NOT NULL)`).bind(now, m!.id, u.id).run();
+  if (!mine.meta.changes) return fail("NO_OFFER", "There is no offer now.", 409);
+  let applied = false;
+  const res = await atWhop(c, u, m!, "stay", async () => {
+    const code = `S${crypto.randomUUID().replace(/-/g, "").slice(0, 15)}`.toUpperCase();
+    await whop(c.env, "POST", "/promo_codes", {
+      code, promo_type: "percentage", amount_off: OFFER, base_currency: "usd", stock: 1, unlimited_stock: false,
+      promo_duration_months: 1, one_per_customer: true, new_users_only: false, expires_at: new Date((now + DAY) * 1000).toISOString(),
+    });
+    await whop(c.env, "POST", `/memberships/${m!.id}/apply_promo_code`, { promo_code: code });
+    applied = true;
+  }, String(OFFER));
+  // not given: it can be asked for again
+  if (!applied) await c.env.DB.prepare("UPDATE memberships SET offer_at = NULL, offer_start = NULL WHERE id = ?").bind(m!.id).run();
+  return res;
+});
 
 export const changeMembership = signedIn(async (c, u, b) => {
   if (await limited(c, "membership", 6)) return RATE_LIMITED();

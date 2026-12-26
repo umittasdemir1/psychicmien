@@ -125,6 +125,20 @@ function sent(o) {
   });
 }
 
+/** The readings the member was sent, each folded under its name; a link in them can be tapped. */
+function yours(o) {
+  if (!o.readings?.length) return null;
+  const linked = (text) => text.split(/(https:\/\/[^\s<]+)/).map((s, i) => (i % 2 ? h("a", { href: s, target: "_blank", rel: "noopener" }, s) : s));
+  return section(W.yours,
+    o.readings.map((r) => {
+      const l = o.lines[r.item];
+      return h("details", { class: "os-reading" },
+        h("summary", {}, h("span", { lang: isCredit(o) ? null : "en", dir: "auto" }, (isCredit(o) ? W.compass : l && data[l.id]?.t) || W.yours), icon("chevron-right")),
+        h("div", { class: "os-answer", lang: r.lang, dir: "auto" }, linked(r.text)));
+    }),
+    h("p", { class: "os-muted" }, fmt(W.yoursUntil, { date: day.format(new Date(Math.min(...o.readings.map((r) => r.until)) * 1000)).replace(/\s*г\.$/, "") })));
+}
+
 /** Help: a refund request (while none is open and the order is not refunded) and a mail to support. */
 function help(o) {
   const canAsk = !isCredit(o) && o.status !== "refunded" && !(o.request && o.request.status === "open");
@@ -192,6 +206,7 @@ function sheet(o, done = "") {
       h("div", {}, h("h1", {}, fmt(W.number, { n: shortNo(o.id) })), h("p", { class: "os-muted" }, dayTime.format(new Date(o.at * 1000)))),
       statusPill(o)),
     h("p", { class: `os-state s-${stateOf(o)}` }, stateNote(o)),
+    yours(o),
     section(W.readings, h("ul", { class: "os-lines" }, o.lines.map((l) => {
       const d = data[l.id];
       return h("li", {},

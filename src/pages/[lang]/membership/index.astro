@@ -30,7 +30,7 @@ const plans = [
 const parts = ([1, 2, 3, 4, 5] as const).map((i) => ({ name: m(`c${i}`), text: m(`c${i}t`) }));
 const faqs = ([1, 2, 3, 4, 5] as const).map((i) => ({ q: m(`q${i}`), a: m(`a${i}`) }));
 const keys: MembershipKey[] = ["ready", "yourName", "love", "single", "together", "married", "complicated", "apart", "ask", "asked", "seeOrder", "nextReading", "noNext", "nextPayment",
-  "endsOn", "changeOn", "keep", "switchAsk", "yesSwitch", "cancel", "cancelAsk", "yesCancel", "no", "resume", "late", "fixCard", "payments", "refunded", "confirming", "slow", "welcome",
+  "endsOn", "changeOn", "keep", "switchAsk", "yesSwitch", "cancel", "cancelAsk", "yesCancel", "offer", "stay", "no", "resume", "late", "fixCard", "payments", "refunded", "confirming", "slow", "welcome",
   "errRefused", "errOther", "plus", "premium"];
 const words = {
   ...Object.fromEntries(keys.map((k) => [k, m(k, { hello: SITE.email.hello })])),

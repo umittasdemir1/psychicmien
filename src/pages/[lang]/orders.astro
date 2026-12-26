@@ -17,7 +17,7 @@ export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } })
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 // the words the script needs, by their key without "orders." (and the reading form's field names)
-const keys = ["number", "all", "paid", "delivered", "deliveredNote", "asked", "partly", "refunded", "paidNote", "askedNote", "refundedNote", "partlyNote", "answeredNote",
+const keys = ["number", "yours", "yoursUntil", "all", "paid", "delivered", "deliveredNote", "asked", "partly", "refunded", "paidNote", "askedNote", "refundedNote", "partlyNote", "answeredNote",
   "readings", "qty", "sent", "forgotten", "noSent", "payment", "paidAmount", "method", "card", "date", "refundedAmount", "orderId",
   "policies", "policiesOpen", "help", "helpLead", "requestRefund", "contact", "refundTitle", "refundLead", "reason.not_received",
   "reason.wrong_order", "reason.not_happy", "reason.other", "note", "notePh", "send", "cancel", "pickReason", "requestSent", "failed", "error"];

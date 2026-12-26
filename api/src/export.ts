@@ -16,7 +16,7 @@ export const exportData = signedIn(async (c, u) => {
   if (await limited(c, "export", 3)) return RATE_LIMITED();
   const mine = (sql: string) => c.env.DB.prepare(sql).bind(u.id);
   const NAME = "(SELECT t.name FROM product_texts t WHERE t.product_id = x.product_id AND t.lang = 'en') AS name";
-  const [user, sessions, links, favs, cart, orders, refunds, coupons, consents, devices, memberships, payments, credits, list, names, daily] = (await c.env.DB.batch<Row>([
+  const [user, sessions, links, favs, cart, orders, refunds, coupons, consents, devices, memberships, payments, credits, list, names, daily, apps, texts] = (await c.env.DB.batch<Row>([
     mine("SELECT created_at, last_login, terms_at FROM users WHERE id = ?"),
     mine("SELECT created_at, expires_at FROM auth_sessions WHERE user_id = ? ORDER BY created_at DESC"),
     mine("SELECT provider, email, linked_at FROM oauth_links WHERE user_id = ?"),
@@ -33,6 +33,8 @@ export const exportData = signedIn(async (c, u) => {
     c.env.DB.prepare("SELECT lang, status, created_at, confirmed_at FROM subscribers WHERE email = ?").bind(u.email.toLowerCase()),
     c.env.DB.prepare("SELECT product_id, name FROM product_texts WHERE lang = 'en'"),
     mine("SELECT sign, title, body, at FROM daily_notes WHERE user_id = ?"),
+    mine("SELECT kind, lang, at FROM installs WHERE user_id = ? ORDER BY at DESC"),
+    mine("SELECT order_id, item, text, sent_at FROM order_texts WHERE user_id = ? ORDER BY sent_at DESC, item"),
   ])).map((r) => r.results);
   const marks = (await mine("SELECT note, mark, at FROM note_marks WHERE user_id = ?").all<Row>()).results;
   const nameOf = new Map(names.map((n) => [n.product_id, n.name]));
@@ -56,11 +58,12 @@ export const exportData = signedIn(async (c, u) => {
       readings: ((parsed(o.lines) ?? []) as { id: number; qty: number }[]).map((l) => ({ reading: nameOf.get(l.id) ?? l.id, quantity: l.qty })),
       whatYouSent: parsed(o.details), // emptied 30 days after the payment
     })),
+    readingsSent: texts.map((r) => ({ order: r.order_id, sent: day(r.sent_at), text: r.text })), // deleted 30 days after they were sent
     refundRequests: refunds.map((r) => ({ order: r.order_id, reason: r.reason, note: r.note, status: r.status, asked: day(r.created_at), closed: day(r.closed_at) })),
     coupons: coupons.map((k) => ({ code: k.code, given: day(k.given_at), used: day(k.used_at) })),
     memberships: memberships.map((m) => ({
       plan: m.tier, status: m.status, started: day(m.created_at), periodStart: day(m.period_start), periodEnd: day(m.period_end), cancelled: !!m.cancel_at_end, nextPlan: m.next_tier,
-      price: m.price, currency: m.currency, cameFrom: m.source, forCompassReading: parsed(m.profile),
+      price: m.price, currency: m.currency, stayDiscountTaken: day(m.offer_at), cameFrom: m.source, forCompassReading: parsed(m.profile),
     })),
     membershipPayments: payments.map((p) => ({ number: p.id, paid: day(p.paid_at), amount: p.amount, currency: p.currency, refundedUsd: p.refunded })),
     membershipReadings: credits.map((r) => ({ status: r.status, opened: day(r.given_at), used: day(r.used_at), order: r.order_id })),
@@ -71,6 +74,7 @@ export const exportData = signedIn(async (c, u) => {
     notificationDevices: devices.map((d) => ({
       since: day(d.created_at), language: d.lang, timeZone: d.tz, horoscopeSign: d.sign, sales: !!d.sales, coupons: !!d.coupons, news: !!d.news, orders: !!d.orders,
     })),
+    installedApps: apps.map((a) => ({ device: a.kind, language: a.lang, firstOpened: day(a.at) })),
     notificationMarks: marks.map((m) => ({ notification: m.note, mark: m.mark, at: day(m.at) })),
     lastDailyHoroscope: daily[0] ? { sign: daily[0].sign, title: daily[0].title, text: daily[0].body, at: day(daily[0].at) } : null,
   });

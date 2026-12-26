@@ -77,7 +77,10 @@ function planPart(m) {
     const cancel = step === "cancel";
     return el("div", { class: "ms-part" },
       line(cancel ? fill(W.cancelAsk, { date: until }) : fill(W.switchAsk, { tier: W[step], date: until, price: priceOf(m, step) })),
+      // once per member; cancelling stays one tap away, beside it
+      cancel && m.offer ? line(fill(W.offer, { date: until, price: money(m.offer.price, m.currency), full: nextPrice(m) })) : null,
       el("div", { class: "ms-row" },
+        cancel && m.offer ? button(fill(W.stay, { percent: m.offer.percent }), () => act("membership/stay", {}), "primary") : null,
         button(cancel ? W.yesCancel : W.yesSwitch, () => (cancel ? act("membership/cancel", {}) : act("membership/change", { tier: step })), "primary"),
         button(W.no, () => { step = null; draw(); })));
   }

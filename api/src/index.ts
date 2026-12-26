@@ -7,6 +7,7 @@
  */
 import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
 import { exportData } from "./export.ts";
+import { appOpened } from "./app.ts";
 import { getLinks, googleBack, googleStart, unlink } from "./google.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
@@ -19,8 +20,10 @@ import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
 import { sendNewsletters } from "./newsletter.ts";
+import { leaveWeekly, sendWeekly, setWeekly } from "./weekly.ts";
 import { dreamChat } from "./dream.ts";
-import { askReading, cancelMembership, changeMembership, getMembership, memberDiscount, membershipsDue, resumeMembership, startMembership } from "./membership.ts";
+import { askReading, cancelMembership, changeMembership, getMembership, memberDiscount, membershipsDue, resumeMembership, startMembership, stayMember } from "./membership.ts";
+import { askReminder, forgetReminders, reminderDone, sendReminders } from "./remind.ts";
 import { forgetMarks, markNote, seeNotes } from "./notes.ts";
 import { forgetPushSent, pushOpened, pushState, sendDue, subscribePush, unsubscribePush } from "./push.ts";
 
@@ -41,6 +44,8 @@ const ROUTES: Record<string, Handler> = {
   "GET /username/suggest": suggestUsername,
   "POST /account/avatar": setAvatar,
   "POST /account/news": setNews,
+  "POST /account/weekly": setWeekly,
+  "GET /weekly/leave": leaveWeekly,
   "POST /account/contact": setContact,
   "POST /account/twofa": setTwofa,
   "POST /account/lang": setLang,
@@ -59,6 +64,8 @@ const ROUTES: Record<string, Handler> = {
   "GET /store": getStore,
   "POST /store/merge": mergeStore,
   "PUT /cart": setCart,
+  "POST /cart/remind": askReminder,
+  "POST /cart/remind/done": reminderDone,
   "POST /coupons/hide": hideCoupon,
   "POST /notes/seen": seeNotes,
   "POST /notes/mark": markNote,
@@ -70,10 +77,12 @@ const ROUTES: Record<string, Handler> = {
   "POST /push/state": pushState,
   "POST /push/unsubscribe": unsubscribePush,
   "POST /push/open": pushOpened,
+  "POST /app/open": appOpened,
   "GET /membership": getMembership,
   "POST /membership/start": startMembership,
   "POST /membership/cancel": cancelMembership,
   "POST /membership/resume": resumeMembership,
+  "POST /membership/stay": stayMember,
   "POST /membership/change": changeMembership,
   "POST /membership/reading": askReading,
   "POST /membership/discount": memberDiscount,
@@ -103,6 +112,7 @@ async function route(c: Ctx): Promise<Response> {
   if (c.req.method === "POST" && c.url.pathname === "/webhooks/whop") return whopWebhook(c);
   // a mail app's one-click unsubscribe (RFC 8058): no origin, the token in the link is the proof
   if (c.req.method === "POST" && c.url.pathname === "/news/leave") return leave(c);
+  if (c.req.method === "POST" && c.url.pathname === "/weekly/leave") return leaveWeekly(c);
   const path = c.url.pathname.replace(/\/+$/, "");
   // one reading on or off the favourites: /favorites/{product code}
   const fn = ROUTES[`${c.req.method} ${path}`] ?? (favPath(path) ? { PUT: putFav, DELETE: deleteFav }[c.req.method] : undefined);
@@ -137,12 +147,15 @@ export default {
     if (event.cron === "* * * * *") {
       ctx.waitUntil(sendDue(env));
       ctx.waitUntil(sendNewsletters(env).catch((e) => console.error("sendNewsletters", e instanceof Error ? e.message : String(e))));
+      ctx.waitUntil(sendWeekly(env).catch((e) => console.error("sendWeekly", e instanceof Error ? e.message : String(e))));
+      ctx.waitUntil(sendReminders(env).catch((e) => console.error("sendReminders", e instanceof Error ? e.message : String(e))));
       ctx.waitUntil(membershipsDue(env).catch((e) => console.error("membershipsDue", e instanceof Error ? e.message : String(e))));
       return;
     }
     ctx.waitUntil(forgetPushSent(env).catch((e) => console.error("forgetPushSent", e instanceof Error ? e.message : String(e))));
     ctx.waitUntil(forgetMarks(env).catch((e) => console.error("forgetMarks", e instanceof Error ? e.message : String(e))));
     ctx.waitUntil(forgetAnswers(env));
+    ctx.waitUntil(forgetReminders(env).catch((e) => console.error("forgetReminders", e instanceof Error ? e.message : String(e))));
     ctx.waitUntil(forgetUnconfirmed(env).catch((e) => console.error("forgetUnconfirmed", e instanceof Error ? e.message : String(e))));
   },
 } satisfies ExportedHandler<Env>;
