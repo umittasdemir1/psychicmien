@@ -4,6 +4,7 @@
 // whose Language and Currency fold open under their heads.
 import { menu, root } from "./dom.js";
 import { holder } from "./hold.js";
+import { holdPage } from "./hold-page.js";
 import { syncTheme } from "./theme.js";
 import { drawSaved } from "./saved.js";
 
@@ -21,8 +22,8 @@ const header = document.querySelector(".site-header");
 header.addEventListener("mousedown", (e) => {
   if (e.detail > 1 && !e.target.closest("input")) e.preventDefault();
 });
-// (a dialog opened from the menu, the saved lists, keeps the menu open under it)
-document.addEventListener("click", (e) => { if (!e.target.closest?.("dialog")) menus.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }); });
+// (a dialog opened from the menu, the saved lists, keeps the menu open under it; closing a corner card is not a click outside it)
+document.addEventListener("click", (e) => { if (!e.target.closest?.("dialog, .cart-remind, .app-card")) menus.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; }); });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
   menus.forEach((d) => { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
@@ -54,8 +55,9 @@ const loadMenuFont = () => setTimeout(() => {
 if (document.readyState === "complete") loadMenuFont(); else addEventListener("load", loadMenuFont, { once: true });
 // The browser reports the menu opening a frame late: the sheet showed one frame at the wrong height and then jumped (a
 // shake on phones). The button opens it itself, with the sheet's top set in the same frame.
+const placeSheet = () => root.style.setProperty("--menu-top", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
 const opened = () => {
-  root.style.setProperty("--menu-top", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
+  placeSheet();
   root.classList.add("menu-open");
 };
 menu.querySelector("summary").addEventListener("click", (e) => {
@@ -68,6 +70,15 @@ menu.addEventListener("toggle", () => {
   if (menu.open) opened();
   else { show(null, false); folds.forEach((f) => fold(f, false)); groups.forEach((g) => group(g, false)); root.classList.remove("menu-open"); }
 });
+// Phones: the page behind the open sheet never moves, wherever the finger is (the sheet, the bar, a card or button lying over
+// it): moved, it took the header away and left a gap above the sheet. Should it move all the same (the phone turned, the bar
+// changing its height), the sheet goes with the header.
+const sheet = menu.querySelector(".menu-sheet");
+holdPage(sheet);
+document.addEventListener("touchmove", (e) => {
+  if (menu.open && e.cancelable && e.touches.length === 1 && getComputedStyle(sheet).display !== "none" && !e.target.closest?.("dialog, .dream-panel, .menu-sheet")) e.preventDefault();
+}, { passive: false });
+["scroll", "resize"].forEach((k) => addEventListener(k, () => { if (menu.open) placeSheet(); }, { passive: true }));
 // A page brought back from the browser's memory (Back, especially Safari on phones) comes back as it was left: the menu
 // open, maybe on its language page. Start it fresh, closed and on its first page.
 addEventListener("pageshow", (e) => {
