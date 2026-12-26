@@ -11,6 +11,7 @@ Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
+- [ ] **22. Yurt dışından Apple Pay / Google Pay:** Upwork ya da Fiverr ile dene: ABD'den, iPhone'lu birine Apple Pay ile 2,50 $'lık gerçek alışveriş yaptır (ilan yaklaşık 5 $); Claude ödemeyi kontrol etsin, sonra panelden iade et.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
 ## Claude'un işleri
@@ -19,7 +20,6 @@ Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
 - [ ] **18. E-posta güvenliği (DMARC):** Raporlar açıldı ve en az bir hafta izlenir, sorun yoksa sahte e-postalara karşı ayar ~5 Ocak'tan sonra yavaş yavaş sıkılaşır.
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
 - [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
-- [ ] **22. Yurt dışından Apple Pay / Google Pay:** Ayarlar hazır, Whop engel görmüyor. Kalan: Fiverr'dan bir kişiye (ABD, iPhone, yaklaşık 10 $) 2,50 $'lık gerçek alışveriş yaptırmak; sonra panelden iade.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
