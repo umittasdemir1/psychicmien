@@ -1,7 +1,7 @@
 ---
 // Under a reading's price: what it costs with Premium (a link to the membership page), or, for a member, their own price
 // (src/scripts/member-price.js swaps the two softly, in one place). Only while memberships are on (src/config/site.ts).
-import { MEMBERSHIPS } from "../config/site";
+import { holdSign, MEMBERSHIPS } from "../config/site";
 import { priceList } from "../lib/shop";
 import type { Prices } from "../config/pay";
 import { LOCALE_META, type Locale } from "../i18n/locales";
@@ -12,7 +12,7 @@ interface Props { lang: Locale; /** The prices now. */ prices: Prices }
 const { lang, prices } = Astro.props;
 const now = priceList(prices);
 const premium = now.map((n) => Math.round(n * (100 - MEMBERSHIPS.premium.discount)) / 100);
-const shown = new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(premium[0]!);
+const shown = holdSign(new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(premium[0]!));
 const [guestA, guestB] = MEMBERSHIP_WORDS[lang].premiumPrice.split("{price}");
 const [mineA, mineB] = MEMBERSHIP_WORDS[lang].memberPrice.split("{price}");
 ---

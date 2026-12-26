@@ -6,6 +6,7 @@ import Check from "@lucide/astro/icons/check";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import CircleExclamationPoint from "@lucide/astro/icons/circle-exclamation-point";
+import Download from "@lucide/astro/icons/download";
 import Dices from "@lucide/astro/icons/dices";
 import Eye from "@lucide/astro/icons/eye";
 import EyeOff from "@lucide/astro/icons/eye-off";
@@ -28,7 +29,7 @@ import { localeUrl } from "../../i18n/url";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const icons = { check: Check, "chevron-left": ChevronLeft, "chevron-right": ChevronRight, alert: CircleExclamationPoint, dices: Dices, eye: Eye,
+const icons = { check: Check, "chevron-left": ChevronLeft, "chevron-right": ChevronRight, alert: CircleExclamationPoint, dices: Dices, download: Download, eye: Eye,
   "eye-off": EyeOff, globe: Globe, pencil: Pencil, shield: Shield, "shield-check": ShieldCheck, trash: Trash, upload: Upload, x: X };
 const langs = LOCALES.map((l) => [l, LOCALE_META[l].name, flagSrc(LOCALE_META[l].flag)]);
 const t = useT(lang);

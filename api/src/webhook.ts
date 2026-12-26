@@ -105,6 +105,10 @@ function detailsOf(meta: Record<string, unknown>) {
   });
 }
 
+/** Which link or site brought the sale (src/scripts/site/source.js): "instagram|bio|spring". It comes from the browser: only its own signs. */
+const sourceIn = (meta: Record<string, unknown>) =>
+  typeof meta.source === "string" && /^[\p{L}\p{N} ._-]{1,60}(\|[\p{L}\p{N} ._-]{0,60}){0,2}$/u.test(meta.source) ? meta.source : null;
+
 /** Whose payment it is: the signed tag the page sent, else the member with the buyer's email. */
 async function buyerOf(c: Ctx, tag: unknown, email: string | null) {
   return (await tagUser(c, tag))
@@ -129,7 +133,11 @@ const inUsd = (part: number, total: number, usd: number) => (total > 0 ? Math.ro
 /** A payment of a membership (membership.ts): not an order. */
 async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>) {
   const usd = num(p.usd_total) ?? num(p.total), paidAt = seconds(p.paid_at);
-  if (usd === null || usd <= 0 || paidAt === null) return; // not paid (yet)
+  if (usd === null || usd <= 0 || paidAt === null) {
+    // a renewal that failed or waits for the bank's approval: the member is told, with the link once Whop has it
+    if (p.membership_id && p.billing_reason === "subscription_cycle") await refreshMembership(c.env, p.membership_id);
+    return;
+  }
   const email = (p.customer_email ?? p.user?.email ?? null)?.trim().toLowerCase() || null;
   const userId = await buyerOf(c, meta.member, email);
   // accepted at the first payment; a renewal only carries its metadata again
@@ -147,6 +155,8 @@ async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>)
   const amount = num(p.amount_charged) ?? total, currency = (p.amount_charged?.currency ?? p.currency ?? "usd").toUpperCase();
   const before = (await c.env.DB.prepare("SELECT refunded FROM membership_payments WHERE id = ?").bind(p.id).first<{ refunded: number }>())?.refunded ?? 0;
   await recordMembershipPayment(c.env, p, { userId, usd, refunded, amount, currency, paidAt });
+  const source = p.membership_id && p.billing_reason === "subscription_create" ? sourceIn(meta) : null;
+  if (source) await c.env.DB.prepare("UPDATE memberships SET source = COALESCE(source, ?) WHERE id = ?").bind(source, p.membership_id!).run();
   if (refunded > before + 0.005) {
     const r = { id: p.id, email, refunded: Math.round((num(p.presentment_refunded_amount) ?? (refunded / usd) * amount) * 100) / 100, currency, full: refunded >= usd - 0.005, membership: p.membership_id ?? undefined };
     c.ctx.waitUntil(Promise.allSettled([refundMade(c, { ...r, lang: langOf(meta.lang) }), shopRefund(c, r)]));
@@ -180,15 +190,15 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const before = await c.env.DB.prepare("SELECT refunded_charged FROM orders WHERE id = ?").bind(p.id).first<{ refunded_charged: number }>();
   const stmts = [
     // the answers are written while the order is under 30 days old, never again after they were emptied
-    c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at, details, method, refunded_charged, tier)
+    c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, refunded, usd_total, lines, promo_code_id, lang, paid_at, updated_at, details, method, refunded_charged, tier, source)
       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, CASE WHEN ?12 > ?13 - 30 * 86400 THEN ?14 END, ?15, ?16,
-        (SELECT m.tier FROM memberships m WHERE m.user_id = ?2 AND m.status = 'active' AND m.period_end > ?12 ORDER BY m.tier = 'premium' DESC LIMIT 1))
+        (SELECT m.tier FROM memberships m WHERE m.user_id = ?2 AND m.status = 'active' AND m.period_end > ?12 ORDER BY m.tier = 'premium' DESC LIMIT 1), ?17)
       ON CONFLICT (id) DO UPDATE SET user_id = COALESCE(orders.user_id, excluded.user_id), email = COALESCE(excluded.email, orders.email),
         status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at,
         details = CASE WHEN orders.paid_at > excluded.updated_at - 30 * 86400 THEN COALESCE(orders.details, excluded.details) ELSE orders.details END,
-        method = COALESCE(excluded.method, orders.method), refunded_charged = excluded.refunded_charged`)
+        source = COALESCE(orders.source, excluded.source), method = COALESCE(excluded.method, orders.method), refunded_charged = excluded.refunded_charged`)
       .bind(p.id, userId, email, status, currency, charged, inUsd(refunded, total, num(p.usd_total) ?? total), num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now,
-        details.some((d) => Object.keys(d).length) ? JSON.stringify(details) : null, p.payment_method_type ?? null, Math.round(refundedCharged * 100) / 100),
+        details.some((d) => Object.keys(d).length) ? JSON.stringify(details) : null, p.payment_method_type ?? null, Math.round(refundedCharged * 100) / 100, sourceIn(meta)),
     // a refund closes the member's open request for it (the panel's tap, or one made at Whop)
     ...(refunded > 0 ? [c.env.DB.prepare("UPDATE refund_requests SET status = 'refunded', closed_at = ? WHERE order_id = ? AND status = 'open'").bind(now, p.id)] : []),
   ];
@@ -222,7 +232,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
     mails.push(orderReceived(c, { ...facts, payment: p }));
     mails.push(shopNewOrder(c, {
       ...facts, name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, charged, currency, usd: num(p.usd_total) ?? total,
-      method: p.payment_method_type ?? null, promo: p.promo_code_id ?? null, details,
+      method: p.payment_method_type ?? null, promo: p.promo_code_id ?? null, source: sourceIn(meta), details,
     }));
   }
   if (paidBack > (before?.refunded_charged ?? 0) + 0.005) {

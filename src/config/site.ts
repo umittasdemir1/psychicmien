@@ -73,11 +73,14 @@ export function saleCut(prices: Prices, id: number): Prices {
   })) as Prices;
 }
 
+/** In right-to-left text the sign of "US$" would jump to its other side ("$US"): an invisible mark holds it in place. */
+export const holdSign = (price: string) => price.replace(/[A-Z]\$/g, "$&\u200e");
+
 /** What a sale takes off, as text: "20%" ("%20" in Turkish), or "$5" for a flat amount; `sign`: "-20%". */
 export function saleOffText(localeTag: string, sign = false, s: SaleEntry = SALE): string {
   if (s.type === "percent")
     return new Intl.NumberFormat(localeTag, { style: "percent", signDisplay: sign ? "always" : "never" }).format((sign ? -1 : 1) * s.amount / 100);
-  const money = new Intl.NumberFormat(localeTag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: s.amount % 1 ? 2 : 0 }).format(s.amount);
+  const money = holdSign(new Intl.NumberFormat(localeTag, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: s.amount % 1 ? 2 : 0 }).format(s.amount));
   return sign ? `-${money}` : money;
 }
 

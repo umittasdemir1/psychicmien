@@ -21,7 +21,8 @@ const TAG: Record<Lang, string> = { en: "en-US", es: "es-ES", tr: "tr-TR", ar: "
 export const shortNo = (id: string) => id.replace(/^(pay|cr)_/, "").slice(0, 8).toUpperCase();
 export const money = (amount: number, currency: string, lang: Lang = "en") => {
   try {
-    return new Intl.NumberFormat(TAG[lang], { style: "currency", currency: currency.toUpperCase() }).format(amount);
+    // in Arabic the sign of "US$" would jump to its other side: an invisible mark holds it
+    return new Intl.NumberFormat(TAG[lang], { style: "currency", currency: currency.toUpperCase() }).format(amount).replace(/[A-Z]\$/g, "$&\u200e");
   } catch {
     return `${amount.toFixed(2)} ${currency.toUpperCase()}`;
   }
@@ -321,7 +322,7 @@ const LOVE_TR: Record<string, string> = { single: "Bekâr", together: "İlişkis
 const METHOD: Record<string, string> = { card: "Kart", apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link", klarna: "Klarna", cashapp: "Cash App", credit: "Üyelik okuması" };
 
 /** To the shop: a new order, every reading with what was sent with it. Replies go to the buyer. */
-export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null; charged: number; currency: string; usd: number | null; method: string | null; promo: string | null; details: Record<string, string>[]; tier?: string | null }) {
+export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null; charged: number; currency: string; usd: number | null; method: string | null; promo: string | null; source?: string | null; details: Record<string, string>[]; tier?: string | null }) {
   const n = await names(c, o.lines.map((l) => l.id), "en");
   const coupon = o.promo ? (await c.env.DB.prepare("SELECT code FROM coupons WHERE whop_id = ?1 OR whop_id = (SELECT coupon_id FROM coupon_amounts WHERE whop_id = ?1)").bind(o.promo).first<{ code: string }>())?.code ?? o.promo : null;
   const own = o.promo ? await c.env.DB.prepare("SELECT percent FROM member_codes WHERE whop_id = ?").bind(o.promo).first<{ percent: number }>() : null;
@@ -345,6 +346,7 @@ export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null
       ["Ödeme", o.method ? (METHOD[o.method] ?? o.method) : "-"],
       ["Kupon", own ? `Üye indirimi %${own.percent}` : (coupon ?? "-")],
       ...(tier ? [["Üyelik", tier === "premium" ? "Premium · öncelikli" : "Plus"] as [string, string]] : []),
+      ...(o.source ? [["Kaynak", o.source === "direct" ? "Doğrudan" : o.source.split("|").filter(Boolean).join(" · ")] as [string, string]] : []),
       ["Site dili", o.lang.toUpperCase()],
       ["Ödeme zamanı", `${at(o.paidAt)} (Türkiye)`],
       ["Teslim sözü", `${pr.soon ? "1 saat içinde" : "sonraki iş gününün başında"}, en geç ${at(pr.by)}`],

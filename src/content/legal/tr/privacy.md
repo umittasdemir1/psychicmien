@@ -1,7 +1,7 @@
 ---
 title: "Gizlilik politikası"
 description: "{site} neleri, neden topluyor, verileri bizim için kim işliyor, ne kadar saklıyoruz ve hakların neler. Reklam yok, verin satılmaz."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 {site} ({domain}), kişiye özel tarot, medyumluk ve kahve falı okumaları sunar. Bu sayfa neleri topladığımızı, nedenini ve bu konuda neler yapabileceğini sade bir dille anlatır. [Kullanım şartları]({terms}), [Sorumluluk reddi]({disclaimer}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. **Verilerini satmayız ve reklam göstermeyiz.**
@@ -50,7 +50,7 @@ Okumanı yazıp sana ulaştırmak için şunları alırız:
 - **İletişim bilgileri:** adın (ya da sana nasıl hitap edilmesini istiyorsan o ad) ve e-posta adresin.
 - **Sorun** ve okuma için verdiğin bilgiler; örneğin doğum tarihleri ya da sorunun ilgili olduğu kişilerin adları.
 - **Kahve fincanının fotoğrafları**, kahve falı için göndermeyi seçersen. Fotoğraf göndermek her zaman isteğe bağlıdır.
-- **Sipariş bilgileri:** ne sipariş ettiğin, ne zaman, fiyat, para birimi ve ödemenin yapıldığı ülke.
+- **Sipariş bilgileri:** ne sipariş ettiğin, ne zaman, fiyat, para birimi, ödemenin yapıldığı ülke ve o ziyarette seni bize getiren bağlantı ya da site (örneğin bir arama motoru ya da bültenimiz).
 
 Bunları yalnızca okumanı hazırlayıp göndermek, okumayla ilgili mesajlarını cevaplamak, iadeleri yürütmek ve kanunun gerektirdiği kayıtları tutmak için kullanırız. Okumanı hazırlamak ve siparişini yürütmek için gereken bilgileri (adın, doğum tarihin, soruların gibi) birlikte çalıştığımız yapay zekâ, mesajlaşma ve altyapı hizmetleri bizim adımıza işler. Bu bilgileri satmayız, reklam için kullanmayız.
 
@@ -115,7 +115,7 @@ AB ve Birleşik Krallık Genel Veri Koruma Tüzüğü (GDPR), 6698 sayılı Kiş
 - kanun saklamamızı zorunlu kılmadıkça verilerini silmemizi;
 - verilerini nasıl kullandığımızı sınırlamamızı ya da buna itiraz etmeyi ve kampanya e-postalarını istediğin zaman durdurmayı.
 
-**Bu haklardan herhangi birini kullanmak için [{legal}](mailto:{legal}) adresine yaz.** 30 gün içinde cevap veririz. Ülkendeki veri koruma otoritesine (Türkiye'de Kişisel Verileri Koruma Kurumu) şikâyette de bulunabilirsin.
+**Üyeler verilerinin bir kopyasını *Hesabın* bölümünden kendileri indirebilir. Bu haklardan herhangi birini kullanmak için [{legal}](mailto:{legal}) adresine yaz.** 30 gün içinde cevap veririz. Ülkendeki veri koruma otoritesine (Türkiye'de Kişisel Verileri Koruma Kurumu) şikâyette de bulunabilirsin.
 
 ## Yaş
 

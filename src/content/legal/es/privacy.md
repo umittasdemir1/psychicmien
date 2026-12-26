@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
 description: "Qué recoge {site}, por qué, quién trata los datos por nosotros, cuánto tiempo los guardamos y tus derechos. Sin anuncios y sin vender tus datos."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 {site} ({domain}) ofrece lecturas personales de tarot, videncia y taza de café. Esta página explica, con palabras sencillas, qué datos recogemos, por qué y qué puedes hacer al respecto. Va junto con nuestras [Condiciones del servicio]({terms}), nuestro [Aviso legal]({disclaimer}) y nuestra [Política de reembolso]({refunds}). **No vendemos tus datos ni mostramos anuncios.**
@@ -50,7 +50,7 @@ Para escribir y entregarte tu lectura recibimos:
 - **Datos de contacto:** tu nombre (o el nombre con el que quieres que te llamemos) y tu correo electrónico.
 - **Tu pregunta** y los datos que das para la lectura, como fechas de nacimiento o los nombres de las personas a las que se refiere tu pregunta.
 - **Fotos de tu taza de café**, si decides enviarlas para una lectura de la taza. Enviar fotos siempre es opcional.
-- **Datos del pedido:** qué pediste, cuándo, el precio, la moneda y el país de tu pago.
+- **Datos del pedido:** qué pediste, cuándo, el precio, la moneda y el país de tu pago, y qué enlace o sitio te trajo en esa visita (por ejemplo, un buscador o nuestro boletín).
 
 Los usamos solo para preparar y enviar tu lectura, responder a tus mensajes sobre ella, tramitar reembolsos y conservar los registros que exige la ley. Los datos necesarios para preparar tu lectura y gestionar tu pedido (como tu nombre, tu fecha de nacimiento y tus preguntas) los tratan en nuestro nombre los servicios de IA, mensajería e infraestructura con los que trabajamos. No vendemos estos datos ni los usamos para publicidad.
 
@@ -115,7 +115,7 @@ Según el Reglamento General de Protección de Datos de la UE y del Reino Unido 
 - que borremos tus datos, salvo que la ley nos obligue a conservarlos;
 - que limitemos su uso o te opongas a él, y dejar de recibir correos promocionales en cualquier momento.
 
-**Para ejercer cualquiera de estos derechos, escribe a [{legal}](mailto:{legal}).** Respondemos en un plazo de 30 días. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.
+**Los miembros pueden descargar ellos mismos una copia de sus datos, en *Tu cuenta*. Para ejercer cualquiera de estos derechos, escribe a [{legal}](mailto:{legal}).** Respondemos en un plazo de 30 días. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.
 
 ## Edad
 

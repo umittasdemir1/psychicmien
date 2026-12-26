@@ -38,7 +38,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
       panel kararı D79). Soru metni en çok 2048, ikinci kişi 512 karakter: 4 satır Whop'un 40 alanına sığar.
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
       okuma, teslim, iade talebi, iade: hepsi geldi; kayıtları silindi. Ödeme sayfası, kart, Whop'un makbuzu ve panelin iade emri #1'de.
-- [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3]
+- [ ] #19 **[Ben]** Telefonda sepet paneli ve ödeme sayfası (iPhone Safari, Android Chrome). [0b.3] *(26 Aralık 2026: iPhone ve Android motorlarında baştan sona denendi, bulunanlar düzeltildi; kalan: **[Sen]** gerçek telefonda son bakış)*
 - [x] #5 **[Sen + Ben]** (2026-12-25) Tek e-posta bizden: sipariş ve üyelik ödemesi e-postalarında "Ödeme bilgileri" (`api/src/receipt.ts`), yenilemeden bir gün önce hatırlatma (`soon`, `membership-mails.ts`). Whop'un bütün müşteri e-postaları kapalı (Whop paneli → Settings → Checkout → Member emails → All emails; API anahtarı değiştiremiyor), sandbox ve canlıda. Sandbox ödemesinde makbuz gelmediği görüldü. [Ödeme 4A]
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
@@ -50,9 +50,9 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
       Arapça); gördüğünü yaz. [Üyelik 6.3]
 - [ ] #21 **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
       engellediği istekler; kod e-postalarının Outlook/Hotmail'de spama düşmesine yeniden bakış. [Üyelik 6.5]
-- [ ] #31 **[Ben]** "Verini indir" (`GET /me/export`); şimdilik istek legal@ adresine e-postayla. [Üyelik 3.5]
-- [ ] #32 **[Ben]** API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap). [Üyelik 3.7]
-- [ ] #33 **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor).
+- [x] #31 **[Ben]** (2026-12-26) "Verilerimi indir" (`GET /me/export`, `api/src/export.ts`): hesap penceresinde, JSON dosyası. [Üyelik 3.5]
+- [x] #32 **[Ben]** (2026-12-26) API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap): `api/tests/account.test.ts`; her API yayınından önce çalışır. [Üyelik 3.7]
+- [x] #33 **[Ben]** Kullanım Şartları'na hesap maddesi (gerekirse; gizlilik politikası hesapları anlatıyor). *(26 Aralık 2026)*
 - [x] **[Ben]** Menüde Siparişler / Sepet / Kuponlarım (yalnız D1'de) yayında (2026-12-20): Whop webhook'u (tüm olay
       türleri; kaydı sen açtın, API anahtarının yetkisi yoktu), `WHOP_API_KEY` ve `WHOP_WEBHOOK_SECRET` Worker'da, iki
       eski test ödemesi siparişlere yazıldı.
@@ -134,8 +134,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [x] #28 **[Ben]** (2026-12-25) Okumaya özel indirim: panelde Yeni indirim → Okuma (`sales.product_id`, migration 0029); mağaza indirimiyle çakışırsa düşük fiyat geçerli.
 - [ ] #67 **[Ben]** (~2027-01-20) Türkçe okuma sayfalarının Google başlık ve açıklamaları: 24 Aralık metinlerinin Search Console rakamlarına bak, zayıf kalanları yenile. [SEO-GEO, "Reading texts"]
 - [x] **[Ben]** (2026-12-22) Teslim durumu (Hazırlanıyor / Teslim edildi) panelden üyenin sipariş sayfasına; teslim e-postası 5 dilde.
-- [ ] #29 **[Ben]** Ödemeler (Whop: reddedilen ödemeler, itirazlar, gerçek kesinti) ve WizyClub siparişleri Etsy
-      siparişlerinin yanında (Genel bakış, Analiz).
+- [x] #29 **[Ben]** (2026-12-26) Panelde WizyClub → Ödemeler (Whop'tan canlı okunur: kesinti, vergi, eline kalan, reddedilenler nedeniyle,
+      itirazlar), siparişte kesintinin dökümü; WizyClub siparişleri Etsy'nin Genel bakış ve Analiz sayfalarında (panel D88).
 - [ ] #30 **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
       ortak e-posta çıkış listesi.
 
@@ -209,8 +209,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] #68 (2026-12-25: Açıldı.) **[Ben]** Dispute Fighter açılsın (Settings → Risk): itirazı Whop savunur, yalnız kazanınca %15.
 - [x] #69 (2026-12-25: Canlıda 75 ve üstü. Deneme ortamı risk puanı vermiyor; kural orada tutar koşuluyla denendi, eşleşti ve ödeme geçti. Kural Whop panelinden eklendi.) **[Ben]** Ödeme kuralı: `risk_score` yüksekse `enforce_3ds` (engelleme yok; öneri 75 ve üstü). Şu an hiç kural yok.
 - [x] #70 (2026-12-25: İngilizce metinler PDF olarak (Settings → Terms and tax); sitede değişirse yeniden yüklenir.) **[Ben]** Kullanım Şartları ve iade politikası Whop'a yüklensin (itirazda kanıt; sitedeki metin aynen).
-- [ ] #71 **[Ben]** Başarısız yenilemede (`payment.failed`, `payment.requires_action`) ödemenin `recovery_url`'i varsa "ödeme alınamadı" e-postasına eklensin.
-- [ ] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele.
+- [x] #71 **[Ben]** Başarısız yenilemede (`payment.failed`, `payment.requires_action`) ödemenin `recovery_url`'i varsa "ödeme alınamadı" e-postasına eklensin. *(26 Aralık 2026)*
+- [x] #72 **[Ben]** Satışın kaynağı: `utm_*` değerleri ödeme formunun `attribution` seçeneğiyle Whop'a, siparişle panele. *(26 Aralık 2026; `src/scripts/site/source.js`, migration 0031)*
 - [ ] #73 **[Sen + Ben]** Yarım kalan ödeme: Whop'un `checkout_started` olayı (`events.created`; e-posta için `member:email:read` izni). Üyelerde `cart_at` kuponu zaten var; bu misafirler için. **[Sen]** herkese mi, yalnız izin verene mi (öneri: yalnız izin veren).
 - [ ] #74 **[Sen + Ben]** İptal ekranında bir kerelik indirim teklifi (Whop'ta `existing_memberships_only` kod); istemeyen aynı kolaylıkla iptal eder. **[Sen]** oran (öneri: bir ay %20).
 - [x] #75 (2026-12-25, yayında) Beş para biriminde sabit fiyat (USD, TRY, EUR, GBP, SAR; Ümit, 2026-12-25): okumalar, üyelikler, tutar indirimleri. Ödenen para birimini ülke belirler (Cloudflare), elle seçim yalnız tahmini gösterir. Kurallar `AGENTS.md`'de, panel kararı D87.
@@ -276,7 +276,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       çıkış bağlantısı, izin kaydı; gizlilik politikası (5 dil) güncellendi.
 - [x] **[Ben]** (2026-12-22) Bülten tek liste: alttaki form, üyenin menüdeki anahtarı, üyelik, e-postadaki çıkış bağlantısı
       ve hesap silme aynı kaydı değiştirir (migration 0018); abone olana form bir daha gösterilmez.
-- [ ] #26 **[Ben]** Bülten gönderimi ve panelde abone listesi (her bültende çıkış bağlantısı).
+- [x] #26 **[Ben]** (2026-12-26) Panelde WizyClub → Bülten: abone listesi, beş dilde yazma, deneme, planlama; gönderen `api/src/newsletter.ts`
+      (migration 0032, panel D89), her bültende çıkış bağlantısı, getirdiği satış sayısı.
 - [x] #12 **[Sen]** (bitti 2026-12-24) Bülten kutusuna tarayıcının kayıtlı e-postasını doldurt: kutu koyu kalıyor mu.
 - [x] **[Ben]** (2026-12-22) Wizy'nin tanımı baştan yazıldı (karakter, sohbet, durumlar, 5 dilde örnekler: `api/src/wizy.ts`);
       sınır üye olmayana günde 100, üyeye 200 mesaj.

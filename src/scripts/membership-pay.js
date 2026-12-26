@@ -3,6 +3,7 @@
 import { call, known, signIn } from "./membership-api.js";
 import { inCurrency, payCurrency, payReady } from "./site/currency.js";
 import { member } from "./site/member.js";
+import { visitSource } from "./site/source.js";
 import { closePayment, consentVersion, openPayment } from "./whop-form.js";
 
 const page = document.getElementById("membership-pay");
@@ -31,7 +32,7 @@ async function start() {
     const r = await call("membership/start", { tier: plan, currency: payCurrency() });
     // what the form will charge, should the API see another country than the page did
     sum.querySelectorAll("[data-pay-price]").forEach((n) => { n.textContent = inCurrency(r.price, r.currency); });
-    await openPayment({ items: [{ plan: r.plan, quantity: 1 }], metadata: { member: r.member, lang: form.dataset.lang, consent: consentVersion() } });
+    await openPayment({ items: [{ plan: r.plan, quantity: 1 }], metadata: { member: r.member, lang: form.dataset.lang, consent: consentVersion(), ...(visitSource() && { source: visitSource() }) } });
   } catch (e) {
     only(e.code === "ALREADY_MEMBER" ? "have" : "error");
   }

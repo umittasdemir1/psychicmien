@@ -6,7 +6,7 @@
 import productsFile from "../data/shop/products.json";
 import reviewsFile from "../data/shop/reviews.json";
 import type { Locale } from "../i18n/locales";
-import { MEMBERSHIPS, flatOff, saleCut, saleOn } from "../config/site";
+import { MEMBERSHIPS, flatOff, holdSign, saleCut, saleOn } from "../config/site";
 import { soldIn, type Pay, type Prices } from "../config/pay";
 import type { ListingForm } from "./forms";
 
@@ -82,7 +82,7 @@ export function readingForSign(englishName: string): Listing | undefined {
 }
 
 export function formatPrice(p: Listing["price"], localeTag: string): string {
-  return new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency, currencyDisplay: "narrowSymbol" }).format(p.amount);
+  return holdSign(new Intl.NumberFormat(localeTag, { style: "currency", currency: p.currency, currencyDisplay: "narrowSymbol" }).format(p.amount));
 }
 
 const everyPrice = (l: Listing): Prices => ({ ...l.prices, USD: l.price.amount });

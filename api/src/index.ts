@@ -6,6 +6,7 @@
  * `wrangler dev`), and every request that changes something must come from that origin (no cross-site forms).
  */
 import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
+import { exportData } from "./export.ts";
 import { getLinks, googleBack, googleStart, unlink } from "./google.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
@@ -17,6 +18,7 @@ import { deleteFav, favPath, getStore, hideCoupon, mergeStore, putFav, setCart }
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
+import { sendNewsletters } from "./newsletter.ts";
 import { dreamChat } from "./dream.ts";
 import { askReading, cancelMembership, changeMembership, getMembership, memberDiscount, membershipsDue, resumeMembership, startMembership } from "./membership.ts";
 import { forgetMarks, markNote, seeNotes } from "./notes.ts";
@@ -25,6 +27,7 @@ import { forgetPushSent, pushOpened, pushState, sendDue, subscribePush, unsubscr
 type Handler = (c: Ctx) => Promise<Response>;
 const ROUTES: Record<string, Handler> = {
   "GET /me": me,
+  "GET /me/export": exportData,
   "POST /human": human,
   "POST /auth/start": start,
   "POST /auth/verify": verify,
@@ -133,6 +136,7 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === "* * * * *") {
       ctx.waitUntil(sendDue(env));
+      ctx.waitUntil(sendNewsletters(env).catch((e) => console.error("sendNewsletters", e instanceof Error ? e.message : String(e))));
       ctx.waitUntil(membershipsDue(env).catch((e) => console.error("membershipsDue", e instanceof Error ? e.message : String(e))));
       return;
     }

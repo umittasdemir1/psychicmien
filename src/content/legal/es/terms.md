@@ -1,7 +1,7 @@
 ---
 title: "Condiciones del servicio"
 description: "Las condiciones para usar {site} y pedir una lectura personal: quién puede pedir, cómo se escriben y entregan las lecturas, precios y pago."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de acuerdo, no uses el sitio. Lee también nuestro [Aviso legal]({disclaimer}), nuestra [Política de privacidad]({privacy}) y nuestra [Política de reembolso]({refunds}), que forman parte de estas condiciones.
@@ -36,6 +36,14 @@ Al usar {domain} o pedir una lectura, aceptas estas condiciones. Si no estás de
 ## Cancelaciones y reembolsos
 
 **Puedes cancelar y recibir el reembolso completo hasta que se entregue tu lectura. Una vez entregada, no se puede reembolsar, porque se escribió solo para ti.** Al hacer el pedido, nos pides que empecemos enseguida y confirmas que lo entiendes. La [Política de reembolso]({refunds}) da los detalles.
+
+## Tu cuenta
+
+- **Es opcional.** Puedes pedir una lectura sin cuenta. Para una membresía de pago sí hace falta.
+- **Quién puede tenerla.** Debes tener 18 años o más, y los datos que das deben ser tuyos y correctos.
+- **Es solo para ti.** No compartas tus códigos de acceso ni tu contraseña, y no dejes que nadie más use tu cuenta. Si crees que otra persona ha entrado en ella, escríbenos enseguida: [{hello}](mailto:{hello}).
+- **Eliminarla.** Puedes eliminar tu cuenta cuando quieras, en *Tu cuenta*. La [Política de privacidad]({privacy}) dice qué se borra y qué debemos conservar. Los cupones y la Lectura Brújula que te esperaba se van con ella. Las lecturas que ya pagaste se envían igualmente a tu correo.
+- **Si la cerramos nosotros.** Podemos cerrar una cuenta que se use para incumplir estas condiciones, y te avisamos por correo. En ese caso te devolvemos el importe de las lecturas pagadas que no se entregaron y de los días de membresía que no pudiste usar.
 
 ## Membresía
 

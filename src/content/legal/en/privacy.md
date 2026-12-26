@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 description: "What {site} collects, why, who handles it for us, how long we keep it and your rights. No ads, no selling of your data."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 {site} ({domain}) offers personal tarot, psychic and coffee cup readings. This page explains, in plain language, what we collect, why, and what you can do about it. It sits alongside our [Terms of service]({terms}), [Disclaimer]({disclaimer}) and [Refund policy]({refunds}). **We do not sell your data and we do not show ads.**
@@ -50,7 +50,7 @@ To write and deliver your reading we receive:
 - **Contact details:** your name (or the name you want to be called) and your email address.
 - **Your question** and the details you give for the reading, such as dates of birth or the names of the people your question is about.
 - **Photos of your coffee cup**, if you choose to send them for a coffee cup reading. Sending photos is always optional.
-- **Order details:** what you ordered, when, the price, the currency and the country of your payment.
+- **Order details:** what you ordered, when, the price, the currency and the country of your payment, and which link or site brought you to us on that visit (such as a search engine or our newsletter).
 
 We use these only to prepare and send your reading, to answer your messages about it, to handle refunds and to keep the records the law requires. The details needed to prepare your reading and handle your order (such as your name, date of birth and questions) are processed on our behalf by the AI, messaging and infrastructure services we work with. We do not sell these details or use them for advertising.
 
@@ -115,7 +115,7 @@ Under the EU and UK General Data Protection Regulation (GDPR), Turkey's Personal
 - to delete your data, unless the law requires us to keep it;
 - to limit or object to how we use it, and to stop marketing emails at any time.
 
-**To use any of these rights, write to [{legal}](mailto:{legal}).** We answer within 30 days. You may also complain to the data protection authority in your country.
+**Members can download a copy of their data themselves, under *Your account*. To use any of these rights, write to [{legal}](mailto:{legal}).** We answer within 30 days. You may also complain to the data protection authority in your country.
 
 ## Age
 

@@ -10,11 +10,12 @@ import { call } from "./membership-api.js";
 import { cartGet, cartReady } from "./site/cart.js";
 import { member } from "./site/member.js";
 import { promoLinkCode } from "./site/promo-link.js";
+import { visitSource } from "./site/source.js";
 import { closePayment, consentVersion, openPayment as openForm } from "./whop-form.js";
 
 // Whop's metadata: at most 40 string pairs, each value at most 512 characters (tried against Whop, 2026-12-19). A
 // longer answer is cut into parts: per line at most 9 pairs (reading, name, birth, country, questions in 4, second
-// person), so the cart's 4 lines, the language, the member's tag and the accepted texts take at most 39.
+// person), so the cart's 4 lines, the language, the member's tag, the accepted texts and the source take exactly 40: nothing more fits.
 const PART = 512;
 const root = document.getElementById("checkout");
 const { promos, products } = JSON.parse(document.getElementById("checkout-promos").textContent);
@@ -58,6 +59,8 @@ function metadata() {
   if (member.on && member.tag) meta.member = member.tag;
   // the terms, refund and delivery texts the buyer accepted (the payment form opens only after the box is ticked)
   meta.consent = consentVersion();
+  const source = visitSource();
+  if (source) meta.source = source;
   lines.forEach((l, i) => {
     const n = i + 1;
     meta[`${n}_reading`] = `${l.id} x${l.qty}`;

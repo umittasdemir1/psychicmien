@@ -150,7 +150,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
    8d. Done 2026-12-20, membership live: `docs/UYELIK-PLAN.md`. Cloudflare moved to Workers Paid first ($5/month:
       the free plan's daily D1 limits were shared with the panel, which went over them twice, D29, D34). Adds
       `api.wizyclub.com` (its own Worker, D1 `wizyclub` and KV). Still open: the panel link (members beside Etsy
-      customers, stage 5), "download your data", automated API tests, Facebook/Microsoft sign-in.
+      customers, stage 5), Facebook/Microsoft sign-in.
    8e. Done 2026-12-22: guides (tarot cards, zodiac profiles, coffee guide and symbols, quiz), dream dictionary
       (`/dream-meanings/`), newsletter without an account, and the members' dream reader (round WizyClub button on
       every page, chat window, one AI reading a day on gpt-6-luna, nothing stored; it opens by itself on dream pages on
@@ -161,3 +161,6 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       0018), Wizy redefined (`api/src/wizy.ts`), the home page's lower parts only as tall as their content.
    9. In about a week: read Search Console, Bing (AI Performance) and Cloudflare Web Analytics together.
    Done 2026-12-25: the readings page H1 is an invitation like the home H1 (#4).
+   Done 2026-12-26: the account section in the terms (#33), the bank's approval link in the "payment failed" email (#71), where a sale
+      came from (#72, migration 0031), "download my data" (#31), account tests before every API deploy (#32), the panel's Ödemeler (#29)
+      and Bülten (#26, migration 0032). Left of #19: the user's own look at cart and checkout on a real phone.

@@ -28,5 +28,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run api:check
+      - run: npm run api:test
       - run: npx wrangler d1 migrations apply wizyclub --remote -c api/wrangler.jsonc
       - run: npx wrangler deploy -c api/wrangler.jsonc

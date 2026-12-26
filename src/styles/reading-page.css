@@ -289,6 +289,7 @@ main > .product-related {
 }
 
 .reading-qty-step button {
+  position: relative;
   display: grid;
   place-items: center;
   block-size: 2.25rem;
@@ -297,6 +298,24 @@ main > .product-related {
   background: none;
   color: var(--text);
   cursor: pointer;
+}
+
+/* A finger's room around the small sign. */
+.reading-qty-step button::after {
+  content: "";
+  position: absolute;
+  inset-block: -4px;
+  inset-inline: -9px;
+}
+
+/* While the cart takes the reading in: a second tap would add it twice. */
+.reading-form-submit {
+  transition: background-color 0.15s, color 0.15s, opacity 0.25s ease;
+}
+
+.reading-form-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .reading-qty-step button:disabled {

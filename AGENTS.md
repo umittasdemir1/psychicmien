@@ -75,6 +75,9 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   Never touches the panel's D1 or token. Only signed-in visitors
   call it (a "signed in" marker cookie), so the static pages stay free. Open to all since 2026-12-20
   (`ACCOUNTS.enabled`); a change to what accounts collect must also change the privacy policy (`src/content/legal/*/privacy.md`).
+  Tests: `npm run api:test` (`api/tests/`, on every migration in node:sqlite; `world.ts` is the shared stand-in for KV, email and Whop), run
+  by `deploy-api.yml` before every deploy. A new table that holds something of a member's goes into the account export (`api/src/export.ts`,
+  `GET /me/export`, "Verilerimi indir" in the account window) and into deleting the account; the tests check both.
   `npm run api:check` type-checks it (`api:types` regenerates the git-ignored `worker-configuration.d.ts`).
   Deployed by `.github/workflows/deploy-api.yml` (D1 migrations, then the Worker) when `api/` changes; its secrets live
   in Cloudflare (local copies in `.env.local`). The account screens are windows, not pages: `src/scripts/account/`
@@ -170,6 +173,11 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   days. **One list** (user's rule, 2026-12-22): `subscribers` also holds every member whose newsletter switch (account →
   contact preferences, `users.news`) is on; form, switch, sign-up, the emailed links and deleting the account all change
   both together (`setList` in `api/src/news.ts`, migration 0018), and the browser remembers it (`newsletter.js`). Landing page `/{lang}/newsletter/?s=on|off|bad`. Every newsletter must carry its `/news/leave?t=` link.
+  Newsletters (2026-12-26, #26) are written in the panel (WizyClub mode → Bülten: table `newsletters`, migration 0032) and sent by the
+  minute cron, `api/src/newsletter.ts`: 40 a minute, each reader in their language, never twice; at Cloudflare's sending limit the rest waits.
+- **Where a sale came from** (2026-12-26, #72): `src/scripts/site/source.js` keeps the visit's first link or site ("instagram|bio|yaz": `utm_source`,
+  `utm_medium`, `utm_campaign`, or the referring site, "direct") in the tab's sessionStorage; it goes with the payment as Whop metadata
+  `source` to `orders.source` / `memberships.source` (migration 0031), the shop's email and the panel. Every link we share carries `utm_source`.
 - **Notifications** (user's choice, 2026-12-24): Web Push without a library (`api/src/webpush.ts`, the same file as the panel's
   `src/lib/push/webpush.ts`; change both). Each kind has its own black-and-white switch (`.push-box` in `PushDialog.astro`,
   `src/scripts/site/push.js`, any `[data-push-open]`; migration 0022), never asked by itself: sales, coupons, news, a member's orders, and their sign's horoscope at 07:30 their

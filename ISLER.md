@@ -5,11 +5,12 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 77
+Son güncelleme: 2026-12-26 · Açık iş: 28 · Sıradaki yeni numara: 77
 
 ## Senin işlerin
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
+- [ ] **19. Telefonda sepet ve ödeme:** Claude iPhone ve Android ekranlarında denedi, bulduklarını düzeltti. Kendi telefonunda bir kez sepete ekleyip ödeme sayfasına kadar git.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
@@ -17,25 +18,17 @@ Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 77
 
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Sahte e-postalara karşı ayar sıkılaşır (~27 Aralık).
-- [ ] **19. Telefonda sepet ve ödeme kontrolü:** iPhone Safari ve Android Chrome.
 - [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
 - [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** Whop Destek'e soruldu, kesin cevap gelmedi. 26 Aralık 08:00-15:00 arası ya da 28 Aralık'ta temsilciye yeniden sorulur; o zamana kadar ikisi de açık.
 - [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
-- [ ] **26. Bülten gönderimi:** Panelde abone listesi ve gönderim.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
-- [ ] **29. Panelde ödemeler ekranı:** Reddedilenler, itirazlar, kesinti; WizyClub siparişleri Etsy'ninkilerin yanında.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
-- [ ] **31. "Verini indir" özelliği:** Üye kendi verisini hesabından indirir.
-- [ ] **32. Üyelik için otomatik testler:** Giriş kodu, deneme sınırı, Google girişi, silinen hesap.
-- [ ] **33. Kullanım Şartları'na hesap maddesi:** Gerekirse.
 - [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
 - [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır).
 - [ ] **36. Ortaklık programı:** Satış getirene pay verilir; Whop'un hazır oranı %30, Claude'un önerisi ilk satıştan %15. Oranı sen söylersin.
-- [ ] **71. Yenilemesi başarısız olan üye:** Banka onayı gerekiyorsa e-postamızda Whop'un onay bağlantısı da olur.
-- [ ] **72. Satış nereden geldi:** Instagram, bülten, Google; panelde siparişin yanında görünür.
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
 ## Birlikte
@@ -58,6 +51,13 @@ Son güncelleme: 2026-12-25 · Açık iş: 35 · Sıradaki yeni numara: 77
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **26. Bülten gönderimi** (2026-12-26): Panelde WizyClub → Bülten: aboneleri görüyor, bülteni Türkçe yazıp beş dilde gönderiyorsun; her bültende çıkış bağlantısı var, kaç satış getirdiği yanında yazıyor.
+- [x] **29. Panelde ödemeler ekranı** (2026-12-26): WizyClub → Ödemeler: kesinti, eline kalan, reddedilenler ve nedeni, itirazlar; WizyClub satışları Etsy'ninkilerin yanında da görünüyor.
+- [x] **31. "Verini indir" özelliği** (2026-12-26): Üye, hesap penceresindeki "Verilerimi indir" ile kendi verisini dosya olarak alıyor.
+- [x] **32. Üyelik için otomatik testler** (2026-12-26): Giriş kodu, deneme sınırı, Google girişi ve silinen hesap her yayından önce kendiliğinden deneniyor.
+- [x] **72. Satış nereden geldi** (2026-12-26): Panelde siparişin ve üyeliğin yanında Kaynak yazar (Instagram, Google, bülten, doğrudan).
+- [x] **71. Yenilemesi başarısız olan üye** (2026-12-26): Banka onay istiyorsa e-postamızda onay bağlantısı var; kart sorunuysa eskisi gibi kart güncelleme bağlantısı.
+- [x] **33. Kullanım Şartları'na hesap maddesi** (2026-12-26): Hesap açma, güvenlik, silme ve kapatma; beş dilde.
 - [x] **76. Lirayı Türkiye'de çekmek** (2026-12-25): Sormaya gerek kalmadı, para Solana ile çekilecek.
 - [x] **75. Beş para biriminde sabit fiyat** (2026-12-25): Dolar, lira, euro, sterlin, riyal; müşteri bulunduğu ülkenin parasıyla öder. Fiyatlar panelde Ürünler → Fiyat listesi'nde.
 - [x] **3. İlk kupon kampanyası** (2026-12-25): WELCOME10, ilk alışverişte %10, kişi başı bir kez, indirimin üstüne. Paylaşım: wizyclub.com/?code=WELCOME10

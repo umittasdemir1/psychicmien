@@ -1,6 +1,6 @@
 /**
- * The emails about a membership, to the member in their contact language: started, renewed, payment failed, another plan
- * chosen, cancelled, ended, a new reading open in the middle of the month, and the day before it renews (Whop's own
+ * The emails about a membership, to the member in their contact language: started, renewed, payment failed or waiting for
+ * the bank's approval, another plan chosen, cancelled, ended, a new reading open in the middle of the month, and the day before it renews (Whop's own
  * reminder is off with its other customer emails, 2026-12-25). They are worked out from how the
  * membership stands now, not from who changed it (the site, the panel or Whop), and each goes out once (sent_mails).
  * Amounts are in the membership's own currency, the one it began in.
@@ -11,7 +11,7 @@ import { whop } from "./whop.ts";
 
 type Tier = "plus" | "premium";
 type Mail = { subject: string; title: string; lines: string[]; button: string };
-type Words = { why: string; started: Mail; renewed: Mail; late: Mail; change: Mail; cancelled: Mail; ended: Mail; ready: Mail; soon: Mail; reply: string };
+type Words = { why: string; started: Mail; renewed: Mail; late: Mail; verify: Mail; change: Mail; cancelled: Mail; ended: Mail; ready: Mail; soon: Mail; reply: string };
 const TAG: Record<Lang, string> = { en: "en-US", es: "es-ES", tr: "tr-TR", ar: "ar", ru: "ru-RU" };
 export const NAME: Record<Tier, string> = { plus: "Plus", premium: "Premium" };
 
@@ -30,6 +30,10 @@ const W: Record<Lang, Words> = {
     late: { subject: "Your membership payment did not go through", title: "Your payment did not go through", button: "Update my card", lines: [
       "We could not charge your card for your {tier} membership.",
       "Readings and the discount wait until the payment goes through. If your card has changed or expired, update it."] },
+    verify: { subject: "Your bank wants you to approve the membership payment", title: "Your bank wants your approval", button: "Approve the payment", lines: [
+      "Your bank stopped the payment for your {tier} membership until you approve it.",
+      "The link opens the page of Whop, our payment provider. Sign in there with this email address and approve the payment.",
+      "Until the payment goes through, new readings and the discount wait."] },
     change: { subject: "Your plan changes to {next} on {date}", title: "{next} starts on {date}", button: "My membership", lines: [
       "Until {date} you keep {tier} and nothing changes.",
       "On {date} {price} is charged, then every 30 days.",
@@ -62,6 +66,10 @@ const W: Record<Lang, Words> = {
     late: { subject: "El pago de tu membresía no se completó", title: "Tu pago no se completó", button: "Actualizar mi tarjeta", lines: [
       "No pudimos cobrar tu membresía {tier} en tu tarjeta.",
       "Las lecturas y el descuento quedan en espera hasta que se complete el pago. Si tu tarjeta cambió o caducó, actualízala."] },
+    verify: { subject: "Tu banco pide que apruebes el pago de tu membresía", title: "Tu banco pide tu aprobación", button: "Aprobar el pago", lines: [
+      "Tu banco ha detenido el pago de tu membresía {tier} hasta que lo apruebes.",
+      "El enlace abre la página de Whop, nuestro proveedor de pagos. Entra allí con esta dirección de correo y aprueba el pago.",
+      "Hasta que se complete el pago, las lecturas nuevas y el descuento quedan en espera."] },
     change: { subject: "Tu plan cambia a {next} el {date}", title: "{next} empieza el {date}", button: "Mi membresía", lines: [
       "Hasta el {date} conservas {tier} y no cambia nada.",
       "El {date} se cobran {price}, y luego cada 30 días.",
@@ -94,6 +102,10 @@ const W: Record<Lang, Words> = {
     late: { subject: "Üyelik ödemen alınamadı", title: "Ödemen alınamadı", button: "Kartımı güncelle", lines: [
       "{tier} üyeliğinin ücretini kartından çekemedik.",
       "Ödeme geçene kadar yeni okuma ve indirim yok. Kartın değiştiyse ya da süresi dolduysa güncelle."] },
+    verify: { subject: "Bankan üyelik ödemen için onayını istiyor", title: "Bankan onayını istiyor", button: "Ödemeyi onayla", lines: [
+      "Bankan, {tier} üyeliğinin ödemesini sen onaylayana kadar durdurdu.",
+      "Bağlantı, ödeme sağlayıcımız Whop'un sayfasını açar. Orada bu e-posta adresinle giriş yapıp ödemeyi onayla.",
+      "Ödeme geçene kadar yeni okuma ve indirim yok."] },
     change: { subject: "Paketin {date} günü {next} oluyor", title: "{next} {date} günü başlıyor", button: "Üyeliğim", lines: [
       "{date} gününe kadar {tier} sürer, hiçbir şey değişmez.",
       "{date} günü {price} çekilir, sonra 30 günde bir yenilenir.",
@@ -126,6 +138,10 @@ const W: Record<Lang, Words> = {
     late: { subject: "لم تكتمل دفعة عضويتك", title: "لم تكتمل دفعتك", button: "تحديث بطاقتي", lines: [
       "تعذّر خصم رسوم عضويتك {tier} من بطاقتك.",
       "تتوقف القراءات والخصم حتى تكتمل الدفعة. إذا تغيّرت بطاقتك أو انتهت صلاحيتها فحدّثها."] },
+    verify: { subject: "يطلب مصرفك موافقتك على دفعة عضويتك", title: "يطلب مصرفك موافقتك", button: "الموافقة على الدفعة", lines: [
+      "أوقف مصرفك دفعة عضويتك {tier} إلى أن توافق عليها.",
+      "يفتح الرابط صفحة Whop، مزوّد الدفع لدينا. سجّل الدخول هناك بعنوان البريد الإلكتروني هذا ووافق على الدفعة.",
+      "تتوقف القراءات الجديدة والخصم حتى تكتمل الدفعة."] },
     change: { subject: "تتغير باقتك إلى {next} في {date}", title: "تبدأ باقة {next} في {date}", button: "عضويتي", lines: [
       "تبقى باقة {tier} حتى {date} ولا يتغير شيء.",
       "في {date} يُخصم {price}، ثم كل 30 يومًا.",
@@ -158,6 +174,10 @@ const W: Record<Lang, Words> = {
     late: { subject: "Оплата подписки не прошла", title: "Оплата не прошла", button: "Обновить карту", lines: [
       "Нам не удалось списать с карты оплату подписки {tier}.",
       "Чтения и скидка приостановлены, пока оплата не пройдёт. Если карта сменилась или истёк её срок, обновите её."] },
+    verify: { subject: "Банк просит подтвердить оплату подписки", title: "Банк просит подтверждения", button: "Подтвердить оплату", lines: [
+      "Банк приостановил оплату подписки {tier}, пока вы её не подтвердите.",
+      "Ссылка открывает страницу Whop, нашего платёжного провайдера. Войдите там с этим адресом почты и подтвердите оплату.",
+      "Пока оплата не пройдёт, новые чтения и скидка приостановлены."] },
     change: { subject: "{date} ваш тариф сменится на {next}", title: "{next} начнётся {date}", button: "Моя подписка", lines: [
       "До {date} остаётся {tier}, ничего не меняется.",
       "{date} спишется {price}, затем каждые 30 дней.",
@@ -189,6 +209,16 @@ async function receiptAt(env: Env, id: string, lang: Lang) {
   return p && receiptFor({ env }, p, lang);
 }
 
+type OpenPayment = { id: string; recovery_url?: string | null };
+/** Whop's page where the member approves an unpaid payment their bank stopped (3D Secure); null when it is not that. */
+async function approvalPage(env: Env, membership: string) {
+  const list = await whop<{ data?: OpenPayment[] }>(env, "GET", `/payments?membership_id=${encodeURIComponent(membership)}&status=open&first=1`).catch(() => null);
+  const id = list?.data?.[0]?.id;
+  // the list never carries the link: only a payment read by itself does
+  const p = id ? await whop<OpenPayment>(env, "GET", `/payments/${encodeURIComponent(id)}`).catch(() => null) : null;
+  return p?.recovery_url?.startsWith("https://") ? p.recovery_url : null;
+}
+
 /** Tells the member what they have not been told yet about this membership. Never throws: nothing waits for an email. */
 export async function tellMember(env: Env, id: string, now = Math.floor(Date.now() / 1000)) {
   try {
@@ -215,7 +245,13 @@ export async function tellMember(env: Env, id: string, now = Math.floor(Date.now
     await env.DB.prepare(`DELETE FROM sent_mails WHERE (key = ?1 AND ?2 = 0) OR (key IN (?3, ?4) AND key <> ?5)`)
       .bind(`ms:cancel:${m.id}`, m.cancel, `ms:change:${m.id}:plus`, `ms:change:${m.id}:premium`, `ms:change:${m.id}:${m.next ?? ""}`).run();
 
-    if (m.status === "past_due") { await tell(`late:${m.id}:${m.until}`, w.late, m.manage ?? page); return; }
+    if (m.status === "past_due") {
+      const url = await approvalPage(env, m.id), asked = `verify:${m.id}:${m.until}`;
+      if (url) await tell(asked, w.verify, url);
+      // once asked to approve this month's payment, "we could not charge your card" would only confuse
+      else if (!(await env.DB.prepare("SELECT 1 FROM sent_mails WHERE key = ?").bind(`ms:${asked}`).first())) await tell(`late:${m.id}:${m.until}`, w.late, m.manage ?? page);
+      return;
+    }
     if (m.status !== "active" && m.status !== "trialing") { await tell(`ended:${m.id}`, w.ended); return; }
     if (m.pay) await tell(`paid:${m.pay}`, m.reason === "subscription_create" ? w.started : w.renewed, page, m.pay);
     // the month's first reading is in the email about its payment

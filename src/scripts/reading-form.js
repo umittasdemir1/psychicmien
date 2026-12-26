@@ -101,18 +101,19 @@ if (form) {
     e.preventDefault();
     if (!valid(form)) return;
     const qty = Number(form.elements.namedItem("quantity")?.value) || 1;
-    const added = await cartAdd(Number(form.dataset.id), qty, answersOf(form));
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true; // on a slow connection the cart may still be loading
+    const added = await cartAdd(Number(form.dataset.id), qty, answersOf(form)).finally(() => { submit.disabled = false; });
     if (added) {
       // The fields fold away for the next reading; the page is scrolled back by as much, so the button stays where it
       // was pressed instead of the page jumping down to the reviews.
-      const button = form.querySelector('[type="submit"]');
-      const before = button.getBoundingClientRect().top;
+      const before = submit.getBoundingClientRect().top;
       form.reset();
       form.querySelectorAll("label textarea").forEach((ta) => ta.dispatchEvent(new Event("input")));
       const fold = form.querySelector("details");
       fold?.classList.add("fold-now"); // at once, not softly, so the scroll below is right
       fold?.removeAttribute("open");
-      scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+      scrollBy({ top: submit.getBoundingClientRect().top - before, behavior: "instant" });
       requestAnimationFrame(() => requestAnimationFrame(() => fold?.classList.remove("fold-now")));
     }
     openCart(!added);

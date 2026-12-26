@@ -42,7 +42,22 @@ export function accountDialog() {
     MEMBERSHIP && h("div", { class: "acc-list" }, h("a", { class: "acc-row link", href: MEMBERSHIP.url }, h("span", {}, MEMBERSHIP.name), icon("chevron-right"))),
     h("div", { class: "acc-list" }, row(t("linkedAccounts"), () => { linksDialog(); }, linksPill())),
     h("div", { class: "acc-list" }, row(t("agreements"), () => { agreementsDialog(); })),
+    h("div", { class: "acc-list" }, row(t("downloadData"), download, icon("download"))),
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));
+}
+
+/** Everything kept about the member, as a file (api/src/export.ts). */
+async function download(e) {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const data = await api("me/export");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    h("a", { href: url, download: "wizyclub-data.json" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    toast(t("dataDownloaded"));
+  } catch (err) { toast(friendly(err), "alert"); }
+  btn.disabled = false;
 }
 
 /** An acceptance's name: the order it came with, or the account. */

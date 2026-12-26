@@ -1,7 +1,7 @@
 ---
 title: "Kullanım şartları"
 description: "{site}'ı kullanmanın ve kişisel okuma sipariş etmenin şartları: kimler sipariş verebilir, okumalar nasıl yazılır ve teslim edilir, fiyatlar ve ödeme."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 {domain}'u kullanarak ya da bir okuma sipariş ederek bu şartları kabul etmiş olursun. Kabul etmiyorsan lütfen siteyi kullanma. Bu şartların parçası olan [Sorumluluk reddi]({disclaimer}), [Gizlilik politikası]({privacy}) ve [İade politikası]({refunds}) sayfalarını da lütfen oku.
@@ -36,6 +36,14 @@ updated: 2026-12-25
 ## İptal ve iade
 
 **Okuman teslim edilene kadar iptal edip ücretin tamamını geri alabilirsin. Teslim edildikten sonra iade edilemez, çünkü yalnızca senin için yazılmıştır.** Sipariş verirken hemen başlamamızı istersin ve bunu anladığını onaylarsın. Ayrıntılar [İade politikası]({refunds}) sayfasındadır.
+
+## Hesabın
+
+- **Zorunlu değildir.** Hesap açmadan da okuma sipariş edebilirsin. Ücretli üyelik için hesap gerekir.
+- **Kimler açabilir.** 18 yaşında ya da daha büyük olmalısın; verdiğin bilgiler sana ait ve doğru olmalı.
+- **Yalnızca senindir.** Giriş kodlarını ve şifreni kimseyle paylaşma, hesabını başkasına kullandırma. Hesabına başkasının girdiğini düşünüyorsan bize hemen yaz: [{hello}](mailto:{hello}).
+- **Silmek.** Hesabını *Hesabın* bölümünden istediğin an silebilirsin. Nelerin silindiği ve neleri saklamamız gerektiği [Gizlilik politikası]({privacy}) sayfasında yazar. Kuponların ve bekleyen Pusula Okuman da hesapla birlikte silinir. Ücretini ödediğin okumalar yine e-postana gönderilir.
+- **Biz kapatırsak.** Bu şartları çiğnemek için kullanılan bir hesabı kapatabiliriz; bunu sana e-postayla bildiririz. Bu durumda ödediğin ama teslim edilmeyen okumaların ve kullanamadığın üyelik günlerinin ücretini iade ederiz.
 
 ## Üyelik
 

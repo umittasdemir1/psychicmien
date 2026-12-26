@@ -215,7 +215,7 @@ main > section.checkout {
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem; /* smaller, and an iPhone zooms the page in */
 }
 
 .checkout-promo-form input:focus-visible {

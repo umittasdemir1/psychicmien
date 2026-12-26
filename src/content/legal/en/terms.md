@@ -1,7 +1,7 @@
 ---
 title: "Terms of service"
 description: "The terms for using {site} and ordering a personal reading: who can order, how readings are written and delivered, prices and payment."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 By using {domain} or ordering a reading you agree to these terms. If you do not agree, please do not use the site. Please also read our [Disclaimer]({disclaimer}), [Privacy policy]({privacy}) and [Refund policy]({refunds}), which are part of these terms.
@@ -36,6 +36,14 @@ By using {domain} or ordering a reading you agree to these terms. If you do not 
 ## Cancellations and refunds
 
 **You can cancel for a full refund until your reading is delivered. Once it has been delivered, it cannot be refunded, because it was written for you alone.** When you order, you ask us to start right away and confirm that you understand this. The [Refund policy]({refunds}) gives the details.
+
+## Your account
+
+- **Optional.** You can order a reading without an account. A paid membership needs one.
+- **Who can have one.** You must be 18 or older, and the details you give must be your own and correct.
+- **Keep it to yourself.** Do not share your sign-in codes or your password, and do not let anyone else use your account. If you think someone else has been in it, write to us straight away: [{hello}](mailto:{hello}).
+- **Deleting it.** You can delete your account at any time, under *Your account*. The [Privacy policy]({privacy}) says what is deleted and what we must keep. Coupons and a waiting Compass Reading go with it. Readings you have already paid for are still sent to your email.
+- **If we close it.** We may close an account that is used to break these terms, and we tell you by email. We then refund readings you paid for that were not delivered, and the membership days you could not use.
 
 ## Membership
 

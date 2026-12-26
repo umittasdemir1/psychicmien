@@ -1,5 +1,7 @@
 // Whop's embedded payment form, shared by the checkout (checkout.js) and the membership payment (membership-pay.js):
 // the page has #checkout (PayForm.astro) with the form's place, its skeleton and the line for a problem.
+import { attribution } from "./site/source.js";
+
 const WHOP_SCRIPT = "https://cdn.whop.com/elements/amber/elements.js";
 // Whop's form starts with its own header (seller logo and name, "Details", the readings and prices) and offers a
 // "buying for a company" box: our page already shows the order, so those parts are hidden (appearance.classes).
@@ -66,6 +68,7 @@ export async function openPayment({ items, promoCode, metadata, thanks = root.da
       items,
       ...(promoCode ? { promoCode } : {}),
       metadata,
+      attribution: attribution(),
       returnUrl: returnUrl.href,
       locale: root.dataset.locale,
       appearance: { theme: { appearance: dark ? "dark" : "light", accentColor: "red" }, classes: HIDE },

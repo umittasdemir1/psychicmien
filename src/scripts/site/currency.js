@@ -17,7 +17,8 @@ let chosen = kept(localStorage, KEY);
 if (!rates[chosen]) chosen = null;
 const shown = () => chosen ?? paid;
 
-const format = (n, currency) => new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", ...(n === 0 && { minimumFractionDigits: 0 }) }).format(n); // ₺, €, … not TRY, EUR; nothing is "₺0"
+const holdSign = (s) => s.replace(/[A-Z]\$/g, "$&\u200e"); // as in src/config/site.ts
+const format = (n, currency) => holdSign(new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", ...(n === 0 && { minimumFractionDigits: 0 }) }).format(n)); // ₺, €, … not TRY, EUR; nothing is "₺0"
 const convert = (n, to) => (to === paid ? n : (n / rates[paid]) * rates[to]);
 
 /** The currency charged here ("USD", "TRY", …), and the least a payment can be in it. */
@@ -38,7 +39,7 @@ export const payMoney = (n) => format(n, paid);
 export const moneyParts = (n) => {
   const v = convert(n, shown());
   const whole = shown() !== paid || Number.isInteger(Math.round(v * 100) / 100);
-  return new Intl.NumberFormat(locale, { style: "currency", currency: shown(), currencyDisplay: "narrowSymbol", minimumFractionDigits: 0, maximumFractionDigits: whole ? 0 : 2 }).formatToParts(whole ? Math.round(v) : v);
+  return new Intl.NumberFormat(locale, { style: "currency", currency: shown(), currencyDisplay: "narrowSymbol", minimumFractionDigits: 0, maximumFractionDigits: whole ? 0 : 2 }).formatToParts(whole ? Math.round(v) : v).map((p) => ({ ...p, value: holdSign(p.value) }));
 };
 
 // A reading's price in the lists the scripts draw (search, favorites): during a sale, the full price struck
