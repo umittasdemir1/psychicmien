@@ -2346,6 +2346,14 @@
      "aquarius": {
       "title": "they say no to taking things further",
       "body": "Asking a different way won't change their answer."
+     },
+     "libra": {
+      "title": "your share costs too much",
+      "body": "They think you're still deciding. It's the price."
+     },
+     "taurus": {
+      "title": "someone you like makes time for you",
+      "body": "Let the conversation go a little longer than usual."
      }
     },
     "ru": {
@@ -2392,6 +2400,10 @@
      "libra": {
       "title": "вы поспорите из-за общих расходов",
       "body": "От вас ждут денег, которые вы отложили на другое."
+     },
+     "taurus": {
+      "title": "на вашу нежность ответят",
+      "body": "Не спешите заканчивать разговор."
      }
     },
     "ar": {
@@ -2434,6 +2446,10 @@
      "pisces": {
       "title": "وعد بسيط أهم من كلام الحب",
       "body": "لا تنتظر أن يذكّرك من تحب بما وعدته به."
+     },
+     "taurus": {
+      "title": "تلمس المودة ممن تميل إليه",
+      "body": "دع الحديث يأخذ وقته، فالمودة تظهر في التفاصيل."
      }
     },
     "tr": {
@@ -2476,6 +2492,14 @@
      "aquarius": {
       "title": "aşkta ısrar sonucu değiştirmiyor",
       "body": "İlişkiyi ilerletmek istiyorsun, karşındaki istemiyor."
+     },
+     "sagittarius": {
+      "title": "beklediğin kadar kazanamıyorsun",
+      "body": "İş azaldı. Beklemek aradaki farkı kapatmayacak."
+     },
+     "pisces": {
+      "title": "aşkta verilen söz lafta kalmıyor",
+      "body": "Bu kez kimsenin hatırlatması gerekmiyor."
      }
     }
    }
