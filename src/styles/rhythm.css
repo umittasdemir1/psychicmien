@@ -19,6 +19,8 @@ main > .guide-page { gap: var(--rhythm); }
 
 .screen > section:not(.page-hero, .type-hero) { padding-block-start: 0; }
 .guide-page > .section { padding-block-end: 0; }
+/* a .home-part under it brings the gap itself */
+main > .guide-page:has(+ .home-part) { padding-block-end: 0; }
 
 /* a guide's parts */
 .guide-part h2,

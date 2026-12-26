@@ -31,8 +31,9 @@ const name = SIGN_NAMES[lang][sign];
 const range = signDateRange(sign, tag);
 const { now, next } = horoscopeDays(lang);
 const text = now?.texts[lang]?.[sign]?.general;
-// The shop's reading for this sign if it has one, otherwise its most popular tarot reading.
-const reading = readingForSign(SIGN_NAMES.en[sign]) ?? popularListings.find((l) => /tarot/i.test(l.title));
+// Four tarot readings: the shop's reading for this sign first if it has one, then the most popular.
+const signReading = readingForSign(SIGN_NAMES.en[sign]);
+const readings = [...(signReading ? [signReading] : []), ...popularListings.filter((l) => l !== signReading && /tarot/i.test(l.title))].slice(0, 4);
 // The sign's lasting profile (src/data/guides): element, quality, ruling planet, character, love, work, best matches.
 const g = guide(lang);
 const profile = g.sign(sign);
@@ -89,7 +90,7 @@ const articleLd = text && now ? {
       <HoroscopeArticle lang={lang} sign={sign} day={now} />
       {next && <template data-next-day><HoroscopeArticle lang={lang} sign={sign} day={next} /></template>}
       <NextDay lang={lang} />
-      <button class="push-link" type="button" data-push-open data-push-sign={sign}>{t("push.morning")}</button>
+      <button class="push-link" type="button" data-push-open data-push-for="daily" data-push-sign={sign}>{t("push.morning")}</button>
     </div>
   </section>
   {profile && (
@@ -121,23 +122,22 @@ const articleLd = text && now ? {
   )}
   </div>
 
-  {reading && (
-    <section class="section">
+  {readings.length > 0 && (
+    <section class="section home-part sign-readings">
       <div class="container">
-        <div class="upsell on-night">
-          <div class="upsell-copy">
-            <span class="eyebrow">{name}</span>
-            <h2>{t("horoscope.signReading", { sign: name })}</h2>
-            <p class="lead">{t("horoscope.signReadingText")}</p>
-            <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
-          </div>
-          <ListingCard listing={reading} lang={lang} />
+        <div class="section-head center">
+          <h2>{t("horoscope.signReading", { sign: name })}</h2>
+          <p class="lead">{t("horoscope.signReadingText")}</p>
         </div>
+        <div class="feat-row">
+          {readings.map((l) => <ListingCard listing={l} lang={lang} />)}
+        </div>
+        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
       </div>
     </section>
   )}
 
-  <section class="section">
+  <section class="section home-part">
     <Spot name="pendulum" side="end" at="34%" size={180} vw={14} tilt={10} />
     <div class="container">
       <div class="section-head">

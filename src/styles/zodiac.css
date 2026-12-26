@@ -307,25 +307,19 @@ a.sign-tile:hover strong {
   text-underline-offset: 0.4em;
 }
 
-.upsell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  max-inline-size: 56rem;
-  margin-inline: auto;
-  padding: clamp(1.6rem, 4vw, 2.75rem);
-  border-radius: var(--radius-l);
+/* A sign's tarot readings: the home page's row of cards, four to it, and on small screens swiped. */
+.sign-readings .feat-row {
+  --feat-per: 4;
 }
 
-.upsell-copy {
-  display: grid;
-  gap: 0.9rem;
-  justify-items: start;
+.sign-readings .btn {
+  display: flex;
+  inline-size: fit-content;
+  margin: 2rem auto 0;
 }
 
-@media (max-width: 720px) {
-  .upsell {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .sign-readings .feat-row {
+    --feat-per: 3;
   }
 }

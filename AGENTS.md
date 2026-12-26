@@ -249,6 +249,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   Exception (user's choice, 2026-12-20): the home page's reviews band (red) is only as tall as its content.
   Exception (user's choice, 2026-12-22): so are the home page's parts under it (signs, Meet Mien, questions:
   `.home-part`), one gap apart; only its hero still fills the screen.
+  Exception (user's choice, 2026-12-26): so are a sign page's last parts (its readings, the other signs), with the same `.home-part`.
 - **One gap** (user's rule, 2026-12-22): on every inner page the parts that follow one another (breadcrumb, title, text,
   search box, letters, lists, a guide's parts) stand the same distance apart: `--rhythm` in `src/styles/rhythm.css`
   (loaded last). Never give a part its own gap; only a heading and its text stay closer. Cards of one list are all one

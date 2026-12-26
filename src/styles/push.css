@@ -153,7 +153,9 @@
 
 .push-link[hidden],
 .saved-tell[hidden],
-.saved-tell:has([hidden]) {
+.saved-tell:has([hidden]),
+.thanks-tell[hidden],
+.thanks-tell:has([hidden]) {
   display: none;
 }
 
