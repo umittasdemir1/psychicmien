@@ -153,7 +153,7 @@ export function agreementDialog(a, { data = null, back = true } = {}) {
 
 /** The linked accounts' marks in a glass pill: coloured when linked, faint when not; checked again as it opens. */
 function linksPill() {
-  const marks = Object.entries(PROVIDERS).map(([p, [, logo]]) => h("span", { class: `wl-logo${me().links?.some((x) => x.provider === p) ? "" : " off"}`, "data-p": p }, brandImg(logo)));
+  const marks = PROVIDERS.map(([p, , logo]) => h("span", { class: `wl-logo${me().links?.some((x) => x.provider === p) ? "" : " off"}`, "data-p": p }, brandImg(logo)));
   api("account/links").then((r) => { if (me()) me().links = r.links; for (const m of marks) m.classList.toggle("off", !r.links.some((x) => x.provider === m.dataset.p)); }).catch(() => {});
   return h("span", { class: "hashtag who-links", "aria-hidden": "true" }, marks, icon("chevron-right"));
 }
