@@ -905,6 +905,7 @@ main > .home-readings {
 }
 
 @media (min-width: 721px) {
+  .footer-grid > .footer-contact,
   .footer-policies .footer-head {
     display: none;
   }
@@ -923,6 +924,30 @@ main > .home-readings {
 
   .footer-grid .footer-head {
     margin: 0;
+  }
+
+  /* "Contact us": the same row as the lists' headings, a letter where they have the chevron */
+  .footer-grid > .footer-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid rgb(255 255 255 / 12%);
+    color: var(--night-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .footer-contact svg {
+    flex: none;
+  }
+
+  .footer-contact-item {
+    display: none;
   }
 
   .footer-head button {
@@ -1130,18 +1155,6 @@ main > .home-readings {
   .footer-social {
     --social: clamp(1.375rem, 7vw, 2.75rem);
   }
-}
-
-/* "Contact us", under the social accounts: opens an email to us. */
-.footer-grid .footer-contact {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-block-start: 1.5rem;
-}
-
-.footer-contact svg {
-  flex: none;
 }
 
 .footer-news p { margin: 0; }
