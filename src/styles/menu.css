@@ -544,11 +544,14 @@
     display: none;
   }
 
-  /* The whole screen under the header; the page behind stays still. */
+  /* The whole screen under the header; the page behind stays still. It hangs from the header itself (its positioning
+     box), so it can never come up over the logo and the icons, wherever the page stands. */
   .menu-sheet {
-    position: fixed;
+    position: absolute;
     z-index: 20;
-    inset: var(--menu-top, 4rem) 0 0;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    block-size: calc(100dvh - var(--menu-top, 4rem));
     display: flex;
     flex-direction: column;
     overflow-x: hidden;

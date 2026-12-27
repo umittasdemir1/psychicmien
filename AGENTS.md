@@ -99,7 +99,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
 - **Menus** (user's choice, 2026-12-22): three words, Readings, Astrology (the twelve signs) and Explore (the guides; no page of
   its own), each with its list under a chevron: on hover in the header, folding open in the phone menu
   (`src/lib/nav.ts`). On phones a member's Orders and My coupons are not in the menu but in the account window (user's choice, 2026-12-27), in this order:
-  Edit your profile, Orders, My coupons, Membership, Linked accounts, Agreements, Download my data; on wide screens they stay in the menu.
+  Edit your profile, Orders, My coupons, Membership, Linked accounts, Agreements, Download my data; on wide screens they stay in the menu. Favorites and Cart show only their count there, no pictures (user's choice, 2026-12-27).
 - **Footer** (user's choice, 2026-12-22): the legal pages under the logo, popular readings, daily horoscopes (the sun's sign first, then the most read) and
   Explore, each by what visitors open most in that language (`src/lib/popular.ts`), the newsletter as the last column, the social
   accounts' white icons under it (`SOCIAL` in `src/config/site.ts`, by language, `en` the main account; a network

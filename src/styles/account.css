@@ -1549,6 +1549,7 @@
 
 .link-id {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: 12px;
   min-inline-size: 0;
@@ -1564,6 +1565,8 @@
 
 .link-text {
   display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr); /* a long address ends in "…" instead of pushing the button out */
   gap: 2px;
   min-inline-size: 0;
 }

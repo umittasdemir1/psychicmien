@@ -86,7 +86,8 @@ let kind = "fav";
 let memberDone = false; // set once the account has answered (or could not), below
 
 const countOf = (k) => (k === "orders" ? ordersGet().length : k === "coupons" ? member.coupons.filter((c) => !spent(c)).length : listGet(k).length);
-const picsOf = (k) => (k === "orders" ? ordersGet().map((o) => o.lines.find((l) => data[l.id])?.id) : k === "coupons" ? [] : listGet(k).map((it) => it.id))
+/** Only the orders show pictures beside their count (user's choice, 2026-12-27). */
+const picsOf = (k) => (k === "orders" ? ordersGet().map((o) => o.lines.find((l) => data[l.id])?.id) : [])
   .filter((id) => data[id]).slice(0, 3);
 
 export function drawSaved() {
@@ -95,7 +96,7 @@ export function drawSaved() {
   for (const k of ["fav", "orders", "coupons"]) {
     const n = countOf(k);
     document.querySelectorAll(`[data-saved="${k}"]`).forEach((row) => {
-      row.querySelector(".sv-pics").replaceChildren(...picsOf(k).map((id) => el("span", { class: "sv-pic" }, el("img", { src: data[id].img, alt: "", width: "18", height: "18" }))));
+      row.querySelector(".sv-pics")?.replaceChildren(...picsOf(k).map((id) => el("span", { class: "sv-pic" }, el("img", { src: data[id].img, alt: "", width: "18", height: "18" }))));
       const count = row.querySelector(".sv-count");
       count.textContent = String(n);
       count.classList.toggle("none", !n);

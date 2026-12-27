@@ -596,10 +596,9 @@
 
   .ms-home {
     flex-direction: column;
-    text-align: center;
   }
 
   .ms-home-text {
-    justify-items: center;
+    inline-size: 100%;
   }
 }

@@ -149,13 +149,11 @@ function askBox(l) {
   return box;
 }
 
-/** The number of readings in the cart, on the header's red dot and the menu's Cart row (with their pictures). */
+/** The number of readings in the cart, on the header's red dot and the menu's Cart row. */
 function drawCount() {
   const lines = cartGet();
   const n = lines.reduce((sum, l) => sum + l.qty, 0);
   document.querySelectorAll("[data-cart-row]").forEach((row) => {
-    row.querySelector(".sv-pics").replaceChildren(...lines.filter((l) => data[l.id]).slice(0, 3)
-      .map((l) => el("span", { class: "sv-pic" }, el("img", { src: data[l.id].img, alt: "", width: "18", height: "18" }))));
     const count = row.querySelector(".sv-count");
     count.textContent = String(n);
     count.classList.toggle("none", !n);

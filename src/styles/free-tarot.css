@@ -37,7 +37,7 @@ main > .screen:has(.tarot-table) {
   overflow-x: clip;
 }
 
-/* The kinds of reading, four side by side (two by two on phones): a picture and a name, no frame. The one chosen gets
+/* The kinds of reading, four side by side (smaller on phones): a picture and a name, no frame. The one chosen gets
    a thin line under its name; while three cards are being picked the others cannot be chosen. */
 .tarot-kinds {
   display: grid;
@@ -546,12 +546,15 @@ main > .home-readings {
 /* Phones: the three side by side as on wide screens, closer together, the label and meaning in smaller type. */
 @media (max-width: 640px) {
   .tarot-kinds {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   .tarot-kind {
-    padding: 0.75rem 0.5rem;
+    padding: 0.5rem 0;
+  }
+
+  .tarot-kind-name {
+    font-size: 0.8rem;
   }
 
   .tarot-slots {
@@ -1127,6 +1130,18 @@ main > .home-readings {
   .footer-social {
     --social: clamp(1.375rem, 7vw, 2.75rem);
   }
+}
+
+/* "Contact us", under the social accounts: opens an email to us. */
+.footer-grid .footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 1.5rem;
+}
+
+.footer-contact svg {
+  flex: none;
 }
 
 .footer-news p { margin: 0; }

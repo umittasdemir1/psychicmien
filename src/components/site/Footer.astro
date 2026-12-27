@@ -3,6 +3,7 @@
 // src/lib/popular.ts), folding open under their headings on phones; the newsletter (people without an account) with the social accounts under it; at the foot the language choice, its list opening upward, the "for entertainment" note and the copyright.
 import ChevronDown from "@lucide/astro/icons/chevron-down";
 import CircleCheck from "@lucide/astro/icons/circle-check";
+import Mail from "@lucide/astro/icons/mail";
 import Languages from "@lucide/astro/icons/languages";
 import Social from "./Social.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
@@ -61,6 +62,7 @@ const columns = [
           <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
         </form>
         <Social lang={lang} />
+        <a class="footer-contact" href={`mailto:${SITE.email.hello}`}><Mail size={20} stroke-width={1.75} aria-hidden="true" />{t("footer.contact")}</a>
       </div>
     </div>
     <div class="footer-legal">
