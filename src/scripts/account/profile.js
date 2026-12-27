@@ -1,5 +1,6 @@
 // The signed-in member's windows, as solimbic's, all of one size (moving between them changes nothing):
-//   accountDialog  titled with the @username: the avatar, name and email; Edit your profile, Membership (its page), Linked accounts;
+//   accountDialog  titled with the @username: the avatar, name and email; Edit your profile, on phones Orders (its page) and
+//                  My coupons (the side panel), Membership (its page), Linked accounts, Agreements, Download my data;
 //                  "Delete account" and "Sign out" at the foot.
 //   editDialog     the profile head (avatar with its mark, the name and @username edited where they stand), date of
 //                  birth, country; Change (or Add) a password, Contact preferences.
@@ -11,18 +12,21 @@
 //   deleteDialog   what goes, then the password (or a code from the email) to confirm.
 import { menu } from "../site/dom.js";
 import { pushBox, pushHome, pushRefresh } from "../site/push.js";
+import { drawSaved, openSaved } from "../site/saved.js";
 import { api, friendly } from "./api.js";
 import { resetDialog } from "./auth.js";
 import { asPerson } from "./person.js";
 import { countryPicker, datePicker } from "./pickers.js";
 import { avatarSrc, fullName, showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, field, h, icon, mailToggle, modal, passwordField, resendLink, segmented, setErr, toast } from "./ui.js";
-import { API, LANG, LANGS, LEGAL, LOCALE, MEMBERSHIP, t } from "./words.js";
+import { API, COUPONS, LANG, LANGS, LEGAL, LOCALE, MEMBERSHIP, ORDERS, t } from "./words.js";
 
 const me = () => state.me;
 const PROVIDERS = { google: ["Google", "/images/brand/google-g.svg"] };
 const brandImg = (src) => h("img", { class: "brand-mark", src, alt: "", width: "28", height: "28" });
 const row = (label, onclick, extra = icon("chevron-right")) => h("button", { type: "button", class: "acc-row link", onclick }, h("span", {}, label), extra);
+/** A row's count and pictures, as in the menu; saved.js fills them (drawSaved) by the row's data-saved. */
+const savedPill = () => h("span", { class: "hashtag sv-pill", "aria-hidden": "true" }, h("span", { class: "sv-pics" }), h("span", { class: "sv-count none", translate: "no" }, "0"), icon("chevron-right"));
 
 /** Your account, titled with the @username. Opened from the menu: back shows the menu again. */
 export function accountDialog() {
@@ -38,12 +42,17 @@ export function accountDialog() {
   body.append(h("div", { class: "ta-content acc" },
     h("div", { class: "ta-who" }, h("img", { class: "who-avatar", src: avatarSrc(u), width: "56", height: "56", alt: "" }),
       h("span", { class: "who-text" }, h("b", { translate: "no" }, name || u.email), name ? h("small", { translate: "no" }, u.email) : null)),
-    h("div", { class: "acc-list" }, row(t("editProfile"), () => { editDialog(); })),
-    MEMBERSHIP && h("div", { class: "acc-list" }, h("a", { class: "acc-row link", href: MEMBERSHIP.url }, h("span", {}, MEMBERSHIP.name), icon("chevron-right"))),
-    h("div", { class: "acc-list" }, row(t("linkedAccounts"), () => { linksDialog(); }, linksPill())),
-    h("div", { class: "acc-list" }, row(t("agreements"), () => { agreementsDialog(); })),
-    h("div", { class: "acc-list" }, row(t("downloadData"), download, icon("download"))),
+    h("div", { class: "acc-list acc-menu" },
+      row(t("editProfile"), () => { editDialog(); }),
+      // phones only (account.css): on wide screens these two are in the menu
+      h("a", { class: "acc-row link acc-phone", href: ORDERS.url, "data-saved": "orders" }, h("span", {}, ORDERS.name), savedPill()),
+      h("button", { type: "button", class: "acc-row link acc-phone", "data-saved": "coupons", onclick: () => { openSaved("coupons"); } }, h("span", {}, COUPONS), savedPill()),
+      MEMBERSHIP && h("a", { class: "acc-row link", href: MEMBERSHIP.url }, h("span", {}, MEMBERSHIP.name), icon("chevron-right")),
+      row(t("linkedAccounts"), () => { linksDialog(); }, linksPill()),
+      row(t("agreements"), () => { agreementsDialog(); }),
+      row(t("downloadData"), download, icon("download"))),
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));
+  drawSaved();
 }
 
 /** Everything kept about the member, as a file (api/src/export.ts). */

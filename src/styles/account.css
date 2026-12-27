@@ -940,6 +940,24 @@
   white-space: nowrap;
 }
 
+/* the account's own rows stand as close as the menu's (menu.css, .menu-saved-row) */
+.acc-menu > .acc-row {
+  min-block-size: 54px;
+}
+
+.acct-dialog .acc-row .sv-pill > svg {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--text-soft);
+}
+
+/* Orders and My coupons: in the account on phones, in the menu on wide screens */
+@media (min-width: 821px) {
+  .acc-menu > .acc-phone {
+    display: none;
+  }
+}
+
 .acc-row.link {
   inline-size: 100%;
   text-decoration: none;
@@ -969,6 +987,7 @@
 
 [dir="rtl"] .acc-row.link > svg,
 [dir="rtl"] .who-links > svg,
+[dir="rtl"] .acc-row .sv-pill > svg,
 [dir="rtl"] .acct-dialog .ta-back svg {
   scale: -1 1;
 }

@@ -14,6 +14,9 @@ export const LANGS = JSON.parse(kit.dataset.langs);
 export const LEGAL = JSON.parse(kit.dataset.legal);
 /** The membership page (its address and name), or null while memberships are off. */
 export const MEMBERSHIP = JSON.parse(kit.dataset.membership ?? "null");
+/** The orders page (its address and name) and the name of the coupons' side panel. */
+export const ORDERS = JSON.parse(kit.dataset.orders);
+export const COUPONS = kit.dataset.coupons;
 
 let words = {};
 export const ready = fetch(kit.dataset.words).then((r) => r.json()).then((j) => { words = j; });

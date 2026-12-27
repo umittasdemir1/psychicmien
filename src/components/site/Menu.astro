@@ -51,19 +51,13 @@ const off = !ACCOUNTS.enabled;
         <span class="mp-text"><b>{t("account.signIn")}</b><small>{t("account.create")}</small></span>
         <ChevronRight size={18} stroke-width={2} class="flip" aria-hidden="true" />
       </button>
+      <!-- a member's orders and coupons are in their account window on phones (account/profile.js) -->
       <div class="menu-saved">
         <button class="menu-saved-row" type="button" data-saved="fav">
           <Heart size={20} stroke-width={2} aria-hidden="true" />
           <span>{t("saved.fav")}</span>
           <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
         </button>
-        <div class="member-only" inert><div>
-          <a class="menu-saved-row" href={localeUrl(lang, "orders")} data-saved="orders">
-            <ReceiptText size={20} stroke-width={2} aria-hidden="true" />
-            <span>{t("saved.orders")}</span>
-            <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
-          </a>
-        </div></div>
         {cartOn && (
           <button class="menu-saved-row" type="button" data-cart-open data-cart-row data-label={t("cart.title")}>
             <PaperBag size={20} stroke-width={2} aria-hidden="true" />
@@ -71,13 +65,6 @@ const off = !ACCOUNTS.enabled;
             <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
           </button>
         )}
-        <div class="member-only" inert><div>
-          <button class="menu-saved-row" type="button" data-saved="coupons">
-            <TicketCheck size={20} stroke-width={2} aria-hidden="true" />
-            <span>{t("saved.coupons")}</span>
-            <span class="hashtag sv-pill" aria-hidden="true"><span class="sv-pics"></span><span class="sv-count none" translate="no">0</span><ChevronRight size={16} stroke-width={2} class="flip" /></span>
-          </button>
-        </div></div>
       </div>
       <div class="menu-theme">
         <p class="menu-head">{t("theme.title")}</p>

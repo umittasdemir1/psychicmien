@@ -857,7 +857,7 @@
   display: none;
 }
 
-/* Favorites, orders and coupons rows. */
+/* Favorites and cart rows. */
 .menu-saved {
   display: flex;
   flex-direction: column;
@@ -865,7 +865,6 @@
 }
 
 /* the Orders row is a link to the orders page; it looks as the rows that open a panel */
-a.menu-saved-row,
 a.pref-saved {
   text-decoration: none;
 }
@@ -895,6 +894,7 @@ a.pref-saved {
 }
 
 .pref-saved .hashtag.sv-pill,
+.acc-row .hashtag.sv-pill,
 .menu-saved-row .hashtag.sv-pill {
   gap: 2px;
   block-size: 32px;
