@@ -11,7 +11,7 @@ Son güncelleme: 2026-12-27 · Açık iş: 20 · Sıradaki yeni numara: 78
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
-- [ ] **22. Yurt dışından Apple Pay / Google Pay:** Upwork ya da Fiverr ile dene: ABD'den, iPhone'lu birine Apple Pay ile 2,50 $'lık gerçek alışveriş yaptır (ilan yaklaşık 5 $); Claude ödemeyi kontrol etsin, sonra panelden iade et.
+- [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlan açıldı, başvuru bekleniyor (27 Aralık). ABD'den bağlanınca Google Pay açılıyor, yani sorun Türkiye'den bağlanmaktı. Kalan: ABD'den, iPhone'lu biri Apple Pay ile 2,50 $'lık gerçek alışveriş yapsın; Claude ödemeyi kontrol etsin, sonra panelden iade et.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
 ## Claude'un işleri
