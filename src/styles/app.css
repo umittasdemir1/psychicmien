@@ -48,7 +48,11 @@
 
 .menu-app-turn > span,
 .menu-app-marks svg {
-  animation: 11s ease-in-out -0.5s infinite;
+  /* one by one, never the short form without a name: the build's minifier turns that into "animation: none" */
+  animation-duration: 11s;
+  animation-timing-function: ease-in-out;
+  animation-delay: -0.5s;
+  animation-iteration-count: infinite;
 }
 
 .menu-app-turn > :nth-child(1) { animation-name: menu-app-address; }
