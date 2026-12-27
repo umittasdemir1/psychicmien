@@ -1826,6 +1826,10 @@
      "taurus": {
       "title": "تلمس المودة ممن تميل إليه",
       "body": "دع الحديث يأخذ وقته، فالمودة تظهر في التفاصيل."
+     },
+     "sagittarius": {
+      "title": "تقلّ ساعات عملك فينقص دخلك",
+      "body": "قبل أن تعد أحدًا بالدفع، كم ساعة عمل أكّدوها لك؟"
      }
     },
     "tr": {
@@ -2346,6 +2350,10 @@
      "cancer": {
       "title": "you only get half their attention",
       "body": "Bring up something you care about and see how they listen."
+     },
+     "virgo": {
+      "title": "you don't want the chat to end",
+      "body": "Talk for the fun of it, not to get anything done."
      }
     },
     "tr": {
@@ -2484,6 +2492,10 @@
      "pisces": {
       "title": "تسأل عنه ولا يسأل عنك",
       "body": "هل يعرف عن يومك قدر ما تعرف عن يومه؟"
+     },
+     "virgo": {
+      "title": "لا تريد أن ينتهي الحديث بينكما",
+      "body": "تستمتعان بالكلام أكثر حين لا تحاولان حسم شيء."
      }
     }
    }
