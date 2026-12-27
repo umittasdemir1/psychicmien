@@ -140,7 +140,7 @@ export type Pending = {
   kind: "signup" | "login";
   email: string;
   lang: string;
-  /** signup: "code-sent" until the code is right, then "email" (or "google" after Google) */
+  /** signup: "code-sent" until the code is right, then "email" (or "google" after Google); `link`: an account to link then */
   via: string;
   news?: boolean;
   first?: string | null;

@@ -112,7 +112,7 @@ değil, süreli KV kayıtlarında.
 - [x] 3.1 **[Ben]** E-posta kodu (`account.ts`, `auth.ts`): `POST /auth/start` (kod gönderir, 5 dil), `/auth/verify`,
       `/auth/finish` (yeni hesabın son bilgileri), `/auth/resend`, `/auth/login` (şifreyle), `/auth/reset/code` ve
       `/auth/reset/finish` (şifre ekle/değiştir), `POST /human` (Turnstile, günde bir).
-- [x] 3.2 **[Ben]** Google (`google.ts`): `GET /auth/google`, `GET /auth/google/callback` (PKCE + state);
+- [x] 3.2 **[Ben]** Google (`oauth.ts`): `GET /auth/google`, `GET /auth/google/callback` (PKCE + state);
       `GET /account/links`, `POST /account/unlink`.
 - [x] 3.3 **[Ben]** `POST /auth/logout`.
 - [x] 3.4 **[Ben]** Hesap (`profile.ts`, `username.ts`): `GET /me`, `POST /profile`, `GET /username/suggest`,

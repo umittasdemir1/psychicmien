@@ -42,7 +42,7 @@ const legal = {
 };
 ---
 
-<template id="account-kit" data-words={accountDataUrl(lang)} data-api={ACCOUNTS.api} data-turnstile={ACCOUNTS.turnstileKey} data-lang={lang}
+<template id="account-kit" data-words={accountDataUrl(lang)} data-api={ACCOUNTS.api} data-turnstile={ACCOUNTS.turnstileKey} data-lang={lang} data-providers={ACCOUNTS.providers.join(" ")}
   data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)} data-legal={JSON.stringify(legal)}
   data-orders={JSON.stringify({ url: localeUrl(lang, "orders"), name: t("saved.orders") })} data-coupons={t("saved.coupons")}
   data-membership={membershipsOn ? JSON.stringify({ url: localeUrl(lang, "membership"), name: MEMBERSHIP_WORDS[lang].title }) : undefined}>

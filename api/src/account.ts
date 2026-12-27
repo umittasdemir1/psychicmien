@@ -14,7 +14,7 @@ import {
   knownDevice, langIn, masked, passHuman, pendingOf, publicUser, PW_TRIES, rememberDevice, setPending, startSession, useCode,
   userByEmail, cleanEmail, currentUser,
 } from "./auth.ts";
-import { linkStatements } from "./google.ts";
+import { isProvider, linkStatements } from "./oauth.ts";
 import { onList, setList } from "./news.ts";
 import { storeOf } from "./store.ts";
 import { freeUsername } from "./username.ts";
@@ -75,7 +75,9 @@ export async function verify(c: Ctx) {
   if (p.kind === "signup") return withCookie(json({ ok: true, next: "details" }), await setPending(c, { ...p, via: "email" }));
   const u = await userByEmail(c, p.email);
   if (!u) return NO_STEP();
-  await c.env.DB.prepare("UPDATE users SET last_login = ? WHERE id = ?").bind(Math.floor(Date.now() / 1000), u.id).run();
+  const login = c.env.DB.prepare("UPDATE users SET last_login = ? WHERE id = ?").bind(Math.floor(Date.now() / 1000), u.id);
+  // came with Facebook or Microsoft: the code proved the email, so that account is linked now (oauth.ts)
+  await c.env.DB.batch([login, ...(isProvider(p.link?.p) ? linkStatements(c, u.id, p.link.p, p.link.sub, p.link.email) : [])]);
   return withCookie(json({ user: publicUser(u) }), await clearPending(c), ...(await startSession(c, u.id)), await rememberDevice(c, u.id));
 }
 
@@ -103,8 +105,8 @@ export async function finish(c: Ctx) {
   ];
   if (news) stmts.push(setList(c, p.email, true, lang, now));
   if (ticked) stmts.push(await consentRow(c, id, p.email, true, lang, now)); // else the footer form's own proof stands
-  // made after "Continue with Google": the Google account is linked from the start
-  if (p.link?.p === "google") stmts.push(...linkStatements(c, id, p.link.sub, p.link.email));
+  // made after "Continue with Google" (or Facebook, Microsoft): that account is linked from the start
+  if (isProvider(p.link?.p)) stmts.push(...linkStatements(c, id, p.link.p, p.link.sub, p.link.email));
   await c.env.DB.batch(stmts);
   keepTextsLater(c, lang, terms);
   const u = await userByEmail(c, p.email);

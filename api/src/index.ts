@@ -8,7 +8,7 @@
 import { finish, human, login, logout, me, resend, resetCode, resetFinish, start, verify } from "./account.ts";
 import { exportData } from "./export.ts";
 import { appOpened } from "./app.ts";
-import { getLinks, googleBack, googleStart, unlink } from "./google.ts";
+import { getLinks, oauthBack, oauthStart, unlink } from "./oauth.ts";
 import { fail, isLocal, json, type Ctx } from "./http.ts";
 import {
   avatarPhoto, deleteAccount, deleteCode, saveProfile, setAvatar, setContact, setCurrency, setLang, setNews, setTwofa,
@@ -52,8 +52,12 @@ const ROUTES: Record<string, Handler> = {
   "POST /account/currency": setCurrency,
   "POST /account/delete/code": deleteCode,
   "POST /account/delete": deleteAccount,
-  "GET /auth/google": googleStart,
-  "GET /auth/google/callback": googleBack,
+  "GET /auth/google": oauthStart("google"),
+  "GET /auth/google/callback": oauthBack("google"),
+  "GET /auth/facebook": oauthStart("facebook"),
+  "GET /auth/facebook/callback": oauthBack("facebook"),
+  "GET /auth/microsoft": oauthStart("microsoft"),
+  "GET /auth/microsoft/callback": oauthBack("microsoft"),
   "GET /account/links": getLinks,
   "GET /account/agreements": getAgreements,
   "GET /account/agreement": getAgreement,

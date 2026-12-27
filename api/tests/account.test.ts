@@ -166,6 +166,59 @@ test("Google signs in the account it is linked to; one tied to another member is
   assert.equal((await b.post("/account/unlink", { provider: "google" })).body.links.length, 0);
 });
 
+/** Facebook's and Microsoft's answers: who came back. */
+const others = (x: World, who: { email?: string; sub?: string }) => {
+  Object.assign(x.env as object, { FACEBOOK_CLIENT_ID: "fid", FACEBOOK_CLIENT_SECRET: "fs", MICROSOFT_CLIENT_ID: "mid", MICROSOFT_CLIENT_SECRET: "ms" });
+  const claims = { sub: who.sub ?? "s-1", aud: "mid", email: who.email, name: "Ayşe Nur Kaya" };
+  x.w.other = (url: string) =>
+    url.startsWith("https://graph.facebook.com/v27.0/oauth/access_token?") ? Response.json({ access_token: "t" })
+    : url.startsWith("https://graph.facebook.com/v27.0/me?") ? Response.json({ id: who.sub ?? "s-1", email: who.email, first_name: "Ayşe", last_name: "Kaya" })
+    : url.startsWith("https://login.microsoftonline.com/common/oauth2/v2.0/token") ? Response.json({ id_token: `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s` }) : null;
+};
+const comeBack = async (b: ReturnType<typeof browser>, p: string, query = "") => {
+  const state = new URL((await b.get(`/auth/${p}?back=/tr/${query}`)).to).searchParams.get("state");
+  return (await b.get(`/auth/${p}/callback?code=c&state=${state}`)).to;
+};
+
+for (const p of ["facebook", "microsoft"]) {
+  test(`${p}: its email alone opens no account; the code to that email does, once`, async () => {
+    const x = world(), { id } = await join(x); later(x); others(x, { email: MAIL });
+    const thief = browser(x); // says it is ayse@x.test, but cannot read her email
+    assert.match(await comeBack(thief, p), /auth_step=code/);
+    assert.equal((await thief.get("/me")).body.user, null);
+    assert.notEqual((await thief.post("/auth/verify", { code: wrong(codeIn(x)) })).status, 200);
+    assert.equal((await thief.post("/auth/finish", { birthDate: "1990-05-05", terms: TERMS })).code, "NO_STEP");
+    assert.equal((x.raw.prepare("SELECT COUNT(*) AS n FROM oauth_links").get() as { n: number }).n, 0);
+    later(x);
+    const own = browser(x);
+    assert.match(await comeBack(own, p), /auth_step=code/);
+    assert.equal((await own.post("/auth/verify", { code: codeIn(x) })).body.user.id, id);
+    const sent = x.mails.length, next = browser(x); // linked now: no code, even if the email there changes
+    others(x, { email: "new@x.test" });
+    assert.match(await comeBack(next, p), new RegExp(`auth_signed_in=${p}`));
+    assert.equal((await next.get("/me")).body.user.id, id);
+    assert.equal(x.mails.length, sent);
+  });
+  test(`${p}: a new member; without an email there is only linking; a state of another provider is refused`, async () => {
+    const x = world(), b = browser(x); others(x, { email: "can@x.test" });
+    assert.match(await comeBack(b, p, "&news=1"), /auth_step=code/);
+    assert.equal((await b.post("/auth/verify", { code: codeIn(x) })).body.next, "details");
+    assert.equal((await b.get("/me")).body.pending.firstName, "Ayşe");
+    assert.equal((await b.post("/auth/finish", { birthDate: "1990-05-05", terms: TERMS })).status, 200);
+    assert.deepEqual({ ...(x.raw.prepare("SELECT provider, subject FROM oauth_links").get() as object) }, { provider: p, subject: "s-1" });
+    others(x, { sub: "s-2" });
+    assert.match(await comeBack(browser(x), p), /OAUTH_FAILED/);
+    const { b: m } = await join(x, browser(x), "mia@x.test");
+    assert.match(await comeBack(m, p, "&link=1"), new RegExp(`auth_linked=${p}`));
+    const state = await toGoogle(b);
+    assert.match((await b.get(`/auth/${p}/callback?code=c&state=${state}`)).to, /OAUTH_STATE/);
+  });
+}
+test("a provider without its keys is off", async () => {
+  const x = world();
+  assert.match((await browser(x).get("/auth/facebook?back=/tr/")).to, /auth_error=NOT_READY/);
+});
+
 test("only our site may change anything, and only with JSON", async () => {
   const x = world(), { b } = await join(x);
   for (const origin of ["https://evil.example", "https://wizyclub.com.evil.example", "null"]) {

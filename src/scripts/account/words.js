@@ -5,6 +5,9 @@ const kit = document.getElementById("account-kit");
 /** The members API (api/, api.wizyclub.com) and Turnstile's public key (empty: no person check). */
 export const API = kit.dataset.api;
 export const TURNSTILE_KEY = kit.dataset.turnstile;
+/** The accounts a member can sign in with or link, those switched on (ACCOUNTS.providers): [id, name, logo]. */
+export const PROVIDERS = [["google", "Google", "/images/brand/google-g.svg"], ["facebook", "Facebook", "/images/brand/facebook.svg"], ["microsoft", "Microsoft", "/images/brand/microsoft.svg"]]
+  .filter(([p]) => kit.dataset.providers.split(" ").includes(p));
 /** The page's language ("en", "tr", …), for the API, and its tag for dates and country names. */
 export const LANG = kit.dataset.lang;
 export const LOCALE = document.documentElement.lang;

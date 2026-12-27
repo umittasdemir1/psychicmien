@@ -11,19 +11,19 @@ import { asPerson } from "./person.js";
 import { countryPicker, datePicker } from "./pickers.js";
 import { showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, emailInput, emailOk, field, h, modal, passwordField, passwordOk, resendLink, setErr, toast } from "./ui.js";
-import { API, LANG, LEGAL, LOCALE, t } from "./words.js";
+import { API, LANG, LEGAL, LOCALE, PROVIDERS, t } from "./words.js";
 
 /** Opened from the menu (it stays open under the window): back shows the menu again. */
 const backToMenu = () => (menu.open ? (d) => d.close() : null);
 
-/** "Continue with Google" (more providers join this row later), back to this very page afterwards. */
+/** "Continue with Google", and the others switched on, back to this very page afterwards. */
 function providerRow(news) {
   const via = (p) => {
     location.href = `${API}/auth/${p}?${new URLSearchParams({ back: location.pathname + location.search, news: news?.checked ? "1" : "0", lang: LANG })}`;
   };
-  return h("div", { class: "oauth-row" },
-    h("button", { type: "button", class: "oauth-btn", "aria-label": t("withGoogle"), title: t("withGoogle"), onclick: () => via("google") },
-      h("img", { class: "brand-mark", src: "/images/brand/google-g.svg", alt: "", width: "28", height: "28" })));
+  return h("div", { class: "oauth-row" }, ...PROVIDERS.map(([p, name, src]) =>
+    h("button", { type: "button", class: "oauth-btn", "aria-label": t("withProvider", { p: name }), title: t("withProvider", { p: name }), onclick: () => via(p) },
+      h("img", { class: "brand-mark", src, alt: "", width: "28", height: "28" }))));
 }
 
 /** Sign in / Create account. Both forms are built at once in one place, so switching tabs moves nothing. */
@@ -100,7 +100,8 @@ export function codeDialog(kind, email) {
     try {
       const r = await api("auth/verify", { code: v });
       if (r.user) { dialog.close(); showMe(r.user); toast(t("signedIn")); }
-      else { state.pending = { kind: "signup", email, via: "email" }; detailsDialog(); }
+      // the name Facebook or Microsoft gave stays
+      else { state.pending = { ...(state.pending?.email === email ? state.pending : {}), kind: "signup", email, via: "email" }; detailsDialog(); }
     } catch (e) {
       setErr(err, friendly(e));
       code.clear();
@@ -295,6 +296,6 @@ export function resetDialog(email, { known = false, adding = false, onCancel = n
 export function resume() {
   const p = state.pending;
   if (!p) return authDialog("login");
-  if (p.via === "code-sent" || p.via === "password" || (p.kind === "login" && p.via === "google")) return codeDialog(p.kind, p.email);
+  if (p.via === "code-sent" || p.via === "password" || p.kind === "login") return codeDialog(p.kind, p.email);
   return detailsDialog();
 }

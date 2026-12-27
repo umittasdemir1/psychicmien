@@ -19,10 +19,9 @@ import { asPerson } from "./person.js";
 import { countryPicker, datePicker } from "./pickers.js";
 import { avatarSrc, fullName, showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, field, h, icon, mailToggle, modal, passwordField, resendLink, segmented, setErr, toast } from "./ui.js";
-import { API, COUPONS, LANG, LANGS, LEGAL, LOCALE, MEMBERSHIP, ORDERS, t } from "./words.js";
+import { API, COUPONS, LANG, LANGS, LEGAL, LOCALE, MEMBERSHIP, ORDERS, PROVIDERS, t } from "./words.js";
 
 const me = () => state.me;
-const PROVIDERS = { google: ["Google", "/images/brand/google-g.svg"] };
 const brandImg = (src) => h("img", { class: "brand-mark", src, alt: "", width: "28", height: "28" });
 const row = (label, onclick, extra = icon("chevron-right")) => h("button", { type: "button", class: "acc-row link", onclick }, h("span", {}, label), extra);
 /** A row's count and pictures, as in the menu; saved.js fills them (drawSaved) by the row's data-saved. */
@@ -333,14 +332,14 @@ export function contactDialog({ push = false, sign } = {}) {
   if (push) pushBox.scrollIntoView({ block: "start" });
 }
 
-/** Linked accounts: Google, linked (its email under it, "Unlink") or not ("Link", which goes to Google and back here). */
+/** Linked accounts: Google and the others switched on, linked (its email under it, "Unlink") or not ("Link", which goes there and back here). */
 export function linksDialog(back = {}) {
   const { body } = modal(t("linkedAccounts"), "links-title", { size: "acct", back: (d) => { accountDialog(); } });
   const err = alertSlot(back.error || "");
   const list = h("div", { class: "acc-list links-list" });
   const link = (p) => { location.href = `${API}/auth/${p}?${new URLSearchParams({ link: "1", back: location.pathname + location.search, lang: LANG })}`; };
   const keep = (r) => { if (me()) me().links = r.links; return r; };
-  const draw = (data) => list.replaceChildren(...Object.entries(PROVIDERS).map(([p, [name, logo]]) => {
+  const draw = (data) => list.replaceChildren(...PROVIDERS.map(([p, name, logo]) => {
     const on = data?.links.find((x) => x.provider === p);
     const sub = !data ? h("small", {}, h("span", { class: "skel link-sk" })) : on ? h("small", { translate: "no" }, on.email || t("linked")) : h("small", {}, t("notLinked"));
     const btn = !data ? h("span", { class: "hashtag acc-delete acc-out skel link-btn-sk", "aria-hidden": "true" })
@@ -359,7 +358,8 @@ export function linksDialog(back = {}) {
   draw(known);
   api("account/links").then((r) => draw(keep(r))).catch((e) => { if (!known) setErr(err, friendly(e)); });
   body.append(h("div", { class: "ta-content acc" }, list, err));
-  if (back.linked && PROVIDERS[back.linked]) toast(t("linkedToast", { p: PROVIDERS[back.linked][0] }));
+  const linked = PROVIDERS.find(([p]) => p === back.linked);
+  if (linked) toast(t("linkedToast", { p: linked[1] }));
 }
 
 /** Deleting the account: what goes, then the password (members who have one) or a code from the email to confirm. */
