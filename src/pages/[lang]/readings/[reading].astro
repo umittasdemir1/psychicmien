@@ -94,7 +94,7 @@ const firstSentence = opening || [text.detail ? `${name}: ${text.detail}.` : `${
 const description = firstSentence.length > 155 ? `${firstSentence.slice(0, 152).replace(/\s+\S*$/, "")}…` : firstSentence;
 // The reading for search engines, its offer at this page's price (with the sale) and address. No aggregateRating or
 // Review yet: the reviews shown were written on the shop's former marketplace, and Google's rules forbid marking up
-// ratings gathered elsewhere (they stay visible below); the site's own reviews will be marked up when they come.
+// ratings gathered elsewhere (they stay visible below); the site gathers none of its own.
 const pageUrl = new URL(readingUrl(lang, listing), Astro.site).href;
 const productLd = {
   "@type": "Product",

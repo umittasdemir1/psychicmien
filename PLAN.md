@@ -158,7 +158,7 @@ kalktı (kullanıcının kararı, 2026-12-22).
       "e-postayla"; teslimat politikasından pazaryeri maddesi çıktı; Etsy'ye ait arayüz metinleri kalktı.
 - [ ] #17 **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (2026-12-23'te bakıldı: dizin raporu
       hâlâ 18 Aralık'a ait, adresler 22'sinde değişti; ~30 Aralık'ta yeniden). Eski adresler 301 ile yenilerine gidiyor.
-- [ ] #34 **[Ben]** Kendi yorumlarımız gelince arama motoru için yıldız (aggregateRating) eklenir.
+- [x] #34 Yapılmadan kapandı (kullanıcının kararı, 2026-12-27): sitenin kendi yorumları olmayacak, bu yüzden arama motoru için yıldız (aggregateRating) da eklenmez.
 
 ## 3d. Telegram botu: WizyClub'ı da yönetir — öncelikli (kullanıcının kararı, 2026-12-22; panelde D70)
 

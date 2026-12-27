@@ -33,7 +33,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   - **Reviews:** D1 `reviews` (migration 0013). The Etsy shop's 576 reviews were read from Etsy's API once, on
     2026-12-22, with each buyer's first name + initial ("Sarah M.") from the panel's orders, and kept for good (the
     user's choice, knowing Etsy's API terms ask for fresh or deleted data). The shop's rating is their average. The
-    site's own reviews will join them (`source` 'site'). No review markup for search engines until then: Google forbids
+    site will not gather reviews of its own (user's choice, 2026-12-27), so no review markup for search engines: Google forbids
     marking up ratings gathered on another site.
   - `scripts/sync-whop.ts` → `src/data/whop/plans.json`, in the same job (`WHOP_API_KEY`): one hidden Whop product
     and one-time plan per reading, priced at the site's sale price. Prices change only in the panel (reading price,

@@ -2,7 +2,7 @@
  * schema.org structured data (JSON-LD) shared by the pages. Only types that search engines use: the site and its
  * owner (home), breadcrumbs, a reading (Product) and a sign's daily text (Article). No ratings yet: the reviews shown
  * were written on the shop's former marketplace, and Google's review rules forbid marking up ratings gathered on
- * another site (they stay visible on the page). The site's own reviews will be marked up when they come.
+ * another site (they stay visible on the page). The site gathers none of its own.
  */
 import { SITE, SOCIAL } from "../config/site";
 import { LOCALE_META, type Locale } from "../i18n/locales";

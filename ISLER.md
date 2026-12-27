@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
+Son güncelleme: 2026-12-27 · Açık iş: 20 · Sıradaki yeni numara: 78
 
 ## Senin işlerin
 
@@ -24,7 +24,6 @@ Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
-- [ ] **34. Google'da yıldızlar:** Sitenin kendi yorumları gelince.
 - [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır).
 - [ ] **45. Bing bildirimi:** Bing yeni anahtarı kabul etti mi, birkaç gün sonra Bing'de görünüyor muyuz.
 
@@ -44,6 +43,7 @@ Son güncelleme: 2026-12-26 · Açık iş: 21 · Sıradaki yeni numara: 78
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **34. Google'da yıldızlar** (2026-12-27): Yapılmadan kapandı; sitenin kendi yorumları olmayacak (senin kararın).
 - [x] **77. Whop'taki şartlar yenilendi** (2026-12-26): Kullanım Şartları'nın yeni PDF'ini sen yükledin.
 - [x] **57. Sitede bildirim ikonu (zil)** (2026-12-26): Yayında; sen de telefonunda baktın.
 - [x] **61. Uygulamayı kaç kişi kurdu** (2026-12-26): Panelde WizyClub → Üyeler: kurulu cihaz sayısı ve hangi üyenin uygulamayı ne zaman açtığı.
