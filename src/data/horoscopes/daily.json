@@ -1676,6 +1676,10 @@
      "cancer": {
       "title": "hay cariño, pero falta atención",
       "body": "Hablar de lo importante entre interrupciones no sirve."
+     },
+     "scorpio": {
+      "title": "hay un gasto que no te toca pagar",
+      "body": "Si lo adelantaste, pregunta cuándo te lo devuelven."
      }
     },
     "en": {
@@ -2300,6 +2304,10 @@
      "virgo": {
       "title": "the work you put off is nearly done",
       "body": "Don't set aside a whole day before you see what's left."
+     },
+     "sagittarius": {
+      "title": "you get a low-pressure invite",
+      "body": "Would you say yes if it were just for the evening?"
      }
     },
     "ar": {
@@ -2434,6 +2442,10 @@
      "scorpio": {
       "title": "seninle olmak istemediğini söylüyor",
       "body": "Kararı net, konuyu yeniden açmana gerek yok."
+     },
+     "sagittarius": {
+      "title": "partnerin sözünü tutmanı istiyor",
+      "body": "Fikrin değiştiyse, o üstüne düşeni yapmadan söyle."
      }
     },
     "es": {
