@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 description: "What {site} collects, why, who handles it for us, how long we keep it and your rights. No ads, no selling of your data."
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 {site} ({domain}) offers personal tarot, psychic and coffee cup readings. This page explains, in plain language, what we collect, why, and what you can do about it. It sits alongside our [Terms of service]({terms}), [Disclaimer]({disclaimer}) and [Refund policy]({refunds}). **We do not sell your data and we do not show ads.**
@@ -35,7 +35,7 @@ An account is optional: everything on the site works without one. If you create 
 - **The texts you accepted**: when you create an account you accept our terms of service and privacy policy, and before each payment our terms, refund and delivery policies. We keep a record of each acceptance (the texts as they read that day and the sentence you ticked, when, your name, the IP address and its approximate place, and the browser and device you used; for a payment, as our payment provider saw them), shown under *Your account › Agreements*.
 - **Your paid membership**, if you have one: your plan, the days it starts, renews and ends, your payments, and the readings opened and used. We keep the **name and relationship status** you give for the Compass Reading while your membership runs, so that we do not ask each time; we delete them when it ends. Your earlier orders may be taken into account when your reading is prepared, so as not to repeat the same things.
 
-**Sign in with Google.** If you choose it, Google tells us your Google account's identifier, email address and name, so we can link it to your account. We never see your Google password. You can unlink it at any time.
+**Sign in with Google or Microsoft.** If you choose one, that company tells us your account's identifier there, its email address and your name, so we can link it to your account. We never see your password there. You can unlink it at any time.
 
 **Cookies for members.** Signing in sets only the cookies the account needs, none for advertising or tracking: a session cookie and a "signed in" marker and one with what the menu shows of you (your username, name and picture), so it appears at once on every page (for 30 days, or until you sign out), a short one while you create an account (30 minutes), one that remembers a browser you have signed in on, so we can ask for codes less often (1 year), and one that remembers you passed the person check (1 day).
 
@@ -94,7 +94,7 @@ We work with a small number of service providers, each only for its own task:
 - **Hosting, security and accounts:** the provider that serves the site, keeps member accounts, protects them with the person check and counts visits without cookies.
 - **Payments:** the payment provider described above.
 - **Email:** the provider that delivers our emails and our email inbox.
-- **Sign in with Google:** Google, only if you choose to use it.
+- **Sign in with Google or Microsoft:** Google or Microsoft, only if you choose to use it.
 - **AI:** for the free dream readings and, as described above, to prepare your reading.
 - **Messaging:** the service through which order details and readings reach us.
 

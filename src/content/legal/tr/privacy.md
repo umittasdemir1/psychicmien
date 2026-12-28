@@ -1,7 +1,7 @@
 ---
 title: "Gizlilik politikası"
 description: "{site} neleri, neden topluyor, verileri bizim için kim işliyor, ne kadar saklıyoruz ve hakların neler. Reklam yok, verin satılmaz."
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 {site} ({domain}), kişiye özel tarot, medyumluk ve kahve falı okumaları sunar. Bu sayfa neleri topladığımızı, nedenini ve bu konuda neler yapabileceğini sade bir dille anlatır. [Kullanım şartları]({terms}), [Sorumluluk reddi]({disclaimer}) ve [İade politikası]({refunds}) ile birlikte geçerlidir. **Verilerini satmayız ve reklam göstermeyiz.**
@@ -35,7 +35,7 @@ Hesap açmak isteğe bağlıdır: sitedeki her şey hesapsız da çalışır. He
 - **Kabul ettiğin metinler:** hesap açarken kullanım şartlarımızı ve gizlilik politikamızı, her ödemeden önce de kullanım şartlarımızı, iade ve teslimat politikalarımızı kabul edersin. Her kabulün kaydını (metinlerin o günkü hâli ve işaretlediğin cümle, ne zaman, adın, IP adresin ve yaklaşık konumu, kullandığın tarayıcı ve cihaz; bir ödemede bunları ödeme sağlayıcımızın gördüğü hâliyle) tutarız; *Hesabın › Sözleşmeler* bölümünde görünür.
 - **Ücretli üyeliğin**, varsa: paketin, başlangıç, yenilenme ve bitiş günleri, ödemelerin, açılan ve kullandığın okumalar. Pusula Okuması için verdiğin **adı ve ilişki durumunu** üyeliğin sürdükçe saklarız ki her seferinde yeniden sormayalım; üyelik bitince sileriz. Okuman hazırlanırken, aynı şeyleri tekrarlamamak için önceki siparişlerin dikkate alınabilir.
 
-**Google ile giriş.** Seçersen Google bize, hesabına bağlayabilmemiz için Google hesabının kimliğini, e-posta adresini ve adını iletir. Google şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
+**Google ya da Microsoft ile giriş.** Birini seçersen o şirket bize, hesabına bağlayabilmemiz için oradaki hesabının kimliğini, e-posta adresini ve adını iletir. Oradaki şifreni asla görmeyiz. Bağlantıyı istediğin zaman kaldırabilirsin.
 
 **Üyeler için çerezler.** Giriş yaptığında yalnızca hesabın gerektirdiği çerezler kullanılır; reklam ya da izleme çerezi yoktur: bir oturum çerezi ve bir "giriş yapıldı" işareti ve menünün senden gösterdiklerini (kullanıcı adın, adın ve resmin) her sayfada hemen gösterebilmek için bunları tutan bir çerez (30 gün ya da çıkış yapana kadar), hesap açarken kısa süreli bir çerez (30 dakika), daha seyrek kod isteyebilmemiz için giriş yaptığın tarayıcıyı hatırlayan bir çerez (1 yıl) ve kişi doğrulamasını geçtiğini hatırlayan bir çerez (1 gün).
 
@@ -94,7 +94,7 @@ Az sayıda hizmet sağlayıcıyla çalışırız; her biri yalnızca kendi işi 
 - **Barındırma, güvenlik ve hesaplar:** siteyi sunan, üye hesaplarını tutan, onları kişi doğrulamasıyla koruyan ve ziyaretleri çerezsiz sayan sağlayıcı.
 - **Ödemeler:** yukarıda anlatılan ödeme sağlayıcısı.
 - **E-posta:** e-postalarımızı ileten ve gelen kutumuzu barındıran sağlayıcı.
-- **Google ile giriş:** Google, yalnızca kullanmayı seçersen.
+- **Google ya da Microsoft ile giriş:** Google ya da Microsoft, yalnızca kullanmayı seçersen.
 - **Yapay zekâ:** ücretsiz rüya yorumları ve yukarıda anlatıldığı gibi okumanın hazırlanması için.
 - **Mesajlaşma:** sipariş bilgilerinin ve okumaların bize ulaştığı hizmet.
 

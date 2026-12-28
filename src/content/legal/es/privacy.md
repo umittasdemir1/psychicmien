@@ -1,7 +1,7 @@
 ---
 title: "Política de privacidad"
 description: "Qué recoge {site}, por qué, quién trata los datos por nosotros, cuánto tiempo los guardamos y tus derechos. Sin anuncios y sin vender tus datos."
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 {site} ({domain}) ofrece lecturas personales de tarot, videncia y taza de café. Esta página explica, con palabras sencillas, qué datos recogemos, por qué y qué puedes hacer al respecto. Va junto con nuestras [Condiciones del servicio]({terms}), nuestro [Aviso legal]({disclaimer}) y nuestra [Política de reembolso]({refunds}). **No vendemos tus datos ni mostramos anuncios.**
@@ -35,7 +35,7 @@ La cuenta es opcional: todo el sitio funciona sin ella. Si creas una, guardamos:
 - **Los textos que aceptas**: al crear una cuenta aceptas nuestras condiciones de uso y nuestra política de privacidad, y antes de cada pago nuestras condiciones y las políticas de reembolso y de entrega. Guardamos un registro de cada aceptación (los textos tal como estaban ese día y la frase que marcaste, cuándo, tu nombre, la dirección IP y su ubicación aproximada, y el navegador y el dispositivo que usaste; en un pago, tal como los vio nuestro proveedor de pagos), visible en *Tu cuenta › Acuerdos*.
 - **Tu membresía de pago**, si la tienes: tu plan, los días en que empieza, se renueva y termina, tus pagos y las lecturas abiertas y usadas. Guardamos el **nombre y la situación sentimental** que das para la Lectura Brújula mientras dure tu membresía, para no preguntártelo cada vez; los borramos cuando termina. Al preparar tu lectura se pueden tener en cuenta tus pedidos anteriores para no repetir lo mismo.
 
-**Iniciar sesión con Google.** Si lo eliges, Google nos comunica el identificador, el correo y el nombre de tu cuenta de Google, para vincularla a tu cuenta. Nunca vemos tu contraseña de Google. Puedes desvincularla cuando quieras.
+**Iniciar sesión con Google o Microsoft.** Si eliges uno, esa empresa nos comunica el identificador, el correo y el nombre de tu cuenta allí, para vincularla a tu cuenta. Nunca vemos tu contraseña de esa cuenta. Puedes desvincularla cuando quieras.
 
 **Cookies para miembros.** Al iniciar sesión solo se usan las cookies que la cuenta necesita, ninguna de publicidad ni de seguimiento: una cookie de sesión y una marca de "sesión iniciada" y una con lo que el menú muestra de ti (tu nombre de usuario, nombre e imagen), para que aparezca al instante en cada página (30 días, o hasta que cierres sesión), una breve mientras creas la cuenta (30 minutos), una que recuerda un navegador donde ya iniciaste sesión, para pedirte códigos con menos frecuencia (1 año), y una que recuerda que pasaste la verificación de persona (1 día).
 
@@ -94,7 +94,7 @@ Trabajamos con pocos proveedores de servicios, cada uno solo para su tarea:
 - **Alojamiento, seguridad y cuentas:** el proveedor que sirve el sitio, guarda las cuentas de los miembros, las protege con la verificación de persona y cuenta las visitas sin cookies.
 - **Pagos:** el proveedor de pagos descrito arriba.
 - **Correo electrónico:** el proveedor que entrega nuestros correos y aloja nuestra bandeja de entrada.
-- **Inicio de sesión con Google:** Google, solo si eliges usarlo.
+- **Inicio de sesión con Google o Microsoft:** Google o Microsoft, solo si eliges usarlo.
 - **IA:** para las interpretaciones de sueños gratuitas y, como se explica arriba, para preparar tu lectura.
 - **Mensajería:** el servicio por el que nos llegan los datos de los pedidos y las lecturas.
 

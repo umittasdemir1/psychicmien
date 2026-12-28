@@ -84,7 +84,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 - [x] #60 **[Ben]** (bitti 2026-12-24) Açılıştan 5 sn sonra sağ üstte uygulama kartı, ekran görüntüleriyle (`AppCard.astro`).
 - [ ] #62 **[Sen + Ben]** Gelecek planı (kullanıcı, 2026-12-24): Roamless üzerinden +1 ABD telefon numarası; müşteri destek aramaları, SMS ve
       doğrulama işlemleri için. WhatsApp Cloud API ayrıca değerlendirilecek.
-- [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Kod yayında, kapalı; anahtarlar bekleniyor: `FACEBOOK-MICROSOFT-GIRIS.md`. [Üyelik 7.4]
+- [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Kalan: Facebook anahtarları, `FACEBOOK-MICROSOFT-GIRIS.md`; açılınca gizlilik politikasına da eklenir. [Üyelik 7.4]
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
 

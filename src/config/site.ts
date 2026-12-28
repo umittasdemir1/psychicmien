@@ -122,7 +122,7 @@ export const ACCOUNTS = {
   enabled: true,
   // "Continue with …" buttons, in this order: "google", "facebook", "microsoft"; one goes in once its keys are in the
   // members API (api/src/oauth.ts)
-  providers: ["google"] as string[],
+  providers: ["google", "microsoft"] as string[],
   api: import.meta.env?.DEV ? "http://localhost:8787" : "https://api.wizyclub.com",
   // in dev, Cloudflare's test key that always passes (api/.dev.vars holds its test secret)
   turnstileKey: import.meta.env?.DEV ? "1x00000000000000000000AA" : "0x4AAAAAAG4zAzE5Oc-Hmas-",

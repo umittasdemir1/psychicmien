@@ -1,7 +1,7 @@
 # Facebook ve Microsoft ile giriş: anahtarları alma
 
-Bu, işler listesindeki **38 numaralı iş**. Kod hazır ve yayında, ama kapalı: anahtarlar gelmediği için sitede şimdilik
-yalnızca Google düğmesi görünüyor. Aşağıdaki adımlar senin, gerisi Claude'un.
+Bu, işler listesindeki **38 numaralı iş**. Microsoft 28 Aralık 2026'da açıldı; Facebook'un
+anahtarları bekleniyor. Aşağıdaki adımlar senin, gerisi Claude'un.
 
 Son güncelleme: 28 Aralık 2026. Microsoft ve Meta ekranlarını arada bir değiştiriyor; bir düğmenin adı burada yazandan
 farklıysa en yakın olanı seç, emin olamazsan ekran görüntüsü at.
