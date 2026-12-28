@@ -69,6 +69,8 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 |---|---|
 | Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; siteye ilk pinler çıkınca eklenir) |
 
+Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`).
+
 ## 7. Pinterest pinleri
 
 34 pin (22 büyük kart, 12 burç): `social/pinterest/pins/`, toplu yükleme dosyası `social/pinterest/pins.csv`, ikisi de

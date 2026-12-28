@@ -23,6 +23,10 @@ const readingRedirects = () =>
     return from.flatMap((f) => [`/${lang}/readings/${f} ${to} 301`, `/${lang}/readings/${f}/ ${to} 301`]);
   }));
 
+// Short addresses for our social profiles, which show a link whole: /ig is the site, with the words that say where the
+// visit came from (src/scripts/site/source.js). 302, so where they lead can change.
+const shortLinks = ["/ig", "/ig/"].map((from) => `${from} /?utm_source=instagram&utm_medium=bio 302`);
+
 // Legal pages that have their own text, as "lang:page" (src/content/legal/{lang}/{page}.md); the others show the
 // English text, noindex, so they stay out of the sitemap.
 const legalTexts = (() => {
@@ -135,7 +139,7 @@ export default defineConfig({
       name: "reading-redirects",
       hooks: {
         "astro:build:done": ({ dir }) => {
-          const lines = readingRedirects();
+          const lines = [...shortLinks, ...readingRedirects()];
           if (lines.length > 2000) throw new Error(`_redirects: ${lines.length} rules, Cloudflare takes 2000`);
           writeFileSync(new URL("_redirects", dir), `${lines.join("\n")}\n`);
         },
