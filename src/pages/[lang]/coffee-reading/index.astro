@@ -38,7 +38,7 @@ const articleLd = {
 const some = (c?.symbols ?? []).slice(0, 8);
 ---
 
-<Base lang={lang} title={g.ui.coffeeSeoTitle} description={g.ui.coffeeSeoDescription} path="coffee-reading">
+<Base article lang={lang} title={g.ui.coffeeSeoTitle} description={g.ui.coffeeSeoDescription} path="coffee-reading">
   <script slot="head" type="application/ld+json" set:html={ldGraph(...[articleLd, howToLd, crumbsLd].filter(Boolean) as object[])} />
   <!-- One flowing page, read from the top like the legal pages. -->
   <div class="screen guide-page">

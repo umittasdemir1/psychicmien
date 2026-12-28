@@ -62,7 +62,7 @@ const sections: [string, string | undefined][] = [
 ];
 ---
 
-<Base lang={lang} title={title} description={description} path={`tarot-cards/${slug}`}>
+<Base article lang={lang} title={title} description={description} path={`tarot-cards/${slug}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
   <!-- One flowing page, read from the top like the legal pages: the card, its meanings, the way on. -->
   <div class="screen guide-page">

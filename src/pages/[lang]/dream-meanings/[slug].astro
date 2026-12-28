@@ -66,7 +66,7 @@ const related: Dream[] = dream ? book.related(dream.id) : [];
 const updated = new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${book.updated}T00:00:00Z`));
 ---
 
-<Base lang={lang} title={title} description={description} path={path} alternates={letter ? [lang] : LOCALES} switchPath={letter ? "dream-meanings" : path}>
+<Base article lang={lang} title={title} description={description} path={path} alternates={letter ? [lang] : LOCALES} switchPath={letter ? "dream-meanings" : path}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(ld, breadcrumbLd(Astro.site, crumbs))} />
   <div class="screen guide-page">
     <section class="page-hero">

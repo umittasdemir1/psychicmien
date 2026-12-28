@@ -43,9 +43,12 @@ interface Props {
   /** Checkout pages: the header shows the logo alone (no announcement, pages, search or menu) and there is no footer,
    * so nothing leads the buyer away from paying. No trademark notice there either (user's choice, 2026-12-18). */
   bare?: boolean;
+  /** A page to read (a card, a sign, a dream): told to other sites as an article, so Pinterest shows its title and
+   * description under a pin (rich pins; a reading's own Product markup does the same with its price). */
+  article?: boolean;
 }
 
-const { lang, title, path, switchPath = path, image, alternates = LOCALES, bare = false } = Astro.props;
+const { lang, title, path, switchPath = path, image, alternates = LOCALES, bare = false, article = false } = Astro.props;
 const description = fitDescription(Astro.props.description);
 const t = useT(lang);
 const meta = LOCALE_META[lang];
@@ -114,7 +117,7 @@ const fontPreload = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:locale" content={meta.tag} />
     <meta property="og:image" content={shareImage} />
     {!image && <meta property="og:image:width" content="1200" />}

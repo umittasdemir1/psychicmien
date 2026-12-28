@@ -65,7 +65,7 @@ const articleLd = text && now ? {
 } : null;
 ---
 
-<Base lang={lang} title={t("seo.sign.title", { sign: name })} description={description} path={`horoscope/${sign}`}>
+<Base article lang={lang} title={t("seo.sign.title", { sign: name })} description={description} path={`horoscope/${sign}`}>
   <script slot="head" type="application/ld+json" set:html={ldGraph(...(articleLd ? [articleLd, crumbsLd] : [crumbsLd]))} />
   <div class="screen guide-page">
   <section class="page-hero">

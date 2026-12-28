@@ -79,6 +79,10 @@ Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satı
 Günde 3 pin, 29 Aralık 2026 - 9 Ocak 2027; bağlantılarda `utm_source=pinterest`. Resimler bu repodan okunur: hepsi
 yayınlanana kadar silinmez, yeri değişmez.
 
+Zengin pinler (28 Aralık): kart, burç, rüya ve kahve sayfaları Pinterest'e "makale" olarak kendini anlatıyor (`Base.astro` → `article`),
+okumalar fiyatıyla "ürün" olarak (zaten vardı). Pinterest etiketi ve Dönüşüm API'si kurulmadı: ikisi de reklam ölçümü için, ziyaretçi verisi
+gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözüne ters düşer. Reklam verilirse yeniden bakılır.
+
 ## 8. Sıradaki pinler (#79)
 
 İlk 34 pin 9 Ocak 2027'de bitiyor; yenileri 10 Ocak'tan başlar, günde 2-3. Sıra (Claude'un önerisi):
