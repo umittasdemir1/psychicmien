@@ -20,7 +20,7 @@ type Accounts = { en?: string; es?: string; tr?: string; ar?: string; ru?: strin
 export const SOCIAL: Record<"instagram" | "facebook" | "pinterest" | "x" | "tiktok" | "youtube" | "snapchat" | "telegram", Accounts> = {
   instagram: { en: "https://www.instagram.com/wizyclub/" },
   facebook: {},
-  pinterest: {},
+  pinterest: { en: "https://www.pinterest.com/wizyclub/" },
   x: {},
   tiktok: {},
   youtube: {},
