@@ -1,7 +1,7 @@
 # WizyClub: iş listesi
 
 Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen yeter** ("16'yı yap", "39'u kapat").
-Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
+Ayrıntılar [plan.md](plan.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 

@@ -1,16 +1,16 @@
 # WizyClub (psychicmien repo)
 
 Static, multilingual site that sells Mien's (PsychicMien's) readings itself, paid on the site (Whop). It stands on its
-own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next: live-psychic affiliates and an email list. The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: move what is done to `docs/bitenler.md`, add what is agreed). Decisions and current state: `docs/durum.md` (read both first).
+own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next: live-psychic affiliates and an email list. The whole plan, every open task in order, on one page: `plan.md` (keep it current: move what is done to `docs/bitenler.md`, add what is agreed). Decisions and current state: `docs/durum.md` (read both first).
 
-**`ISLER.md`** (repo root, Turkish; user's choice, 2026-12-23) is the user's own short, numbered list of the same open
-tasks; they ask for work by its number ("16'yı yap"). Every open item in `PLAN.md` carries that number (`#16`). Change both
+**`isler.md`** (repo root, Turkish; user's choice, 2026-12-23) is the user's own short, numbered list of the same open
+tasks; they ask for work by its number ("16'yı yap"). Every open item in `plan.md` carries that number (`#16`). Change both
 files in the same commit: a finished task leaves both for `docs/bitenler.md` (its short line with the date on top of "Kısa liste", its
-`PLAN.md` entry, ticked, under "Ayrıntılar"), so the two hold only open work; a new one takes the next free number in both; the date, open count and next number at the top are kept right. A number never
-changes and is never used again. In `ISLER.md` one plain sentence per task, no technical words.
+`plan.md` entry, ticked, under "Ayrıntılar"), so the two hold only open work; a new one takes the next free number in both; the date, open count and next number at the top are kept right. A number never
+changes and is never used again. In `isler.md` one plain sentence per task, no technical words.
 
-**Documents** (user's rule, 2026-12-28: names in one tidy order). The root holds only `ISLER.md`, `PLAN.md`, `AGENTS.md`, `CLAUDE.md` and
-`README.md`. All else is in `docs/`, short lower-case Turkish names, words joined by `-`, no accents: `durum.md`, `bitenler.md`, `plan/` (how a part
+**Documents** (user's rule, 2026-12-28: names in one tidy order). The root holds only `isler.md`, `plan.md` and `readme.md`, and
+`AGENTS.md` and `CLAUDE.md`, the only names in capitals (the tools look for exactly these). All else is in `docs/`, short lower-case Turkish names, words joined by `-`, no accents: `durum.md`, `bitenler.md`, `plan/` (how a part
 was built: payment, accounts, memberships), `icerik/` (what the texts rest on: SEO, dreams, tarot), `cizim/` (picture prompts), `hesap/` (social, Meta,
 Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screenshots the user drops in the root are never committed.
 

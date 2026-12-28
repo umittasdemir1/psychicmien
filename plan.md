@@ -3,7 +3,7 @@
 Son güncelleme: 2026-12-28. Yalnız açık işler burada. Biten iş `[x]` olarak [docs/bitenler.md](docs/bitenler.md)'ye, kendi
 bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/durum.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
-**#numara** = işin [ISLER.md](ISLER.md)'deki numarası (kısa liste, kullanıcı oradan takip eder); iki dosya birlikte güncellenir.
+**#numara** = işin [isler.md](isler.md)'deki numarası (kısa liste, kullanıcı oradan takip eder); iki dosya birlikte güncellenir.
 
 Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/plan/odeme.md) · [Ödeme: sıradakiler](docs/plan/odeme-sonraki.md) ·
 [Üyelik](docs/plan/uyelik.md) · [SEO / GEO](docs/icerik/seo.md) · [Durum ve kararlar](docs/durum.md)

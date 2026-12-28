@@ -1,10 +1,10 @@
 # WizyClub: biten işler
 
-Açık işler: [ISLER.md](../ISLER.md) (kısa) ve [PLAN.md](../PLAN.md) (ayrıntılı). Bir iş bitince iki dosyadan buraya taşınır, en yenisi üstte.
+Açık işler: [isler.md](../isler.md) (kısa) ve [plan.md](../plan.md) (ayrıntılı). Bir iş bitince iki dosyadan buraya taşınır, en yenisi üstte.
 
 ## Kısa liste
 
-Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
+Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
 - [x] **21. İlk hafta: üyelik** (2026-12-28): Hata yok, girişler çalışıyor, kod e-postaları gelen kutusuna düşüyor.
 - [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `docs/hesap/meta.md` dosyasında.
@@ -68,7 +68,7 @@ Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
 
 ## Ayrıntılar
 
-`PLAN.md`'nin bölümlerine göre, yapıldığı günkü notlarıyla.
+`plan.md`'nin bölümlerine göre, yapıldığı günkü notlarıyla.
 
 ### 1. Şimdi: senin kararların
 

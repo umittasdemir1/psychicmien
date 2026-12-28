@@ -167,10 +167,10 @@ caching. Remaining:
 - [x] P1 Tarot card meanings (22 × 5), coffee reading guide and symbols, sign profiles, "which reading" quiz (2026-12-22)
 - [x] P1 Dream dictionary (2026-12-22): ~1,200 dreams, letter pages, 178 dreams × 5 languages with their own page
   ("… what does it mean?" titles, descriptions ≤ 160 characters, 8 versions, related dreams, update day in the page,
-  Article data and sitemap); grows from Search Console demand, 50–100 pages a month (PLAN.md)
+  Article data and sitemap); grows from Search Console demand, 50–100 pages a month (plan.md)
 - [ ] P1 Pinterest + social profiles, `sameAs`
 - [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic); shared saved data
-  file (2026-12-18). Open: CWV check (PLAN.md 6)
+  file (2026-12-18). Open: CWV check (plan.md 6)
 - [x] P1 First read of Search Console, Bing AI Performance and Web Analytics together (2026-12-23, below)
 
 ## First read (2026-12-23)

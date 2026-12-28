@@ -90,7 +90,7 @@ doğrulaması istiyor. Hangisinin geçerli olduğu, deneme sayacı güncelleninc
    Bu çalışmadan düğme açılmaz.
 2. `src/config/site.ts` → `ACCOUNTS.providers` listesine `"facebook"` eklenir.
 3. Beş dilde gizlilik politikasına (`src/content/legal/*/privacy.md`) Facebook eklenir, tarihi yenilenir.
-4. 38 numara `PLAN.md` ve `ISLER.md`'de kapatılır.
+4. 38 numara `plan.md` ve `isler.md`'de kapatılır.
 
 ## Kaynaklar
 

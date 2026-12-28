@@ -1,6 +1,6 @@
 # Status and decisions
 
-Last updated: 2026-12-23. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/plan/odeme.md`,
+Last updated: 2026-12-23. Open tasks, in order: `plan.md` (repo root). Plans: `docs/plan/odeme.md`,
 `docs/plan/odeme-sonraki.md`, `docs/plan/uyelik.md`, `docs/icerik/seo.md`. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
@@ -78,7 +78,7 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## To do
 
-The open tasks, all plans together and in order: `PLAN.md` at the repo root. The list below is the history.
+The open tasks, all plans together and in order: `plan.md` at the repo root. The list below is the history.
 
 1. Design review on real phones and desktop; tune spacing, copy and images from feedback.
 2. Done: Share & Save links use the shop subdomain (`https://psychicmien.etsy.com/listing/{id}/{slug}`), applied in
@@ -155,7 +155,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       (`/dream-meanings/`), newsletter without an account, and the members' dream reader (round WizyClub button on
       every page, chat window, one AI reading a day on gpt-6-luna, nothing stored; it opens by itself on dream pages on
       wide screens, a bubble invites on phones). Open: the privacy policy still says readings' questions never go to
-      automated systems, though the panel's AI drafts send them (PLAN.md).
+      automated systems, though the panel's AI drafts send them (plan.md).
    8f. Done 2026-12-22: new menus (Readings, Astrology, Explore) and footer (most visited links from Cloudflare Web
       Analytics, social icons still without links), one newsletter list for the form and the members' switch (migration
       0018), Wizy redefined (`api/src/wizy.ts`), the home page's lower parts only as tall as their content.
