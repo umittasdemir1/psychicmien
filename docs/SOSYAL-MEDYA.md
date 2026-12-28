@@ -97,7 +97,7 @@ gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözün
 - İlgili aramalar: zodiac signs ships (burç çiftleri), tarot wallpaper, tarot aesthetic, 2027 vision board. Yaklaşan ilk gün Sevgililer Günü.
 
 **Hazır (28 Aralık):** 1 ve 2. sıra, 12 pin: `social/pinterest/lists/`, yükleme dosyası `social/pinterest/lists.csv`, çizen
-`scripts/make-lists.mjs`. İlk pinlerin yanında günde bir, 30 Aralık - 10 Ocak, 19:00.
+`scripts/make-lists.mjs`. İlk pinlerin yanında günde bir, 30 Aralık - 10 Ocak, 19:00. 28 Aralık'ta yüklendi: bu dosya da yeniden yüklenmez.
 
 **Sıra** (hepsini Claude çizer):
 1. **On iki burç tek resimde (6-8 pin):** en zor huyu, kim kiminle, sevince ne yapar, kızınca ne yapar, neyi affetmez, bir kelimeyle.
