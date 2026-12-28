@@ -118,7 +118,7 @@
   },
   "cow": {
    "name": "İnek",
-   "meaning": "İnek, düzenli olarak bakım vermek ve hayatı dengesinde tutan alışkanlıklar konusunda ne hissettiğini yansıtabilir. Otlamasını izliyorsan telaşsız hâli sana iyi geliyor olabilir. Onu beslemekten sen sorumluysan değer verdiğin bir şeyin iyi durumda kalması için ne kadar düzenli ilgi gerektiğini fark ediyor olabilirsin."
+   "meaning": "Rüyada besili inek görmek bolluk içinde geçecek bir yıl, zayıf inek ise kıtlık ve dar geçim demektir. İnek sağan ya da sütünü içen helal para kazanır, bekârsa varlıklı biriyle evlenir. İneğin eve girmesi berekete, evden kaçması elden çıkan kazanca işaret eder. Kovalayan ya da boynuz vuran inek işinden edecek bir üstüne yorulur. Sarı inek hastalığa, siyah inek mevkiye delalet eder; inek satan işini kaybeder."
   },
   "coworker": {
    "name": "İş arkadaşı",
@@ -166,7 +166,7 @@
   },
   "crow": {
    "name": "Karga",
-   "meaning": "Karga, genellikle gözden kaçan şeyleri fark eden yanını yansıtabilir. Sesi durmadan dikkatini çekiyorsa seni rahatsız eden ya da adını koymakta zorlandığın bir düşünceyi bir süredir bir kenara itiyor olabilirsin. Tedirginlikten çok merak duyuyorsan bildiğin bir şeye başka türlü bakmak hoşuna gidiyor olabilir."
+   "meaning": "Rüyada karga görmek, yalancı ve kötü niyetli bir insana işaret eder. Karganın ötmesi kötü haber, eve girmesi aileye fitne sokacak birinin varlığı demektir. Karga kovaladığını gören kişi düşmanından kurtulur, karga yakalayan ise hayırsız bir kazanç elde eder."
   },
   "crowd": {
    "name": "Kalabalık",
@@ -338,7 +338,7 @@
   },
   "bird": {
    "name": "Kuş",
-   "meaning": "Rüyada kuş görmek, kendine daha çok alan açma ya da tanıdık bir soruna başka bir açıdan bakma isteğini yansıtabilir. Bir kuşun uçuşunu izlemek sana ferahlık verebilir ya da senin de bir yerlere gitme isteğini uyandırabilir. Kuşu elinde tutuyorsan, onu korumak mı yoksa bırakmak mı istediğine dikkat et."
+   "meaning": "Rüyada kuş görmek haber, kısmet ve rızıktır. Uçan kuş yolculuğa ya da uzaktan gelecek müjdeye, eve giren kuş misafire ve berekete işaret eder. Eline kuş konan ya da kuş yakalayan para kazanır, elindeki kuşu kaçıran fırsatı elinden kaçırır. Renkli kuş güzel bir eşe, siyah kuş can sıkacak bir habere yorulur. Ölü kuş görmek ise yarım kalan sevinç ve işte kayıp demektir."
   },
   "bird-nest": {
    "name": "Kuş yuvası",
@@ -538,7 +538,7 @@
   },
   "book": {
    "name": "Kitap",
-   "meaning": "Rüyada kitap, geçmişinle ilgili bir konu ya da şu an vermeye çalıştığın bir karar gibi, anlamak istediğin bir şeyi yansıtabilir. Rahatça okuyabiliyorsan bir şey kafanda netleşmeye başlamış olabilir. Sürekli kaldığın yeri kaybediyorsan düşünmek için biraz daha zamana ihtiyacın olabilir."
+   "meaning": "Kitap, rüyada hayırlı haber, ilim ve güç demektir; eline kitap alan kişi sözü dinlenen bir makama gelir. Kitap okumak derdin bitmesine, kapalı kitap saklanan bir sırra, açık kitap duyulacak habere işaret eder. Kitap satın alan faydalı bir dost edinir. Yırtılan ya da yanan kitap itibar kaybına ve kötü habere yorulur. Kitabını kaybeden kişi eline geçen fırsatı kaçırır."
   },
   "bookcase": {
    "name": "Kitaplık",
@@ -630,7 +630,7 @@
   },
   "bridge": {
    "name": "Köprü",
-   "meaning": "Rüyada köprü, tanıdığın bir durumla henüz alışmakta olduğun bir durum arasında kalmanın nasıl hissettirdiğini yansıtabilir. Köprüden biriyle geçmek, kimin desteğine güvendiğini düşündürebilir. Yolun ortasında durmaksa ne kadar ilerlemek istediğine karar vermeden önce geriye bir kez daha bakmak istediğini anlatabilir."
+   "meaning": "Rüyada köprüden geçmek sıkıntıdan kurtulup murada ermektir. Köprüyü sağ salim geçen kişi büyük birinden destek görür, işi ve itibarı yükselir. Sağlam taş köprü güvenilir bir insana, ahşap ya da sallanan köprü sözünde durmayan birine işaret eder. Köprünün yıkılması yarı yolda kalan işe ve kesilen yardıma yorulur. Köprüden düşen kişi mevkisinden olur, köprünün ortasında duran bekâr ise evlilik kararında gecikir."
   },
   "broken-glass": {
    "name": "Kırık cam",
@@ -718,7 +718,7 @@
   },
   "clothes": {
    "name": "Kıyafet",
-   "meaning": "Kıyafetler, bir ortamda kendini olduğun gibi göstermenin ne kadar rahat hissettirdiğini yansıtabilir. Sana yakıştığını değil, seni yansıttığını hissettiğin bir kıyafet, kendini açıklamak zorunda kalmamanın rahatlığını anlatabilir. Dışarı çıkmadan önce sürekli üstünü değiştiriyorsan, kendini nasıl göstereceğine karar vermeden önce başkalarının senden ne beklediğini kestirmeye çalışıyor olabilirsin."
+   "meaning": "Rüyada yeni elbise giymek itibar, evlilik ve bolluk demektir. Beyaz kıyafet temiz isme ve hayırlı habere, yeşil kıyafet nasibe, kırmızı kıyafet kadın için sevince işaret eder; siyah, giymeye alışkın olmayana üzüntü getirir. Kirli ve yırtık giysi yoksulluğa, borca ve ortaya dökülen sırra yorulur. Elbisesini çıkaran ya da çaldıran kişi mevkisinden olur. Kıyafet yıkamak ise barışmaya ve aklanmaya delalet eder."
   },
   "cloud": {
    "name": "Bulut",
@@ -762,7 +762,7 @@
   },
   "divorce": {
    "name": "Boşanma",
-   "meaning": "Boşanma rüyası, bir zamanlar sana uyan bir rolden ya da anlaşmadan uzaklaşmanın uyandırdığı karışık duyguları yansıtabilir. Bu rüya illa ilişkinle ilgili olmak zorunda değil. Hem rahatlıyor hem üzülüyorsan, bir değişikliğin senin için doğru olup yine de bir kayıp duygusu bırakabileceğini fark ediyor olabilirsin."
+   "meaning": "Rüyada boşanmak mevki, ortak ya da para kaybına işaret eder; işi olan işinden ayrılır, tüccar ortağıyla yolunu ayırır. Karısını bir kez boşayan hasta ise iyileşir, üç kez boşayan geri dönüşü olmayan bir ayrılık yaşar. Kötü bir evlilikte boşanmak refaha çıkmak demektir. Bekârın boşandığını görmesi bekârlığın bitmesine yorulur. Anne babanın boşanması ise evde miras ya da mal kavgasına delalet eder."
   },
   "dizziness": {
    "name": "Baş dönmesi",
@@ -790,11 +790,11 @@
   },
   "donkey": {
    "name": "Eşek",
-   "meaning": "Eşek, başkalarının pek fark etmediği bir yükü sürekli taşımanın sana nasıl hissettirdiğini yansıtabilir. Eşek yürümeye yanaşmıyorsa, her şeye evet demeye artık pek istekli olmadığını fark edebilirsin. Onun yanında ağır ağır yürüyorsan, bir işi hızlı değil özenli yapmaktan duyduğun gururu hissediyor olabilirsin."
+   "meaning": "Rüyada eşek görmek kişinin talihini ve geçimini anlatır: semiz eşek para, cılız eşek yoksulluk demektir. Eşeğe binen yavaş da olsa işini yürütür, eşekten düşen parasız kalır. Eşeğin anırması kötü haber ve ağzı bozuk birinin iftirasıdır. Eşek satın alan rızkını garantiye alır, eşeği ölen kişi geçim kapısını kaybeder. Isıran ya da tepen eşekse iyilik görmüş birinden gelecek nankörlüktür."
   },
   "door": {
    "name": "Kapı",
-   "meaning": "Kapı, hayatına neyi alacağına karar verirken ne kadar söz sahibi olduğunu hissettiğini yansıtabilir. Kilitli bir kapı, izin almak zorunda kalmanın verdiği sıkıntıyı hatırlatabilir. Kapıyı kapatınca rahatlıyorsan, başkalarına ne zaman vakit ayıracağına kendin karar vermek sana iyi geliyor olabilir."
+   "meaning": "Rüyada açık kapı görmek kısmetin açılması ve rızık, kapalı kapı ise geciken murat demektir. Yeni bir kapı yaptıran ya da takan kişi evlenir. Kapıyı çalıp içeri alınan duasına karşılık bulur, düşmanına üstün gelir. Kapının sökülmesi eşten ayrılığa, yanması ya da kırılması evin büyüğünün başına gelecek musibete işaret eder. Dar kapıdan geniş yere çıkan dertten ferahlığa çıkar."
   },
   "doorbell": {
    "name": "Kapı zili",
@@ -806,7 +806,7 @@
   },
   "dove": {
    "name": "Beyaz güvercin",
-   "meaning": "Güvercin, gerginlik beklediğin bir durumda daha yumuşak bir yaklaşım görme isteğini yansıtabilir. Bir güvercin ürkmeden sana yaklaşıyorsa, birinin sana güvenmesi hoşuna gidiyor olabilir. Güvercini salıvermek, bir anlaşmazlığın her ayrıntısını çözmek zorunda olmadığını hissetmenin verdiği rahatlığı anlatabilir."
+   "meaning": "Beyaz güvercin rüyada sevgi, sadakat ve sevindirici haberdir. Eline ya da omzuna güvercin konan kişi özlediğinden haber alır, bekârsa namuslu biriyle nişanlanır. Pencereye konan güvercin mektup ve misafirdir. Güvercin besleyenin dostu çok olur; kanadını kırpan, eşini eve hapseder. Güvercinin uçup gitmesi ayrılık, ölü güvercin ise eşler arasında kopan bağ demektir."
   },
   "dragon": {
    "name": "Ejderha",
@@ -934,7 +934,7 @@
   },
   "butterfly": {
    "name": "Kelebek",
-   "meaning": "Kelebek, alışmaya başladığın bir değişimi yansıtabilir. Yakınına konduğunu izliyorsan, kendindeki yeni bir yanı kimseye açıklamadan keşfetmek hoşuna gidiyor olabilir. Onu yakalamaya çalışıp duruyorsan, bu değişimin seni nereye götürdüğünü daha net bilmek istiyor olabilirsin."
+   "meaning": "Rüyada kelebek görmek kısa sürecek bir sevince, süslü ama kararsız bir insana işaret eder. Eve giren renkli kelebek güzel bir haber ya da misafir getirir. Kelebek yakalayan kişi gönül verdiğiyle yakınlaşır, ancak bu ilişki uzun sürmez. Beyaz kelebek nişan ve düğün, siyah kelebek acı haber demektir. Ateşin etrafında dönen kelebek, kendi eliyle başını belaya sokan kişiye yorulur."
   },
   "button": {
    "name": "Düğme",
@@ -974,7 +974,7 @@
   },
   "camel": {
    "name": "Deve",
-   "meaning": "Rüyandaki deve, ara vermeden ne kadar yük taşımaya alıştığını yansıtabilir. Deveye binip kuru toprakta düzenli bir tempoyla ilerliyorsan, elindekilerle yoluna devam edebileceğine güveniyor olabilirsin. Deve durup bir daha yürümüyorsa, ne kadar yorulduğunu yeni fark ediyor olabilirsin."
+   "meaning": "Rüyada deve görmek yolculuğa, sabra ve büyük bir insana işaret eder; deveye binen uzun bir yola çıkar ya da hacca gider. Deve sahibi olmak mal ve mevki demektir, deve sürüsü bereketli bir kazanca yorulur. Kovalayan ya da saldıran deve güçlü bir düşman ve hastalık getirir. Deveden düşen kişi fakirleşir. Devenin eve girmesi hastası olan evde tehlikeye, ötekilerde misafire delalet eder."
   },
   "camera": {
    "name": "Fotoğraf makinesi",
@@ -998,7 +998,7 @@
   },
   "candle": {
    "name": "Mum",
-   "meaning": "Rüyandaki bir mum, hemen cevap bulmaktansa bir şeye sakince kulak vermeye ihtiyacın olduğunu düşündürebilir. Mum yakmak, pek vakit ayırmadığın bir anıya ya da duyguya gösterdiğin özeni yansıtabilir. Alevi koruyorsan, o anı biraz daha kendine saklamak istiyor olabilirsin."
+   "meaning": "Rüyada yanan mum görmek hayırlı evlat, ilim ve düğün demektir. Mum yakan bekâr evlenir, evli olanın evine sevinç girer. Alevi parlak ve dik olan mum uzun ömre ve aydınlığa çıkan işe, titreyen alev nazara ve dedikoduya işaret eder. Yanan mumun sönmesi hastalığa, mevki kaybına ya da bir ölüm haberine yorulur. Çok sayıda mum kalabalık bir davettir; yanmamış mum ise geciken kısmettir."
   },
   "candy": {
    "name": "Şekerleme",
@@ -1018,7 +1018,7 @@
   },
   "car": {
    "name": "Araba",
-   "meaning": "Rüyandaki araba, nereye gittiğin ve hangi hızla ilerlediğin konusunda ne kadar söz sahibi hissettiğini yansıtabilir. Arabayı sürmek, yolculuğa bağlı olarak özgürleştirici de gelebilir, yorucu da. Direksiyonda başkası varsa, kontrolü bırakmanın rahatlığıyla yönü kendin belirleme isteğin arasında kalmış olabilirsin."
+   "meaning": "Rüyada araba görmek makam, itibar ve yol demektir. Yeni ve temiz bir arabaya binen kişinin mevkisi yükselir, bekâr ise iyi bir evlilik yapar. Arabayı kendi süren işlerini yoluna koyar, başkasının sürdüğü arabada giden onun sözüne uyar. Bozulan ya da yolda kalan araba yarım kalan işe, kaza yapan araba para kaybına ve gözden düşmeye yorulur. Araba satmak mevki kaybıdır, kırmızı araba ise bir muradın gerçekleşmesine işaret eder."
   },
   "car-accident": {
    "name": "Araba kazası",
@@ -1078,7 +1078,7 @@
   },
   "crying": {
    "name": "Ağlama",
-   "meaning": "Rüyada ağlamak, içine attığın üzüntüyü, rahatlamayı ya da hayal kırıklığını hissetmene alan açabilir. Gözyaşlarını saklıyorsan, başkalarının nasıl tepki vereceğinden kaygılanıyor olabilirsin. Ağladıktan sonra hafiflediysen, duygunu açıklamaktan çok, onu yaşamaya izin vermek sana iyi gelmiş olabilir."
+   "meaning": "Rüyada sessizce ağlamak ferahlık ve sevinç demektir; gözyaşı döken kişinin sıkıntısı biter, beklediği iyi haber gelir. Bağıra çağıra, dövünerek ağlamak ise tam tersine çıkar ve o eve musibet getirir. Gözü dolduğu hâlde yaşı akmayan helal para kazanır, gözünden kan gelen yaptığı bir işe pişman olur. Ölmüş birinin ardından ağıt yakmak ailede yeni bir üzüntüye yorulur."
   },
   "crystal": {
    "name": "Kristal",
@@ -1126,7 +1126,7 @@
   },
   "date-fruit": {
    "name": "Hurma",
-   "meaning": "Rüyada hurma yemek, küçük bir ikramın verdiği keyfi ya da sana evini hatırlatan bir yiyeceğin sıcaklığını çağrıştırabilir. Biri sana hurma uzatıyorsa, ikramı rahatça mı aldın, yoksa çekindin mi? Bu küçük an, sana gösterilen bir inceliği kabul etmenin ne kadar kolay geldiğini yansıtabilir."
+   "meaning": "Rüyada hurma görmek helal rızık, ilim ve mirastır. Taze hurma yiyen kişi güzel söz işitir, hasta ise şifa bulur, bekâr ise iyi huylu biriyle evlenir. Tek bir hurma alan hamile kadının oğlu olur. Hurmayı çekirdeğiyle yemek helale haram karıştırmaya, kurtlu hurma sıkıntılı paraya işaret eder. Hurma saklayan mal biriktirir, dağıtan hayır işler; hurma ağacı ise soylu ve cömert bir insana yorulur."
   },
   "dating": {
    "name": "Buluşma",
@@ -1166,7 +1166,7 @@
   },
   "debt": {
    "name": "Borç",
-   "meaning": "Rüyada borç, birine zamanını, bağlılığını ya da bir iyiliğin karşılığını borçlu hissetmenin ağırlığını yansıtabilir. Borcunun ne kadar olduğunu hesaplayamıyorsan, ne yapsan yeterli olacağını bilmeden bir yükümlülük hissi taşıyor olabilirsin."
+   "meaning": "Rüyada borçlu olmak, yerine getirilmemiş bir söz ya da ihmal edilmiş ibadet demektir. Borcunu ödeyen kişi dertten kurtulur, akrabasına yardım eder ve rahata erer. Borç isteyen geçim darlığı çeker, borç veren ya iyilik eder ya da verdiğinin peşinde koşar. Alacaklının kapıya dayanması düşmanın üstün gelmesine yorulur. Borcu silinen kişi ise umduğundan büyük bir affa ve ferahlığa kavuşur."
   },
   "deer": {
    "name": "Geyik",
@@ -1334,7 +1334,7 @@
   },
   "father": {
    "name": "Baba",
-   "meaning": "Rüyanda babanı görmek, birinin sana yol göstermesine ya da kural koymasına nasıl karşılık verdiğini ve ciddiye alınma isteğini düşündürebilir. Önemli olan onun yanında nasıl hissettiğin. Birlikte geçirdiğiniz sakin bir an, değer verdiğin bir yakınlığı yansıtabilir. Tartışmanız ise kendi kararlarını verme ihtiyacını hatırlatabilir."
+   "meaning": "Rüyada babayı görmek hayır, dayanak ve yerine gelecek bir istek demektir. Gülümseyen baba müjde verir, kızgın ya da üzgün baba kişinin gittiği yolun yanlış olduğunu bildirir. Babasından bir şey alan rızka kavuşur, babasıyla kavga eden parasını kaybeder. Babanın öldüğünü görmek ona uzun ömür, görene ise desteksiz kalmak diye yorulur. Ölmüş babanın verdiği söz ya da öğüt olduğu gibi çıkar."
   },
   "father-in-law": {
    "name": "Kayınpeder",
@@ -1426,7 +1426,7 @@
   },
   "cheese": {
    "name": "Peynir",
-   "meaning": "Rüyandaki peynir, bildiğin küçük keyiflerin sana verdiği rahatlığı yansıtabilir. Bir parça peyniri paylaşmak, anı özel kılmak için uğraşmadan yanında rahat edebildiğin birini aklına getirebilir. Daha önce tatmadığın bir peynir ikram ediliyorsa, yeniliğin çekiciliğiyle bildiğin şeyin rahatlığını tartıyor olabilirsin."
+   "meaning": "Rüyada taze peynir görmek kolay gelen helal paradır; peynir yiyen kişi ticaretten kâr eder, bolluk içinde bir yıl geçirir. Kuru ve eski peynir yolculukta kazanılan az paraya işaret eder. Ekmekle peynir yemek ölçülü geçim, kimi tabirlerde ise birden gelen ve çabuk geçen hastalıktır. Peynir satın almak ev geçindirecek bir işe, küflü peynir haram karışmış kazanca yorulur."
   },
   "cherry": {
    "name": "Kiraz",
@@ -1454,7 +1454,7 @@
   },
   "childbirth": {
    "name": "Doğum",
-   "meaning": "Rüyanda doğum yapmak, kendine sakladığın bir fikri ya da kararı ortaya koymak için harcadığın çabayı yansıtabilir. Başkaları da bunu öğrendiğinde senden neler gerektireceğini düşünüyor olabilirsin. Sonrasında hissettiğin rahatlık ya da belirsizlik, bu değişiklikte senin için en önemli olan şeyi anlamana yardımcı olabilir."
+   "meaning": "Rüyada doğum yapmak sıkıntıdan kurtulmak, yükün hafiflemesi demektir. Kız çocuğu doğurduğunu gören kadın ferahlık ve berekete kavuşur, erkek çocuğu doğuran üzüntü çeker. Hamile kadın rüyasında kız görürse oğlu, oğlan görürse kızı olur diye yorulur. Sancısız doğum beklenmedik paraya, zor doğum uzayan işe işaret eder. Bekâr kızın doğurması evliliğe, erkeğin doğurması borçtan ya da hastalıktan kurtulmaya delalet eder."
   },
   "jaguar": {
    "name": "Jaguar",
@@ -1658,7 +1658,7 @@
   },
   "eagle": {
    "name": "Kartal",
-   "meaning": "Rüyanda bir kartal görmek, bir duruma biraz uzaktan bakıp asıl neyin önemli olduğunu görmek istediğini düşündürebilir. Kartalın tepende dönüp durmasını izlemek, seni fazlasıyla meşgul eden ayrıntılardan uzaklaşmanın verdiği rahatlığı yansıtabilir. Onunla birlikte uçuyorsan, kendi yönünü seçebilmenin tadını çıkarıyor olabilirsin."
+   "meaning": "Kartal, güç, mevki ve başa geçen kişi demektir. Yüksekten uçan kartalı gören makam sahibi olur, kartal yakalayan güçlü bir insanı yanına çeker. Üstüne konan kartal devlet kapısından gelecek kazançtır. Kartalın pençesiyle yaralanan ise büyük birinin zulmüne uğrar ya da uzun süren bir hastalığa tutulur. Kartal öldüren düşmanını yener, kartalın kapıp göğe çıkardığı kişi uzak ve dönüşü zor bir yola gider."
   },
   "ear": {
    "name": "Kulak",
@@ -1666,7 +1666,7 @@
   },
   "earrings": {
    "name": "Küpe",
-   "meaning": "Rüyanda küpe görmek, seni yansıtan küçük bir ayrıntıyı seçmenin verdiği keyfi anlatabilir. Birinin sana hediye ettiği küpeleri takıyorsan, o kişinin seni görme biçiminde hoşuna giden bir şey aklına gelebilir. Küpenin tekini kaybetmek, insanların karşısına çıkmaya neredeyse hazırken küçük bir eksik yüzünden kendini tam toparlayamamış hissetmenin can sıkıntısını yansıtabilir."
+   "meaning": "Rüyada küpe takmak kadına süs, sevgi ve çocuk; bekâr kıza ise nişan getirir. Altın küpe zenginlik ve kısmet, gümüş küpe iyi ahlaklı bir eştir; hediye küpe alan kişi güzel bir söz işitir. Küpenin tekini kaybetmek eşle arada soğukluğa, kırılması bozulan nişana yorulur. Erkek küpe takarsa kendisine yakışmayan bir işe girer. Hamile kadın altın küpeyi oğluna, gümüş küpeyi kızına yorar."
   },
   "earthquake": {
    "name": "Deprem",
@@ -1838,7 +1838,7 @@
   },
   "beard": {
    "name": "Sakal",
-   "meaning": "Rüyanda sakal görmek, özellikle kendini olduğundan daha olgun, özgüvenli ya da hayatı daha oturmuş biri gibi göstermen gerektiğini hissediyorsan, nasıl görünmek istediğini düşündürebilir. Bir gecede sakalının çıkması, bu beklentinin ne kadar ansızın ortaya çıktığını yansıtabilir. Sakalını kesmen ise bu görünüm olmadan nasıl hissedeceğini merak ettiğini düşündürebilir."
+   "meaning": "Sakal, rüyada erkeğin itibarı, malı ve sözünün ağırlığıdır. Gür ve siyah sakal zenginliğe, düzgün ve orta boy sakal saygınlığa işaret eder; göbeğe kadar uzayan sakal ise borç ve sıkıntı demektir. Sakalı beyazlayan kişi parasını kaybetse de hürmet görür. Sakalın dökülmesi ya da yolunması malın ve şerefin gitmesidir. Kadının kendini sakallı görmesi kocasından uzak kalmasına veya evin yükünü tek başına taşımasına yorulur."
   },
   "bed": {
    "name": "Yatak",
@@ -1902,7 +1902,7 @@
   },
   "flower": {
    "name": "Çiçek",
-   "meaning": "Çiçek, aklın genellikle başka yerdeyken güzel bir şeyi fark etmenin verdiği sevinci yansıtabilir. Sana çiçek verilmesi, takdir edilmenin sana nasıl hissettirdiğini ve bu jestin ihtiyacına karşılık verip vermediğini düşündürebilir. Solmuş bir çiçek, geride kalan güzel bir anı özlemenin hüznünü yansıtabilir."
+   "meaning": "Çiçek, rüyada sevinç, övgü ve kısa ömürlü mutluluktur. Taze çiçek toplayan kişi sevdiğinden güzel haber alır, çiçek hediye edilen bekâra talip çıkar. Beyaz çiçek nişana, sarı çiçek hastalığa, kırmızı çiçek tutkulu ama gürültülü bir sevdaya yorulur. Solan çiçek biten aşk ve boşa giden emektir. Mevsimi dışında açan çiçek beklenmedik bir para, saksıdaki çiçek evdeki huzur demektir."
   },
   "fly": {
    "name": "Uçmak",
@@ -1974,7 +1974,7 @@
   },
   "garden": {
    "name": "Bahçe",
-   "meaning": "Bahçe, hayatında azar azar ilgilendiğin şeylerin sana nasıl hissettirdiğini yansıtabilir. Bir bitkiyi sulamak, ilgilenmekten hoşlandığın bir şeyi aklına getirebilir. Yabani otlar canını sıkıyorsa, yapılacak işlerin ayırabileceğin zamandan fazla olduğunu hissediyor olabilirsin."
+   "meaning": "Rüyada yemyeşil, meyveli bir bahçe görmek hayırlı bir eş, çocuk ve bol kazançtır. Bahçesini sulayan karısıyla iyi geçinir, meyve toplayan emeğinin karşılığını alır. Tanınmayan geniş bir bahçede dolaşmak hasta için ahirete, sağlıklı kişi için gönül rahatlığına yorulur. Kuruyan, viran olan bahçe boşanma ve işsizliktir. Bahçede yılan görmek evin içine sızmış bir düşmanı haber verir."
   },
   "love": {
    "name": "Aşk",
@@ -2102,7 +2102,7 @@
   },
   "laughing": {
    "name": "Gülmek",
-   "meaning": "Rüyada gülmek, bir durumu o kadar da ciddiye almayı bıraktığında hissettiğin rahatlamayı yansıtabilir. Olmadık bir anda gülüyorsan, dile getirmekte zorlandığın bir rahatsızlığı gizlemeye çalışıyor olabilirsin. Başkalarının sana gülmesi ise yanlış anlaşılma ya da herkesin gözü önünde kalma korkunu hatırlatabilir."
+   "meaning": "Rüyada kahkahayla gülmek üzüntüye yorulur; ne kadar çok gülünürse keder o kadar büyük olur. Sessizce tebessüm etmek ise tam tersine müjde ve kabul olan dilektir. Hamile kadının gülümsemesi oğlana işarettir. Başkasının hâline gülen kişi aynı duruma düşer, kendisine gülündüğünü gören dedikoduya uğrar. Ölmüş birinin gülerek gelmesi ise onun yerinin iyi olduğunu haber verir."
   },
   "laundry": {
    "name": "Çamaşır",
@@ -2274,7 +2274,7 @@
   },
   "meat": {
    "name": "Et",
-   "meaning": "Rüyada et görmek, hoşuna giden bir şeye duyduğun isteği ya da başkalarının senden sevmeni beklediği bir şey karşısındaki rahatsızlığını yansıtabilir. Sevdiğin bir yemeği paylaşmak, başkalarının yanında kendin gibi olabilmenin keyfini hatırlatabilir. Eti yemek istemiyorsan kendi tercihini daha açık dile getirmeyi istiyor olabilirsin."
+   "meaning": "Rüyada pişmiş et yemek kolay kazanç, çiğ et ise hastalık, dedikodu ve mal kaybıdır. Çiğ et yiyen başkasının arkasından konuşur ya da kendi malından olur. Kızarmış et emekle gelen paradır; et suyu ve haşlama hastaya şifa getirir. Kasaptan et almak eve girecek derde, eti başkalarına dağıtmak mirasın bölünmesine yorulur. Deve ve sığır eti kazanç, kokmuş et haram maldır."
   },
   "medal": {
    "name": "Madalya",
@@ -2306,7 +2306,7 @@
   },
   "mirror": {
    "name": "Ayna",
-   "meaning": "Rüyada ayna görmek, kendine ne kadar yakından baktığını ve başkalarının seni görmesinin sana nasıl hissettirdiğini düşündürebilir. Yansımanı yadırgamak, henüz alışamadığın bir değişimi hatırlatabilir. Aynaya bakmaktan kaçınmak, kendini yargılamaktan ya da başkalarının seni yargılamasından yorulduğunu yansıtabilir."
+   "meaning": "Rüyada aynaya bakmak evlilik, makam ve itibarla tabir edilir: bekâr olan evlenir, eşi uzakta olan ona kavuşur. Parlak bir aynada yüzünü güzel gören kişinin sözü geçer, çirkin görenin başı derde girer. Paslı ya da buğulu ayna uzayıp giden bir sıkıntıdır, aynayı silip parlatamayan o sıkıntıdan çıkamaz. Kırık ayna görmek eşten ayrılığa ve ihanete yorulur. Hamile kadının aynaya bakması kız çocuğuna, makam sahibinin bakması görevden alınmaya delalet eder."
   },
   "miscarriage": {
    "name": "Düşük yapma",
@@ -2406,7 +2406,7 @@
   },
   "goat": {
    "name": "Keçi",
-   "meaning": "Rüyada keçi görmek, özellikle başkaları yöntemini tuhaf bulduğunda bir işte sebat etmenin sana nasıl hissettirdiğini düşündürebilir. Dik bir yamaçta keçinin ayağını basacak yer bulmasını izlemek, küçük ve kararlı adımlarla ilerleyebileceğine duyduğun güveni yansıtabilir. Yerinden kıpırdamayan bir keçi, kimsenin geri adım atmak istemediği bir anlaşmazlığı hatırlatabilir."
+   "meaning": "Rüyada keçi görmek inatçı bir insan ve emekle kazanılan maldır. Keçi sütü içen hastalıktan kalkar ya da para için evlenir. Keçi sürüsü olan kişi çevresine söz geçirir, keçi satın alan sağlam bir iş kurar. Siyah keçi düşmanlık, beyaz keçi eli açık bir kadın, boynuzlayan keçi ise sırrını öğrenmiş bir rakiptir. Dağda gezen keçiyi tutamayan ise o yıl istediğini elde edemez."
   },
   "goblin": {
    "name": "Hobgoblin",
@@ -2458,7 +2458,7 @@
   },
   "house": {
    "name": "Ev",
-   "meaning": "Rüyanda gördüğün ev, hayatının farklı alanlarının bir arada nasıl durduğunu yansıtabilir. Daha önce hiç görmediğin bir oda, yeni yeni keşfettiğin bir ilgi alanını ya da yeteneğini aklına getirebilir. Odalar dar geliyorsa, bugün olduğun kişiye hayatında daha çok yer açmak istiyor olabilirsin."
+   "meaning": "Rüyada ev görmek, erkek için eş, bekâr için evlilik, herkes için dünya malı demektir. Yeni ve geniş bir eve giren fakirse zenginleşir, zenginse malı artar. Ev yaptırmak hayırlı bir işe ya da evlenmeye yorulur. Eski, yıkık ev geçim sıkıntısı getirir; duvarı çöken evden büyük bir kayıp çıkar. Tanımadığı karanlık ve ıssız bir eve kapanan hastanın hastalığı ağırlaşır, o evden çıkan derdinden kurtulur."
   },
   "house-demolition": {
    "name": "Ev yıkımı",
@@ -2674,7 +2674,7 @@
   },
   "onion": {
    "name": "Soğan",
-   "meaning": "Rüyanda soğan görmek, ilk başta göründüğü kadar basit olmayan bir meseleyi nasıl ele aldığını yansıtabilir. Soğanı soymak, meseleyi yavaş yavaş anlamaya başlamanı hatırlatabilir. Doğrarken gözlerin yaşarıyorsa, sıradan bir işin bile beklemediğin bir duyguyu nasıl ortaya çıkarabildiğini fark ediyor olabilirsin."
+   "meaning": "Rüyada soğan görmek gizli kalmış bir işin ortaya çıkmasıdır. Çiğ soğan yiyen dedikoduya karışır, haram paraya el uzatır ve pişman olur. Pişmiş soğan yemek günahtan dönmek ve az ama temiz kazanç demektir. Soğan soyarken ağlayan kişi yakınından gelen bir sözle üzülür. Soğan soymak birine yaltaklanmaya, soğan satın almak ise yolculuktan eli dolu dönmeye yorulur."
   },
   "opossum": {
    "name": "Opossum",
@@ -2742,7 +2742,7 @@
   },
   "moon": {
    "name": "Ay",
-   "meaning": "Rüyanda ay, hayat biraz sakinleştiğinde daha kolay fark ettiğin duygulara dikkatini çekebilir. Parlak bir ay, bir şeyin senin için netleşmeye başladığı hissini yansıtabilir. Bulutların ardındaki ay ise bir konuda güçlü duygular hissettiğin ama nedenini henüz anlayamadığın bir döneme denk gelebilir."
+   "meaning": "Ay, rüyada devlet büyüğü, âlim ya da güzel yüzlü bir eş demektir. Dolunay görmek muradın olması ve şöhrettir, hilal görmek doğacak erkek çocuk ve yeni başlayan hayırlı bir iştir. Ayı kucağına alan ya da evine girdiğini gören bekâr evlenir. Ay tutulması bir büyüğün makamdan düşmesine, evde hastalığa yorulur. Batan ay kaybolan destek, kana boyanan ay ise kargaşa getirir."
   },
   "mopping": {
    "name": "Yer silmek",
@@ -2758,7 +2758,7 @@
   },
   "mosque": {
    "name": "Cami",
-   "meaning": "Rüyanda cami görmek, inanç, bir topluluğa ait olmak ya da durup soluklanabileceğin bir yer bulmakla ilgili duygularını aklına getirebilir. Cami sana tanıdık geliyorsa, rüyadaki anlamı kendi anılarından geliyor olabilir. Orada hoş karşılandığını hissetmek aidiyet duygusunu, nerede duracağını bilememek ise bir gruptaki yerinden emin olamayışını yansıtabilir."
+   "meaning": "Rüyada camiye girmek korkudan kurtulmak, güvene ve huzura ermektir. Camide namaz kılan kişinin duası kabul olur, bekârsa saliha biriyle nikâh kıyar. Cami yaptıran hayırda öne geçer, akrabasını bir araya toplar ve düşmanını yener. Caminin yıkılması o yerde sevilen bir din büyüğünün ölümüdür. Kapısı kapalı cami tıkanan işe, camide uyumak ise bir musibetin savuşturulmasına yorulur."
   },
   "mosquito": {
    "name": "Sivrisinek",
@@ -2770,7 +2770,7 @@
   },
   "mother": {
    "name": "Anne",
-   "meaning": "Rüyanda anneni görmek, birinin sana göz kulak olması, sana yanlışını söylemesi ya da senden bir başkasına bakmanı istemesiyle ilgili duygularını hatırlatabilir. Rüyanda annenin yanında daha çok kendin gibi mi hissediyorsun, yoksa fark etmeden eski bir rolüne mi dönüyorsun? Bu fark, rüyanın neyle ilgili olduğunu anlamana yardımcı olabilir."
+   "meaning": "Rüyada anneyi görmek ferahlık, dua ve berekettir; başı dertte olan kişi annesini görürse o dertten çıkar. Annesine sarılan sevdiklerine kavuşur, elini öpen hayır duası alır. Ağlayan ya da hasta anne evde huzursuzluk ve geçim darlığı getirir. Annesiyle tartışan kişinin işleri ters gider. Ölmüş annenin güler yüzle gelmesi muradın olacağına, küs gelmesi unutulan bir vasiyete yorulur."
   },
   "mother-in-law": {
    "name": "Kayınvalide",
@@ -2778,7 +2778,7 @@
   },
   "mountain": {
    "name": "Dağ",
-   "meaning": "Rüyanda dağ görmek, senin için önemli olan ama şu sıralar seni zorlayan bir hedefi yansıtabilir. Tırmanıyorsan, bu çabanın sana iyi mi geldiğine yoksa seni durmadan mı zorladığına dikkat et. Zirveden geriye bakıyorsan, düzenli bir çabanın ardından ne kadar yol aldığını fark ediyor olabilirsin."
+   "meaning": "Rüyada dağ görmek büyük bir insan, yüksek mevki ve zor bir hedeftir. Dağın tepesine çıkan muradına erer, yarı yolda kalan işini bitiremez. Kolay tırmanılan dağ çabuk gelen başarı, sarp dağ ise uzun emek demektir. Dağdan düşmek mevki ve para kaybına yorulur; yeşil, sulu dağ dindar ve cömert bir büyüğü, çıplak kaya zalim birini gösterir. Dağın yıkılması ise o yerde sözü geçen birinin ölümüdür."
   },
   "mountain-lion": {
    "name": "Puma",
@@ -2838,7 +2838,7 @@
   },
   "necklace": {
    "name": "Kolye",
-   "meaning": "Rüyanda kolye görmek, yanında taşıdığın bir bağı, anıyı ya da rolü yansıtabilir. Biri sana kolye veriyorsa, onu kabul etmenin sana nasıl hissettirdiğine dikkat et. Değer gördüğünü hissedebilirsin. Ya da kolyeyi takmanın, karşılamak isteyip istemediğinden emin olmadığın bir beklentiyi beraberinde getirdiğini düşünebilirsin."
+   "meaning": "Rüyada kolye takmak kadına sevgi ve itibar, erkeğe omuzlarına yüklenen bir görev getirir. Altın ya da taşlı kolye büyük makama ve varlıklı bir evliliğe işarettir. İnci kolye dinine bağlı, güzel huylu evlattır. Boynu sıkan ağır kolye altından kalkılamayan sorumluluğa yorulur. Kolyenin kopması ayrılık ve bozulan söz, kaybolması emanete sahip çıkamamak, hediye gelmesi ise nişan demektir."
   },
   "needle": {
    "name": "İğne",
@@ -2866,7 +2866,7 @@
   },
   "hair": {
    "name": "Saç",
-   "meaning": "Rüyada saç, başkalarının seni nasıl görmesini istediğini ve bunda ne kadar söz sahibi olduğunu hissettiğini yansıtabilir. Saçın her zamankinden farklı görünüyorsa, rüya kendini başka türlü görmeyi denediğin bir alan olabilir. Bu değişim sana özgürlük mü veriyor, yoksa başkasının sana yakıştırdığı bir görünüme bürünmüş gibi mi hissediyorsun?"
+   "meaning": "Rüyada gür ve uzun saç görmek mala, ömre ve kadın için güzelliğe, kocasının sevgisine işaret eder. Saçın dökülmesi para ve itibar kaybıdır, avuç avuç dökülmesi üst üste gelen dert demektir. Saçını kesen erkek borcundan kurtulur, saçı zorla kesilen kadın kocasıyla bozuşur. Beyaz saç erkekte saygınlığa, gençte sıkıntıya yorulur. Dolaşık saç çözülmeyen işe, taranmış saç rahata delalet eder."
   },
   "hair-falling-out": {
    "name": "Saç dökülmesi",
@@ -3034,7 +3034,7 @@
   },
   "honey": {
    "name": "Bal",
-   "meaning": "Rüyada bal, acele etmeden tadını çıkarmak istediğin bir keyfi yansıtabilir. Biri balını seninle paylaşıyorsa, gösterdiği incelik sana özellikle anlamlı gelmiş olabilir. Bal dokunduğun her şeye yapışıyorsa, sevdiğin bir şeyin senden beklediğinden fazlasını istemeye başladığını fark ediyor olabilirsin."
+   "meaning": "Rüyada bal görmek bol rızık, şifa ve güzel haber demektir. Bal yediğini gören kişi rahat ve bereketli günlere kavuşur, hastaysa iyileşir. Petekten bal almak helal ve zahmetsiz kazançtır, süzme bal ise emekle gelir. Balı başkasına ikram eden sözüyle sevilir, dökülen bal elden kaçan kısmete yorulur. Bal arısı ise çalışkan ve hayırlı bir insana delalet eder."
   },
   "hornet": {
    "name": "Eşek arısı",
@@ -3050,7 +3050,7 @@
   },
   "hospital": {
    "name": "Hastane",
-   "meaning": "Rüyada hastane, bakıma ihtiyaç duymanın ya da bir süreliğine işleri başkasına bırakmanın sana nasıl hissettirdiğini yansıtabilir. Biri seninle ilgilensin diye beklemek, göz ardı edildiğini hissettiğin bir zamanı hatırlatabilir. Seninle özenle ilgilenilmesi ise isteyebilmeyi dilediğin desteğin nasıl bir şey olduğunu gösterebilir."
+   "meaning": "Rüyada hastaneye yatmak, bitmesi vakit alacak bir derde düşmek demektir; hastaneden çıkan kişi borcundan ve hastalığından kurtulur. Hasta ziyaretine giden sevap kazanır, uzaktaki bir yakınından haber alır. Boş hastane atlatılmış tehlikedir. Kalabalık koridorda sıra beklemek geciken bir işe yorulur. Hasta biri kendini hastanede sağlam görürse şifası yakındır; ameliyat olan, sırrını açığa vurur."
   },
   "hotel": {
    "name": "Otel",
@@ -3086,7 +3086,7 @@
   },
   "ship": {
    "name": "Gemi",
-   "meaning": "Gemi, zaman alan bir değişim karşısında ne hissettiğini yansıtabilir. Dümen sendeyse, daha çok kararı kendin vermeye hazır hissediyor olabilirsin. Dalgalı sularda yolcuysan, işlerin gidişinde ne kadar söz hakkın olduğunu düşünüyor olabilirsin."
+   "meaning": "Rüyada gemiye binmek dertten, hastalıktan ve korkudan kurtulmaktır. Sakin denizde ilerleyen gemi kârlı ticaret ve hayırlı yolculuk, limana yanaşan gemi beklenen paradır. Fırtınaya tutulan gemi büyük birinin öfkesine uğramaya yorulur. Gemisi batan kişi malını ya da mevkisini kaybeder, yüzerek kıyıya çıkan sonunda kurtulur. Karada duran gemi ise uzayan sıkıntı ve ilerlemeyen iştir."
   },
   "ship-cabin": {
    "name": "Kamara",
@@ -3486,7 +3486,7 @@
   },
   "rooster": {
    "name": "Horoz",
-   "meaning": "Horoz, artık dile getirmeye hazır olduğun bir konuyu yansıtabilir. Ötüşü canını sıkıyorsa sen daha hazır olmadan bir başkasının tempoyu belirlediğini hissediyor olabilirsin. Ötüşünü duymak hoşuna gidiyorsa beklediğin bir şeyin sonunda başlaması seni rahatlatmış olabilir."
+   "meaning": "Rüyada horoz görmek gür sesli, sözü geçen bir erkek demektir. Horoz sesi duymak uyanmaya çağıran iyi bir haber, sabah öten horoz borcun ve derdin sonudur. Horoz dövüşü ev içinde ya da işte kavgaya yorulur. Horoz kesen düşmanını yener, horozu olan kişi hayırlı bir oğul sahibi olur. Beyaz horoz iyi bir dost, kendisine saldıran horoz ise üzüntü verecek bir akrabadır."
   },
   "root": {
    "name": "Kök",
@@ -3542,7 +3542,7 @@
   },
   "salt": {
    "name": "Tuz",
-   "meaning": "Tuz, küçük bir değişikliğin sana nasıl hissettirebileceğini düşündürebilir. Bir tutam tuz yemeği güzelleştiriyorsa bir süredir hayatında eksik olan basit bir şeyi özlüyor olabilirsin. Yemek fazla tuzluysa normalde hoşuna giden bir şeyin başka şeylere yer bırakmamaya başladığını fark ediyor olabilirsin."
+   "meaning": "Rüyada tuz görmek para, ilim ve tadı yerinde bir hayattır; temiz beyaz tuz helal kazanç demektir. Yemeğe tuz katan işini yoluna koyar, ekmeği tuza banıp yiyen aza razı olur. Tuzun yere dökülmesi evde kavgadır, fazla tuzlu yemek ağır sözlere yorulur. Birinden tuz almak onunla hak hukuk doğmasıdır. Kirli, siyah tuz sıkıntılı para, komşudan tuz istemek gelecek misafir demektir."
   },
   "sand": {
    "name": "Kum",
@@ -3626,7 +3626,7 @@
   },
   "shave": {
    "name": "Tıraş olmak",
-   "meaning": "Tıraş olmak, başkalarına nasıl görünmek istediğinle ilgili duygularını yansıtabilir. Yüzündeki ya da bedenindeki değişiklik hoşuna gidiyorsa kendi istediğin biçimde bir yenilik denemeye hazır olabilirsin. Acele edip bir yeri atlıyorsan her şey yolundaymış gibi görünmek için istediğinden fazla uğraşıyor olabilirsin."
+   "meaning": "Rüyada tıraş olmak, para ve itibar kaybına işaret eder; sakalını kestiğini gören kişi borca girer, zor duruma düşer. Kimi tabirlerde ise borçlunun borcunu ödemesi, dertlinin derdinden kurtulmasıdır. Berberde tıraş olmak beklenen dileğin gerçekleşeceğini, bir başkasını tıraş etmek sevinçli bir haber geleceğini bildirir."
   },
   "shaving-pubic-hair": {
    "name": "Kasık kıllarını tıraş etmek",
@@ -3634,7 +3634,7 @@
   },
   "sheep": {
    "name": "Koyun",
-   "meaning": "Koyunlar, bir gruba ait olmanın sana ne kattığını ve orada kalmak için nelerden vazgeçebildiğini düşündürebilir. Sürü sana huzur veriyorsa her kararı tek başına almak zorunda olmamak hoşuna gidiyor olabilir. Bir koyun sürüden ayrılıyorsa onu geri getirmek mi, yoksa nereye gideceğini görmek mi istediğine dikkat et."
+   "meaning": "Rüyada koyun görmek bereket, ganimet ve huzurlu geçimdir. Koyun sürüsü güden kişi insanların başına geçer, eve giren koyun bolluk içinde bir yıl getirir. Koyun kesmek kurbana, adağa ve beladan kurtulmaya, koyunun sütü ve yünü helal paraya yorulur. Siyah koyun sözü sert bir insan, sürüden ayrılmış koyun evden uzaklaşan evlattır. Zayıf ve hasta koyunlar ise boşa çıkan bir ortaklıktır."
   },
   "shelf": {
    "name": "Raf",
@@ -3714,7 +3714,7 @@
   },
   "thief": {
    "name": "Hırsız",
-   "meaning": "Hırsız, zamanın ya da özel alanın gibi değer verdiğin bir şeye yeterince saygı gösterilmediği kaygısını yansıtabilir. Neyin kaybolduğu, en çok neyi korumak istediğini fark etmene yardımcı olabilir. Hırsız sensen, açıkça isteyemeyeceğini düşündüğün bir şeyi arzulamak seni rahatsız ediyor olabilir."
+   "meaning": "Tanınmayan hırsız rüyada hastalık ya da ölüm habercisidir, tanınan hırsız ise gelip faydası dokunacak bir misafirdir. Evine hırsız giren ve eşyası çalınan kişi yakınından birini kaybeder veya o evden gelin çıkar. Hırsızı yakalayan düşmanının oyununu bozar, kaçıran zararını çıkaramaz. Kendisi hırsızlık yapan kişi yalana ve haram işe bulaşır. Hiçbir şey alamadan kaçan hırsız atlatılan beladır."
   },
   "thigh": {
    "name": "Uyluk",
@@ -3826,7 +3826,7 @@
   },
   "prison": {
    "name": "Hapishane",
-   "meaning": "Rüyada hapishane, özellikle her kapı için bir başkasından izin alman gerekiyormuş gibi geliyorsa, seçeneklerini ne kadar kısıtlı hissettiğini yansıtabilir. Neden orada olduğunu biliyorsan, geçmişteki bir kararın yüzünden kendini yargılıyor olabilirsin. Kimse sana nedenini açıklamıyorsa, hiç kabul etmediğin kurallara uymak zorunda bırakıldığını hissediyor olabilirsin."
+   "meaning": "Rüyada hapse girmek dert, darlık ve elin kolun bağlanmasıdır. Tanımadığı karanlık bir zindana giren hasta için bu rüya ağır sayılır; bildiği bir hapishanede yatanın hastalığı ise uzar ama iyileşir. Hapse girip hemen çıkan dileğine eksiksiz kavuşur. Hapisten kaçan borçtan ve belalı birinden kurtulur. Yolcunun kendini hapiste görmesi seferin gecikmesine, bekârınki ise zorlu bir evliliğe yorulur."
   },
   "prisoner": {
    "name": "Mahkûm",
@@ -3970,7 +3970,7 @@
   },
   "rice": {
    "name": "Pirinç",
-   "meaning": "Rüyandaki pirinç, karnının doyması, aralarına alınman ya da dinlenmeye zaman bulman gibi gündelik ihtiyaçların karşılandığında nasıl hissettiğini yansıtabilir. Pirinç pişirmek, kendine ya da bir başkasına bakmanın gerektirdiği sabrı hatırlatabilir. Bir kâseyi paylaşmak, insanların bunu mesele etmeden sana da yer açmasının verdiği rahatlığı düşündürebilir."
+   "meaning": "Rüyada pirinç görmek emekle kazanılan, sonra çoğalan mal demektir. Pilav pişirenin parası artar, sofrasına misafir oturur. Pilav yiyen kişi zahmetli bir işten kazanç sağlar, etli pilav düğün ve davettir. Çuvalla pirinç alan yıl boyu darlık çekmez. Taşlı, kirli pirinç dedikodu ve hastalığa yorulur; pirinç ayıklamak şüpheli paradan uzak durmak, yere dökmek boşa giden kazanç demektir."
   },
   "riddle": {
    "name": "Bilmece",
@@ -3982,7 +3982,7 @@
   },
   "ring": {
    "name": "Yüzük",
-   "meaning": "Rüyandaki yüzük, ister kendine ister bir başkasına vermiş ol, bir sözle ilgili duygularını yansıtabilir. Yüzük parmağına tam oluyorsa, verdiğin sözün sana uygun olduğunu hissediyor olabilirsin. Yüzük sıkıyorsa, sözün bazı yönlerini yeniden konuşmak istiyor olabilirsin."
+   "meaning": "Rüyada yüzük görmek nikâha, mala ve itibara işaret eder; parmağına yüzük takan bekâr evlenir, evli olan ev, mal ya da evlat sahibi olur. Gümüş yüzük helal kazançtır; altın yüzük kadına kısmet, erkeğe ise dertli ve şüpheli mal getirir. Yüzüğün kırılması eşlerin ayrılığına, taşının düşmesi mal kaybına yorulur. Yüzüğünü kaybeden kişinin işleri sarpa sarar, yolda yüzük bulan ummadığı bir yerden para alır."
   },
   "riot": {
    "name": "Ayaklanma",
@@ -4002,7 +4002,7 @@
   },
   "road": {
    "name": "Yol",
-   "meaning": "Rüyandaki yol, hayatının gidişatıyla ilgili duygularını yansıtabilir. Bildiğin bir yolda olmak, neyle karşılaşacağını bilmenin verdiği rahatlığı hatırlatabilir. Hesaba katmadığın bir dönüşle karşılaşıyorsan, kararına bağlı kalmakla onu yeniden düşünmek arasında kalmış olabilirsin."
+   "meaning": "Rüyada düz ve aydınlık bir yolda yürümek doğru iş, helal kazanç ve kolaylıktır. Yolunu kaybeden kişi yanlış bir karar verir, sonra yol gösterene rastlarsa zararından döner. Dar, dik ve taşlı yol zahmetli geçime yorulur. İkiye ayrılan yol verilecek büyük bir karar, çamurlu yolda yürümek borç ve dedikodu demektir. Karanlık yolda tek başına kalan, güvendiği insanlardan yardım göremez."
   },
   "rock": {
    "name": "Kaya",
@@ -4170,7 +4170,7 @@
   },
   "pig": {
    "name": "Domuz",
-   "meaning": "Rüyada domuz görmek, başkalarının yadırgayabileceği ihtiyaçların konusunda ne hissettiğini yansıtabilir. Burnuyla toprağı eşeleyen domuza sevgiyle bakıyorsan, isteklerini kabullenmek sana daha kolay geliyor olabilir. Etrafı dağıtmasından utanıyorsan, kendine başkalarına olduğundan daha katı davranıyor olabilirsin."
+   "meaning": "Rüyada domuz görmek haram mal ve ahlakı bozuk, ama güçlü bir düşmandır. Domuz eti yiyen haram kazanca bulaşır, domuz besleyen kötü insanlarla iş tutar. Domuzun saldırması alçak birinin iftirası, domuzu öldürmek ise o kişiyi alt etmek demektir. Eve giren domuz aile içine girecek arsız birine yorulur. Yaban domuzu acımasız bir rakip, domuz yavruları peş peşe gelen dertlerdir."
   },
   "pigeon": {
    "name": "Güvercin",
@@ -4502,7 +4502,7 @@
   },
   "stairs": {
    "name": "Merdiven",
-   "meaning": "Merdiven, bulunduğun yerden varmak istediğin yere doğru ilerlerken nasıl hissettiğini yansıtabilir. Basamakları düzenli bir tempoyla çıkmak, küçük adımlarla ilerlediğini görebildiğin bir dönemi hatırlatabilir. Bir basamak eksikse, nereye varmak istediğini bildiğin hâlde sırada ne yapacağından emin olmayabilirsin."
+   "meaning": "Rüyada merdiven çıkmak yükselmek, makam ve muradına adım adım yaklaşmaktır; son basamağa varan istediğini alır. Merdivenden inmek mevki ve para kaybı, yuvarlanmak kıskanç birinin çelmesidir. Kırık basamak yarım kalan işe ve sözünde durmayan ortağa yorulur. Taş merdiven sert bir yöneticiyle çalışmak demektir. Çıkıp çıkıp inen kişi ise başkalarının işi için koşturur, sonunda karşılığını görür."
   },
   "stars": {
    "name": "Yıldızlar",
@@ -4578,7 +4578,7 @@
   },
   "sun": {
    "name": "Güneş",
-   "meaning": "Güneş, kendini daha enerjik hissetmenin, bir şeyi daha net görmenin ya da ilginin üzerinde olmasının sende uyandırdığı duyguları yansıtabilir. Güneşin sıcaklığı, bir durumu daha açık görmenin verdiği rahatlığı hatırlatabilir. Işık gözünü alıyorsa, fazla göz önünde hissediyor ya da başkalarının sana biraz daha özel alan bırakmasını istiyor olabilirsin."
+   "meaning": "Güneş, rüyada devlet büyüğü, baba ve güçlü bir koca demektir. Parlak doğan güneş evine giren kişi makam, para ve itibar kazanır; bekâr kız iyi bir evlilik yapar. Güneşin batması biten bir işe, tutulması babanın ya da yöneticinin başına gelecek derde yorulur. Güneşin yakıp kavurması üstünden göreceği baskıdır. Bulutların arasından çıkan güneş hastaya şifa, tutukluya serbestlik getirir."
   },
   "surgeon": {
    "name": "Cerrah",
@@ -4658,7 +4658,7 @@
   },
   "well": {
    "name": "Kuyu",
-   "meaning": "Kuyu, ihtiyaç duyduğunda yararlandığın ilgi, enerji ya da fikir kaynaklarını yansıtabilir. Kuyudan dolu bir kova çekmek, ihtiyaç duyduğunda destek bulabileceğini hissettiğin bir anı hatırlatabilir. İp kısa kalıyorsa, neyin iyi geleceğini bildiğin hâlde ona nasıl ulaşacağından emin olmayabilirsin."
+   "meaning": "Rüyada içi temiz su dolu kuyu görmek hayırlı eş, çocuk ve tükenmeyen rızıktır. Kuyudan su çeken kişi emeğiyle para kazanır, bekârsa evlenir. Kuyu kazan bir hile kurar ya da evlenmek için uğraşır; kuyuya düşen tuzağa çekilir, içinden çıkan iftiradan aklanır ve yükselir. Kuru kuyu yoksul ya da çocuksuz bir evlilik, bulanık su üzüntüdür. Suyu taşan kuyu ise mal yüzünden dökülen gözyaşıdır."
   },
   "whale": {
    "name": "Balina",
