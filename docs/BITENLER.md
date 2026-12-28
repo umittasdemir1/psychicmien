@@ -7,7 +7,7 @@ Açık işler: [ISLER.md](../ISLER.md) (kısa) ve [PLAN.md](../PLAN.md) (ayrınt
 Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
 - [x] **21. İlk hafta: üyelik** (2026-12-28): Hata yok, girişler çalışıyor, kod e-postaları gelen kutusuna düşüyor.
-- [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `META-KAYIT.md` dosyasında.
+- [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `docs/META-KAYIT.md` dosyasında.
 - [x] **34. Google'da yıldızlar** (2026-12-27): Yapılmadan kapandı; sitenin kendi yorumları olmayacak (senin kararın).
 - [x] **77. Whop'taki şartlar yenilendi** (2026-12-26): Kullanım Şartları'nın yeni PDF'ini sen yükledin.
 - [x] **57. Sitede bildirim ikonu (zil)** (2026-12-26): Yayında; sen de telefonunda baktın.
@@ -138,7 +138,7 @@ Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
       üyede ilk açılış tarihi ve cihaz türü, panelde toplam / üye / cihaz. Üye olmayanın kim olduğu bilinemez. #58'e de girer.
 - [x] #59 **[Ben]** (bitti 2026-12-24) Menüde "Uygulamayı indir": tarayıcının kurma penceresi, olmayan yerde adımlar (`AppDialog.astro`).
 - [x] #60 **[Ben]** (bitti 2026-12-24) Açılıştan 5 sn sonra sağ üstte uygulama kartı, ekran görüntüleriyle (`AppCard.astro`).
-- [x] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta yayın için işletme doğrulaması ve belge istiyor; kod duruyor, düğme kapalı: `META-KAYIT.md`. [Üyelik 7.4]
+- [x] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta yayın için işletme doğrulaması ve belge istiyor; kod duruyor, düğme kapalı: `docs/META-KAYIT.md`. [Üyelik 7.4]
 
 ### 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
 

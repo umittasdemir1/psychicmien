@@ -185,5 +185,5 @@ değil, süreli KV kayıtlarında.
       yazar; okuma metni müşterinin kişisel verisi olduğu için önce ayrı bir karar gerekir.
 - [ ] 7.3 Burca göre günlük ya da haftalık burç e-postası (sadece izin verenlere).
 - [x] 7.4 Microsoft ile giriş açık (2026-12-28). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta işletme
-      belgesi istiyor, `META-KAYIT.md`.
+      belgesi istiyor, `docs/META-KAYIT.md`.
 - [ ] 7.5 "Etsy ile giriş" (Etsy'nin ticari erişim onayı gerekir).

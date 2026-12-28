@@ -150,7 +150,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
    8d. Done 2026-12-20, membership live: `docs/UYELIK-PLAN.md`. Cloudflare moved to Workers Paid first ($5/month:
       the free plan's daily D1 limits were shared with the panel, which went over them twice, D29, D34). Adds
       `api.wizyclub.com` (its own Worker, D1 `wizyclub` and KV). Still open: the panel link (members beside Etsy
-      customers, stage 5), Microsoft sign-in on since 2026-12-28; Facebook dropped (user's choice, 2026-12-28: Meta asks for business documents, `META-KAYIT.md`).
+      customers, stage 5), Microsoft sign-in on since 2026-12-28; Facebook dropped (user's choice, 2026-12-28: Meta asks for business documents, `docs/META-KAYIT.md`).
    8e. Done 2026-12-22: guides (tarot cards, zodiac profiles, coffee guide and symbols, quiz), dream dictionary
       (`/dream-meanings/`), newsletter without an account, and the members' dream reader (round WizyClub button on
       every page, chat window, one AI reading a day on gpt-6-luna, nothing stored; it opens by itself on dream pages on
