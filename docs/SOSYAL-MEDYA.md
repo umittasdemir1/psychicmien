@@ -58,7 +58,7 @@ Tanıtım yazıları (80 harfin altında, TikTok'a da sığar):
 
 - [ ] İsimler bu tablodaki gibi mi?
 - [ ] Instagram `wizyclub` ve YouTube `@WizyClub` bizim mi?
-- [ ] Pinterest: "PsychicMien" hesabı WizyClub'a mı çevrilsin, yoksa yeni hesap mı? Öneri: çevrilsin (ad, resim, bağlantı); `wizyclub` adresi zaten oraya gidiyor. Etsy için kullanılıyorsa yeni hesap.
+- [x] (28 Aralık: çevrildi, wizyclub.com onaylandı) Pinterest: "PsychicMien" hesabı WizyClub'a mı çevrilsin, yoksa yeni hesap mı? Öneri: çevrilsin (ad, resim, bağlantı); `wizyclub` adresi zaten oraya gidiyor. Etsy için kullanılıyorsa yeni hesap.
 - [ ] Haftada kaç paylaşım, kim hazırlıyor?
 
 ## 6. Açılan hesaplar
@@ -67,4 +67,11 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 
 | Hesap | Bağlantı |
 |---|---|
-| | |
+| Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; siteye ilk pinler çıkınca eklenir) |
+
+## 7. Pinterest pinleri
+
+34 pin (22 büyük kart, 12 burç): `social/pinterest/pins/`, toplu yükleme dosyası `social/pinterest/pins.csv`, ikisi de
+`scripts/make-pins.mjs` ile yapılır. Yükleme: Pinterest → Ayarlar → İçeriği içe aktar → .csv yükle (yalnız bilgisayardan).
+Günde 3 pin, 29 Aralık 2026 - 9 Ocak 2027; bağlantılarda `utm_source=pinterest`. Resimler bu repodan okunur: hepsi
+yayınlanana kadar silinmez, yeri değişmez.
