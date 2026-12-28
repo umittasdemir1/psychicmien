@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 78
+Son güncelleme: 2026-12-28 · Açık iş: 21 · Sıradaki yeni numara: 79
 
 ## Senin işlerin
 
@@ -33,6 +33,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 78
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
+- [ ] **78. Microsoft giriş anahtarını yenile:** Anahtarın süresi en geç Aralık 2028'de doluyor, dolunca Microsoft ile giriş durur. Kesin gün not edilmedi; nereden bakılacağı `FACEBOOK-MICROSOFT-GIRIS.md` dosyasında.
 
 ## En sona bırakılanlar
 

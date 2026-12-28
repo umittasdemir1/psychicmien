@@ -28,7 +28,12 @@ farklıysa en yakın olanı seç, emin olamazsan ekran görüntüsü at.
 
 ---
 
-## 1. Microsoft
+## 1. Microsoft (tamam, 28 Aralık 2026)
+
+**Anahtarın bitiş tarihi** not edilmedi. Bakmak için: [portal.azure.com](https://portal.azure.com) (panelin Outlook
+hesabıyla) → **Uygulama kayıtları → WizyClub → Sertifikalar ve gizli diziler**, satırdaki **Süre sonu**. En geç Aralık
+2028; o gün gelmeden yenisi alınır (iş 78). Aşağıdaki adımlar kayıt olsun diye duruyor. entra.microsoft.com bu hesapla
+hata veriyor (AADSTS50020), portal.azure.com çalışıyor.
 
 ### Uygulamayı oluştur
 
