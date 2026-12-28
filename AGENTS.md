@@ -9,7 +9,7 @@ files in the same commit: a finished task leaves both for `docs/bitenler.md` (it
 `plan.md` entry, ticked, under "Ayrıntılar"), so the two hold only open work; a new one takes the next free number in both; the date, open count and next number at the top are kept right. A number never
 changes and is never used again. In `isler.md` one plain sentence per task, no technical words.
 
-**Documents** (user's rule, 2026-12-28: names in one tidy order). The root holds only `isler.md`, `plan.md` and `readme.md`, and
+**Documents** (user's rule, 2026-12-28: names in one tidy order). The root holds only `isler.md`, `plan.md`, `readme.md` and `ruyalar.md` (how the dream texts are written and from what sources; user's choice, 2026-12-28), and
 `AGENTS.md` and `CLAUDE.md`, the only names in capitals (the tools look for exactly these). All else is in `docs/`, short lower-case Turkish names, words joined by `-`, no accents: `durum.md`, `bitenler.md`, `plan/` (how a part
 was built: payment, accounts, memberships), `icerik/` (what the texts rest on: SEO, dreams, tarot), `cizim/` (picture prompts), `hesap/` (social, Meta,
 Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screenshots the user drops in the root are never committed.
@@ -160,8 +160,8 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   its own for each of the most searched dreams (`/{lang}/dream-meanings/{id}/`). The list (`src/data/dreams/list.json`:
   ~1,200 dreams, English ids, `featured` in order) was chosen from Miller's 1901 dream book (CC0 copy, as a list of
   subjects only) and Google's search suggestions in the five languages; every text is our own, in
-  `src/data/dreams/{lang}.json`, written by `npm run gen:dreams` and edited by hand since (page words in
-  `src/lib/dreams-source.ts`). Letters and order: `src/lib/alpha.ts`, shared with the coffee symbols.
+  `src/data/dreams/{lang}.json` (page words in `src/lib/dreams-source.ts`). Since 2026-12-28 they are rewritten as real traditional interpretations by Claude,
+  not by `gen:dreams`: follow `ruyalar.md`, with `scripts/dreams.mjs` (`written` in `list.json` holds the done ones). Letters and order: `src/lib/alpha.ts`, shared with the coffee symbols.
   **Wizy, the dream chat** (2026-12-22): a round WizyClub button at the bottom end corner of every page but bare ones,
   opening a chat window (`src/components/site/DreamChat.astro`, `src/scripts/site/dream-chat.js`, `dream-chat.css`;
   `[data-dream-chat-open]` opens it; on the dream pages it opens by itself on wide screens, a bubble invites on phones,

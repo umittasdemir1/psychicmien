@@ -36,7 +36,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 
 ## En sona bırakılanlar
 
-- [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Sen "başlat" deyince. Önce küçük deneme, sonra 1.029 kısa rüya, sonra 178 sayfa. Kim yazsın (Claude ya da OpenAI), sen söylersin.
+- [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Başladı (28 Aralık), Claude yazıyor. İlk 53'ünü beğendin, sitede. Sırada kısa rüyaların kalanı, sonra kendi sayfası olan 178 rüya. Nasıl yazıldığı: [ruyalar.md](ruyalar.md).
 - [ ] **36. Ortaklık programı:** Satış getirene pay verilir; Whop'un hazır oranı %30, Claude'un önerisi ilk satıştan %15. Oranı sen söylersin.
 
 ## Bitenler

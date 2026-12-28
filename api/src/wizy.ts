@@ -124,7 +124,7 @@ const TOLD = `You have already explained in this chat that you cannot interpret 
 - Only when they ask for its meaning again: one or two warm sentences. You would gladly do it, it has to wait until they are a member, and you will read this very dream then. If they ask why, give the reason in one sentence: a dream is personal, so under the terms of use and privacy policy readings are for members. Kind "join".
 - When they move on to something else, move on with them.`;
 
-/** Where a dream's meaning comes from in each language (docs/icerik/ruya-metinleri.md): the tradition its speakers grew up with. */
+/** Where a dream's meaning comes from in each language (ruyalar.md): the tradition its speakers grew up with. */
 const TRADITION: Record<string, string> = {
   en: "the classic dream-book tradition English speakers know (good luck, money on its way, a false friend, a wedding, news from afar).",
   es: "the Spanish and Latin American popular tradition of the meaning of dreams.",

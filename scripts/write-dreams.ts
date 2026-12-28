@@ -14,6 +14,7 @@
  *    where it stopped; delete an entry to write it again. Edited by hand afterwards when needed.
  *
  *   node --experimental-strip-types scripts/write-dreams.ts [--stage=list …] [--only=es|tr|ar|ru]
+ * Its RULES are the old, psychological ones: new texts follow ruyalar.md and are saved with scripts/dreams.mjs.
  * Env: OPENAI_API_KEY, OPENAI_MODEL, optional OPENAI_EFFORT.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

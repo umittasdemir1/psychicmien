@@ -66,13 +66,9 @@ kalktı (kullanıcının kararı, 2026-12-22).
       toplu veri seti olarak dağıtılamaz (5.5: indirilebilir dosya ya da API olarak sunmayız), model eğitiminde
       kullanılamaz. Ödeme iade edilmez. Sitede metinleri olduğu gibi değil, kendi sözlerimizle yeniden yazarak
       kullanırız (aynı metni gösteren başka siteler var; Google özgün metni öne çıkarır).
-- [ ] #23 *(en sona: kullanıcının kararı, 2026-12-26)* **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
-      başlat deyince): şimdikiler psikolojik yorum ("yansıtabilir, olabilir"), insanların aradığı tabir değil. Yazım
-      talimatı: [docs/icerik/ruya-metinleri.md](docs/icerik/ruya-metinleri.md) (net hüküm, iyi ya da kötü olduğu gibi, akan tek paragraf; 5 dilin
-      her biri kendi geleneğinden, çeviri değil). Önce harf sayfalarındaki 1.029 kısa rüya: küçük bir deneme, kullanıcı
-      onaylayınca kalanı; sonra ayrı sayfası olan 178 rüya. Rüya listesi, adlar ve sayfalar aynı kalır.
-      `scripts/write-dreams.ts` kullanılacaksa önce içindeki eski kurallar (`RULES`) bu talimatla değişir.
-      **[Sen]** Kim yazsın: Claude (ek ücret yok) ya da OpenAI (bir kerelik kullanım ücreti).
+- [ ] #23 **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (başladı 2026-12-28; Claude yazıyor). Nasıl, neye bakarak, hangi araçla: [ruyalar.md](ruyalar.md).
+      Önce harf sayfalarındaki 1.029 kısa rüya: ilk 53'ü onaylandı ve yayında, kalanı ~50'şer yazılıp yayınlanıyor (güncel sayı: `node scripts/dreams.mjs next 0`).
+      Sonra ayrı sayfası olan 178 rüya. Rüya listesi, adlar ve sayfalar aynı kalır. Bitince Rusça ve İspanyolcaya bir kez daha bakılır (kaynakları daha zayıf).
 - [ ] #15 **[Sen]** Rüya metinlerine yeniden yazılınca göz at (özellikle Türkçe); `src/data/dreams/`.
 - [ ] #24 **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile
       başladık; kalan ~1.030 rüya harf sayfalarında kısa anlamıyla durur. Hepsine birden sayfa açılmaz (≈6.000 sayfa:
