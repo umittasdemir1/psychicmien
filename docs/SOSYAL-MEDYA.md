@@ -68,8 +68,9 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 | Hesap | Bağlantı |
 |---|---|
 | Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; siteye ilk pinler çıkınca eklenir) |
+| Instagram `wizyclub` (İngilizce) | https://www.instagram.com/wizyclub/ (28 Aralık'ta sitede) |
 
-Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`.
+Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta paylaşıldı; 4-9, 29 Aralık - 3 Ocak, günde bir.
 
 ## 7. Pinterest pinleri
 

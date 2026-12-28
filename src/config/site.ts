@@ -18,7 +18,7 @@ export const SITE = {
  */
 type Accounts = { en?: string; es?: string; tr?: string; ar?: string; ru?: string };
 export const SOCIAL: Record<"instagram" | "facebook" | "pinterest" | "x" | "tiktok" | "youtube" | "snapchat" | "telegram", Accounts> = {
-  instagram: {},
+  instagram: { en: "https://www.instagram.com/wizyclub/" },
   facebook: {},
   pinterest: {},
   x: {},
