@@ -3,12 +3,11 @@
 //   npm run build, then: CHROME=<chrome-headless-shell> node scripts/make-pins.mjs 2026-12-29
 // → social/pinterest/pins/*.jpg and social/pinterest/pins.csv. Pinterest reads the pictures from this public repo, so
 // push them before uploading the file.
-import { mkdir, writeFile } from "node:fs/promises";
-import { CARDS, SIGNS, artUrl, draw, faces, family, logo } from "./lib/social.mjs";
+import { mkdir } from "node:fs/promises";
+import { CARDS, SIGNS, artUrl, dayAfter, draw, faces, family, logo, writePins } from "./lib/social.mjs";
 
 const start = process.argv[2];
 if (!/^\d{4}-\d\d-\d\d$/.test(start ?? "")) throw new Error("CHROME=<browser> node scripts/make-pins.mjs YYYY-MM-DD");
-const RAW = "https://raw.githubusercontent.com/umittasdemir1/psychicmien/main/social/pinterest/pins";
 const HOURS = ["14:00", "19:00", "23:00"]; // UTC: morning, afternoon and evening in America
 
 // the most looked-up first, a sign after every two cards or so
@@ -38,23 +37,18 @@ const pins = [...CARDS.map((p) => [true, p]), ...SIGNS.map((p) => [false, p])];
 if (FIRST.length !== pins.length || pins.some(([, [slug]]) => !FIRST.includes(slug))) throw new Error("FIRST must name every pin once");
 await draw(pins.map(([card, pin]) => ({ name: pin[0], html: html(card, pin) })), OUT, 1000, 1500);
 
-const cell = (s) => `"${s.replaceAll('"', '""')}"`;
-const rows = FIRST.map((slug, i) => {
+await writePins("social/pinterest/pins.csv", FIRST.map((slug, i) => {
   const [card, [, , name, line]] = pins.find(([, p]) => p[0] === slug);
-  const day = new Date(Date.parse(start) + Math.floor(i / HOURS.length) * 864e5).toISOString().slice(0, 10);
-  const link = `https://wizyclub.com/en/${card ? "tarot-cards" : "horoscope"}/${slug}/?utm_source=pinterest&utm_medium=pin&utm_campaign=${card ? "tarot-cards" : "zodiac-signs"}`;
-  return [
-    card ? `${name} Tarot Card Meaning: Upright, Reversed, Love, Yes or No` : `${name} Zodiac Sign: Personality, Love, Work and Today’s Horoscope`,
-    `${RAW}/${slug}.jpg`,
-    card ? "Tarot Card Meanings" : "Zodiac Signs",
-    "",
-    card
+  return {
+    title: card ? `${name} Tarot Card Meaning: Upright, Reversed, Love, Yes or No` : `${name} Zodiac Sign: Personality, Love, Work and Today’s Horoscope`,
+    picture: `${OUT}/${slug}.jpg`,
+    board: card ? "Tarot Card Meanings" : "Zodiac Signs",
+    description: card
       ? `${line} Read what ${name} means upright and reversed, in love and at work, and whether it is a yes or a no.`
       : `${line} Read the ${name} personality with its strengths and its hard sides, how it loves and works, and today’s ${name} horoscope.`,
-    link,
-    `${day}T${HOURS[i % HOURS.length]}:00`,
-    card ? `${name} tarot, ${name} tarot meaning, tarot card meanings, major arcana, tarot love reading, yes or no tarot` : `${name}, ${name} zodiac, ${name} personality, ${name} horoscope, zodiac signs, astrology`,
-  ].map(cell).join(",");
-});
-await writeFile("social/pinterest/pins.csv", ["Title,Media URL,Pinterest board,Thumbnail,Description,Link,Publish date,Keywords", ...rows].join("\r\n") + "\r\n");
+    link: `https://wizyclub.com/en/${card ? "tarot-cards" : "horoscope"}/${slug}/?utm_source=pinterest&utm_medium=pin&utm_campaign=${card ? "tarot-cards" : "zodiac-signs"}`,
+    date: `${dayAfter(start, Math.floor(i / HOURS.length))}T${HOURS[i % HOURS.length]}:00`,
+    keywords: card ? `${name} tarot, ${name} tarot meaning, tarot card meanings, major arcana, tarot love reading, yes or no tarot` : `${name}, ${name} zodiac, ${name} personality, ${name} horoscope, zodiac signs, astrology`,
+  };
+}));
 console.log(`${pins.length} pins`);

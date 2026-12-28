@@ -96,6 +96,9 @@ gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözün
   kiminle, "The Dreamer" gibi lakaplar); tarotta kart resimlerinin yanında özet tablolar (22 kart, açılımlar, dört grubun evet/hayır'ı).
 - İlgili aramalar: zodiac signs ships (burç çiftleri), tarot wallpaper, tarot aesthetic, 2027 vision board. Yaklaşan ilk gün Sevgililer Günü.
 
+**Hazır (28 Aralık):** 1 ve 2. sıra, 12 pin: `social/pinterest/lists/`, yükleme dosyası `social/pinterest/lists.csv`, çizen
+`scripts/make-lists.mjs`. İlk pinlerin yanında günde bir, 30 Aralık - 10 Ocak, 19:00.
+
 **Sıra** (hepsini Claude çizer):
 1. **On iki burç tek resimde (6-8 pin):** en zor huyu, kim kiminle, sevince ne yapar, kızınca ne yapar, neyi affetmez, bir kelimeyle.
 2. **Tarot özetleri (5-6 pin):** 22 büyük kart, 78 kartın evet/hayırı (`src/data/tarot.ts`), dört grup, aşkta en iyi ve en zor kartlar.

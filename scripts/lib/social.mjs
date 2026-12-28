@@ -1,6 +1,7 @@
-// What the pictures for our social accounts share (make-pins.mjs, make-posts.mjs): the cards and signs with their
+// What the pictures for our social accounts share (make-pins.mjs, make-lists.mjs, make-posts.mjs): the cards and signs with their
 // lines, the site's own fonts and logo (from the build in dist/), and drawing a page with the browser in CHROME.
 import { execFile } from "node:child_process";
+import { readdirSync } from "node:fs";
 import { mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -69,3 +70,18 @@ export async function draw(jobs, folder, width, height) {
     }
   }));
 }
+
+const deck = readdirSync("src/assets/tarot");
+/** The picture of any of the 78 cards by its number. */
+export const cardUrl = (n) => `file://${resolve("src/assets/tarot", deck.find((f) => f.startsWith(`${String(n).padStart(2, "0")}-`)))}`;
+
+const RAW = "https://raw.githubusercontent.com/umittasdemir1/psychicmien/main";
+const cell = (s) => `"${s.replaceAll('"', '""')}"`;
+/** Writes Pinterest's upload file: [{ title, picture (path in this repo), board, description, link, date, keywords }]. */
+export async function writePins(file, pins) {
+  for (const p of pins) if (p.title.length > 100 || p.description.length > 500) throw new Error(`too long: ${p.title}`);
+  const rows = pins.map((p) => [p.title, `${RAW}/${p.picture}`, p.board, "", p.description, p.link, p.date, p.keywords].map(cell).join(","));
+  await writeFile(file, ["Title,Media URL,Pinterest board,Thumbnail,Description,Link,Publish date,Keywords", ...rows].join("\r\n") + "\r\n");
+}
+/** The day this many days after another, YYYY-MM-DD. */
+export const dayAfter = (start, days) => new Date(Date.parse(start) + days * 864e5).toISOString().slice(0, 10);
