@@ -219,6 +219,18 @@ eleven shared a name). Keep these rules when a reading is added or edited in the
 - One figure for clients everywhere: over 3,000 (`STATS`). No PDF, no "up to 3". No "same day/hour", no claim that is not true of every order.
 - A new English name changes the address; the old one redirects by itself.
 
+## Second read (2026-12-28)
+
+- **Google since 16 December:** 99 clicks, 33,192 impressions; 13 to 14 clicks a day on 24–26 December, 35 of those 40 from the dream
+  pages. Sitemap 1,794 pages, no errors. 26 of 28 pages inspected are indexed (not: `/ar/horoscope/gemini/`, `/en/readings/intuitive-psychic-reading-320003/`).
+- **Arabic horoscopes fell:** about 1,700 impressions a day at position 10–11 (20–22 December), 810 on the 23rd, about 120 at position 31–61
+  (24–26). Cause not known: a new site's first showing may have ended; the titles and texts changed on the 23rd and the dream pages came
+  on the 22nd. Left alone on purpose; look again about 5 January.
+- Dream pages 6,111 impressions on the 24th, 4,288 on the 26th; tarot cards at position 45–65, no click; readings 362 impressions, 5 clicks in all.
+- **Bing:** 0 clicks, 0 impressions, 0 pages in its index, 0 to 5 pages crawled a day; sitemap read (1,794), IndexNow answers 200 to the
+  new key. 100 pages sent by hand through its URL Submission API on 28 December (home and section pages, the 26 readings in English
+  and Turkish, 20 dreams); limit 100 a day, 400 a month.
+
 ## Sources
 
 - Google, AI optimization guide (AI features in Search): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

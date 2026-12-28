@@ -306,7 +306,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO-GEO P2]
 - [x] #44 **[Ben]** (2026-12-23) SEO taraması, 1.472 sayfanın hepsi: Arapça burç başlıklarına "حظك اليوم", tekrarlayan başlıklar,
       harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/SEO-GEO.md`, "Full check").
-- [ ] #45 **[Ben]** Bing'in IndexNow'da yeni anahtarı kabul ettiğini gör (deploy günlüğü; 403 ise uyarı çıkar), sonra Bing raporu.
+- [ ] #45 **[Ben]** Bing raporu: yeni anahtar kabul edildi (HTTP 200), 2026-12-28'de dizinde 0 sayfa vardı, 100 sayfa elden gönderildi. ~2027-01-05'te yeniden bak; Arapça burçların düşüşüne de. [SEO-GEO, "Second read"]
 - [x] #46 **[Ben]** (2026-12-24) Aynı adda okuma kalmadı: 26 ad ve alt satır her dilde ayrı (#64).
 - [x] #47 **[Sen + Ben]** (2026-12-23) Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
       Search Console API açıldı, umit@wizyclub.com mülke sahip olarak eklendi; izin `D:\mcp-gsc\izin.py` ile verilir.
