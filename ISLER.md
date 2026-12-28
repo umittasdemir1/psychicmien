@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 79
+Son güncelleme: 2026-12-28 · Açık iş: 19 · Sıradaki yeni numara: 79
 
 ## Senin işlerin
 
@@ -18,8 +18,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 79
 
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Raporlar açıldı ve en az bir hafta izlenir, sorun yoksa sahte e-postalara karşı ayar ~5 Ocak'tan sonra yavaş yavaş sıkılaşır.
-- [ ] **20. İlk hafta: ödemeler:** Siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesintisi.
-- [ ] **21. İlk hafta: üyelik:** Kullanım, başarısız girişler, kod e-postaları spama düşüyor mu.
+- [ ] **20. İlk hafta: ödemeler:** Henüz gerçek satış yok, itiraz da yok; ilk gerçek satışta Whop'un kesintisine bakılır.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
@@ -43,6 +42,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 79
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **21. İlk hafta: üyelik** (2026-12-28): Hata yok, girişler çalışıyor, kod e-postaları gelen kutusuna düşüyor.
 - [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `META-KAYIT.md` dosyasında.
 - [x] **34. Google'da yıldızlar** (2026-12-27): Yapılmadan kapandı; sitenin kendi yorumları olmayacak (senin kararın).
 - [x] **77. Whop'taki şartlar yenilendi** (2026-12-26): Kullanım Şartları'nın yeni PDF'ini sen yükledin.

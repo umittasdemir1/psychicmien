@@ -42,13 +42,13 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 - [x] #5 **[Sen + Ben]** (2026-12-25) Tek e-posta bizden: sipariş ve üyelik ödemesi e-postalarında "Ödeme bilgileri" (`api/src/receipt.ts`), yenilemeden bir gün önce hatırlatma (`soon`, `membership-mails.ts`). Whop'un bütün müşteri e-postaları kapalı (Whop paneli → Settings → Checkout → Member emails → All emails; API anahtarı değiştiremiyor), sandbox ve canlıda. Sandbox ödemesinde makbuz gelmediği görüldü. [Ödeme 4A]
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
-- [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6]
+- [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6] 28 Aralık: gerçek satış ve itiraz yok; yalnız 18-20 Aralık denemeleri (7 ödeme, 3'ü geçti). Kesinti 1,20 $'da 0,45 $, 2,40 $'da 0,47-0,50 $; gerçek oran ilk normal satışta.
 
 ## 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
 
 - [x] **[Sen]** (2026-12-22) Canlıda gerçek telefonlarla dene, uygulama olarak yükleme dahil (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
       Arapça); gördüğünü yaz. [Üyelik 6.3]
-- [ ] #21 **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
+- [x] #21 **[Ben]** (2026-12-28: 20 Aralık'tan beri API'de hata yok, D1 kullanımı küçük, kod e-postaları gelen kutusunda; gönderilen e-posta sayısı okunamadı, anahtarın yetkisi yok) İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler, Turnstile'ın
       engellediği istekler; kod e-postalarının Outlook/Hotmail'de spama düşmesine yeniden bakış. [Üyelik 6.5]
 - [x] #31 **[Ben]** (2026-12-26) "Verilerimi indir" (`GET /me/export`, `api/src/export.ts`): hesap penceresinde, JSON dosyası. [Üyelik 3.5]
 - [x] #32 **[Ben]** (2026-12-26) API için otomatik testler (kod süresi, deneme sınırı, Google state, başka site, silinmiş hesap): `api/tests/account.test.ts`; her API yayınından önce çalışır. [Üyelik 3.7]
