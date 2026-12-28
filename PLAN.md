@@ -84,7 +84,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 - [x] #60 **[Ben]** (bitti 2026-12-24) Açılıştan 5 sn sonra sağ üstte uygulama kartı, ekran görüntüleriyle (`AppCard.astro`).
 - [ ] #62 **[Sen + Ben]** Gelecek planı (kullanıcı, 2026-12-24): Roamless üzerinden +1 ABD telefon numarası; müşteri destek aramaları, SMS ve
       doğrulama işlemleri için. WhatsApp Cloud API ayrıca değerlendirilecek.
-- [ ] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Facebook: anahtarlar Cloudflare'da, yönetici hesabıyla giriş çalıştı; Meta uygulamayı yayınlatmıyor (deneme sayacı 24 saat, yoksa işletme doğrulaması): `META-KAYIT.md`. Açılınca gizlilik politikasına da eklenir. [Üyelik 7.4]
+- [x] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta yayın için işletme doğrulaması ve belge istiyor; kod duruyor, düğme kapalı: `META-KAYIT.md`. [Üyelik 7.4]
 - [ ] #78 **[Sen + Ben]** Microsoft client secret'ını bitmeden yenile (28 Aralık 2026'da alındı, en fazla 24 ay). Kesin tarih not edilmedi: portal.azure.com → Uygulama kayıtları → WizyClub → Sertifikalar ve gizli diziler → Süre sonu. Yenisi `.env.local` ve Cloudflare'a (`wizyclub-api`, `MICROSOFT_CLIENT_SECRET`).
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli

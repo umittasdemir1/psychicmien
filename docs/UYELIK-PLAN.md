@@ -184,6 +184,6 @@ değil, süreli KV kayıtlarında.
 - [ ] 7.2 "Okumalarım": panelde gönderildi diye işaretlenen okumalar üyenin hesabında da görünür. Panel `WIZY_DB`'ye
       yazar; okuma metni müşterinin kişisel verisi olduğu için önce ayrı bir karar gerekir.
 - [ ] 7.3 Burca göre günlük ya da haftalık burç e-postası (sadece izin verenlere).
-- [ ] 7.4 Facebook ve Microsoft ile giriş (ücretsiz; karar 0.2). Facebook için Meta geliştirici uygulaması, gizlilik
-      politikası ve veri silme adresi gerekir.
+- [x] 7.4 Microsoft ile giriş açık (2026-12-28). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta işletme
+      belgesi istiyor, `META-KAYIT.md`.
 - [ ] 7.5 "Etsy ile giriş" (Etsy'nin ticari erişim onayı gerekir).

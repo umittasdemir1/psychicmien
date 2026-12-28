@@ -4,7 +4,12 @@
 
 Bu repo herkese açık. Buraya gizli anahtar, telefon, adres, kişisel e-posta ya da belge **yazılmaz**.
 
-## Şu an ne durumda
+## Karar: vazgeçildi (28 Aralık 2026, kullanıcının kararı)
+
+Meta yayın için işletme belgesi istediği için Facebook ile giriş açılmayacak. Kod ve anahtarlar duruyor, düğme kapalı.
+İleride vergi levhası olursa aşağıdan devam edilebilir.
+
+## O gün ne durumdaydı
 
 **Giriş çalışıyor, müşterilere kapalı.** Uygulama Meta'da yayınlanmadığı için yalnızca uygulamanın yöneticisi girebiliyor.
 Sitede Facebook düğmesi yok; Google, Microsoft ve e-posta koduyla giriş açık.
@@ -12,7 +17,7 @@ Sitede Facebook düğmesi yok; Google, Microsoft ve e-posta koduyla giriş açı
 **Takıldığımız yer:** Meta'nın **Yayın** sayfasındaki **Publish** düğmesi soluk. Üstüne gelince "Unable to publish this app
 because not all requirements are complete" diyor.
 
-## Sıradaki adım (29 Aralık, öğleden sonra)
+## Devam edilirse ilk adım
 
 Meta, deneme verisinin görünmesinin 24 saat sürebileceğini söylüyor. Deneme girişi 28 Aralık'ta yapıldı.
 

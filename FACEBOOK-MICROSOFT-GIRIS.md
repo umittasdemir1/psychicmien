@@ -1,7 +1,7 @@
 # Facebook ve Microsoft ile giriş: anahtarları alma
 
-Bu, işler listesindeki **38 numaralı iş**. Microsoft 28 Aralık 2026'da açıldı; Facebook'un
-anahtarları da alındı, Meta'nın yayın onayı bekleniyor: `META-KAYIT.md`. Aşağıdaki adımlar senin, gerisi Claude'un.
+Bu, işler listesindeki **38 numaralı iş**. Microsoft 28 Aralık 2026'da açıldı; Facebook'tan
+aynı gün vazgeçildi: `META-KAYIT.md`. Aşağıdaki adımlar senin, gerisi Claude'un.
 
 Son güncelleme: 28 Aralık 2026. Microsoft ve Meta ekranlarını arada bir değiştiriyor; bir düğmenin adı burada yazandan
 farklıysa en yakın olanı seç, emin olamazsan ekran görüntüsü at.
@@ -65,7 +65,7 @@ türünde yeni bir adres olarak ekle.
 
 ---
 
-## 2. Facebook (anahtarlar tamam, yayın bekliyor)
+## 2. Facebook (vazgeçildi)
 
 Güncel durum ve sıradaki adım: [META-KAYIT.md](META-KAYIT.md). Aşağıdaki adımlar kayıt olsun diye duruyor.
 

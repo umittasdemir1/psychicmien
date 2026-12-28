@@ -5,7 +5,7 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-28 · Açık iş: 21 · Sıradaki yeni numara: 79
+Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 79
 
 ## Senin işlerin
 
@@ -29,7 +29,6 @@ Son güncelleme: 2026-12-28 · Açık iş: 21 · Sıradaki yeni numara: 79
 
 ## Birlikte
 
-- [ ] **38. Facebook ve Microsoft ile giriş:** Microsoft açıldı (28 Aralık); kendi hesabınla bir kez dene. Facebook hazır ve denendi ama Meta henüz yayınlatmıyor; 29 Aralık'ta yeniden bakılacak, ayrıntılar `META-KAYIT.md` dosyasında.
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
@@ -44,6 +43,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 21 · Sıradaki yeni numara: 79
 
 Liste 2026-12-23'te başladı; daha öncekiler PLAN.md'de.
 
+- [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `META-KAYIT.md` dosyasında.
 - [x] **34. Google'da yıldızlar** (2026-12-27): Yapılmadan kapandı; sitenin kendi yorumları olmayacak (senin kararın).
 - [x] **77. Whop'taki şartlar yenilendi** (2026-12-26): Kullanım Şartları'nın yeni PDF'ini sen yükledin.
 - [x] **57. Sitede bildirim ikonu (zil)** (2026-12-26): Yayında; sen de telefonunda baktın.
