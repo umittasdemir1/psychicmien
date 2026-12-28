@@ -85,14 +85,22 @@ gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözün
 
 ## 8. Sıradaki pinler (#79)
 
-İlk 34 pin 9 Ocak 2027'de bitiyor; yenileri 10 Ocak'tan başlar, günde 2-3. Sıra (Claude'un önerisi):
+İlk 34 pin 9 Ocak 2027'de bitiyor; yenileri 10 Ocak'tan başlar, günde 2-3.
 
-1. **56 küçük tarot kartı:** çizimleri hazır (`src/assets/tarot/22-…77-…`), pin yazıları sitedeki metinlerden. `scripts/make-pins.mjs`'e
-   eklenir; kartın altındaki boşluk büyük kartlardaki gibi mi, önce bakılır.
-2. **En çok aranan 20 rüya:** 178 rüyanın kendi sayfası var (`src/data/dreams/list.json` → `featured`), ama resmi yok. Yılan, hamilelik,
-   diş dökülmesi, fare, hamamböceği, balık, örümcek, ateş, kedi, para, altın, bebek, saç dökülmesi, su, sel, ölmüş biri, düğün,
-   eski sevgili, aldatılmak, araba kazası. Claude destenin tarzında tarif yazar, Ümit resimleri üretir, Claude pini yapar. İyi giderse 178'e çıkar.
-3. **Kahve falı sembolleri** ve **"evet mi hayır mı" kartları:** ilk ikisinin sonuçlarına bakıp karar verilir.
+**Pinterest Trends'in söylediği** (28 Aralık 2026, Amerika, son bir yıl):
+- "zodiac signs" "tarot"tan fazla aranıyor: aynı grafikte aralık sonunda yaklaşık 75'e 47. Burçlar haziran-temmuzda en yüksekte;
+  tarot yıl boyunca arttı ve aralıkta en yüksek yerinde.
+- Arayanlar genç kadınlar: tarotta %73 kadın, %78'i 18-34 yaş; burçlarda %84 kadın, %67'si 18-34 yaş.
+- "dream meaning" ve "dream interpretation" önerilerde çıkmıyor: rüya pinleri yapılmaz, rüya sayfaları Google için.
+- Popüler pinler: burçlarda neredeyse hepsi **on iki burcu tek resimde** gösteren listeler (en kötü huy, elde etmesi ve tutması zor olan, kim
+  kiminle, "The Dreamer" gibi lakaplar); tarotta kart resimlerinin yanında özet tablolar (22 kart, açılımlar, dört grubun evet/hayır'ı).
+- İlgili aramalar: zodiac signs ships (burç çiftleri), tarot wallpaper, tarot aesthetic, 2027 vision board. Yaklaşan ilk gün Sevgililer Günü.
 
-Bakılacak: Pinterest istatistikleri (hangi pine basılıyor) ve panelde Kaynak: pinterest. Her yüklemede yalnız yeni pinlerin olduğu ayrı bir
-CSV kullanılır; eski dosya yeniden yüklenirse pinler çift çıkar.
+**Sıra** (hepsini Claude çizer):
+1. **On iki burç tek resimde (6-8 pin):** en zor huyu, kim kiminle, sevince ne yapar, kızınca ne yapar, neyi affetmez, bir kelimeyle.
+2. **Tarot özetleri (5-6 pin):** 22 büyük kart, 78 kartın evet/hayırı (`src/data/tarot.ts`), dört grup, aşkta en iyi ve en zor kartlar.
+3. **Aşk pinleri:** Sevgililer Günü için, ocak ortasından itibaren.
+4. **56 küçük kart:** çizimleri hazır (`src/assets/tarot/22-…77-…`), `scripts/make-pins.mjs`'e eklenir.
+
+Sonra denenebilir: telefon duvar kâğıdı. Yazılar sitedeki metinlerden, başkasının pini kopyalanmaz. Bakılacak: Pinterest istatistikleri ve
+panelde Kaynak: pinterest. Her yüklemede yalnız yeni pinlerin olduğu ayrı bir CSV; eski dosya yeniden yüklenirse pinler çift çıkar.
