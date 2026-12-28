@@ -1,10 +1,9 @@
 # WizyClub
 
-Multilingual (EN, ES, TR, AR, RU) static site that sends visitors to the PsychicMien Etsy shop.
+Multilingual (EN, ES, TR, AR, RU) static site that sells PsychicMien's readings: https://wizyclub.com
 
-- Plan and research: https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 - How the code is organised and the rules: `AGENTS.md`
-- Every open task, in order: `PLAN.md`
+- Open tasks: `ISLER.md` (short, Turkish) and `PLAN.md` (in detail); finished ones: `docs/BITENLER.md`
 - Decisions and current state: `docs/STATUS.md`
 
 ```bash
