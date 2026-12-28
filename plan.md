@@ -67,7 +67,7 @@ kalktı (kullanıcının kararı, 2026-12-22).
       kullanılamaz. Ödeme iade edilmez. Sitede metinleri olduğu gibi değil, kendi sözlerimizle yeniden yazarak
       kullanırız (aynı metni gösteren başka siteler var; Google özgün metni öne çıkarır).
 - [ ] #23 **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (başladı 2026-12-28; Claude yazıyor). Nasıl, neye bakarak, hangi araçla: [ruyalar.md](ruyalar.md).
-      Önce harf sayfalarındaki 1.029 kısa rüya: ilk 53'ü onaylandı ve yayında, kalanı ~50'şer yazılıp yayınlanıyor (güncel sayı: `node scripts/dreams.mjs next 0`).
+      Önce harf sayfalarındaki 1.029 kısa rüya: 153'ü yazıldı (ilk 53'ünü kullanıcı onayladı), 876'sı kaldı; 2026-12-28'de ara verildi, sıradaki `blue`. Nasıl sürdürüleceği `ruyalar.md` bölüm 1'de (güncel sayı: `node scripts/dreams.mjs next 0`).
       Sonra ayrı sayfası olan 178 rüya. Rüya listesi, adlar ve sayfalar aynı kalır. Bitince Rusça ve İspanyolcaya bir kez daha bakılır (kaynakları daha zayıf).
 - [ ] #15 **[Sen]** Rüya metinlerine yeniden yazılınca göz at (özellikle Türkçe); `src/data/dreams/`.
 - [ ] #24 **[Ben]** Rüya sayfaları kademeli büyür (kullanıcının kararı, 2026-12-22): kendi sayfası olan 178 rüya × 5 dil ile

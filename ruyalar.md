@@ -12,6 +12,19 @@ Claude'un yazması ve bu biçim 2026-12-28'de ilk 53 rüyayla onaylandı.
 | 2 | Kendi sayfası olan 178 rüya (başlık, giriş, durumlar, sorular ve kısa metin) | 1 bitince |
 | 3 | Kullanıcı Türkçelere göz atar (#15), sonra yeni sayfalar açılır (#24) | 2 bitince |
 
+**Nerede kaldık (2026-12-28, kullanıcı burada ara verdi):**
+
+- Kısa rüyaların **153'ü yazıldı**, 876'sı kaldı. Son yazılan `blossom` (Ağaç çiçeği), **sıradaki `blue` (Mavi)**.
+- İlk 53'ünü kullanıcı okudu ve beğendi. Sonraki 100'ü (`abandonment` → `blossom`) araçla denetlendi ama kullanıcı okumadı, 8. bölüme göre tek tek puanlanmadı.
+
+**Devam ederken, sırayla:**
+
+1. `git pull`, sonra `node scripts/dreams.mjs next 50`: sıradaki 50 rüyayı beş dilde adıyla gösterir.
+2. 3. bölümdeki adımlar: kaynaklara bak (`look`), yaz, `check`, baştan oku, 8. bölüme göre puanla, `save`, siteyi derle, commit ve push. Her 50'de bir yayınla.
+3. Bu bölümdeki sayıları, `plan.md` #23'ü ve `isler.md` 23'ü aynı commit'te güncelle.
+4. 876 bitince: kendi sayfası olan 178 rüya. `dreams.mjs` yalnız kısa metni yazar; sayfaların başlık, giriş, durum ve sorularını da yazacak biçimde önce araç genişletilir, 3 sayfa örnek yazılıp kullanıcıya gösterilir.
+5. En sonda Rusça ve İspanyolcaya baştan sona ikinci bakış: bu iki dilin kaynakları daha zayıf.
+
 Yazılan her rüyanın adı `src/data/dreams/list.json` → `written` içinde durur; sıra oradan bilinir, aynı rüya iki kez yazılmaz.
 Rüya listesi, adları (`name`), kimlikleri (`id`) ve sayfa adresleri değişmez; yalnız `meaning` yazılır.
 
