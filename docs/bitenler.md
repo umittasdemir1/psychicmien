@@ -7,7 +7,7 @@ Açık işler: [ISLER.md](../ISLER.md) (kısa) ve [PLAN.md](../PLAN.md) (ayrınt
 Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
 - [x] **21. İlk hafta: üyelik** (2026-12-28): Hata yok, girişler çalışıyor, kod e-postaları gelen kutusuna düşüyor.
-- [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `docs/META-KAYIT.md` dosyasında.
+- [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `docs/hesap/meta.md` dosyasında.
 - [x] **34. Google'da yıldızlar** (2026-12-27): Yapılmadan kapandı; sitenin kendi yorumları olmayacak (senin kararın).
 - [x] **77. Whop'taki şartlar yenilendi** (2026-12-26): Kullanım Şartları'nın yeni PDF'ini sen yükledin.
 - [x] **57. Sitede bildirim ikonu (zil)** (2026-12-26): Yayında; sen de telefonunda baktın.
@@ -72,7 +72,7 @@ Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
 
 ### 1. Şimdi: senin kararların
 
-- [x] #2 **[Sen]** (2026-12-25) Abonelik kararları: `docs/ABONELIK-PLAN.md`, bölüm 0 (Free / Plus / Premium, taslak 2026-12-25). Eski not: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
+- [x] #2 **[Sen]** (2026-12-25) Abonelik kararları: `docs/plan/abonelik.md`, bölüm 0 (Free / Plus / Premium, taslak 2026-12-25). Eski not: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [x] #3 (2026-12-25: WELCOME10: %10, ilk alışveriş, kişi başı bir kez, indirimin üstüne, süresiz.) **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
 - [x] #4 (2026-12-25: Beş dilde davet sorusu (`readings.heading`).) **[Sen]** Okumalar sayfasının H1'i ("Tarot ve fal yorumları") ana sayfadaki gibi davet cümlesi olsun mu.
@@ -90,7 +90,7 @@ Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
       toplam 1 sent oynayabilir (sayfa 28,87, Whop 28,88). Whop'un kendi form yazıları: "kart reddedildi" satırı Türkçe formda da İngilizce;
       e-postadan sonra açılan Whop giriş kodu penceresini kapatan bir ayar belgelerinde yok.
 - [x] #64 **[Ben]** (2026-12-24) 26 okumanın adı, alt satırı, açıklaması ve etiketleri beş dilde yeniden yazıldı (Google önerilerinden kelimeler); her biri ayrı arama
-      niyeti, cevapla başlayan açılış (sayfanın arama açıklaması), sorular, "hangi fal sana uygun". Kurallar: `docs/SEO-GEO.md` → "Reading texts".
+      niyeti, cevapla başlayan açılış (sayfanın arama açıklaması), sorular, "hangi fal sana uygun". Kurallar: `docs/icerik/seo.md` → "Reading texts".
 - [x] #63 **[Ben]** (2026-12-24) Her adet 3 soru daha ve bir okuma boyu daha uzun metin; bir okumadan en çok 3 adet (`src/scripts/questions.js`,
       panel kararı D79). Soru metni en çok 2048, ikinci kişi 512 karakter: 4 satır Whop'un 40 alanına sığar.
 - [x] **[Ben + Sen]** (2026-12-24) Ödemesiz deneme siparişi: sahte Whop cevabıyla gerçek kod yolundan sipariş, bildirimler, Telegram, e-postalar,
@@ -100,7 +100,7 @@ Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
       Deneme ortamı gerçekten e-posta gönderiyor (giriş kodu hello@'a geldi, 2026-12-25): orada hello@ ile bir ödeme yap, kutuya bak.
 - [x] **[Ben]** (2026-12-22) Teslim e-postası 5 dilde, noreply@mail.wizyclub.com'dan; sipariş e-postaları orders@'a.
 
-### 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](UYELIK-PLAN.md)
+### 3. Üyelik (canlıda) — [docs/plan/uyelik.md](plan/uyelik.md)
 
 - [x] **[Sen]** (2026-12-22) Canlıda gerçek telefonlarla dene, uygulama olarak yükleme dahil (iPhone + Android; e-posta ve Google ile kayıt, giriş, çıkış, silme;
       Arapça); gördüğünü yaz. [Üyelik 6.3]
@@ -138,7 +138,7 @@ Numaralar `ISLER.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
       üyede ilk açılış tarihi ve cihaz türü, panelde toplam / üye / cihaz. Üye olmayanın kim olduğu bilinemez. #58'e de girer.
 - [x] #59 **[Ben]** (bitti 2026-12-24) Menüde "Uygulamayı indir": tarayıcının kurma penceresi, olmayan yerde adımlar (`AppDialog.astro`).
 - [x] #60 **[Ben]** (bitti 2026-12-24) Açılıştan 5 sn sonra sağ üstte uygulama kartı, ekran görüntüleriyle (`AppCard.astro`).
-- [x] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta yayın için işletme doğrulaması ve belge istiyor; kod duruyor, düğme kapalı: `docs/META-KAYIT.md`. [Üyelik 7.4]
+- [x] #38 **[Sen + Ben]** Facebook ve Microsoft ile giriş (ücretsiz; Facebook için Meta geliştirici uygulaması). Microsoft açık (2026-12-28; uygulama, panelin Outlook hesabının Azure'unda, portal.azure.com'dan girilir; secret en geç 24 ayda yenilenir). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta yayın için işletme doğrulaması ve belge istiyor; kod duruyor, düğme kapalı: `docs/hesap/meta.md`. [Üyelik 7.4]
 
 ### 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
 
@@ -230,7 +230,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       kullanmayız" diyor, oysa paneldeki okuma taslakları (D71) ve asistan bunları yapay zekâ hizmetine gönderiyor.
       Rüya yorumu için madde 2026-12-22'de eklendi; okumalar için eklenecek.
 
-### 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](WHOP-NEXT-PLAN.md)
+### 4. Ödeme: sıradakiler — [docs/plan/odeme-sonraki.md](plan/odeme-sonraki.md)
 
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
@@ -273,11 +273,11 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Rehber sayfaları: tarot kartları tek boy, adları resmin üstünde; kahve falı sembollerinde harf kutuları;
       harfler ve en çok aranan rüyalar tek satır (oklu); iç sayfalarda eşit aralık; harf sayfalarında 30'ar 30'ar rüya.
 - [x] #11 **[Sen]** (bitti 2026-12-24) Wizy'yi dene: üye olarak (bir rüya da yaz) ve üye olmadan.
-- [x] #50 **[Sen + Ben]** (2026-12-23) 29 round illustrations in the tarot deck's style, drawn by ChatGPT (`docs/sign-art-prompts.txt`): `src/assets/signs/{sign|element|quality|planet}-*.webp` (600 px, cropped a little closer), shown by `SignArt.astro` everywhere a sign stands and in the sign pages' facts; the old line icons are gone.
-- [x] #51 **[Ben]** (2026-12-23) Reversed cards in the free draw: about one in three (`free-tarot.js`), the picture upside down, name, "reversed" and keywords upright in its empty part at the top (user's choice); own keywords and meaning in five languages (now in `src/data/draw/`, #52); yes or no follows the commonly published answers for all 78 cards, a reversed card is a no, two of three decide (user's rule; sources and count: `docs/yes-no-tarot.md`).
-- [x] #52 **[Ben]** (2026-12-23) Realistic, direct texts (user's choice): `scripts/lib/voice.ts` for every writing script; the free draw has 440 texts a language, one for each card, side and place (`src/data/draw/`, `scripts/write-draw.ts`, weight from Waite: `docs/tarot-classic-meanings.txt`), fetched once a reading is chosen (`/data/draw-{lang}.json`); on phones the texts stand under the three cards; daily horoscopes with plainly hard and good days.
-- [x] #53 **[Ben]** (2026-12-24) The same voice for what was already written: 78 card pages (weight from `docs/tarot-classic-meanings.txt`), zodiac profiles, coffee guide and symbols in 5 languages (`npm run gen:guides`); Wizy reads a dream as the tradition of the language does, good or bad, and stands by it (`api/src/wizy.ts`; still no death, illness or pregnancy of a real person); the paid readings' default rules (panel D74). The three card links of the free draw stand in one line.
-- [x] #37 **[Sen + Ben]** (2026-12-23) 56 minör tarot kartı: resimleri ChatGPT çizdi (`docs/tarot-art-prompts-minor.txt`), WebP olarak `src/assets/tarot/`'ta (22–77); anlamları gpt-6.2-sol yazdı ve çevirdi (`npm run gen:guides`, `tarot-{suit}-{1|2}` bölümleri); 280 yeni sayfa. Ücretsiz çekim 22 kartla kalır (78 kart telefonda sıkışır).
+- [x] #50 **[Sen + Ben]** (2026-12-23) 29 round illustrations in the tarot deck's style, drawn by ChatGPT (`docs/cizim/burclar.txt`): `src/assets/signs/{sign|element|quality|planet}-*.webp` (600 px, cropped a little closer), shown by `SignArt.astro` everywhere a sign stands and in the sign pages' facts; the old line icons are gone.
+- [x] #51 **[Ben]** (2026-12-23) Reversed cards in the free draw: about one in three (`free-tarot.js`), the picture upside down, name, "reversed" and keywords upright in its empty part at the top (user's choice); own keywords and meaning in five languages (now in `src/data/draw/`, #52); yes or no follows the commonly published answers for all 78 cards, a reversed card is a no, two of three decide (user's rule; sources and count: `docs/icerik/tarot-evet-hayir.md`).
+- [x] #52 **[Ben]** (2026-12-23) Realistic, direct texts (user's choice): `scripts/lib/voice.ts` for every writing script; the free draw has 440 texts a language, one for each card, side and place (`src/data/draw/`, `scripts/write-draw.ts`, weight from Waite: `docs/icerik/tarot-klasik-anlamlar.txt`), fetched once a reading is chosen (`/data/draw-{lang}.json`); on phones the texts stand under the three cards; daily horoscopes with plainly hard and good days.
+- [x] #53 **[Ben]** (2026-12-24) The same voice for what was already written: 78 card pages (weight from `docs/icerik/tarot-klasik-anlamlar.txt`), zodiac profiles, coffee guide and symbols in 5 languages (`npm run gen:guides`); Wizy reads a dream as the tradition of the language does, good or bad, and stands by it (`api/src/wizy.ts`; still no death, illness or pregnancy of a real person); the paid readings' default rules (panel D74). The three card links of the free draw stand in one line.
+- [x] #37 **[Sen + Ben]** (2026-12-23) 56 minör tarot kartı: resimleri ChatGPT çizdi (`docs/cizim/tarot-kucuk-kartlar.txt`), WebP olarak `src/assets/tarot/`'ta (22–77); anlamları gpt-6.2-sol yazdı ve çevirdi (`npm run gen:guides`, `tarot-{suit}-{1|2}` bölümleri); 280 yeni sayfa. Ücretsiz çekim 22 kartla kalır (78 kart telefonda sıkışır).
 - [x] #14 **[Sen + Ben]** (2026-12-25) Kahve falı sayfalarına fincanlı çizim (`src/assets/banners/coffee.webp`, ChatGPT çizdi); eski harita çizimi `guide.webp` adıyla ücretsiz tarotun yol gösterme açılımında kaldı.
 - [x] **[Ben]** (2026-12-22) Rüya sayfaları, dış SEO değerlendirmesinden: konuya göre ilgili rüyalar, "ne anlama gelir"
       başlık ve açıklama, 8 durum (bekâr/evli, ikiz, korkmak/sevinmek gibi aranan haller), güncelleme tarihi.
@@ -302,11 +302,11 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
       bilgi (Product, Article, DefinedTermSet, FAQPage, BreadcrumbList), 404, yönlendirmeler, robots; site haritası
       rüya sayfalarına gerçek güncelleme günü (`list.json` "updated") verir. Kod tarafında eksik yok.
 - [x] #16 **[Ben]** (2026-12-23) Search Console, Bing (AI Performance) ve Cloudflare Web Analytics birlikte okundu: sonuçlar
-      `docs/SEO-GEO.md`, "First read". Bulunan hata düzeltildi: yasal sayfaların metin içi bağlantıları `{refunds}` gibi kalıyordu.
+      `docs/icerik/seo.md`, "First read". Bulunan hata düzeltildi: yasal sayfaların metin içi bağlantıları `{refunds}` gibi kalıyordu.
 - [x] **[Ben]** (2026-12-22) Core Web Vitals (Lighthouse, telefon): ana sayfa 92, okumalar 98, burç 100, tarot kartı 99, kahve
-      rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO-GEO P2]
+      rehberi 98; CLS 0. Okuma kartları küçük ekranda 300 px resim alıyor. Gerçek kullanıcı verisi Search Console'da birikince bakılır. [SEO P2]
 - [x] #44 **[Ben]** (2026-12-23) SEO taraması, 1.472 sayfanın hepsi: Arapça burç başlıklarına "حظك اليوم", tekrarlayan başlıklar,
-      harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/SEO-GEO.md`, "Full check").
+      harf sayfalarının olmayan dil bağlantıları, site haritası, uzun başlık ve açıklamalar (`docs/icerik/seo.md`, "Full check").
 - [x] #46 **[Ben]** (2026-12-24) Aynı adda okuma kalmadı: 26 ad ve alt satır her dilde ayrı (#64).
 - [x] #47 **[Sen + Ben]** (2026-12-23) Search Console MCP (`gsc`, salt okuma, `D:\mcp-gsc`, kullanıcı ayarında): Cloud projesi wizyclub-workspace'te
       Search Console API açıldı, umit@wizyclub.com mülke sahip olarak eklendi; izin `D:\mcp-gsc\izin.py` ile verilir.

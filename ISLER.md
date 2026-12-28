@@ -3,7 +3,7 @@
 Yapılacak bütün işler, numaralı ve kısa. **Claude'a numarayı söylemen yeter** ("16'yı yap", "39'u kapat").
 Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya birlikte güncellenir.
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
-Numaralar değişmez: biten iş `docs/BITENLER.md`'ye taşınır, yeni iş sıradaki numarayı alır.
+Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 
 Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 
@@ -31,7 +31,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 - [ ] **39. RoxyAPI, bir aylık üyelik (39 $):** Rüyalar için gerek görünmüyor (yalnızca İngilizce); almak ya da kapatmak senin kararın.
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
-- [ ] **78. Microsoft giriş anahtarını yenile:** Anahtarın süresi en geç Aralık 2028'de doluyor, dolunca Microsoft ile giriş durur. Kesin gün not edilmedi; nereden bakılacağı `docs/MICROSOFT-GIRIS.md` dosyasında.
+- [ ] **78. Microsoft giriş anahtarını yenile:** Anahtarın süresi en geç Aralık 2028'de doluyor, dolunca Microsoft ile giriş durur. Kesin gün not edilmedi; nereden bakılacağı `docs/hesap/microsoft.md` dosyasında.
 - [ ] **79. Yeni pinler:** 9 Ocak'tan önce hazır olsun ki Pinterest boş kalmasın. Hepsini Claude yapar, sen tek dosya yüklersin: önce on iki burcu ve kartları tek resimde gösteren listeler, sonra Sevgililer Günü için aşk pinleri, sonra 56 küçük kart. Rüya resmi gerekmiyor, Pinterest'te aranmıyor. Listeler yüklendi (12 pin, 30 Aralık - 10 Ocak); sırada aşk pinleri ve 56 küçük kart.
 
 ## En sona bırakılanlar
@@ -41,4 +41,4 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 
 ## Bitenler
 
-Biten bütün işler tarihleriyle: [docs/BITENLER.md](docs/BITENLER.md).
+Biten bütün işler tarihleriyle: [docs/bitenler.md](docs/bitenler.md).

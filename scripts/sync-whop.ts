@@ -1,5 +1,5 @@
 /**
- * Keeps one Whop price record per reading, for the payment form on the site (docs/WHOP-PLAN.md, stage 2).
+ * Keeps one Whop price record per reading, for the payment form on the site (docs/plan/odeme.md, stage 2).
  *
  * Whop is only the till: each reading gets a hidden Whop product with one hidden one-time plan ("variant" in Whop's
  * API) whose price is the price the site shows (the reading's price with the shop's sale or its own taken off), and a second

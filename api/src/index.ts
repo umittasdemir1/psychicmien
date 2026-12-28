@@ -1,5 +1,5 @@
 /**
- * WizyClub members API on api.wizyclub.com (docs/UYELIK-PLAN.md). Ported from Solimbic's accounts
+ * WizyClub members API on api.wizyclub.com (docs/plan/uyelik.md). Ported from Solimbic's accounts
  * (repo umittasdemir1/solimbic, handoff/psychicmien/README.md).
  *
  * Only the site may call it with cookies (and Whop its webhook, signed): CORS answers only https://wizyclub.com (and the local dev site under

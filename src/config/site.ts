@@ -88,7 +88,7 @@ export function saleOffText(localeTag: string, sign = false, s: SaleEntry = SALE
 }
 
 /**
- * Payments on the site (docs/WHOP-PLAN.md). Whop is the till: a reading's own checkout page (/{lang}/checkout/{id}/)
+ * Payments on the site (docs/plan/odeme.md). Whop is the till: a reading's own checkout page (/{lang}/checkout/{id}/)
  * takes the buyer's question, then shows Whop's embedded payment form for that reading's hidden Whop plan
  * (src/data/whop/plans.json, kept by scripts/sync-whop.ts). While `enabled` is false the checkout pages exist but
  * nothing links to them (testing by direct address only), and a reading's page says it cannot be ordered now.
@@ -96,7 +96,7 @@ export function saleOffText(localeTag: string, sign = false, s: SaleEntry = SALE
 export const PAYMENTS = { enabled: true } as const;
 
 /**
- * Paid memberships (docs/ABONELIK-PLAN.md): the monthly prices, set in the panel (D1 `tier_prices`, written to tiers.json by
+ * Paid memberships (docs/plan/abonelik.md): the monthly prices, set in the panel (D1 `tier_prices`, written to tiers.json by
  * scripts/sync-shop.ts, Whop's plans by sync-whop.ts), and the discount on other readings, as in the
  * members API (TIERS in api/src/membership.ts). Open to all since 2026-12-25. While `enabled` is false the membership pages are not
  * built (only in `npm run dev`) and nothing links to them.
@@ -115,7 +115,7 @@ export const ANNOUNCEMENT: { enabled: boolean; path: string | null } = {
 };
 
 /**
- * Member accounts (docs/UYELIK-PLAN.md): sign-in, profile, favourites kept with the account. The screens talk to the
+ * Member accounts (docs/plan/uyelik.md): sign-in, profile, favourites kept with the account. The screens talk to the
  * members API (api/, a Worker on api.wizyclub.com). Open to all since 2026-12-20; set `enabled` to false to hide the
  * account card again (a browser that opened any page with `?accounts=1` would still see it, for private testing).
  * `turnstileKey` is Cloudflare Turnstile's public site key for the person check (empty: the check is skipped, and the

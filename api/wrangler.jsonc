@@ -1,4 +1,4 @@
-// WizyClub members API (docs/UYELIK-PLAN.md): sign-in, accounts, a member's lists, cart, orders
+// WizyClub members API (docs/plan/uyelik.md): sign-in, accounts, a member's lists, cart, orders
 // (Whop's webhook) and coupons, on api.wizyclub.com. A separate Worker
 // from the static site (../wrangler.jsonc), which keeps no Worker code. Only signed-in visitors call it.
 // Deployed by .github/workflows/deploy-api.yml when api/ changes. Its own D1 and KV only: never the panel's.

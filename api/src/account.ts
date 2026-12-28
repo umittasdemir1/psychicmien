@@ -1,5 +1,5 @@
 /**
- * Signing up and in (UYELIK-PLAN 0.2), after Solimbic's handlers (functions/api/[[path]].ts there), passwordless first:
+ * Signing up and in (docs/plan/uyelik.md 0.2), after Solimbic's handlers (functions/api/[[path]].ts there), passwordless first:
  *
  *   start   email → a code to the email. A known address signs in, a new one makes an account (the answer says which).
  *   verify  the code → signed in (account) or on to the details (new address).

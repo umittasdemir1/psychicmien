@@ -2,7 +2,7 @@
 
 Durum: canlı, 2026-12-19 (`PAYMENTS.enabled = true`). Deneme ödemeleri 2026-12-18/19: kendi kartla 2 red (suspected_fraud,
 satıcı = alıcı), başka kartla 2 başarılı; metadata, telefon, indirim kodu ve teşekkür sayfası doğrulandı. Sepet
-2026-12-19. Bu plan ilk aşamanın kaydıdır; sıradaki işler `docs/WHOP-NEXT-PLAN.md`'de.
+2026-12-19. Bu plan ilk aşamanın kaydıdır; sıradaki işler `docs/plan/odeme-sonraki.md`'de.
 Etiketler: **[Sen]** = senin yapman ya da onaylaman gereken, **[Ben]** = Claude'un yaptığı.
 
 ## Özet
@@ -131,16 +131,16 @@ sipariş bildirimi       → 4A: Whop paneli + e-posta (sunucu yok)
 
 - [x] 5.1 Sandbox yok (Whop gizli kayıtları doğrudan canlıda); yerine 5.2.
 - [x] 5.2 **[Sen]** Canlıda gerçek ödemeler (2026-12-18/19): kendi kartla 2 red (satıcı = alıcı), başka kartla 2
-      başarılı. Sepetle gerçek ödeme: `WHOP-NEXT-PLAN.md` 0b.1.
-- [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay) → `WHOP-NEXT-PLAN.md` 0b.3 ve 1.
-- [x] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (STATUS.md yapılacaklar 6.5).
+      başarılı. Sepetle gerçek ödeme: `docs/plan/odeme-sonraki.md` 0b.1.
+- [ ] 5.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, Apple Pay / Google Pay) → `docs/plan/odeme-sonraki.md` 0b.3 ve 1.
+- [x] 5.4 Ön koşul: Gizlilik, Şartlar, Sorumluluk reddi ve İade koşulları yayında (docs/durum.md yapılacaklar 6.5).
       2026-12-19: Teslimat politikası da eklendi (`/[lang]/delivery/`, 5 dil); ödeme sayfasında üçü onay cümlesinde.
-- [x] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, STATUS.md güncellemesi.
+- [x] 5.5 **[Sen]** Açılış onayı. **[Ben]** `PAYMENTS.enabled = true`, yayın, docs/durum.md güncellemesi.
 - [ ] 5.6 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop ücretlerinin gerçek oranı.
 
 ## Aşama 6: Sonra (ayrıca karar verilecek)
 
-- [ ] 6.1 Abonelik ürünleri (aylık okuma) → `WHOP-NEXT-PLAN.md` 4.
-- [ ] 6.2 Üyelikle bağlantı: üyelik 2026-12-20'den beri canlı (`UYELIK-PLAN.md`); üye hesabında "Siparişlerim"
+- [ ] 6.1 Abonelik ürünleri (aylık okuma) → `docs/plan/odeme-sonraki.md` 4.
+- [ ] 6.2 Üyelikle bağlantı: üyelik 2026-12-20'den beri canlı (`docs/plan/uyelik.md`); üye hesabında "Siparişlerim"
       için siparişin üyeye bağlanması (Whop metadata'sına üye kimliği ya da e-postayla eşleme) gerekir.
 - [ ] 6.3 Whop affiliate kodları (`affiliateCode`) ile ortaklık programı.

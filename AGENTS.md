@@ -1,13 +1,18 @@
 # WizyClub (psychicmien repo)
 
 Static, multilingual site that sells Mien's (PsychicMien's) readings itself, paid on the site (Whop). It stands on its
-own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next: live-psychic affiliates and an email list. The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: move what is done to `docs/BITENLER.md`, add what is agreed). Decisions and current state: `docs/STATUS.md` (read both first).
+own: nothing ties it to the Etsy shop any more (user's choice, 2026-12-22). Next: live-psychic affiliates and an email list. The whole plan, every open task in order, on one page: `PLAN.md` (keep it current: move what is done to `docs/bitenler.md`, add what is agreed). Decisions and current state: `docs/durum.md` (read both first).
 
 **`ISLER.md`** (repo root, Turkish; user's choice, 2026-12-23) is the user's own short, numbered list of the same open
 tasks; they ask for work by its number ("16'yı yap"). Every open item in `PLAN.md` carries that number (`#16`). Change both
-files in the same commit: a finished task leaves both for `docs/BITENLER.md` (its short line with the date on top of "Kısa liste", its
+files in the same commit: a finished task leaves both for `docs/bitenler.md` (its short line with the date on top of "Kısa liste", its
 `PLAN.md` entry, ticked, under "Ayrıntılar"), so the two hold only open work; a new one takes the next free number in both; the date, open count and next number at the top are kept right. A number never
 changes and is never used again. In `ISLER.md` one plain sentence per task, no technical words.
+
+**Documents** (user's rule, 2026-12-28: names in one tidy order). The root holds only `ISLER.md`, `PLAN.md`, `AGENTS.md`, `CLAUDE.md` and
+`README.md`. All else is in `docs/`, short lower-case Turkish names, words joined by `-`, no accents: `durum.md`, `bitenler.md`, `plan/` (how a part
+was built: payment, accounts, memberships), `icerik/` (what the texts rest on: SEO, dreams, tarot), `cizim/` (picture prompts), `hesap/` (social, Meta,
+Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screenshots the user drops in the root are never committed.
 
 ## Stack and rules
 
@@ -37,7 +42,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
     marking up ratings gathered on another site.
   - `scripts/sync-whop.ts` → `src/data/whop/plans.json`, in the same job (`WHOP_API_KEY`): one hidden Whop product
     and one-time plan per reading, priced at the site's sale price. Prices change only in the panel (reading price,
-    sale); never edit a Whop price by hand. Plan in `docs/WHOP-PLAN.md`.
+    sale); never edit a Whop price by hand. Plan in `docs/plan/odeme.md`.
   - `scripts/sync-fx.ts` → `src/data/fx/rates.json` (USD → menu currencies, keyless currency-api), in the same job.
     Only for estimates (below).
   - **Five currencies, fixed prices** (user's choice, 2026-12-25, #75; `src/config/pay.ts`, migration 0030): every reading, membership and flat
@@ -69,7 +74,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   The account is on Workers Paid since 2026-12-20; the static site still keeps no Worker code and no D1.
 - **Members API (`api/`):** the one exception, a separate Worker `wizyclub-api` on api.wizyclub.com with its own
   `api/wrangler.jsonc`, its own D1 `wizyclub` (migrations in `api/migrations/`) and KV, and Cloudflare Email Sending
-  from `noreply@mail.wizyclub.com` (no Resend). Plan: `docs/UYELIK-PLAN.md`. Ported from Solimbic's accounts (repo
+  from `noreply@mail.wizyclub.com` (no Resend). Plan: `docs/plan/uyelik.md`. Ported from Solimbic's accounts (repo
   `umittasdemir1/solimbic`, `handoff/psychicmien/README.md`); the account screens look exactly like Solimbic's
   (user's rule). Sign-in by emailed code, optional password, Google; birth date required (18+); delete account.
   Never touches the panel's D1 or token. Only signed-in visitors
@@ -125,7 +130,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   (`api/src/store.ts`; in the page only in memory, `src/scripts/site/member.js`). Never keep a copy of them in the
   browser. A guest's lists and cart stay in localStorage and move into the account at sign-in. Orders are written
   by Whop's webhook (`api/src/webhook.ts`); coupons are given in the panel's WizyClub mode.
-- **Paid memberships** (open to all since 2026-12-25; plan `docs/ABONELIK-PLAN.md`): Plus and Premium, `MEMBERSHIPS` in `site.ts`; while
+- **Paid memberships** (open to all since 2026-12-25; plan `docs/plan/abonelik.md`): Plus and Premium, `MEMBERSHIPS` in `site.ts`; while
   `enabled` is false the pages exist only in `npm run dev` and nothing links to them. `/{lang}/membership/` (the plans, and a member's own part
   above them) and `/{lang}/membership/pay/?plan=`; words in `src/i18n/membership.ts`, `?demo=guest|free|plus|premium|late|leaving` shows
   made-up members in dev. Whop's form is one module for the cart and the membership (`src/scripts/whop-form.js`, `PayForm.astro`,
@@ -145,7 +150,7 @@ changes and is never used again. In `ISLER.md` one plain sentence per task, no t
   Whop dashboard → Settings → Checkout → Member emails), so whatever a buyer must be told, we send. A promise
   in an email must match the delivery and refund policies.
 - **Guides** (2026-12-22): tarot card meanings (`/{lang}/tarot-cards/`, `/{lang}/tarot-cards/{card}/`; all 78 cards since
-  2026-12-23: numbers and slugs in `guides-source.ts`, names and yes-or-no answers in `src/data/tarot.ts`; the free draw uses the 22 majors, about one in three reversed, with a text for every place a card can fall in: `src/data/draw/{lang}.json`, `scripts/write-draw.ts`; yes-or-no answers follow the published majority, never our own idea: `docs/yes-no-tarot.md`), the zodiac
+  2026-12-23: numbers and slugs in `guides-source.ts`, names and yes-or-no answers in `src/data/tarot.ts`; the free draw uses the 22 majors, about one in three reversed, with a text for every place a card can fall in: `src/data/draw/{lang}.json`, `scripts/write-draw.ts`; yes-or-no answers follow the published majority, never our own idea: `docs/icerik/tarot-evet-hayir.md`), the zodiac
   profile on each sign page, the Turkish coffee guide and symbol dictionary (`/{lang}/coffee-reading/`, `…/symbols/`) and
   the "which reading" quiz (`/{lang}/which-reading/`). Their words are in `src/data/guides/{lang}.json`, written once by
   `npm run gen:guides` (English, then translated; a part already there is kept) and edited by hand since; what does not

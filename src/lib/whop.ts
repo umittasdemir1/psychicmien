@@ -1,5 +1,5 @@
 /**
- * Whop, the site's till (docs/WHOP-PLAN.md): each reading's hidden Whop plan, from src/data/whop/plans.json
+ * Whop, the site's till (docs/plan/odeme.md): each reading's hidden Whop plan, from src/data/whop/plans.json
  * (scripts/sync-whop.ts, run in the shop's sync job after the readings are written). Read at build time only.
  */
 import { MAX_QUANTITY } from "../scripts/questions.js";

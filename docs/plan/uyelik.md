@@ -174,7 +174,7 @@ değil, süreli KV kayıtlarında.
       "Kod gönder" adımı, doğum tarihi kartı, kesik gölgeler, hesapla giden listeler ve dil.
 - [ ] 6.3 **[Sen]** Gerçek telefonda deneme (iPhone + Android, 5 dil, Arapça).
 - [x] 6.4 **[Sen]** Açılış onayı (2026-12-20). **[Ben]** `ACCOUNTS.enabled = true`, gizlilik politikası 5 dilde
-      hesaplara göre güncellendi, yayın, STATUS.md güncellemesi.
+      hesaplara göre güncellendi, yayın, docs/durum.md güncellemesi.
 - [ ] 6.5 **[Ben]** İlk hafta günlük kontrol: D1 kullanımı, gönderilen e-posta sayısı, başarısız girişler,
       Turnstile'ın engellediği istekler.
 
@@ -185,5 +185,5 @@ değil, süreli KV kayıtlarında.
       yazar; okuma metni müşterinin kişisel verisi olduğu için önce ayrı bir karar gerekir.
 - [ ] 7.3 Burca göre günlük ya da haftalık burç e-postası (sadece izin verenlere).
 - [x] 7.4 Microsoft ile giriş açık (2026-12-28). Facebook'tan vazgeçildi (kullanıcının kararı, 2026-12-28): Meta işletme
-      belgesi istiyor, `docs/META-KAYIT.md`.
+      belgesi istiyor, `docs/hesap/meta.md`.
 - [ ] 7.5 "Etsy ile giriş" (Etsy'nin ticari erişim onayı gerekir).

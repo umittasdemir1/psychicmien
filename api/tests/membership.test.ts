@@ -1,5 +1,5 @@
 // Memberships against a stand-in for Whop, on the real schema and through the real routes and the signed webhook
-// (docs/ABONELIK-PLAN.md).
+// (docs/plan/abonelik.md).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { giveCredits, membershipsDue, syncMembership } from "../src/membership.ts";

@@ -1,5 +1,5 @@
 /**
- * The signed-in member's account (UYELIK-PLAN 0.4–0.6), after Solimbic's handlers: the profile (birth date stays
+ * The signed-in member's account (docs/plan/uyelik.md 0.4–0.6), after Solimbic's handlers: the profile (birth date stays
  * required, 18+), username, avatar, contact preferences (when the code is asked, the language we write in, the
  * newsletter), the site language and currency kept with the account, and deleting the account for good. The member's
  * lists, cart, orders and coupons: store.ts.

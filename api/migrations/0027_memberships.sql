@@ -1,4 +1,4 @@
--- 2026-12-25: paid memberships, Plus and Premium (docs/ABONELIK-PLAN.md). Whop charges the card; what a member has is
+-- 2026-12-25: paid memberships, Plus and Premium (docs/plan/abonelik.md). Whop charges the card; what a member has is
 -- worked out here from what Whop says of the membership and its payments (api/src/membership.ts).
 
 -- One row per Whop membership of the two plans, as last read from Whop. The newest live one is the member's.

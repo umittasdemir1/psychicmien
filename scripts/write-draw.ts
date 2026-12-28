@@ -19,9 +19,9 @@ const file = (l: Locale) => new URL(`${l}.json`, DIR);
 const out = Object.fromEntries(LOCALES.map((l) => [l, existsSync(file(l)) ? JSON.parse(readFileSync(file(l), "utf8")) : {}])) as Record<Locale, Cards>;
 const save = (l: Locale) => writeFileSync(file(l), `${JSON.stringify(Object.fromEntries(TAROT_SLUGS.slice(0, 22).filter((s) => out[l][s]).map((s) => [s, out[l][s]])), null, 1)}\n`);
 
-// docs/yes-no-tarot.md: Y yes, N no, M not clear; a reversed card is a no
+// docs/icerik/tarot-evet-hayir.md: Y yes, N no, M not clear; a reversed card is a no
 const ANSWER = "YYMYYYYYYMYMMNYNNYNYYY";
-const CLASSIC = new Map([...readFileSync(new URL("../docs/tarot-classic-meanings.txt", import.meta.url), "utf8").matchAll(/^(\d+) \| (.*?) \| (.*)$/gm)].map((m) => [Number(m[1]), m] as const));
+const CLASSIC = new Map([...readFileSync(new URL("../docs/icerik/tarot-klasik-anlamlar.txt", import.meta.url), "utf8").matchAll(/^(\d+) \| (.*?) \| (.*)$/gm)].map((m) => [Number(m[1]), m] as const));
 const LANGUAGE: Record<Locale, string> = {
   en: "English", es: "neutral Spanish, tú, never assuming the reader's or the other person's gender",
   tr: "Turkish, sen. Natural spoken Turkish as a good Turkish card reader says it, short clear sentences",

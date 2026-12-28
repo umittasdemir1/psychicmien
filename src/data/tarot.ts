@@ -3,7 +3,7 @@
  * its name in every language. What it says in the draw, and its keywords: src/data/draw/{lang}.json (scripts/write-draw.ts).
  *
  * A card's picture is found by its number: src/assets/tarot/NN-name.png (e.g. 00-fool.png, 17-star.png), our own deck
- * made from docs/tarot-art-prompts.md. A card without a picture yet shows its icon.
+ * made from docs/cizim/tarot-buyuk-kartlar.md. A card without a picture yet shows its icon.
  */
 import type { Locale } from "../i18n/locales";
 import { RANKS, SUITS, type Suit } from "../lib/guides-source";
@@ -26,7 +26,7 @@ export const tarotPicture = (n: number): ImageMetadata | undefined =>
 
 /**
  * What each card answers upright in the yes-or-no reading: never our own opinion but what most published lists say
- * (user's rule, 2026-12-23), counted card by card in docs/yes-no-tarot.md; where they split evenly, maybe. A reversed
+ * (user's rule, 2026-12-23), counted card by card in docs/icerik/tarot-evet-hayir.md; where they split evenly, maybe. A reversed
  * card is a no (the common rule). Of three cards two or more yes are a yes, two or more no a no, otherwise not clear.
  */
 export type TarotAnswer = "yes" | "no" | "maybe";

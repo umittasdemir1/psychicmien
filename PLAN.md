@@ -1,12 +1,12 @@
 # WizyClub — plan (tek sayfa)
 
-Son güncelleme: 2026-12-28. Yalnız açık işler burada. Biten iş `[x]` olarak [docs/BITENLER.md](docs/BITENLER.md)'ye, kendi
-bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/STATUS.md`.
+Son güncelleme: 2026-12-28. Yalnız açık işler burada. Biten iş `[x]` olarak [docs/bitenler.md](docs/bitenler.md)'ye, kendi
+bölümüne taşınır. Ayrıntılar bağlantılı dosyalarda; kararlar ve sitenin durumu `docs/durum.md`.
 **[Sen]** = senin kararın ya da işin, **[Ben]** = Claude.
 **#numara** = işin [ISLER.md](ISLER.md)'deki numarası (kısa liste, kullanıcı oradan takip eder); iki dosya birlikte güncellenir.
 
-Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/WHOP-PLAN.md) · [Ödeme: sıradakiler](docs/WHOP-NEXT-PLAN.md) ·
-[Üyelik](docs/UYELIK-PLAN.md) · [SEO / GEO](docs/SEO-GEO.md) · [Durum ve kararlar](docs/STATUS.md)
+Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/plan/odeme.md) · [Ödeme: sıradakiler](docs/plan/odeme-sonraki.md) ·
+[Üyelik](docs/plan/uyelik.md) · [SEO / GEO](docs/icerik/seo.md) · [Durum ve kararlar](docs/durum.md)
 
 ---
 
@@ -17,7 +17,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 
 - [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6] 28 Aralık: gerçek satış ve itiraz yok; yalnız 18-20 Aralık denemeleri (7 ödeme, 3'ü geçti). Kesinti 1,20 $'da 0,45 $, 2,40 $'da 0,47-0,50 $; gerçek oran ilk normal satışta.
 
-## 3. Üyelik (canlıda) — [docs/UYELIK-PLAN.md](docs/UYELIK-PLAN.md)
+## 3. Üyelik (canlıda) — [docs/plan/uyelik.md](docs/plan/uyelik.md)
 
 - [ ] #62 **[Sen + Ben]** Gelecek planı (kullanıcı, 2026-12-24): Roamless üzerinden +1 ABD telefon numarası; müşteri destek aramaları, SMS ve
       doğrulama işlemleri için. WhatsApp Cloud API ayrıca değerlendirilecek.
@@ -33,7 +33,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 
 - [ ] #7 **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene
       (iade kodu deneme ortamında çalıştı, 2026-12-25; canlı anahtara `payment:manage` izni aynı gün eklendi ve para oynatmadan doğrulandı).
-- [ ] #67 **[Ben]** (~2027-01-20) Türkçe okuma sayfalarının Google başlık ve açıklamaları: 24 Aralık metinlerinin Search Console rakamlarına bak, zayıf kalanları yenile. [SEO-GEO, "Reading texts"]
+- [ ] #67 **[Ben]** (~2027-01-20) Türkçe okuma sayfalarının Google başlık ve açıklamaları: 24 Aralık metinlerinin Search Console rakamlarına bak, zayıf kalanları yenile. [SEO, "Reading texts"]
 - [ ] #30 **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
       ortak e-posta çıkış listesi.
 
@@ -45,12 +45,12 @@ kalktı (kullanıcının kararı, 2026-12-22).
 - [ ] #17 **[Ben]** Search Console'da yeni adresler ve yönlendirmeler (2026-12-23'te bakıldı: dizin raporu
       hâlâ 18 Aralık'a ait, adresler 22'sinde değişti; ~30 Aralık'ta yeniden). Eski adresler 301 ile yenilerine gidiyor.
 
-## 4. Ödeme: sıradakiler — [docs/WHOP-NEXT-PLAN.md](docs/WHOP-NEXT-PLAN.md)
+## 4. Ödeme: sıradakiler — [docs/plan/odeme-sonraki.md](docs/plan/odeme-sonraki.md)
 
 **Whop'tan daha çok yararlanma** (Whop belgeleri ve paneli incelendi, 2026-12-25):
 
 - [ ] #22 Yurt dışı müşteride Google Pay / Apple Pay ile ilk ödeme Whop panelinde görülsün. Whop Destek'e soruldu (2026-12-25, whop.com/support, "Whop Apple Pay and Google Pay…" sohbeti): yapay zekâ yanıtı, belgelerde satıcının ülkesine göre engel yok ama Türkiye için kesin söylenemiyor; temsilci 26 Aralık 08:00-15:00 (Türkiye) ya da 28 Aralık'ta. Sandbox'ta denenemez. [1] Hesaba bakan yanıt (2026-12-26, yapay zekâ): kısıtlı ödeme yöntemi ya da uyarı yok, satıcının ülkesi cüzdanları kapatmıyor, açılacak ayar yok; `OR_BIBED_10` büyük olasılıkla deneyenin Türk Google hesabı/kartı yüzünden. Kalan: ilk yurt dışı cüzdan ödemesi. Whop kaydı (2026-12-26): wizyclub.com `apple_pay: ready`, ilişkilendirme dosyası Whop'unkiyle aynı; canlı anahtara `domain:read` eklendi. Şimdiye kadarki 7 ödemenin hepsi Türkiye'den, kartla. Kullanıcının denemesi (2026-12-27): ABD VPN'i + gizli sekmede Google Pay `OR_BIBED_10` vermedi, kart eklemeyi istedi; yani Google Pay ABD'den açılıyor. Aynı gün VPN'le kart eklemeyi de denedi, Google eklettirmedi (nedeni bilinmiyor; kullanıcıya göre VPN'i fark etti). Kullanıcının kanısı: sorun Türkiye'den bağlanmaktı, ödeme tarafı tamam. İlan açıldı, başvuru bekleniyor (2026-12-27). Kalan: tamamlanmış bir Google Pay ödemesi ve Apple Pay. Whop belgesine göre `ready` = Apple alan adını onayladı, Google Pay'i de kapsar; hazır test servisleri bu iş için uygun değil (araştırıldı, 2026-12-26). **[Sen]** Deneme: Upwork ya da Fiverr'dan (ilan ~5 $) önce ABD'den iPhone + Apple Pay, sonra gerekirse İngiltere/Almanya'dan Android + Google Pay; "Yes or No Tarot Reading" (indirimle 2,50 $), kupon yok, yorum istenmez, okuma gönderilmeden panelden iade (#7'nin iade denemesi de olur).
-- [ ] #35 Abonelik (`docs/ABONELIK-PLAN.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
+- [ ] #35 Abonelik (`docs/plan/abonelik.md`; herkese açık, 2026-12-25; deneme ortamında baştan sona çalıştı: üyelik, Pusula Okuması, %15 indirim, paket değişikliği, iptal, iade; kalan: ilk yenileme): Whop planı, abonelik sayfası (5 dil), haftalık soru akışı, Şartlar/İade maddeleri,
       **[Sen]** gerçek kartla deneme. [4]
 - [ ] #36 *(en sona: kullanıcının kararı, 2026-12-26)* Whop ortaklık (affiliate) programı: bağlantı, takip ve ödeme Whop'tan. Whop'un varsayılan payı %30; öneri ilk satıştan %15, **[Sen]** oran. [5, Ödeme 6.3]
 - Şimdilik yok: Whop reklamları ve reklam takibi (bütçe olunca), ücretsiz deneme, PayPal (30.000 $ satış şartı), taksit (kategoriye kapalı). Erken itiraz uyarısı olduğu gibi kalır: uyarı başına 29 $, 500 $ altını otomatik iade eder, ama yeni hesabı korur; satış geçmişi oluşunca yeniden bakılır.
@@ -68,7 +68,7 @@ kalktı (kullanıcının kararı, 2026-12-22).
       kullanırız (aynı metni gösteren başka siteler var; Google özgün metni öne çıkarır).
 - [ ] #23 *(en sona: kullanıcının kararı, 2026-12-26)* **[Ben]** Rüya metinleri baştan, **gerçek tabir** olarak (kullanıcının kararı, 2026-12-23; şimdi değil, kullanıcı
       başlat deyince): şimdikiler psikolojik yorum ("yansıtabilir, olabilir"), insanların aradığı tabir değil. Yazım
-      talimatı: [docs/DREAM-TEXTS.md](docs/DREAM-TEXTS.md) (net hüküm, iyi ya da kötü olduğu gibi, akan tek paragraf; 5 dilin
+      talimatı: [docs/icerik/ruya-metinleri.md](docs/icerik/ruya-metinleri.md) (net hüküm, iyi ya da kötü olduğu gibi, akan tek paragraf; 5 dilin
       her biri kendi geleneğinden, çeviri değil). Önce harf sayfalarındaki 1.029 kısa rüya: küçük bir deneme, kullanıcı
       onaylayınca kalanı; sonra ayrı sayfası olan 178 rüya. Rüya listesi, adlar ve sayfalar aynı kalır.
       `scripts/write-dreams.ts` kullanılacaksa önce içindeki eski kurallar (`RULES`) bu talimatla değişir.
@@ -81,14 +81,14 @@ kalktı (kullanıcının kararı, 2026-12-22).
 
 ## 6. Marka, sosyal, ölçüm
 
-- [ ] #13 **[Sen]** Sosyal hesaplar (isim önerisi ve sıra: `docs/SOSYAL-MEDYA.md`), dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
+- [ ] #13 **[Sen]** Sosyal hesaplar (isim önerisi ve sıra: `docs/hesap/sosyal-medya.md`), dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
       TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
-- [ ] #79 **[Sen + Ben]** Yeni Pinterest pinleri, 10 Ocak 2027'den itibaren (ilk 34'ü 9 Ocak'ta biter). Ayrıntı: `docs/SOSYAL-MEDYA.md` bölüm 8.
+- [ ] #79 **[Sen + Ben]** Yeni Pinterest pinleri, 10 Ocak 2027'den itibaren (ilk 34'ü 9 Ocak'ta biter). Ayrıntı: `docs/hesap/sosyal-medya.md` bölüm 8.
 - [ ] #18 DMARC, önce rapor sonra sıkılaştırma (kullanıcı kararı, 2026-12-26; yarın doğrudan `quarantine` yapılmaz):
       1. Bitti (2026-12-26): Cloudflare DMARC Management açık, ana alan adının kaydında rapor adresi (`rua`) var, `p=none`.
       2. Bitti (2026-12-26): aynı `rua` `_dmarc.mail` kaydında da, `p=reject`. Cloudflare'in ekranı yalnız ana alan adını
          destekler; mail'in raporları orada görünmeyebilir, bakılacak.
       3. **[Ben]** En az bir hafta rapor (~5 Ocak; az posta varsa daha uzun), sorun yoksa ana alan adı `p=quarantine; pct=10`, sonra
          %100. Sipariş ve kod e-postaları `mail.wizyclub.com`'dan gider, bundan etkilenmez; etkilenen Google Workspace postasıdır.
-- [ ] #45 **[Ben]** Bing raporu: yeni anahtar kabul edildi (HTTP 200), 2026-12-28'de dizinde 0 sayfa vardı, 100 sayfa elden gönderildi. ~2027-01-05'te yeniden bak; Arapça burçların düşüşüne de. [SEO-GEO, "Second read"]
+- [ ] #45 **[Ben]** Bing raporu: yeni anahtar kabul edildi (HTTP 200), 2026-12-28'de dizinde 0 sayfa vardı, 100 sayfa elden gönderildi. ~2027-01-05'te yeniden bak; Arapça burçların düşüşüne de. [SEO, "Second read"]
 - [ ] #41 **[Sen + Ben]** Gerçek telefon ve masaüstünde tasarım turu; geri bildirime göre düzeltmeler (sürekli).

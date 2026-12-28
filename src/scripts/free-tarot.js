@@ -101,7 +101,7 @@
   };
 
   const isReversed = (card) => card.classList.contains("reversed");
-  // The common rule (docs/yes-no-tarot.md): a reversed card is a no.
+  // The common rule (docs/icerik/tarot-evet-hayir.md): a reversed card is a no.
   const answerOf = (card) => (isReversed(card) ? "no" : texts[card.dataset.n].answer);
 
   // A picked card's name and keywords take one or two lines each; give every caption the height of the tallest, so

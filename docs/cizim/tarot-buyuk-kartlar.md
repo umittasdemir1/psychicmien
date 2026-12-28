@@ -4,6 +4,9 @@ Our own 22-card Major Arcana, made with ChatGPT image generation. Used by the he
 (`src/assets/tarot/`, `src/data/tarot.ts`). Each card is a new composition of our own: do not name any artist and do not
 ask for a copy of an existing deck or card.
 
+The deck is done (22 cards and the back). To redo a card, send the style block, then its prompt, and replace its file under
+the same name; a file in `src/assets/tarot/` is used by its number (`tarotPicture()` in `src/data/tarot.ts`).
+
 ## How to use
 
 1. Start a new ChatGPT chat. Paste the **style block** first, alone, and ask it to confirm the style.

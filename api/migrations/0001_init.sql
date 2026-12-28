@@ -1,4 +1,4 @@
--- WizyClub members (docs/UYELIK-PLAN.md). Schema after Solimbic's accounts (migrations 0003-0017 there), in one file.
+-- WizyClub members (docs/plan/uyelik.md). Schema after Solimbic's accounts (migrations 0003-0017 there), in one file.
 -- Steps in between (codes sent, sign-in in progress, rate limits) live in KV with a lifetime, not here.
 
 -- A member. Signed in with a 6-digit code sent by email; a password is optional (password_hash NULL = none).

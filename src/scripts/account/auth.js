@@ -1,4 +1,4 @@
-// Signing up and in, in solimbic's screens, passwordless first (docs/UYELIK-PLAN.md 0.2):
+// Signing up and in, in solimbic's screens, passwordless first (docs/plan/uyelik.md 0.2):
 //   authDialog    "Sign in" / "Create account" as tabs: Google, or the email (and, to sign in, a password if the member
 //                 added one). The email alone sends a 6-digit code.
 //   codeDialog    the code: signs in, or (new address) proves it is theirs.

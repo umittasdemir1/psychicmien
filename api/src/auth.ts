@@ -318,7 +318,7 @@ export function zodiacOf(date: string | null): string | null {
 
 /**
  * The member's details, checked; used when making the account and when editing it. The birth date is required:
- * members are 18 or older (UYELIK-PLAN 0.4). Names and country are the member's choice.
+ * members are 18 or older (docs/plan/uyelik.md 0.4). Names and country are the member's choice.
  */
 export function details(b: Record<string, unknown>): { first: string | null; last: string | null; birth: string; country: string | null } | { error: Response } {
   const birth = validDate(b.birthDate);

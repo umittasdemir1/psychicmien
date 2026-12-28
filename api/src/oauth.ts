@@ -1,5 +1,5 @@
 /**
- * "Continue with Google / Facebook / Microsoft" (UYELIK-PLAN 0.2, 7.4), after Solimbic's OAuth, with PKCE added where the
+ * "Continue with Google / Facebook / Microsoft" (docs/plan/uyelik.md 0.2, 7.4), after Solimbic's OAuth, with PKCE added where the
  * provider takes it. The provider tells us who came back (its own id for them, an email, a name):
  *   - an account linked to that id → signed in (a code first only when the member chose a code every time);
  *   - Google says the email is verified, so it is enough: the account with that email is signed in and linked, or the

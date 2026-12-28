@@ -1,5 +1,5 @@
 /**
- * Paid memberships, Plus and Premium (docs/ABONELIK-PLAN.md). Whop keeps the card and charges it each month; every event
+ * Paid memberships, Plus and Premium (docs/plan/abonelik.md). Whop keeps the card and charges it each month; every event
  * of its webhook only says "look again": the membership is read back from Whop, so events that come twice, late or in the
  * wrong order do no harm. What the member gets is worked out here:
  *   - the members' reading (COMPASS): Plus on days 0 and 14 of the paid month, Premium on days 0, 7, 14 and 21; never two

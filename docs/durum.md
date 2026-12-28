@@ -1,7 +1,7 @@
 # Status and decisions
 
-Last updated: 2026-12-23. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/WHOP-PLAN.md`,
-`docs/WHOP-NEXT-PLAN.md`, `docs/UYELIK-PLAN.md`, `docs/SEO-GEO.md`. Full research report (competitors, revenue, design direction):
+Last updated: 2026-12-23. Open tasks, in order: `PLAN.md` (repo root). Plans: `docs/plan/odeme.md`,
+`docs/plan/odeme-sonraki.md`, `docs/plan/uyelik.md`, `docs/icerik/seo.md`. Full research report (competitors, revenue, design direction):
 https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
 
 ## Decisions
@@ -29,8 +29,8 @@ https://claude.ai/artifact/EF9jGMtfvcFeKNiBAVk4TL
   Fonts: Commissioner everywhere (FLAR axis: 100 for headings, 0 for text), plus Google Sans for Arabic letters on the Arabic pages; fetched at build time and self-hosted; tarot art in `src/assets/`.
 - Payments on the site since 2026-12-19 (Whop, `PAYMENTS.enabled`): readings sold here go in a cart (at most 4
   different readings) and are paid together on /{lang}/checkout/; the rest link to Etsy. Prices follow Etsy minus
-  `SALE.percent`, synced to Whop every 6 h. Next steps: `docs/WHOP-NEXT-PLAN.md`.
-- Member accounts live since 2026-12-20 (`docs/UYELIK-PLAN.md`): the menu's account card opens Solimbic's account
+  `SALE.percent`, synced to Whop every 6 h. Next steps: `docs/plan/odeme-sonraki.md`.
+- Member accounts live since 2026-12-20 (`docs/plan/uyelik.md`): the menu's account card opens Solimbic's account
   windows (sign in by emailed code, optional password, Google; birth date required, 18+; profile, avatar, contact
   preferences, linked accounts, delete account), 5 languages. API `wizyclub-api` on api.wizyclub.com (own D1 and KV,
   Cloudflare Email Sending from noreply@mail.wizyclub.com, Turnstile), deployed by `deploy-api.yml`. Members'
@@ -86,7 +86,7 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
 3. Next content: free tarot draw, 78 card meanings, Turkish coffee reading guide, "which reading is right for you" quiz,
    live-psychic page with affiliate links, email signup (privacy/terms pages done 2026-12-18; free tarot draw done).
 4. Brand: trademark check cancelled (user's choice, 2026-12-21).
-5. SEO / GEO: `docs/SEO-GEO.md`. Done 2026-12-16: structured data (`src/lib/seo.ts`, no Etsy ratings marked up),
+5. SEO / GEO: `docs/icerik/seo.md`. Done 2026-12-16: structured data (`src/lib/seo.ts`, no Etsy ratings marked up),
    sitemap without the root page, share image, reading texts translated by the sync job, per-language titles,
    IndexNow. Also done 2026-12-16: Google Search Console (Domain property, verified via Cloudflare, sitemap
    submitted, included in generative AI features), Bing Webmaster Tools (imported from GSC, sitemap submitted),
@@ -119,16 +119,16 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
       `Base.astro` split into `src/components/site/`, `global.css` into parts under `src/styles/`, `migration/` removed.
    8. Live 2026-12-19: payments on the site with Whop (`PAYMENTS.enabled`; reading form on the reading page, split
       checkout (per reading until 8a), discount codes, /checkout/thanks/ as Whop's redirect). Was:
-      plan in `docs/WHOP-PLAN.md` (draft 2026-12-18, waiting for the user's decisions in stage 0). Needs 5 first.
+      plan in `docs/plan/odeme.md` (draft 2026-12-18, waiting for the user's decisions in stage 0). Needs 5 first.
    8a. 2026-12-19: a cart. "Add to cart" on the reading page (with a quantity, 1-10: every Whop plan now has
       allow_multiple_quantity, set by sync-whop), a cart panel from the header's bag (Lucide paper-bag, red dot with
       the count; `src/scripts/site/cart.js`, kept in localStorage), one checkout for the whole cart at /{lang}/checkout/
       (Whop Elements `items`, one payment; answers as metadata per line, so at most 4 different readings: Whop takes
       40 metadata pairs). The per-reading /{lang}/checkout/{id}/ pages are gone. The cart empties on the thank-you
       page once paid. Whop's limits were measured (40 pairs, 512 characters a value). Next: a real payment with the
-      cart (`docs/WHOP-NEXT-PLAN.md` 0b): Whop charges the cart total (its own summary is hidden), the answers are
+      cart (`docs/plan/odeme-sonraki.md` 0b): Whop charges the cart total (its own summary is hidden), the answers are
       readable on the order, and how a promo code limited to one product applies to a cart with other readings.
-   8b. Next (plan 2026-12-19, `docs/WHOP-NEXT-PLAN.md`): Apple Pay / Google Pay, PayPal, discount codes, subscription.
+   8b. Next (plan 2026-12-19, `docs/plan/odeme-sonraki.md`): Apple Pay / Google Pay, PayPal, discount codes, subscription.
    8c. Done 2026-12-19, checkout trust and polish:
       - Prices are tax-inclusive: every Whop plan `override_tax_type: "inclusive"` (kept by sync-whop). "Taxes included"
         under the price on readings paid on the site (not Etsy ones: Etsy may add US sales tax) and under the total.
@@ -147,10 +147,10 @@ The open tasks, all plans together and in order: `PLAN.md` at the repo root. The
         breadcrumbs 5px under the header.
       - Free tarot on the home page: the deck appears once a reading type is chosen, sizes itself once, no page jumps
         (scroll anchoring off on html and body); SEO descriptions without the reader's or shop's name.
-   8d. Done 2026-12-20, membership live: `docs/UYELIK-PLAN.md`. Cloudflare moved to Workers Paid first ($5/month:
+   8d. Done 2026-12-20, membership live: `docs/plan/uyelik.md`. Cloudflare moved to Workers Paid first ($5/month:
       the free plan's daily D1 limits were shared with the panel, which went over them twice, D29, D34). Adds
       `api.wizyclub.com` (its own Worker, D1 `wizyclub` and KV). Still open: the panel link (members beside Etsy
-      customers, stage 5), Microsoft sign-in on since 2026-12-28; Facebook dropped (user's choice, 2026-12-28: Meta asks for business documents, `docs/META-KAYIT.md`).
+      customers, stage 5), Microsoft sign-in on since 2026-12-28; Facebook dropped (user's choice, 2026-12-28: Meta asks for business documents, `docs/hesap/meta.md`).
    8e. Done 2026-12-22: guides (tarot cards, zodiac profiles, coffee guide and symbols, quiz), dream dictionary
       (`/dream-meanings/`), newsletter without an account, and the members' dream reader (round WizyClub button on
       every page, chat window, one AI reading a day on gpt-6-luna, nothing stored; it opens by itself on dream pages on

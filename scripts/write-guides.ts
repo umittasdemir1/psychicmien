@@ -70,12 +70,12 @@ const cards = (from: number, to: number) =>
   TAROT_EN.map(([name, keys], n) => ({ n, name, keys })).filter((c) => c.n >= from && c.n <= to).map((c) => `"${TAROT_SLUGS[c.n]}" (${c.n}, ${c.name}; keywords: ${c.keys}; ${CLASSIC.get(c.n)})`).join("\n");
 
 const TAROT_SHAPE = `{ "<slug>": { "summary": "the card's verdict in one sentence, 12-22 words", "upright": "the card upright, 110-150 words, two paragraphs separated by \\n\\n: what it says and how that shows in life, the good and the bad of it", "reversed": "the card reversed, 80-110 words: what goes wrong or changes", "love": "in love, upright and then reversed, for couples and for single readers, 70-100 words", "career": "in work and money, upright and reversed, 60-90 words", "advice": "a clear thing to do or to stop doing, 1-2 sentences, said to the reader as 'you'" } }`;
-// The classic meanings (docs/tarot-classic-meanings.txt) set each card's weight.
-const CLASSIC = new Map([...readFileSync(new URL("../docs/tarot-classic-meanings.txt", import.meta.url), "utf8").matchAll(/^(\d+) \| (.*?) \| (.*)$/gm)].map((m) => [Number(m[1]), `classic upright: ${m[2]}; classic reversed: ${m[3]}`] as const));
+// The classic meanings (docs/icerik/tarot-klasik-anlamlar.txt) set each card's weight.
+const CLASSIC = new Map([...readFileSync(new URL("../docs/icerik/tarot-klasik-anlamlar.txt", import.meta.url), "utf8").matchAll(/^(\d+) \| (.*?) \| (.*)$/gm)].map((m) => [Number(m[1]), `classic upright: ${m[2]}; classic reversed: ${m[3]}`] as const));
 const WEIGHT = "The classic meaning given sets the weight of each card; where today's common reading differs (the Star as hope, for example), follow today's. Describe people and life (partner, ex, family, money, job, decisions), not vague inner states, and no invented little anecdotes. Someone who knows tarot must be able to name the card from the text.";
 
 // The Minor Arcana: what our own drawing of each card shows, from the instructions it was drawn from.
-const ART = new Map([...readFileSync(new URL("../docs/tarot-art-prompts-minor.txt", import.meta.url), "utf8").matchAll(/^--- (\d\d) · .*---\s+Card: ([^.]+)\. (.*?)\s*(?:Exactly [^.]*\.\s*)?Mood: (.*)$/gm)]
+const ART = new Map([...readFileSync(new URL("../docs/cizim/tarot-kucuk-kartlar.txt", import.meta.url), "utf8").matchAll(/^--- (\d\d) · .*---\s+Card: ([^.]+)\. (.*?)\s*(?:Exactly [^.]*\.\s*)?Mood: (.*)$/gm)]
   .map((m) => [Number(m[1]), { name: m[2]!, scene: m[3]!.replace(/\s*Exactly [^.]*\./g, ""), mood: m[4]! }] as const));
 const MINOR_SHAPE = TAROT_SHAPE.replace('{ "summary"', '{ "keys": ["3 keywords, 1-3 words each, lower case"], "summary"');
 const minorParts = SUITS.flatMap((suit, s) => [0, 7].map((k) => {
