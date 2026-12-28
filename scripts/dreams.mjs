@@ -89,7 +89,8 @@ function check(texts) {
       if (!text) { wrong.push(`${id} ${lang}: missing`); continue; }
       const hedge = text.match(HEDGES[lang]);
       if (hedge) wrong.push(`${id} ${lang}: "${hedge[0]}"`);
-      if (text.length < 250 || text.length > 560) wrong.push(`${id} ${lang}: ${text.length} characters`);
+      // Arabic writes no short vowels, so it runs shorter.
+      if (text.length < (lang === "ar" ? 230 : 250) || text.length > 560) wrong.push(`${id} ${lang}: ${text.length} characters`);
       if (/["“”«»()[\]!?—–]/.test(text)) wrong.push(`${id} ${lang}: mark`);
       const sentences = text.split(/\.(?:\s|$)/).filter(Boolean).length;
       if (sentences < 3 || sentences > 5) wrong.push(`${id} ${lang}: ${sentences} sentences`);

@@ -54,7 +54,7 @@ Her seferde yaklaşık 50 rüya yazılır; birbirine yakın rüyalar (sakal, tı
 ## 4. Biçim
 
 - Tek akan paragraf. Liste, başlık, soru, emoji, tırnak, parantez, uzun çizgi ve kısaltma yok.
-- 3-5 cümle, 250-560 karakter. Çok aranan rüya uzun, sıradan olan kısa olur.
+- 3-5 cümle, 250-560 karakter (Arapça en az 230; kısa ünlüler yazılmaz). Çok aranan rüya uzun, sıradan olan kısa olur.
 
 **Kuruluş:**
 
