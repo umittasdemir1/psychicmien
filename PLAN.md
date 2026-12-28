@@ -292,6 +292,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] **[Ben]** (2026-12-22) Ana sayfada fazla boşluklar kapandı; Mien'in metninden restorasyon mezuniyeti çıktı (5 dil).
 - [ ] #13 **[Sen]** Sosyal hesaplar (isim önerisi ve sıra: `docs/SOSYAL-MEDYA.md`), dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
       TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
+- [ ] #79 **[Sen + Ben]** Yeni Pinterest pinleri, 10 Ocak 2027'den itibaren (ilk 34'ü 9 Ocak'ta biter). Ayrıntı: `docs/SOSYAL-MEDYA.md` bölüm 8.
 - [ ] #18 DMARC, önce rapor sonra sıkılaştırma (kullanıcı kararı, 2026-12-26; yarın doğrudan `quarantine` yapılmaz):
       1. Bitti (2026-12-26): Cloudflare DMARC Management açık, ana alan adının kaydında rapor adresi (`rua`) var, `p=none`.
       2. Bitti (2026-12-26): aynı `rua` `_dmarc.mail` kaydında da, `p=reject`. Cloudflare'in ekranı yalnız ana alan adını

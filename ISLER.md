@@ -5,12 +5,12 @@ Ayrıntılar [PLAN.md](PLAN.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş aşağıdaki "Bitenler"e iner, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-28 · Açık iş: 19 · Sıradaki yeni numara: 79
+Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 
 ## Senin işlerin
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
-- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler.
+- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest hazır (28 Aralık): 34 pin yüklendi, 29 Aralık - 9 Ocak arası kendiliğinden çıkıyor; sırada Instagram.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlan açıldı, başvuru bekleniyor (27 Aralık). ABD'den bağlanınca Google Pay açılıyor, yani sorun Türkiye'den bağlanmaktı. Kalan: ABD'den, iPhone'lu biri Apple Pay ile 2,50 $'lık gerçek alışveriş yapsın; Claude ödemeyi kontrol etsin, sonra panelden iade et.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
@@ -32,6 +32,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 19 · Sıradaki yeni numara: 79
 - [ ] **41. Tasarım turu:** Telefonda ve bilgisayarda gez, gördüğünü yaz; Claude düzeltir (sürekli).
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
 - [ ] **78. Microsoft giriş anahtarını yenile:** Anahtarın süresi en geç Aralık 2028'de doluyor, dolunca Microsoft ile giriş durur. Kesin gün not edilmedi; nereden bakılacağı `FACEBOOK-MICROSOFT-GIRIS.md` dosyasında.
+- [ ] **79. Yeni pinler:** 9 Ocak'tan önce hazır olsun ki Pinterest boş kalmasın. Önce resmi hazır 56 tarot kartı, sonra en çok aranan 20 rüya (resimlerini sen üretirsin, tariflerini Claude yazar), sonra kahve falı sembolleri.
 
 ## En sona bırakılanlar
 

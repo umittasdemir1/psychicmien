@@ -75,3 +75,17 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 `scripts/make-pins.mjs` ile yapılır. Yükleme: Pinterest → Ayarlar → İçeriği içe aktar → .csv yükle (yalnız bilgisayardan).
 Günde 3 pin, 29 Aralık 2026 - 9 Ocak 2027; bağlantılarda `utm_source=pinterest`. Resimler bu repodan okunur: hepsi
 yayınlanana kadar silinmez, yeri değişmez.
+
+## 8. Sıradaki pinler (#79)
+
+İlk 34 pin 9 Ocak 2027'de bitiyor; yenileri 10 Ocak'tan başlar, günde 2-3. Sıra (Claude'un önerisi):
+
+1. **56 küçük tarot kartı:** çizimleri hazır (`src/assets/tarot/22-…77-…`), pin yazıları sitedeki metinlerden. `scripts/make-pins.mjs`'e
+   eklenir; kartın altındaki boşluk büyük kartlardaki gibi mi, önce bakılır.
+2. **En çok aranan 20 rüya:** 178 rüyanın kendi sayfası var (`src/data/dreams/list.json` → `featured`), ama resmi yok. Yılan, hamilelik,
+   diş dökülmesi, fare, hamamböceği, balık, örümcek, ateş, kedi, para, altın, bebek, saç dökülmesi, su, sel, ölmüş biri, düğün,
+   eski sevgili, aldatılmak, araba kazası. Claude destenin tarzında tarif yazar, Ümit resimleri üretir, Claude pini yapar. İyi giderse 178'e çıkar.
+3. **Kahve falı sembolleri** ve **"evet mi hayır mı" kartları:** ilk ikisinin sonuçlarına bakıp karar verilir.
+
+Bakılacak: Pinterest istatistikleri (hangi pine basılıyor) ve panelde Kaynak: pinterest. Her yüklemede yalnız yeni pinlerin olduğu ayrı bir
+CSV kullanılır; eski dosya yeniden yüklenirse pinler çift çıkar.
