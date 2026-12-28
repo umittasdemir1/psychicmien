@@ -21,7 +21,7 @@ Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anaht
 
 - [ ] #62 **[Sen + Ben]** Gelecek planı (kullanıcı, 2026-12-24): Roamless üzerinden +1 ABD telefon numarası; müşteri destek aramaları, SMS ve
       doğrulama işlemleri için. WhatsApp Cloud API ayrıca değerlendirilecek.
-- [ ] #78 **[Sen + Ben]** Microsoft client secret'ını bitmeden yenile (28 Aralık 2026'da alındı, en fazla 24 ay). Kesin tarih not edilmedi: portal.azure.com → Uygulama kayıtları → WizyClub → Sertifikalar ve gizli diziler → Süre sonu. Yenisi `.env.local` ve Cloudflare'a (`wizyclub-api`, `MICROSOFT_CLIENT_SECRET`).
+- [ ] #78 **[Sen + Ben]** Microsoft client secret'ını bitmeden yenile (28 Aralık 2026'da alındı, **27 Aralık 2028'de** dolar; Kasım 2028'de yenilenir): portal.azure.com → Uygulama kayıtları → WizyClub → Sertifikalar ve gizli diziler → Süre sonu. Yenisi `.env.local` ve Cloudflare'a (`wizyclub-api`, `MICROSOFT_CLIENT_SECRET`).
 
 ## 3b. WizyClub paneli (thedottiefamily.com içinde) — öncelikli
 

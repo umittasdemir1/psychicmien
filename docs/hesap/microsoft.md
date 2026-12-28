@@ -1,7 +1,7 @@
 # Microsoft ile giriş: anahtarı yenileme
 
 İşler listesindeki **78 numaralı iş**. Microsoft ile giriş 28 Aralık 2026'da açıldı. Kullandığı anahtarın (client secret)
-süresi **en geç Aralık 2028'de** doluyor; dolunca Microsoft ile giriş durur, yenisi alınır. Facebook'tan vazgeçildi:
+süresi **27 Aralık 2028'de** doluyor; dolunca Microsoft ile giriş durur. Yenisi Kasım 2028'de alınır. Facebook'tan vazgeçildi:
 [docs/hesap/meta.md](meta.md).
 
 Microsoft ekranlarını arada bir değiştiriyor; bir düğmenin adı buradakinden farklıysa en yakın olanı seç, emin olamazsan
