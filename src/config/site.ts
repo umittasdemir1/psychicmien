@@ -28,6 +28,9 @@ export const SOCIAL: Record<"instagram" | "facebook" | "pinterest" | "x" | "tikt
   telegram: {},
 };
 
+/** Pinterest's proof that the site is ours (Settings → Claimed accounts), on every page and at the root address. */
+export const PINTEREST_VERIFY = "9ad7876c1e5a817ecc537b6523021095";
+
 /**
  * The numbers on the home page's hero (with the shop's star rating beside them, src/lib/shop.ts): Mien's own counts
  * over all her years, set here by hand. Shown rounded to thousands: 3000 → "3K".

@@ -23,7 +23,7 @@ import { savedDataUrl } from "../lib/saved-data";
 import fx from "../data/fx/rates.json";
 import { COUNTRY_PAY, MIN_CHARGE } from "../config/pay";
 import { PAY_LIVE } from "../lib/shop";
-import { SITE } from "../config/site";
+import { PINTEREST_VERIFY, SITE } from "../config/site";
 import { BUILD } from "../lib/build";
 import { fitDescription, pageTitle } from "../lib/seo";
 
@@ -68,6 +68,7 @@ const fontPreload = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="p:domain_verify" content={PINTEREST_VERIFY} />
     <!-- The swirl: black, white when the device is in dark mode (whatever the site's own theme). -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Installable as an app (Chrome "Install app", Android home screen); the iPhone uses the touch icon. -->

@@ -4,6 +4,7 @@
 // serves it as a plain static file (no Worker code runs), so the redirect happens here, in the browser.
 import { DEFAULT_LOCALE, LOCALES } from "../i18n/locales";
 import { localeUrl } from "../i18n/url";
+import { PINTEREST_VERIFY } from "../config/site";
 const fallback = localeUrl(DEFAULT_LOCALE);
 const targets = Object.fromEntries(LOCALES.map((l) => [l, localeUrl(l)]));
 ---
@@ -13,6 +14,7 @@ const targets = Object.fromEntries(LOCALES.map((l) => [l, localeUrl(l)]));
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
+    <meta name="p:domain_verify" content={PINTEREST_VERIFY} />
     <link rel="canonical" href={new URL(fallback, Astro.site)} />
     <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
     <script is:inline define:vars={{ targets, fallback }}>
