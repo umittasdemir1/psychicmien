@@ -57,6 +57,10 @@ kalktı (kullanıcının kararı, 2026-12-22).
 
 ## 5. İçerik (arama trafiği)
 
+- [ ] #82 **[Sen + Ben]** OpenAI bakiyesi (29 Aralık 2026'da `credit_balance_exhausted`): 31 Aralık'tan önce yüklenir, `daily.json` 31 Aralık'ta bitiyor.
+      Sonra **[Ben]** "Daily horoscopes" işini elle çalıştırır, bildirim sözlerini, haftalık burçları, ürün çevirilerini ve Wizy'yi (`POST /dream`) kontrol ederim.
+- [ ] #83 **[Ben]** (~2027-01-26) Burç uyumu: 78 eşleşme sayfası 140-230 kelime. Search Console'da en çok gösterilen eşleşmeler önce uzatılır
+      (`src/data/sign-guides/{lang}.json`, beş dil).
 - [ ] #25 **[Ben]** Canlı medyum sayfası (Kasamba, Keen, Psychic Source ortaklık bağlantıları).
 - [ ] #39 **[Sen + Ben]** RoxyAPI (roxyapi.com), bir kerelik (kullanıcının kararı, 2026-12-22): **[Sen]** bir ay Starter
       (39 $, 50.000 istek); **[Ben]** o ay içinde işimize yarayan her şeyi (önce 2.200+ rüya sembolü, dillerinde; sonra melek

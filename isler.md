@@ -5,10 +5,11 @@ Ayrıntılar [plan.md](plan.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-29 · Açık iş: 21 · Sıradaki yeni numara: 82
+Son güncelleme: 2026-12-29 · Açık iş: 23 · Sıradaki yeni numara: 84
 
 ## Senin işlerin
 
+- [ ] **82. OpenAI bakiyesini yükle (31 Aralık'tan önce):** Bakiye 29 Aralık'ta bitti. Hazır burç yorumları 31 Aralık'a kadar yetiyor; yüklenmezse 1 Ocak'ta günlük burç yorumu olmaz. Yükleyince "82 tamam" de, Claude burçları, bildirimleri, çevirileri ve Wizy'yi kontrol etsin.
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest: pinler 10 Ocak'a kadar hazır, küçük dosyalarla yükleniyor; sen 31 Aralık, 2, 4, 6 ve 8 Ocak'ta 17:00-22:00 arası sıradaki dosyayı yükle (`social/pinterest/sira-2.csv` … `sira-6.csv`). Instagram açık: ilk 4 gönderi paylaşıldı, 30 Aralık - 3 Ocak arası her gün bir tane daha. İkisi de sitede. TikTok şimdilik bekliyor.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlan açıldı, başvuru bekleniyor (27 Aralık). ABD'den bağlanınca Google Pay açılıyor, yani sorun Türkiye'den bağlanmaktı. Kalan: ABD'den, iPhone'lu biri Apple Pay ile 2,50 $'lık gerçek alışveriş yapsın; Claude ödemeyi kontrol etsin, sonra panelden iade et.
@@ -22,6 +23,7 @@ Son güncelleme: 2026-12-29 · Açık iş: 21 · Sıradaki yeni numara: 82
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.
+- [ ] **83. Burç uyumu sayfalarını uzat:** 78 eşleşmenin metinleri kısa. 26 Ocak 2027 civarı Google'da en çok aranan eşleşmelere bakılır, önce onlar uzatılır.
 - [ ] **30. Müşterileri eşleştir:** WizyClub üyesi ile Etsy müşterisi e-postadan eşlenir; ortak e-posta çıkış listesi.
 - [ ] **35. Aboneliğin ilk yenilemesi:** Üye olma, okuma isteme, indirim, paket değişikliği, iptal ve iade Whop'un deneme ortamında çalıştı. Kalan: ilk yenileme (deneme üyeliğine 1 Ocak 2027'de bakılır).
 - [ ] **45. Bing bildirimi:** Bing'e 28 Aralık'ta 100 sayfa gönderildi; 5 Ocak gibi Bing'de görünüyor muyuz ve Google'da Arapça burçlar toparladı mı bakılacak.
