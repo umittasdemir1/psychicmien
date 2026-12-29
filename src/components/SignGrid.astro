@@ -10,15 +10,17 @@ interface Props {
   current?: SignSlug;
   /** The page under each sign to link to ("tomorrow"). */
   sub?: string;
+  /** Large pictures standing freely, no cards behind them (the home page; user's choice, 2026-12-29). */
+  open?: boolean;
 }
-const { lang, current, sub } = Astro.props;
+const { lang, current, sub, open = false } = Astro.props;
 const tag = LOCALE_META[lang].tag;
 ---
 
-<div class="signs">
+<div class:list={["signs", { "signs-open": open }]}>
   {SIGN_SLUGS.map((s) => (
     <a class="sign" href={localeUrl(lang, `horoscope/${s}${sub ? `/${sub}` : ""}`)} aria-current={s === current ? "page" : undefined}>
-      <span class="sign-icon"><SignArt name={`sign-${s}`} /></span>
+      <span class="sign-icon"><SignArt name={`sign-${s}`} size={open ? 144 : undefined} /></span>
       <strong>{SIGN_NAMES[lang][s]}</strong>
       <small>{signDateRange(s, tag)}</small>
     </a>

@@ -1,0 +1,46 @@
+/* The button with the running light (SwirlLink.astro): the light goes round twice, then the words move aside and the swirl is written.
+   As it is styled first it is finished; "wait" and "write" are set by scripts/swirl-link.js, which also paints the light. */
+.swirl-link {
+  --aside: calc((22px + 0.5rem) / -2); /* the words stand in the middle until the swirl needs its room */
+  position: relative;
+}
+
+.swirl-link:dir(rtl) {
+  --aside: calc((22px + 0.5rem) / 2);
+}
+
+.swirl-link .swirl {
+  flex: none;
+}
+
+.swirl-link-light {
+  position: absolute;
+  inline-size: calc(100% + 20px); /* (its room outside the button: ROOM in scripts/ring-light.js) */
+  block-size: calc(100% + 20px);
+  max-inline-size: none;
+  pointer-events: none;
+}
+
+.swirl-link[data-play="wait"] > span {
+  translate: var(--aside) 0;
+}
+
+.swirl-link[data-play="wait"] .swirl {
+  opacity: 0;
+}
+
+.swirl-link[data-play="write"] > span {
+  animation: words-aside 0.9s cubic-bezier(0.45, 0, 0.15, 1) backwards;
+}
+
+.swirl-link[data-play="write"] .swirl-pen {
+  animation: swirl-write 1.3s cubic-bezier(0.45, 0, 0.25, 1) 0.35s backwards;
+}
+
+@keyframes words-aside {
+  from { translate: var(--aside) 0; }
+}
+
+@keyframes swirl-write {
+  from { stroke-dashoffset: 1; }
+}

@@ -28,6 +28,7 @@
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
 @import "./checkout.css"; /* checkout and thank-you pages */
 @import "./swirl-rays.css"; /* the Wizy swirl with its drifting icons */
+@import "./swirl-link.css"; /* the button whose light runs round it and writes the swirl */
 @import "./membership.css"; /* the membership page and its payment page */
 @import "./orders.css"; /* the orders page: order cards, one order, the refund request */
 @import "./push.css"; /* the notifications window and its buttons */

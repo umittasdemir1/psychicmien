@@ -176,17 +176,17 @@ const faqLd = {
     </section>
   )}
 
-  {membershipsOn && <HomeMembership lang={lang} />}
-
   <section class="section home-part">
     <Spot name="flying-envelopes" side="start" at="2%" size={400} vw={24} tilt={-4} />
     <div class="container">
       <div class="section-head">
         <h2>{t("home.signs")}</h2>
       </div>
-      <SignGrid lang={lang} />
+      <SignGrid lang={lang} open />
     </div>
   </section>
+
+  {membershipsOn && <HomeMembership lang={lang} />}
 
   <section class="section home-part">
     <Spot name="lotus" side="end" at="6%" size={280} vw={20} tilt={8} />

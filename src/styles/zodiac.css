@@ -116,6 +116,54 @@
   }
 }
 
+/* The home page: no cards, the pictures large and free. */
+.signs-open {
+  gap: 2rem 1.25rem;
+}
+
+.signs-open .sign {
+  align-content: start;
+  aspect-ratio: auto;
+  gap: 0.6rem;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.signs-open .sign:hover {
+  box-shadow: none;
+}
+
+.signs-open .sign .sign-icon {
+  inline-size: min(100%, 9rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  background: none;
+}
+
+.signs-open .sign strong {
+  font-size: 1.25rem;
+}
+
+.signs-open .sign small {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .signs-open {
+    gap: 1.5rem 0.9rem;
+  }
+
+  .signs-open .sign strong {
+    font-size: 1.1rem;
+  }
+
+  .signs-open .sign small {
+    font-size: 0.8rem;
+  }
+}
+
 /* Horoscope index: larger cards with today's opening line. */
 .sign-cards {
   display: grid;

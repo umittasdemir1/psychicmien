@@ -1,7 +1,8 @@
 /* ---------- Membership (src/pages/[lang]/membership/) ----------
    Three plans side by side, all one height, each with a soft tint and a faint drawing at its top (PlanArt.astro); a member's own part above them unfolds softly. The payment page is the
    checkout's (checkout.css) with its own summary. */
-.ms [hidden] {
+.ms [hidden],
+.ms-home [hidden] {
   display: none !important;
 }
 
@@ -59,7 +60,8 @@
   grid-template-rows: subgrid;
   grid-row: span 6;
   gap: 1.1rem;
-  padding: clamp(1.25rem, 2.6vw, 2rem);
+  --pad: clamp(1.25rem, 2.6vw, 2rem);
+  padding: var(--pad);
   --round: 24px;
   border-radius: var(--round);
   /* the tint is the card's own ground, under its border too, so nothing white shows at the corners */
@@ -146,7 +148,8 @@
   letter-spacing: normal;
 }
 
-.ms-card h2 {
+.ms-card h2,
+.ms-name {
   font-size: 1.5rem;
 }
 
@@ -385,25 +388,6 @@
   font-size: 1.2rem;
 }
 
-/* the home page's short word on it */
-.ms-home {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.ms-home-text {
-  display: grid;
-  justify-items: start;
-  gap: 0.9rem;
-  max-inline-size: 38rem;
-}
-
-.ms-home p {
-  margin: 0;
-}
-
 /* under a reading's price: the Premium price or the member's own, one fading into the other in one place */
 .product-member {
   display: grid;
@@ -447,11 +431,101 @@
   .ms-plan[data-tier="premium"] {
     --out: 16px;
     margin-block: calc(-1 * var(--out));
-    padding-block: calc(clamp(1.25rem, 2.6vw, 2rem) + var(--out));
+    padding-block: calc(var(--pad) + var(--out));
   }
 
   .ms-terms {
     margin-block-start: calc(var(--rhythm) + 16px);
+  }
+}
+
+/* the home page's part: the members' reading, and the plans' cards beside it where the screen has the room */
+.ms-home {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.ms-home-text {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  max-inline-size: 38rem;
+}
+
+.ms-home-text p {
+  margin: 0;
+}
+
+@media (min-width: 1101px) {
+  .ms-home {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .ms-home-plans {
+    order: -1;
+  }
+
+  .ms-home-text .lead {
+    font-size: 1.0625rem;
+  }
+}
+
+/* its cards are the membership page's, smaller: name, price, button, list */
+@media (min-width: 761px) {
+  .ms-home .ms-plans {
+    gap: 0.9rem;
+  }
+
+  .ms-home .ms-plan {
+    --pad: 1.15rem;
+    --round: 20px;
+    grid-row: span 4;
+    gap: 0.9rem;
+  }
+
+  .ms-home .ms-plan[data-tier="premium"] {
+    --out: 12px;
+  }
+
+  .ms-home .ms-art-top svg {
+    inline-size: 9rem;
+  }
+
+  .ms-home .ms-badge {
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .ms-home .ms-name {
+    font-size: 1.25rem;
+  }
+
+  .ms-home .ms-price b {
+    font-size: 1.75rem;
+  }
+
+  .ms-home .ms-price,
+  .ms-home .ms-features,
+  .ms-home .ms-act {
+    font-size: 0.9rem;
+  }
+
+  .ms-home .ms-act .btn {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .ms-home .ms-features li > div {
+    gap: 9px;
+  }
+
+  .ms-home .ms-features li + li > div {
+    padding-block-start: 11px;
+  }
+
+  .ms-home .ms-terms {
+    font-size: 0.875rem;
   }
 }
 
@@ -478,7 +552,7 @@
     --round: 20px;
   }
 
-  .ms-plan h2 {
+  .ms-plan .ms-name {
     font-size: 20px;
   }
 
@@ -586,13 +660,5 @@
 
   .ms-compass {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ms-home {
-    flex-direction: column;
-  }
-
-  .ms-home-text {
-    inline-size: 100%;
   }
 }

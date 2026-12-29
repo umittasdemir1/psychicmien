@@ -140,6 +140,7 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   waiting reading, or one not added because of it, is also told on the phone and in the bell (`credit` in `push_auto`).
 - **The membership page's cards** (user's choice, 2026-12-26): WizyFree, WizyPlus, WizyPremium, each listing all it holds with an icon (the site's own icon for the thing first);
   on phones the fullest first, one open at a time, the others folded to two features (`src/scripts/plan-cards.js`). In the words `**…**` marks what is bold.
+  The same cards (`PlanCards.astro`), smaller, stand on the home page under the signs, the Compass Reading beside them (user's choice, 2026-12-29; `HomeMembership.astro`, `src/scripts/home-plans.js`).
 - **Emails about an order** (user's rule, 2026-12-22: everything that should come by email does), each sent once
   (`sent_mails`, migration 0016): to the buyer in their site language (order received, refund request received,
   refund made; the panel sends the reading, a turned-down refund request) and to `orders@wizyclub.com` in Turkish
@@ -240,7 +241,7 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   chevrons-down, hopping gently, as it scrolls down to the readings).
 - **The Wizy swirl** ("Wizy kıvrımı", user's style, 2026-12-26): the logo's swirl in seven colours, red → orange → yellow → green → blue →
   purple → pink from its tail to its top, `src/components/Swirl.astro` (`<Swirl size={24} />`). It is the Compass Reading's own sign, wherever it is named with an icon; the icons beside it stay black.
-  `SwirlRays.astro` (`<SwirlRays />`, no settings; `swirl-rays.css`) is the large drawing, one and the same on the home and the membership page: the site's icons scattered around the swirl in its colours, no box behind them, on thin lines that fade out; they drift slowly with their lines (`src/scripts/swirl-rays.js`). The colours: `src/lib/spectrum.ts`.
+  `SwirlRays.astro` (`<SwirlRays />`, no settings; `swirl-rays.css`) is the large drawing, on the membership page only (on the home page the swirl is written into the "See the details" button after a light in its colours has run round it twice, once each time the page is opened: `SwirlLink.astro`; user's choice, 2026-12-29): the site's icons scattered around the swirl in its colours, no box behind them, on thin lines that fade out; they drift slowly with their lines (`src/scripts/swirl-rays.js`). The colours: `src/lib/spectrum.ts`.
 - **Illustrations:** masters in `src/assets/banners/` (wide banners, WebP 2172 px, named after the page that shows them:
   `love.webp` on /readings/love/, `horoscope.webp` on /horoscope/) and `src/assets/spots/` (small objects, WebP ≤ 900 px,
   scattered at page edges by `Spot.astro`) and `src/assets/medallions/` (round medallions, WebP 600 px, named after the

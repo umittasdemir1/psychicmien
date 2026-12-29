@@ -1,0 +1,14 @@
+---
+// A quiet button that turns lively once, when it comes into view (user's idea, 2026-12-29): a light in the swirl's seven colours
+// runs round it twice, then its words move aside and the Wizy swirl is written before them, from its tail to its top. It keeps
+// its size throughout. Styles: swirl-link.css; the start: src/scripts/swirl-link.js. Without it, or with less motion asked for,
+// the swirl simply stands there.
+import Swirl from "./Swirl.astro";
+import { SPECTRUM } from "../lib/spectrum";
+
+interface Props { href: string }
+const { href } = Astro.props;
+---
+
+<a class="btn btn-outline swirl-link" href={href} data-colours={SPECTRUM.join(",")}><Swirl size={22} draw aria-hidden="true" /><span><slot /></span></a>
+<script>import "../scripts/swirl-link.js";</script>

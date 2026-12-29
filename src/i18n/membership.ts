@@ -111,7 +111,7 @@ const en = {
   homeTitle: "A compass for a changing life",
   homeText: "WizyPlus and WizyPremium members regularly receive a personal Compass Reading: love, work and money, your path, what to watch out for and what to do. All other readings come with a member discount.",
   homeFrom: "From {price} a month, cancel anytime.",
-  homeCta: "See the plans",
+  homeMore: "See the details",
 };
 export type MembershipKey = keyof typeof en;
 type Words = Record<MembershipKey, string>;
@@ -218,7 +218,7 @@ const tr: Words = {
   homeTitle: "Hayatın değişirken pusulan hep yanında",
   homeText: "WizyPlus ve WizyPremium üyeler için düzenli olarak kişisel bir Pusula Okuması hazırlanır: aşk, iş ve para, yolun, dikkat etmen gerekenler ve atacağın adımlar. Diğer tüm okumalarda üye indirimi geçerlidir.",
   homeFrom: "Ayda {price} ile başlar, istediğin an iptal edersin.",
-  homeCta: "Paketlere bak",
+  homeMore: "Detayları gör",
 };
 
 const es: Words = {
@@ -323,7 +323,7 @@ const es: Words = {
   homeTitle: "Tu vida cambia, tu brújula sigue contigo",
   homeText: "Los miembros WizyPlus y WizyPremium reciben con regularidad una Lectura Brújula personal: amor, trabajo y dinero, tu camino, de qué cuidarte y qué hacer. Las demás lecturas tienen descuento de miembro.",
   homeFrom: "Desde {price} al mes, cancela cuando quieras.",
-  homeCta: "Ver los planes",
+  homeMore: "Ver los detalles",
 };
 
 const ar: Words = {
@@ -428,7 +428,7 @@ const ar: Words = {
   homeTitle: "حياتك تتغير وبوصلتك معك دائمًا",
   homeText: "يحصل أعضاء WizyPlus وWizyPremium بانتظام على قراءة بوصلة شخصية: الحب، والعمل والمال، وطريقك، وما عليك الحذر منه، وما عليك فعله. ولهم خصم على جميع القراءات الأخرى.",
   homeFrom: "ابتداءً من {price} شهريًا، ويمكنك الإلغاء متى شئت.",
-  homeCta: "عرض الباقات",
+  homeMore: "عرض التفاصيل",
 };
 
 const ru: Words = {
@@ -533,7 +533,7 @@ const ru: Words = {
   homeTitle: "Жизнь меняется, а ваш компас всегда рядом",
   homeText: "Участники WizyPlus и WizyPremium регулярно получают личное чтение «Компас»: любовь, работа и деньги, ваш путь, чего остерегаться и что делать. На все остальные чтения действует скидка.",
   homeFrom: "От {price} в месяц, отмена в любой момент.",
-  homeCta: "Посмотреть тарифы",
+  homeMore: "Подробнее",
 };
 
 export const MEMBERSHIP_WORDS: Record<Locale, Words> = { en, es, tr, ar, ru };

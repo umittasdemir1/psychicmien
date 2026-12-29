@@ -1,0 +1,76 @@
+---
+// The three plans' cards, side by side: on the membership page, and smaller on the home page (`home`: without the word on each
+// plan and the list's heading). Their buttons for who is looking: src/scripts/membership.js there, src/scripts/home-plans.js here.
+import PlanArt from "./PlanArt.astro";
+import Swirl from "./Swirl.astro";
+import CalendarCheck from "@lucide/astro/icons/calendar-check";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import CreditCard from "@lucide/astro/icons/credit-card";
+import MoonStar from "@lucide/astro/icons/moon-star";
+import Orbit from "@lucide/astro/icons/orbit";
+import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
+import Star from "@lucide/astro/icons/star";
+import TicketCheck from "@lucide/astro/icons/ticket-check";
+import Zap from "@lucide/astro/icons/zap";
+import { MEMBERSHIPS } from "../config/site";
+import type { Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { priceAttr } from "../lib/shop";
+import { membershipWords, usd } from "../lib/membership";
+
+interface Props { lang: Locale; home?: boolean }
+const { lang, home = false } = Astro.props;
+const m = membershipWords(lang);
+const Name = home ? "h3" : "h2";
+// Each card lists all that its plan holds, the most important two first: they are what a folded card shows on phones. The
+// icons are the ones the site already uses for the same thing (src/lib/nav.ts, the menu's coupons), others only where it has none.
+const daily = [{ icon: Orbit, text: "freeF1" }, { icon: PlayingCardsFan, text: "freeF2" }, { icon: MoonStar, text: "freeF3" }] as const;
+const anyTime = { icon: CalendarCheck, text: "anyTime" } as const;
+const plans = [
+  { id: "free", short: "Free", prices: null, text: "freeText", features: [...daily, { icon: CreditCard, text: "noCard" }] },
+  { id: "plus", short: "Plus", prices: MEMBERSHIPS.plus.prices, text: "plusText", features: [{ icon: Swirl, text: "plusF1" }, { icon: TicketCheck, text: "plusF2" }, ...daily, anyTime] },
+  { id: "premium", short: "Premium", prices: MEMBERSHIPS.premium.prices, text: "premiumText",
+    features: [{ icon: Swirl, text: "premiumF1" }, { icon: TicketCheck, text: "premiumF2" }, { icon: Zap, text: "premiumF3" }, ...daily, anyTime] },
+] as const;
+const FOLDED = 2;
+const FREE = { USD: 0, TRY: 0, EUR: 0, GBP: 0, SAR: 0 };
+/** "Ayda **2 kişisel** Pusula Okuması": the marked part a little heavier. */
+const marked = (text: string) => text.split("**");
+---
+
+<ul class="ms-plans">
+  {plans.map((p) => {
+    const tier = m(p.id);
+    return (
+      <li class="ms-card ms-plan" data-tier={p.id} data-open={p.id === "premium" ? "" : undefined}>
+        <PlanArt plan={p.id} />
+        {/* "Best value": true while a Compass Reading costs less in Premium than in Plus, in every currency (src/data/shop/tiers.json) */}
+        {p.id === "premium" && <p class="ms-badge"><Star size={14} stroke-width={1.5} aria-hidden="true" />{m("badge")}</p>}
+        <Name class="ms-name" translate="no">{tier}</Name>
+        <p class="ms-price"><b translate="no" data-price={priceAttr(p.prices ?? FREE)}>{usd(lang, p.prices?.USD ?? 0)}</b><span>{m("perMonth")}</span></p>
+        {!home && <p class="ms-text">{m(p.text)}</p>}
+        <div class="ms-act">
+          {p.id === "free"
+            ? <button class="btn btn-outline" type="button" data-join>{m("join")}</button>
+            : <a class={`btn ${p.id === "premium" ? "btn-primary" : "btn-outline"}`} href={`${localeUrl(lang, "membership/pay")}?plan=${p.id}`} data-choose>{m("choose", { tier: p.short })}</a>}
+          {!home && p.id !== "free" && <button class={`btn ${p.id === "premium" ? "btn-primary" : "btn-outline"}`} type="button" data-switch hidden>{m("switchTo", { tier })}</button>}
+          <p class="ms-current" data-current hidden>{m("current")}</p>
+        </div>
+        {!home && <h3 class="ms-list-head">{m("freeHead")}</h3>}
+        <ul class="ms-features" id={`plan-${p.id}`}>
+          {p.features.map(({ icon: Icon, text }, i) => (
+            <li class:list={{ "ms-extra": i >= FOLDED }}><div>
+              <Icon size={18} stroke-width={1.5} aria-hidden="true" />
+              <span>{marked(m(text)).map((part, k) => (k % 2 ? <strong>{part}</strong> : part))}</span>
+            </div></li>
+          ))}
+        </ul>
+        <button class="ms-fold" type="button" aria-expanded={p.id === "premium" ? "true" : "false"} aria-controls={`plan-${p.id}`} data-fold>
+          <span class="ms-fold-words"><span>{m("more")}</span><span>{m("less")}</span></span>
+          <ChevronDown size={18} stroke-width={1.5} aria-hidden="true" />
+        </button>
+      </li>
+    );
+  })}
+</ul>
+<script>import "../scripts/plan-cards.js";</script>

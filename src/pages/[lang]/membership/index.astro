@@ -2,52 +2,28 @@
 // The membership page: the three plans, what the members' reading holds, the questions. A member with a plan sees their own
 // part above the plans (the waiting reading, the next payment, another plan, cancelling), drawn by src/scripts/membership.js
 // from the members API. Each plan has a price of its own per currency; a member's own part stays in the one it began in.
-import PlanArt from "../../../components/PlanArt.astro";
+import PlanCards from "../../../components/PlanCards.astro";
 import Base from "../../../layouts/Base.astro";
 import Hearts from "../../../components/Hearts.astro";
-import Swirl from "../../../components/Swirl.astro";
 import SwirlRays from "../../../components/SwirlRays.astro";
-import CalendarCheck from "@lucide/astro/icons/calendar-check";
-import ChevronDown from "@lucide/astro/icons/chevron-down";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
-import CreditCard from "@lucide/astro/icons/credit-card";
 import HandCoins from "@lucide/astro/icons/hand-coins";
 import Minus from "@lucide/astro/icons/minus";
-import MoonStar from "@lucide/astro/icons/moon-star";
-import Orbit from "@lucide/astro/icons/orbit";
-import PlayingCardsFan from "@lucide/astro/icons/playing-cards-fan";
 import Plus from "@lucide/astro/icons/plus";
 import ShieldCheck from "@lucide/astro/icons/shield-check";
-import Star from "@lucide/astro/icons/star";
-import TicketCheck from "@lucide/astro/icons/ticket-check";
 import Wallet from "@lucide/astro/icons/wallet";
-import Zap from "@lucide/astro/icons/zap";
 import { MEMBERSHIPS, SITE } from "../../../config/site";
 import { LOCALE_META, type Locale } from "../../../i18n/locales";
 import type { MembershipKey } from "../../../i18n/membership";
 import { useT } from "../../../i18n/ui";
 import { localeUrl } from "../../../i18n/url";
-import { priceAttr } from "../../../lib/shop";
-import { membershipPaths, membershipWords, usd } from "../../../lib/membership";
+import { membershipPaths, membershipWords } from "../../../lib/membership";
 import { breadcrumbLd, ldGraph } from "../../../lib/seo";
 
 export const getStaticPaths = membershipPaths;
 const lang = Astro.params.lang as Locale;
 const t = useT(lang);
 const m = membershipWords(lang);
-// Each card lists all that its plan holds, the most important two first: they are what a folded card shows on phones. The
-// icons are the ones the site already uses for the same thing (src/lib/nav.ts, the menu's coupons), others only where it has none.
-const daily = [{ icon: Orbit, text: "freeF1" }, { icon: PlayingCardsFan, text: "freeF2" }, { icon: MoonStar, text: "freeF3" }] as const;
-const anyTime = { icon: CalendarCheck, text: "anyTime" } as const;
-const plans = [
-  { id: "free", short: "Free", prices: null, text: "freeText", features: [...daily, { icon: CreditCard, text: "noCard" }] },
-  { id: "plus", short: "Plus", prices: MEMBERSHIPS.plus.prices, text: "plusText", features: [{ icon: Swirl, text: "plusF1" }, { icon: TicketCheck, text: "plusF2" }, ...daily, anyTime] },
-  { id: "premium", short: "Premium", prices: MEMBERSHIPS.premium.prices, text: "premiumText",
-    features: [{ icon: Swirl, text: "premiumF1" }, { icon: TicketCheck, text: "premiumF2" }, { icon: Zap, text: "premiumF3" }, ...daily, anyTime] },
-] as const;
-const FOLDED = 2;
-/** "Ayda **2 kişisel** Pusula Okuması": the marked part a little heavier. */
-const marked = (text: string) => text.split("**");
 const topics = [{ icon: Hearts, name: m("c1"), text: m("c1t") }, { icon: HandCoins, name: m("c2"), text: m("c2t") }, { icon: Wallet, name: m("c3"), text: m("c3t") }];
 const faqs = ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const).map((i) => ({ q: m(`q${i}`), a: m(`a${i}`) }));
 const keys: MembershipKey[] = ["ready", "yourName", "love", "single", "together", "married", "complicated", "apart", "ask", "asked", "seeOrder", "nextReading", "noNext", "nextPayment",
@@ -59,7 +35,6 @@ const words = {
   prices: { plus: MEMBERSHIPS.plus.prices, premium: MEMBERSHIPS.premium.prices },
   orders: localeUrl(lang, "orders"),
 };
-const FREE = { USD: 0, TRY: 0, EUR: 0, GBP: 0, SAR: 0 };
 const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: m("title"), href: localeUrl(lang, "membership") }]);
 const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
@@ -83,41 +58,7 @@ const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Que
         <div class="ms-mine" data-mine inert><div><section class="ms-card ms-own" aria-label={m("mine")} aria-live="polite"></section></div></div>
 
         <p class="price-estimate ms-estimate" data-estimate={t("price.estimate")} hidden></p>
-        <ul class="ms-plans">
-          {plans.map((p) => {
-            const tier = m(p.id);
-            return (
-              <li class="ms-card ms-plan" data-tier={p.id} data-open={p.id === "premium" ? "" : undefined}>
-                <PlanArt plan={p.id} />
-                {/* "Best value": true while a Compass Reading costs less in Premium than in Plus, in every currency (src/data/shop/tiers.json) */}
-                {p.id === "premium" && <p class="ms-badge"><Star size={14} stroke-width={1.5} aria-hidden="true" />{m("badge")}</p>}
-                <h2 translate="no">{tier}</h2>
-                <p class="ms-price"><b translate="no" data-price={priceAttr(p.prices ?? FREE)}>{usd(lang, p.prices?.USD ?? 0)}</b><span>{m("perMonth")}</span></p>
-                <p class="ms-text">{m(p.text)}</p>
-                <div class="ms-act">
-                  {p.id === "free"
-                    ? <button class="btn btn-outline" type="button" data-join>{m("join")}</button>
-                    : <a class={`btn ${p.id === "premium" ? "btn-primary" : "btn-outline"}`} href={`${localeUrl(lang, "membership/pay")}?plan=${p.id}`} data-choose>{m("choose", { tier: p.short })}</a>}
-                  {p.id !== "free" && <button class={`btn ${p.id === "premium" ? "btn-primary" : "btn-outline"}`} type="button" data-switch hidden>{m("switchTo", { tier })}</button>}
-                  <p class="ms-current" data-current hidden>{m("current")}</p>
-                </div>
-                <h3 class="ms-list-head">{m("freeHead")}</h3>
-                <ul class="ms-features" id={`plan-${p.id}`}>
-                  {p.features.map(({ icon: Icon, text }, i) => (
-                    <li class:list={{ "ms-extra": i >= FOLDED }}><div>
-                      <Icon size={18} stroke-width={1.5} aria-hidden="true" />
-                      <span>{marked(m(text)).map((part, k) => (k % 2 ? <strong>{part}</strong> : part))}</span>
-                    </div></li>
-                  ))}
-                </ul>
-                <button class="ms-fold" type="button" aria-expanded={p.id === "premium" ? "true" : "false"} aria-controls={`plan-${p.id}`} data-fold>
-                  <span class="ms-fold-words"><span>{m("more")}</span><span>{m("less")}</span></span>
-                  <ChevronDown size={18} stroke-width={1.5} aria-hidden="true" />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <PlanCards lang={lang} />
         <p class="ms-terms"><ShieldCheck size={18} stroke-width={1.5} aria-hidden="true" /><span>{m("terms")}</span></p>
       </div>
     </section>
@@ -151,4 +92,4 @@ const faqLd = { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Que
   </section>
 </Base>
 
-<script>import "../../../scripts/membership.js"; import "../../../scripts/plan-cards.js";</script>
+<script>import "../../../scripts/membership.js";</script>
