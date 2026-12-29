@@ -5,7 +5,7 @@ Ayrıntılar [plan.md](plan.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-29 · Açık iş: 21 · Sıradaki yeni numara: 81
+Son güncelleme: 2026-12-29 · Açık iş: 21 · Sıradaki yeni numara: 82
 
 ## Senin işlerin
 

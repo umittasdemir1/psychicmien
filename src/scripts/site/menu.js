@@ -47,6 +47,9 @@ const fold = (head, open) => { head.setAttribute("aria-expanded", String(open));
 const groups = [...menu.querySelectorAll(".menu-group > button")];
 const group = (head, open) => { head.setAttribute("aria-expanded", String(open)); head.nextElementSibling.inert = !open; };
 groups.forEach((g) => g.addEventListener("click", () => { room.hold(); group(g, g.getAttribute("aria-expanded") !== "true"); }));
+// Wide screens: the twelve signs fold open in the header's Astrology list.
+const signs = header.querySelector(".hp-more");
+signs?.addEventListener("click", () => group(signs, signs.getAttribute("aria-expanded") !== "true"));
 // Inter (the menu's font) is fetched once the page has loaded, so the menu opens in it without a swap.
 const loadMenuFont = () => setTimeout(() => {
   const family = getComputedStyle(menu).fontFamily;

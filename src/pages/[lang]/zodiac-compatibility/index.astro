@@ -1,0 +1,78 @@
+---
+// Zodiac compatibility: two signs chosen lead to the pair's own page ([pair].astro); every pair is also linked below.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Minus from "@lucide/astro/icons/minus";
+import Plus from "@lucide/astro/icons/plus";
+import Base from "../../../layouts/Base.astro";
+import AstrologyTabs from "../../../components/AstrologyTabs.astro";
+import Banner from "../../../components/Banner.astro";
+import ReadingsPart from "../../../components/ReadingsPart.astro";
+import SignArt from "../../../components/SignArt.astro";
+import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { fill, paras } from "../../../lib/guides";
+import { breadcrumbLd, ldGraph, orgId } from "../../../lib/seo";
+import { signGuides } from "../../../lib/sign-guides";
+import { SIGN_PAGES, pairSlug } from "../../../lib/sign-guides-source";
+import { SIGN_NAMES, SIGN_SLUGS } from "../../../lib/zodiac";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const u = signGuides(lang).ui;
+const names = SIGN_NAMES[lang], base = localeUrl(lang, SIGN_PAGES.match);
+const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: u.matchTitle, href: base }]);
+const articleLd = {
+  "@type": "Article", headline: u.matchSeoTitle, description: u.matchSeoDescription, inLanguage: LOCALE_META[lang].tag,
+  mainEntityOfPage: new URL(localeUrl(lang, SIGN_PAGES.match), Astro.site).href, author: { "@id": orgId(Astro.site) }, publisher: { "@id": orgId(Astro.site) },
+};
+---
+
+<Base article lang={lang} title={u.matchSeoTitle} description={u.matchSeoDescription} path={SIGN_PAGES.match}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
+  <div class="screen guide-page">
+    <section class="type-hero">
+      <div class="container">
+        <Banner name="love" sizes="(max-width: 640px) 90vw, 42rem" />
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{u.matchTitle}</span></nav>
+        <AstrologyTabs lang={lang} page="match" />
+        <h1>{u.matchTitle}</h1>
+        <p class="lead">{u.matchLead}</p>
+      </div>
+    </section>
+
+    <div class="container guide-body">
+      <form class="match-form" data-match={base}>
+        <div class="match-sides">
+          {[["a", u.yourSign], ["b", u.theirSign]].map(([side, label]) => (
+            <fieldset>
+              <legend>{label}</legend>
+              <div class="match-signs">
+                {SIGN_SLUGS.map((s) => <label><input type="radio" name={side} value={s} /><SignArt name={`sign-${s}`} size={72} /><span>{names[s]}</span></label>)}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        <button class="btn btn-primary" type="submit" disabled>{u.showMatch}</button>
+      </form>
+    </div>
+
+    <div class="container guide-body">
+      <section class="guide-part"><h2>{u.howTitle}</h2>{paras(u.howText).map((p) => <p>{p}</p>)}</section>
+      <section class="guide-part">
+      <h2>{u.allPairs}</h2>
+      <div class="faq">
+        {SIGN_SLUGS.map((s) => (
+          <details>
+            <summary>{fill(u.otherPairs, { sign: names[s] })}<Plus size={16} stroke-width={1.5} class="faq-icon faq-plus" aria-hidden="true" /><Minus size={16} stroke-width={1.5} class="faq-icon faq-minus" aria-hidden="true" /></summary>
+            <ul class="tags match-links">{SIGN_SLUGS.map((o) => <li><a href={`${base}${pairSlug(s, o)}/`}>{names[s]} · {names[o]}</a></li>)}</ul>
+          </details>
+        ))}
+      </div>
+      </section>
+    </div>
+  </div>
+  <ReadingsPart lang={lang} type="love" title={u.matchMoreTitle} text={u.matchMoreText} />
+</Base>
+<script>import "../../../scripts/sign-match.js";</script>

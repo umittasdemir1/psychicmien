@@ -1,0 +1,74 @@
+---
+// Two signs together: the bond common astrology gives them (their aspect), then love, friendship, work and where they clash.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../../../layouts/Base.astro";
+import AstrologyTabs from "../../../components/AstrologyTabs.astro";
+import ReadingsPart from "../../../components/ReadingsPart.astro";
+import SignArt from "../../../components/SignArt.astro";
+import SignPick from "../../../components/SignPick.astro";
+import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
+import { localeUrl } from "../../../i18n/url";
+import { useT } from "../../../i18n/ui";
+import { fill, guide, type GuideUi } from "../../../lib/guides";
+import { ZODIAC_FACTS } from "../../../lib/guides-source";
+import { breadcrumbLd, fitDescription, ldGraph, orgId } from "../../../lib/seo";
+import { signGuides } from "../../../lib/sign-guides";
+import { PAIRS, SIGN_PAGES, aspectOf, pairSlug } from "../../../lib/sign-guides-source";
+import { SIGN_NAMES, type SignSlug } from "../../../lib/zodiac";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => PAIRS.map(([a, b]) => ({ params: { lang, pair: pairSlug(a, b) }, props: { a, b } })));
+}
+const lang = Astro.params.lang as Locale;
+const { a, b } = Astro.props as { a: SignSlug; b: SignSlug };
+const t = useT(lang);
+const g = signGuides(lang), u = g.ui, x = g.pair(a, b);
+const names = SIGN_NAMES[lang], base = localeUrl(lang, SIGN_PAGES.match), path = `${SIGN_PAGES.match}/${pairSlug(a, b)}`;
+const word = (k: string) => guide(lang).ui[k as keyof GuideUi] ?? k;
+const heading = fill(a === b ? u.pairSame : u.pairTitle, { a: names[a], b: names[b] });
+const title = a === b ? heading : fill(u.pairSeoTitle, { a: names[a], b: names[b] });
+const bond = u[aspectOf(a, b)];
+const description = fitDescription(x ? `${heading}: ${x.verdict}` : `${heading}: ${bond}`);
+const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: u.matchTitle, href: base }, { name: heading, href: localeUrl(lang, path) }]);
+const articleLd = {
+  "@type": "Article", headline: title, description, inLanguage: LOCALE_META[lang].tag,
+  mainEntityOfPage: new URL(localeUrl(lang, path), Astro.site).href, author: { "@id": orgId(Astro.site) }, publisher: { "@id": orgId(Astro.site) },
+};
+const parts = x ? [[u.love, x.love], [u.friendship, x.friendship], [u.work, x.work]] : [];
+---
+
+<Base article lang={lang} title={title} description={description} path={path}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
+  <div class="screen guide-page">
+    <section class="type-hero">
+      <div class="container">
+        <div class="pair-art">
+          {[a, b].map((s) => (
+            <a href={localeUrl(lang, `horoscope/${s}`)}><SignArt name={`sign-${s}`} size={144} eager /><strong>{names[s]}</strong><small>{word(ZODIAC_FACTS[s]!.element)} · {word(ZODIAC_FACTS[s]!.modality)}</small></a>
+          ))}
+        </div>
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}>
+          <a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <a href={base}>{u.matchTitle}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" />
+          <span>{names[a]} · {names[b]}</span>
+        </nav>
+        <AstrologyTabs lang={lang} page="match" />
+        <h1>{heading}</h1>
+        <p class="eyebrow type-date">{u.aspect}: {bond}</p>
+        {x && <p class="lead">{x.verdict}</p>}
+      </div>
+    </section>
+    <div class="container guide-body">
+      {parts.map(([h, v]) => <section class="guide-part"><h2>{h}</h2><p>{v}</p></section>)}
+      {x && <aside class="guide-note"><h2>{u.clash}</h2><p>{x.clash}</p></aside>}
+      {[...new Set([a, b])].map((s) => (
+        <section class="guide-part">
+          <h2>{fill(u.otherPairs, { sign: names[s] })}</h2>
+          <SignPick lang={lang} label={fill(u.otherPairs, { sign: names[s] })} hrefs={(o) => `${base}${pairSlug(s, o)}/`} current={s === a ? b : a} />
+        </section>
+      ))}
+      <p class="guide-more"><a class="btn btn-outline" href={base}>{u.chooseAnother}</a></p>
+    </div>
+  </div>
+  <ReadingsPart lang={lang} type="love" title={u.matchMoreTitle} text={u.matchMoreText} />
+</Base>

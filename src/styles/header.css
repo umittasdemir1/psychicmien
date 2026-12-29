@@ -308,19 +308,46 @@ main {
   :lang(ru) .header-pages { display: none; }
 }
 
-/* The twelve signs: two columns, read downwards, "All signs" across the foot. */
-.hp-list.two {
-  display: grid;
-  grid-template: repeat(7, auto) / repeat(2, 1fr);
-  grid-auto-flow: column;
+/* Astrology's twelve signs: a row with a chevron that folds them open under it, two columns read downwards. */
+.header-pages .hp-more {
+  justify-content: space-between;
+  inline-size: 100%;
+  padding: 11px 22px;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: start;
 }
 
-.hp-list.two .hp-all {
-  grid-area: 7 / 1 / auto / -1;
+.hp-more svg { transition: rotate 0.32s ease; }
+.hp-more[aria-expanded="true"] svg { rotate: 180deg; }
+
+.hp-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s ease, opacity 0.32s ease;
 }
+
+.hp-more[aria-expanded="true"] + .hp-sub {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hp-sub > div {
+  display: grid;
+  grid-template: repeat(6, auto) / repeat(2, 1fr);
+  grid-auto-flow: column;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.header-pages .hp-sub a { padding-block: 9px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-chev { transition: none; }
+  .hp-chev,
+  .hp-more svg,
+  .hp-sub { transition: none; }
 }
 
 /* The header's buttons and links are never selected as text. */

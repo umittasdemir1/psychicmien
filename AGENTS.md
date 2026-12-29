@@ -101,7 +101,7 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   so it is built once and cached. Keep `is:inline` only for what must run before the page paints (theme, section
   heights). Data the browser needs on every page goes in a hashed static file (`src/lib/saved-data.ts` →
   `/data/saved-{lang}.json?v=…`), not inline in each page.
-- **Menus** (user's choice, 2026-12-22): three words, Readings, Astrology (the twelve signs) and Explore (the guides; no page of
+- **Menus** (user's choice, 2026-12-22): three words, Readings, Astrology (daily horoscope, rising sign, compatibility, gift ideas, then the twelve signs folded under a row with a chevron; user's choice, 2026-12-29) and Explore (the guides; no page of
   its own), each with its list under a chevron: on hover in the header, folding open in the phone menu
   (`src/lib/nav.ts`). On phones a member's Orders and My coupons are not in the menu but in the account window (user's choice, 2026-12-27), in this order:
   Edit your profile, Orders, My coupons, Membership, Linked accounts, Agreements, Download my data; on wide screens they stay in the menu. Favorites and Cart show only their count there, no pictures (user's choice, 2026-12-27).
@@ -156,6 +156,12 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   the "which reading" quiz (`/{lang}/which-reading/`). Their words are in `src/data/guides/{lang}.json`, written once by
   `npm run gen:guides` (English, then translated; a part already there is kept) and edited by hand since; what does not
   change with the language (slugs, zodiac facts, quiz weights, the English page words) is in `src/lib/guides-source.ts`.
+- **Astrology pages** (user's choice, 2026-12-29): one row of tabs (`AstrologyTabs.astro`, written exactly as the free tarot's kinds of reading: the same letters, line and fading) on the home page's
+  "Astrology" part, `/horoscope/` and three pages of their own: `/{lang}/rising-sign/` (the ascendant worked out in the browser, nothing sent or kept: `src/scripts/ascendant.js`,
+  checked by `node scripts/check-ascendant.mjs`; cities from GeoNames, CC BY 4.0, credited in the data file itself (`source`), not on the page (user's choice), `src/data/cities.json`, made by `scripts/make-cities.mjs`, loaded as
+  `/data/cities-{lang}.json` only at the birthplace box), `/{lang}/zodiac-compatibility/` with a page for each of the 78 pairs (`…/aries-leo/`, the earlier sign first; the verdict
+  follows the aspect between the signs, `aspectOf()`, never a made-up percentage) and `/{lang}/zodiac-gifts/`. Texts: `src/data/sign-guides/{lang}.json`, written by Claude, edited by hand;
+  addresses and English page words in `src/lib/sign-guides-source.ts`. Laid out as the Explore pages (coffee, dreams): picture, breadcrumb, title and text in the middle, then one column.
 - **Dream dictionary** (2026-12-22): `/{lang}/dream-meanings/` (search box over every dream, `/data/dreams-{lang}.json`),
   a page per first letter (`/{lang}/dream-meanings/{letter}/`, the letter in lower case in that language) and a page of
   its own for each of the most searched dreams (`/{lang}/dream-meanings/{id}/`). The list (`src/data/dreams/list.json`:

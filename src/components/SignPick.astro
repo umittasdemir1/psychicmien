@@ -1,0 +1,17 @@
+---
+// The twelve signs in a row to choose from, each with its picture; under them the parts of the page, one a sign, of which the
+// chosen one shows (src/scripts/sign-pick.js). Without scripts all twelve show and the row jumps to them.
+import SignArt from "./SignArt.astro";
+import type { Locale } from "../i18n/locales";
+import { SIGN_NAMES, SIGN_SLUGS, type SignSlug } from "../lib/zodiac";
+
+interface Props { lang: Locale; label: string; /** Links of their own instead of the parts under the row. */ hrefs?: (s: SignSlug) => string; current?: SignSlug }
+const { lang, label, hrefs, current } = Astro.props;
+---
+
+<nav class="sign-pick" aria-label={label} data-sign-pick={hrefs ? undefined : ""}>
+  {SIGN_SLUGS.map((s) => (
+    <a href={hrefs ? hrefs(s) : `#${s}`} aria-current={s === current ? "true" : undefined}><SignArt name={`sign-${s}`} size={72} /><span>{SIGN_NAMES[lang][s]}</span></a>
+  ))}
+</nav>
+{!hrefs && <script>import "../scripts/sign-pick.js";</script>}

@@ -25,6 +25,7 @@
 @import "./questions.css"; /* the numbered question boxes: the reading's form and the cart */
 @import "./free-tarot.css"; /* the free tarot reading */
 @import "./guides.css"; /* tarot card meanings, zodiac profiles, Turkish coffee reading, the quiz */
+@import "./astrology.css"; /* the astrology tabs, rising sign, compatibility, gift ideas */
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
 @import "./checkout.css"; /* checkout and thank-you pages */
 @import "./swirl-rays.css"; /* the Wizy swirl with its drifting icons */

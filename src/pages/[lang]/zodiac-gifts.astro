@@ -1,0 +1,63 @@
+---
+// Gift ideas by zodiac sign: the twelve signs to choose from, the chosen one's part under them.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../../layouts/Base.astro";
+import AstrologyTabs from "../../components/AstrologyTabs.astro";
+import Banner from "../../components/Banner.astro";
+import ReadingsPart from "../../components/ReadingsPart.astro";
+import SignPick from "../../components/SignPick.astro";
+import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+import { fill } from "../../lib/guides";
+import { breadcrumbLd, ldGraph, orgId } from "../../lib/seo";
+import { signGuides } from "../../lib/sign-guides";
+import { SIGN_PAGES } from "../../lib/sign-guides-source";
+import { SIGN_NAMES, SIGN_SLUGS } from "../../lib/zodiac";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const g = signGuides(lang), u = g.ui;
+const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: u.giftsTitle, href: localeUrl(lang, SIGN_PAGES.gifts) }]);
+const articleLd = {
+  "@type": "Article", headline: u.giftsSeoTitle, description: u.giftsSeoDescription, inLanguage: LOCALE_META[lang].tag,
+  mainEntityOfPage: new URL(localeUrl(lang, SIGN_PAGES.gifts), Astro.site).href, author: { "@id": orgId(Astro.site) }, publisher: { "@id": orgId(Astro.site) },
+};
+---
+
+<Base article lang={lang} title={u.giftsSeoTitle} description={u.giftsSeoDescription} path={SIGN_PAGES.gifts}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(articleLd, crumbsLd)} />
+  <div class="screen guide-page">
+    <section class="type-hero">
+      <div class="container">
+        <Banner name="all" sizes="(max-width: 640px) 90vw, 42rem" />
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{u.giftsTitle}</span></nav>
+        <AstrologyTabs lang={lang} page="gifts" />
+        <h1>{u.giftsTitle}</h1>
+        <p class="lead">{u.giftsLead}</p>
+      </div>
+    </section>
+    <div class="container guide-body">
+      <SignPick lang={lang} label={u.giftsLead} />
+      {SIGN_SLUGS.map((s) => {
+        const x = g.gift(s);
+        return (
+          <section class="guide-part" id={s} data-sign-part>
+            <h2>{fill(u.giftFor, { sign: SIGN_NAMES[lang][s] })}</h2>
+            {x && (
+              <>
+                <p><strong>{x.summary}</strong></p>
+                <p>{x.text}</p>
+                <h3>{u.ideas}</h3>
+                <ul class="gift-ideas">{x.ideas.map((i) => <li><strong>{i.name}</strong><span>{i.why}</span></li>)}</ul>
+                <aside class="guide-note"><h2>{u.avoid}</h2><p>{x.avoid}</p></aside>
+              </>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </div>
+  <ReadingsPart lang={lang} type="tarot" title={u.moreTitle} text={u.moreText} />
+</Base>

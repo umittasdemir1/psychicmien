@@ -1,0 +1,161 @@
+/* ---------- Astrology: the pages beside the daily horoscope ----------
+   Their tabs (AstrologyTabs.astro), the row of twelve signs (SignPick.astro), the rising sign, compatibility, gift ideas. */
+
+/* The tabs: as the free tarot's kinds of reading, whose letters and line they share (.tarot-kind-name). */
+.astro-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  margin: 0 auto 1.75rem;
+}
+
+.screen .astro-tabs { margin-block-end: 0; }
+.home-part .section-head:has(+ .astro-tabs) { margin-block-end: 1rem; }
+
+.astro-tabs a {
+  padding: 0.25rem;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.astro-tabs a:hover,
+.astro-tabs a[aria-current] { opacity: 1; }
+.astro-tabs .tarot-kind-name { display: inline-block; }
+.astro-tabs a[aria-current] .tarot-kind-name { border-color: var(--tarot-red, #c23a2c); }
+
+@media (max-width: 640px) {
+  .astro-tabs { gap: 0.4rem; }
+  .astro-tabs a { padding: 0.5rem 0; }
+}
+
+/* The twelve signs to choose from: round pictures, the chosen one ringed. */
+.sign-pick,
+.match-signs {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.1rem 0.5rem;
+}
+
+.sign-pick a,
+.match-signs label {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.4rem;
+  padding-block-start: 5px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sign-pick img,
+.match-signs img {
+  inline-size: min(100% - 10px, 4.5rem);
+  block-size: auto;
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+}
+
+.sign-pick a:hover,
+.match-signs label:hover { color: var(--text); }
+.sign-pick a[aria-current],
+.match-signs label:has(:checked) { color: var(--text); font-weight: 600; }
+.sign-pick a[aria-current] img,
+.match-signs label:has(:checked) img { outline-color: currentcolor; }
+.match-signs label:has(:focus-visible) img { outline-color: var(--accent); }
+
+/* on a guide's page they stand in its column of text (45rem), in two rows */
+.guide-body .sign-pick { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.guide-part .sign-pick { margin-block-start: 1rem; }
+.guide-part h3 { margin-block: 1.1rem 0.4rem; font-size: 1.1rem; }
+
+@media (max-width: 860px) {
+  .sign-pick { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .sign-pick,
+  .guide-body .sign-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Compatibility: your sign and theirs, side by side. */
+.match-form { display: grid; justify-items: center; gap: var(--rhythm); }
+.match-sides { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 2.5rem); inline-size: 100%; }
+.match-sides fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.match-sides legend { inline-size: 100%; margin-block-end: 1rem; padding: 0; font-size: 1.25rem; font-weight: 600; text-align: center; }
+.match-signs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 0.25rem; }
+.match-signs label { font-size: 0.85rem; }
+.match-signs input { position: absolute; opacity: 0; pointer-events: none; }
+.match-signs label { position: relative; }
+.match-form .btn:disabled { opacity: 0.4; cursor: default; }
+.match-links { padding-block-end: 1rem; }
+
+@media (max-width: 760px) {
+  .match-sides { grid-template-columns: 1fr; }
+}
+
+/* A pair's page: the two signs side by side. */
+.pair-art { display: flex; justify-content: center; justify-self: center; gap: clamp(1.5rem, 6vw, 4rem); }
+.pair-art a { display: grid; justify-items: center; color: var(--text); line-height: 1.5; text-decoration: none; }
+.pair-art img { inline-size: clamp(6rem, 24vw, 9rem); block-size: auto; margin-block-end: 0.6rem; border-radius: 50%; }
+.pair-art strong { font-size: 1.15rem; }
+.pair-art small { color: var(--muted); font-size: 0.9rem; }
+
+/* The rising sign's form: date, time and place in one row (user's choice, 2026-12-29); on phones the place stands under the other two. */
+.rising-form { display: grid; justify-items: center; gap: 1.1rem; text-align: center; }
+/* every box is a square of one size with round corners, the city's as tall as they are */
+.rising-row { --box: 3.75rem; --round: 16px; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: end; gap: 1.1rem 1.5rem; inline-size: 100%; text-align: start; }
+.rising-form fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.rising-form legend,
+.rising-place > label { display: block; margin-block-end: 0.5rem; padding: 0; font-weight: 600; }
+.rising-boxes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--box); gap: 0.5rem; }
+.rising-boxes span { display: block; color: var(--muted); font-size: 0.85rem; }
+
+.rising-boxes input {
+  box-sizing: border-box;
+  inline-size: var(--box);
+  block-size: var(--box);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.rising-boxes input:focus { border-color: var(--ink); outline: 0; }
+.rising-place { display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; }
+.rising-place .dream-find { inline-size: 100%; }
+.rising-place .dream-find-box { box-sizing: border-box; block-size: var(--box); padding-block: 0; border-radius: var(--round); background: var(--surface); }
+.rising-place .dream-find-box input { block-size: 100%; padding-block: 0; font-size: 1.05rem; }
+.rising-hint { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+
+@media (max-width: 720px) {
+  .rising-row { --box: min(3.75rem, (100vw - 2 * var(--gutter) - 2.4rem) / 5); grid-template-columns: auto auto; justify-content: space-between; column-gap: 0.9rem; }
+  .rising-row legend { font-size: 0.95rem; }
+  .rising-place { grid-column: 1 / -1; }
+}
+
+.rising-error { margin: 0; color: var(--accent); }
+.rising-error[hidden] { display: none; }
+.rising-city { padding: 0.6rem 1rem; line-height: 1.4; cursor: pointer; }
+.rising-city:hover,
+.rising-city[aria-selected="true"] { background: var(--bg-soft); }
+
+.rising-result { display: grid; justify-items: center; gap: 0.6rem; margin-block-start: calc(var(--rhythm) * 1.5); outline: 0; text-align: center; }
+.rising-result[hidden],
+.rising-result [hidden] { display: none; }
+.rising-result h2,
+.rising-result p { margin: 0; }

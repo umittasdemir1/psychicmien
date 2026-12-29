@@ -12,6 +12,7 @@ import Spot from "../../components/Spot.astro";
 import HomeMembership from "../../components/HomeMembership.astro";
 import ListingCard from "../../components/ListingCard.astro";
 import ReviewList from "../../components/ReviewList.astro";
+import AstrologyTabs from "../../components/AstrologyTabs.astro";
 import SignGrid from "../../components/SignGrid.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
@@ -179,9 +180,10 @@ const faqLd = {
   <section class="section home-part">
     <Spot name="flying-envelopes" side="start" at="2%" size={400} vw={24} tilt={-4} />
     <div class="container">
-      <div class="section-head">
-        <h2>{t("home.signs")}</h2>
+      <div class="section-head center">
+        <h2>{t("nav.astrology")}</h2>
       </div>
+      <AstrologyTabs lang={lang} page="daily" />
       <SignGrid lang={lang} open />
     </div>
   </section>

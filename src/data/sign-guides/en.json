@@ -1,0 +1,1013 @@
+{
+ "ui": {
+  "tabDaily": "Daily horoscope",
+  "tabRising": "Rising sign",
+  "tabMatch": "Compatibility",
+  "tabGifts": "Gift ideas",
+  "risingTitle": "Rising Sign Calculator",
+  "risingLead": "Enter your date, time and place of birth to find your rising sign.",
+  "risingSeoTitle": "Rising Sign Calculator: Find Your Ascendant",
+  "risingSeoDescription": "Find your rising sign from your date, time and place of birth, free, and read what each of the twelve ascendants says about you.",
+  "birthDate": "Date of birth",
+  "day": "Day",
+  "month": "Month",
+  "year": "Year",
+  "birthTime": "Time of birth",
+  "hour": "Hour",
+  "minute": "Minute",
+  "timeHint": "24-hour clock, the time on the clock where you were born.",
+  "birthPlace": "Place of birth",
+  "placeFind": "Type a city",
+  "placeHint": "If your town is not on the list, choose the nearest larger city.",
+  "placeNone": "No city found. Try the nearest larger one.",
+  "calculate": "Find my rising sign",
+  "errDate": "Check the date of birth.",
+  "errTime": "Check the time of birth.",
+  "errPlace": "Choose the city from the list.",
+  "errLoad": "The list of cities did not load. Try again.",
+  "resultTitle": "Your rising sign is {sign}",
+  "resultDegree": "Your ascendant is at {degree}° {sign}.",
+  "resultEdge": "It is right on the border with {sign}. A few minutes change the result, so check the exact time of birth.",
+  "whatTitle": "What is a rising sign?",
+  "whatText": "The rising sign, or ascendant, is the sign that was coming up over the eastern horizon at the minute you were born. Your sun sign is who you are at the core; the rising sign is what people meet first: your manner, your look, the way you walk into a room.\n\nIt is also the start of the first house of the birth chart, and the other eleven houses are counted from it. That is why two people born on the same day can live very different lives.",
+  "whyTitle": "Why are the time and the place needed?",
+  "whyText": "The rising sign changes about every two hours, and the whole zodiac passes over the horizon in a day. The same minute gives another sign in another city. Without the time of birth the rising sign cannot be known; the birth certificate or the hospital record usually has it.",
+  "signsRising": "The twelve rising signs",
+  "signRising": "{sign} rising",
+  "inLove": "In love",
+  "matchTitle": "Zodiac Compatibility",
+  "matchLead": "Choose your sign and theirs to see how the two of you get on.",
+  "matchSeoTitle": "Zodiac Compatibility: Which Signs Get Along?",
+  "matchSeoDescription": "Choose two signs and read how they get on in love, friendship and work, and where they clash. All 78 pairs of the zodiac.",
+  "yourSign": "Your sign",
+  "theirSign": "Their sign",
+  "showMatch": "See our compatibility",
+  "pairTitle": "{a} and {b} Compatibility",
+  "pairSame": "Two {a}: Compatibility",
+  "pairSeoTitle": "{a} and {b} Compatibility in Love and Friendship",
+  "love": "In love",
+  "friendship": "In friendship",
+  "work": "At work",
+  "clash": "Where they clash",
+  "aspect": "Bond",
+  "same": "Two of a kind",
+  "semisextile": "Takes effort",
+  "sextile": "Good match",
+  "square": "Hard match",
+  "trine": "Best match",
+  "quincunx": "Takes effort",
+  "opposite": "Opposites attract",
+  "howTitle": "How is compatibility worked out?",
+  "howText": "Astrology looks at how far apart two signs stand in the zodiac. Signs of the same element, four apart, understand each other best; two apart they get on well. Three apart they clash. Six apart they are opposites: strongly drawn to each other, and each has what the other lacks. Next to each other or five apart, they have little in common and must work at it.\n\nThis compares sun signs only. A full reading also looks at the moon, Venus, Mars and the rising signs of both people.",
+  "otherPairs": "{sign} with the other signs",
+  "chooseAnother": "Choose another pair",
+  "giftsTitle": "Gift Ideas by Zodiac Sign",
+  "giftsLead": "Choose the sign of the person you are buying for.",
+  "giftsSeoTitle": "Zodiac Gift Guide: What to Give Each Sign",
+  "giftsSeoDescription": "What to give an Aries, a Taurus or a Pisces: what each sign of the zodiac likes, five gift ideas for each, and what not to buy.",
+  "giftFor": "A gift for {sign}",
+  "ideas": "Five ideas",
+  "avoid": "Do not buy",
+  "moreTitle": "What do the cards say about it?",
+  "moreText": "Your sign gives the outline. A personal reading looks at your own question.",
+  "matchMoreTitle": "Is this the right person for you?",
+  "matchMoreText": "Signs show how two people get on. A personal love reading looks at the two of you.",
+  "allPairs": "All pairs"
+ },
+ "rising": {
+  "aries": {
+   "summary": "You come across as somebody who has already decided, even when you are still thinking.",
+   "text": "You walk fast, look people in the eye and speak first. Others see courage, energy and a certain impatience. You often look younger than you are, and your face shows everything at once. People turn to you when somebody has to begin.\n\nThe price is that you are taken for harder than you are. A plain question from you sounds like an attack, and you interrupt without noticing. Many people keep their distance at first and find out only later how quickly you forgive.",
+   "love": "You make the first move and lose interest when it takes too long. You are drawn to people with tact and calm, who give way without being weak. Libra stands opposite your rising sign: you look for somebody who completes you, and you must learn to share the decision."
+  },
+  "taurus": {
+   "summary": "You seem calm, solid and pleasant, and nobody can hurry you.",
+   "text": "People relax beside you. You move slowly, your voice is warm, and you dress for quality and comfort rather than fashion. You give the impression that everything is under control, even on a bad day. Trust comes to you without your asking for it.\n\nBut calm is also read as laziness, and silence as agreement. You say no late, and then you mean it for good. Those who take your patience for weakness run into a wall. You yourself notice too late that you have stayed somewhere out of habit.",
+   "love": "You take your time, and touch, scent and voice matter more to you than words. You attract intense, closed people. Scorpio stands opposite: you look for depth and passion, and get jealousy along with it. You hold on tightly to what you love, sometimes too tightly."
+  },
+  "gemini": {
+   "summary": "You seem quick, curious and approachable, and you talk to anybody.",
+   "text": "Your eyes and hands never keep still. You ask questions, tell stories and find the right joke for every table. People think you are younger and lighter than you are. Within ten minutes you know where someone comes from and whom you both know.\n\nThe downside is that you are not always taken seriously. You seem to be interested in everybody, so nobody feels chosen. You change the subject when it gets personal. Many know you, few know how you are, and that is your own doing.",
+   "love": "You flirt with words, and a dull message ends it. You look for somebody with a wide horizon. Sagittarius stands opposite: you are drawn to free, honest, adventurous people. They must be able to laugh, and must not ask every evening where you were."
+  },
+  "cancer": {
+   "summary": "You seem gentle, a little shy and careful, and people tell you their troubles.",
+   "text": "You sense the mood of a room before anyone speaks. Your face is soft and gives away your feelings. Strangers show you photos of their children. You ask whether everyone has eaten, and you remember what somebody said last year.\n\nAt the same time you put up a shell. When you do not trust a place you turn silent, and that looks like bad temper. You take a careless word personally and do not say so. Others then guess for days what they have done.",
+   "love": "You test for a long time before you open up. You look for somebody strong and dependable. Capricorn stands opposite: you are drawn to mature, serious people who give you safety. Take care that you do not become the mother or father of the one you love."
+  },
+  "leo": {
+   "summary": "You are noticed when you enter a room, whether you want it or not.",
+   "text": "Upright bearing, a strong voice, striking hair or clothes: something about you is always on show. You are warm, you laugh loudly and give people the feeling that the evening has now begun. They expect you to lead, and mostly you do.\n\nIt also makes you a target. Some find you vain before you have said a word. You hide insecurity behind a grand manner, so nobody comforts you. When you are ignored you become louder or leave, and both confirm the prejudice.",
+   "love": "You want to be courted and you court generously. You look for somebody who stays independent. Aquarius stands opposite: you are drawn to unusual people who are not easily impressed. That excites you and hurts you, since what you need most is admiration."
+  },
+  "virgo": {
+   "summary": "You seem tidy, modest and observant, and people think you have everything in order.",
+   "text": "You dress plainly and well, speak precisely and notice what others miss: the stain, the mistake, the tired face. At first you stay in the background and watch. When help is needed, you are the one with the plaster, the pen and the plan.\n\nBut your look is felt as judgement. You say one correct sentence and the mood drops. You are strictest with yourself, which nobody sees, as you hide your nerves behind tasks. People ask you for help and forget to ask how you are.",
+   "love": "You approach carefully and check whether words and deeds match. You look for somebody softer than yourself. Pisces stands opposite: you are drawn to dreamers and artists, and to people who need rescuing. Make sure you get a partner and not a project."
+  },
+  "libra": {
+   "summary": "You seem friendly, elegant and easy to talk to, and hardly anyone dislikes you at first.",
+   "text": "You have good manners, a pleasant face and a sense of what goes together. You bring people into conversation and take the edge off quarrels. In a group you are the one both sides trust. You adapt your tone to whoever is in front of you.\n\nThat is also the catch. You say yes to keep the peace and are annoyed on the way home. Ask three people about you and they describe three persons. When a clear word is needed, you go on weighing until somebody else decides for you.",
+   "love": "You like being in love and do not like being alone. You charm without effort. Aries stands opposite: you are drawn to direct, strong-willed people who take the decisions. In time that tires you, so learn to say early what you want."
+  },
+  "scorpio": {
+   "summary": "You seem intense and hard to read, and people feel seen through.",
+   "text": "You say little and look closely. Your gaze is what people remember. You do not chat for the sake of it, and your silence has weight. Some are drawn to you at once, others are uneasy, and hardly anyone is indifferent. You keep control of what others find out about you.\n\nThat creates distance you did not always intend. People suspect you of plans where you are only tired. You test them without telling them, and draw conclusions they never hear of. Whoever gets past that finds a loyalty they had not expected.",
+   "love": "You love wholly or not at all. You notice every lie. Taurus stands opposite: you are drawn to calm, sensual, steady people who do not frighten you with games. The more you check up on them, the more you endanger what you are looking for."
+  },
+  "sagittarius": {
+   "summary": "You seem cheerful, open and always about to set off somewhere.",
+   "text": "You laugh loudly, take long steps and talk with your whole body. You address strangers as if you had known them for years. People expect good news from you, and with you even a missed train becomes a story. You seem to have no fear.\n\nOn the other hand you promise more than you keep. You say what you think and are surprised at the faces. Details bore you, and others have to see to them. When you are sad nobody believes it, as you make a joke of that too.",
+   "love": "You fall in love on the road, and flee when it gets narrow. You look for a mind that keeps up. Gemini stands opposite: you are drawn to witty, talkative, lively people. You need somebody who has a life of their own and does not count your evenings."
+  },
+  "capricorn": {
+   "summary": "You seem serious, composed and older than you are, and people give you responsibility.",
+   "text": "Even as a child you were the sensible one. You dress correctly, weigh your words and do not show it when something goes wrong. People believe you can do it, and they are usually right. With the years you look younger and become lighter.\n\nThe first impression is cool, though. You are thought proud when you are only unsure. You ask for no help, so nobody offers any. You make jokes so dry that many miss them. And you carry burdens that nobody has asked you to carry.",
+   "love": "You do not fall in love quickly, and you do not say it quickly. You look for warmth. Cancer stands opposite: you are drawn to caring, tender people with whom you can put down your armour. Show them that you need it, as they cannot guess it."
+  },
+  "aquarius": {
+   "summary": "You seem friendly and at the same time different, and people do not know where to place you.",
+   "text": "Something about you does not fit the picture: your clothes, your opinion, your laugh at the wrong moment. You talk to the boss as you do to the waiter. You are interested in everyone and belong to no group entirely. Friends come to you for an unusual view.\n\nCloseness is harder. You are kind to all, and those who love you feel like one of many. When it becomes emotional you turn factual. You contradict out of habit, even when you agree, and then you wonder why you are called stubborn.",
+   "love": "You begin with friendship and want to be left your freedom. Leo stands opposite: you are drawn to warm, proud people who shine and show what they feel. They need attention and praise from you. Say it aloud, thinking it is not enough."
+  },
+  "pisces": {
+   "summary": "You seem soft, dreamy and full of understanding, and people see in you what they want to see.",
+   "text": "Your eyes are remembered, and your quiet way. You take on the mood of those around you, laugh with the merry and grow tired among the sad. People confide in you within minutes. You seem to have come from somewhere else and not to have quite arrived.\n\nIt makes you hard to grasp. You say \"maybe\" when you mean no. You are late, you lose things, and you are thought weak though you endure more than most. Some take advantage of it, and you see it and let it happen for too long.",
+   "love": "You fall in love with what somebody could be. You look for a hold. Virgo stands opposite: you are drawn to clear, practical people who put your life in order. Take care that help does not turn into being educated, and say it when it hurts."
+  }
+ },
+ "gifts": {
+  "aries": {
+   "summary": "Something that can be used at once and gets the blood moving.",
+   "text": "An Aries tears the paper off and wants to try it straight away. Waiting, long instructions and \"you can exchange it\" spoil the fun. They like to be first: the new model, the ticket nobody else has. A dull gift shows on their face within a second. Give it directly, without a long speech, best of all with a date for doing it together.",
+   "ideas": [
+    {
+     "name": "Red sports bottle",
+     "why": "They are always on the move and forget to drink."
+    },
+    {
+     "name": "Boxing or climbing trial lesson",
+     "why": "A challenge with an opponent, even if it is only a wall."
+    },
+    {
+     "name": "Fast party game",
+     "why": "Short rounds, a clear winner and a rematch at once."
+    },
+    {
+     "name": "Good running headphones",
+     "why": "They stay on during a sprint and give the pace."
+    },
+    {
+     "name": "Go-kart or track day",
+     "why": "Speed, rivals and a time to beat."
+    }
+   ],
+   "avoid": "No thousand-piece jigsaw and nothing that has to be assembled for hours: it will lie half finished in a cupboard."
+  },
+  "taurus": {
+   "summary": "Something beautiful that feels, smells or tastes good and lasts.",
+   "text": "A Taurus judges with the hands. They feel the fabric, look at the seam and know what it cost. Better one good thing than five small ones. They use a gift for years and tell people who gave it. Cheap material offends them, though they say nothing. Wrap it carefully and give it in peace, best over a good meal.",
+   "ideas": [
+    {
+     "name": "Fine chocolate selection",
+     "why": "They eat it slowly, and share it if they like you."
+    },
+    {
+     "name": "Heavy linen or cotton bath towels",
+     "why": "A daily comfort they rarely buy at this quality."
+    },
+    {
+     "name": "Potted herb garden for the kitchen",
+     "why": "They like growing what they later eat."
+    },
+    {
+     "name": "Massage voucher",
+     "why": "Touch and rest are what they need most."
+    },
+    {
+     "name": "Leather wallet or bag",
+     "why": "It grows more beautiful with the years, like everything they keep."
+    }
+   ],
+   "avoid": "No throwaway gadget and nothing scratchy made of plastic: they notice the quality first and draw their conclusions."
+  },
+  "gemini": {
+   "summary": "Something new to read, play with or talk about.",
+   "text": "A Gemini is pleased with the idea more than the price. Two or three small things are better than one large one, as unwrapping is half the fun. They will tell you at once what they know about it. Anything they already know is boring. Add a funny card: it is often what they keep longest.",
+   "ideas": [
+    {
+     "name": "Pocket notebook with a good pen",
+     "why": "For the ideas that come to them on the bus."
+    },
+    {
+     "name": "Word or quiz game",
+     "why": "They win with speed and talk all the way through."
+    },
+    {
+     "name": "Subscription to a magazine",
+     "why": "Something new every month, never the same twice."
+    },
+    {
+     "name": "Workshop for two",
+     "why": "Pottery, cooking or improvisation, and something to tell afterwards."
+    },
+    {
+     "name": "Wireless earbuds",
+     "why": "Podcasts, calls and music, often all in one hour."
+    }
+   ],
+   "avoid": "No heavy ornament that only stands there: after a week they no longer see it, and it cannot answer."
+  },
+  "cancer": {
+   "summary": "Something personal that shows you remembered.",
+   "text": "A Cancer looks for the meaning behind the gift. A photo from years ago moves them more than an expensive watch. They keep the paper, the card and the ribbon. They notice when something was bought in a hurry, and are hurt without a word. Give it at home, in a small circle, and take time for the story that belongs to it.",
+   "ideas": [
+    {
+     "name": "Framed photo of a shared day",
+     "why": "A memory they can put up at home."
+    },
+    {
+     "name": "Soft throw blanket",
+     "why": "For the evenings when they do not want to see anybody."
+    },
+    {
+     "name": "Recipe book to fill in",
+     "why": "Grandmother's dishes finally get written down."
+    },
+    {
+     "name": "Silver pendant with a moon",
+     "why": "The moon is their planet, and they wear what means something."
+    },
+    {
+     "name": "Weekend at the seaside",
+     "why": "Water calms them, above all with their family."
+    }
+   ],
+   "avoid": "No impersonal voucher from the petrol station and nothing for the office: they will think you do not know them."
+  },
+  "leo": {
+   "summary": "Something splendid that others will notice too.",
+   "text": "A Leo wants to feel that you made an effort. The wrapping counts, the moment counts, and so does the audience. They are generous themselves and compare in silence. Something with their name or in gold always works. Do not make the gift small with \"it is only a trifle\". Say why they have earned it, and say it in front of everybody.",
+   "ideas": [
+    {
+     "name": "Handwritten letter of praise",
+     "why": "It costs nothing, and they read it again for years."
+    },
+    {
+     "name": "Gold-coloured statement jewellery",
+     "why": "It is seen from the other end of the table."
+    },
+    {
+     "name": "Hairdresser or styling voucher",
+     "why": "Their hair is their crown."
+    },
+    {
+     "name": "Theatre or concert tickets in good seats",
+     "why": "They love the stage, even from the stalls."
+    },
+    {
+     "name": "Professional photo session",
+     "why": "A whole day on which everything turns around them."
+    }
+   ],
+   "avoid": "No household appliance and nothing on special offer with the price tag still on: they take it as a statement about their worth."
+  },
+  "virgo": {
+   "summary": "Something useful of good quality that solves a real problem.",
+   "text": "A Virgo mentioned months ago what they are missing. Whoever listened has won. They check the workmanship, read the instructions and really use it. Pomp embarrasses them. If something does not fit they thank you politely and exchange it, so put in the receipt. Neat wrapping and a short, honest sentence are enough.",
+   "ideas": [
+    {
+     "name": "Set of good tea and a strainer",
+     "why": "A calm quarter of an hour in a full day."
+    },
+    {
+     "name": "Well-made planner",
+     "why": "They like their week in order, on paper."
+    },
+    {
+     "name": "Natural hand cream set",
+     "why": "Free of perfume, and used to the last drop."
+    },
+    {
+     "name": "Storage boxes in matching sizes",
+     "why": "A tidy drawer truly makes them happy."
+    },
+    {
+     "name": "Ergonomic desk chair",
+     "why": "They sit too long and never buy it for themselves."
+    }
+   ],
+   "avoid": "No knick-knacks to dust and nothing that is almost right: they see the fault every day and say nothing."
+  },
+  "libra": {
+   "summary": "Something beautiful in good taste, given with charm.",
+   "text": "A Libra sees colour, form and balance before anything else. Something simple in the right shade beats something expensive in the wrong one. They like things for two. They will praise every gift, so look at whether it is ever seen again. Wrap it as if the paper were the gift, for with them it is half of it.",
+   "ideas": [
+    {
+     "name": "Scented candle in a lovely jar",
+     "why": "Good for the mood and good to look at."
+    },
+    {
+     "name": "Bunch of flowers with a vase",
+     "why": "They would have bought both, only separately."
+    },
+    {
+     "name": "Silk or satin scarf",
+     "why": "It goes with much and flatters every outfit."
+    },
+    {
+     "name": "Exhibition tickets for two",
+     "why": "Art is better with company, and company is what they want."
+    },
+    {
+     "name": "Framed art print",
+     "why": "Something for the wall they have been thinking about for a year."
+    }
+   ],
+   "avoid": "No garish joke present: they smile politely, put it away, and it is never seen again."
+  },
+  "scorpio": {
+   "summary": "Something with depth that only the two of you understand.",
+   "text": "A Scorpio wants to be known, not supplied. They sense whether you thought of them or of your duty. Quality in dark colours, something hidden, something with a story behind it. They do not show much joy and remember it for ever. Give it when you are alone. And do not try to find out beforehand what they want: they notice.",
+   "ideas": [
+    {
+     "name": "Thick crime novel",
+     "why": "They know the culprit before the detective does."
+    },
+    {
+     "name": "Dark, heavy perfume",
+     "why": "A scent that stays in the room when they have left it."
+    },
+    {
+     "name": "Lockable journal",
+     "why": "Somebody at last who respects their secrets."
+    },
+    {
+     "name": "Escape room evening",
+     "why": "Riddles, tension and nobody who gives up."
+    },
+    {
+     "name": "Black stone ring",
+     "why": "Simple, strong and not explained to everybody."
+    }
+   ],
+   "avoid": "No random gift from the last shop before closing: they will ask where it comes from, and you will not be able to lie."
+  },
+  "sagittarius": {
+   "summary": "Something that leads outside, or far away.",
+   "text": "A Sagittarius collects experiences, not things. Whatever is heavy stays behind at the next move. They like books, tickets and anything that fits in a backpack. They laugh about a gift that went wrong, and forget it. An open date makes them happier than a fixed programme. Surprise them, but do not tie them down.",
+   "ideas": [
+    {
+     "name": "Scratch-off world map",
+     "why": "They see where they have been, and mostly what is missing."
+    },
+    {
+     "name": "Travel book about a far country",
+     "why": "Half the journey begins in an armchair."
+    },
+    {
+     "name": "Light, sturdy backpack",
+     "why": "It is used at once and comes back with scars."
+    },
+    {
+     "name": "Language course",
+     "why": "The next country sounds different straight away."
+    },
+    {
+     "name": "Surprise weekend trip",
+     "why": "They pack in ten minutes and do not ask where to."
+    }
+   ],
+   "avoid": "No china set and nothing that ties them to the house: they will leave it with friends and not collect it."
+  },
+  "capricorn": {
+   "summary": "Something solid that will still be good in ten years.",
+   "text": "A Capricorn asks what it is for and how long it lasts. They respect craftsmanship and good brands without showing off. They would never buy themselves something nice, so that is your chance. Emotion embarrasses them, but they keep the card in a drawer. Do not spend beyond your means: they work it out, and it worries them.",
+   "ideas": [
+    {
+     "name": "Engraved pen",
+     "why": "It signs contracts and is not lent to anybody."
+    },
+    {
+     "name": "Thermos cup of steel",
+     "why": "Hot coffee at the third meeting too."
+    },
+    {
+     "name": "Biography of a great founder",
+     "why": "They read how others managed it."
+    },
+    {
+     "name": "Wool scarf in a quiet colour",
+     "why": "Good for ten winters and every occasion."
+    },
+    {
+     "name": "Classic wristwatch",
+     "why": "Time is what they value most, so give it a good form."
+    }
+   ],
+   "avoid": "No joke article and no fashion of one season: they see money thrown out of the window, and it was even yours."
+  },
+  "aquarius": {
+   "summary": "Something nobody else would have thought of.",
+   "text": "An Aquarius already has their own taste, and it is not yours. The usual things bore them. A clever invention, a strange book or a donation in their name hits the mark. They want to know how it works and who made it. They forget birthdays, their own included, so the date does not matter. An ordinary Tuesday surprises them more.",
+   "ideas": [
+    {
+     "name": "Donation to a cause they support",
+     "why": "It fits what they really talk about."
+    },
+    {
+     "name": "Build-it-yourself electronics kit",
+     "why": "They want to see what is inside."
+    },
+    {
+     "name": "Vinyl by an unknown band",
+     "why": "They like discovering something before others do."
+    },
+    {
+     "name": "Star projector",
+     "why": "Half science, half dream, and all of it for the ceiling."
+    },
+    {
+     "name": "Telescope",
+     "why": "Their gaze goes far, and now it gets there."
+    }
+   ],
+   "avoid": "No bestseller from the pile at the till: they will ask whether you gave everyone the same, and the answer will be yes."
+  },
+  "pisces": {
+   "summary": "Something tender that speaks to the imagination.",
+   "text": "A Pisces feels the intention before they see the thing. Something handmade moves them to tears. Music, water, colours and scents are their world. They are pleased with everything and find it hard to tell you when it was wrong, so look at their eyes and not at their words. Give it quietly, without watching how they react.",
+   "ideas": [
+    {
+     "name": "Playlist with a written explanation",
+     "why": "Every song a sentence you would not say aloud."
+    },
+    {
+     "name": "Watercolour set",
+     "why": "They need no talent for it, only a free afternoon."
+    },
+    {
+     "name": "Bath salts and oils",
+     "why": "Water is where they get themselves back."
+    },
+    {
+     "name": "Poetry book with a dedication",
+     "why": "They read the dedication more often than the poems."
+    },
+    {
+     "name": "Concert by candlelight",
+     "why": "Music, half-darkness and a hand beside them."
+    }
+   ],
+   "avoid": "No strict diary and no fitness scales: they hear reproach in it, and will be sad without telling you."
+  }
+ },
+ "pairs": {
+  "aries-aries": {
+   "verdict": "Two Aries understand each other at once and compete just as fast; it works only when both learn to lose an argument.",
+   "love": "The attraction is instant and nobody plays hard to get. Life together is loud, active and rarely boring. The trouble starts when both want to decide and neither apologises first. Without a shared aim outside the relationship, they turn all that force on each other.",
+   "friendship": "They push each other into sport, trips and dares. A quarrel is over in an hour, and neither holds a grudge.",
+   "work": "A fast start and two bosses. They need separate areas, or they race each other instead of the deadline.",
+   "clash": "Who leads, who was right, who said sorry last time. Both shout first and think later, and pride keeps the silence going longer than the reason deserves."
+  },
+  "aries-taurus": {
+   "verdict": "Aries wants it now and Taurus wants it to last; they can build something solid, but only by accepting each other's speed.",
+   "love": "Aries is drawn to the calm of Taurus, Taurus to the fire of Aries. Aries makes the first move, Taurus takes weeks to answer. At home Taurus wants routine and Aries feels shut in. It ends when one is always pushing and the other always refusing.",
+   "friendship": "Taurus is the friend who stays, Aries the one who gets Taurus off the sofa. They need patience over plans changed at the last minute.",
+   "work": "Aries starts and Taurus finishes, a useful split. Problems come when Aries calls caution laziness.",
+   "clash": "Money and pace. Aries spends on impulse, Taurus counts. Aries raises the pressure, Taurus digs in, and from then on nothing moves."
+  },
+  "aries-gemini": {
+   "verdict": "Aries and Gemini get on easily: one has the drive, the other the ideas, and neither can stand boredom.",
+   "love": "It starts with teasing and long talks. Aries likes how quick Gemini is, Gemini likes how direct Aries is. They go out a lot and plan little. The weak point is depth: feelings get joked away, and Aries takes Gemini's wavering for lack of interest.",
+   "friendship": "One of the liveliest friendships of the zodiac. There is always a story, a plan, a last-minute trip.",
+   "work": "Excellent at ideas and selling, poor at finishing. They need a third person who keeps the list.",
+   "clash": "Aries wants a clear yes, Gemini says maybe. Aries explodes, Gemini answers with sarcasm, and the sarcasm hurts longer than the explosion."
+  },
+  "aries-cancer": {
+   "verdict": "Aries and Cancer are a hard pair: one speaks before thinking, the other remembers every word.",
+   "love": "Cancer is taken by Aries's courage, Aries by Cancer's warmth. Then daily life begins. Aries wants freedom and movement, Cancer wants closeness and a sure home. Aries wounds without noticing, Cancer withdraws without explaining. It lasts only if Aries slows down and Cancer speaks up.",
+   "friendship": "They defend each other fiercely, but Cancer needs regular contact and Aries calls when it occurs to them.",
+   "work": "Both like to start things, each in their own way. Aries finds Cancer touchy, Cancer finds Aries rough.",
+   "clash": "A sharp sentence in passing. Aries has forgotten it by evening, Cancer brings it up three months later, and family is often in the middle of it."
+  },
+  "aries-leo": {
+   "verdict": "Aries and Leo are one of the strongest matches: two fire signs with the same warmth, courage and appetite for life.",
+   "love": "They want each other openly and show it. Leo loves being chased, Aries loves chasing. Their home is full of people, plans and noise. They forgive quickly. What can end it is pride: Leo needs praise, and Aries forgets to give it once the prize is won.",
+   "friendship": "Loyal, generous, always up for something. Each is the other's loudest supporter.",
+   "work": "Aries opens the road, Leo leads the people on it. It works as long as the credit is shared aloud.",
+   "clash": "The spotlight. Aries interrupts, Leo feels slighted, voices rise. Both are too proud to go first, though both want it over."
+  },
+  "aries-virgo": {
+   "verdict": "Aries acts and Virgo checks; they have little in common, and living together means constant adjusting.",
+   "love": "Virgo is impressed by Aries's nerve, Aries by Virgo's calm competence. Soon Virgo starts correcting and Aries starts ignoring it. Aries shows love with big gestures, Virgo with small daily help, and both miss what the other gives. It ends in tiredness rather than drama.",
+   "friendship": "They meet for a purpose more than for fun. Virgo gives honest advice, Aries rarely takes it.",
+   "work": "Better here than in love: Aries decides, Virgo catches the mistakes. Aries must listen before signing.",
+   "clash": "Details. Virgo points out what is wrong, Aries hears an attack. The dishes, the time, the tone: small things become the big quarrel."
+  },
+  "aries-libra": {
+   "verdict": "Aries and Libra are opposites: strongly drawn to each other, one says \"I\" and the other says \"we\".",
+   "love": "The pull is immediate. Aries brings decision, Libra brings charm and tact, and each has what the other lacks. Aries learns to consider somebody, Libra learns to choose. It breaks when Aries decides for two and Libra stays polite until one day it is over.",
+   "friendship": "Libra smooths over what Aries has broken. Aries says aloud what Libra only thinks.",
+   "work": "Good at the table with clients: one presses, one persuades. Alone in the office they disagree on speed.",
+   "clash": "Aries wants the fight now, Libra avoids it. Aries reads the silence as agreement, and Libra collects everything never said."
+  },
+  "aries-scorpio": {
+   "verdict": "Aries and Scorpio have force and passion in plenty but little trust; both want to win, each by other means.",
+   "love": "The desire is strong and physical. Aries is open about everything, Scorpio hides what matters and watches. Aries finds that exhausting, Scorpio finds Aries careless. Jealousy comes early. It lasts if Scorpio asks instead of testing, and Aries keeps every promise.",
+   "friendship": "Rare but tough. In a crisis there is nobody better to have, in quiet times they irritate each other.",
+   "work": "A strong team against a rival, a dangerous one without. Scorpio plans, Aries strikes, and neither takes orders.",
+   "clash": "Aries attacks from the front and forgets. Scorpio waits, remembers and pays back. The quarrel is never about what it seems to be about."
+  },
+  "aries-sagittarius": {
+   "verdict": "Aries and Sagittarius fit superbly: both want freedom, honesty and the next adventure, and neither takes offence for long.",
+   "love": "They fall for each other on the move: a trip, a game, a night out. No sulking, no hidden meanings. They give each other room and come back willingly. The danger is that nobody looks after the ordinary side: bills, plans, the hard talk put off again.",
+   "friendship": "The friend you ring at midnight for a trip in the morning. Years apart change nothing.",
+   "work": "Full of courage and big ideas. The contract and the accounts need someone else.",
+   "clash": "Promises. Sagittarius says yes and does not turn up, Aries counts on it. Both are blunt, and one honest sentence too many can sting."
+  },
+  "aries-capricorn": {
+   "verdict": "Aries and Capricorn are a hard match of two strong wills: one wants to win today, the other in ten years.",
+   "love": "They respect each other before they like each other. Aries finds Capricorn cold, Capricorn finds Aries childish, and both are ambitious. Aries needs passion every day, Capricorn shows love by working and providing. It ends when one feels unloved and the other unappreciated.",
+   "friendship": "More rivals than companions. They value each other's strength but seldom relax together.",
+   "work": "Powerful if the roles are clear: Capricorn sets the plan, Aries drives it. With one chair and two bosses it fails.",
+   "clash": "Authority. Capricorn gives instructions, Aries does the opposite on principle. Rules, money and who has the last word come back every time."
+  },
+  "aries-aquarius": {
+   "verdict": "Aries and Aquarius get on well: both hate being told what to do and love whatever is new.",
+   "love": "It feels like friendship with sparks. Aquarius surprises Aries, Aries pulls Aquarius out of the head and into life. Both keep their own friends and time. The gap is warmth: Aries wants fire, Aquarius goes distant without a word and thinks nothing of it.",
+   "friendship": "Easy and inventive. They start clubs, projects and arguments about how the world should be.",
+   "work": "Aquarius has the odd idea, Aries has the nerve to try it. Routine work bores both.",
+   "clash": "Aries gets heated, Aquarius gets colder and argues on principle. Nothing makes Aries angrier than somebody who stays calm."
+  },
+  "aries-pisces": {
+   "verdict": "Aries is direct and Pisces is all hints; they need real effort to understand what the other means.",
+   "love": "Pisces admires the strength of Aries, Aries wants to protect Pisces. It is tender at first. Then Aries asks what is wrong, Pisces says nothing, and Aries believes it. Pisces suffers in silence, Aries loses patience. It works when Aries softens and Pisces speaks plainly.",
+   "friendship": "Pisces listens as nobody else does, Aries stands up for Pisces. Aries should not decide everything.",
+   "work": "Pisces imagines, Aries carries it out. Under pressure Aries hurries and Pisces disappears.",
+   "clash": "Tone. Aries says it hard, Pisces takes it to heart and slips away instead of answering. Aries is left shouting at a closed door."
+  },
+  "taurus-taurus": {
+   "verdict": "Two Taurus make a calm, loyal and comfortable pair; what they lack is somebody to shake things up.",
+   "love": "They take their time and then stay. Good food, a pretty home, touch and quiet evenings are enough for both. Trust grows deep. The risk is standing still: the same week for years, problems left lying, two stubborn people waiting for the other to begin.",
+   "friendship": "A friendship for decades, with the same table at the same café. Neither forgets a favour.",
+   "work": "Reliable, thorough, good with money. They are slow to change a method that no longer works.",
+   "clash": "Possessions and being right. Neither gives in, neither raises the subject again, and the silence can last for weeks."
+  },
+  "taurus-gemini": {
+   "verdict": "Taurus wants peace and Gemini wants news; as neighbours in the zodiac they share little and must meet halfway.",
+   "love": "Gemini amuses Taurus, Taurus gives Gemini solid ground. After a while Taurus asks for one clear plan and Gemini changes it twice. Taurus loves by being there, Gemini by talking. It fails when Taurus holds on tighter and Gemini looks for air.",
+   "friendship": "Good for a long lunch full of gossip. Taurus gets tired of Gemini being late.",
+   "work": "Gemini finds the contacts, Taurus closes the matter. Gemini must not promise what Taurus has to deliver.",
+   "clash": "Reliability. Gemini forgets, jokes about it and moves on. Taurus says nothing, but writes it down on an inner list that never gets shorter."
+  },
+  "taurus-cancer": {
+   "verdict": "Taurus and Cancer suit each other very well: both want a home, loyalty and somebody who does not leave.",
+   "love": "Neither hurries, and the feeling grows. Taurus gives security, Cancer gives care. They cook, save and furnish. Family comes first for both. What troubles them is mood: Cancer withdraws hurt, Taurus does not notice or thinks it will pass.",
+   "friendship": "Warm and lasting. They know each other's families and turn up with food when things go badly.",
+   "work": "Steady, careful and trustworthy. Both avoid risk, so a good chance may go by.",
+   "clash": "Cancer hints, Taurus wants it said straight. Taurus grows stubborn, Cancer cries or goes quiet, and the matter itself stays unsolved."
+  },
+  "taurus-leo": {
+   "verdict": "Taurus and Leo are a difficult pair: two fixed wills that love luxury and will not bend.",
+   "love": "Both like beauty, good dinners and loyalty, and this binds them. But Leo wants applause and an audience, Taurus wants an evening at home. Leo finds Taurus dull, Taurus finds Leo showy. It ends in a stand-off, seldom in betrayal.",
+   "friendship": "They spoil each other with generous gifts. Trouble comes when Leo tells Taurus how to live.",
+   "work": "Leo wants to shine, Taurus wants results. With a fair split they are strong, without it they block each other.",
+   "clash": "Money and pride. Leo spends to impress, Taurus sees waste. Leo demands respect, Taurus refuses to be ordered, and both can hold out for ever."
+  },
+  "taurus-virgo": {
+   "verdict": "Taurus and Virgo are among the best matches: two earth signs who say little, do much and keep their word.",
+   "love": "It begins slowly and without games. Virgo notices what Taurus needs, Taurus calms Virgo's nerves. They share money sense, order and small daily kindness. Passion may be buried under duties, and both forget to say what they feel.",
+   "friendship": "Practical and dependable: they help each other move house and never mention it again.",
+   "work": "A team that delivers. Virgo sees to the details, Taurus to the long run.",
+   "clash": "Virgo criticises, Taurus stops listening. It is mostly about habits: how it is folded, how it is cooked, how long it takes."
+  },
+  "taurus-libra": {
+   "verdict": "Taurus and Libra both belong to Venus and love beauty, but in daily life they want different things.",
+   "love": "Charm, good taste and a fine dinner bring them together. Then Libra wants company, parties and talk, Taurus wants two people and a sofa. Taurus wants a decision, Libra weighs it up. It fails when Taurus gets possessive and Libra flirts a little too kindly.",
+   "friendship": "Ideal for shopping, exhibitions and restaurants. Serious help is easier to get from Taurus.",
+   "work": "Good in anything to do with design. Libra asks everybody, Taurus has long since decided.",
+   "clash": "Openness. Libra says \"whatever you like\" and is annoyed afterwards. Taurus takes the words as they were spoken and feels cheated."
+  },
+  "taurus-scorpio": {
+   "verdict": "Taurus and Scorpio are opposites with a powerful pull: the same loyalty, the same stubbornness, and very different depths.",
+   "love": "The physical attraction is among the strongest of the zodiac. Taurus gives calm, Scorpio gives intensity. Both want everything and for good. Jealousy is the price: both hold tight. When trust goes, neither forgets, and the end is long and bitter.",
+   "friendship": "Few words and complete loyalty. A betrayal ends it, and there is no second chance.",
+   "work": "Strong with money and long projects. Neither gives up power willingly.",
+   "clash": "Possession and secrets. Scorpio digs, Taurus shuts the door. Scorpio wants to talk about what lies beneath, Taurus says there is nothing beneath."
+  },
+  "taurus-sagittarius": {
+   "verdict": "Taurus builds a nest and Sagittarius packs a bag; there is liking but hardly any common ground.",
+   "love": "Sagittarius makes Taurus laugh, Taurus gives Sagittarius something to come back to. But one saves for a house, the other for a ticket. Taurus feels left alone, Sagittarius feels tied down. It can work with real freedom and firm promises, and few manage both.",
+   "friendship": "Good for a feast or a holiday. Taurus should not expect weekly calls.",
+   "work": "Sagittarius thinks big, Taurus asks what it costs. Useful, if nobody takes it personally.",
+   "clash": "Freedom against security. Sagittarius decides over the phone from somewhere else, Taurus had planned the weekend. The next one is no different."
+  },
+  "taurus-capricorn": {
+   "verdict": "Taurus and Capricorn are an excellent match: two earth signs who want something real and are ready to work for it.",
+   "love": "They trust deeds more than words. Capricorn plans, Taurus makes life pleasant. They build a home, savings and a name. Taurus teaches Capricorn to rest. The weak spot is work: Capricorn stays late, Taurus waits, and the warmth cools without a quarrel.",
+   "friendship": "Reserved but solid. They ask each other about money and property, and take the advice.",
+   "work": "One of the best business pairs. They grow slowly and do not go bankrupt.",
+   "clash": "Time. Taurus wants the evening, Capricorn has one more task. Both keep quiet about it until it has become a habit."
+  },
+  "taurus-aquarius": {
+   "verdict": "Taurus and Aquarius are a hard pair: one trusts what has proved itself, the other wants to change it.",
+   "love": "What is strange attracts them at first. Then Taurus asks for closeness and habit, Aquarius for distance and surprise. Taurus loves one person, Aquarius loves mankind and is late for dinner. Both are stubborn. It lasts only with separate worlds and a lot of respect.",
+   "friendship": "Interesting, but in small doses. They argue about principles until the coffee is cold.",
+   "work": "Aquarius invents, Taurus makes it usable, if they can bear the discussion.",
+   "clash": "Change. Aquarius moves the furniture and calls it progress, Taurus moves it back. Neither believes the other could be right."
+  },
+  "taurus-pisces": {
+   "verdict": "Taurus and Pisces go well together: one gives firm ground, the other gives tenderness and imagination.",
+   "love": "Pisces softens Taurus, Taurus protects Pisces from chaos. Music, touch and quiet suit both. There is little shouting. It gets difficult when Pisces hides a problem or money slips away, and Taurus finds out late.",
+   "friendship": "Gentle and faithful. Pisces listens, Taurus helps in ways you can touch.",
+   "work": "Pisces has the feeling for it, Taurus has the method. A good pair in art, food and care.",
+   "clash": "Facts. Taurus wants to know exactly, Pisces stays vague so as not to hurt. It is the vagueness that hurts Taurus most."
+  },
+  "gemini-gemini": {
+   "verdict": "Two Gemini never run out of talk, but somebody has to pay the bills and mean what they say.",
+   "love": "It is light, witty and quick. They read each other's messages between the lines and laugh at the same things. Both need variety and give it. What is missing is a hold: neither wants the heavy talk, and four moods live in one home.",
+   "friendship": "Endless chat, shared secrets, a few of them passed on. Never dull.",
+   "work": "Brilliant at ideas, texts and contacts. Ten things begun, two finished.",
+   "clash": "Who said what. Both twist words well, both change their minds, and in the end neither remembers how the argument began."
+  },
+  "gemini-cancer": {
+   "verdict": "Gemini lives in the head and Cancer in the feelings; next to each other in the zodiac, they often talk past each other.",
+   "love": "Cancer finds Gemini delightful, Gemini feels cared for. Then Cancer asks \"do you love me\" and Gemini answers with a joke. Gemini needs outings, Cancer needs evenings in. It breaks when Cancer clings and Gemini gives half answers.",
+   "friendship": "Gemini cheers Cancer up, Cancer remembers Gemini's birthday. Secrets are safer with Cancer.",
+   "work": "Gemini handles people, Cancer handles care. Criticism must be worded gently.",
+   "clash": "Lightness. Gemini jokes about something that is sacred to Cancer. The mood falls, Gemini asks \"what did I say now\", and it gets worse."
+  },
+  "gemini-leo": {
+   "verdict": "Gemini and Leo get on well: one supplies the wit, the other the stage, and both love company.",
+   "love": "Leo likes being entertained, Gemini likes Leo's warmth. They go out, laugh and show each other off. Leo is loyal and wants to be the only one, Gemini chats with everybody. If Gemini forgets the compliments, Leo looks for them elsewhere.",
+   "friendship": "The heart of any party. Leo pays, Gemini tells the story.",
+   "work": "Strong in media, sales and events. Leo leads, Gemini writes the speech.",
+   "clash": "Respect. Gemini makes a joke about Leo in front of others. For Gemini it was funny, for Leo it was treason."
+  },
+  "gemini-virgo": {
+   "verdict": "Gemini and Virgo share Mercury and a sharp mind, but one plays with details and the other suffers from them.",
+   "love": "The talk is excellent and that is how it starts. Later Virgo wants order and a fixed time, Gemini leaves cups everywhere and arrives late. Gemini feels watched, Virgo feels left with the work. It ends in fault-finding on both sides.",
+   "friendship": "They exchange books, news and criticism of others. Virgo worries, Gemini distracts.",
+   "work": "Very good on texts and analysis, if Virgo checks and Gemini accepts it.",
+   "clash": "Precision. Gemini says \"about eight\", Virgo has been standing there since five to. From there it goes on to everything else."
+  },
+  "gemini-libra": {
+   "verdict": "Gemini and Libra are one of the lightest and best matches: two air signs who talk, laugh and hardly ever hurt each other.",
+   "love": "They like each other within minutes. Culture, friends, travel, long conversations: everything is shared. Neither is heavy or jealous. What they avoid is the unpleasant part. Decisions, money and real sadness stay on the table until someone else clears them away.",
+   "friendship": "Sociable and tactful. They have the same friends and know everything about them.",
+   "work": "Excellent with people. Decisions take for ever, as both see both sides.",
+   "clash": "They seldom fight, and that is the problem. Libra is offended without saying so, Gemini notices and changes the subject."
+  },
+  "gemini-scorpio": {
+   "verdict": "Gemini skims and Scorpio dives; they fascinate each other but live on different levels.",
+   "love": "Scorpio wants to know who Gemini really is, Gemini enjoys being a riddle. Then Scorpio wants all or nothing, and Gemini wanted something in between. Scorpio reads a harmless message as proof. It rarely ends quietly: one feels questioned, the other deceived.",
+   "friendship": "Interesting talks about people and motives. Scorpio tells little and notices that Gemini tells much.",
+   "work": "Good at research: one asks, one digs. Trust has to be earned first.",
+   "clash": "Truth. Gemini rounds it off to keep things easy, Scorpio finds the gap at once. For Scorpio a small lie is a lie."
+  },
+  "gemini-sagittarius": {
+   "verdict": "Gemini and Sagittarius are opposites who enjoy each other: both curious, both restless, one after facts, the other after meaning.",
+   "love": "They meet on the road or in a discussion and do not stop talking. Both need freedom and grant it. Life is a string of plans. It fails when nobody stays: neither likes duty, and each waits for the other to become serious.",
+   "friendship": "Great travelling companions. They can contradict each other for hours and part as friends.",
+   "work": "Lively in teaching, media and sales. Deadlines need outside help.",
+   "clash": "Sagittarius preaches, Gemini picks the sermon apart. One exaggerates, the other corrects, and in the end both are offended by the truth."
+  },
+  "gemini-capricorn": {
+   "verdict": "Gemini takes it lightly and Capricorn takes it seriously; without effort each finds the other hard to bear.",
+   "love": "Capricorn is amused by Gemini, Gemini is impressed by Capricorn's composure. Then come the questions: where is this going, who pays, why are you late. Gemini feels examined, Capricorn feels played with. It holds if Gemini becomes reliable and Capricorn learns to laugh.",
+   "friendship": "Rather acquaintances than close friends. Capricorn gives useful advice, Gemini forgets it.",
+   "work": "Better than in private: Gemini sells, Capricorn organises. Capricorn must be the one who signs.",
+   "clash": "Seriousness. Gemini makes light of a problem, Capricorn makes a plan out of an evening. Each thinks the other has missed the point."
+  },
+  "gemini-aquarius": {
+   "verdict": "Gemini and Aquarius understand each other superbly: two air signs, quick, free and curious about everything.",
+   "love": "It starts as friendship and stays one, with love on top. They need no explanations and no control. The home is full of ideas, devices and people. What is thin is feeling: both explain their sadness instead of showing it, and may drift apart politely.",
+   "friendship": "Among the best of the zodiac. They finish each other's sentences.",
+   "work": "Inventive and fast. Someone earthly should keep the accounts.",
+   "clash": "Aquarius holds on to a principle, Gemini switches sides for fun. Aquarius feels mocked. It passes quickly, as neither likes drama."
+  },
+  "gemini-pisces": {
+   "verdict": "Gemini and Pisces are a hard pair: one wants words, the other wants to be understood without them.",
+   "love": "Both are changeable and full of fantasy, and that charms them. Then Pisces needs comfort and gets an analysis. Gemini needs an answer and gets a sigh. Neither gives the other a hold. It ends in misunderstandings that nobody clears up.",
+   "friendship": "Fine for films, music and daydreams. On bad days Pisces needs somebody warmer.",
+   "work": "Creative together, but unorganised. Appointments get lost between them.",
+   "clash": "Feelings. Gemini asks for reasons, Pisces has none, only the feeling. Gemini talks more, Pisces says less, and both are lonely."
+  },
+  "cancer-cancer": {
+   "verdict": "Two Cancers give each other the home they both long for, and catch each other's moods as well.",
+   "love": "They feel understood without a word. Family, memories, cooking and closeness fill their life. No one takes better care. But when one is low, both are low, and neither pulls them out. Old hurts are kept by both and counted on bad days.",
+   "friendship": "Like brothers and sisters. They know the childhood stories by heart.",
+   "work": "Caring and loyal to the team. Hard decisions get put off.",
+   "clash": "Who has been hurt more. Both withdraw and wait to be fetched, so nobody comes. Both families like to have a say as well."
+  },
+  "cancer-leo": {
+   "verdict": "Cancer needs tenderness and Leo needs admiration; both are generous, but they ask for different things.",
+   "love": "Leo protects, Cancer cares, and at home it can be warm. Leo wants to go out and be seen, Cancer prefers a small circle. Cancer gives everything quietly, Leo fails to notice, as nobody said it aloud. It ends when both feel they give more.",
+   "friendship": "Faithful, with family feeling. Leo should ask questions as well as tell stories.",
+   "work": "Leo in front, Cancer behind the scenes. Leo must name Cancer's share.",
+   "clash": "Attention. Leo is loud when hurt, Cancer silent. Leo takes the silence for sulking, and Cancer takes the volume for coldness."
+  },
+  "cancer-virgo": {
+   "verdict": "Cancer and Virgo go well together: both look after others, one with the heart, the other with the hands.",
+   "love": "It grows out of small kindnesses. Virgo brings medicine, Cancer makes soup. Both are shy at first and loyal later. They make a tidy, protected home. The danger is criticism: Virgo means to help, Cancer hears \"you are not good enough\".",
+   "friendship": "Quiet and dependable. They worry about each other and say so.",
+   "work": "Careful, discreet and thorough. Good in care, health and administration.",
+   "clash": "A remark about something small. Virgo states a fact, Cancer feels rejected. Virgo then explains the fact again, more exactly."
+  },
+  "cancer-libra": {
+   "verdict": "Cancer and Libra are a difficult match: one wants depth and family, the other harmony and company.",
+   "love": "Both are kind and dislike quarrels, so it begins softly. Then Cancer shows strong feelings and Libra becomes polite. Libra wants to go out as two, Cancer to stay in as two. Libra seems cool, Cancer seems heavy. It ends with much left unsaid.",
+   "friendship": "Pleasant, a little formal. Cancer would like more loyalty, Libra less drama.",
+   "work": "Both like to begin and neither likes to say no. Someone has to make the unpleasant call.",
+   "clash": "Libra wants to be fair, also to the other side. Cancer wants somebody who is on their side, without weighing it up."
+  },
+  "cancer-scorpio": {
+   "verdict": "Cancer and Scorpio are one of the deepest matches: two water signs who feel everything and do not let go.",
+   "love": "They sense each other at once. Cancer gives safety, Scorpio gives devotion. The bond is close, private and passionate. Few understand what holds them. The dark side is possession: both are jealous, both remember, and a quarrel goes straight to the sore point.",
+   "friendship": "They tell each other what nobody else knows. It stays there.",
+   "work": "Good instincts and great loyalty. They distrust everybody else.",
+   "clash": "Old wounds. Scorpio strikes precisely, Cancer uses guilt. Both know exactly what hurts, and that is why they must stop in time."
+  },
+  "cancer-sagittarius": {
+   "verdict": "Cancer wants to come home and Sagittarius wants to go out; there is warmth, but the lives do not match.",
+   "love": "Sagittarius brings laughter, Cancer brings care. Cancer soon asks when they will see each other, Sagittarius does not know yet. Honest words from Sagittarius land hard. Cancer feels abandoned, Sagittarius feels guilty and stays away longer. Without firm habits it does not last.",
+   "friendship": "Good humour on both sides. Cancer should not wait by the phone.",
+   "work": "Sagittarius opens doors, Cancer keeps the customers. Tact is a constant subject.",
+   "clash": "Honesty without padding. Sagittarius says what they think and considers it a virtue. Cancer hears it for the next ten years."
+  },
+  "cancer-capricorn": {
+   "verdict": "Cancer and Capricorn are opposites who complete each other: one makes the home, the other keeps it standing.",
+   "love": "Cancer softens Capricorn, Capricorn gives Cancer a hold. Both take family and duty seriously, and it often leads to marriage. The gap is feeling: Cancer wants to talk about it, Capricorn goes to work. Unspoken, it turns into a well-run household without tenderness.",
+   "friendship": "They rely on each other in hard times. Capricorn helps with deeds, Cancer with an ear.",
+   "work": "Strong together: Cancer knows the people, Capricorn the goal.",
+   "clash": "Work against home. Capricorn thinks earning money is love, Cancer asks where they were. Both are right, and both are tired."
+  },
+  "cancer-aquarius": {
+   "verdict": "Cancer is close and Aquarius is distant; they must translate for each other all the time.",
+   "love": "Aquarius finds Cancer touching, Cancer finds Aquarius fascinating. Then Cancer needs a hug and gets a theory. Aquarius needs a free evening and gets a question. Neither means any harm. It works only when closeness and distance are agreed, not guessed.",
+   "friendship": "Aquarius is there for everybody, Cancer wants to be special. It stays friendly and loose.",
+   "work": "Cancer cares for the people, Aquarius for the system. Together quite useful.",
+   "clash": "Feeling against reason. Aquarius says \"be logical\", and with that the evening is over. Cancer weeps, Aquarius waits until it has passed."
+  },
+  "cancer-pisces": {
+   "verdict": "Cancer and Pisces fit wonderfully: two water signs who comfort each other and need few words.",
+   "love": "Tender, romantic and full of feeling. Cancer takes care, Pisces gives themselves completely. They dream of the same things. What is missing is firm ground: when life gets hard both hide, one in the shell, the other in dreams, and the letter from the bank stays closed.",
+   "friendship": "Close and forgiving. They cry at the same films.",
+   "work": "Excellent in helping and creative jobs. Someone must be able to say no.",
+   "clash": "Rarely open war. Cancer is offended, Pisces apologises for everything, even without knowing why, and the reason comes back later."
+  },
+  "leo-leo": {
+   "verdict": "Two Leos live in splendour and in competition; it works if there is room for two on the throne.",
+   "love": "They recognise each other at once and are proud of each other. Passion, gifts, parties, loyalty: nothing is done by halves. Then both want to be admired on the same evening. Who admires whom decides everything. Hurt pride can end what love would still have carried.",
+   "friendship": "Generous and theatrical. They praise each other to others, and compete in private.",
+   "work": "Two leaders with charm. Give each a stage of their own.",
+   "clash": "Who counts for more. Both are loud, both are wounded, and both wait for the grand apology that neither makes."
+  },
+  "leo-virgo": {
+   "verdict": "Leo thinks in big pictures and Virgo in small print; side by side they often feel misunderstood.",
+   "love": "Leo likes being looked after, Virgo likes Leo's confidence. But Virgo praises little and corrects often, and Leo lives on praise. Leo gives lavishly, Virgo asks what it cost. If Leo says thank you and Virgo says well done, it can hold.",
+   "friendship": "Virgo is useful to Leo, Leo makes Virgo laugh. It needs respect on both sides.",
+   "work": "Leo presents, Virgo prepares. Perfect, as long as Virgo's name is mentioned.",
+   "clash": "Criticism. Virgo mentions a mistake in passing, Leo hears a verdict on the whole person. After that the subject is no longer the mistake."
+  },
+  "leo-libra": {
+   "verdict": "Leo and Libra make a handsome, sociable pair: they flatter each other and mean it.",
+   "love": "Leo courts, Libra enjoys it. Both love beauty, invitations and romance, and people like having them round. Libra softens Leo's temper. Trouble comes when Leo decides everything and Libra smiles, disagrees and tells a friend instead.",
+   "friendship": "Charming company. They dress up for each other.",
+   "work": "Strong in public: Leo convinces, Libra connects. Neither likes the paperwork.",
+   "clash": "Indecision against command. Leo orders for both, Libra wanted to think about it. Libra never says so, and Leo wonders about the cool mood."
+  },
+  "leo-scorpio": {
+   "verdict": "Leo and Scorpio are a hard and passionate pair: two proud wills, one ruling openly, the other in secret.",
+   "love": "The attraction is great, and so is the struggle. Leo wants to be adored, Scorpio wants to be trusted completely. Leo shows everything, Scorpio shows that something is hidden. Loyalty is strong on both sides. If it breaks, it breaks for good.",
+   "friendship": "Respect rather than ease. They would go through fire for each other, but not on holiday together.",
+   "work": "Enormous strength with a common aim. Without one it is a war for power.",
+   "clash": "Control. Leo raises the voice, Scorpio lowers it. Scorpio knows Leo's weak spot, pride, and in anger does not leave it alone."
+  },
+  "leo-sagittarius": {
+   "verdict": "Leo and Sagittarius are a splendid match: two fire signs with humour, courage and a taste for the big life.",
+   "love": "They make each other larger. Leo brings warmth, Sagittarius brings the wide world. They travel, celebrate and quickly forgive. Leo wants to be number one, though, and Sagittarius now and then forgets to show it. Then a joke too many hurts more than it should.",
+   "friendship": "Fun, generous, without envy. They spend too much together.",
+   "work": "They inspire people. Someone sober should look at the figures.",
+   "clash": "Tact. Sagittarius says aloud that the speech was too long. Leo laughs along in public and does not speak all the way home."
+  },
+  "leo-capricorn": {
+   "verdict": "Leo wants to shine and Capricorn wants to achieve; both aim high, but by such different ways that they have to adjust constantly.",
+   "love": "They impress each other: status, will, dignity. At home Leo needs warm words, Capricorn is sparing with them. Leo celebrates, Capricorn saves. Leo feels unloved, Capricorn feels unappreciated. It lasts where there is a common goal and a holiday now and then.",
+   "friendship": "Formal but loyal. They introduce each other to important people.",
+   "work": "Leo is the face, Capricorn the backbone. A strong firm, if both accept that.",
+   "clash": "Money and recognition. Capricorn calls Leo wasteful, Leo calls Capricorn mean. Neither says that they only wanted to be praised."
+  },
+  "leo-aquarius": {
+   "verdict": "Leo and Aquarius are opposites: one wants to be special, the other wants everybody to be, and that attracts them.",
+   "love": "Leo has the warmth Aquarius lacks, Aquarius the distance Leo needs to learn. It is exciting and never ordinary. But Leo wants devotion, and Aquarius treats everybody alike. When Leo feels like one of many, the fire goes out.",
+   "friendship": "Stimulating. Aquarius is one of the few who are not impressed by Leo, and Leo respects that.",
+   "work": "Leo leads, Aquarius renews. Both are stubborn about their idea.",
+   "clash": "Leo makes a scene, Aquarius looks on with interest. For Leo there is no greater insult than not being taken seriously."
+  },
+  "leo-pisces": {
+   "verdict": "Leo is a stage and Pisces is a dream; tender in the beginning, tiring in daily life.",
+   "love": "Pisces admires, Leo protects, and both are romantic. Then Pisces needs quiet and Leo needs company. Leo speaks plainly and loudly, Pisces retreats and says that everything is fine. Leo believes it. It holds if Leo asks twice and Pisces gives an honest answer.",
+   "friendship": "Pisces understands the soft side of Leo that others never see.",
+   "work": "Good in the arts: Pisces creates, Leo shows it to the world.",
+   "clash": "Truth in small doses. Pisces hides what might upset Leo, Leo finds out and is angry about being spared, not about the thing itself."
+  },
+  "virgo-virgo": {
+   "verdict": "Two Virgos run a perfect household and a strict court; they need permission to make mistakes.",
+   "love": "They understand each other in what is unsaid: order, health, reliability. Love shows in things done. Nobody forgets an appointment. But both see every flaw, in themselves as well, and worry adds to worry. Tenderness needs a place in the calendar, or it is left out.",
+   "friendship": "Honest and useful. They improve each other's CVs.",
+   "work": "Flawless, and late, because it is being checked once more.",
+   "clash": "How it is done properly. Both have a method, both have reasons, and it is only about the dishwasher."
+  },
+  "virgo-libra": {
+   "verdict": "Virgo wants it right and Libra wants it pleasant; they are polite to each other and rarely quite open.",
+   "love": "Libra brings ease, Virgo brings order. Both have taste and manners. Then Virgo says what is not right, and Libra finds it unkind. Libra leaves things undecided, and Virgo ends up doing them. It ends in cool courtesy rather than a storm.",
+   "friendship": "Cultivated and considerate. Virgo helps, Libra lifts the mood.",
+   "work": "Good in service and design. Virgo does more and notices it.",
+   "clash": "Libra says \"it does not matter\", Virgo knows that it does. One wants peace, the other a solution, and they take turns being annoyed."
+  },
+  "virgo-scorpio": {
+   "verdict": "Virgo and Scorpio go well together: both observe closely, say little and are serious about it.",
+   "love": "Trust comes slowly and then holds. Scorpio brings depth to Virgo's order, Virgo calms Scorpio's storms. Both prefer a small circle. The danger lies in the eye for faults: Virgo criticises, Scorpio probes, and in bad times both know too much.",
+   "friendship": "Discreet and loyal. They can be silent together.",
+   "work": "Superb at research, finance and medicine. Nothing escapes them.",
+   "clash": "Distrust. Virgo asks for facts, Scorpio for motives. A small inconsistency is enough for an evening of questioning."
+  },
+  "virgo-sagittarius": {
+   "verdict": "Virgo and Sagittarius are a hard pair: one plans the journey, the other has already left.",
+   "love": "They laugh at how different they are, at first. Virgo admires the freedom, Sagittarius the knowledge. Then the bills lie there and Sagittarius says it will be all right. Virgo carries the daily load and becomes strict. Sagittarius feels like a schoolchild and goes.",
+   "friendship": "Good conversations about books and countries. Punctuality is a sore point.",
+   "work": "Vision and accuracy would complete each other, but each thinks the other's part unimportant.",
+   "clash": "Exaggeration. Sagittarius says \"always\" and \"never\", Virgo asks when exactly. Neither listens to what the sentence was meant to say."
+  },
+  "virgo-capricorn": {
+   "verdict": "Virgo and Capricorn are an excellent match: two earth signs who respect work, order and a promise kept.",
+   "love": "No storm, but firm ground. They plan, save and stand by each other. Each finds in the other somebody they can finally rely on. It becomes poor where duty takes everything: two tired people discussing tomorrow's tasks in bed.",
+   "friendship": "Built on respect. Help comes before it is asked for.",
+   "work": "One of the most capable teams of all. They must learn to stop.",
+   "clash": "Seldom loud. Capricorn decides alone, Virgo finds the mistake in it. What hurts is the tone, dry and factual on both sides."
+  },
+  "virgo-aquarius": {
+   "verdict": "Virgo improves the detail and Aquarius the world; clever talk, but hardly a shared daily life.",
+   "love": "Both think before they feel, and that is where they meet. Then Aquarius forgets the dinner because of an idea. Virgo wants rules at home, Aquarius breaks them on principle. Neither says \"I miss you\", and each believes the other does not care.",
+   "friendship": "Good for debates and odd projects. Little closeness.",
+   "work": "Strong in science and technology: Aquarius designs, Virgo tests.",
+   "clash": "Habits. Virgo has a system, Aquarius questions it at breakfast. Virgo wanted breakfast, not a discussion about systems."
+  },
+  "virgo-pisces": {
+   "verdict": "Virgo and Pisces are opposites who heal each other: one brings order into the dream, the other a dream into the order.",
+   "love": "Pisces teaches Virgo to let go, Virgo gives Pisces a hold. Both love by serving, and they are gentle with each other. It becomes hard when Virgo starts to educate and Pisces starts to evade. Then one is a teacher and the other a bad pupil.",
+   "friendship": "Selfless. They look after each other when ill.",
+   "work": "Good in healing, helping and art. Virgo keeps the diary.",
+   "clash": "Reality. Virgo lists the facts, Pisces answers with a feeling. Virgo feels left alone with the work, Pisces feels never good enough."
+  },
+  "libra-libra": {
+   "verdict": "Two Libras live in harmony and style, and never get round to deciding anything.",
+   "love": "Polite, romantic, considerate: nobody leaves the table before the other. They love the same beautiful things and are welcome everywhere. But both avoid the unpleasant, so problems are smiled away. One day it turns out that both had been unhappy for a year.",
+   "friendship": "Delightful. They discuss other people's relationships for hours.",
+   "work": "Diplomatic and well liked. Someone from outside should set the date.",
+   "clash": "There is hardly a quarrel, only a cool mood. Each waits for the other to begin, out of courtesy."
+  },
+  "libra-scorpio": {
+   "verdict": "Libra wants lightness and Scorpio wants everything; the attraction is real, and so is the misunderstanding.",
+   "love": "Scorpio is captivated by Libra's charm, Libra by Scorpio's intensity. Then Scorpio asks who that was, and Libra was only being friendly. Libra needs people, Scorpio needs exclusiveness. It holds if Libra is open about everything and Scorpio believes it.",
+   "friendship": "Libra tells much, Scorpio listens and says what is really behind it.",
+   "work": "Libra negotiates, Scorpio knows what the other side is hiding. An effective pair.",
+   "clash": "Flirting and secrecy. Libra keeps quiet to avoid a scene, Scorpio senses that something was kept quiet. The scene comes anyway, only larger."
+  },
+  "libra-sagittarius": {
+   "verdict": "Libra and Sagittarius suit each other well: cheerful, open and glad of every invitation.",
+   "love": "It begins with a good conversation at somebody else's party. Libra brings style, Sagittarius brings the wide world. Neither clings. They travel and have many friends. It gets difficult when a decision is due: one hesitates, the other has already run off.",
+   "friendship": "Easy and good-humoured. They like the same people.",
+   "work": "Libra opens the door, Sagittarius fills the room. Details fall by the wayside.",
+   "clash": "Bluntness. Sagittarius says to the host what Libra had elegantly avoided all evening. Libra is ashamed, Sagittarius does not see why."
+  },
+  "libra-capricorn": {
+   "verdict": "Libra and Capricorn are a hard match: one lives for the togetherness, the other for the goal.",
+   "love": "Capricorn likes Libra's manners, Libra likes Capricorn's standing. Both want something respectable. Then Libra wants an evening for two, and Capricorn has an appointment. Libra feels neglected, Capricorn exploited. It becomes a handsome façade if they do not talk.",
+   "friendship": "Correct and somewhat distant. They go to the theatre, not on holiday.",
+   "work": "Good on the outside, tense inside: both want to lead, one of them politely.",
+   "clash": "Time and money. Libra buys something beautiful, Capricorn asks what for. Libra asks for attention, Capricorn asks what exactly is missing."
+  },
+  "libra-aquarius": {
+   "verdict": "Libra and Aquarius are a first-rate match: two air signs, friendly, fair and full of ideas.",
+   "love": "They are friends before they are lovers, and remain so. Talk, culture, people and freedom fill their life. No one checks up on the other. Libra would like more romance, though, and Aquarius thinks that was settled long ago.",
+   "friendship": "Among the finest. They can talk about anything without offence.",
+   "work": "Fair, inventive and good with people. They need someone who counts.",
+   "clash": "Libra wants to do it like everybody, Aquarius like nobody. Most of it dissolves in talk. What Libra leaves unspoken does not."
+  },
+  "libra-pisces": {
+   "verdict": "Libra and Pisces are both gentle and romantic, yet each waits for the other to be the strong one.",
+   "love": "Music, candles, tender words: the beginning is like a film. Then something has to be decided. Libra weighs it up, Pisces drifts. Libra finds Pisces too emotional, Pisces finds Libra too cool. Nobody quarrels, and nobody solves it.",
+   "friendship": "Kind and artistic. They are considerate to the point of getting nowhere.",
+   "work": "Lovely ideas, no schedule. They need a firm hand beside them.",
+   "clash": "Saying what is wrong. Both hint, both spare the other, and both are disappointed that nobody understood the hint."
+  },
+  "scorpio-scorpio": {
+   "verdict": "Two Scorpios see through each other completely; it becomes either a bond for life or a war.",
+   "love": "No one else understands this intensity. Everything is shared: passion, silence, secrets. Loyalty is absolute. But both watch, both test, both remember. Without trust they become each other's detective. An ending leaves scars, and neither says goodbye politely.",
+   "friendship": "Few words, total loyalty, no third person.",
+   "work": "Unbeatable when they trust each other. Otherwise they work against each other in silence.",
+   "clash": "Power and jealousy. Both strike where it hurts and know where that is. Peace comes only when one shows weakness first."
+  },
+  "scorpio-sagittarius": {
+   "verdict": "Scorpio holds on and Sagittarius moves on; there is curiosity on both sides but hardly a common rhythm.",
+   "love": "Sagittarius is drawn to the secret, Scorpio to the laughter. Then Scorpio wants to know everything, and Sagittarius did not know there was anything to tell. One takes it deadly seriously, the other lightly. It fails through jealousy or through a joke at the wrong moment.",
+   "friendship": "Sagittarius cheers Scorpio up, Scorpio gives Sagittarius depth. Not every day.",
+   "work": "Scorpio digs, Sagittarius spreads the news. Confidential matters belong with Scorpio.",
+   "clash": "Freedom. Sagittarius goes off without explaining, Scorpio asks for an explanation. The more one asks, the longer the other stays away."
+  },
+  "scorpio-capricorn": {
+   "verdict": "Scorpio and Capricorn are a strong pair: patient, ambitious and loyal, with few words and a long memory.",
+   "love": "Both open up late and then completely. Capricorn gives stability, Scorpio gives passion. They set themselves goals and reach them. Outsiders find them closed. The risk is hardness: neither admits to being hurt, and it grows cold between two people who love each other.",
+   "friendship": "Trust for life, once it has been tested.",
+   "work": "Formidable. They think ten moves ahead and tell nobody.",
+   "clash": "Who yields. Capricorn becomes icy, Scorpio cutting. Both could end it with one soft sentence, and both think that would be a defeat."
+  },
+  "scorpio-aquarius": {
+   "verdict": "Scorpio and Aquarius are a hard pair: one wants to merge, the other wants to stay free.",
+   "love": "Each is a riddle to the other, and that is the attraction. Then Scorpio demands closeness, Aquarius demands air. Scorpio loves one person with everything, Aquarius loves many people a little. Both are immovable. It usually ends suddenly and leaves both without an answer.",
+   "friendship": "Good talks about what lies behind things. Neither gives way in an argument.",
+   "work": "Bold and radical together. The struggle over who decides eats up half the strength.",
+   "clash": "Distance. Aquarius goes quiet and means nothing by it, Scorpio is sure it means something. The questioning creates the distance it was afraid of."
+  },
+  "scorpio-pisces": {
+   "verdict": "Scorpio and Pisces are one of the great love matches: two water signs who feel what the other does not say.",
+   "love": "It goes deep quickly. Scorpio gives strength and protection, Pisces gives devotion and forgiveness. Tenderness and passion are both there. It becomes difficult when Scorpio controls and Pisces evades: then one asks and the other tells half the truth.",
+   "friendship": "They sense from afar when the other is unwell.",
+   "work": "Intuition and will together. Strong in art, psychology and healing.",
+   "clash": "Half-truths. Pisces leaves something out to spare Scorpio, and Scorpio always finds out. Forgiving is easy for Pisces, for Scorpio it is work."
+  },
+  "sagittarius-sagittarius": {
+   "verdict": "Two Sagittarius have the best time of all, and nobody at home to open the post.",
+   "love": "Freedom, laughter, travel: neither has to explain themselves. Honesty comes naturally. They fall in love quickly and live out of suitcases. What is missing is a harbour. When things become serious both look for the door, and it stands open.",
+   "friendship": "Unbeatable. They meet after three years and carry on where they stopped.",
+   "work": "Enthusiasm for ten, patience for none. Good at starting up, bad at administration.",
+   "clash": "Both are right and both say so loudly. It gets hurtful when two people tell the plain truth at the same time."
+  },
+  "sagittarius-capricorn": {
+   "verdict": "Sagittarius trusts in luck and Capricorn in work; next to each other they often shake their heads.",
+   "love": "Capricorn becomes lighter, Sagittarius steadier, if it goes well. Usually one wants to leave and the other to finish first. Sagittarius spends what Capricorn has saved. Love is there, but the pictures of the future do not match.",
+   "friendship": "They respect each other's strength. Holidays together are a test.",
+   "work": "Good if Sagittarius finds the market and Capricorn signs the contracts.",
+   "clash": "Responsibility. Capricorn feels like the only adult, Sagittarius like a child being scolded. Both parts are tiring in the long run."
+  },
+  "sagittarius-aquarius": {
+   "verdict": "Sagittarius and Aquarius go very well together: independent, curious and never offended by freedom.",
+   "love": "They are companions first. No jealousy, no control, many friends and plans for the whole world. Every day is different. What they easily overlook is closeness: both are out so much that one evening they realise how little they know of each other's sorrows.",
+   "friendship": "Loyal without obligations. They support each other's craziest ideas.",
+   "work": "Full of vision. For carrying it out they need somebody patient.",
+   "clash": "Convictions. Sagittarius preaches, Aquarius corrects the theory. It stays lively rather than bitter, and the next day it is forgotten."
+  },
+  "sagittarius-pisces": {
+   "verdict": "Sagittarius and Pisces are a hard pair: both dreamers, one out in the world, the other within.",
+   "love": "They share faith, imagination and a big heart. Then Sagittarius says something true at the wrong moment, and Pisces is wounded for days. Pisces needs closeness, Sagittarius space. Both evade problems, one by leaving, the other by keeping silent.",
+   "friendship": "Generous to each other. They can philosophise until morning.",
+   "work": "Many ideas, little structure. Money needs watching.",
+   "clash": "Bluntness and vagueness. Sagittarius says too much, Pisces too little. In the end one is sorry and the other says it was nothing, which is not true."
+  },
+  "capricorn-capricorn": {
+   "verdict": "Two Capricorns build something that lasts, and forget to live in it.",
+   "love": "They choose each other with care and stay. Duty, goals, savings, family: they agree on everything. Each knows how much the other carries. Yet two serious people make a quiet home. If nobody plans joy as carefully as the budget, a partnership becomes a company.",
+   "friendship": "Few meetings, great reliability. They remember who helped them.",
+   "work": "Exemplary, tough and successful. They work at the weekend too.",
+   "clash": "Who bears more. Neither complains, both keep count. It comes out years later, in one dry sentence."
+  },
+  "capricorn-aquarius": {
+   "verdict": "Capricorn keeps the rules and Aquarius rewrites them; there is respect, but closeness takes work.",
+   "love": "Both are cooler on the outside than within. Capricorn gives structure, Aquarius a new view. Then Capricorn asks for a plan, and Aquarius does not want one. Neither talks about feelings, so each believes the other has none.",
+   "friendship": "Objective and reliable. They discuss politics, not heartache.",
+   "work": "Better than expected: experience and invention. The question is who has the last word.",
+   "clash": "Tradition. Capricorn does it the way it has always been done, and Aquarius asks why. To Capricorn that sounds like disrespect."
+  },
+  "capricorn-pisces": {
+   "verdict": "Capricorn and Pisces go well together: one gives a hold, the other warmth, and both take love seriously.",
+   "love": "Pisces reaches the soft core that Capricorn shows nobody. Capricorn brings order to Pisces's life without humiliating them. It is quiet, faithful and tender. It suffers when Capricorn only works and Pisces only waits, and neither says so.",
+   "friendship": "Pisces comforts, Capricorn solves. Both feel in good hands.",
+   "work": "Imagination with a schedule: Pisces invents, Capricorn makes it happen.",
+   "clash": "Coldness and flight. Under pressure Capricorn becomes curt, Pisces disappears into silence. One soft word is enough, but it has to come from Capricorn."
+  },
+  "aquarius-aquarius": {
+   "verdict": "Two Aquarius give each other all the freedom in the world, and sometimes forget to come back.",
+   "love": "They are friends, allies and odd birds together. No rules but their own. Nobody is jealous, nobody is bored. But both flee into the head when it hurts. A relationship can run for years as a pleasant arrangement before someone asks whether it is still love.",
+   "friendship": "Unusual and lasting. They need not see each other to be close.",
+   "work": "Original and stubborn. Two geniuses, two methods.",
+   "clash": "Principles. Both are convinced, both stay calm, and neither moves. They can part over an idea."
+  },
+  "aquarius-pisces": {
+   "verdict": "Aquarius thinks and Pisces feels; both are kind to the world, but they struggle to reach each other.",
+   "love": "Both are different from other people, and that connects them. Pisces longs for closeness, Aquarius for space. Aquarius explains the feeling, Pisces wanted it shared. Tender moments are there, but they come by chance. It holds if Aquarius shows more and Pisces asks aloud.",
+   "friendship": "Both help strangers and take in strays. They accept each other's oddities.",
+   "work": "Good for causes and creative work. The practical part stays undone.",
+   "clash": "Coolness. Aquarius goes into another room to think, Pisces believes it is over. Nobody has said anything of the kind, and that is the trouble."
+  },
+  "pisces-pisces": {
+   "verdict": "Two Pisces love like in a dream and need somebody to wake them for real life.",
+   "love": "They understand each other without a sentence. Tenderness, music, compassion: a world of their own. Nobody judges. But both flee from what is hard, so debts, decisions and disappointments drift along with them. When one sinks, the other sinks too, out of love.",
+   "friendship": "Soulmates who can be silent on the phone. They forgive everything.",
+   "work": "Inspired and chaotic. The appointment was yesterday.",
+   "clash": "Neither quarrels, both suffer. Each hopes the other will notice, and both are too sad to do so."
+  }
+ }
+}

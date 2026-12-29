@@ -1,0 +1,24 @@
+---
+// The astrology pages side by side (user's choice, 2026-12-29): daily horoscope, rising sign, compatibility, gift ideas. Each is a
+// page of its own. Written exactly as the free tarot's kinds of reading ("Yes or no", user's choice): the same letters, the same
+// line under the open one, the others faded (.tarot-kind-name in free-tarot.css). Under the home page's "Astrology" too.
+import type { Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+import { signGuides } from "../lib/sign-guides";
+import { SIGN_PAGES } from "../lib/sign-guides-source";
+
+interface Props { lang: Locale; page: "daily" | keyof typeof SIGN_PAGES }
+const { lang, page } = Astro.props;
+const { ui } = signGuides(lang);
+const tabs = [
+  { id: "daily", href: "horoscope", label: ui.tabDaily },
+  { id: "rising", href: SIGN_PAGES.rising, label: ui.tabRising },
+  { id: "match", href: SIGN_PAGES.match, label: ui.tabMatch },
+  { id: "gifts", href: SIGN_PAGES.gifts, label: ui.tabGifts },
+];
+---
+
+<nav class="astro-tabs" aria-label={useT(lang)("nav.astrology")}>
+  {tabs.map((x) => <a href={localeUrl(lang, x.href)} aria-current={x.id === page ? "page" : undefined}><span class="tarot-kind-name">{x.label}</span></a>)}
+</nav>

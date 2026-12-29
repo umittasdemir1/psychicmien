@@ -10,7 +10,7 @@ import type { Locale } from "../../i18n/locales";
 import { localeUrl } from "../../i18n/url";
 import { useT } from "../../i18n/ui";
 import { SITE } from "../../config/site";
-import { isCurrent, siteNav } from "../../lib/nav";
+import { isCurrent, siteNav, type NavGroup } from "../../lib/nav";
 import { cartOn } from "../../lib/whop";
 
 interface Props { lang: Locale; path: string }
@@ -18,6 +18,7 @@ const { lang, path } = Astro.props;
 const t = useT(lang);
 const { groups, readingsHref } = siteNav(lang);
 const current = (href: string) => (isCurrent(lang, here, href) ? "page" as const : undefined);
+const inside = (g: NavGroup) => [...g.links, ...(g.more?.links ?? [])].some((l) => current(l.href));
 const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
@@ -26,15 +27,22 @@ const here = Astro.url.pathname.replace(/\/$/, "");
     <div class="header-end">
       <nav class="header-pages" aria-label={t("nav.main")}>
         <!-- Each word has a chevron and, under it (on mouse-over or focus), its list, words only, ending with its own
-             page ("All categories"), which the word itself opens too. Explore has no page of its own: its word is a button. -->
+             page ("All categories"), which the word itself opens too. Explore has no page of its own: its word is a button. Astrology's signs
+             fold open under a row of their own (site/menu.js). -->
         {groups.map((g) => (
           <div class="hp-drop">
             {g.href
-              ? <a href={g.href} aria-current={current(g.href)}>{g.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></a>
-              : <button type="button" aria-current={g.links.some((l) => current(l.href)) ? "true" : undefined}>{g.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></button>}
-            <div class:list={["hp-list", { two: g.id === "astrology" }]}>
-              {g.links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
-              {g.href && <a class="hp-all" href={g.href}>{g.all}</a>}
+              ? <a href={g.href} aria-current={current(g.href) ?? (inside(g) ? "true" : undefined)}>{g.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></a>
+              : <button type="button" aria-current={inside(g) ? "true" : undefined}>{g.label}<ChevronDown size={20} stroke-width={1.75} class="hp-chev" aria-hidden="true" /></button>}
+            <div class="hp-list">
+              {g.links.map((l) => <a href={l.href} aria-current={g.more?.links.some((x) => current(x.href)) ? undefined : current(l.href)}>{l.label}</a>)}
+              {g.href && g.all && <a class="hp-all" href={g.href}>{g.all}</a>}
+              {g.more && (
+                <>
+                  <button class="hp-more" type="button" aria-expanded="false" aria-controls={`hp-${g.more.id}`}>{g.more.label}<ChevronDown size={18} stroke-width={1.75} aria-hidden="true" /></button>
+                  <div class="hp-sub" id={`hp-${g.more.id}`} inert><div>{g.more.links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}</div></div>
+                </>
+              )}
             </div>
           </div>
         ))}

@@ -6,6 +6,7 @@ Açık işler: [isler.md](../isler.md) (kısa) ve [plan.md](../plan.md) (ayrınt
 
 Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
+- [x] **81. Astroloji sayfaları** (2026-12-29): Ana sayfada "Astroloji" başlığı ve dört sekme; Yükselen Burç, Burç Uyumu (78 eşleşme) ve Hediye Önerileri kendi sayfalarında, beş dilde.
 - [x] **21. İlk hafta: üyelik** (2026-12-28): Hata yok, girişler çalışıyor, kod e-postaları gelen kutusuna düşüyor.
 - [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `docs/hesap/meta.md` dosyasında.
 - [x] **34. Google'da yıldızlar** (2026-12-27): Yapılmadan kapandı; sitenin kendi yorumları olmayacak (senin kararın).

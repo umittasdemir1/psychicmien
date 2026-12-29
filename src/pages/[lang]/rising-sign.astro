@@ -1,0 +1,110 @@
+---
+// The rising sign: date, time and place of birth in, the ascendant out, worked out in the browser (src/scripts/rising-sign.js,
+// ascendant.js); under it what each of the twelve says.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Base from "../../layouts/Base.astro";
+import AstrologyTabs from "../../components/AstrologyTabs.astro";
+import Banner from "../../components/Banner.astro";
+import ReadingsPart from "../../components/ReadingsPart.astro";
+import SignArt from "../../components/SignArt.astro";
+import SignPick from "../../components/SignPick.astro";
+import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+import { citiesUrl } from "../../lib/cities";
+import { fill, paras } from "../../lib/guides";
+import { breadcrumbLd, ldGraph } from "../../lib/seo";
+import { signGuides } from "../../lib/sign-guides";
+import { SIGN_PAGES } from "../../lib/sign-guides-source";
+import { SIGN_NAMES, SIGN_SLUGS } from "../../lib/zodiac";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const g = signGuides(lang), u = g.ui;
+const words = {
+  locale: LOCALE_META[lang].tag, signs: SIGN_SLUGS.map((s) => [s, SIGN_NAMES[lang][s]]), cities: citiesUrl(lang),
+  title: u.resultTitle, degree: u.resultDegree, edge: u.resultEdge, none: u.placeNone,
+  errDate: u.errDate, errTime: u.errTime, errPlace: u.errPlace, errLoad: u.errLoad,
+};
+const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: u.risingTitle, href: localeUrl(lang, SIGN_PAGES.rising) }]);
+const faqLd = { "@type": "FAQPage", mainEntity: [[u.whatTitle, u.whatText], [u.whyTitle, u.whyText]].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+const box = { type: "text", inputmode: "numeric", autocomplete: "off" } as const;
+---
+
+<Base lang={lang} title={u.risingSeoTitle} description={u.risingSeoDescription} path={SIGN_PAGES.rising}>
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd, faqLd)} />
+  <div class="screen guide-page">
+    <section class="type-hero">
+      <div class="container">
+        <Banner name="timing" sizes="(max-width: 640px) 90vw, 42rem" />
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{u.risingTitle}</span></nav>
+        <AstrologyTabs lang={lang} page="rising" />
+        <h1>{u.risingTitle}</h1>
+        <p class="lead">{u.risingLead}</p>
+      </div>
+    </section>
+
+    <div class="container guide-body">
+      <form class="rising-form" id="rising" novalidate>
+        <script type="application/json" id="rising-words" set:html={JSON.stringify(words)} />
+        <div class="rising-row">
+        <fieldset>
+          <legend>{u.birthDate}</legend>
+          <div class="rising-boxes">
+            <label><span>{u.day}</span><input {...box} name="day" maxlength="2" /></label>
+            <label><span>{u.month}</span><input {...box} name="month" maxlength="2" /></label>
+            <label><span>{u.year}</span><input {...box} name="year" maxlength="4" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{u.birthTime}</legend>
+          <div class="rising-boxes">
+            <label><span>{u.hour}</span><input {...box} name="hour" maxlength="2" /></label>
+            <label><span>{u.minute}</span><input {...box} name="minute" maxlength="2" /></label>
+          </div>
+        </fieldset>
+        <div class="rising-place">
+          <label for="rising-city">{u.birthPlace}</label>
+          <div class="dream-find">
+            <div class="dream-find-box"><MapPin size={18} stroke-width={1.75} aria-hidden="true" /><input id="rising-city" type="text" placeholder={u.placeFind} autocomplete="off" role="combobox" aria-expanded="false" aria-controls="rising-cities" aria-autocomplete="list" /></div>
+            <ul class="dream-find-list" id="rising-cities" role="listbox" aria-label={u.birthPlace} hidden></ul>
+          </div>
+        </div>
+        </div>
+        <p class="rising-hint">{u.timeHint} {u.placeHint}</p>
+        <button class="btn btn-primary" type="submit">{u.calculate}</button>
+        <p class="rising-error" role="alert" hidden></p>
+      </form>
+
+      <section class="rising-result" id="rising-result" tabindex="-1" aria-live="polite" hidden>
+        {SIGN_SLUGS.map((s) => <span class="sign-hero-icon" data-art={s} hidden><SignArt name={`sign-${s}`} size={128} /></span>)}
+        <h2 data-title></h2>
+        <p data-degree></p>
+        <p data-edge hidden></p>
+      </section>
+    </div>
+
+    <div class="container guide-body">
+      <section class="guide-part"><h2>{u.whatTitle}</h2>{paras(u.whatText).map((p) => <p>{p}</p>)}</section>
+      <section class="guide-part"><h2>{u.whyTitle}</h2>{paras(u.whyText).map((p) => <p>{p}</p>)}</section>
+      <section class="guide-part">
+        <h2>{u.signsRising}</h2>
+        <SignPick lang={lang} label={u.signsRising} />
+      </section>
+      {SIGN_SLUGS.map((s) => {
+        const x = g.rising(s);
+        return (
+          <section class="guide-part" id={s} data-sign-part>
+            <h2>{fill(u.signRising, { sign: SIGN_NAMES[lang][s] })}</h2>
+            {x && <><p><strong>{x.summary}</strong></p>{paras(x.text).map((p) => <p>{p}</p>)}<h3>{u.inLove}</h3><p>{x.love}</p></>}
+          </section>
+        );
+      })}
+    </div>
+  </div>
+
+  <ReadingsPart lang={lang} type="tarot" title={u.moreTitle} text={u.moreText} />
+</Base>
+<script>import "../../scripts/rising-sign.js";</script>

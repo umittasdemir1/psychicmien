@@ -1,0 +1,1013 @@
+{
+ "ui": {
+  "tabDaily": "Günlük burç yorumu",
+  "tabRising": "Yükselen burç",
+  "tabMatch": "Burç uyumu",
+  "tabGifts": "Hediye önerileri",
+  "risingTitle": "Yükselen Burç Hesaplama",
+  "risingLead": "Doğum tarihini, saatini ve yerini yaz, yükselen burcunu öğren.",
+  "risingSeoTitle": "Yükselen Burç Hesaplama: Yükselenin Ne?",
+  "risingSeoDescription": "Doğum tarihin, saatin ve doğum yerinle yükselen burcunu ücretsiz hesapla, on iki yükselenin senin hakkında ne söylediğini oku.",
+  "birthDate": "Doğum tarihi",
+  "day": "Gün",
+  "month": "Ay",
+  "year": "Yıl",
+  "birthTime": "Doğum saati",
+  "hour": "Saat",
+  "minute": "Dakika",
+  "timeHint": "24 saat düzeninde, doğduğun yerde saatin gösterdiği zaman.",
+  "birthPlace": "Doğum yeri",
+  "placeFind": "Şehir yaz",
+  "placeHint": "Doğduğun yer listede yoksa en yakın büyük şehri seç.",
+  "placeNone": "Şehir bulunamadı. En yakın büyük şehri dene.",
+  "calculate": "Yükselenimi hesapla",
+  "errDate": "Doğum tarihini kontrol et.",
+  "errTime": "Doğum saatini kontrol et.",
+  "errPlace": "Şehri listeden seç.",
+  "errLoad": "Şehir listesi yüklenemedi. Tekrar dene.",
+  "resultTitle": "Yükselen burcun: {sign}",
+  "resultDegree": "Yükselen derecen: {degree}° {sign}.",
+  "resultEdge": "Sınırda duruyor, komşusu {sign}. Birkaç dakika sonucu değiştirir, doğum saatini kesinleştir.",
+  "whatTitle": "Yükselen burç nedir?",
+  "whatText": "Yükselen burç, doğduğun dakikada doğu ufkunda yükselen burçtur. Güneş burcun özünde kim olduğunu, yükselenin ise insanların ilk gördüğü seni anlatır: tavrını, görünüşünü, bir odaya nasıl girdiğini.\n\nDoğum haritasının birinci evi de buradan başlar, diğer on bir ev ona göre sayılır. Aynı gün doğan iki kişinin bambaşka hayatlar yaşaması bundandır.",
+  "whyTitle": "Doğum saati ve yeri neden gerekli?",
+  "whyText": "Yükselen burç aşağı yukarı iki saatte bir değişir, bütün burçlar bir günde ufuktan geçer. Aynı dakika başka bir şehirde başka bir burç verir. Doğum saati bilinmeden yükselen bulunamaz; saat çoğu zaman hastane kaydında ya da aile büyüklerinin aklındadır.",
+  "signsRising": "On iki yükselen burç",
+  "signRising": "Yükselen {sign}",
+  "inLove": "Aşkta",
+  "matchTitle": "Burç Uyumu",
+  "matchLead": "Kendi burcunu ve onun burcunu seç, aranız nasıl gör.",
+  "matchSeoTitle": "Burç Uyumu: Hangi Burçlar Anlaşır?",
+  "matchSeoDescription": "İki burç seç; aşkta, arkadaşlıkta ve işte nasıl anlaştıklarını, nerede çatıştıklarını oku. Zodyağın 78 eşleşmesinin tamamı.",
+  "yourSign": "Senin burcun",
+  "theirSign": "Onun burcu",
+  "showMatch": "Uyumumuzu göster",
+  "pairTitle": "{a} ve {b} Uyumu",
+  "pairSame": "{a} ve {a} Uyumu",
+  "pairSeoTitle": "{a} ve {b} Burç Uyumu: Aşk ve Arkadaşlık",
+  "love": "Aşkta",
+  "friendship": "Arkadaşlıkta",
+  "work": "İşte",
+  "clash": "Nerede çatışırlar",
+  "aspect": "Aradaki bağ",
+  "same": "Birbirinin aynısı",
+  "semisextile": "Emek ister",
+  "sextile": "Uyumlu",
+  "square": "Zor eşleşme",
+  "trine": "Çok uyumlu",
+  "quincunx": "Emek ister",
+  "opposite": "Zıtların çekimi",
+  "howTitle": "Burç uyumu nasıl belirlenir?",
+  "howText": "Astroloji iki burcun zodyakta birbirine ne kadar uzak durduğuna bakar. Aynı elementten, dört burç aralıklı olanlar en iyi anlaşanlardır; iki burç aralıklılar da iyi geçinir. Üç burç aralıklılar çatışır. Altı burç aralıklılar karşıttır: Birbirine güçlü biçimde çekilir, birinde eksik olan diğerinde vardır. Yan yana ya da beş burç aralıklı duranların ortak yanı azdır, emek vermeleri gerekir.\n\nBurada yalnızca güneş burçları karşılaştırılır. Tam bir yorum iki kişinin Ay, Venüs, Mars ve yükselen burçlarına da bakar.",
+  "otherPairs": "Diğer burçlarla uyum: {sign}",
+  "chooseAnother": "Başka bir eşleşme seç",
+  "giftsTitle": "Burçlara Göre Hediye Önerileri",
+  "giftsLead": "Hediye alacağın kişinin burcunu seç.",
+  "giftsSeoTitle": "Burçlara Göre Hediye: Hangi Burca Ne Alınır?",
+  "giftsSeoDescription": "Koç, Boğa ya da Balık burcuna ne hediye alınır? Her burcun neyi sevdiği, beş hediye fikri ve ne alınmaması gerektiği.",
+  "giftFor": "{sign} burcuna hediye",
+  "ideas": "Beş fikir",
+  "avoid": "Bunu alma",
+  "moreTitle": "Kartlar bu konuda ne diyor?",
+  "moreText": "Burcun ana hatları verir. Kişisel bir okuma senin kendi soruna bakar.",
+  "matchMoreTitle": "Senin için doğru kişi o mu?",
+  "matchMoreText": "Burçlar iki kişinin nasıl anlaştığını gösterir. Kişisel bir aşk okuması ikinize bakar.",
+  "allPairs": "Bütün eşleşmeler"
+ },
+ "rising": {
+  "aries": {
+   "summary": "Hâlâ düşünürken bile kararını vermiş biri gibi görünürsün.",
+   "text": "Hızlı yürür, insanın gözüne bakar, ilk sen konuşursun. Karşındaki cesaret, enerji ve biraz da sabırsızlık görür. Çoğu zaman yaşından genç gösterirsin, yüzün her şeyi anında ele verir. Birinin başlaması gerektiğinde herkes sana döner.\n\nBedeli, olduğundan sert sanılmandır. Düz bir sorun bile saldırı gibi duyulur, fark etmeden söz kesersin. Çoğu insan başta mesafesini korur, ne kadar çabuk affettiğini sonradan öğrenir.",
+   "love": "İlk adımı sen atarsın, iş uzayınca hevesin kaçar. Zayıf olmadan geri çekilebilen, ince ve sakin insanlara çekilirsin. Yükseleninin karşısında Terazi durur: seni tamamlayacak birini ararsın, kararı paylaşmayı da öğrenmen gerekir."
+  },
+  "taurus": {
+   "summary": "Sakin, sağlam ve hoş görünürsün, kimse seni acele ettiremez.",
+   "text": "İnsanlar yanında gevşer. Yavaş hareket eder, sıcak bir sesle konuşur, modadan çok kaliteye ve rahatlığa göre giyinirsin. Kötü bir günde bile her şey denetim altındaymış izlenimi verirsin. Sen istemeden sana güvenirler.\n\nAma sakinlik tembellik, sessizlik de onay sanılır. Hayırı geç dersin, dediğinde de dönüşü olmaz. Sabrını zayıflık sayan duvara toslar. Bir yerde yalnızca alışkanlıktan kaldığını sen de geç fark edersin.",
+   "love": "Acele etmezsin; dokunuş, koku ve ses senin için sözden önemlidir. Yoğun, kapalı insanları çekersin. Karşında Akrep durur: derinlik ve tutku ararsın, yanında kıskançlık da gelir. Sevdiğini sıkı tutarsın, bazen fazla sıkı."
+  },
+  "gemini": {
+   "summary": "Hızlı, meraklı ve ulaşılır görünürsün, herkesle konuşursun.",
+   "text": "Gözlerin de ellerin de durmaz. Soru sorar, hikâye anlatır, her masaya uygun şakayı bulursun. Olduğundan genç ve hafif sanılırsın. On dakikada karşındakinin nereli olduğunu ve ortak tanıdığınızı öğrenirsin.\n\nKötü yanı, her zaman ciddiye alınmamandır. Herkesle ilgileniyor gibi durduğun için kimse seçildiğini hissetmez. Konu özelleşince lafı değiştirirsin. Seni çok kişi tanır, nasıl olduğunu az kişi bilir; bunu da sen böyle kurdun.",
+   "love": "Sözle flört edersin, sıkıcı bir mesaj işi bitirir. Ufku geniş birini ararsın. Karşında Yay durur: özgür, dürüst, maceracı insanlara çekilirsin. Gülebilmeli ve her akşam nerede olduğunu sormamalı."
+  },
+  "cancer": {
+   "summary": "Yumuşak, biraz utangaç ve temkinli görünürsün, insanlar sana derdini anlatır.",
+   "text": "Kimse konuşmadan ortamın havasını sezersin. Yüzün yumuşaktır, duygunu ele verir. Yabancılar sana çocuklarının fotoğrafını gösterir. Herkes yemek yedi mi diye sorar, birinin geçen yıl söylediğini hatırlarsın.\n\nÖte yandan bir kabuk örersin. Güvenmediğin yerde susarsın, bu da huysuzluk gibi görünür. Düşünmeden söylenmiş bir sözü üstüne alır, söylemezsin. Karşındaki günlerce ne yaptığını düşünür.",
+   "love": "Açılmadan önce uzun süre sınarsın. Güçlü ve güvenilir birini ararsın. Karşında Oğlak durur: sana güven veren olgun, ciddi insanlara çekilirsin. Sevdiğinin annesi ya da babası olmamaya dikkat et."
+  },
+  "leo": {
+   "summary": "İstesen de istemesen de girdiğin yerde fark edilirsin.",
+   "text": "Dik duruş, güçlü ses, dikkat çeken saç ya da kıyafet: sende hep göze çarpan bir şey vardır. Sıcaksın, yüksek sesle gülersin, insanlara akşam şimdi başladı dedirtirsin. Yönetmeni beklerler, çoğu zaman yönetirsin.\n\nBu seni hedef de yapar. Kimisi sen ağzını açmadan seni kibirli bulur. Güvensizliğini görkemli bir tavrın arkasına saklarsın, bu yüzden kimse seni teselli etmez. Görmezden gelinince ya yükselir ya gidersin, ikisi de önyargıyı doğrular.",
+   "love": "Sana kur yapılsın istersin, sen de cömertçe yaparsın. Bağımsız kalabilen birini ararsın. Karşında Kova durur: kolay etkilenmeyen, sıra dışı insanlara çekilirsin. Bu seni hem heyecanlandırır hem kırar, çünkü en çok hayranlığa ihtiyacın vardır."
+  },
+  "virgo": {
+   "summary": "Düzenli, alçakgönüllü ve dikkatli görünürsün, her şeyin yolunda sanılır.",
+   "text": "Sade ve iyi giyinir, net konuşur, başkasının kaçırdığını görürsün: lekeyi, hatayı, yorgun yüzü. Önce geride durup izlersin. Yardım gerekince yara bandı, kalem ve plan sende çıkar.\n\nAma bakışın yargı gibi hissedilir. Doğru bir cümle kurarsın, hava düşer. En sert davrandığın kişi kendinsin, bunu kimse görmez, çünkü gerginliğini işlerin arkasına saklarsın. Senden yardım ister, nasılsın diye sormayı unuturlar.",
+   "love": "Dikkatle yaklaşır, sözle davranış tutuyor mu diye bakarsın. Senden yumuşak birini ararsın. Karşında Balık durur: hayalperestlere, sanatçılara ve kurtarılmayı bekleyenlere çekilirsin. Aldığın proje değil, eş olsun."
+  },
+  "libra": {
+   "summary": "Dost canlısı, zarif ve konuşması kolay görünürsün, başta seni sevmeyen pek çıkmaz.",
+   "text": "Görgülüsün, yüzün hoş, neyin neye yakıştığını bilirsin. İnsanları konuşturur, tartışmanın sivri ucunu törpülersin. Bir grupta iki tarafın da güvendiği kişisin. Tonunu karşındakine göre ayarlarsın.\n\nİşin püf noktası da budur. Tadı kaçmasın diye evet der, eve dönerken sinirlenirsin. Üç kişiye seni sorsalar üç ayrı insan anlatırlar. Net bir söz gerekince, senin yerine başkası karar verene kadar tartarsın.",
+   "love": "Âşık olmayı sever, yalnız kalmayı sevmezsin. Uğraşmadan etkilersin. Karşında Koç durur: kararı veren, açık sözlü, iradeli insanlara çekilirsin. Zamanla bu seni yorar, ne istediğini erken söylemeyi öğren."
+  },
+  "scorpio": {
+   "summary": "Yoğun ve zor okunan biri gibi görünürsün, insanlar içlerinin görüldüğünü hisseder.",
+   "text": "Az konuşur, dikkatli bakarsın. Akılda kalan bakışındır. Laf olsun diye sohbet etmezsin, susman da ağırlık taşır. Kimi sana hemen çekilir, kimi tedirgin olur, kayıtsız kalan pek yoktur. Hakkında ne öğrenileceğini sen belirlersin.\n\nBu, her zaman istemediğin bir mesafe yaratır. Sen yalnızca yorgunken plan kurduğundan şüphelenirler. Haber vermeden sınar, onların hiç duymadığı sonuçlara varırsın. Bunu aşan ise beklemediği bir sadakat bulur.",
+   "love": "Ya bütünüyle seversin ya hiç. Her yalanı fark edersin. Karşında Boğa durur: oyun oynayıp seni ürkütmeyen sakin, duyularıyla yaşayan, istikrarlı insanlara çekilirsin. Ne kadar denetlersen, aradığını o kadar tehlikeye atarsın."
+  },
+  "sagittarius": {
+   "summary": "Neşeli, açık ve her an bir yere gidecekmiş gibi görünürsün.",
+   "text": "Yüksek sesle güler, büyük adımlar atar, bütün bedeninle konuşursun. Yabancıyla yıllardır tanışıyormuş gibi laflarsın. Senden iyi haber beklenir, kaçan tren bile sende hikâyeye döner. Hiç korkmuyor gibisin.\n\nÖte yandan tuttuğundan çok söz verirsin. Düşündüğünü söyler, yüzlere şaşarsın. Ayrıntı seni sıkar, onlarla başkası uğraşır. Üzgün olduğunda kimse inanmaz, çünkü onu da şakaya vurursun.",
+   "love": "Yolda âşık olur, daralınca kaçarsın. Sana yetişecek bir zihin ararsın. Karşında İkizler durur: esprili, konuşkan, canlı insanlara çekilirsin. Kendi hayatı olan ve akşamlarını saymayan biri gerekir."
+  },
+  "capricorn": {
+   "summary": "Ciddi, ağırbaşlı ve yaşından büyük görünürsün, sana sorumluluk verirler.",
+   "text": "Çocukken bile aklı başında olan sendin. Özenli giyinir, sözünü tartar, işler ters gidince belli etmezsin. Yapabileceğine inanırlar, çoğu zaman da haklı çıkarlar. Yıllar geçtikçe gençleşir, hafiflersin.\n\nAma ilk izlenimin soğuktur. Yalnızca çekinirken kibirli sanılırsın. Yardım istemezsin, kimse de önermez. Şakaların o kadar kurudur ki çoğu kişi kaçırır. Kimsenin senden istemediği yükleri taşırsın.",
+   "love": "Çabuk âşık olmazsın, çabuk da söylemezsin. Sıcaklık ararsın. Karşında Yengeç durur: yanında zırhını çıkarabildiğin şefkatli, yumuşak insanlara çekilirsin. Buna ihtiyacın olduğunu göster, tahmin edemezler."
+  },
+  "aquarius": {
+   "summary": "Hem dost canlısı hem farklı görünürsün, seni nereye koyacaklarını bilemezler.",
+   "text": "Sende resme uymayan bir şey vardır: kıyafetin, fikrin, yanlış anda gelen kahkahan. Patronla da garsonla da aynı konuşursun. Herkesle ilgilenir, hiçbir gruba tam ait olmazsın. Arkadaşların alışılmadık bir bakış için sana gelir.\n\nYakınlık daha zordur. Herkese iyisin, seni sevenler kendini çoktan biri gibi hisseder. Ortam duygusallaşınca soğukkanlı bir dile geçersin. Katıldığın hâlde alışkanlıktan karşı çıkar, sonra neden inatçı dediklerine şaşarsın.",
+   "love": "Dostlukla başlar, özgürlüğünün sana kalmasını istersin. Karşında Aslan durur: parlayan, hissettiğini gösteren sıcak ve gururlu insanlara çekilirsin. Senden ilgi ve övgü beklerler. Yüksek sesle söyle, içinden geçirmek yetmez."
+  },
+  "pisces": {
+   "summary": "Yumuşak, dalgın ve anlayışlı görünürsün, insanlar sende görmek istediklerini görür.",
+   "text": "Gözlerin ve sessiz hâlin akılda kalır. Çevrendekilerin havasını alırsın, neşelilerle güler, üzgünlerin arasında yorulursun. İnsanlar dakikalar içinde sana içini açar. Başka bir yerden gelmiş, daha tam varmamış gibisin.\n\nBu seni kavraması zor biri yapar. Hayır demek isterken \"belki\" dersin. Geç kalır, eşyanı kaybeder, çoğu kişiden fazlasına dayandığın hâlde zayıf sanılırsın. Kimi bundan yararlanır, görür ve fazla uzun süre izin verirsin.",
+   "love": "Birinin olabileceği hâle âşık olursun. Dayanak ararsın. Karşında Başak durur: hayatını düzene sokan net, pratik insanlara çekilirsin. Yardımın eğitilmeye dönmemesine dikkat et, canın yanınca da söyle."
+  }
+ },
+ "gifts": {
+  "aries": {
+   "summary": "Hemen kullanılabilen ve kanı kaynatan bir şey.",
+   "text": "Koç kâğıdı yırtar ve anında denemek ister. Beklemek, uzun talimatlar ve \"istersen değiştirirsin\" keyfini kaçırır. İlk olmayı sever: yeni model, kimsede olmayan bilet. Sıkıcı bir hediye bir saniyede yüzünden okunur. Uzun konuşma yapmadan doğrudan ver, en iyisi birlikte yapacağınız günü de söyle.",
+   "ideas": [
+    {
+     "name": "Kırmızı spor matarası",
+     "why": "Hep hareket hâlinde, su içmeyi unutur."
+    },
+    {
+     "name": "Boks ya da tırmanış deneme dersi",
+     "why": "Rakibi olan bir meydan okuma, rakip duvar bile olsa."
+    },
+    {
+     "name": "Hızlı bir parti oyunu",
+     "why": "Kısa turlar, belli bir kazanan ve hemen rövanş."
+    },
+    {
+     "name": "İyi bir koşu kulaklığı",
+     "why": "Depar atarken düşmez, tempoyu verir."
+    },
+    {
+     "name": "Go-kart ya da pist günü",
+     "why": "Hız, rakipler ve kırılacak bir süre."
+    }
+   ],
+   "avoid": "Bin parçalık yapboz da saatlerce kurulacak bir şey de alma: yarım hâlde dolapta kalır."
+  },
+  "taurus": {
+   "summary": "Dokunması, kokusu ya da tadı güzel ve uzun ömürlü bir şey.",
+   "text": "Boğa elleriyle karar verir. Kumaşı yoklar, dikişe bakar, kaça alındığını bilir. Beş küçük şey yerine tek iyi şey yeğdir. Hediyeyi yıllarca kullanır, kimin verdiğini de anlatır. Ucuz malzemeye alınır ama söylemez. Özenle paketle ve sakin bir anda ver, en iyisi güzel bir sofrada.",
+   "ideas": [
+    {
+     "name": "Kaliteli çikolata seçkisi",
+     "why": "Yavaş yavaş yer, seni seviyorsa paylaşır."
+    },
+    {
+     "name": "Kalın keten ya da pamuk banyo havlusu",
+     "why": "Bu kalitesini kendine pek almadığı günlük bir rahatlık."
+    },
+    {
+     "name": "Mutfak için saksıda taze otlar",
+     "why": "Sonra yiyeceği şeyi yetiştirmeyi sever."
+    },
+    {
+     "name": "Masaj kuponu",
+     "why": "En çok dokunuşa ve dinlenmeye ihtiyacı var."
+    },
+    {
+     "name": "Deri cüzdan ya da çanta",
+     "why": "Sakladığı her şey gibi yıllandıkça güzelleşir."
+    }
+   ],
+   "avoid": "Kullanılıp atılan bir alet ya da sert plastikten bir şey alma: önce kaliteyi görür ve sonucunu çıkarır."
+  },
+  "gemini": {
+   "summary": "Okunacak, kurcalanacak ya da konuşulacak yeni bir şey.",
+   "text": "İkizler fiyattan çok fikre sevinir. İki üç küçük şey tek büyük şeyden iyidir, çünkü keyfin yarısı paketi açmaktır. O konuda ne bildiğini hemen anlatır. Bildiği şey onu sıkar. Yanına komik bir kart koy, çoğu zaman en uzun sakladığı odur.",
+   "ideas": [
+    {
+     "name": "Cep defteri ve iyi bir kalem",
+     "why": "Otobüste aklına gelen fikirler için."
+    },
+    {
+     "name": "Kelime ya da bilgi oyunu",
+     "why": "Hızıyla kazanır, baştan sona da konuşur."
+    },
+    {
+     "name": "Dergi aboneliği",
+     "why": "Her ay yeni bir şey, hiçbiri aynı değil."
+    },
+    {
+     "name": "İki kişilik atölye",
+     "why": "Seramik, yemek ya da doğaçlama, sonrasında anlatacak bir şey."
+    },
+    {
+     "name": "Kablosuz kulaklık",
+     "why": "Podcast, telefon ve müzik, çoğu zaman hepsi bir saatte."
+    }
+   ],
+   "avoid": "Yalnızca duran ağır bir süs alma: bir hafta sonra gözü görmez, üstelik cevap da veremez."
+  },
+  "cancer": {
+   "summary": "Hatırladığını gösteren, ona özel bir şey.",
+   "text": "Yengeç hediyenin ardındaki anlamı arar. Yıllar öncesinden bir fotoğraf onu pahalı saatten çok etkiler. Kâğıdı, kartı, kurdeleyi saklar. Aceleyle alındığını anlar ve tek söz etmeden kırılır. Evde, dar bir çevrede ver ve hediyenin hikâyesine zaman ayır.",
+   "ideas": [
+    {
+     "name": "Birlikte geçen bir günün çerçeveli fotoğrafı",
+     "why": "Evine asabileceği bir anı."
+    },
+    {
+     "name": "Yumuşak battaniye",
+     "why": "Kimseyi görmek istemediği akşamlar için."
+    },
+    {
+     "name": "Doldurulacak tarif defteri",
+     "why": "Anneannenin yemekleri sonunda yazıya geçer."
+    },
+    {
+     "name": "Ay uçlu gümüş kolye",
+     "why": "Gezegeni Ay'dır, anlamı olanı takar."
+    },
+    {
+     "name": "Deniz kenarında hafta sonu",
+     "why": "Su onu yatıştırır, hele ailesiyle."
+    }
+   ],
+   "avoid": "Benzinciden alınmış ruhsuz bir hediye kartı ya da ofis eşyası alma: onu tanımadığını düşünür."
+  },
+  "leo": {
+   "summary": "Başkalarının da fark edeceği gösterişli bir şey.",
+   "text": "Aslan uğraştığını hissetmek ister. Paket önemlidir, an önemlidir, seyirci de. Kendisi cömerttir ve içinden kıyaslar. Adının yazılı olduğu ya da altın renginde bir şey her zaman tutar. \"Küçük bir şey işte\" diyerek hediyeyi küçültme. Neden hak ettiğini söyle, hem de herkesin önünde.",
+   "ideas": [
+    {
+     "name": "El yazısıyla övgü dolu bir mektup",
+     "why": "Bedavadır, yıllarca yeniden okur."
+    },
+    {
+     "name": "Altın rengi iddialı bir takı",
+     "why": "Masanın öbür ucundan görünür."
+    },
+    {
+     "name": "Kuaför ya da stil kuponu",
+     "why": "Saçı onun tacıdır."
+    },
+    {
+     "name": "İyi yerden tiyatro ya da konser bileti",
+     "why": "Sahneyi koltuktan bile sever."
+    },
+    {
+     "name": "Profesyonel fotoğraf çekimi",
+     "why": "Her şeyin onun etrafında döndüğü bir gün."
+    }
+   ],
+   "avoid": "Ev aleti ya da indirim etiketi üstünde kalmış bir şey alma: değerine biçilmiş fiyat sayar."
+  },
+  "virgo": {
+   "summary": "Gerçek bir sorunu çözen, kaliteli ve işe yarar bir şey.",
+   "text": "Başak neyin eksik olduğunu aylar önce söylemiştir, dinleyen kazanır. İşçiliğe bakar, kılavuzu okur, gerçekten de kullanır. Gösteriş onu utandırır. Uymazsa kibarca teşekkür edip değiştirir, o yüzden fişini koy. Düzgün bir paket ve kısa, içten bir cümle yeter.",
+   "ideas": [
+    {
+     "name": "İyi çay seti ve süzgeç",
+     "why": "Dolu bir günde sakin bir çeyrek saat."
+    },
+    {
+     "name": "İyi yapılmış ajanda",
+     "why": "Haftasını düzenli ve kâğıtta görmek ister."
+    },
+    {
+     "name": "Doğal el kremi seti",
+     "why": "Kokusuzdur, son damlasına kadar kullanılır."
+    },
+    {
+     "name": "Birbirine uyan saklama kutuları",
+     "why": "Düzenli bir çekmece onu gerçekten mutlu eder."
+    },
+    {
+     "name": "Ergonomik çalışma koltuğu",
+     "why": "Çok oturur, kendine hiç almaz."
+    }
+   ],
+   "avoid": "Toz tutan biblolar ya da \"neredeyse olmuş\" bir şey alma: kusuru her gün görür ve söylemez."
+  },
+  "libra": {
+   "summary": "Zevkli, güzel ve hoş bir tavırla verilen bir şey.",
+   "text": "Terazi her şeyden önce rengi, biçimi ve dengeyi görür. Doğru tonda sade bir şey, yanlış tondaki pahalıyı yener. İki kişilik şeyleri sever. Her hediyeyi över, sen bir daha ortaya çıkıyor mu ona bak. Kâğıdı hediyeymiş gibi paketle, çünkü onun için yarısı odur.",
+   "ideas": [
+    {
+     "name": "Güzel kavanozda kokulu mum",
+     "why": "Ortama da göze de iyi gelir."
+    },
+    {
+     "name": "Vazosuyla bir demet çiçek",
+     "why": "İkisini de alırdı, yalnızca ayrı ayrı."
+    },
+    {
+     "name": "İpek ya da saten fular",
+     "why": "Çok şeyle gider, her kıyafeti güzelleştirir."
+    },
+    {
+     "name": "İki kişilik sergi bileti",
+     "why": "Sanat eşlikle güzeldir, istediği de eşliktir."
+    },
+    {
+     "name": "Çerçeveli sanat baskısı",
+     "why": "Bir yıldır düşündüğü o duvar için."
+    }
+   ],
+   "avoid": "Cırtlak bir şaka hediyesi alma: kibarca gülümser, kaldırır, bir daha da gören olmaz."
+  },
+  "scorpio": {
+   "summary": "Yalnızca ikinizin anlayacağı, derinliği olan bir şey.",
+   "text": "Akrep donatılmak değil, tanınmak ister. Onu mu yoksa görevini mi düşündüğünü sezer. Koyu renkte kalite, saklı bir şey, ardında hikâye olan bir şey seç. Sevincini pek göstermez ama hiç unutmaz. Baş başayken ver. Ne istediğini önceden ağzından almaya da çalışma, anlar.",
+   "ideas": [
+    {
+     "name": "Kalın bir polisiye roman",
+     "why": "Katili dedektiften önce bulur."
+    },
+    {
+     "name": "Koyu, ağır bir parfüm",
+     "why": "O çıkınca odada kalan bir koku."
+    },
+    {
+     "name": "Kilitli günlük",
+     "why": "Sonunda sırlarına saygı duyan biri."
+    },
+    {
+     "name": "Kaçış oyunu akşamı",
+     "why": "Bilmece, gerilim ve pes eden kimse yok."
+    },
+    {
+     "name": "Siyah taşlı yüzük",
+     "why": "Sade, güçlü ve herkese açıklanmayan."
+    }
+   ],
+   "avoid": "Kapanmadan önceki son dükkândan rastgele bir hediye alma: nereden aldığını sorar, sen de yalan söyleyemezsin."
+  },
+  "sagittarius": {
+   "summary": "Dışarıya ya da uzaklara götüren bir şey.",
+   "text": "Yay eşya değil deneyim biriktirir. Ağır olan, ilk taşınmada geride kalır. Kitap, bilet ve sırt çantasına sığan her şey ona uyar. Tutmayan hediyeye güler ve unutur. Tarihi açık bir plan, saati belli programdan çok sevindirir. Şaşırt ama bağlama.",
+   "ideas": [
+    {
+     "name": "Kazınan dünya haritası",
+     "why": "Nerelere gittiğini, daha çok da nereleri görmediğini gösterir."
+    },
+    {
+     "name": "Uzak bir ülke üzerine gezi kitabı",
+     "why": "Yolculuğun yarısı koltukta başlar."
+    },
+    {
+     "name": "Hafif, sağlam sırt çantası",
+     "why": "Hemen kullanılır, izlerle geri döner."
+    },
+    {
+     "name": "Dil kursu",
+     "why": "Sıradaki ülkenin sesi bir anda değişir."
+    },
+    {
+     "name": "Sürpriz hafta sonu kaçamağı",
+     "why": "On dakikada toplanır, nereye diye sormaz."
+    }
+   ],
+   "avoid": "Porselen takım ya da onu eve bağlayacak bir şey alma: arkadaşına bırakır, geri almaya da gelmez."
+  },
+  "capricorn": {
+   "summary": "On yıl sonra da iyi durumda olacak sağlam bir şey.",
+   "text": "Oğlak ne işe yaradığını ve ne kadar dayandığını sorar. Emeğe ve gösterişsiz iyi markalara saygı duyar. Kendine güzel bir şeyi asla almaz, senin fırsatın da budur. Duygusallık onu utandırır ama kartı çekmecede saklar. Bütçeni aşma: hesabını yapar ve dert eder.",
+   "ideas": [
+    {
+     "name": "İsmi kazınmış kalem",
+     "why": "Sözleşme imzalar, kimseye ödünç verilmez."
+    },
+    {
+     "name": "Çelik termos bardak",
+     "why": "Üçüncü toplantıda da kahve sıcak."
+    },
+    {
+     "name": "Büyük bir kurucunun yaşam öyküsü",
+     "why": "Başkasının nasıl başardığını okur."
+    },
+    {
+     "name": "Sakin renkte yün atkı",
+     "why": "On kışa ve her ortama gider."
+    },
+    {
+     "name": "Klasik kol saati",
+     "why": "En değer verdiği şey zamandır, ona yakışan bir biçim ver."
+    }
+   ],
+   "avoid": "Şaka eşyası ya da tek sezonluk moda alma: sokağa atılmış para görür, hem de senin paranı."
+  },
+  "aquarius": {
+   "summary": "Başka kimsenin aklına gelmeyecek bir şey.",
+   "text": "Kova'nın kendi zevki vardır, seninki değildir. Bilinen şeyler onu sıkar. Zekice bir icat, tuhaf bir kitap ya da onun adına yapılan bir bağış yerini bulur. Nasıl çalıştığını ve kimin yaptığını bilmek ister. Doğum günlerini unutur, kendininkini de, yani tarihin önemi yok. Sıradan bir salı onu daha çok şaşırtır.",
+   "ideas": [
+    {
+     "name": "Desteklediği bir amaca bağış",
+     "why": "Gerçekten konuştuğu konuya uyar."
+    },
+    {
+     "name": "Kendin yap elektronik seti",
+     "why": "İçinde ne olduğunu görmek ister."
+    },
+    {
+     "name": "Tanınmayan bir grubun plağı",
+     "why": "Başkalarından önce keşfetmeyi sever."
+    },
+    {
+     "name": "Yıldız projektörü",
+     "why": "Yarısı bilim, yarısı rüya, hepsi tavan için."
+    },
+    {
+     "name": "Teleskop",
+     "why": "Bakışı zaten uzağa gider, artık ulaşır da."
+    }
+   ],
+   "avoid": "Kasanın yanındaki yığından çok satan kitap alma: herkese aynısını mı verdiğini sorar, cevap da evet olur."
+  },
+  "pisces": {
+   "summary": "Hayal gücüne seslenen, sevgi dolu bir şey.",
+   "text": "Balık nesneyi görmeden niyeti hisseder. El emeği onu ağlatır. Dünyası müzik, su, renk ve kokudur. Her şeye sevinir, yanlış hediyeyi ise söylemekte zorlanır; o yüzden sözüne değil gözüne bak. Sessizce ver, nasıl karşıladığını gözleme.",
+   "ideas": [
+    {
+     "name": "Yazılı açıklamasıyla bir çalma listesi",
+     "why": "Her şarkı, yüksek sesle söylemeyeceğin bir cümle."
+    },
+    {
+     "name": "Suluboya seti",
+     "why": "Yetenek değil, boş bir öğleden sonra ister."
+    },
+    {
+     "name": "Banyo tuzları ve yağları",
+     "why": "Kendini suda toparlar."
+    },
+    {
+     "name": "İthaflı şiir kitabı",
+     "why": "İthafı şiirlerden sık okur."
+    },
+    {
+     "name": "Mum ışığında konser",
+     "why": "Müzik, loşluk ve yanında bir el."
+    }
+   ],
+   "avoid": "Katı bir ajanda ya da baskül alma: içinde sitem duyar, sana söylemeden üzülür."
+  }
+ },
+ "pairs": {
+  "aries-aries": {
+   "verdict": "İki Koç birbirini anında anlar, aynı hızla da yarışa girer; ancak ikisi de tartışma kaybetmeyi öğrenirse yürür.",
+   "love": "Çekim bir anda olur, kimse naz yapmaz. Birlikte hayat gürültülü, hareketli ve nadiren sıkıcıdır. Sorun, ikisi de karar vermek isteyip ikisi de önce özür dilemeyince başlar. İlişkinin dışında ortak bir hedefleri yoksa bütün o gücü birbirlerine çevirirler.",
+   "friendship": "Birbirlerini spora, yola, iddiaya sürüklerler. Kavga bir saatte biter, kimse kin tutmaz.",
+   "work": "Hızlı bir başlangıç ve iki patron. Alanları ayrılmazsa işle değil birbirleriyle yarışırlar.",
+   "clash": "Kim yönetecek, kim haklıydı, geçen sefer kim özür diledi. İkisi de önce bağırır sonra düşünür; gurur, küslüğü sebebinden uzun yaşatır."
+  },
+  "aries-taurus": {
+   "verdict": "Koç hemen ister, Boğa kalıcı olsun ister; sağlam bir şey kurabilirler ama ancak birbirlerinin hızını kabul ederek.",
+   "love": "Koç, Boğa'nın sakinliğine, Boğa da Koç'un ateşine kapılır. İlk adımı Koç atar, Boğa'nın cevabı haftalar alır. Evde Boğa düzen ister, Koç kapana kısılmış hisseder. Biri hep iter, diğeri hep direnirse biter.",
+   "friendship": "Boğa yanında kalan dosttur, Koç ise Boğa'yı koltuktan kaldıran. Son dakikada değişen planlar sabır ister.",
+   "work": "Koç başlatır, Boğa bitirir; işe yarayan bir bölüşme. Koç, temkinli olmaya tembellik derse bozulur.",
+   "clash": "Para ve tempo. Koç düşünmeden harcar, Boğa hesap yapar. Koç üsteler, Boğa ayak direr, ondan sonra hiçbir şey kımıldamaz."
+  },
+  "aries-gemini": {
+   "verdict": "Koç ile İkizler kolay anlaşır: birinde güç, diğerinde fikir vardır, ikisi de can sıkıntısına dayanamaz.",
+   "love": "Takılmalarla ve uzun sohbetlerle başlar. Koç, İkizler'in hızlı zekâsını, İkizler de Koç'un açık sözlülüğünü sever. Çok gezer, az plan yaparlar. Zayıf nokta derinliktir: duygular şakaya vurulur, Koç da İkizler'in kararsızlığını ilgisizlik sanır.",
+   "friendship": "Zodyağın en hareketli dostluklarından. Hep bir hikâye, bir plan, son anda çıkılan bir yol vardır.",
+   "work": "Fikirde ve satışta çok iyi, bitirmede zayıflar. Listeyi tutacak üçüncü biri gerekir.",
+   "clash": "Koç net bir evet ister, İkizler belki der. Koç patlar, İkizler iğneler; iğnenin acısı patlamadan uzun sürer."
+  },
+  "aries-cancer": {
+   "verdict": "Koç ile Yengeç zor bir çifttir: biri düşünmeden konuşur, diğeri her kelimeyi hatırlar.",
+   "love": "Yengeç, Koç'un cesaretine, Koç da Yengeç'in sıcaklığına vurulur. Sonra günlük hayat başlar. Koç özgürlük ve hareket, Yengeç yakınlık ve güvenli bir yuva ister. Koç fark etmeden kırar, Yengeç açıklamadan çekilir. Ancak Koç yavaşlar, Yengeç de konuşursa sürer.",
+   "friendship": "Birbirlerini canla başla savunurlar. Ama Yengeç düzenli aranmak ister, Koç aklına gelince arar.",
+   "work": "İkisi de iş başlatmayı sever, herkes kendi yolundan. Koç, Yengeç'i alıngan, Yengeç de Koç'u kaba bulur.",
+   "clash": "Geçerken söylenmiş sert bir söz. Koç akşama unutur, Yengeç üç ay sonra önüne koyar; çoğu zaman araya aile de girer."
+  },
+  "aries-leo": {
+   "verdict": "Koç ile Aslan en güçlü eşleşmelerden biridir: aynı sıcaklığa, cesarete ve yaşama iştahına sahip iki ateş burcu.",
+   "love": "Birbirlerini açıkça ister ve gösterirler. Aslan peşinden koşulmasını, Koç koşmayı sever. Evleri insan, plan ve ses doludur. Çabuk affederler. Bitirecek olan gururdur: Aslan övgü ister, Koç ise istediğini elde edince övmeyi unutur.",
+   "friendship": "Sadık, cömert, her şeye hazır. Her biri diğerinin en gür sesli destekçisidir.",
+   "work": "Koç yolu açar, Aslan insanları o yoldan yürütür. Emek yüksek sesle paylaşıldıkça işler.",
+   "clash": "Sahne ışığı. Koç söz keser, Aslan küçümsendiğini düşünür, sesler yükselir. İkisi de bitsin ister, ikisi de ilk adımı atamayacak kadar gururludur."
+  },
+  "aries-virgo": {
+   "verdict": "Koç harekete geçer, Başak denetler; ortak yanları azdır, birlikte yaşamak sürekli ayar ister.",
+   "love": "Başak, Koç'un cüretinden, Koç da Başak'ın sakin becerisinden etkilenir. Kısa sürede Başak düzeltmeye, Koç duymazdan gelmeye başlar. Koç sevgisini büyük jestlerle, Başak küçük günlük yardımlarla gösterir; ikisi de diğerinin verdiğini görmez. Fırtınayla değil yorgunlukla biter.",
+   "friendship": "Eğlenmekten çok bir iş için buluşurlar. Başak dürüst öğüt verir, Koç nadiren tutar.",
+   "work": "Aşktan iyi yürür: Koç karar verir, Başak hataları yakalar. Koç imzadan önce dinlemelidir.",
+   "clash": "Ayrıntılar. Başak yanlış olanı söyler, Koç saldırı duyar. Bulaşık, saat, ses tonu: küçük şeyler büyük kavgaya döner."
+  },
+  "aries-libra": {
+   "verdict": "Koç ile Terazi karşıt burçlardır: birbirlerine güçlü biçimde çekilirler; biri \"ben\" der, diğeri \"biz\".",
+   "love": "Çekim hemen hissedilir. Koç kararı, Terazi zarafeti ve inceliği getirir, birinde eksik olan diğerinde vardır. Koç birini düşünmeyi, Terazi seçmeyi öğrenir. Koç iki kişi adına karar verip Terazi de bir gün bitene kadar nazik kalırsa kopar.",
+   "friendship": "Koç'un kırdığını Terazi onarır. Terazi'nin yalnızca düşündüğünü Koç yüksek sesle söyler.",
+   "work": "Müşteri karşısında iyidirler: biri bastırır, diğeri ikna eder. Ofiste baş başa kalınca hız konusunda anlaşamazlar.",
+   "clash": "Koç kavgayı şimdi ister, Terazi kaçar. Koç sessizliği onay sayar, Terazi söylemediği her şeyi biriktirir."
+  },
+  "aries-scorpio": {
+   "verdict": "Koç ile Akrep'te güç ve tutku bol, güven azdır; ikisi de kazanmak ister, her biri başka yoldan.",
+   "love": "Arzu güçlü ve bedenseldir. Koç her şeyi açık yaşar, Akrep önemli olanı saklar ve izler. Koç bunu yorucu, Akrep Koç'u özensiz bulur. Kıskançlık erken gelir. Akrep sınamak yerine sorar, Koç da her sözünü tutarsa sürer.",
+   "friendship": "Az rastlanır ama sağlamdır. Zor günde ondan iyisi yoktur, sakin günde birbirlerinin sinirine dokunurlar.",
+   "work": "Rakibe karşı güçlü, rakip yokken tehlikeli bir ekip. Akrep planlar, Koç vurur, ikisi de emir almaz.",
+   "clash": "Koç karşıdan saldırır ve unutur. Akrep bekler, hatırlar ve ödetir. Kavga hiçbir zaman göründüğü konuda değildir."
+  },
+  "aries-sagittarius": {
+   "verdict": "Koç ile Yay çok iyi uyuşur: ikisi de özgürlük, dürüstlük ve sıradaki macerayı ister, ikisi de uzun küsmez.",
+   "love": "Hareket hâlinde âşık olurlar: bir yolculuk, bir maç, bir gece. Surat asmak yok, gizli anlam yok. Birbirlerine alan bırakır, isteyerek geri dönerler. Tehlike, işin sıradan yanına kimsenin bakmamasıdır: faturalar, planlar, yine ertelenen o ciddi konuşma.",
+   "friendship": "Gece yarısı arayıp sabaha yola çıkılan dost. Yıllarca görüşmemek bir şeyi değiştirmez.",
+   "work": "Cesaret ve büyük fikir dolu. Sözleşmeyle hesaba başkası bakmalı.",
+   "clash": "Verilen sözler. Yay evet der ve gelmez, Koç ona güvenmiştir. İkisi de açık sözlüdür, fazladan bir doğru can yakar."
+  },
+  "aries-capricorn": {
+   "verdict": "Koç ile Oğlak iki güçlü iradenin zor eşleşmesidir: biri bugün, diğeri on yılda kazanmak ister.",
+   "love": "Birbirlerini sevmeden önce sayarlar. Koç, Oğlak'ı soğuk, Oğlak da Koç'u çocuksu bulur; ikisi de hırslıdır. Koç her gün tutku ister, Oğlak sevgisini çalışıp sağlayarak gösterir. Biri sevilmediğini, diğeri değerinin bilinmediğini hissedince biter.",
+   "friendship": "Yoldaştan çok rakiptirler. Birbirlerinin gücüne değer verir, yan yana pek gevşeyemezler.",
+   "work": "Roller belliyse çok güçlüler: Oğlak planı kurar, Koç yürütür. Tek koltuk, iki patron olursa çöker.",
+   "clash": "Otorite. Oğlak talimat verir, Koç inadına tersini yapar. Kurallar, para ve son söz her seferinde geri gelir."
+  },
+  "aries-aquarius": {
+   "verdict": "Koç ile Kova iyi anlaşır: ikisi de ne yapacağının söylenmesinden nefret eder, yeni olan her şeyi sever.",
+   "love": "Kıvılcımlı bir dostluk gibidir. Kova, Koç'u şaşırtır, Koç da Kova'yı kafasının içinden çıkarıp hayata sokar. İkisi de kendi arkadaşını ve zamanını korur. Eksik olan sıcaklıktır: Koç ateş ister, Kova tek söz etmeden uzaklaşır ve bunda bir şey görmez.",
+   "friendship": "Kolay ve yaratıcı. Birlikte kulüp, proje ve dünyanın nasıl olması gerektiğine dair tartışma başlatırlar.",
+   "work": "Tuhaf fikir Kova'dan, deneme cesareti Koç'tan. Rutin iş ikisini de sıkar.",
+   "clash": "Koç kızışır, Kova soğur ve ilke tartışır. Koç'u hiçbir şey, sakin kalan biri kadar kızdırmaz."
+  },
+  "aries-pisces": {
+   "verdict": "Koç dümdüz konuşur, Balık hep ima eder; birbirlerinin ne demek istediğini anlamak gerçek emek ister.",
+   "love": "Balık, Koç'un gücüne hayran olur, Koç da Balık'ı korumak ister. Başta tatlıdır. Sonra Koç ne olduğunu sorar, Balık bir şey yok der, Koç da inanır. Balık içine atar, Koç sabrını yitirir. Koç yumuşar, Balık açık konuşursa yürür.",
+   "friendship": "Balık kimsenin dinlemediği gibi dinler, Koç da onu savunur. Koç her şeye karar vermemelidir.",
+   "work": "Balık hayal eder, Koç yapar. Baskı altında Koç acele eder, Balık ortadan kaybolur.",
+   "clash": "Ses tonu. Koç sert söyler, Balık içine alır ve cevap vermek yerine süzülüp gider. Koç kapalı bir kapıya bağırır."
+  },
+  "taurus-taurus": {
+   "verdict": "İki Boğa sakin, sadık ve rahat bir çifttir; eksikleri, ortalığı biraz karıştıracak biridir.",
+   "love": "Acele etmezler, sonra da kalırlar. İyi yemek, güzel bir ev, dokunmak ve sessiz akşamlar ikisine de yeter. Güven derinleşir. Risk yerinde saymaktır: yıllarca aynı hafta, ortada bırakılan sorunlar, diğerinin başlamasını bekleyen iki inatçı.",
+   "friendship": "Aynı kafede aynı masada onlarca yıl süren dostluk. Kimse yapılan iyiliği unutmaz.",
+   "work": "Güvenilir, titiz, parayla arası iyi. Artık işlemeyen yöntemi değiştirmekte ağır kalırlar.",
+   "clash": "Mal mülk ve haklı çıkmak. Kimse geri adım atmaz, kimse konuyu yeniden açmaz; sessizlik haftalarca sürebilir."
+  },
+  "taurus-gemini": {
+   "verdict": "Boğa huzur, İkizler yenilik ister; zodyakta komşudurlar, ortak yanları azdır, orta yolda buluşmaları gerekir.",
+   "love": "İkizler, Boğa'yı eğlendirir, Boğa da İkizler'in ayağını yere bastırır. Bir süre sonra Boğa tek bir net plan ister, İkizler planı iki kez değiştirir. Boğa yanında durarak, İkizler konuşarak sever. Boğa sıkı tuttukça İkizler hava ararsa olmaz.",
+   "friendship": "Dedikodulu uzun bir öğle yemeği için birebir. Boğa, İkizler'in geç kalmasından yorulur.",
+   "work": "Bağlantıyı İkizler bulur, işi Boğa bağlar. İkizler, Boğa'nın yerine getireceği sözü vermemelidir.",
+   "clash": "Güvenilirlik. İkizler unutur, şakaya vurur, geçer. Boğa ses etmez ama içindeki listeye yazar; o liste hiç kısalmaz."
+  },
+  "taurus-cancer": {
+   "verdict": "Boğa ile Yengeç birbirine çok yakışır: ikisi de yuva, sadakat ve gitmeyecek birini ister.",
+   "love": "Kimse acele etmez, duygu kendi kendine büyür. Boğa güven, Yengeç şefkat verir. Yemek yapar, para biriktirir, ev döşerler. İkisi için de önce aile gelir. Zorlayan şey ruh hâlidir: Yengeç kırılıp çekilir, Boğa fark etmez ya da geçer sanır.",
+   "friendship": "Sıcak ve uzun ömürlü. Birbirlerinin ailesini tanır, kötü günde ellerinde yemekle gelirler.",
+   "work": "İstikrarlı, dikkatli, güvenilir. İkisi de riskten kaçar, iyi bir fırsat elden gidebilir.",
+   "clash": "Yengeç ima eder, Boğa açıkça duymak ister. Boğa inatlaşır, Yengeç ağlar ya da susar, asıl mesele olduğu yerde kalır."
+  },
+  "taurus-leo": {
+   "verdict": "Boğa ile Aslan zor bir çifttir: lüksü seven ve eğilmeyen iki sabit irade.",
+   "love": "İkisi de güzelliği, iyi sofraları ve sadakati sever, bu onları bağlar. Ama Aslan alkış ve seyirci, Boğa evde bir akşam ister. Aslan, Boğa'yı sıkıcı, Boğa da Aslan'ı gösterişçi bulur. İhanetle değil, inatlaşmayla biter.",
+   "friendship": "Cömert hediyelerle birbirlerini şımartırlar. Aslan, Boğa'ya nasıl yaşayacağını söyleyince tatsızlık çıkar.",
+   "work": "Aslan parlamak, Boğa sonuç ister. Bölüşme adilse güçlüdürler, değilse birbirlerini kilitlerler.",
+   "clash": "Para ve gurur. Aslan etkilemek için harcar, Boğa israf görür. Aslan saygı bekler, Boğa emir almaz; ikisi de sonsuza kadar dayanabilir."
+  },
+  "taurus-virgo": {
+   "verdict": "Boğa ile Başak en iyi eşleşmelerdendir: az konuşan, çok yapan ve sözünü tutan iki toprak burcu.",
+   "love": "Yavaş ve oyunsuz başlar. Başak, Boğa'nın neye ihtiyacı olduğunu görür, Boğa da Başak'ın sinirlerini yatıştırır. Para anlayışları, düzenleri ve küçük günlük incelikleri ortaktır. Tutku görevlerin altında kalabilir, ikisi de hissettiğini söylemeyi unutur.",
+   "friendship": "Pratik ve güvenilir: birbirlerinin taşınmasına yardım eder, bir daha lafını etmezler.",
+   "work": "İş teslim eden bir ekip. Ayrıntıya Başak, uzun vadeye Boğa bakar.",
+   "clash": "Başak eleştirir, Boğa dinlemeyi bırakır. Çoğu zaman alışkanlıklardır: nasıl katlanır, nasıl pişer, ne kadar sürer."
+  },
+  "taurus-libra": {
+   "verdict": "Boğa da Terazi de Venüs'e bağlıdır, güzelliği sever; ama günlük hayatta istedikleri farklıdır.",
+   "love": "Çekicilik, zevk ve güzel bir akşam yemeği onları buluşturur. Sonra Terazi davet, insan ve sohbet, Boğa iki kişi ve bir koltuk ister. Boğa karar bekler, Terazi tartar. Boğa sahiplenir, Terazi de biraz fazla tatlı davranırsa yürümez.",
+   "friendship": "Alışveriş, sergi ve restoran için ideal. Ciddi bir yardım gerekince Boğa daha kolay gelir.",
+   "work": "Tasarımla ilgili her işte iyidirler. Terazi herkese sorar, Boğa çoktan karar vermiştir.",
+   "clash": "Açıklık. Terazi \"sen nasıl istersen\" der, sonra bozulur. Boğa sözü söylendiği gibi alır ve kandırılmış hisseder."
+  },
+  "taurus-scorpio": {
+   "verdict": "Boğa ile Akrep çekimi güçlü karşıtlardır: aynı sadakat, aynı inat, bambaşka derinlikler.",
+   "love": "Bedensel çekimleri zodyağın en güçlülerindendir. Boğa sakinlik, Akrep yoğunluk verir. İkisi de her şeyi ve sonsuza kadar ister. Bedeli kıskançlıktır, ikisi de sıkı tutar. Güven gidince kimse unutmaz; son, uzun ve acı olur.",
+   "friendship": "Az söz, tam sadakat. İhanet bitirir, ikinci şans yoktur.",
+   "work": "Parada ve uzun projelerde güçlüler. Kimse yetkiyi gönüllü bırakmaz.",
+   "clash": "Sahiplenme ve sırlar. Akrep kazar, Boğa kapıyı kapatır. Akrep altta yatanı konuşmak ister, Boğa altta bir şey olmadığını söyler."
+  },
+  "taurus-sagittarius": {
+   "verdict": "Boğa yuva kurar, Yay bavul toplar; birbirlerinden hoşlanırlar ama ortak zeminleri yok denecek kadar azdır.",
+   "love": "Yay, Boğa'yı güldürür, Boğa da Yay'a dönecek bir yer verir. Ama biri ev, diğeri bilet parası biriktirir. Boğa yalnız bırakılmış, Yay bağlanmış hisseder. Gerçek özgürlük ve sağlam sözlerle olabilir, ikisini birden az kişi başarır.",
+   "friendship": "Sofra ya da tatil için iyi. Boğa her hafta telefon beklememelidir.",
+   "work": "Yay büyük düşünür, Boğa kaça mal olacağını sorar. Kimse üstüne alınmazsa faydalıdır.",
+   "clash": "Özgürlük ile güvenlik. Yay kararını başka bir yerden telefonla bildirir, Boğa hafta sonunu planlamıştır. Bir sonraki de farklı olmaz."
+  },
+  "taurus-capricorn": {
+   "verdict": "Boğa ile Oğlak çok iyi bir eşleşmedir: gerçek bir şey isteyen ve bunun için çalışmaya hazır iki toprak burcu.",
+   "love": "Söze değil yapılana güvenirler. Oğlak planlar, Boğa hayatı güzelleştirir. Ev, birikim ve isim yaparlar. Boğa, Oğlak'a dinlenmeyi öğretir. Zayıf nokta iştir: Oğlak geç kalır, Boğa bekler, sıcaklık kavgasız soğur.",
+   "friendship": "Mesafeli ama sağlam. Para ve mülk işlerini birbirlerine sorar, öğüdü de tutarlar.",
+   "work": "En iyi iş ortaklıklarından. Yavaş büyür, batmazlar.",
+   "clash": "Zaman. Boğa akşamı ister, Oğlak'ın bir işi daha vardır. Alışkanlığa dönene kadar ikisi de ses çıkarmaz."
+  },
+  "taurus-aquarius": {
+   "verdict": "Boğa ile Kova zor bir çifttir: biri denenmiş olana güvenir, diğeri onu değiştirmek ister.",
+   "love": "Başta yabancı olan çeker. Sonra Boğa yakınlık ve alışkanlık, Kova mesafe ve sürpriz ister. Boğa tek bir insanı sever, Kova insanlığı sever ve yemeğe geç kalır. İkisi de inatçıdır. Ancak ayrı dünyalar ve büyük bir saygıyla sürer.",
+   "friendship": "İlginç ama küçük dozlarda. Kahve soğuyana kadar ilke tartışırlar.",
+   "work": "Kova icat eder, Boğa kullanılır hâle getirir; tartışmaya dayanabilirlerse.",
+   "clash": "Değişim. Kova mobilyaların yerini değiştirip buna ilerleme der, Boğa eski yerine koyar. İkisi de diğerinin haklı olabileceğine inanmaz."
+  },
+  "taurus-pisces": {
+   "verdict": "Boğa ile Balık birbirine yakışır: biri sağlam zemin, diğeri şefkat ve hayal gücü verir.",
+   "love": "Balık, Boğa'yı yumuşatır, Boğa da Balık'ı karmaşadan korur. Müzik, dokunmak ve sessizlik ikisine de iyi gelir. Pek bağırılmaz. Balık bir sorunu saklar ya da para elinden kayar da Boğa geç öğrenirse zorlaşır.",
+   "friendship": "Yumuşak ve vefalı. Balık dinler, Boğa elle tutulur biçimde yardım eder.",
+   "work": "Sezgi Balık'ta, yöntem Boğa'da. Sanat, yemek ve bakım işlerinde iyi bir ikili.",
+   "clash": "Gerçekler. Boğa tam olarak bilmek ister, Balık kırmamak için bulanık konuşur. Boğa'yı en çok kıran da o bulanıklıktır."
+  },
+  "gemini-gemini": {
+   "verdict": "İki İkizler'in sohbeti hiç bitmez; ama birinin faturayı ödemesi ve söylediğinin arkasında durması gerekir.",
+   "love": "Hafif, esprili ve hızlıdır. Mesajlarda satır aralarını okur, aynı şeylere gülerler. İkisi de değişiklik ister ve verir. Eksik olan dayanaktır: ağır konuşmayı kimse istemez, tek evde dört ayrı ruh hâli yaşar.",
+   "friendship": "Bitmeyen sohbet, paylaşılan sırlar, birkaçı da başkasına geçmiş. Asla sıkıcı değil.",
+   "work": "Fikirde, metinde, çevrede parlaklar. On iş başlar, ikisi biter.",
+   "clash": "Kim ne dedi. İkisi de sözü iyi evirip çevirir, ikisi de fikir değiştirir; sonunda tartışmanın nasıl başladığını kimse hatırlamaz."
+  },
+  "gemini-cancer": {
+   "verdict": "İkizler kafasında, Yengeç duygularında yaşar; zodyakta yan yanadırlar, konuşurken sık sık birbirlerini ıskalarlar.",
+   "love": "Yengeç, İkizler'i çok tatlı bulur, İkizler de kendini bakılmış hisseder. Sonra Yengeç \"beni seviyor musun\" diye sorar, İkizler şakayla cevap verir. Biri dışarı çıkmak, diğeri evde kalmak ister. Yengeç yapışır, İkizler yarım cevap verirse kopar.",
+   "friendship": "İkizler, Yengeç'in neşesini yerine getirir, Yengeç de onun doğum gününü unutmaz. Sırlar Yengeç'te daha güvendedir.",
+   "work": "İnsanlarla İkizler, bakım isteyen işle Yengeç ilgilenir. Eleştiri yumuşak söylenmelidir.",
+   "clash": "Hafiflik. İkizler, Yengeç için kutsal olan bir şeyle dalga geçer. Hava bozulur, İkizler \"ne dedim ki şimdi\" der, daha da bozulur."
+  },
+  "gemini-leo": {
+   "verdict": "İkizler ile Aslan iyi anlaşır: biri espriyi, diğeri sahneyi getirir, ikisi de kalabalığı sever.",
+   "love": "Aslan eğlendirilmeyi, İkizler de Aslan'ın sıcaklığını sever. Gezer, güler, birbirleriyle hava atarlar. Aslan sadıktır ve tek olmak ister, İkizler herkesle sohbet eder. İkizler iltifatı unutursa Aslan onu başka yerde arar.",
+   "friendship": "Her davetin kalbi. Hesabı Aslan öder, hikâyeyi İkizler anlatır.",
+   "work": "Medyada, satışta, etkinlikte güçlüler. Aslan yönetir, konuşmayı İkizler yazar.",
+   "clash": "Saygı. İkizler başkalarının önünde Aslan'la ilgili bir şaka yapar. İkizler'e göre komikti, Aslan'a göre ihanetti."
+  },
+  "gemini-virgo": {
+   "verdict": "İkizler ile Başak, Merkür'ü ve keskin zekâyı paylaşır; ama biri ayrıntıyla oynar, diğeri ondan çeker.",
+   "love": "Sohbet mükemmeldir, zaten öyle başlar. Sonra Başak düzen ve belli bir saat ister, İkizler her yere bardak bırakır ve geç kalır. İkizler gözetlendiğini, Başak işin üstüne kaldığını hisseder. İki taraflı kusur aramayla biter.",
+   "friendship": "Kitap, haber ve başkaları hakkında eleştiri alışverişi yaparlar. Başak dertlenir, İkizler oyalar.",
+   "work": "Metinde ve analizde çok iyiler; Başak kontrol eder, İkizler bunu kabul ederse.",
+   "clash": "Kesinlik. İkizler \"sekiz gibi\" der, Başak sekize beş kaladan beri orada bekliyordur. Laf oradan her şeye uzar."
+  },
+  "gemini-libra": {
+   "verdict": "İkizler ile Terazi en hafif, en iyi eşleşmelerdendir: konuşan, gülen, birbirini pek kırmayan iki hava burcu.",
+   "love": "Dakikalar içinde birbirlerinden hoşlanırlar. Kültür, arkadaşlar, yolculuk, uzun sohbetler: her şey ortaktır. Kimse ağır ya da kıskanç değildir. Kaçtıkları, işin tatsız yanıdır. Kararlar, para ve gerçek üzüntü, biri gelip toplayana kadar masada kalır.",
+   "friendship": "Sosyal ve ince. Arkadaşları aynıdır, haklarında her şeyi bilirler.",
+   "work": "İnsanlarla araları çok iyi. İkisi de iki tarafı gördüğü için karar hiç çıkmaz.",
+   "clash": "Pek kavga etmezler, sorun da budur. Terazi alınır ama söylemez, İkizler fark eder ve konuyu değiştirir."
+  },
+  "gemini-scorpio": {
+   "verdict": "İkizler yüzeyde gezer, Akrep dalar; birbirlerini büyülerler ama ayrı katlarda yaşarlar.",
+   "love": "Akrep, İkizler'in gerçekte kim olduğunu bilmek ister, İkizler bilmece olmaktan keyif alır. Sonra Akrep ya hep ya hiç der, İkizler ise ortasını istemiştir. Akrep zararsız bir mesajı kanıt sayar. Sessiz bittiği azdır: biri sorgulanmış, diğeri aldatılmış hisseder.",
+   "friendship": "İnsanlar ve niyetler üzerine ilginç sohbetler. Akrep az anlatır, İkizler'in çok anlattığını da fark eder.",
+   "work": "Araştırmada iyiler: biri sorar, biri kazar. Güven önce kazanılmalıdır.",
+   "clash": "Doğruluk. İkizler işler kolay yürüsün diye yuvarlar, Akrep boşluğu hemen bulur. Akrep için küçük yalan da yalandır."
+  },
+  "gemini-sagittarius": {
+   "verdict": "İkizler ile Yay birbirinden keyif alan karşıtlardır: ikisi de meraklı ve yerinde duramaz; biri bilginin, diğeri anlamın peşindedir.",
+   "love": "Yolda ya da bir tartışmada tanışır, bir daha susmazlar. İkisi de özgürlük ister ve verir. Hayat art arda planlardır. Kimse kalmazsa yürümez: ikisi de görevi sevmez, her biri diğerinin ciddileşmesini bekler.",
+   "friendship": "Harika yol arkadaşları. Saatlerce karşı çıkar, dost ayrılırlar.",
+   "work": "Eğitimde, medyada, satışta canlılar. Teslim tarihi için dışarıdan yardım gerekir.",
+   "clash": "Yay vaaz verir, İkizler vaazı didik didik eder. Biri abartır, diğeri düzeltir; sonunda ikisi de doğruya alınır."
+  },
+  "gemini-capricorn": {
+   "verdict": "İkizler hafife alır, Oğlak ciddiye; emek vermezlerse birbirlerine zor katlanırlar.",
+   "love": "Oğlak, İkizler'i eğlenceli, İkizler de Oğlak'ın ağırbaşlılığını etkileyici bulur. Sonra sorular gelir: bu nereye gidiyor, kim ödüyor, neden geç kaldın. İkizler sınavdaymış gibi, Oğlak oyalanmış gibi hisseder. İkizler güvenilir olur, Oğlak gülmeyi öğrenirse tutar.",
+   "friendship": "Yakın dosttan çok tanıdıktırlar. Oğlak işe yarar öğüt verir, İkizler unutur.",
+   "work": "Özel hayattan iyi yürür: İkizler satar, Oğlak düzenler. İmzayı atan Oğlak olmalıdır.",
+   "clash": "Ciddiyet. İkizler sorunu hafife alır, Oğlak bir akşamdan plan çıkarır. Her biri diğerinin meseleyi kaçırdığını düşünür."
+  },
+  "gemini-aquarius": {
+   "verdict": "İkizler ile Kova birbirini çok iyi anlar: hızlı, özgür ve her şeyi merak eden iki hava burcu.",
+   "love": "Dostluk olarak başlar, üstüne aşk eklenir, dostluk kalır. Açıklamaya da denetime de gerek duymazlar. Ev fikir, cihaz ve insan doludur. İnce kalan duygudur: ikisi de üzüntüsünü göstermek yerine açıklar, kibarca uzaklaşabilirler.",
+   "friendship": "Zodyağın en iyilerinden. Birbirlerinin cümlesini tamamlarlar.",
+   "work": "Yaratıcı ve hızlı. Hesabı topraktan biri tutmalıdır.",
+   "clash": "Kova bir ilkeye tutunur, İkizler eğlencesine taraf değiştirir. Kova alaya alındığını düşünür. İkisi de dram sevmediği için çabuk geçer."
+  },
+  "gemini-pisces": {
+   "verdict": "İkizler ile Balık zor bir çifttir: biri söz ister, diğeri sözsüz anlaşılmak.",
+   "love": "İkisi de değişken ve hayal doludur, birbirlerini bununla etkilerler. Sonra Balık teselli arar, çözümleme bulur. İkizler cevap bekler, bir iç çekiş alır. Kimse diğerine dayanak olmaz. Kimsenin düzeltmediği yanlış anlamalarla biter.",
+   "friendship": "Film, müzik ve hayal kurmak için iyi. Kötü günlerde Balık'a daha sıcak biri gerekir.",
+   "work": "Birlikte yaratıcı ama dağınıklar. Randevular arada kaybolur.",
+   "clash": "Duygular. İkizler sebep sorar, Balık'ın sebebi yoktur, yalnızca hissi vardır. İkizler daha çok konuşur, Balık daha az; ikisi de yalnız kalır."
+  },
+  "cancer-cancer": {
+   "verdict": "İki Yengeç ikisinin de özlediği yuvayı birbirine verir, birbirinin moralsizliğini de kapar.",
+   "love": "Tek söz etmeden anlaşıldıklarını hissederler. Hayatlarını aile, anılar, mutfak ve yakınlık doldurur. Kimse daha iyi bakmaz. Ama biri çökünce ikisi de çöker, kimse kimseyi çıkarmaz. Eski kırgınlıkları ikisi de saklar, kötü günde sayar.",
+   "friendship": "Kardeş gibidirler. Birbirlerinin çocukluk hikâyelerini ezbere bilirler.",
+   "work": "Şefkatli ve ekibine sadık. Zor kararlar ertelenir.",
+   "clash": "Kim daha çok kırıldı. İkisi de çekilip gelinip alınmayı bekler, o yüzden kimse gelmez. Aileler de söz sahibi olmak ister."
+  },
+  "cancer-leo": {
+   "verdict": "Yengeç şefkat, Aslan hayranlık ister; ikisi de cömerttir ama istedikleri başkadır.",
+   "love": "Aslan korur, Yengeç bakar, evleri sıcak olabilir. Aslan çıkıp görünmek, Yengeç dar bir çevre ister. Yengeç her şeyi sessizce verir, kimse yüksek sesle söylemediği için Aslan fark etmez. İkisi de daha çok verdiğini düşününce biter.",
+   "friendship": "Vefalı, aile gibi. Aslan hikâye anlattığı kadar soru da sormalıdır.",
+   "work": "Önde Aslan, arkada Yengeç. Aslan, Yengeç'in payını adıyla söylemelidir.",
+   "clash": "İlgi. Aslan kırılınca yükselir, Yengeç susar. Aslan sessizliği surat asmak, Yengeç yüksek sesi soğukluk sanır."
+  },
+  "cancer-virgo": {
+   "verdict": "Yengeç ile Başak iyi gider: ikisi de başkasına bakar, biri yüreğiyle, diğeri elleriyle.",
+   "love": "Küçük iyiliklerden doğar. Başak ilaç getirir, Yengeç çorba pişirir. İkisi de önce çekingen, sonra sadıktır. Derli toplu, korunaklı bir yuva kurarlar. Tehlike eleştiridir: Başak yardım etmek ister, Yengeç \"yeterince iyi değilsin\" duyar.",
+   "friendship": "Sessiz ve güvenilir. Birbirleri için kaygılanır, bunu da söylerler.",
+   "work": "Dikkatli, ağzı sıkı, titiz. Bakım, sağlık ve idare işlerinde iyidirler.",
+   "clash": "Küçük bir şey üzerine bir söz. Başak bir durumu söyler, Yengeç reddedildiğini hisseder. Başak bu kez aynı durumu daha ayrıntılı açıklar."
+  },
+  "cancer-libra": {
+   "verdict": "Yengeç ile Terazi zor bir eşleşmedir: biri derinlik ve aile, diğeri uyum ve kalabalık ister.",
+   "love": "İkisi de nazik ve kavgayı sevmez, bu yüzden yumuşak başlar. Sonra Yengeç güçlü duygular gösterir, Terazi kibarlaşır. Terazi iki kişi çıkmak, Yengeç iki kişi evde kalmak ister. Terazi soğuk, Yengeç ağır görünür. Çok şey söylenmeden biter.",
+   "friendship": "Hoş, biraz resmî. Yengeç daha çok bağlılık, Terazi daha az dram isterdi.",
+   "work": "İkisi de başlamayı sever, ikisi de hayır demeyi sevmez. Tatsız telefonu birinin etmesi gerekir.",
+   "clash": "Terazi adil olmak ister, karşı tarafa da. Yengeç ise tartmadan kendi yanında duran birini ister."
+  },
+  "cancer-scorpio": {
+   "verdict": "Yengeç ile Akrep en derin eşleşmelerdendir: her şeyi hisseden ve bırakmayan iki su burcu.",
+   "love": "Birbirlerini hemen sezerler. Yengeç güven, Akrep adanmışlık verir. Bağ yakın, gizli ve tutkuludur. Onları neyin tuttuğunu az kişi anlar. Karanlık yanı sahiplenmedir: ikisi de kıskanır, ikisi de unutmaz, kavga doğrudan yaraya gider.",
+   "friendship": "Kimsenin bilmediğini birbirlerine anlatırlar. Orada da kalır.",
+   "work": "Sezgileri iyi, sadakatleri büyük. Geri kalan herkesten şüphelenirler.",
+   "clash": "Eski yaralar. Akrep tam yerine vurur, Yengeç suçlu hissettirir. İkisi de neyin acıttığını bilir, o yüzden zamanında durmaları gerekir."
+  },
+  "cancer-sagittarius": {
+   "verdict": "Yengeç eve dönmek, Yay dışarı çıkmak ister; sıcaklık vardır ama hayatları birbirine uymaz.",
+   "love": "Yay kahkaha, Yengeç şefkat getirir. Yengeç kısa sürede ne zaman görüşeceklerini sorar, Yay henüz bilmiyordur. Yay'ın dürüst sözleri ağır gelir. Yengeç terk edilmiş hisseder, Yay suçluluk duyar ve daha da gecikir. Sağlam alışkanlıklar olmadan sürmez.",
+   "friendship": "İki tarafta da neşe var. Yengeç telefon başında beklememelidir.",
+   "work": "Yay kapıları açar, Yengeç müşteriyi tutar. İncelik bitmeyen bir konudur.",
+   "clash": "Yumuşatılmamış dürüstlük. Yay düşündüğünü söyler ve bunu erdem sayar. Yengeç onu on yıl daha duyar."
+  },
+  "cancer-capricorn": {
+   "verdict": "Yengeç ile Oğlak birbirini tamamlayan karşıtlardır: biri yuvayı kurar, diğeri ayakta tutar.",
+   "love": "Yengeç, Oğlak'ı yumuşatır, Oğlak da Yengeç'e dayanak olur. İkisi de aileyi ve görevi ciddiye alır, sık sık evliliğe gider. Eksik olan duygudur: Yengeç konuşmak ister, Oğlak işe gider. Konuşulmazsa şefkatsiz ama iyi işleyen bir eve döner.",
+   "friendship": "Zor günde birbirlerine güvenirler. Oğlak iş yaparak, Yengeç dinleyerek yardım eder.",
+   "work": "Birlikte güçlüler: Yengeç insanı, Oğlak hedefi bilir.",
+   "clash": "İş ile ev. Oğlak para kazanmayı sevgi sayar, Yengeç nerede kaldığını sorar. İkisi de haklıdır, ikisi de yorgun."
+  },
+  "cancer-aquarius": {
+   "verdict": "Yengeç yakın, Kova uzaktır; sürekli birbirlerine tercüme yapmaları gerekir.",
+   "love": "Kova, Yengeç'i dokunaklı, Yengeç de Kova'yı büyüleyici bulur. Sonra Yengeç'e sarılmak gerekir, eline bir teori geçer. Kova'ya boş bir akşam gerekir, karşısına bir soru çıkar. Kimsenin niyeti kötü değildir. Yakınlık ve mesafe tahmin edilmeden konuşulursa yürür.",
+   "friendship": "Kova herkesin yanındadır, Yengeç özel olmak ister. Dostça ve gevşek kalır.",
+   "work": "Yengeç insanı, Kova sistemi düşünür. Birlikte epey işe yararlar.",
+   "clash": "Duygu ile akıl. Kova \"mantıklı ol\" der ve akşam orada biter. Yengeç ağlar, Kova geçmesini bekler."
+  },
+  "cancer-pisces": {
+   "verdict": "Yengeç ile Balık harika uyuşur: birbirini teselli eden, az söze ihtiyaç duyan iki su burcu.",
+   "love": "Şefkatli, romantik ve duygu doludur. Yengeç bakar, Balık kendini bütünüyle verir. Aynı şeyleri hayal ederler. Eksik olan sağlam zemindir: hayat zorlaşınca biri kabuğuna, diğeri hayallere saklanır, bankadan gelen mektup açılmadan kalır.",
+   "friendship": "Yakın ve bağışlayıcı. Aynı filmlerde ağlarlar.",
+   "work": "Yardım ve yaratıcılık isteyen işlerde çok iyiler. Birinin hayır diyebilmesi gerekir.",
+   "clash": "Açık savaş nadirdir. Yengeç alınır, Balık neden olduğunu bilmeden her şey için özür diler, sebep sonra geri gelir."
+  },
+  "leo-leo": {
+   "verdict": "İki Aslan ihtişam ve rekabet içinde yaşar; tahtta iki kişilik yer varsa yürür.",
+   "love": "Birbirlerini hemen tanır, birbirleriyle gurur duyarlar. Tutku, hediyeler, davetler, sadakat: hiçbiri yarım değildir. Sonra aynı akşam ikisi de hayranlık bekler. Kimin kime hayran olduğu her şeyi belirler. Sevginin daha taşıyacağını kırık gurur bitirebilir.",
+   "friendship": "Cömert ve gösterişli. Başkalarının yanında birbirlerini över, baş başa yarışırlar.",
+   "work": "Çekici iki lider. Her birine ayrı bir sahne gerekir.",
+   "clash": "Kim daha önemli. İkisi de bağırır, ikisi de yaralanır, ikisi de kimsenin dilemediği o büyük özrü bekler."
+  },
+  "leo-virgo": {
+   "verdict": "Aslan büyük resmi, Başak küçük yazıları görür; yan yana sık sık anlaşılmadıklarını hissederler.",
+   "love": "Aslan kendisine bakılmasını, Başak da Aslan'ın özgüvenini sever. Ama Başak az över, çok düzeltir; Aslan ise övgüyle yaşar. Aslan bol bol verir, Başak kaça olduğunu sorar. Aslan teşekkür eder, Başak aferin derse tutabilir.",
+   "friendship": "Başak, Aslan'ın işine yarar, Aslan da Başak'ı güldürür. İki taraftan saygı ister.",
+   "work": "Aslan sunar, Başak hazırlar. Başak'ın adı anıldıkça kusursuz.",
+   "clash": "Eleştiri. Başak geçerken bir hatayı söyler, Aslan bütün kişiliği için hüküm duyar. Artık konu o hata değildir."
+  },
+  "leo-libra": {
+   "verdict": "Aslan ile Terazi gösterişli, sosyal bir çifttir: birbirlerine iltifat eder, bunu içten yaparlar.",
+   "love": "Aslan kur yapar, Terazi keyfini çıkarır. İkisi de güzelliği, davetleri ve romantizmi sever, insanlar onları yanında ister. Terazi, Aslan'ın öfkesini yumuşatır. Aslan her şeye karar verir, Terazi gülümseyip katılmaz ve bunu bir arkadaşına anlatırsa sorun çıkar.",
+   "friendship": "Hoş bir ikili. Birbirleri için süslenirler.",
+   "work": "Dışarıda güçlüler: Aslan inandırır, Terazi bağ kurar. Evrak işini ikisi de sevmez.",
+   "clash": "Kararsızlık ile emir. Aslan ikisi adına sipariş verir, Terazi düşünmek istemiştir. Terazi bunu söylemez, Aslan da soğuk havaya şaşar."
+  },
+  "leo-scorpio": {
+   "verdict": "Aslan ile Akrep zor ve tutkulu bir çifttir: iki gururlu irade, biri açıkça, diğeri gizlice yönetir.",
+   "love": "Çekim büyüktür, mücadele de. Aslan tapılmak, Akrep kendisine tümüyle güvenilsin ister. Aslan her şeyi gösterir, Akrep bir şeyin saklı olduğunu gösterir. İki tarafta da sadakat güçlüdür. Kırılırsa bir daha onarılmaz.",
+   "friendship": "Rahatlıktan çok saygı. Birbirleri için ateşe girerler ama birlikte tatile çıkmazlar.",
+   "work": "Ortak amaçla dev bir güç. Amaç yoksa iktidar savaşı.",
+   "clash": "Denetim. Aslan sesini yükseltir, Akrep alçaltır. Akrep, Aslan'ın zayıf yerini, gururunu bilir ve öfkelenince rahat bırakmaz."
+  },
+  "leo-sagittarius": {
+   "verdict": "Aslan ile Yay muhteşem bir eşleşmedir: neşeli, cesur ve büyük yaşamayı seven iki ateş burcu.",
+   "love": "Birbirlerini büyütürler. Aslan sıcaklık, Yay uzak ufuklar getirir. Gezer, kutlar, çabuk affederler. Ama Aslan bir numara olmak ister, Yay bunu göstermeyi ara sıra unutur. O zaman fazladan bir şaka, gerekenden çok acıtır.",
+   "friendship": "Eğlenceli, cömert, kıskançlıksız. Birlikte fazla para harcarlar.",
+   "work": "İnsanları coştururlar. Rakamlara ayağı yere basan biri bakmalı.",
+   "clash": "İncelik. Yay, konuşmanın uzun sürdüğünü yüksek sesle söyler. Aslan herkesin önünde güler, eve kadar tek kelime etmez."
+  },
+  "leo-capricorn": {
+   "verdict": "Aslan parlamak, Oğlak başarmak ister; ikisi de yükseğe bakar ama yolları öyle farklıdır ki sürekli uyum gerekir.",
+   "love": "Birbirlerini etkilerler: konum, irade, ağırlık. Evde Aslan sıcak söz ister, Oğlak bunda cimridir. Aslan kutlar, Oğlak biriktirir. Aslan sevilmediğini, Oğlak değerinin bilinmediğini hisseder. Ortak bir hedef ve arada bir tatil varsa sürer.",
+   "friendship": "Resmî ama sadık. Birbirlerini önemli insanlarla tanıştırırlar.",
+   "work": "Yüz Aslan, omurga Oğlak. İkisi de kabul ederse güçlü bir şirket.",
+   "clash": "Para ve takdir. Oğlak, Aslan'a savurgan, Aslan da Oğlak'a cimri der. Kimse aslında yalnızca övülmek istediğini söylemez."
+  },
+  "leo-aquarius": {
+   "verdict": "Aslan ile Kova karşıttır: biri özel olmak, diğeri herkesin özel olmasını ister; onları çeken de budur.",
+   "love": "Kova'da eksik olan sıcaklık Aslan'da, Aslan'ın öğrenmesi gereken mesafe Kova'dadır. Heyecanlıdır, hiç sıradan olmaz. Ama Aslan adanmışlık ister, Kova herkese aynı davranır. Aslan çoktan biri gibi hissettiği an ateş söner.",
+   "friendship": "Canlandırıcı. Kova, Aslan'dan etkilenmeyen az kişiden biridir, Aslan da buna saygı duyar.",
+   "work": "Aslan yönetir, Kova yeniler. İkisi de kendi fikrinde inat eder.",
+   "clash": "Aslan olay çıkarır, Kova ilgiyle izler. Aslan için ciddiye alınmamaktan büyük hakaret yoktur."
+  },
+  "leo-pisces": {
+   "verdict": "Aslan sahnedir, Balık rüya; başlangıcı tatlı, günlük hayatı yorucudur.",
+   "love": "Balık hayran olur, Aslan korur, ikisi de romantiktir. Sonra Balık'a sessizlik, Aslan'a kalabalık gerekir. Aslan açık ve yüksek konuşur, Balık çekilip her şeyin yolunda olduğunu söyler. Aslan inanır. Aslan iki kez sorar, Balık dürüst cevap verirse tutar.",
+   "friendship": "Aslan'ın başkalarının görmediği yumuşak yanını Balık anlar.",
+   "work": "Sanatta iyiler: Balık yaratır, Aslan dünyaya gösterir.",
+   "clash": "Azar azar verilen gerçek. Balık, Aslan'ı üzecek şeyi saklar, Aslan öğrenir ve olanın kendisine değil, saklanmasına kızar."
+  },
+  "virgo-virgo": {
+   "verdict": "İki Başak kusursuz bir ev ve sert bir mahkeme yürütür; hata yapmaya izin vermeleri gerekir.",
+   "love": "Söylenmeyende anlaşırlar: düzen, sağlık, güvenilirlik. Sevgi yapılan işte görünür. Kimse randevu unutmaz. Ama ikisi de her kusuru görür, kendindekini de, kaygı kaygıya eklenir. Şefkatin takvimde yeri olmazsa atlanır.",
+   "friendship": "Dürüst ve faydalı. Birbirlerinin özgeçmişini düzeltirler.",
+   "work": "Hatasız; bir kez daha kontrol edildiği için de geç.",
+   "clash": "Doğrusu nasıl yapılır. İkisinin de yöntemi, ikisinin de gerekçesi vardır; konu ise yalnızca bulaşık makinesidir."
+  },
+  "virgo-libra": {
+   "verdict": "Başak doğru, Terazi hoş olsun ister; birbirlerine kibardırlar, tam açık oldukları azdır.",
+   "love": "Terazi rahatlık, Başak düzen getirir. İkisi de zevkli ve görgülüdür. Sonra Başak yanlış olanı söyler, Terazi bunu kaba bulur. Terazi işleri karara bağlamaz, sonunda yapan Başak olur. Fırtınayla değil, serin bir nezaketle biter.",
+   "friendship": "Görgülü ve düşünceli. Başak yardım eder, Terazi havayı yumuşatır.",
+   "work": "Hizmet ve tasarımda iyiler. Başak daha çok yapar ve bunun farkındadır.",
+   "clash": "Terazi \"fark etmez\" der, Başak fark ettiğini bilir. Biri huzur, diğeri çözüm ister, sırayla sinirlenirler."
+  },
+  "virgo-scorpio": {
+   "verdict": "Başak ile Akrep iyi gider: ikisi de dikkatle bakar, az konuşur ve söylediğinde ciddidir.",
+   "love": "Güven yavaş gelir, sonra tutar. Akrep, Başak'ın düzenine derinlik katar, Başak da Akrep'in fırtınalarını dindirir. İkisi de dar çevre ister. Tehlike kusur gören gözdedir: Başak eleştirir, Akrep kurcalar, kötü günde ikisi de fazlasını biliyordur.",
+   "friendship": "Ağzı sıkı ve sadık. Yan yana susabilirler.",
+   "work": "Araştırma, finans ve tıpta çok iyiler. Gözlerinden bir şey kaçmaz.",
+   "clash": "Güvensizlik. Başak olguyu, Akrep niyeti sorar. Küçük bir tutarsızlık bir akşamlık sorguya yeter."
+  },
+  "virgo-sagittarius": {
+   "verdict": "Başak ile Yay zor bir çifttir: biri yolculuğu planlar, diğeri çoktan yola çıkmıştır.",
+   "love": "Başta ne kadar farklı olduklarına gülerler. Başak özgürlüğe, Yay bilgiye hayran olur. Sonra faturalar ortada durur, Yay hallolur der. Günlük yük Başak'a kalır, Başak sertleşir. Yay okul çocuğu gibi hisseder ve gider.",
+   "friendship": "Kitaplar ve ülkeler üzerine güzel sohbetler. Dakiklik yaralı konudur.",
+   "work": "Ufuk ile titizlik birbirini tamamlardı; ama her biri diğerinin payını önemsiz bulur.",
+   "clash": "Abartı. Yay \"hep\" ve \"hiç\" der, Başak tam olarak ne zaman diye sorar. Cümlenin ne anlatmak istediğini kimse dinlemez."
+  },
+  "virgo-capricorn": {
+   "verdict": "Başak ile Oğlak çok iyi bir eşleşmedir: işe, düzene ve tutulan söze değer veren iki toprak burcu.",
+   "love": "Fırtına yok ama zemin sağlam. Planlar, biriktirir, birbirlerinin yanında dururlar. Her biri sonunda güvenebileceği birini bulur. Görev her şeyi yuttuğunda yoksullaşır: yatakta yarının işlerini konuşan iki yorgun insan.",
+   "friendship": "Saygı üzerine kurulu. Yardım istenmeden gelir.",
+   "work": "En yetenekli ekiplerden biri. Durmayı öğrenmeleri gerekir.",
+   "clash": "Nadiren gürültülü. Oğlak tek başına karar verir, Başak içindeki hatayı bulur. Acıtan ses tonudur, iki tarafta da kuru ve resmî."
+  },
+  "virgo-aquarius": {
+   "verdict": "Başak ayrıntıyı, Kova dünyayı düzeltir; sohbet zekice, ortak bir günlük hayat ise yok gibidir.",
+   "love": "İkisi de hissetmeden önce düşünür, buluştukları yer orasıdır. Sonra Kova bir fikir yüzünden yemeği unutur. Başak evde kural ister, Kova kuralı ilke olarak bozar. Kimse \"seni özledim\" demez, her biri diğerinin umursamadığına inanır.",
+   "friendship": "Tartışma ve sıra dışı projeler için iyi. Yakınlık az.",
+   "work": "Bilimde ve teknolojide güçlüler: Kova tasarlar, Başak sınar.",
+   "clash": "Alışkanlıklar. Başak'ın bir sistemi vardır, Kova kahvaltıda onu sorgular. Başak kahvaltı istemiştir, sistemler üzerine tartışma değil."
+  },
+  "virgo-pisces": {
+   "verdict": "Başak ile Balık birbirini iyileştiren karşıtlardır: biri rüyaya düzen, diğeri düzene rüya getirir.",
+   "love": "Balık, Başak'a bırakmayı öğretir, Başak da Balık'a dayanak olur. İkisi de emek vererek sever, birbirlerine naziktirler. Başak eğitmeye, Balık kaçmaya başlayınca zorlaşır. O zaman biri öğretmen, diğeri kötü öğrenci olur.",
+   "friendship": "Karşılıksız. Hastalanınca birbirlerine bakarlar.",
+   "work": "Şifa, yardım ve sanatta iyiler. Ajandayı Başak tutar.",
+   "clash": "Gerçeklik. Başak olguları sıralar, Balık bir duyguyla cevap verir. Başak işle baş başa kaldığını, Balık hiçbir zaman yetmediğini hisseder."
+  },
+  "libra-libra": {
+   "verdict": "İki Terazi uyum ve zarafet içinde yaşar, bir şeye karar vermeye ise sıra gelmez.",
+   "love": "Kibar, romantik, düşünceli: kimse sofradan diğerinden önce kalkmaz. Aynı güzel şeyleri sever, her yerde sevilirler. Ama ikisi de tatsız olandan kaçar, sorunların üstü gülümsemeyle örtülür. Bir gün ikisinin de bir yıldır mutsuz olduğu ortaya çıkar.",
+   "friendship": "Çok hoş. Başkalarının ilişkilerini saatlerce konuşurlar.",
+   "work": "Diplomatik ve sevilen bir ikili. Tarihi dışarıdan biri koymalı.",
+   "clash": "Kavga yok gibidir, yalnızca serin bir hava vardır. Her biri nezaketten diğerinin başlamasını bekler."
+  },
+  "libra-scorpio": {
+   "verdict": "Terazi hafiflik, Akrep her şeyi ister; çekim gerçektir, yanlış anlama da.",
+   "love": "Akrep, Terazi'nin çekiciliğine, Terazi de Akrep'in yoğunluğuna tutulur. Sonra Akrep onun kim olduğunu sorar, Terazi ise yalnızca nazik davranmıştır. Terazi'ye insan, Akrep'e tek olmak gerekir. Terazi her şeyi açık yaşar, Akrep de inanırsa tutar.",
+   "friendship": "Terazi çok anlatır, Akrep dinler ve altında gerçekte ne olduğunu söyler.",
+   "work": "Terazi pazarlık eder, Akrep karşı tarafın ne sakladığını bilir. Etkili bir ikili.",
+   "clash": "Flört ve gizlilik. Terazi olay çıkmasın diye susar, Akrep bir şeyin söylenmediğini sezer. Olay yine çıkar, yalnızca daha büyük."
+  },
+  "libra-sagittarius": {
+   "verdict": "Terazi ile Yay birbirine yakışır: neşeli, açık ve her davete sevinen iki burç.",
+   "love": "Başkasının davetinde güzel bir sohbetle başlar. Terazi zarafet, Yay uzak ufuklar getirir. Kimse yapışmaz. Gezerler, arkadaşları çoktur. Karar vakti gelince zorlaşır: biri duraksar, diğeri çoktan koşup gitmiştir.",
+   "friendship": "Kolay ve keyifli. Aynı insanlardan hoşlanırlar.",
+   "work": "Terazi kapıyı açar, Yay salonu doldurur. Ayrıntılar yolda kalır.",
+   "clash": "Patavatsızlık. Terazi'nin bütün akşam zarifçe geçiştirdiğini Yay ev sahibine söyler. Terazi utanır, Yay nedenini anlamaz."
+  },
+  "libra-capricorn": {
+   "verdict": "Terazi ile Oğlak zor bir eşleşmedir: biri birliktelik, diğeri hedef için yaşar.",
+   "love": "Oğlak, Terazi'nin görgüsünü, Terazi de Oğlak'ın konumunu beğenir. İkisi de saygın bir şey ister. Sonra Terazi baş başa bir akşam ister, Oğlak'ın randevusu vardır. Terazi ihmal edilmiş, Oğlak kullanılmış hisseder. Konuşmazlarsa güzel bir vitrine dönüşür.",
+   "friendship": "Ölçülü ve biraz mesafeli. Tiyatroya giderler, tatile değil.",
+   "work": "Dışarıdan iyi, içeriden gergin: ikisi de yönetmek ister, biri bunu kibarca yapar.",
+   "clash": "Zaman ve para. Terazi güzel bir şey alır, Oğlak ne işe yaradığını sorar. Terazi ilgi ister, Oğlak tam olarak neyin eksik olduğunu sorar."
+  },
+  "libra-aquarius": {
+   "verdict": "Terazi ile Kova birinci sınıf bir eşleşmedir: dost canlısı, adil ve fikir dolu iki hava burcu.",
+   "love": "Sevgili olmadan önce arkadaştırlar, öyle de kalırlar. Hayatlarını sohbet, kültür, insanlar ve özgürlük doldurur. Kimse kimseyi denetlemez. Yine de Terazi biraz daha romantizm ister, Kova ise o konunun çoktan kapandığını düşünür.",
+   "friendship": "En güzellerinden. Alınmadan her şeyi konuşabilirler.",
+   "work": "Adil, yaratıcı, insanlarla arası iyi. Hesap yapacak biri gerekir.",
+   "clash": "Terazi herkes gibi, Kova hiç kimse gibi yapmak ister. Çoğu konuşunca çözülür. Terazi'nin söylemediği çözülmez."
+  },
+  "libra-pisces": {
+   "verdict": "Terazi de Balık da nazik ve romantiktir; ama güçlü olanın diğeri olmasını beklerler.",
+   "love": "Müzik, mumlar, tatlı sözler: başlangıç film gibidir. Sonra bir karar gerekir. Terazi tartar, Balık akıntıya kapılır. Terazi, Balık'ı fazla duygusal, Balık da Terazi'yi fazla serin bulur. Kimse kavga etmez, kimse çözmez de.",
+   "friendship": "İyi yürekli ve sanatçı ruhlu. Birbirlerini düşünmekten bir yere varamazlar.",
+   "work": "Güzel fikirler, takvim yok. Yanlarında sağlam bir el gerekir.",
+   "clash": "Yanlış olanı söylemek. İkisi de ima eder, ikisi de kırmak istemez, ikisi de imayı kimsenin anlamamasına üzülür."
+  },
+  "scorpio-scorpio": {
+   "verdict": "İki Akrep birbirinin içini tümüyle görür; ya ömürlük bir bağ olur ya da savaş.",
+   "love": "Bu yoğunluğu başka kimse anlamaz. Tutku, sessizlik, sırlar: her şey ortaktır. Sadakat mutlaktır. Ama ikisi de izler, ikisi de sınar, ikisi de unutmaz. Güven yoksa birbirlerinin dedektifi olurlar. Son, iz bırakır; kimse kibarca vedalaşmaz.",
+   "friendship": "Az söz, tam sadakat, üçüncü kişi yok.",
+   "work": "Birbirlerine güvenirlerse yenilmezler. Yoksa sessizce birbirlerine karşı çalışırlar.",
+   "clash": "Güç ve kıskançlık. İkisi de acıyan yere vurur, neresi olduğunu da bilir. Barış ancak biri önce zayıflığını gösterirse gelir."
+  },
+  "scorpio-sagittarius": {
+   "verdict": "Akrep tutar, Yay yola devam eder; iki tarafta da merak vardır, ortak bir ritim ise yok gibidir.",
+   "love": "Yay gizeme, Akrep kahkahaya çekilir. Sonra Akrep her şeyi bilmek ister, Yay anlatılacak bir şey olduğunu bile bilmiyordur. Biri çok ciddiye, diğeri hafife alır. Kıskançlıktan ya da yanlış anda yapılan bir şakadan biter.",
+   "friendship": "Yay, Akrep'i neşelendirir, Akrep de Yay'a derinlik katar. Her gün değil.",
+   "work": "Akrep kazar, Yay duyurur. Gizli kalacak iş Akrep'e verilmelidir.",
+   "clash": "Özgürlük. Yay açıklamadan gider, Akrep açıklama ister. Biri sordukça diğeri daha uzun kalır."
+  },
+  "scorpio-capricorn": {
+   "verdict": "Akrep ile Oğlak güçlü bir çifttir: sabırlı, hırslı ve sadık; sözleri az, hafızaları uzundur.",
+   "love": "İkisi de geç ama tam açılır. Oğlak istikrar, Akrep tutku verir. Hedef koyar, ulaşırlar. Dışarıdakiler onları kapalı bulur. Risk sertliktir: kimse kırıldığını kabul etmez, birbirini seven iki insanın arası soğur.",
+   "friendship": "Bir kez sınandıktan sonra ömür boyu güven.",
+   "work": "Çok zorlu bir ekip. On hamle sonrasını düşünür, kimseye söylemezler.",
+   "clash": "Kim geri adım atacak. Oğlak buz keser, Akrep keskinleşir. Yumuşak bir cümle bitirirdi, ikisi de bunu yenilgi sayar."
+  },
+  "scorpio-aquarius": {
+   "verdict": "Akrep ile Kova zor bir çifttir: biri bütünleşmek, diğeri özgür kalmak ister.",
+   "love": "Birbirleri için bilmecedirler, çekim de buradan gelir. Sonra Akrep yakınlık, Kova hava ister. Akrep bir kişiyi her şeyiyle, Kova çok kişiyi biraz sever. İkisi de yerinden oynamaz. Çoğu zaman ansızın biter ve ikisini de cevapsız bırakır.",
+   "friendship": "Görünenin ardı üzerine iyi sohbetler. Tartışmada kimse geri çekilmez.",
+   "work": "Birlikte cesur ve kökten. Kimin karar vereceği kavgası güçlerinin yarısını yer.",
+   "clash": "Mesafe. Kova susar ve bununla bir şey kastetmez, Akrep kastettiğinden emindir. Sorgulama, korktuğu mesafeyi kendi yaratır."
+  },
+  "scorpio-pisces": {
+   "verdict": "Akrep ile Balık büyük aşk eşleşmelerindendir: diğerinin söylemediğini hisseden iki su burcu.",
+   "love": "Çabuk derinleşir. Akrep güç ve koruma, Balık adanmışlık ve bağışlama verir. Şefkat de tutku da vardır. Akrep denetlemeye, Balık kaçmaya başlayınca zorlaşır: biri sorar, diğeri gerçeğin yarısını anlatır.",
+   "friendship": "Diğerinin iyi olmadığını uzaktan sezerler.",
+   "work": "Sezgi ile irade bir arada. Sanat, psikoloji ve şifada güçlüler.",
+   "clash": "Yarım gerçekler. Balık, Akrep'i üzmemek için bir şeyi atlar, Akrep de hep öğrenir. Affetmek Balık için kolay, Akrep için emektir."
+  },
+  "sagittarius-sagittarius": {
+   "verdict": "İki Yay en güzel vakti geçirir, evde ise postayı açacak kimse yoktur.",
+   "love": "Özgürlük, kahkaha, yol: kimsenin kendini açıklaması gerekmez. Dürüstlük kendiliğinden gelir. Çabuk âşık olur, bavuldan yaşarlar. Eksik olan limandır. İş ciddileşince ikisi de kapıya bakar, kapı da açıktır.",
+   "friendship": "Üstüne yok. Üç yıl sonra buluşur, kaldıkları yerden devam ederler.",
+   "work": "On kişilik heves, sıfır sabır. Kurmada iyi, yürütmede kötüler.",
+   "clash": "İkisi de haklıdır ve bunu yüksek sesle söyler. İki kişi aynı anda dobra konuşunca acıtır."
+  },
+  "sagittarius-capricorn": {
+   "verdict": "Yay şansa, Oğlak çalışmaya güvenir; yan yana sık sık birbirlerine başlarını sallarlar.",
+   "love": "İyi giderse Oğlak hafifler, Yay oturaklaşır. Çoğu zaman biri çıkmak, diğeri önce bitirmek ister. Oğlak'ın biriktirdiğini Yay harcar. Sevgi vardır ama gelecek için kurdukları resimler birbirine uymaz.",
+   "friendship": "Birbirlerinin gücüne saygı duyarlar. Birlikte tatil bir sınavdır.",
+   "work": "Pazarı Yay bulur, sözleşmeyi Oğlak imzalarsa iyi.",
+   "clash": "Sorumluluk. Oğlak tek yetişkin, Yay azarlanan çocuk gibi hisseder. İki rol de zamanla yorar."
+  },
+  "sagittarius-aquarius": {
+   "verdict": "Yay ile Kova çok iyi gider: bağımsız, meraklı ve özgürlüğe hiç alınmayan iki burç.",
+   "love": "Önce yol arkadaşıdırlar. Kıskançlık yok, denetim yok, çok arkadaş ve bütün dünya için planlar var. Her gün başkadır. Kolayca gözden kaçan yakınlıktır: o kadar çok dışarıdadırlar ki bir akşam birbirlerinin dertlerini ne kadar az bildiklerini görürler.",
+   "friendship": "Zorunluluk olmadan sadık. Birbirlerinin en çılgın fikirlerini desteklerler.",
+   "work": "Ufukları geniş. Uygulamak için sabırlı biri gerekir.",
+   "clash": "İnançlar. Yay vaaz verir, Kova teoriyi düzeltir. Acılaşmaz, canlı kalır, ertesi gün unutulur."
+  },
+  "sagittarius-pisces": {
+   "verdict": "Yay ile Balık zor bir çifttir: ikisi de hayalperesttir, biri dışarıda dünyada, diğeri içinde.",
+   "love": "İnanç, hayal gücü ve büyük bir yürek ortaktır. Sonra Yay yanlış anda bir doğru söyler, Balık günlerce yaralı kalır. Balık yakınlık, Yay alan ister. İkisi de sorundan kaçar, biri giderek, diğeri susarak.",
+   "friendship": "Birbirlerine cömerttirler. Sabaha kadar felsefe yapabilirler.",
+   "work": "Fikir çok, düzen az. Paraya dikkat etmek gerekir.",
+   "clash": "Dobralık ve bulanıklık. Yay fazla, Balık eksik söyler. Sonunda biri özür diler, diğeri önemli değil der; bu da doğru değildir."
+  },
+  "capricorn-capricorn": {
+   "verdict": "İki Oğlak kalıcı bir şey kurar, içinde yaşamayı unutur.",
+   "love": "Birbirlerini özenle seçer ve kalırlar. Görev, hedef, birikim, aile: her konuda anlaşırlar. Her biri diğerinin ne kadar yük taşıdığını bilir. Ama iki ciddi insanın evi sessiz olur. Neşe de bütçe gibi özenle planlanmazsa birliktelik şirkete döner.",
+   "friendship": "Az buluşma, büyük güven. Kendilerine kimin yardım ettiğini unutmazlar.",
+   "work": "Örnek gösterilecek, dayanıklı ve başarılı. Hafta sonu da çalışırlar.",
+   "clash": "Kim daha çok yükleniyor. Kimse yakınmaz, ikisi de hesabını tutar. Yıllar sonra kuru bir cümleyle ortaya çıkar."
+  },
+  "capricorn-aquarius": {
+   "verdict": "Oğlak kurala uyar, Kova kuralı yeniden yazar; saygı vardır, yakınlık ise emek ister.",
+   "love": "İkisi de dışarıdan, içlerinde olduklarından soğuktur. Oğlak düzen, Kova yeni bir bakış getirir. Sonra Oğlak plan ister, Kova istemez. Kimse duygudan söz etmediği için her biri diğerinde duygu olmadığını sanır.",
+   "friendship": "Nesnel ve güvenilir. Gönül derdini değil, siyaseti konuşurlar.",
+   "work": "Beklenenden iyi: tecrübe ile icat. Asıl soru son sözü kimin söyleyeceğidir.",
+   "clash": "Gelenek. Oğlak hep yapıldığı gibi yapar, Kova neden diye sorar. Bu, Oğlak'a saygısızlık gibi gelir."
+  },
+  "capricorn-pisces": {
+   "verdict": "Oğlak ile Balık iyi gider: biri dayanak, diğeri sıcaklık verir, ikisi de aşkı ciddiye alır.",
+   "love": "Balık, Oğlak'ın kimseye göstermediği yumuşak yanına ulaşır. Oğlak da Balık'ın hayatını onu küçük düşürmeden düzene sokar. Sessiz, vefalı ve şefkatlidir. Oğlak yalnızca çalışır, Balık yalnızca bekler ve kimse bunu söylemezse zarar görür.",
+   "friendship": "Balık teselli eder, Oğlak çözer. İkisi de emin ellerde hisseder.",
+   "work": "Takvimi olan hayal gücü: Balık bulur, Oğlak gerçekleştirir.",
+   "clash": "Soğukluk ve kaçış. Baskı altında Oğlak kısa keser, Balık sessizliğe karışır. Yumuşak bir söz yeter ama Oğlak'tan gelmelidir."
+  },
+  "aquarius-aquarius": {
+   "verdict": "İki Kova birbirine dünyanın bütün özgürlüğünü verir, bazen de geri dönmeyi unutur.",
+   "love": "Dost, yandaş ve birlikte sıra dışıdırlar. Kendi kurallarından başka kural yoktur. Kimse kıskanmaz, kimse sıkılmaz. Ama canları yanınca ikisi de kafasının içine kaçar. Biri bunun hâlâ aşk olup olmadığını sorana kadar ilişki yıllarca hoş bir düzen olarak sürebilir.",
+   "friendship": "Alışılmadık ve kalıcı. Yakın olmak için görüşmeleri gerekmez.",
+   "work": "Özgün ve inatçı. İki dâhi, iki yöntem.",
+   "clash": "İlkeler. İkisi de emindir, ikisi de sakindir, kimse kımıldamaz. Bir fikir yüzünden ayrılabilirler."
+  },
+  "aquarius-pisces": {
+   "verdict": "Kova düşünür, Balık hisseder; ikisi de dünyaya karşı iyidir ama birbirlerine ulaşmakta zorlanırlar.",
+   "love": "İkisi de başka insanlardan farklıdır, onları bu bağlar. Balık yakınlık, Kova alan özler. Kova duyguyu açıklar, Balık paylaşılmasını istemiştir. Tatlı anlar vardır ama tesadüfen gelir. Kova daha çok gösterir, Balık yüksek sesle isterse tutar.",
+   "friendship": "İkisi de yabancılara yardım eder, sokakta kalanı eve alır. Birbirlerinin tuhaflıklarını kabul ederler.",
+   "work": "Toplumsal ve yaratıcı işlerde iyiler. Pratik kısım yapılmadan kalır.",
+   "clash": "Serinlik. Kova düşünmek için öbür odaya geçer, Balık bittiğini sanır. Kimse böyle bir şey söylememiştir, dert de budur."
+  },
+  "pisces-pisces": {
+   "verdict": "İki Balık rüyada gibi sever, gerçek hayat için onları uyandıracak biri gerekir.",
+   "love": "Tek cümle etmeden anlaşırlar. Şefkat, müzik, merhamet: kendilerine ait bir dünya. Kimse yargılamaz. Ama ikisi de zordan kaçar; borçlar, kararlar ve hayal kırıklıkları yanlarında sürüklenir. Biri batınca diğeri de sevgiden batar.",
+   "friendship": "Telefonda susabilen ruh ikizleri. Her şeyi affederler.",
+   "work": "İlham dolu ve dağınık. Randevu dündü.",
+   "clash": "Kimse kavga etmez, ikisi de acı çeker. Her biri diğerinin fark etmesini umar, ikisi de fark edemeyecek kadar üzgündür."
+  }
+ }
+}

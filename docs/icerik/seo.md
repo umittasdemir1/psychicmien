@@ -168,6 +168,8 @@ caching. Remaining:
 - [x] P1 Dream dictionary (2026-12-22): ~1,200 dreams, letter pages, 178 dreams × 5 languages with their own page
   ("… what does it mean?" titles, descriptions ≤ 160 characters, 8 versions, related dreams, update day in the page,
   Article data and sitemap); grows from Search Console demand, 50–100 pages a month (plan.md)
+- [x] P1 Astrology pages (2026-12-29): rising sign calculator (FAQ data), compatibility with a page for each of the 78 pairs, zodiac gifts
+  (Article data); 81 addresses × 5 languages, in the sitemap, linked from the menu
 - [ ] P1 Pinterest + social profiles, `sameAs`
 - [x] P2 LCP image tuning (srcset from Etsy sizes, preconnect); Cloudflare Web Analytics (automatic); shared saved data
   file (2026-12-18). Open: CWV check (plan.md 6)

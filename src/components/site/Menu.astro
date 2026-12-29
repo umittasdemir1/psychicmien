@@ -81,12 +81,29 @@ const off = !ACCOUNTS.enabled;
               <ChevronDown size={18} stroke-width={2} class="menu-chev" aria-hidden="true" />
             </button>
             <div class="menu-sub" id={`menu-${g.id}`} inert><div>
-              {[...g.links, ...(g.href ? [{ href: g.href, label: g.all, icon: g.icon }] : [])].map((l) => (
+              {[...g.links, ...(g.href && g.all ? [{ href: g.href, label: g.all, icon: g.icon }] : [])].map((l) => (
                 <a href={l.href} aria-current={here === l.href.replace(/\/$/, "") ? "page" : undefined}>
                   <l.icon size={20} stroke-width={1.75} aria-hidden="true" />
                   <span>{l.label}</span>
                 </a>
               ))}
+              {g.more && (
+                <div class="menu-group">
+                  <button type="button" aria-expanded="false" aria-controls={`menu-${g.more.id}`}>
+                    <g.more.icon size={20} stroke-width={1.75} aria-hidden="true" />
+                    <span>{g.more.label}</span>
+                    <ChevronDown size={18} stroke-width={2} class="menu-chev" aria-hidden="true" />
+                  </button>
+                  <div class="menu-sub" id={`menu-${g.more.id}`} inert><div>
+                    {g.more.links.map((l) => (
+                      <a href={l.href} aria-current={here === l.href.replace(/\/$/, "") ? "page" : undefined}>
+                        <l.icon size={20} stroke-width={1.75} aria-hidden="true" />
+                        <span>{l.label}</span>
+                      </a>
+                    ))}
+                  </div></div>
+                </div>
+              )}
             </div></div>
           </div>
         ))}

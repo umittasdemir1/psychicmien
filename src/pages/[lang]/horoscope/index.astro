@@ -1,6 +1,7 @@
 ---
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
+import AstrologyTabs from "../../../components/AstrologyTabs.astro";
 import SignArt from "../../../components/SignArt.astro";
 import Banner from "../../../components/Banner.astro";
 import { LOCALE_META, localePaths, type Locale } from "../../../i18n/locales";
@@ -32,6 +33,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
     <div class="container">
       <Banner name="horoscope" sizes="(max-width: 640px) 90vw, 42rem" />
       <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{t("horoscope.title")}</span></nav>
+      <AstrologyTabs lang={lang} page="daily" />
       <h1>{t("horoscope.title")}</h1>
       <p class="lead">{t("horoscope.subtitle")}</p>
       {now && <p class="eyebrow type-date">{dayLabel(now)}</p>}
