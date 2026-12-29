@@ -70,7 +70,7 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 | Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; 28 Aralık'ta sitede) |
 | Instagram `wizyclub` (İngilizce) | https://www.instagram.com/wizyclub/ (28 Aralık'ta sitede) |
 
-Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta paylaşıldı; 4-9, 29 Aralık - 3 Ocak, günde bir.
+Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta, 4 29 Aralık'ta paylaşıldı; 5-9, 30 Aralık - 3 Ocak, günde bir. Pinterest'in Instagram'dan otomatik pinlemesi 29 Aralık'ta kapatıldı (pinler panosuz ve Instagram bağlantılı çıkıyordu).
 
 ## 7. Pinterest pinleri
 
@@ -78,6 +78,12 @@ Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satı
 `scripts/make-pins.mjs` ile yapılır. Yükleme: Pinterest → Ayarlar → İçeriği içe aktar → .csv yükle (yalnız bilgisayardan).
 Günde 3 pin, 29 Aralık 2026 - 9 Ocak 2027; bağlantılarda `utm_source=pinterest`. Resimler bu repodan okunur: hepsi
 yayınlanana kadar silinmez, yeri değişmez.
+
+**Yükleme (29 Aralık):** 28 Aralık'ta yüklenen `pins.csv` (34) ve `lists.csv` (12) için Pinterest "Yükleme başarılı" dedi ama hiç pin
+oluşturmadı, hata da bildirmedi; sebebi bilinmiyor (şüphe: aynı anda en çok 10 zamanlanmış pin). İkisi yeniden yüklenmez. 2 ve 8 pinlik
+dosyalar dakikalar içinde çalıştı. Kalanlar `sira-N.csv`: sırada hiçbir zaman 10'dan çok pin beklemez, saatler UTC, sütun adları tırnak içinde.
+`sira-1` 29 Aralık'ta yüklendi (9 pin zamanlı göründü); `sira-2` 31 Aralık, `sira-3` 2 Ocak, `sira-4` 4 Ocak, `sira-5` 6 Ocak, `sira-6` 8 Ocak,
+hepsi 17:00-22:00 arası. Kontrol: profil → Oluşturulanlar.
 
 Zengin pinler (28 Aralık): kart, burç, rüya ve kahve sayfaları Pinterest'e "makale" olarak kendini anlatıyor (`Base.astro` → `article`),
 okumalar fiyatıyla "ürün" olarak (zaten vardı). Pinterest etiketi ve Dönüşüm API'si kurulmadı: ikisi de reklam ölçümü için, ziyaretçi verisi
@@ -97,7 +103,7 @@ gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözün
 - İlgili aramalar: zodiac signs ships (burç çiftleri), tarot wallpaper, tarot aesthetic, 2027 vision board. Yaklaşan ilk gün Sevgililer Günü.
 
 **Hazır (28 Aralık):** 1 ve 2. sıra, 12 pin: `social/pinterest/lists/`, yükleme dosyası `social/pinterest/lists.csv`, çizen
-`scripts/make-lists.mjs`. İlk pinlerin yanında günde bir, 30 Aralık - 10 Ocak, 19:00. 28 Aralık'ta yüklendi: bu dosya da yeniden yüklenmez.
+`scripts/make-lists.mjs`. İlk pinlerin yanında günde bir, 30 Aralık - 10 Ocak, 19:00. Bu dosya yeniden yüklenmez: pinleri `sira-N.csv` dosyalarında (7. bölüm).
 
 **Sıra** (hepsini Claude çizer):
 1. **On iki burç tek resimde (6-8 pin):** en zor huyu, kim kiminle, sevince ne yapar, kızınca ne yapar, neyi affetmez, bir kelimeyle.

@@ -10,7 +10,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 ## Senin işlerin
 
 - [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
-- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest hazır (28 Aralık): 34 pin yüklendi, 29 Aralık - 9 Ocak arası kendiliğinden çıkıyor. Instagram açık: ilk 3 gönderi paylaşıldı, 29 Aralık - 3 Ocak arası her gün bir tane daha. İkisi de sitede. TikTok şimdilik bekliyor.
+- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest: pinler 10 Ocak'a kadar hazır, küçük dosyalarla yükleniyor; sen 31 Aralık, 2, 4, 6 ve 8 Ocak'ta 17:00-22:00 arası sıradaki dosyayı yükle (`social/pinterest/sira-2.csv` … `sira-6.csv`). Instagram açık: ilk 4 gönderi paylaşıldı, 30 Aralık - 3 Ocak arası her gün bir tane daha. İkisi de sitede. TikTok şimdilik bekliyor.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlan açıldı, başvuru bekleniyor (27 Aralık). ABD'den bağlanınca Google Pay açılıyor, yani sorun Türkiye'den bağlanmaktı. Kalan: ABD'den, iPhone'lu biri Apple Pay ile 2,50 $'lık gerçek alışveriş yapsın; Claude ödemeyi kontrol etsin, sonra panelden iade et.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 
