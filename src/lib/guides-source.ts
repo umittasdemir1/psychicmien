@@ -157,7 +157,6 @@ export const GUIDE_UI_EN = {
   tarotCtaTitle: "Ask the cards your own question",
   tarotCtaText: "Draw three free cards for your past, present and future, or have Mien lay out a full spread for you.",
   tarotCtaFree: "Free tarot reading",
-  tarotCtaReadings: "Tarot readings",
   // zodiac profile
   about: "About {sign}",
   element: "Element",
@@ -189,7 +188,6 @@ export const GUIDE_UI_EN = {
   symbolsAll: "See all {n} symbols",
   coffeeCtaTitle: "Have Mien read your cup",
   coffeeCtaText: "Mien brews and drinks the coffee for you, reads the shapes in the cup and writes to you what they suggest about your questions.",
-  coffeeCtaButton: "Coffee cup reading",
   // quiz
   quizTitle: "Which Reading Is Right for You?",
   quizLead: "Three short questions, and we suggest the reading that fits what is on your mind.",

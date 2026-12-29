@@ -38,7 +38,6 @@ const columns = [
           </h2>
           <div class="footer-fold"><ul>
             {LEGAL_PAGES.map((p) => <li><a href={localeUrl(lang, p)}>{t(legalLabel(p))}</a></li>)}
-            <li class="footer-contact-item"><a href={`mailto:${SITE.email.hello}`}>{t("footer.contact")}</a></li>
           </ul></div>
         </nav>
       </div>
@@ -52,7 +51,7 @@ const columns = [
           </ul></div>
         </nav>
       ))}
-      <!-- "Contact us": on phones a row like the lists' headings; on wider screens the last of the links under the logo -->
+      <!-- "Contact us": on phones a row like the lists' headings; on wider screens a heading under the social accounts (the second one below) -->
       <a class="footer-contact" href={`mailto:${SITE.email.hello}`}>{t("footer.contact")}<Mail size={20} stroke-width={1.75} aria-hidden="true" /></a>
       <div class="footer-end">
         <form class="footer-news" data-news data-api={ACCOUNTS.api} data-lang={lang} hidden>
@@ -65,6 +64,7 @@ const columns = [
           <p class="footer-news-msg" aria-live="polite" data-sent={t("footer.newsSent")} data-error={t("footer.newsError")}></p>
         </form>
         <Social lang={lang} />
+        <a class="footer-contact" href={`mailto:${SITE.email.hello}`}>{t("footer.contact")}<Mail size={20} stroke-width={1.75} aria-hidden="true" /></a>
       </div>
     </div>
     <div class="footer-legal">

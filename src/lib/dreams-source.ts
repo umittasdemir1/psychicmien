@@ -56,7 +56,6 @@ export const DREAM_UI_EN = {
   askOpen: "Tell your dream",
   ctaTitle: "Have Mien read your dream",
   ctaText: "Tell Mien your dream in your own words. She reads it with you and writes what it may be saying about your life now.",
-  ctaButton: "Dream reading",
 } as const;
 
 export type DreamUi = { [K in keyof typeof DREAM_UI_EN]: string };

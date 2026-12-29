@@ -904,6 +904,28 @@ main > .home-readings {
   display: none;
 }
 
+/* "Contact us", written as the headings: on wider screens under the social accounts, the letter right beside it */
+.footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--night-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.footer-contact svg {
+  flex: none;
+}
+
+.footer-end > .footer-contact {
+  inline-size: fit-content;
+  margin-block-start: 1.5rem;
+}
+
 @media (min-width: 721px) {
   .footer-grid > .footer-contact,
   .footer-policies .footer-head {
@@ -928,25 +950,13 @@ main > .home-readings {
 
   /* "Contact us": the same row as the lists' headings, a letter where they have the chevron */
   .footer-grid > .footer-contact {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding-block: 1rem;
     border-block-end: 1px solid rgb(255 255 255 / 12%);
-    color: var(--night-ink);
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
   }
 
-  .footer-contact svg {
-    flex: none;
-  }
-
-  .footer-contact-item {
+  .footer-end > .footer-contact {
     display: none;
   }
 
@@ -1105,18 +1115,9 @@ main > .home-readings {
 }
 
 /* The social accounts, under the newsletter: eight white icons from one end of the column to the other,
-   larger on phones, growing with the screen. Their
-   heading shows only where the newsletter's is gone (members, subscribers). */
+   larger on phones, growing with the screen. */
 .footer-news:not([hidden]) + .footer-social {
   margin-block-start: 1.5rem;
-}
-
-.footer-news:not([hidden]) + .footer-social h2 {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 .footer-grid .footer-social ul {

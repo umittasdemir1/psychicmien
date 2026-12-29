@@ -307,19 +307,22 @@ a.sign-tile:hover strong {
   text-underline-offset: 0.4em;
 }
 
-/* A sign's tarot readings: the home page's row of cards, four to it, and on small screens swiped. */
-.sign-readings .feat-row {
+/* The readings at a guide's or a sign's end (ReadingsPart.astro): the home page's row of cards, four to it, and on small
+   screens swiped. */
+.readings-part .feat-row {
   --feat-per: 4;
 }
 
-.sign-readings .btn {
+.readings-part-more {
   display: flex;
-  inline-size: fit-content;
-  margin: 2rem auto 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
 }
 
 @media (max-width: 760px) {
-  .sign-readings .feat-row {
+  .readings-part .feat-row {
     --feat-per: 3;
   }
 }

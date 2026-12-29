@@ -3,6 +3,7 @@
 // that letter's symbols) and a box that narrows the list as you type (src/scripts/symbols.js).
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
+import ReadingsPart from "../../../components/ReadingsPart.astro";
 import Strip from "../../../components/Strip.astro";
 import { localePaths, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
@@ -76,14 +77,8 @@ const termsLd = {
         <p class="symbol-none" hidden>{g.ui.symbolsNone}</p>
       </div>
     </div>
-
-    <div class="container">
-      <div class="guide-cta on-night">
-        <h2>{g.ui.coffeeCtaTitle}</h2>
-        <p class="lead">{g.ui.coffeeCtaText}</p>
-        <div class="guide-cta-actions"><a class="btn btn-primary" href={localeUrl(lang, "readings/coffee")}>{g.ui.coffeeCtaButton}</a></div>
-      </div>
-    </div>
   </div>
+
+  <ReadingsPart lang={lang} type="coffee" title={g.ui.coffeeCtaTitle} text={g.ui.coffeeCtaText} />
 </Base>
 <script>import "../../../scripts/symbols.js";</script>

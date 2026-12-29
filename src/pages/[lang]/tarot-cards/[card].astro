@@ -5,6 +5,7 @@ import ChevronRight from "@lucide/astro/icons/chevron-right";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import { Image } from "astro:assets";
 import Base from "../../../layouts/Base.astro";
+import ReadingsPart from "../../../components/ReadingsPart.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
@@ -117,16 +118,7 @@ const sections: [string, string | undefined][] = [
       </nav>
       <p class="deck-all"><a href={localeUrl(lang, "tarot-cards")}>{g.ui.allCards}</a></p>
     </div>
-
-    <div class="container">
-      <div class="guide-cta on-night">
-        <h2>{g.ui.tarotCtaTitle}</h2>
-        <p class="lead">{g.ui.tarotCtaText}</p>
-        <div class="guide-cta-actions">
-          <a class="btn btn-primary" href={localeUrl(lang, "free-tarot")}>{g.ui.tarotCtaFree}</a>
-          <a class="btn btn-ghost" href={localeUrl(lang, "readings/tarot")}>{g.ui.tarotCtaReadings}</a>
-        </div>
-      </div>
-    </div>
   </div>
+
+  <ReadingsPart lang={lang} type="tarot" title={g.ui.tarotCtaTitle} text={g.ui.tarotCtaText} extra={{ href: localeUrl(lang, "free-tarot"), label: g.ui.tarotCtaFree }} />
 </Base>

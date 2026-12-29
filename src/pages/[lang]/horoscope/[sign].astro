@@ -2,14 +2,14 @@
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
-import ListingCard from "../../../components/ListingCard.astro";
+import ReadingsPart from "../../../components/ReadingsPart.astro";
 import SignTiles from "../../../components/SignTiles.astro";
 import SignArt from "../../../components/SignArt.astro";
 import SignGrid from "../../../components/SignGrid.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl } from "../../../i18n/url";
 import { useT } from "../../../i18n/ui";
-import { popularListings, readingForSign } from "../../../lib/shop";
+import { readingForSign } from "../../../lib/shop";
 import HoroscopeArticle from "../../../components/HoroscopeArticle.astro";
 import HoroscopeTabs from "../../../components/HoroscopeTabs.astro";
 import NextDay from "../../../components/NextDay.astro";
@@ -31,9 +31,6 @@ const name = SIGN_NAMES[lang][sign];
 const range = signDateRange(sign, tag);
 const { now, next } = horoscopeDays(lang);
 const text = now?.texts[lang]?.[sign]?.general;
-// Four tarot readings: the shop's reading for this sign first if it has one, then the most popular.
-const signReading = readingForSign(SIGN_NAMES.en[sign]);
-const readings = [...(signReading ? [signReading] : []), ...popularListings.filter((l) => l !== signReading && /tarot/i.test(l.title))].slice(0, 4);
 // The sign's lasting profile (src/data/guides): element, quality, ruling planet, character, love, work, best matches.
 const g = guide(lang);
 const profile = g.sign(sign);
@@ -122,20 +119,8 @@ const articleLd = text && now ? {
   )}
   </div>
 
-  {readings.length > 0 && (
-    <section class="section home-part sign-readings">
-      <div class="container">
-        <div class="section-head center">
-          <h2>{t("horoscope.signReading", { sign: name })}</h2>
-          <p class="lead">{t("horoscope.signReadingText")}</p>
-        </div>
-        <div class="feat-row">
-          {readings.map((l) => <ListingCard listing={l} lang={lang} />)}
-        </div>
-        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
-      </div>
-    </section>
-  )}
+  <!-- the shop's reading for this sign first if it has one, then the tarot readings -->
+  <ReadingsPart lang={lang} type="tarot" first={readingForSign(SIGN_NAMES.en[sign])} title={t("horoscope.signReading", { sign: name })} text={t("horoscope.signReadingText")} />
 
   <section class="section home-part">
     <Spot name="pendulum" side="end" at="34%" size={180} vw={14} tilt={10} />

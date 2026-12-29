@@ -1,0 +1,43 @@
+---
+// The way on to a reading at a guide's end (a sign, a tarot card, the coffee guide, the dream dictionary): a heading, a line
+// and four reading cards, the page's own reading or type first, then the most popular; under them the way to all readings.
+import ListingCard from "./ListingCard.astro";
+import type { Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+import { categoriesOf, popularListings, type Category, type Listing } from "../lib/shop";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  text: string;
+  /** The type whose readings come first. */
+  type: Category;
+  /** A reading that comes before all others. */
+  first?: Listing;
+  /** Another way on, beside "See all readings". */
+  extra?: { href: string; label: string };
+}
+const { lang, title, text, type, first, extra } = Astro.props;
+const t = useT(lang);
+const own = popularListings.filter((l) => categoriesOf(l).includes(type));
+const readings = [...new Set([...(first ? [first] : []), ...own, ...popularListings])].slice(0, 4);
+---
+
+{readings.length > 0 && (
+  <section class="section home-part readings-part">
+    <div class="container">
+      <div class="section-head center">
+        <h2>{title}</h2>
+        <p class="lead">{text}</p>
+      </div>
+      <div class="feat-row">
+        {readings.map((l) => <ListingCard listing={l} lang={lang} />)}
+      </div>
+      <div class="readings-part-more">
+        {extra && <a class="btn btn-ghost" href={extra.href}>{extra.label}</a>}
+        <a class="btn btn-ghost" href={localeUrl(lang, "readings")}>{t("cta.viewAll")}</a>
+      </div>
+    </div>
+  </section>
+)}

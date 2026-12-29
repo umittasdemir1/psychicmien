@@ -270,25 +270,6 @@ main > .guide-page {
   .deck-card, .deck-chev { transition: none; }
 }
 
-/* The way on to a reading, at a guide's end. */
-.guide-cta {
-  display: grid;
-  gap: 1rem;
-  justify-items: center;
-  max-inline-size: 48rem;
-  margin-inline: auto;
-  padding: clamp(1.8rem, 5vw, 3rem);
-  border-radius: var(--radius-l);
-  text-align: center;
-}
-
-.guide-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;

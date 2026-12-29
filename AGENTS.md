@@ -108,7 +108,7 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
 - **Footer** (user's choice, 2026-12-22): the legal pages under the logo, popular readings, daily horoscopes (the sun's sign first, then the most read) and
   Explore, each by what visitors open most in that language (`src/lib/popular.ts`), the newsletter as the last column, the social
   accounts' white icons under it (`SOCIAL` in `src/config/site.ts`, by language, `en` the main account; a network
-  without an account shows its icon without a link; brand marks from Simple Icons in `src/assets/social/`, as Lucide has none); on phones each list folds open under
+  without an account shows its icon without a link; brand marks from Simple Icons in `src/assets/social/`, as Lucide has none) under "Follow us", which everybody sees, and "Contact us" with a letter under them, in the headings' style (on phones a row of its own under the lists; user's choice, 2026-12-29); on phones each list folds open under
   its heading (`src/scripts/site/footer.js`); the languages are a list opening
   upward at the bottom start corner. The order comes from Cloudflare Web Analytics' own page views of the last 28 days,
   read once a day in the sync job (`scripts/sync-popular.ts` → `src/data/popular.json`: the order only, no numbers).
@@ -261,6 +261,8 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   Exception (user's choice, 2026-12-22): so are the home page's parts under it (signs, Meet Mien, questions:
   `.home-part`), one gap apart; only its hero still fills the screen.
   Exception (user's choice, 2026-12-26): so are a sign page's last parts (its readings, the other signs), with the same `.home-part`; and the membership page's parts under its plans.
+  A guide ends the same way (user's choice, 2026-12-29: no dark card): `ReadingsPart.astro`, a heading, a line and four reading cards, the page's own type first, on the
+  sign, tarot card, coffee and dream pages.
 - **One gap** (user's rule, 2026-12-22): on every inner page the parts that follow one another (breadcrumb, title, text,
   search box, letters, lists, a guide's parts) stand the same distance apart: `--rhythm` in `src/styles/rhythm.css`
   (loaded last). Never give a part its own gap; only a heading and its text stay closer. Cards of one list are all one
