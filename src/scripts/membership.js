@@ -119,7 +119,6 @@ function draw(first = null) {
   const m = state.membership;
   root.querySelectorAll(".ms-plan").forEach((card) => {
     const tier = card.dataset.tier, mine = m ? tier === m.tier : member.on && tier === "free";
-    card.classList.toggle("is-mine", mine);
     card.querySelector("[data-current]").hidden = !mine;
     const choose = card.querySelector("[data-choose], [data-join]"), change = card.querySelector("[data-switch]");
     choose.hidden = tier === "free" ? member.on : !!m;

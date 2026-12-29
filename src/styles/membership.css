@@ -65,7 +65,6 @@
   /* the tint is the card's own ground, under its border too, so nothing white shows at the corners */
   background: linear-gradient(180deg, color-mix(in srgb, var(--tint) var(--tint-part), var(--surface)), var(--surface) 18rem) border-box;
   box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / 5%), 0 18px 34px -18px rgb(var(--shadow-rgb) / 28%);
-  transition: border-color 0.3s ease;
 }
 
 .ms-plan[data-tier="plus"] {
@@ -76,7 +75,6 @@
 .ms-plan[data-tier="premium"] {
   --tint: #9a2a33;
   --tint-part: 30%;
-  border-color: color-mix(in srgb, var(--btn) 55%, var(--line));
   box-shadow: 0 2px 8px rgb(114 47 55 / 8%), 0 24px 44px -20px rgb(114 47 55 / 45%);
 }
 
@@ -146,10 +144,6 @@
   font-variation-settings: normal;
   line-height: 1.5;
   letter-spacing: normal;
-}
-
-.ms-plan.is-mine {
-  border-color: var(--text);
 }
 
 .ms-card h2 {
