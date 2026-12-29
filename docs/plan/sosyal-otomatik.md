@@ -65,7 +65,26 @@ Malzeme sitede hazır: günlük burçlar, haftalık yorumlar, 78 tarot kartı, b
 
 **Tam otomatik için hesap türleri:** Instagram işletme ya da içerik üretici (kişiselde yalnız telefona hatırlatma gelir); TikTok işletme; Pinterest şimdiki haliyle uygun.
 
-**Zayıf yanı:** bir ağ bağlantıyı koparırsa Buffer'dan elle yeniden bağlanır.
+### Nasıl yönetilir
+
+| | Ne işe yarar |
+|---|---|
+| **API** | Asıl sistem: GitHub'daki günlük iş paylaşımları bununla gönderir; bilgisayar ve sohbet kapalıyken de çalışır. |
+| **MCP** | Claude'u sohbetten Buffer'a bağlar ("bu hafta ne çıkacak?"). Yalnız sohbet açıkken; şart değil, sonra eklenebilir. Sınırları API ile ortak. |
+
+- **Claude:** paylaşım ekler, gün ve saat verir, bekleyen ve çıkanları görür, bekleyeni siler, gerekirse düzeltip yeniden ekler.
+- **Yalnız Ümit:** Buffer hesabını açar, ağlara giriş yapıp bağlar, anahtarı oluşturur, kopan bağlantıyı yeniler.
+- Anahtar yalnız gizli ayarlarda durur; sohbete ve repoya yazılmaz. İlk deneme paylaşımı Ümit'e sorularak gönderilir.
+
+### Bağlantı koparsa
+
+Hesap bağlanırken ağ, Buffer'a o hesap adına paylaşma **izni** verir (şifre verilmez). Kopmak, bu iznin geçersiz olmasıdır.
+
+- **Neden:** ağın şifresi değişir; Buffer'ın izni ayarlardan kaldırılır; hesap türü değişir; ağ şüpheli giriş görüp izinleri iptal eder; iznin süresi dolar.
+- **Ne olur:** yalnız o ağda paylaşım durur. Hesaba, eski paylaşımlara ve takipçilere bir şey olmaz. Çıkmayan içerik bizde kalır, yeniden gönderilebilir.
+- **Nasıl anlaşılır:** günlük iş çıkmayan paylaşımı görür, Ümit'e e-posta atar; en geç bir gün içinde.
+- **Nasıl düzelir:** Ümit Buffer'da o hesabı yeniden bağlar, ağa giriş yapıp izin verir. Claude yapamaz.
+- **Azaltmak için:** işletme hesabına geçiş Buffer'a bağlamadan **önce** yapılır; sonra şifre ve hesap türü gereksiz yere değiştirilmez.
 
 ## 6. Neden bütünüyle kendi sistemimiz değil
 
