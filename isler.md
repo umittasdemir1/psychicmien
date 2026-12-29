@@ -5,7 +5,7 @@ Ayrıntılar [plan.md](plan.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
+Son güncelleme: 2026-12-29 · Açık iş: 21 · Sıradaki yeni numara: 81
 
 ## Senin işlerin
 
@@ -33,6 +33,7 @@ Son güncelleme: 2026-12-28 · Açık iş: 20 · Sıradaki yeni numara: 80
 - [ ] **62. ABD telefon numarası:** Roamless'tan +1 numara alınacak; müşteri destek aramaları, SMS ve doğrulama için. WhatsApp'a bağlanması ayrıca değerlendirilecek.
 - [ ] **78. Microsoft giriş anahtarını yenile:** Anahtarın süresi 27 Aralık 2028'de doluyor, dolunca Microsoft ile giriş durur. Kasım 2028'de yenilenir; adımlar `docs/hesap/microsoft.md` dosyasında.
 - [ ] **79. Yeni pinler:** 9 Ocak'tan önce hazır olsun ki Pinterest boş kalmasın. Hepsini Claude yapar, sen tek dosya yüklersin: önce on iki burcu ve kartları tek resimde gösteren listeler, sonra Sevgililer Günü için aşk pinleri, sonra 56 küçük kart. Rüya resmi gerekmiyor, Pinterest'te aranmıyor. Listeler yüklendi (12 pin, 30 Aralık - 10 Ocak); sırada aşk pinleri ve 56 küçük kart.
+- [ ] **80. Otomatik sosyal medya:** Resim, video ve yazıları bizim sistem hazırlar, Buffer günü gelince kendisi paylaşır; önce Instagram, Pinterest, TikTok. Sıradaki: Claude üç örnek gösterir (gönderi, pin, müzikli video); sen beğenmeden hiçbir şey paylaşılmaz. Senden: TikTok hesabı ve ücretsiz Buffer hesabı. Plan: [sosyal-otomatik.md](docs/plan/sosyal-otomatik.md).
 
 ## En sona bırakılanlar
 

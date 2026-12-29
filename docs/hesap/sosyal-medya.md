@@ -59,7 +59,7 @@ Tanıtım yazıları (80 harfin altında, TikTok'a da sığar):
 - [ ] İsimler bu tablodaki gibi mi?
 - [ ] Instagram `wizyclub` ve YouTube `@WizyClub` bizim mi?
 - [x] (28 Aralık: çevrildi, wizyclub.com onaylandı) Pinterest: "PsychicMien" hesabı WizyClub'a mı çevrilsin, yoksa yeni hesap mı? Öneri: çevrilsin (ad, resim, bağlantı); `wizyclub` adresi zaten oraya gidiyor. Etsy için kullanılıyorsa yeni hesap.
-- [ ] Haftada kaç paylaşım, kim hazırlıyor?
+- [ ] Haftada kaç paylaşım, kim hazırlıyor? Otomatik sistem (#80): `docs/plan/sosyal-otomatik.md`.
 
 ## 6. Açılan hesaplar
 
