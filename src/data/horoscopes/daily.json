@@ -1726,6 +1726,10 @@
      "aquarius": {
       "title": "يتبقّى لك أقل بعد مصاريف البيت",
       "body": "التقسيم أعدل، لكنك ستدفع فاتورة لم تحسب حسابها."
+     },
+     "sagittarius": {
+      "title": "تصلك دعوة عفوية ممن يعجبك",
+      "body": "فكّر في الأمسية نفسها، لا في ما قد يليها."
      }
     },
     "ru": {
@@ -1772,6 +1776,10 @@
      "scorpio": {
       "title": "вам скажут, что вы не будете вместе",
       "body": "Ответ не изменится, если спросить ещё раз."
+     },
+     "sagittarius": {
+      "title": "вдвоём вы быстрее справитесь с делом",
+      "body": "Не спешите поправлять коллегу, если он делает по-своему."
      }
     },
     "tr": {
@@ -2434,6 +2442,14 @@
      "gemini": {
       "title": "recuperas dinero que no esperabas",
       "body": "No gastes la devolución antes de que llegue."
+     },
+     "leo": {
+      "title": "te devuelven un trabajo",
+      "body": "Te exigen algo que no te pidieron al principio."
+     },
+     "aquarius": {
+      "title": "te escucha más de lo que creías",
+      "body": "Retoma un tema que te importa sin que se lo pidas."
      }
     },
     "tr": {
@@ -2476,6 +2492,10 @@
      "gemini": {
       "title": "gitti sandığın para geri geliyor",
       "body": "Ertelediğin bir işe yetiyor. Önce hesabına yatsın."
+     },
+     "aries": {
+      "title": "içten bir iltifat alıyorsun",
+      "body": "Sende neyi beğendiğini açıkça söylüyor. Geçiştirme."
      }
     }
    }
