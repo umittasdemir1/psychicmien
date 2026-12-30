@@ -5,12 +5,11 @@ Ayrıntılar [plan.md](plan.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-30 · Açık iş: 24 · Sıradaki yeni numara: 86
+Son güncelleme: 2026-12-30 · Açık iş: 23 · Sıradaki yeni numara: 87
 
 ## Senin işlerin
 
-- [ ] **82. OpenAI bakiyesini yükle (31 Aralık'tan önce):** Bakiye 29 Aralık'ta bitti. Hazır burç yorumları 31 Aralık'a kadar yetiyor; yüklenmezse 1 Ocak'ta günlük burç yorumu olmaz. Yükleyince "82 tamam" de, Claude burçları, bildirimleri, çevirileri ve Wizy'yi kontrol etsin.
-- [ ] **7. Paneli gez:** WizyClub modunda dört sayfaya bak; ilk gerçek iadede "İade et" düğmesini dene.
+- [ ] **82. OpenAI bakiyesi:** Yüklendi (30 Aralık); burçlar ve okuma yazımı çalışıyor. Çeviriler ve Wizy'ye Claude ayrıca bakacak.
 - [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest: pinler 10 Ocak'a kadar hazır, küçük dosyalarla yükleniyor; sen 31 Aralık, 2, 4, 6 ve 8 Ocak'ta 17:00-22:00 arası sıradaki dosyayı yükle (`social/pinterest/sira-2.csv` … `sira-6.csv`). Instagram açık: ilk 4 gönderi paylaşıldı, 30 Aralık - 3 Ocak arası her gün bir tane daha. İkisi de sitede. TikTok şimdilik bekliyor.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlan açıldı, başvuru bekleniyor (27 Aralık). ABD'den bağlanınca Google Pay açılıyor, yani sorun Türkiye'den bağlanmaktı. Kalan: ABD'den, iPhone'lu biri Apple Pay ile 2,50 $'lık gerçek alışveriş yapsın; Claude ödemeyi kontrol etsin, sonra panelden iade et.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
@@ -19,7 +18,7 @@ Son güncelleme: 2026-12-30 · Açık iş: 24 · Sıradaki yeni numara: 86
 
 - [ ] **17. Yeni adresler Google'da:** Yeni ürün adresleri ve yönlendirmeler doğru görülüyor mu. Google'ın raporu henüz 22 Aralık'tan eski; ~30 Aralık'ta yeniden bakılır.
 - [ ] **18. E-posta güvenliği (DMARC):** Raporlar açıldı ve en az bir hafta izlenir, sorun yoksa sahte e-postalara karşı ayar ~5 Ocak'tan sonra yavaş yavaş sıkılaşır.
-- [ ] **20. İlk hafta: ödemeler:** Henüz gerçek satış yok, itiraz da yok; ilk gerçek satışta Whop'un kesintisine bakılır.
+- [ ] **20. İlk hafta: ödemeler:** Henüz gerçek müşteri satışı yok, itiraz da yok. Denemede 130 ₺'lik okumadan Whop 26,53 ₺ kesti ve iadede bunu geri vermedi; gerçek satışta yeniden bakılır.
 - [ ] **24. Rüya sayfalarını artır:** Aranan rüyalara ayda 50-100 yeni sayfa.
 - [ ] **25. Canlı medyum sayfası:** Kasamba, Keen, Psychic Source ortaklık bağlantıları.
 - [ ] **67. Okumaların Google başlıkları:** 20 Ocak 2027 civarı rakamlara bakılır, az tıklanan okumaların başlık ve açıklaması yenilenir.

@@ -11,11 +11,11 @@ Ayrıntı dosyaları: [Ödeme (ilk aşama)](docs/plan/odeme.md) · [Ödeme: sır
 ---
 
 **Ödeme denemeleri (Ümit, 2026-12-25):** deneme ortamında (Whop sandbox) yapılabilen her şeyi **[Ben]** orada denerim; kural ve sınırları `AGENTS.md`'de.
-Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #7 canlı anahtarın iade yetkisi, #20 gerçek kesinti, #22 Apple/Google Pay.
+Sıradaki: #35 ilk yenileme (1 Ocak 2027). Orada denenemeyenler: #20 gerçek kesinti, #22 Apple/Google Pay.
 
 ## 2. Ödeme: ilk hafta
 
-- [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6] 28 Aralık: gerçek satış ve itiraz yok; yalnız 18-20 Aralık denemeleri (7 ödeme, 3'ü geçti). Kesinti 1,20 $'da 0,45 $, 2,40 $'da 0,47-0,50 $; gerçek oran ilk normal satışta.
+- [ ] #20 **[Ben]** İlk hafta: siparişler, reddedilen ödemeler, itirazlar, Whop'un gerçek kesinti oranı. [Ödeme 5.6] 28 Aralık: gerçek satış ve itiraz yok; yalnız 18-20 Aralık denemeleri (7 ödeme, 3'ü geçti). Kesinti 1,20 $'da 0,45 $, 2,40 $'da 0,47-0,50 $; gerçek oran ilk normal satışta. 30 Aralık denemesi (#86): 130 ₺'de 26,53 ₺ (%20,4; sabit 15,51 ₺), iadede geri gelmedi.
 
 ## 3. Üyelik (canlıda) — [docs/plan/uyelik.md](docs/plan/uyelik.md)
 
@@ -31,7 +31,6 @@ moduna** çevirir (sekmeler WizyClub'ınki olur, tekrar basınca Etsy paneline d
 yorumlar okunur). Panel `wizyclub` D1'ine bağlı (`WIZY`); şema ve migration'lar bu repoda (`api/migrations/`).
 Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 
-- [ ] #7 **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene
       (iade kodu deneme ortamında çalıştı, 2026-12-25; canlı anahtara `payment:manage` izni aynı gün eklendi ve para oynatmadan doğrulandı).
 - [ ] #67 **[Ben]** (~2027-01-20) Türkçe okuma sayfalarının Google başlık ve açıklamaları: 24 Aralık metinlerinin Search Console rakamlarına bak, zayıf kalanları yenile. [SEO, "Reading texts"]
 - [ ] #30 **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
@@ -58,7 +57,7 @@ kalktı (kullanıcının kararı, 2026-12-22).
 
 ## 5. İçerik (arama trafiği)
 
-- [ ] #82 **[Sen + Ben]** OpenAI bakiyesi (29 Aralık 2026'da `credit_balance_exhausted`): 31 Aralık'tan önce yüklenir, `daily.json` 31 Aralık'ta bitiyor.
+- [ ] #82 **[Ben]** OpenAI bakiyesi 30 Aralık'ta yüklendi; burçlar ve okuma yazımı denendi, çeviriler ve Wizy kaldı.
       Sonra **[Ben]** "Daily horoscopes" işini elle çalıştırır, bildirim sözlerini, haftalık burçları, ürün çevirilerini ve Wizy'yi (`POST /dream`) kontrol ederim.
 - [ ] #83 **[Ben]** (~2027-01-26) Burç uyumu: 78 eşleşme sayfası 140-230 kelime. Search Console'da en çok gösterilen eşleşmeler önce uzatılır
       (`src/data/sign-guides/{lang}.json`, beş dil).

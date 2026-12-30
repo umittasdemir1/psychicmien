@@ -42,19 +42,19 @@ export const AUTO: Record<"ready" | "refund" | "coupon" | "last" | "credit" | "s
     ru: { title: "Ответ по возврату", body: "Откройте заказ, чтобы увидеть результат." },
   },
   coupon: {
-    en: { title: "New coupon for you", body: "It is in the menu, under My coupons." },
-    es: { title: "Nuevo cupón para ti", body: "Está en el menú, en Mis cupones." },
-    tr: { title: "Yeni kuponun var", body: "Menüde, Kuponlarım bölümünde." },
-    ar: { title: "قسيمة جديدة لك", body: "تجدها في القائمة، ضمن قسائمي." },
-    ru: { title: "У вас новый купон", body: "Он в меню, в разделе «Мои купоны»." },
+    en: { title: "New coupon for you", body: "It is in your account, under My coupons." },
+    es: { title: "Nuevo cupón para ti", body: "Está en tu cuenta, en Mis cupones." },
+    tr: { title: "Yeni kuponun var", body: "Hesabında, Kuponlarım bölümünde." },
+    ar: { title: "قسيمة جديدة لك", body: "تجدها في حسابك، ضمن قسائمي." },
+    ru: { title: "У вас новый купон", body: "Он в вашем аккаунте, в разделе «Мои купоны»." },
   },
   // a member's own coupon, on its last day
   last: {
-    en: { title: "Your coupon ends soon", body: "Last day. It is in the menu, under My coupons." },
-    es: { title: "Tu cupón termina pronto", body: "Último día. Está en el menú, en Mis cupones." },
-    tr: { title: "Kuponun bitiyor", body: "Son gün. Menüde, Kuponlarım bölümünde." },
-    ar: { title: "قسيمتك تنتهي قريبًا", body: "اليوم الأخير. تجدها في القائمة، ضمن قسائمي." },
-    ru: { title: "Ваш купон скоро закончится", body: "Последний день. Он в меню, в разделе «Мои купоны»." },
+    en: { title: "Your coupon ends soon", body: "Last day. It is in your account, under My coupons." },
+    es: { title: "Tu cupón termina pronto", body: "Último día. Está en tu cuenta, en Mis cupones." },
+    tr: { title: "Kuponun bitiyor", body: "Son gün. Hesabında, Kuponlarım bölümünde." },
+    ar: { title: "قسيمتك تنتهي قريبًا", body: "اليوم الأخير. تجدها في حسابك، ضمن قسائمي." },
+    ru: { title: "Ваш купон скоро закончится", body: "Последний день. Он в вашем аккаунте, в разделе «Мои купоны»." },
   },
   // a membership's reading (membership.ts): a new one waits; the next was not added because one still waits
   credit: {
