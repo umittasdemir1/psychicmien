@@ -1,0 +1,66 @@
+/* ---------- The share window of a reading (ShareDialog.astro) ---------- */
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.share-link {
+  flex: 1 1 13rem;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem; /* under 16px an iPhone zooms the page in */
+  line-height: 1.5;
+  text-overflow: ellipsis;
+}
+
+.share-row .btn {
+  flex: none;
+}
+
+.share-networks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-networks :is(a, .share-more) {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+}
+
+.share-networks .share-more {
+  padding-inline: 1.1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.share-networks .share-more[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .share-networks :is(a, .share-more):hover {
+    background: var(--bg-soft);
+  }
+}
+
+.share-note {
+  margin: 1.1rem 0 0;
+}

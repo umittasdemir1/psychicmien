@@ -1,17 +1,19 @@
 // The signed-in member's windows, as solimbic's, all of one size (moving between them changes nothing):
 //   accountDialog  titled with the @username: the avatar, name and email; Edit your profile, on phones Orders (its page) and
-//                  My coupons (the side panel), Membership (its page), Linked accounts, Agreements, Download my data;
+//                  My coupons (the side panel), Membership (its page), Partner Program, Linked accounts, Agreements, Download my data;
 //                  "Delete account" and "Sign out" at the foot.
 //   editDialog     the profile head (avatar with its mark, the name and @username edited where they stand), date of
 //                  birth, country; Change (or Add) a password, Contact preferences.
 //   avatarDialog   a ready-made avatar or the member's own photo, cut to a 256 px square here.
 //   contactDialog  when the code is asked (with a password), the language we write in, the newsletter, the notifications.
 //   linksDialog    Google: link or unlink.
+//   partnerDialog  the partner programme: a switch, the Whop username, the member's link.
 //   agreementsDialog  what the member accepted (at sign-up, before each order) and when; agreementDialog shows one
 //                  as a signed document, in the language it was accepted in.
 //   deleteDialog   what goes, then the password (or a code from the email) to confirm.
 import { menu } from "../site/dom.js";
 import { pushBox, pushHome, pushRefresh } from "../site/push.js";
+import { member } from "../site/member.js";
 import { drawSaved, openSaved } from "../site/saved.js";
 import { api, friendly } from "./api.js";
 import { resetDialog } from "./auth.js";
@@ -19,7 +21,7 @@ import { asPerson } from "./person.js";
 import { countryPicker, datePicker, langPicker } from "./pickers.js";
 import { avatarSrc, fullName, showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, field, h, icon, mailToggle, modal, passwordField, resendLink, segmented, setErr, toast } from "./ui.js";
-import { API, COUPONS, LANG, LEGAL, LOCALE, MEMBERSHIP, ORDERS, PROVIDERS, t } from "./words.js";
+import { API, COUPONS, LANG, LEGAL, LOCALE, MEMBERSHIP, ORDERS, PARTNER, PROVIDERS, t } from "./words.js";
 
 const me = () => state.me;
 const brandImg = (src) => h("img", { class: "brand-mark", src, alt: "", width: "28", height: "28" });
@@ -47,11 +49,65 @@ export function accountDialog() {
       h("a", { class: "acc-row link acc-phone", href: ORDERS.url, "data-saved": "orders" }, h("span", {}, ORDERS.name), savedPill()),
       h("button", { type: "button", class: "acc-row link acc-phone", "data-saved": "coupons", onclick: () => { openSaved("coupons"); } }, h("span", {}, COUPONS), savedPill()),
       MEMBERSHIP && h("a", { class: "acc-row link", href: MEMBERSHIP.url }, h("span", {}, MEMBERSHIP.name), icon("chevron-right")),
+      row(t("partner"), () => { partnerDialog(); }),
       row(t("linkedAccounts"), () => { linksDialog(); }, linksPill()),
       row(t("agreements"), () => { agreementsDialog(); }),
       row(t("downloadData"), download, icon("download"))),
     h("div", { class: "ta-footer" }, h("button", { type: "button", class: "hashtag acc-delete", onclick: () => { deleteDialog(); } }, t("deleteAccount")), out)));
   drawSaved();
+}
+
+/**
+ * The partner programme (#87): the switch on asks for the Whop username (the API makes them a partner and keeps the name), then
+ * shows the member's link; off, the name leaves the account. `member.partner` is the one truth: the programme's page changes it too.
+ */
+function partnerDialog() {
+  const { body } = modal(t("partner"), "partner-title", { size: "acct", back: () => { accountDialog(); } });
+  const err = alertSlot();
+  const sw = h("input", { class: "push-switch", type: "checkbox", role: "switch" });
+  const part = h("div", {});
+  const ask = () => {
+    const name = h("input", { type: "text", name: "whop", required: true, maxlength: "41", dir: "ltr", autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
+    const go = h("button", { type: "submit", class: "ta-submit wide" }, t("partnerGet"));
+    const form = h("form", { class: "ta-form", novalidate: true }, field(t("partnerName"), name), go);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setErr(err, "");
+      go.disabled = sw.disabled = true;
+      try { showMe((await api("partners/join", { whop: name.value })).user ?? null); draw(); }
+      catch (e2) { setErr(err, e2.code === "BAD_USERNAME" ? t("partnerBadName") : friendly(e2)); }
+      finally { go.disabled = sw.disabled = false; }
+    });
+    return form;
+  };
+  const link = () => {
+    const out = h("input", { type: "text", readonly: true, dir: "ltr", value: `${PARTNER.home}?a=${encodeURIComponent(member.partner)}` });
+    const copy = h("button", { type: "button", class: "ta-submit wide" }, t("copy"));
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(out.value); toast(t("copied")); } catch { out.select(); }
+    });
+    return h("div", { class: "ta-form" }, field(t("partnerLink"), out), copy, h("p", { class: "ta-why" }, t("partnerNote")));
+  };
+  const draw = () => {
+    sw.checked = !!member.partner;
+    part.replaceChildren(...(member.partner ? [link()] : []));
+  };
+  sw.addEventListener("change", async () => {
+    setErr(err, "");
+    if (sw.checked) { part.replaceChildren(ask()); part.querySelector("input").focus(); return; }
+    if (!member.partner) { draw(); return; }
+    sw.disabled = true;
+    try { showMe((await api("partners/leave", {})).user); toast(t("partnerOffToast")); }
+    catch (e) { setErr(err, friendly(e)); }
+    sw.disabled = false;
+    draw();
+  });
+  draw();
+  body.append(h("div", { class: "ta-content acc" },
+    h("p", { class: "ta-lead" }, t("partnerLead", { percent: PARTNER.percent })),
+    h("label", { class: "push-row" }, h("span", {}, t("partnerOn")), sw),
+    part, err,
+    h("p", { class: "ta-why" }, h("a", { href: PARTNER.url }, t("partnerHow")))));
 }
 
 /** Everything kept about the member, as a file (api/src/export.ts). */

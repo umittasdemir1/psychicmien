@@ -1,0 +1,38 @@
+---
+// The share window of a reading's page (#87): its link, the networks, and the partner programme's line (what a partner earns
+// through this link; how to earn, for everybody else). Opened by [data-share-open]; behaviour: src/scripts/share.js.
+import X from "@lucide/astro/icons/x";
+import WhatsApp from "../assets/social/whatsapp.svg";
+import Pinterest from "../assets/social/pinterest.svg";
+import XMark from "../assets/social/x.svg";
+import Telegram from "../assets/social/telegram.svg";
+import { LOCALE_META, type Locale } from "../i18n/locales";
+import { localeUrl } from "../i18n/url";
+import { useT } from "../i18n/ui";
+import { PARTNERS } from "../config/site";
+
+interface Props { lang: Locale; url: string; name: string; image: string }
+const { lang, url, name, image } = Astro.props;
+const t = useT(lang);
+const percent = new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "percent" }).format(PARTNERS.percent / 100);
+const NETWORKS = [["whatsapp", "WhatsApp", WhatsApp], ["pinterest", "Pinterest", Pinterest], ["x", "X", XMark], ["telegram", "Telegram", Telegram]] as const;
+---
+
+<dialog class="glass-dialog share-dialog" aria-labelledby="share-title" tabindex="-1" data-url={url} data-name={name} data-image={image}>
+  <div class="push-head">
+    <h2 id="share-title">{t("share.title")}</h2>
+    <button class="ta-close" type="button" data-share-close aria-label={t("nav.close")} title={t("nav.close")}><X size={18} stroke-width={2} aria-hidden="true" /></button>
+  </div>
+  <div class="share-row">
+    <input class="share-link" type="text" readonly dir="ltr" value={url} aria-label={t("share.link")} />
+    <button class="btn btn-primary" type="button" data-share-copy data-copied={t("share.copied")}>{t("share.copy")}</button>
+  </div>
+  <ul class="share-networks">
+    {NETWORKS.map(([id, label, Icon]) => (
+      <li><a data-network={id} target="_blank" rel="noopener" aria-label={label} title={label}><Icon width={20} height={20} aria-hidden="true" /></a></li>
+    ))}
+    <li><button class="share-more" type="button" data-share-more hidden>{t("share.more")}</button></li>
+  </ul>
+  <p class="share-note" data-share-earning hidden>{t("share.earning", { percent })}</p>
+  <p class="share-note" data-share-earn><a href={localeUrl(lang, "partners")}>{t("share.earn", { percent })}</a></p>
+</dialog>

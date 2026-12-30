@@ -6,8 +6,10 @@
  *
  * Whop credits nobody for a payment with several different readings (tried in its sandbox, 2026-12-30): the shop is told
  * by email and pays that share by hand. Which partner it was comes in the payment's `source`: "partner|<username>|…"
- * (src/scripts/site/source.js). Nothing of a partner is kept in our database.
+ * (src/scripts/site/source.js). A member who joins has their Whop username kept in the account (`users.partner`), so the share
+ * button adds their link on every device; a guest's stays in their browser (src/scripts/site/own-partner.js).
  */
+import { currentUser, publicUser, signedIn } from "./auth.ts";
 import { body, fail, json, limited, RATE_LIMITED, type Ctx } from "./http.ts";
 import { shopPartner } from "./mails.ts";
 import { whop, WhopError } from "./whop.ts";
@@ -25,7 +27,8 @@ export const usernameIn = (v: unknown) => {
 
 type Affiliate = { id: string; user?: { username?: string | null } | null };
 
-/** POST /partners/join { whop }: makes them a partner at Whop (again for one who is: the same answer), with the membership rules. */
+/** POST /partners/join { whop }: makes them a partner at Whop (again for one who is: the same answer), with the membership rules;
+ * a signed-in member's name is kept in the account. */
 export async function joinPartners(c: Ctx) {
   if (await limited(c, "partner", 5)) return RATE_LIMITED();
   const name = usernameIn((await body(c)).whop);
@@ -43,8 +46,17 @@ export async function joinPartners(c: Ctx) {
   await Promise.all(results.map((p) => whop(c.env, "POST", `/affiliates/${a.id}/overrides`, {
     id: a.id, override_type: "standard", plan_id: p.plan_id, commission_type: "percentage", commission_value: PARTNER_PERCENT, applies_to_payments: "first_payment",
   })));
-  return json({ ok: true, name: a.user?.username ?? name });
+  const partner = a.user?.username ?? name, u = await currentUser(c);
+  if (!u) return json({ ok: true, name: partner });
+  await c.env.DB.prepare("UPDATE users SET partner = ? WHERE id = ?").bind(partner, u.id).run();
+  return json({ ok: true, name: partner, user: publicUser({ ...u, partner }) });
 }
+
+/** POST /partners/leave: the account's switch turned off. The name leaves the account; the links already shared go on earning at Whop. */
+export const leavePartners = signedIn(async (c, u) => {
+  await c.env.DB.prepare("UPDATE users SET partner = NULL WHERE id = ?").bind(u.id).run();
+  return json({ user: publicUser({ ...u, partner: null }) });
+});
 
 /** The partner whose link brought a sale, when Whop pays them nothing for it: several different readings in one payment. */
 export function unpaidPartner(source: string | null, lines: { id: number }[]) {

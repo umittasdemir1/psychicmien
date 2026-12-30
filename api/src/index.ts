@@ -19,7 +19,7 @@ import { deleteFav, favPath, getStore, hideCoupon, mergeStore, putFav, setCart }
 import { whopWebhook } from "./webhook.ts";
 import { suggestUsername } from "./username.ts";
 import { confirm, forgetUnconfirmed, leave, subscribe } from "./news.ts";
-import { joinPartners } from "./partners.ts";
+import { joinPartners, leavePartners } from "./partners.ts";
 import { sendNewsletters } from "./newsletter.ts";
 import { leaveWeekly, sendWeekly, setWeekly } from "./weekly.ts";
 import { dreamChat } from "./dream.ts";
@@ -78,6 +78,7 @@ const ROUTES: Record<string, Handler> = {
   "GET /news/confirm": confirm,
   "GET /news/leave": leave,
   "POST /partners/join": joinPartners,
+  "POST /partners/leave": leavePartners,
   "POST /dream": dreamChat,
   "POST /push/subscribe": subscribePush,
   "POST /push/state": pushState,

@@ -281,6 +281,20 @@ test("the data a member downloads has everything of theirs and none of our keys"
   for (const table of memberTables(x)) assert.ok(ours.includes(table) || written.includes(` ${table} `), `${table} is not in "Download my data"`);
 });
 
+test("a member who is a partner: the name is in the account on every device, in their data, and gone with the switch", async () => {
+  const x = world(), { b, id } = await join(x), base = globalThis.fetch;
+  globalThis.fetch = (async (input: string, init: any = {}) => (String(input).includes("/affiliates") ? Response.json({ id: "aff_1", user: { username: "AyseWhop" } }) : base(input, init))) as never;
+  const kept = () => (x.raw.prepare("SELECT partner FROM users WHERE id = ?").get(id) as { partner: string | null }).partner;
+  const guest = await browser(x).post("/partners/join", { whop: "aysewhop" });
+  assert.deepEqual(guest.body, { ok: true, name: "AyseWhop" }); assert.equal(kept(), null); // a guest's name is nobody's account's
+  const r = await b.post("/partners/join", { whop: "aysewhop" });
+  assert.equal(r.body.user.partner, "AyseWhop"); assert.equal(kept(), "AyseWhop");
+  assert.equal((await b.get("/me")).body.user.partner, "AyseWhop");
+  assert.equal((await b.get("/me/export")).body.profile.partner, "AyseWhop");
+  assert.equal((await b.post("/partners/leave")).body.user.partner, null); assert.equal(kept(), null);
+  assert.equal((await browser(x).post("/partners/leave")).code, "SIGNED_OUT");
+});
+
 test("a deleted account: only with the code, and nothing names the member any more", async () => {
   const x = world(), { b, id } = await full(x), other = browser(x);
   later(x); await other.post("/auth/start", { email: MAIL }); await other.post("/auth/verify", { code: codeIn(x) });

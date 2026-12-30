@@ -9,10 +9,12 @@ import Spot from "../../../components/Spot.astro";
 import ListingCard from "../../../components/ListingCard.astro";
 import ReviewList from "../../../components/ReviewList.astro";
 import Stars from "../../../components/Stars.astro";
+import Share2 from "@lucide/astro/icons/share-2";
 import Heart from "@lucide/astro/icons/heart";
 import ChevronLeft from "@lucide/astro/icons/chevron-left";
 import ChevronRight from "@lucide/astro/icons/chevron-right";
 import ChevronDown from "@lucide/astro/icons/chevron-down";
+import ShareDialog from "../../../components/ShareDialog.astro";
 import ReadingForm from "../../../components/ReadingForm.astro";
 import { LOCALES, LOCALE_META, type Locale } from "../../../i18n/locales";
 import { localeUrl, readingPath, readingUrl } from "../../../i18n/url";
@@ -155,6 +157,9 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
               <img id="product-photo" src={imageSized(mainImg.full, "794xN")} srcset={mainSrcset} sizes="(max-width: 760px) 100vw, 560px" alt={name} width="794" height="794" loading="eager" fetchpriority="high" />
             )}
             <div class="product-photo-actions">
+              <button class="icon-btn product-share" type="button" data-share-open aria-haspopup="dialog" aria-label={t("share.button")} title={t("share.button")}>
+                <Share2 size={20} stroke-width={1.75} aria-hidden="true" />
+              </button>
               <button class="icon-btn product-save" type="button" data-save="fav" data-id={listing.id} aria-pressed="false" aria-label={t("saved.addFav")} title={t("saved.addFav")}>
                 <Heart size={20} stroke-width={1.75} aria-hidden="true" />
               </button>
@@ -251,6 +256,8 @@ const mainSrcset = mainImg ? srcsetOf(mainImg.full) : "";
     </section>
   )}
 
+  <ShareDialog lang={lang} url={pageUrl} name={name} image={mainImg ? imageSized(mainImg.full, "1140xN") : ""} />
   <script>import "../../../scripts/gallery.js";</script>
+  <script>import "../../../scripts/share.js";</script>
   {onSite && <script>import "../../../scripts/reading-form.js";</script>}
 </Base>

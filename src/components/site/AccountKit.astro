@@ -17,7 +17,7 @@ import ShieldCheck from "@lucide/astro/icons/shield-check";
 import Trash from "@lucide/astro/icons/trash";
 import Upload from "@lucide/astro/icons/upload";
 import X from "@lucide/astro/icons/x";
-import { ACCOUNTS, membershipsOn } from "../../config/site";
+import { ACCOUNTS, PARTNERS, membershipsOn } from "../../config/site";
 import { LOCALES, LOCALE_META, type Locale } from "../../i18n/locales";
 import { MEMBERSHIP_WORDS } from "../../i18n/membership";
 import { accountDataUrl } from "../../lib/account-data";
@@ -45,6 +45,7 @@ const legal = {
 <template id="account-kit" data-words={accountDataUrl(lang)} data-api={ACCOUNTS.api} data-turnstile={ACCOUNTS.turnstileKey} data-lang={lang} data-providers={ACCOUNTS.providers.join(" ")}
   data-enabled={ACCOUNTS.enabled ? "1" : "0"} data-langs={JSON.stringify(langs)} data-legal={JSON.stringify(legal)}
   data-orders={JSON.stringify({ url: localeUrl(lang, "orders"), name: t("saved.orders") })} data-coupons={t("saved.coupons")}
+  data-partner={JSON.stringify({ url: localeUrl(lang, "partners"), home: new URL(localeUrl(lang), Astro.site).href, percent: new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "percent" }).format(PARTNERS.percent / 100) })}
   data-membership={membershipsOn ? JSON.stringify({ url: localeUrl(lang, "membership"), name: MEMBERSHIP_WORDS[lang].title }) : undefined}>
   {Object.entries(icons).map(([name, Icon]) => <Icon data-icon={name} size={18} stroke-width={2} aria-hidden="true" />)}
   <!-- The newsletter switch (solimbic's), made like the theme switch: off an overcast, rainy sky; on sun, sea and sand. -->

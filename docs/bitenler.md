@@ -6,6 +6,7 @@ Açık işler: [isler.md](../isler.md) (kısa) ve [plan.md](../plan.md) (ayrınt
 
 Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
+- [x] **87. Paylaş düğmesi ve hesapta Ortaklık** (2026-12-30): Her okumada kalbin yanında Paylaş; ortağın bağlantısı kendiliğinden ekleniyor. Üye, hesap penceresindeki "Ortaklık" anahtarıyla açıp kapatıyor. Diğer sayfalara konması sonra düşünülecek (senin kararın).
 - [x] **36. Ortaklık programı** (2026-12-30): Yayında, beş dilde. Satış getirene %15, üyelikte yalnız ilk ödemeden. Farklı okumalı siparişlerde payı sen elle gönderirsin, e-postayla haber gelir.
 - [x] **39. RoxyAPI** (2026-12-30): Alınmadı, vazgeçildi (senin kararın). Rüyaları kendimiz yazıyoruz.
 - [x] **17. Yeni adresler Google'da** (2026-12-30): Google yeni okuma adreslerini dizine almaya başladı, eski adreslerin hepsi doğru sayfaya gidiyor. Google eskileri zamanla kendisi bırakır.
@@ -244,6 +245,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 ### 4. Ödeme: sıradakiler — [docs/plan/odeme-sonraki.md](plan/odeme-sonraki.md)
 
+- [x] #87 **[Ben]** (2026-12-30) Paylaş düğmesi (`ShareDialog.astro`, `src/scripts/share.js`) yalnız okuma sayfalarında; ortak adı `users.partner` (migration 0040), hesapta "Ortaklık" penceresi. Panelde Kaynak: "Ortak", "Paylaş düğmesi".
+      Ücretsiz tarot, burç, rüya ve kart sayfalarına konması ayrıca kararlaştırılacak (kullanıcı, 2026-12-30: "düşünürüz").
 - [x] #36 **[Sen + Ben]** (2026-12-30) Ortaklık programı: `/{lang}/partners/`, nasıl çalıştığı AGENTS.md "Partner programme". Deneme ortamında formdan 4 $'lık ödemede 0,60 $ yazıldı; canlıda 26 okumada pay %15, üyelik ürününde genel pay kapalı,
       ilk katılma denendi (10 üyelik planında ilk ödeme kuralı). Denenmedi: iadede Whop'un payı geri alması, üyeliğin ikinci ödemesinde pay yazılmaması; ilk gerçek ortak satışında bakılır.
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]

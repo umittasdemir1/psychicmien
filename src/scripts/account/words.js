@@ -17,6 +17,8 @@ export const LANGS = JSON.parse(kit.dataset.langs);
 export const LEGAL = JSON.parse(kit.dataset.legal);
 /** The membership page (its address and name), or null while memberships are off. */
 export const MEMBERSHIP = JSON.parse(kit.dataset.membership ?? "null");
+/** The partner programme: its page, the home page a link starts from, the share in words ("15%"). */
+export const PARTNER = JSON.parse(kit.dataset.partner);
 /** The orders page (its address and name) and the name of the coupons' side panel. */
 export const ORDERS = JSON.parse(kit.dataset.orders);
 export const COUPONS = kit.dataset.coupons;

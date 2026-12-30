@@ -102,9 +102,9 @@ main > .product-related {
   border-radius: 10px;
 }
 
-/* The arrows on the big picture's sides and the heart in its corner: round white buttons. */
+/* The arrows on the big picture's sides, share and the heart in its corner: round white buttons. */
 .product-step,
-.product-photo-actions .product-save {
+.product-photo-actions :is(.product-save, .product-share) {
   display: grid;
   place-items: center;
   inline-size: 2.75rem;

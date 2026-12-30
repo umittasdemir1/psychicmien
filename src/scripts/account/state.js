@@ -6,6 +6,7 @@ import { rememberLang, savedLang } from "../site/lang.js";
 import { avatarSrc as cardAvatar, drawCards, fullName as cardName, rememberCard } from "../site/account-card.js";
 import { forgetGuestCart, guestCart } from "../site/cart.js";
 import { connect, fill, leave, member, memberSettled } from "../site/member.js";
+import { forgetGuestPartner, guestPartner } from "../site/own-partner.js";
 import { forgetGuestLists, guestLists, oldCopyOf, ready as savedReady } from "../site/saved.js";
 import { api } from "./api.js";
 
@@ -47,9 +48,14 @@ export function showMe(user, store) {
   drawCards(user);
   rememberCard(user);
   connect(user ? api : null);
+  member.partner = user?.partner ?? null;
   document.dispatchEvent(new CustomEvent("wizy:news", { detail: user })); // the footer's newsletter form
   if (user && user.email !== was) {
     syncStore(user, store);
+    // a guest who became a partner in this browser: the name goes with the account from now on
+    const partner = guestPartner();
+    if (partner && user.partner) forgetGuestPartner();
+    else if (partner) api("partners/join", { whop: partner }).then((r) => { if (r.user) { forgetGuestPartner(); if (state.me?.id === r.user.id) member.partner = r.user.partner; } }).catch(() => {});
     // the language and currency the member chose go with the account: a new browser takes them (the language for the
     // next visit to wizyclub.com, the currency at once); a choice made on this browser is saved to the account
     const chosen = savedLang();

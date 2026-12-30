@@ -105,7 +105,7 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
 - **Menus** (user's choice, 2026-12-22): three words, Readings, Astrology (daily horoscope, rising sign, compatibility, gift ideas, then the twelve signs folded under a row with a chevron; user's choice, 2026-12-29) and Explore (the guides; no page of
   its own), each with its list under a chevron: on hover in the header, folding open in the phone menu
   (`src/lib/nav.ts`). On phones a member's Orders and My coupons are not in the menu but in the account window (user's choice, 2026-12-27), in this order:
-  Edit your profile, Orders, My coupons, Membership, Linked accounts, Agreements, Download my data; on wide screens they stay in the menu. Favorites and Cart show only their count there, no pictures (user's choice, 2026-12-27).
+  Edit your profile, Orders, My coupons, Membership, Partner Program, Linked accounts, Agreements, Download my data; on wide screens they stay in the menu. Favorites and Cart show only their count there, no pictures (user's choice, 2026-12-27).
 - **Footer** (user's choice, 2026-12-22): the legal pages under the logo, popular readings, daily horoscopes (the sun's sign first, then the most read) and
   Explore, each by what visitors open most in that language (`src/lib/popular.ts`), the newsletter as the last column, the social
   accounts' white icons under it (`SOCIAL` in `src/config/site.ts`, by language, `en` the main account; a network
@@ -146,6 +146,10 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   (`api/src/partners.ts`) makes them a Whop affiliate and gives their link, any page + `?a=<username>`. 15% (`PARTNERS` in `site.ts`, the same in `partners.ts`) of what the buyer paid, within 30 days (`source.js`, localStorage;
   sent as Whop's `affiliateCode` and as the sale's source, "partner|name|…"). Readings: the general rate on each Whop product (`sync-whop.ts`). Memberships: the first payment only, so no general rate on their
   product but a `first_payment` rule per partner and plan. Whop pays nothing for several different readings in one payment: the shop gets an email and the user pays that share by hand after 30 days.
+- **The share button** (user's choices, 2026-12-30, #87): beside the heart on a reading's picture, only on the readings for now (`ShareDialog.astro`, `src/scripts/share.js`): on phones the phone's own
+  share sheet over our window, elsewhere the window (copy, WhatsApp, Pinterest, X, Telegram). The link carries `utm_source=share` and, for a partner, their `?a=` (`share-link.js`); anybody else sees "Share and earn 15%".
+  A member's partner name is in the account (`users.partner`, migration 0040; account window → "Partner Program", a switch: off, the name goes but links already shared go on earning), a guest's in their
+  browser (`site/own-partner.js`) until they sign in.
 - **The membership page's cards** (user's choice, 2026-12-26): WizyFree, WizyPlus, WizyPremium, each listing all it holds with an icon (the site's own icon for the thing first);
   on phones the fullest first, one open at a time, the others folded to two features (`src/scripts/plan-cards.js`). In the words `**…**` marks what is bold.
   The same cards (`PlanCards.astro`), smaller, stand on the home page under the signs, the Compass Reading beside them (user's choice, 2026-12-29; `HomeMembership.astro`, `src/scripts/home-plans.js`).

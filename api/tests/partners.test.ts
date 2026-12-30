@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 // @ts-expect-error: browser code, without types
-import { partnerIn } from "../../src/scripts/site/source.js";
+import { partnerIn, sourceOf } from "../../src/scripts/site/source.js";
+// @ts-expect-error: browser code, without types
+import { shareLink, shareTargets } from "../../src/scripts/share-link.js";
 import { PARTNERS } from "../../src/config/site.ts";
 import { PARTNER_PERCENT } from "../src/partners.ts";
 import { iso, now, SITE, world } from "./world.ts";
@@ -67,4 +69,16 @@ test("nothing to send by hand: one reading, no partner, a stranger's name, the p
 
 test("the partner in a link", () => {
   for (const [q, want] of [["?a=Ayse", "ayse"], ["?a=@ay-se_1", "ay-se_1"], ["?a=<b>", null], ["?a=", null], ["", null]] as const) assert.equal(partnerIn(`https://wizyclub.com/tr/${q}`), want);
+});
+
+test("the share button's link: the partner and the button are both read back from it", () => {
+  const page = "https://wizyclub.com/tr/readings/kariyer-210003/";
+  assert.equal(shareLink(page, null), `${page}?utm_source=share`);
+  const mine = shareLink(page, "Ay.se_1");
+  assert.equal(mine, `${page}?a=Ay.se_1&utm_source=share`);
+  assert.equal(partnerIn(mine), "ay.se_1"); assert.equal(sourceOf(mine), "share");
+  const to = shareTargets(page, "ayse", "Aşk & Kariyer Falı", "https://img.wizyclub.com/a.jpg");
+  const sent = { whatsapp: new URL(to.whatsapp).searchParams.get("text")!.split("\n")[1]!, x: new URL(to.x).searchParams.get("url")!, telegram: new URL(to.telegram).searchParams.get("url")!, pinterest: new URL(to.pinterest).searchParams.get("url")! };
+  for (const [network, link] of Object.entries(sent)) { assert.equal(partnerIn(link), "ayse"); assert.equal(sourceOf(link), `share|${network}`); }
+  assert.ok(to.whatsapp.includes("%26")); // the name's own & does not cut the message
 });

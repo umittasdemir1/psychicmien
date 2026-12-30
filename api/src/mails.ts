@@ -346,7 +346,7 @@ export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null
       ["Ödeme", o.method ? (METHOD[o.method] ?? o.method) : "-"],
       ["Kupon", own ? `Üye indirimi %${own.percent}` : (coupon ?? "-")],
       ...(tier ? [["Üyelik", tier === "premium" ? "Premium · öncelikli" : "Plus"] as [string, string]] : []),
-      ...(o.source ? [["Kaynak", o.source === "direct" ? "Doğrudan" : o.source.split("|").filter(Boolean).join(" · ")] as [string, string]] : []),
+      ...(o.source ? [["Kaynak", o.source === "direct" ? "Doğrudan" : o.source.split("|").filter(Boolean).map((s, i) => (s === "partner" && !i ? "Ortak" : s === "share" && i !== 1 ? "Paylaş düğmesi" : s)).join(" · ")] as [string, string]] : []),
       ["Site dili", o.lang.toUpperCase()],
       ["Ödeme zamanı", `${at(o.paidAt)} (Türkiye)`],
       ["Teslim sözü", `${pr.soon ? "1 saat içinde" : "sonraki iş gününün başında"}, en geç ${at(pr.by)}`],

@@ -49,3 +49,15 @@
 .partner-join .partner-end {
   overflow-wrap: anywhere;
 }
+
+.partner-other {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
