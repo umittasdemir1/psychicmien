@@ -359,7 +359,7 @@ export async function shopNewOrder(c: Ctx, o: OrderFacts & { name: string | null
 }
 
 /** To the shop: money went back (from the panel or from Whop). */
-export async function shopRefund(c: Ctx, o: { id: string; email: string | null; refunded: number; currency: string; full: boolean; membership?: string }) {
+export async function shopRefund(c: Ctx, o: { id: string; email: string | null; refunded: number; currency: string; full: boolean; membership?: string; partner?: string | null }) {
   await toShop(c, `shop-refund:${o.id}:${o.refunded.toFixed(2)}`, {
     subject: `İade yapıldı #${shortNo(o.id)} · ${money(o.refunded, o.currency, "tr")}${o.full ? "" : " (kısmi)"}`,
     title: o.full ? "İade yapıldı" : "Kısmi iade yapıldı",
@@ -367,9 +367,29 @@ export async function shopRefund(c: Ctx, o: { id: string; email: string | null; 
       [o.membership ? "Üyelik ödemesi" : "Sipariş", `#${shortNo(o.id)} (${o.id})`],
       ["Müşteri", o.email ?? "-"],
       ["İade edilen", money(o.refunded, o.currency, "tr")],
+      ...(o.partner ? [["Ortaklık payı", `@${o.partner} için elle ödenecek pay vardı: ${o.full ? "gönderme" : "kalan tutara göre gönder"}.`] as [string, string]] : []),
     ],
     link: panelLink(c, o.membership ? `/wizyclub/memberships/${o.membership}` : `/wizyclub/orders/${o.id}`),
     replyTo: o.email,
+  });
+}
+
+/** To the shop: a partner's share that Whop does not pay (several readings in one payment; partners.ts), to send by hand. It
+ * waits 30 days, as Whop's own shares do, so a refund comes before it. */
+export async function shopPartner(c: Ctx, o: { id: string; name: string; percent: number; share: number; shareUsd: number | null; charged: number; currency: string; paidAt: number; sure: boolean }) {
+  const share = `${money(o.share, o.currency, "tr")}${o.shareUsd !== null && o.currency !== "usd" ? ` (${money(o.shareUsd, "usd", "tr")})` : ""}`;
+  const day = new Date((o.paidAt + 30 * 86400 + 3 * 3600) * 1000).toISOString().slice(0, 10).split("-").reverse().join(".");
+  await toShop(c, `partner:${o.id}`, {
+    subject: `Ortaklık payı: @${o.name} · ${share} · #${shortNo(o.id)}`,
+    title: "Elle gönderilecek ortaklık payı",
+    rows: [
+      ["Ortak (Whop adı)", `@${o.name}${o.sure ? "" : " (ortak olduğu doğrulanamadı, göndermeden önce Whop'ta bak)"}`],
+      ["Gönderilecek", share],
+      ["Ne zaman", `${day} tarihinden sonra, sipariş iade edilmediyse`],
+      ["Sipariş", `#${shortNo(o.id)}, ${money(o.charged, o.currency, "tr")}, payı %${o.percent}`],
+      ["Neden elle", "Aynı ödemede farklı okumalar var; Whop böyle siparişte ortağa pay yazmıyor."],
+    ],
+    link: panelLink(c, `/wizyclub/orders/${o.id}`),
   });
 }
 

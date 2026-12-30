@@ -1,0 +1,83 @@
+---
+// The partner (affiliate) programme (#36): how it works, the form that gives a visitor their link (POST /partners/join of the
+// members API, src/scripts/partners.js), what is earned and the rules. Words: src/i18n/partners.ts; the share: PARTNERS in site.ts.
+import ChevronRight from "@lucide/astro/icons/chevron-right";
+import Base from "../../layouts/Base.astro";
+import { LOCALE_META, localePaths, type Locale } from "../../i18n/locales";
+import { PARTNER_WORDS } from "../../i18n/partners";
+import { localeUrl } from "../../i18n/url";
+import { useT } from "../../i18n/ui";
+import { ACCOUNTS, PARTNERS, SITE } from "../../config/site";
+import { breadcrumbLd, ldGraph } from "../../lib/seo";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const values: Record<string, string> = {
+  percent: new Intl.NumberFormat(LOCALE_META[lang].tag, { style: "percent" }).format(PARTNERS.percent / 100),
+  days: String(PARTNERS.days),
+};
+const w = Object.fromEntries(Object.entries(PARTNER_WORDS[lang]).map(([k, s]) => [k, s.replace(/\{(percent|days)\}/g, (_, v: string) => values[v]!)])) as typeof PARTNER_WORDS.en;
+const [whopBefore, whopAfter] = w.how1Text.split("{whop}");
+const [endBefore, endAfter] = w.rulesEnd.split("{email}");
+const crumbsLd = breadcrumbLd(Astro.site, [{ name: t("nav.home"), href: localeUrl(lang) }, { name: w.title, href: localeUrl(lang, "partners") }]);
+---
+
+<Base lang={lang} title={w.seoTitle} description={w.seoDescription} path="partners">
+  <script slot="head" type="application/ld+json" set:html={ldGraph(crumbsLd)} />
+  <div class="screen guide-page">
+    <section class="type-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label={t("nav.breadcrumb")}><a href={localeUrl(lang)}>{t("nav.home")}</a><ChevronRight size={14} stroke-width={1.75} class="crumb-sep" aria-hidden="true" /><span>{w.title}</span></nav>
+        <h1>{w.title}</h1>
+        <p class="lead">{w.lead}</p>
+      </div>
+    </section>
+    <div class="container guide-body">
+      <section class="guide-part">
+        <h2>{w.howTitle}</h2>
+        <ol>
+          <li><strong>{w.how1}</strong>{whopBefore}<a href="https://whop.com/" target="_blank" rel="noopener">whop.com</a>{whopAfter}</li>
+          <li><strong>{w.how2}</strong>{w.how2Text}</li>
+          <li><strong>{w.how3}</strong>{w.how3Text}</li>
+        </ol>
+      </section>
+      <section class="guide-note partner-join" id="join">
+        <h2>{w.joinTitle}</h2>
+        <form data-partner-form data-api={ACCOUNTS.api} data-home={new URL(localeUrl(lang), Astro.site).href} data-no-user={w.noUser} data-bad-name={w.badName} data-error={w.error}>
+          <label for="partner-name">{w.joinLabel}</label>
+          <div class="partner-row">
+            <input id="partner-name" name="whop" type="text" required maxlength="41" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="partner-msg" />
+            <button class="btn btn-primary" type="submit">{w.joinButton}</button>
+          </div>
+          <p id="partner-msg" class="partner-msg" role="alert" hidden></p>
+        </form>
+        <div data-partner-ready tabindex="-1" hidden>
+          <p>{w.ready}</p>
+          <div class="partner-row">
+            <output class="partner-link" dir="ltr"></output>
+            <button class="btn btn-primary" type="button" data-copied={w.copied}>{w.copy}</button>
+          </div>
+          <p>{w.anyPage} <code class="partner-end" dir="ltr"></code></p>
+        </div>
+      </section>
+      <section class="guide-part">
+        <h2>{w.earnTitle}</h2>
+        <ul>
+          <li><strong>{w.earn1}</strong>{w.earn1Text}</li>
+          <li><strong>{w.earn2}</strong>{w.earn2Text}</li>
+          <li><strong>{w.earn3}</strong>{w.earn3Text}</li>
+        </ul>
+      </section>
+      <section class="guide-part"><h2>{w.payTitle}</h2><p>{w.payText}</p></section>
+      <section class="guide-part">
+        <h2>{w.rulesTitle}</h2>
+        <ul>{[w.rule1, w.rule2, w.rule3, w.rule4].map((r) => <li>{r}</li>)}</ul>
+        <p>{endBefore}<a href={`mailto:${SITE.email.hello}`}>{SITE.email.hello}</a>{endAfter}</p>
+      </section>
+    </div>
+  </div>
+</Base>
+<script>
+  import "../../scripts/partners.js";
+</script>

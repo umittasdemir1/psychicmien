@@ -105,6 +105,12 @@ export const MEMBERSHIPS = { enabled: true, plus: { prices: tierData.plus as Pri
 export const membershipsOn: boolean = MEMBERSHIPS.enabled || !!import.meta.env?.DEV;
 
 /**
+ * The partner (affiliate) programme (#36): the share of what a buyer paid that goes to whoever's link (?a=<Whop username>)
+ * brought them within `days`; of a membership, of its first payment only. The same percent in api/src/partners.ts.
+ */
+export const PARTNERS = { percent: 15, days: 30 } as const;
+
+/**
  * The campaign / announcement bar above the header. Its text is in src/i18n/ui.ts ("announcement.text"),
  * so it can be changed per language. The whole text is the link; `path` is the page it opens (without the language
  * prefix, "" for home), or null for plain text. Set `enabled: false` to hide the bar.

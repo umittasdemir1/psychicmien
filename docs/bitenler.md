@@ -6,6 +6,9 @@ Açık işler: [isler.md](../isler.md) (kısa) ve [plan.md](../plan.md) (ayrınt
 
 Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
+- [x] **39. RoxyAPI** (2026-12-30): Alınmadı, vazgeçildi (senin kararın). Rüyaları kendimiz yazıyoruz.
+- [x] **17. Yeni adresler Google'da** (2026-12-30): Google yeni okuma adreslerini dizine almaya başladı, eski adreslerin hepsi doğru sayfaya gidiyor. Google eskileri zamanla kendisi bırakır.
+- [x] **82. OpenAI bakiyesi** (2026-12-30): Yüklendi; burçlar, okuma yazımı ve Wizy çalışıyor. Çeviriler aynı anahtarla çalışır, bekleyen çeviri yok.
 - [x] **86. Uçtan uca gerçek sipariş denemesi** (2026-12-30): Eda'nın alışverişi, indirim ve kupon birlikte (250 → 130 ₺), okuma 2 dk 49 sn'de gönderildi, iade sorunsuz.
 - [x] **7. Paneli gez** (2026-12-30): Dört sayfaya bakıldı; "İade et" ilk gerçek iadede çalıştı.
 - [x] **84. Üyenin kendi dili** (2026-12-30): Menüdeki dil yalnız ekranın dili; profilde seçilen dil bildirimlerin, zilin, bültenin, e-postaların ve okumanın dili. Kayıt formu da soruyor. Panelde biten kupon kampanyaları çöp kutusuyla kaldırılıyor.
@@ -191,6 +194,7 @@ Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
 
 ### 3c. Etsy bağımlılığını sıfırlamak — bitti (kullanıcının kararı, 2026-12-22)
 
+- [x] #17 **[Ben]** (2026-12-30) Search Console: denenen 14 yeni okuma adresinin 13'ü dizinde, biri (`tr` career-tarot-reading-210003) bulundu ama henüz taranmadı. Google'ın hâlâ gösterdiği eski adreslerin yenisi varsa 301 ile ona gidiyor; Google onları en son 16-22 Aralık'ta taramış. 130 okuma sayfası 200, site haritası hatasız (2.199 adres).
 - [x] **[Ben]** Ürün kodları (WZ SKU), sayfa adresleri, 301 yönlendirmeler; canonical/hreflang kendi adreste.
 - [x] **[Sen]** Yorumlar: Etsy'deki 576 yorum (müşterinin kısa adıyla) ve Mien'in fotoğrafı bir kez çekildi, kalıcı
       tutulur (D1 `reviews`, `src/assets/about/mien.webp`); Etsy API'si bir daha çağrılmaz. Etsy'nin şartlarının taze ya
@@ -260,6 +264,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 ### 5. İçerik (arama trafiği)
 
+- [x] #39 **[Sen]** (2026-12-30) RoxyAPI (39 $) alınmadı: kullanıcının kararı. Yalnızca İngilizce; rüya metinleri `ruyalar.md`'ye göre kendimiz yazılıyor.
+- [x] #82 **[Ben]** (2026-12-30) OpenAI bakiyesi yüklendi. "Daily horoscopes" elle çalıştı, Wizy canlıda cevap verdi (misafir, Türkçe). Ürün çevirisi bekleyen olmadığından denenmedi; burçlarla aynı anahtar ve model.
 - [x] **[Ben]** (2026-12-22) Tarot kart anlamları: `/tarot-cards/` ve 22 kart × 5 dil (düz/ters, aşk, iş, evet/hayır, öğüt;
       ücretsiz tarota ve tarot okumalarına bağlantı). Sembol kontrolü: Ermiş'in fenerindeki ve kart arkasındaki altı köşeli
       yıldız, destenin sade dört köşeli parıltısıyla değiştirildi.
@@ -270,7 +276,7 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 - [x] #10 **[Sen]** (bitti 2026-12-24) Rehber metinlerine göz at (özellikle Türkçe); değiştirmek istediğini yaz. Metinler `src/data/guides/`.
 - [x] **[Ben]** (2026-12-22) Rüya tabirleri sözlüğü (`/dream-meanings/`, 5 dil): ~1.200 rüya kısa anlamıyla, harf
       sayfaları, arama kutusu; en çok aranan 178 rüyaya ayrı sayfa. Liste: Miller 1901 (CC0, yalnızca konu listesi) ve
-      Google arama önerileri (5 dil); metinler bizim. RoxyAPI gelince eksik rüyalar eklenir.
+      Google arama önerileri (5 dil); metinler bizim.
 - [x] **[Ben]** (2026-12-22) Üyelere ücretsiz rüya yorumu: her sayfada sağ altta WizyClub düğmesi, sohbet penceresi (rüya sayfalarında kendiliğinden açılır; telefonda küçük bir davet balonu), günde bir kez, 4–5 cümle (yapay
       zekâ, `DREAM_MODEL` = gpt-6-luna, kullanıcının seçimi), takip sorusu yok, rüya kaydedilmez; üye olmayana "üyelik gerekir, ücretsiz" + hesap penceresi.
       Gizlilik politikası (5 dil) güncellendi. **[Sen]** Üye olarak bir rüya yazıp dene.

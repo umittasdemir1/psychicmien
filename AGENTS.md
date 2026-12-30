@@ -142,6 +142,10 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   place only when it gives more), shown in the cart and under a reading's price (`MemberPrice.astro`). No row in the menu: a member opens it from their account window, under "Edit your profile" (user's choice, 2026-12-25). Charged in the currency it began in; another plan starts at the next payment.
   Its emails (`api/src/membership-mails.ts`) are worked out from how the membership stands, whoever changed it, each sent once; a
   waiting reading, or one not added because of it, is also told on the phone and in the bell (`credit` in `push_auto`).
+- **Partner programme** (user's choices, 2026-12-30, #36): `/{lang}/partners/` (words `src/i18n/partners.ts`, linked in the footer under the legal pages): a visitor writes their Whop username, `POST /partners/join`
+  (`api/src/partners.ts`) makes them a Whop affiliate and gives their link, any page + `?a=<username>`. 15% (`PARTNERS` in `site.ts`, the same in `partners.ts`) of what the buyer paid, within 30 days (`source.js`, localStorage;
+  sent as Whop's `affiliateCode` and as the sale's source, "partner|name|…"). Readings: the general rate on each Whop product (`sync-whop.ts`). Memberships: the first payment only, so no general rate on their
+  product but a `first_payment` rule per partner and plan. Whop pays nothing for several different readings in one payment: the shop gets an email and the user pays that share by hand after 30 days.
 - **The membership page's cards** (user's choice, 2026-12-26): WizyFree, WizyPlus, WizyPremium, each listing all it holds with an icon (the site's own icon for the thing first);
   on phones the fullest first, one open at a time, the others folded to two features (`src/scripts/plan-cards.js`). In the words `**…**` marks what is bold.
   The same cards (`PlanCards.astro`), smaller, stand on the home page under the signs, the Compass Reading beside them (user's choice, 2026-12-29; `HomeMembership.astro`, `src/scripts/home-plans.js`).

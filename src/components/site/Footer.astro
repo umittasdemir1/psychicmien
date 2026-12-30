@@ -13,6 +13,7 @@ import { flagSrc } from "../../lib/currency";
 import { popularLinks } from "../../lib/popular";
 import { SITE, ACCOUNTS } from "../../config/site";
 import { LEGAL_PAGES, legalLabel } from "../../lib/legal";
+import { PARTNER_WORDS } from "../../i18n/partners";
 
 interface Props { lang: Locale; path: string }
 const { lang, path } = Astro.props;
@@ -38,6 +39,7 @@ const columns = [
           </h2>
           <div class="footer-fold"><ul>
             {LEGAL_PAGES.map((p) => <li><a href={localeUrl(lang, p)}>{t(legalLabel(p))}</a></li>)}
+            <li><a href={localeUrl(lang, "partners")}>{PARTNER_WORDS[lang].title}</a></li>
           </ul></div>
         </nav>
       </div>

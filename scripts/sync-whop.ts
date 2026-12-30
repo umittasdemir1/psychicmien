@@ -20,6 +20,10 @@
  * keeps charging a plan's old price to nobody but its members, so a new price makes a new plan and retires the old one
  * (D1 `tier_plans`, which the members API reads).
  *
+ * Each reading's product also carries the partners' share (PARTNERS in src/config/site.ts, #36). The memberships' product does not, as
+ * Whop would pay it on every renewal: there each partner has a rule per plan, for the first payment only (api/src/partners.ts
+ * writes them when somebody joins; a new plan gets them here).
+ *
  * Writes src/data/whop/plans.json (reading code → product, plan, price, title) for the site's build, and
  * src/data/whop/promos.json: the active promo codes made in Whop's dashboard, for the checkout page's code field. The
  * codes themselves never reach the site: only a SHA-256 hash of each (lowercase), with its discount, so the page can
@@ -32,7 +36,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { PAY, type Pay, type Prices } from "../src/config/pay.ts";
-import { MEMBERSHIPS, saleCut } from "../src/config/site.ts";
+import { MEMBERSHIPS, PARTNERS, saleCut } from "../src/config/site.ts";
 import { D1, d1Query } from "./lib/d1.ts";
 
 const BASE = "https://api.whop.com/api/v1";
@@ -76,6 +80,8 @@ interface PlanEntry {
   sku?: string;
   /** Whop converts nothing: the price in the form is the plan's own (adaptive_pricing_enabled off). */
   fixed?: boolean;
+  /** The partners' share set on its product, in percent. */
+  partner?: number;
   /** Its plans in the other currencies. */
   other?: Partial<Record<Pay, Pair>>;
 }
@@ -273,6 +279,15 @@ async function otherCurrencies(entry: PlanEntry, l: Listing, meta: Meta, title: 
   if (Object.keys(other).length) entry.other = Object.fromEntries(PAY.flatMap((c) => (other[c] ? [[c, other[c]]] : [])));
 }
 
+for (const [id, entry] of Object.entries(plans)) {
+  if (entry.partner === PARTNERS.percent || (ONLY && id !== ONLY)) continue;
+  changes++;
+  console.log(`partner  ${id}  ${PARTNERS.percent}%  ${entry.title}`);
+  if (DRY) continue;
+  await whop("PATCH", `/products/${entry.product}`, { global_affiliate_status: "enabled", global_affiliate_percentage: PARTNERS.percent, member_affiliate_status: "disabled" });
+  entry.partner = PARTNERS.percent;
+}
+
 // Readings no longer active: archive their plan, so nobody can pay for them.
 const moved = new Set(listings.flatMap((l) => (l.oldIds ?? []).map(String)));
 for (const [id, have] of Object.entries(old.plans)) {
@@ -306,6 +321,11 @@ if (tierPlans) {
   const usdPlan = tierPlans.find((p) => p.currency === "USD");
   if (!usdPlan) throw new Error("No membership plan in dollars in D1");
   const product = (await whop<{ product: { id: string } }>("GET", `/variants/${usdPlan.plan_id}`)).product.id;
+  const own = await whop<{ global_affiliate_status?: string | null; member_affiliate_status?: string | null }>("GET", `/products/${product}`);
+  if (own.global_affiliate_status === "enabled" || own.member_affiliate_status === "enabled") {
+    console.log("partner  memberships: no general share");
+    if (!DRY) await whop("PATCH", `/products/${product}`, { global_affiliate_status: "disabled", member_affiliate_status: "disabled" });
+  }
   const at = Math.floor(Date.now() / 1000);
   for (const tier of ["plus", "premium"] as const) {
     for (const [currency, price] of Object.entries(MEMBERSHIPS[tier].prices) as [Pay, number][]) {
@@ -319,8 +339,25 @@ if (tierPlans) {
         adaptive_pricing_enabled: false, payment_method_configuration: PAYMENTS_OFF_CRYPTO, metadata: { tier },
       }, `wizyclub-tier-${tier}-${currency}-${price}-${have[0]?.plan_id ?? "first"}`);
       await d1Query(D1.wizyclub, "INSERT OR IGNORE INTO tier_plans (plan_id, tier, currency, price, created_at) VALUES (?1, ?2, ?3, ?4, ?5)", [plan.id, tier, currency, price, at]);
+      await partnerRules(plan.id);
       if (have.length) await d1Query(D1.wizyclub, "UPDATE tier_plans SET retired_at = ?1 WHERE tier = ?2 AND currency = ?3 AND plan_id <> ?4 AND retired_at IS NULL", [at, tier, currency, plan.id]);
     }
+  }
+}
+
+/** Every partner's first-payment rule on a new membership plan. A failure leaves the plan sold, without a share, and says so. */
+async function partnerRules(plan: string) {
+  try {
+    for (let after: string | null = null; ; ) {
+      const page: { data: { id: string }[]; page_info: { has_next_page: boolean; end_cursor: string | null } } = await whop("GET", `/affiliates?account_id=${ACCOUNT_ID}&first=100${after ? `&after=${encodeURIComponent(after)}` : ""}`);
+      for (const a of page.data) {
+        await whop("POST", `/affiliates/${a.id}/overrides`, { id: a.id, override_type: "standard", plan_id: plan, commission_type: "percentage", commission_value: PARTNERS.percent, applies_to_payments: "first_payment" });
+      }
+      if (!page.page_info.has_next_page || !page.page_info.end_cursor) return;
+      after = page.page_info.end_cursor;
+    }
+  } catch (e) {
+    console.warn(`::warning::Partner rules not written for ${plan}: ${e instanceof Error ? e.message : e}`);
   }
 }
 

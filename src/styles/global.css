@@ -27,6 +27,7 @@
 @import "./guides.css"; /* tarot card meanings, zodiac profiles, Turkish coffee reading, the quiz */
 @import "./astrology.css"; /* the astrology tabs, rising sign, compatibility, gift ideas */
 @import "./legal.css"; /* privacy, terms, disclaimer, refunds */
+@import "./partners.css"; /* the partner programme: its form and link */
 @import "./checkout.css"; /* checkout and thank-you pages */
 @import "./swirl-rays.css"; /* the Wizy swirl with its drifting icons */
 @import "./swirl-link.css"; /* the button whose light runs round it and writes the swirl */

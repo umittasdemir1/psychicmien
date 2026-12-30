@@ -70,7 +70,7 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 | Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; 28 Aralık'ta sitede) |
 | Instagram `wizyclub` (İngilizce) | https://www.instagram.com/wizyclub/ (28 Aralık'ta sitede) |
 
-Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta, 4 29 Aralık'ta paylaşıldı; 5-9, 30 Aralık - 3 Ocak, günde bir. Pinterest'in Instagram'dan otomatik pinlemesi 29 Aralık'ta kapatıldı (pinler panosuz ve Instagram bağlantılı çıkıyordu).
+Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta, 4 29 Aralık'ta, 5 30 Aralık'ta paylaşıldı; 6-9, 31 Aralık - 3 Ocak, günde bir. Pinterest'in Instagram'dan otomatik pinlemesi 29 Aralık'ta kapatıldı (pinler panosuz ve Instagram bağlantılı çıkıyordu).
 
 ## 7. Pinterest pinleri
 

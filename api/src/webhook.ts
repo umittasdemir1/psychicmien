@@ -10,6 +10,7 @@
 import { agreementRow, keepTexts, versionsOf } from "./agreements.ts";
 import { fail, json, type Ctx } from "./http.ts";
 import { recordMembershipPayment, refreshMembership, tierOfPlan } from "./membership.ts";
+import { tellPartnerShare, unpaidPartner } from "./partners.ts";
 import { tagUser } from "./store.ts";
 import { whop } from "./whop.ts";
 import type { PaidPayment } from "./receipt.ts";
@@ -49,7 +50,7 @@ type Payment = PaidPayment & {
   usd_total?: Money; refunded_amount?: Money;
   membership_id?: string | null; variant_id?: string | null; billing_reason?: string | null;
   paid_at?: string | null; created_at?: string; promo_code_id?: string | null; customer_email?: string | null;
-  user?: { email?: string | null; name?: string | null } | null; metadata?: Record<string, unknown> | null;
+  user?: { email?: string | null; name?: string | null; username?: string | null } | null; metadata?: Record<string, unknown> | null;
   // who paid, from where and on what: kept with the acceptance of the policies (agreements.ts)
   presentment_refunded_amount?: Money; payment_method_type?: string | null;
   billing_address?: { name?: string | null } | null; ip_address?: string | null; user_agent?: string | null;
@@ -228,6 +229,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const lg = langOf(written);
   const paidBack = Math.round(refundedCharged * 100) / 100;
   const mails: Promise<unknown>[] = [];
+  const partner = unpaidPartner(sourceIn(meta), lines);
   if (!before && status !== "refunded") {
     const facts = { id: p.id, email, lang: lg, member: !!userId, lines, paidAt };
     mails.push(orderReceived(c, { ...facts, payment: p }));
@@ -235,10 +237,11 @@ export async function recordPayment(c: Ctx, paymentId: string) {
       ...facts, name: p.billing_address?.name?.trim() || p.user?.name?.trim() || null, charged, currency, usd: num(p.usd_total) ?? total,
       method: p.payment_method_type ?? null, promo: p.promo_code_id ?? null, source: sourceIn(meta), details,
     }));
+    if (partner) mails.push(tellPartnerShare(c, { id: p.id, name: partner, buyer: p.user?.username ?? null, charged, currency, usd: num(p.usd_total), paidAt }));
   }
   if (paidBack > (before?.refunded_charged ?? 0) + 0.005) {
     const r = { id: p.id, email, refunded: paidBack, currency, full: status === "refunded" };
-    mails.push(refundMade(c, { ...r, lang: lg }), shopRefund(c, r));
+    mails.push(refundMade(c, { ...r, lang: lg }), shopRefund(c, { ...r, partner }));
   }
   if (mails.length) c.ctx.waitUntil(Promise.allSettled(mails));
 }
