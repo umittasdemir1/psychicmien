@@ -187,7 +187,7 @@ function showSummary() {
 let drawn = null;
 function draw() {
   // the same cart again (an answer of the account that changed nothing): Whop's form stays as it is
-  const now = JSON.stringify([cartGet(), (member.on && member.membership?.discount) || 0]);
+  const now = JSON.stringify([cartGet(), (member.on && member.membership?.discount) || 0, member.on && member.orders.length > 0]);
   if (now === drawn) return;
   drawn = now;
   lines = cartGet().filter((l) => data[l.id]?.plan);
@@ -281,10 +281,12 @@ async function findEntry(code) {
  * Why a code cannot be taken for this cart, or null. The total with it is the sale price less the code, or (a code off
  * the full price) the full price less the code. "low": under what Whop can charge, so the form could not be paid;
  * "better": a code off the full price that does not beat the sale price the buyer already has; "invalid": a code off
- * the full price for a reading without a full-price plan yet; "member": it gives no more than the member's own discount.
+ * the full price for a reading without a full-price plan yet; "first": a first-order code for a member who has ordered
+ * (Whop knows a guest only by the email they pay with, and refuses there: the line under the code says so); "member": it gives no more than the member's own discount.
  */
 function whyNot(entry) {
   if (entry.type === "flat" && !flatOff(entry, true)) return "invalid"; // not for this currency
+  if (entry.newOnly && member.on && member.orders.length) return "first";
   if (entry.full && lines.some((l) => !data[l.id].fp)) return "invalid";
   const total = round(subtotalOf(!!entry.full) - discountOf(entry));
   if (total < minCharge()) return "low";
@@ -309,7 +311,7 @@ async function applyCode(code, quiet = false) {
   input.removeAttribute("aria-invalid");
   promo = { code, send: entry.send ?? code, entry };
   promoChip.querySelector("[data-code]").textContent = code.toUpperCase();
-  promoKind.textContent = entry.full ? promoKind.dataset.full : promoKind.dataset.top;
+  promoKind.textContent = entry.newOnly ? promoKind.dataset.first : entry.full ? promoKind.dataset.full : promoKind.dataset.top;
   promoForm.hidden = true;
   drawItems();
   drawTotals();
