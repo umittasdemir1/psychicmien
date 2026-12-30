@@ -6,6 +6,7 @@ Açık işler: [isler.md](../isler.md) (kısa) ve [plan.md](../plan.md) (ayrınt
 
 Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
+- [x] **36. Ortaklık programı** (2026-12-30): Yayında, beş dilde. Satış getirene %15, üyelikte yalnız ilk ödemeden. Farklı okumalı siparişlerde payı sen elle gönderirsin, e-postayla haber gelir.
 - [x] **39. RoxyAPI** (2026-12-30): Alınmadı, vazgeçildi (senin kararın). Rüyaları kendimiz yazıyoruz.
 - [x] **17. Yeni adresler Google'da** (2026-12-30): Google yeni okuma adreslerini dizine almaya başladı, eski adreslerin hepsi doğru sayfaya gidiyor. Google eskileri zamanla kendisi bırakır.
 - [x] **82. OpenAI bakiyesi** (2026-12-30): Yüklendi; burçlar, okuma yazımı ve Wizy çalışıyor. Çeviriler aynı anahtarla çalışır, bekleyen çeviri yok.
@@ -243,6 +244,8 @@ Paneldeki aynı bot; her WizyClub mesajı "WizyClub" diye başlar, okumalar `WZ�
 
 ### 4. Ödeme: sıradakiler — [docs/plan/odeme-sonraki.md](plan/odeme-sonraki.md)
 
+- [x] #36 **[Sen + Ben]** (2026-12-30) Ortaklık programı: `/{lang}/partners/`, nasıl çalıştığı AGENTS.md "Partner programme". Deneme ortamında formdan 4 $'lık ödemede 0,60 $ yazıldı; canlıda 26 okumada pay %15, üyelik ürününde genel pay kapalı,
+      ilk katılma denendi (10 üyelik planında ilk ödeme kuralı). Denenmedi: iadede Whop'un payı geri alması, üyeliğin ikinci ödemesinde pay yazılmaması; ilk gerçek ortak satışında bakılır.
 - [x] Alan adı doğrulaması (2026-12-20): wizyclub.com Whop'ta Apple Pay için doğrulandı (`public/.well-known/`). [1]
 - [x] Apple Pay / Google Pay ödeme sayfasında görünüyor (2026-12-20). Google Pay Türkiye'den denenince Google `OR_BIBED_10` (bölge desteklenmiyor) veriyor: Türk hesap/kart yüzünden, yurt dışı müşteride beklenmez. [1]
 - [x] Kuponlar (2026-12-21): panelden oluşturma, üye kodu hemen / açık kod eşitlemeden sonra, `?code=…` bağlantısı,
