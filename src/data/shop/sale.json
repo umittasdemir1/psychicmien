@@ -3,5 +3,12 @@
   "type": "percent",
   "amount": 0,
   "until": null,
-  "readings": {}
+  "readings": {
+    "410003": {
+      "id": 5,
+      "type": "percent",
+      "amount": 20,
+      "until": null
+    }
+  }
 }
