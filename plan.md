@@ -31,7 +31,6 @@ moduna** çevirir (sekmeler WizyClub'ınki olur, tekrar basınca Etsy paneline d
 yorumlar okunur). Panel `wizyclub` D1'ine bağlı (`WIZY`); şema ve migration'lar bu repoda (`api/migrations/`).
 Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 
-      (iade kodu deneme ortamında çalıştı, 2026-12-25; canlı anahtara `payment:manage` izni aynı gün eklendi ve para oynatmadan doğrulandı).
 - [ ] #67 **[Ben]** (~2027-01-20) Türkçe okuma sayfalarının Google başlık ve açıklamaları: 24 Aralık metinlerinin Search Console rakamlarına bak, zayıf kalanları yenile. [SEO, "Reading texts"]
 - [ ] #30 **[Ben]** Müşteriler: WizyClub üyesi Etsy müşterisiyle e-postadan eşlenir (müşteri kartında "WizyClub üyesi"),
       ortak e-posta çıkış listesi.

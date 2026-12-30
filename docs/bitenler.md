@@ -78,6 +78,7 @@ Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-2
 
 - [x] #86 **[Sen + Ben]** (2026-12-30) Uçtan uca gerçek sipariş (410003, %20 okuma indirimi + %35 üye kodu, 130 ₺). Ödeme 15:15:03 → sipariş e-postası 7 sn → okuma yazımı 15:16:43 → onay ve e-posta 15:17:52 → bildirim 15:18:33. İade talebi 15:23:48, iade 15:35:52, e-postalar 1 sn, bildirim 41 sn. Whop kesintisi 26,53 ₺, iadede geri gelmedi. OpenAI okuma başına yaklaşık 0,02 $. Bulunup düzeltilen: ilk alışveriş koduna ödeme sayfasında uyarı; kupon bildiriminde "Menüde" yerine "Hesabında".
 - [x] #7 **[Sen]** Panelde WizyClub düğmesine bas, dört sayfaya bak; gördüğünü yaz. İlk gerçek iadede "İade et" düğmesini dene *(2026-12-30: iade düğmesi canlıda çalıştı.)*
+      (iade kodu deneme ortamında çalıştı, 2026-12-25; canlı anahtara `payment:manage` izni aynı gün eklendi ve para oynatmadan doğrulandı).
 - [x] #2 **[Sen]** (2026-12-25) Abonelik kararları: `docs/plan/abonelik.md`, bölüm 0 (Free / Plus / Premium, taslak 2026-12-25). Eski not: fiyat (öneri aylık 10 $), haftada kaç soru, deneme süresi; haftalık soru e-postayla mı,
       sitede üye formuyla mı (üyelik artık hazır). [Ödeme-sonraki 0.1–0.2]
 - [x] #3 (2026-12-25: WELCOME10: %10, ilk alışveriş, kişi başı bir kez, indirimin üstüne, süresiz.) **[Sen]** İlk kampanya kuponları: panelde WizyClub → İndirimler → Yeni kampanya. [Ödeme-sonraki 0.4]
