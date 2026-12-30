@@ -6,6 +6,7 @@ Açık işler: [isler.md](../isler.md) (kısa) ve [plan.md](../plan.md) (ayrınt
 
 Numaralar `isler.md`'nin numaralarıdır; bir daha kullanılmaz. Liste 2026-12-23'te başladı.
 
+- [x] **84. Üyenin kendi dili** (2026-12-30): Menüdeki dil yalnız ekranın dili; profilde seçilen dil bildirimlerin, zilin, bültenin, e-postaların ve okumanın dili. Kayıt formu da soruyor. Panelde biten kupon kampanyaları çöp kutusuyla kaldırılıyor.
 - [x] **81. Astroloji sayfaları** (2026-12-29): Ana sayfada "Astroloji" başlığı ve dört sekme; Yükselen Burç, Burç Uyumu (78 eşleşme) ve Hediye Önerileri kendi sayfalarında, beş dilde.
 - [x] **21. İlk hafta: üyelik** (2026-12-28): Hata yok, girişler çalışıyor, kod e-postaları gelen kutusuna düşüyor.
 - [x] **38. Facebook ve Microsoft ile giriş** (2026-12-28): Microsoft açık. Facebook'tan vazgeçildi, işletme belgesi istiyor (senin kararın); ayrıntılar `docs/hesap/meta.md` dosyasında.

@@ -11,7 +11,7 @@
 import { agreementRow, fullName, keepTextsLater, signerOf, versionsOf } from "./agreements.ts";
 import {
   checkPassword, CODE_SECONDS, clearPending, details, endCookies, endSession, goodPassword, hashPassword, isHuman, issueCode,
-  knownDevice, langIn, masked, passHuman, pendingOf, publicUser, PW_TRIES, rememberDevice, setPending, startSession, useCode,
+  knownDevice, langIn, LANGS, masked, passHuman, pendingOf, publicUser, PW_TRIES, rememberDevice, setPending, startSession, useCode,
   userByEmail, cleanEmail, currentUser,
 } from "./auth.ts";
 import { isProvider, linkStatements } from "./oauth.ts";
@@ -98,12 +98,14 @@ export async function finish(c: Ctx) {
   const news = ticked || (await onList(c, p.email));
   const id = crypto.randomUUID();
   const lang = langIn(b.lang ?? p.lang);
+  // the language the form asks for: everything we write to them is in it, whatever the site is read in
+  const contact = typeof b.contactLang === "string" && LANGS.includes(b.contactLang) ? b.contactLang : null;
   const stmts = [
-    c.env.DB.prepare(`INSERT INTO users (id, email, created_at, last_login, lang, first_name, last_name, birth_date, country, news, username, terms_at)
-      VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?3)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0, await freeUsername(c)),
+    c.env.DB.prepare(`INSERT INTO users (id, email, created_at, last_login, lang, first_name, last_name, birth_date, country, news, username, terms_at, contact_lang)
+      VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?3, ?11)`).bind(id, p.email, now, lang, d.first ?? p.first ?? null, d.last ?? p.last ?? null, d.birth, d.country, news ? 1 : 0, await freeUsername(c), contact),
     await agreementRow(c, { userId: id, email: p.email, kind: "terms", version: terms, lang, at: now, ...signerOf(c, fullName(d.first ?? p.first, d.last ?? p.last)) }),
   ];
-  if (news) stmts.push(setList(c, p.email, true, lang, now));
+  if (news) stmts.push(setList(c, p.email, true, contact ?? lang, now));
   if (ticked) stmts.push(await consentRow(c, id, p.email, true, lang, now)); // else the footer form's own proof stands
   // made after "Continue with Google" (or Facebook, Microsoft): that account is linked from the start
   if (isProvider(p.link?.p)) stmts.push(...linkStatements(c, id, p.link.p, p.link.sub, p.link.email));

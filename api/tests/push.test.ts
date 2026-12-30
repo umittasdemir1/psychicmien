@@ -77,9 +77,11 @@ function world() {
   const dead = new Set<string>();
   const send = (async (d: any, m: any) => { if (dead.has(d.endpoint)) return "gone"; got.push({ to: d.endpoint, title: m.title, body: m.body, url: m.url, ...(m.image && { image: m.image, icon: m.icon }) }); return "ok"; }) as never;
   const user = (id: string) => raw.exec(`INSERT INTO users (id, email, lang, created_at, last_login, birth_date) VALUES ('${id}', '${id}@x.test', 'en', 1, 1, '1990-01-01')`);
-  const sub = (name: string, o: { user?: string; lang?: string; offers?: number; sign?: string; due?: number } = {}) =>
+  const sub = (name: string, o: { user?: string; lang?: string; offers?: number; sign?: string; due?: number } = {}) => {
+    if (o.user && o.lang) raw.prepare("UPDATE users SET lang = ? WHERE id = ?").run(o.lang, o.user); // a member's own language counts, not the device's
     raw.prepare("INSERT INTO push_subs (endpoint, p256dh, auth, user_id, lang, tz, offers, sales, coupons, news, sign, next_daily, created_at, updated_at) VALUES (?1, 'p', 'a', ?2, ?3, 'Europe/Istanbul', ?4, ?4, ?4, ?4, ?5, ?6, 1, 1)")
       .run(name, o.user ?? null, o.lang ?? "en", o.offers ?? 1, o.sign ?? null, o.due ?? null);
+  };
   const campaign = (audience: string, lang: string | null = null, testUser: string | null = null) =>
     raw.prepare("INSERT INTO push_campaigns (kind, texts, path, audience, lang, test_user, send_at, created_at) VALUES ('news', ?, 'readings/', ?, ?, ?, ?, 1)")
       .run(JSON.stringify({ en: { title: "Hi", body: "x" }, tr: { title: "Selam", body: "y" } }), audience, lang, testUser, T - 1);
@@ -136,6 +138,19 @@ test("the morning horoscope calls a member by name, a guest by the sign", async 
     assert.equal(w.got[0]!.body, "Biri bekleyecek.");
     assert.equal((w.raw.prepare("SELECT title FROM daily_notes WHERE user_id = 'u1'").get() as { title: string }).title, "Ümit, bugün paran gidiyor");
   } finally { globalThis.fetch = real; }
+});
+
+test("a member is told everything in the language of their profile, whatever the site was open in on the device", async () => {
+  const w = world(); w.user("u1"); w.sub("phone", { user: "u1", lang: "ar" }); w.sub("guest", { lang: "ar" });
+  w.raw.exec("UPDATE users SET contact_lang = 'tr'");
+  w.campaign("all"); await w.run();
+  assert.deepEqual(w.got.map((g) => `${g.to} ${g.title} ${g.url}`).sort(), ["guest Hi /ar/readings/", "phone Selam /tr/readings/"]);
+  w.got.length = 0; w.campaign("all", "tr"); w.campaign("members", "ar"); await w.run();
+  assert.deepEqual(w.got.map((g) => g.to), ["phone"]);
+  const bell = notesFrom(await Promise.all(notesQueries((w.env as any).DB, "u1", T).map((q) => q.all())) as never);
+  assert.deepEqual(bell.notes.map((n) => n.title), ["Selam"]); // the same words stand once
+  w.raw.exec("UPDATE users SET contact_lang = NULL"); w.got.length = 0; w.campaign("members", "ar"); await w.run(); // none chosen: the site's
+  assert.deepEqual(w.got.map((g) => g.url), ["/ar/readings/"]);
 });
 
 test("a member's own news reach only their devices, once, and only while switched on", async () => {

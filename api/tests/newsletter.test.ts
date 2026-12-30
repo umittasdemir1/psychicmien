@@ -35,6 +35,15 @@ test("goes once to everybody who confirmed, in their language, with a way out an
   assert.deepEqual({ ...w.row(id) }, { status: "sent", sent: 3, failed: 0, cursor: "c".repeat(40) });
 });
 
+test("a member's newsletter follows their profile's language, not the one the list was joined in", async () => {
+  const w = list();
+  w.raw.exec("UPDATE users SET lang = 'ar', contact_lang = 'es' WHERE id = 'u1'");
+  w.add({ audience: "members", lang: "tr" }); assert.equal(await sendNewsletters(w.env), 0);
+  w.raw.exec("DELETE FROM newsletters"); w.add({ audience: "members" });
+  assert.equal(await sendNewsletters(w.env), 1);
+  assert.deepEqual(w.out.map((m) => m.subject), ["Konu es"]);
+});
+
 test("waits for its time, keeps to its audience and language, and stops when cancelled", async () => {
   const w = list();
   w.add({ at: now() + 600 });

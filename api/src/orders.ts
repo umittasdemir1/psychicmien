@@ -77,8 +77,8 @@ export const requestRefund = signedIn(async (c, u, b) => {
   const r = await c.env.DB.prepare("INSERT OR IGNORE INTO refund_requests (order_id, user_id, reason, note, created_at) VALUES (?, ?, ?, ?, ?)")
     .bind(id, u.id, reason, note, now).run();
   if (!r.meta.changes) return fail("ALREADY_ASKED", "A refund request for this order is already open.", 409);
-  // the buyer hears it arrived, in the language of the site they ordered on
-  const lang = (await c.env.DB.prepare("SELECT lang FROM orders WHERE id = ?").bind(id).first<{ lang: string | null }>())?.lang;
+  // the buyer hears it arrived, in their own language, else that of the site they ordered on
+  const lang = u.contact_lang ?? (await c.env.DB.prepare("SELECT lang FROM orders WHERE id = ?").bind(id).first<{ lang: string | null }>())?.lang;
   c.ctx.waitUntil(refundAsked(c, { id, email: u.email, lang: langOf(lang), at: now }).catch(() => undefined));
   c.ctx.waitUntil(tellOrders(c, { order: o, email: u.email, name: [u.first_name, u.last_name].filter(Boolean).join(" "), reason, note }).catch((e) =>
     console.error("refund email", e instanceof Error ? e.message : String(e))));

@@ -30,7 +30,7 @@ export const exportData = signedIn(async (c, u) => {
     mine("SELECT * FROM memberships WHERE user_id = ? ORDER BY created_at DESC"),
     mine("SELECT id, COALESCE(amount, usd) AS amount, currency, refunded, paid_at FROM membership_payments WHERE user_id = ? ORDER BY paid_at DESC"),
     mine("SELECT status, given_at, used_at, order_id FROM credits WHERE user_id = ? ORDER BY given_at DESC"),
-    c.env.DB.prepare("SELECT lang, status, created_at, confirmed_at FROM subscribers WHERE email = ?").bind(u.email.toLowerCase()),
+    c.env.DB.prepare("SELECT ? AS lang, status, created_at, confirmed_at FROM subscribers WHERE email = ?").bind(u.contact_lang ?? u.lang, u.email.toLowerCase()),
     c.env.DB.prepare("SELECT product_id, name FROM product_texts WHERE lang = 'en'"),
     mine("SELECT sign, title, body, at FROM daily_notes WHERE user_id = ?"),
     mine("SELECT kind, lang, at FROM installs WHERE user_id = ? ORDER BY at DESC"),

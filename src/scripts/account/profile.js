@@ -16,10 +16,10 @@ import { drawSaved, openSaved } from "../site/saved.js";
 import { api, friendly } from "./api.js";
 import { resetDialog } from "./auth.js";
 import { asPerson } from "./person.js";
-import { countryPicker, datePicker } from "./pickers.js";
+import { countryPicker, datePicker, langPicker } from "./pickers.js";
 import { avatarSrc, fullName, showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, field, h, icon, mailToggle, modal, passwordField, resendLink, segmented, setErr, toast } from "./ui.js";
-import { API, COUPONS, LANG, LANGS, LEGAL, LOCALE, MEMBERSHIP, ORDERS, PROVIDERS, t } from "./words.js";
+import { API, COUPONS, LANG, LEGAL, LOCALE, MEMBERSHIP, ORDERS, PROVIDERS, t } from "./words.js";
 
 const me = () => state.me;
 const brandImg = (src) => h("img", { class: "brand-mark", src, alt: "", width: "28", height: "28" });
@@ -286,17 +286,11 @@ export function contactDialog({ push = false, sign } = {}) {
   });
   drawTwofa();
   // the language we write in, in the menu's language pills; until one is chosen it is the site's
-  const langOf = () => me().contactLang || me().lang || LANG;
-  const langs = h("div", { class: "pref-langs contact-langs", role: "group", "aria-label": t("contactLang") });
-  const drawLangs = () => langs.replaceChildren(...LANGS.map(([code, name, flag]) => h("button", {
-    type: "button", lang: code, translate: "no", class: `hashtag pref-lang${code === langOf() ? " on" : ""}`, "aria-pressed": String(code === langOf()), "aria-label": name, title: name,
-    onclick: async () => {
-      if (code === langOf()) return;
-      try { const r = await api("account/contact", { lang: code }); showMe(r.user); drawLangs(); toast(t("writeIn", { lang: name })); }
-      catch (e) { toast(friendly(e), "alert"); }
-    },
-  }, h("img", { class: "flag", src: flag, alt: "", width: "20", height: "20" }), code.toUpperCase())));
-  drawLangs();
+  const langs = langPicker(u.contactLang || u.lang || LANG, async (code, name) => {
+    const r = await api("account/contact", { lang: code });
+    showMe(r.user);
+    toast(t("writeIn", { lang: name }));
+  }).el;
   const news = mailToggle(!!u.news);
   news.addEventListener("click", async () => {
     const on = news.getAttribute("aria-checked") !== "true";

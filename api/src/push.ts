@@ -14,7 +14,9 @@ import { AUTO, dailyWords, type DayWords, lastWords, saleWords, SIGN_IDS, type T
 import { goodDevice, push, type PushMessage, type Vapid } from "./webpush.ts";
 
 export type SubRow = { id: number; endpoint: string; p256dh: string; auth: string; lang: Lang; tz: string; sign: string | null; user_id: string | null };
-const COLS = "s.id, s.user_id, s.endpoint, s.p256dh, s.auth, s.lang, s.tz, s.sign";
+/** The language a device is written to in: a member's own (the one in their profile, else the site's), a guest's the site's. */
+const LANG = "COALESCE((SELECT COALESCE(m.contact_lang, m.lang) FROM users m WHERE m.id = s.user_id), s.lang)";
+const COLS = `s.id, s.user_id, s.endpoint, s.p256dh, s.auth, ${LANG} AS lang, s.tz, s.sign`;
 /** At most this many notifications of one kind in one run of the cron (a minute). */
 const BATCH = 500;
 /** An automatic notification is sent within this long of what it tells, or not at all. */
@@ -171,7 +173,7 @@ const FIELDS = "id, kind, texts, path, audience, lang, test_user, cursor, send_a
 const nextSubs = async (env: Env, k: Campaign, cursor: number, tz: string | null) => {
   const where = AUDIENCE[k.audience];
   // every statement binds the same four, so an unused one is named harmlessly
-  return where ? (await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.id > ?1 AND (?2 IS NULL OR s.lang = ?2) AND (?3 IS NULL OR 1) AND (?4 IS NULL OR s.tz = ?4) AND ${wants(k)} AND ${where} ORDER BY s.id LIMIT ${BATCH}`)
+  return where ? (await env.DB.prepare(`SELECT ${COLS} FROM push_subs s WHERE s.id > ?1 AND (?2 IS NULL OR ${LANG} = ?2) AND (?3 IS NULL OR 1) AND (?4 IS NULL OR s.tz = ?4) AND ${wants(k)} AND ${where} ORDER BY s.id LIMIT ${BATCH}`)
     .bind(cursor, k.lang, k.test_user, tz).all<SubRow>()).results : [];
 };
 async function deliverCampaign(env: Env, k: Campaign, subs: SubRow[], off: Off | undefined, send: Send) {

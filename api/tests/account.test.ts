@@ -60,6 +60,17 @@ test("a new address: code, details, account; under 18, without the terms or with
   assert.equal((await b.get("/me")).body.user, null);
 });
 
+test("the language asked for while joining is the member's own, apart from the site's", async () => {
+  const x = world(), b = browser(x);
+  await b.post("/auth/start", { email: MAIL, lang: "ar" });
+  await b.post("/auth/verify", { code: codeIn(x) });
+  const r = await b.post("/auth/finish", { birthDate: "1990-05-05", terms: TERMS, lang: "ar", contactLang: "tr", news: true });
+  assert.deepEqual([r.body.user.lang, r.body.user.contactLang], ["ar", "tr"]);
+  assert.equal((x.raw.prepare("SELECT lang FROM subscribers").get() as { lang: string }).lang, "tr");
+  await b.post("/account/lang", { lang: "en" }); // the menu's language changes the screen only
+  assert.deepEqual((({ lang, contactLang }) => [lang, contactLang])((await b.get("/me")).body.user), ["en", "tr"]);
+});
+
 test("a code works once, in the browser that asked, for ten minutes, and dies at the fifth wrong try", async () => {
   const x = world(); await join(x);
   const b = browser(x);

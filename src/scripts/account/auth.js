@@ -2,13 +2,13 @@
 //   authDialog    "Sign in" / "Create account" as tabs: Google, or the email (and, to sign in, a password if the member
 //                 added one). The email alone sends a 6-digit code.
 //   codeDialog    the code: signs in, or (new address) proves it is theirs.
-//   detailsDialog the last step of a new account: name, date of birth (18+, required), country.
+//   detailsDialog the last step of a new account: name, date of birth (18+, required), country, language.
 //   forgotDialog / resetDialog   a code, then a new password; also "Add a password" for members without one.
 // The API keeps the step in between (a cookie), so a reload or the way back from Google carries on where it was.
 import { menu } from "../site/dom.js";
 import { api, friendly } from "./api.js";
 import { asPerson } from "./person.js";
-import { countryPicker, datePicker } from "./pickers.js";
+import { countryPicker, datePicker, langPicker } from "./pickers.js";
 import { showMe, state } from "./state.js";
 import { alertSlot, codeBoxes, emailInput, emailOk, field, h, modal, passwordField, passwordOk, resendLink, setErr, toast } from "./ui.js";
 import { API, LANG, LEGAL, LOCALE, PROVIDERS, t } from "./words.js";
@@ -176,6 +176,7 @@ export function detailsDialog() {
   const ln = h("input", { name: "family-name", autocomplete: "family-name", value: p.lastName || "" });
   const bd = datePicker("");
   const country = countryPicker("");
+  const lang = langPicker(LANG);
   const news = h("input", { type: "checkbox", name: "news", checked: !!p.news });
   const terms = termsCheck();
   const err = alertSlot();
@@ -186,6 +187,8 @@ export function detailsDialog() {
     h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("birthDate"))), bd.el),
     h("p", { class: "ta-why" }, t("birthWhy")),
     h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("country"))), country.el),
+    h("div", { class: "ta-field" }, h("span", { class: "ta-label" }, h("span", {}, t("contactLang"))), lang.el),
+    h("p", { class: "ta-why" }, t("contactLangNote")),
     p.via === "google" ? h("label", { class: "ta-check" }, news, h("span", { class: "news-text" }, t("newsText"))) : null,
     terms.el,
     err, save);
@@ -198,7 +201,7 @@ export function detailsDialog() {
     save.disabled = true;
     try {
       const r = await api("auth/finish", {
-        firstName: fn.value, lastName: ln.value, birthDate: bd.value, country: country.value, lang: LANG, terms: LEGAL.signup,
+        firstName: fn.value, lastName: ln.value, birthDate: bd.value, country: country.value, lang: LANG, contactLang: lang.value, terms: LEGAL.signup,
         ...(p.via === "google" ? { news: news.checked } : {}),
       });
       showMe(r.user);

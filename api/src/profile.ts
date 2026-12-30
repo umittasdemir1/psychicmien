@@ -84,7 +84,7 @@ export const setNews = signedIn(async (c, u, b) => {
   return json({ user: publicUser({ ...u, news }) });
 });
 
-/** The language our emails are written in (NULL = the site language). */
+/** The language everything we write to the member is in: emails, notifications, the bell, the newsletter, readings (NULL = the site language). */
 export const setContact = signedIn(async (c, u, b) => {
   let lang = u.contact_lang;
   if (b.lang !== undefined) {

@@ -294,11 +294,11 @@ export const askReading = signedIn(async (c, u, b) => {
       WHERE id = (SELECT id FROM credits WHERE user_id = ?3 AND status = 'ready' ORDER BY given_at LIMIT 1) AND status = 'ready'`).bind(now, id, u.id),
     c.env.DB.prepare(`INSERT INTO orders (id, user_id, email, status, currency, total, usd_total, lines, lang, paid_at, updated_at, details, method, tier)
       SELECT ?1, ?2, ?3, 'paid', 'usd', 0, 0, ?4, ?5, ?6, ?6, ?7, 'credit', ?8 WHERE EXISTS (SELECT 1 FROM credits WHERE order_id = ?1)`)
-      .bind(id, u.id, u.email, JSON.stringify(lines), u.lang, now, JSON.stringify(details), m.tier),
+      .bind(id, u.id, u.email, JSON.stringify(lines), u.contact_lang ?? u.lang, now, JSON.stringify(details), m.tier),
     c.env.DB.prepare("UPDATE memberships SET profile = ? WHERE id = ?").bind(JSON.stringify({ name, love }), m.id),
   ]);
   if (!res[0].meta.changes) return fail("NO_READING", "No reading is waiting.", 409);
-  const facts = { id, email: u.email, lang: langOf(u.lang), member: true, lines, paidAt: now };
+  const facts = { id, email: u.email, lang: langOf(u.contact_lang ?? u.lang), member: true, lines, paidAt: now };
   c.ctx.waitUntil(Promise.allSettled([
     orderReceived(c, facts),
     shopNewOrder(c, { ...facts, name, charged: 0, currency: "usd", usd: 0, method: "credit", promo: null, details, tier: m.tier }),

@@ -1,8 +1,9 @@
 // The two choosers of the details, as solimbic's, built from the search card's parts (a pill, the result card and its
 // rows): the date of birth (day, month and year in three columns) and the country (typed into, each with its round
 // flag, public/images/flags). Each keeps its choice in `.value`.
-import { clearBtn, h, icon } from "./ui.js";
-import { LOCALE, t } from "./words.js";
+import { friendly } from "./api.js";
+import { clearBtn, h, icon, toast } from "./ui.js";
+import { LANGS, LOCALE, t } from "./words.js";
 
 const COUNTRIES = "AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW".split(" ");
 const flagImg = (c) => h("img", { class: "cp-flag", src: `/images/flags/${c.toLowerCase()}.svg`, alt: "", width: "22", height: "22", loading: "lazy", decoding: "async" });
@@ -76,6 +77,20 @@ export function datePicker(value) {
   d.el = h("div", { class: "pp dp" }, h("span", { class: "pp-field" }, btn, clear), wrap);
   draw();
   return d;
+}
+
+/** The language we write to a member in, as the menu's language pills. `onPick(code, name)` may refuse by throwing. */
+export function langPicker(selected, onPick) {
+  const picker = { value: selected, el: h("div", { class: "pref-langs contact-langs", role: "group", "aria-label": t("contactLang") }) };
+  const draw = () => picker.el.replaceChildren(...LANGS.map(([code, name, flag]) => h("button", {
+    type: "button", lang: code, translate: "no", class: `hashtag pref-lang${code === picker.value ? " on" : ""}`, "aria-pressed": String(code === picker.value), "aria-label": name, title: name,
+    onclick: async () => {
+      if (code === picker.value) return;
+      try { await onPick?.(code, name); picker.value = code; draw(); } catch (e) { toast(friendly(e), "alert"); }
+    },
+  }, h("img", { class: "flag", src: flag, alt: "", width: "20", height: "20" }), code.toUpperCase())));
+  draw();
+  return picker;
 }
 
 /**

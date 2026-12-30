@@ -159,7 +159,7 @@ async function membershipPaid(c: Ctx, p: Payment, meta: Record<string, unknown>)
   if (source) await c.env.DB.prepare("UPDATE memberships SET source = COALESCE(source, ?) WHERE id = ?").bind(source, p.membership_id!).run();
   if (refunded > before + 0.005) {
     const r = { id: p.id, email, refunded: Math.round((num(p.presentment_refunded_amount) ?? (refunded / usd) * amount) * 100) / 100, currency, full: refunded >= usd - 0.005, membership: p.membership_id ?? undefined };
-    c.ctx.waitUntil(Promise.allSettled([refundMade(c, { ...r, lang: langOf(meta.lang) }), shopRefund(c, r)]));
+    c.ctx.waitUntil(Promise.allSettled([refundMade(c, { ...r, lang: langOf((await ownLang(c, userId)) ?? meta.lang) }), shopRefund(c, r)]));
   }
 }
 
@@ -185,6 +185,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   const byTag = await tagUser(c, meta.member);
   const userId = byTag ?? (await buyerOf(c, null, email));
   const lang = typeof meta.lang === "string" ? meta.lang.slice(0, 5) : null;
+  const written = (await ownLang(c, userId)) ?? lang; // the site's language stays with the agreement only
   const now = Math.floor(Date.now() / 1000);
   // what the order was before this event: a new order and a new refund are emailed (mails.ts, once each)
   const before = await c.env.DB.prepare("SELECT refunded_charged FROM orders WHERE id = ?").bind(p.id).first<{ refunded_charged: number }>();
@@ -197,7 +198,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
         status = excluded.status, total = excluded.total, refunded = excluded.refunded, usd_total = excluded.usd_total, updated_at = excluded.updated_at,
         details = CASE WHEN orders.paid_at > excluded.updated_at - 30 * 86400 THEN COALESCE(orders.details, excluded.details) ELSE orders.details END,
         source = COALESCE(orders.source, excluded.source), method = COALESCE(excluded.method, orders.method), refunded_charged = excluded.refunded_charged`)
-      .bind(p.id, userId, email, status, currency, charged, inUsd(refunded, total, num(p.usd_total) ?? total), num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, lang, paidAt, now,
+      .bind(p.id, userId, email, status, currency, charged, inUsd(refunded, total, num(p.usd_total) ?? total), num(p.usd_total) ?? total, JSON.stringify(lines), p.promo_code_id ?? null, written, paidAt, now,
         details.some((d) => Object.keys(d).length) ? JSON.stringify(details) : null, p.payment_method_type ?? null, Math.round(refundedCharged * 100) / 100, sourceIn(meta)),
     // a refund closes the member's open request for it (the panel's tap, or one made at Whop)
     ...(refunded > 0 ? [c.env.DB.prepare("UPDATE refund_requests SET status = 'refunded', closed_at = ? WHERE order_id = ? AND status = 'open'").bind(now, p.id)] : []),
@@ -224,7 +225,7 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   // the texts and the sentence accepted, as the site serves them, kept once each (a failure leaves the order written)
   if (agreed) await keepTexts(c, lang ?? "en", agreed.version).catch((e) => console.error("keepTexts", e instanceof Error ? e.message : String(e)));
 
-  const lg = langOf(lang);
+  const lg = langOf(written);
   const paidBack = Math.round(refundedCharged * 100) / 100;
   const mails: Promise<unknown>[] = [];
   if (!before && status !== "refunded") {
@@ -241,6 +242,10 @@ export async function recordPayment(c: Ctx, paymentId: string) {
   }
   if (mails.length) c.ctx.waitUntil(Promise.allSettled(mails));
 }
+
+/** The language a member chose in their profile: what we write to them, and their reading, is in it. */
+const ownLang = async (c: Ctx, userId: string | null) =>
+  userId ? ((await c.env.DB.prepare("SELECT contact_lang FROM users WHERE id = ?").bind(userId).first<{ contact_lang: string | null }>())?.contact_lang ?? null) : null;
 
 /** Which payment an event is about: a payment event carries the payment, a refund or dispute names it. */
 function paymentOf(type: string, data: Record<string, unknown> | undefined) {

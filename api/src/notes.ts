@@ -24,15 +24,15 @@ type Own = { kind: "ready" | "refund" | "coupon" | "credit" | "skipped"; ref: st
 
 export const notesQueries = (db: D1Database, userId: string, now: number) => [
   // the audiences are those of push.ts; an offer must still be open
-  db.prepare(`SELECT k.id, k.kind, k.texts, k.path, k.send_at AS at, u.lang, COALESCE(s.type, g.type) AS type, COALESCE(s.amount, g.amount) AS amount
+  db.prepare(`SELECT k.id, k.kind, k.texts, k.path, k.send_at AS at, COALESCE(u.contact_lang, u.lang) AS lang, COALESCE(s.type, g.type) AS type, COALESCE(s.amount, g.amount) AS amount
     FROM push_campaigns k JOIN users u ON u.id = ?1
     LEFT JOIN sales s ON k.kind = 'sale' AND s.starts_at <= k.send_at AND s.stopped_at IS NULL AND (s.ends_at IS NULL OR s.ends_at >= ?2)
     LEFT JOIN campaigns g ON k.kind = 'coupon' AND k.path = 'readings/?code=' || g.code AND g.audience = 'public' AND g.archived_at IS NULL AND (g.expires_at IS NULL OR g.expires_at >= ?2)
-    WHERE (k.status = 'sent' OR (k.local = 1 AND k.status = 'scheduled' AND k.send_at <= ?2)) AND k.send_at > MAX(u.created_at, ?3) AND (k.lang IS NULL OR k.lang = u.lang)
+    WHERE (k.status = 'sent' OR (k.local = 1 AND k.status = 'scheduled' AND k.send_at <= ?2)) AND k.send_at > MAX(u.created_at, ?3) AND (k.lang IS NULL OR k.lang = COALESCE(u.contact_lang, u.lang))
       AND (k.audience IN ('all', 'members') OR (k.audience = 'buyers' AND EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id)))
       AND (k.kind <> 'sale' OR s.id IS NOT NULL) AND (k.kind <> 'coupon' OR g.id IS NOT NULL)
     ORDER BY k.send_at DESC LIMIT 60`).bind(userId, now, now - DAYS),
-  db.prepare(`SELECT n.*, u.lang FROM (
+  db.prepare(`SELECT n.*, COALESCE(u.contact_lang, u.lang) AS lang FROM (
       SELECT 'ready' AS kind, id AS ref, delivered_at AS at, NULL AS type, NULL AS amount FROM orders WHERE user_id = ?1 AND delivered_at > ?3
       UNION ALL SELECT 'refund', order_id, closed_at, NULL, NULL FROM refund_requests WHERE user_id = ?1 AND status <> 'open' AND closed_at > ?3
       UNION ALL SELECT 'coupon', c.whop_id, m.given_at, c.type, c.amount FROM member_coupons m JOIN coupons c ON c.whop_id = m.whop_id

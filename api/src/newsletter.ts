@@ -73,6 +73,9 @@ async function sendTests(env: Env, now: number) {
   }
 }
 
+/** A member reads in their own language (their profile's, else the site's), whatever the list was joined in. */
+const LANG = "COALESCE((SELECT COALESCE(m.contact_lang, m.lang) FROM users m WHERE m.email = s.email), s.lang)";
+
 /** Each minute: the next batch of the oldest newsletter whose time has come. Answers how many went out. */
 export async function sendNewsletters(env: Env, now = Math.floor(Date.now() / 1000), batch = BATCH): Promise<number> {
   await sendTests(env, now);
@@ -85,7 +88,7 @@ export async function sendNewsletters(env: Env, now = Math.floor(Date.now() / 10
     await end("expired");
     return 0;
   }
-  const { results: readers } = await env.DB.prepare(`SELECT s.email, s.lang, s.token FROM subscribers s WHERE s.status = 'on' AND s.token > ?1 AND (?2 IS NULL OR s.lang = ?2) AND ${AUDIENCE[n.audience] ?? "0"}
+  const { results: readers } = await env.DB.prepare(`SELECT s.email, ${LANG} AS lang, s.token FROM subscribers s WHERE s.status = 'on' AND s.token > ?1 AND (?2 IS NULL OR ${LANG} = ?2) AND ${AUDIENCE[n.audience] ?? "0"}
     ORDER BY s.token LIMIT ?3`).bind(n.cursor, n.lang, batch).all<Reader>();
   if (!readers.length) { await end("sent"); return 0; }
   const last = readers[readers.length - 1].token;
