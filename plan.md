@@ -44,7 +44,7 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
       **[Sen]** gerçek kartla deneme. [4]
 - [ ] #85 *(askıda: kullanıcının kararı, 2026-12-30)* Sabah burç bildirimi: `HOROSCOPE_PUSH` (`src/config/site.ts`) false, `push_auto` 'daily' kapalı (0039). Yazdırma en pahalı işti: bir dilde 4 tura kadar yazma + kontrol, eksik kalan her çalışmada yeniden. Açılırsa önce örnek sözler onaylanır, tur ve tekrar sınırlanır, kontrol ucuz modele verilir.
 - [ ] #36 **[Sen + Ben]** Ortaklık programı: %15, üyelikte yalnız ilk ödemeden (kullanıcının kararı, 2026-12-30). Yazıldı ve deneme ortamında çalıştı (formdan 4 $'lık ödemede 0,60 $; gizli ürün, 2 adet, üyelikte ilk ödeme kuralı);
-      nasıl çalıştığı AGENTS.md "Partner programme". Kalan: **[Sen]** Whop'un canlı API anahtarına `affiliate:basic:read` ve `affiliate:create` izinleri (30 Aralık'ta yoktu); **[Ben]** sonra yayın, eşitleme işi, canlıda bir katılma denemesi.
+      nasıl çalıştığı AGENTS.md "Partner programme". 30 Aralık'ta yayına alındı: anahtarın izinleri çalışıyor, 26 okumada pay %15, üyelik ürününde genel pay kapalı. Kalan: **[Sen]** canlıda bir katılma denemesi.
       Denenmedi: iadede Whop'un payı geri alması (belgesi öyle diyor), üyeliğin ikinci ödemesinde pay yazılmaması (kuralı Whop kabul etti).
 - Şimdilik yok: Whop reklamları ve reklam takibi (bütçe olunca), ücretsiz deneme, PayPal (30.000 $ satış şartı), taksit (kategoriye kapalı). Erken itiraz uyarısı olduğu gibi kalır: uyarı başına 29 $, 500 $ altını otomatik iade eder, ama yeni hesabı korur; satış geçmişi oluşunca yeniden bakılır.
 
