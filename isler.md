@@ -5,7 +5,7 @@ Ayrıntılar [plan.md](plan.md)'de aynı numarayla (#16 gibi) durur; iki dosya b
 Ödeme, iade ve üyelik denemelerini Claude önce Whop'un deneme ortamında kendisi yapar (gerçek para geçmez); sana yalnız orada denenemeyenler kalır.
 Numaralar değişmez: biten iş `docs/bitenler.md`'ye taşınır, yeni iş sıradaki numarayı alır.
 
-Son güncelleme: 2026-12-30 · Açık iş: 23 · Sıradaki yeni numara: 85
+Son güncelleme: 2026-12-30 · Açık iş: 24 · Sıradaki yeni numara: 86
 
 ## Senin işlerin
 
@@ -39,6 +39,7 @@ Son güncelleme: 2026-12-30 · Açık iş: 23 · Sıradaki yeni numara: 85
 
 ## En sona bırakılanlar
 
+- [ ] **85. Burç bildirimleri (askıda):** 30 Aralık'ta durduruldu; yazılmıyor, gönderilmiyor, sitede önerilmiyor. Sözleri kötüydü ve pahalıydı. Yeniden açmak istersen önce sana örnek sözler gösterilir.
 - [ ] **23. Rüya metinlerini gerçek tabir olarak yaz:** Başladı (28 Aralık), Claude yazıyor. 153 kısa rüya yazıldı (Ağaç çiçeği'nde kaldık), 876'sı duruyor. Devam için "23'e devam" de; sırada "Mavi" var, sonra kendi sayfası olan 178 rüya. Nasıl yazıldığı: [ruyalar.md](ruyalar.md).
 - [ ] **36. Ortaklık programı:** Satış getirene pay verilir; Whop'un hazır oranı %30, Claude'un önerisi ilk satıştan %15. Oranı sen söylersin.
 

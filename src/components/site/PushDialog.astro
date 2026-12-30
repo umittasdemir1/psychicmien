@@ -6,7 +6,7 @@
 import X from "@lucide/astro/icons/x";
 import type { Locale } from "../../i18n/locales";
 import { useT } from "../../i18n/ui";
-import { ACCOUNTS, PUSH_KEY } from "../../config/site";
+import { ACCOUNTS, HOROSCOPE_PUSH, PUSH_KEY } from "../../config/site";
 import { SIGN_NAMES, SIGN_SLUGS } from "../../lib/zodiac";
 
 interface Props { lang: Locale }
@@ -27,8 +27,8 @@ const t = useT(lang);
       <label class="push-row"><span>{t(`push.${k}`)}</span><input class="push-switch" type="checkbox" role="switch" name={k} /></label>
     ))}
     <label class="push-row push-orders" hidden><span>{t("push.orders")}</span><input class="push-switch" type="checkbox" role="switch" name="orders" /></label>
-    <label class="push-row"><span>{t("push.daily")}</span><input class="push-switch" type="checkbox" role="switch" name="daily" /></label>
-    <div class="push-sign" inert><div>
+    <label class="push-row" hidden={!HOROSCOPE_PUSH}><span>{t("push.daily")}</span><input class="push-switch" type="checkbox" role="switch" name="daily" /></label>
+    <div class="push-sign" inert hidden={!HOROSCOPE_PUSH}><div>
       <div class="push-signs" role="group" aria-label={t("push.sign")}>
         {SIGN_SLUGS.map((s) => <button class="hashtag pref-lang" type="button" data-sign={s} aria-pressed="false">{SIGN_NAMES[lang][s]}</button>)}
       </div>

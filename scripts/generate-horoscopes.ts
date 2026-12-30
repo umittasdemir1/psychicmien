@@ -2,8 +2,8 @@
  * Writes the horoscopes of today and the two days after it (Türkiye's days) in every site language to src/data/horoscopes/daily.json.
  *
  * Runs in GitHub Actions a few times a day; a day already written is left alone, so a second run costs nothing. One
- * OpenAI request writes the English texts, then one request per other language translates them; then one
- * request a language writes the morning notifications from that language's own texts (10 requests a day). A
+ * OpenAI request writes the English texts, then one request per other language translates them (5 requests a day); then, while HOROSCOPE_PUSH is on, one
+ * request a language writes the morning notifications from that language's own texts and one judges them. A
  * translation that fails is tried again by the next run; the run fails only when the English texts cannot be produced.
  *
  * Env: OPENAI_API_KEY, OPENAI_MODEL (required, no default), optional OPENAI_EFFORT (reasoning effort).
@@ -12,6 +12,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { ask } from "./lib/ask.ts";
 import { VOICE } from "./lib/voice.ts";
+import { HOROSCOPE_PUSH } from "../src/config/site.ts";
 import { LOCALES, type Locale } from "../src/i18n/locales.ts";
 import { SIGN_NAMES, SIGN_SLUGS, type SignSlug } from "../src/lib/zodiac.ts";
 
@@ -141,7 +142,7 @@ async function write(date: string, had?: Day, before: Day[] = []): Promise<Day> 
   }));
   // The notification is only the wrapping: a sign without good words gets none that day (src/lib/horoscopes.ts).
   const push: Day["push"] = { ...had?.push };
-  await Promise.all(LOCALES.map(async (lang) => {
+  if (HOROSCOPE_PUSH) await Promise.all(LOCALES.map(async (lang) => {
     if (!texts[lang] || whole(push[lang])) return;
     try {
       push[lang] = await pushes(lang, texts[lang], push[lang], before.flatMap((d) => SIGN_SLUGS.flatMap((s) => d.push?.[lang]?.[s]?.title ?? [])));
@@ -169,7 +170,7 @@ async function main() {
   await save();
   for (const date of forced ? [forced] : [day(0), day(1), day(2)]) {
     const had = forced ? undefined : kept.get(date);
-    if (had && LOCALES.every((l) => had.texts[l] && whole(had.push?.[l]))) { console.log(`Horoscopes for ${date}: already written`); continue; }
+    if (had && LOCALES.every((l) => had.texts[l] && (!HOROSCOPE_PUSH || whole(had.push?.[l])))) { console.log(`Horoscopes for ${date}: already written`); continue; }
     kept.set(date, await write(date, had, [...kept.values()].filter((d) => d.date < date)));
     await save();
   }

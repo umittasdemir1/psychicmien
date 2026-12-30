@@ -57,7 +57,8 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
     today and the two days after, and each page turns to the new day by itself at midnight (`NextDay.astro`), as GitHub
     starts scheduled jobs hours late (2026-12-23). A sign's day has four parts (overall, love, work and money, mood) and
     the day's best matches (`matchesOfDay()`, worked out, not written); each sign also has `/horoscope/{sign}/tomorrow/`.
-    The morning notification has words of its own (user's choice, 2026-12-25; `push` in the same file, written in each language from that
+    **The morning notification is suspended** (user's choice, 2026-12-30: poor words, costly to write; #85): `HOROSCOPE_PUSH` in `site.ts` false = no words written, not offered anywhere,
+    and `push_auto` 'daily' off = none sent; the code stays. It has words of its own (user's choice, 2026-12-25; `push` in the same file, written in each language from that
     language's texts): a verdict of at most 40 characters after the member's first name (a guest's sign), then a catch of at most 65 that
     makes them open the text, clear at once to somebody who has not read it, on what nearly everyone lives (love, money, people, work),
     never selling things, courses or repairs (user's rule). A second reading refuses the absurd ones; a sign without good words gets none.

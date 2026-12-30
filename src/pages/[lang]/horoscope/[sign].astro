@@ -1,5 +1,6 @@
 ---
 import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { HOROSCOPE_PUSH } from "../../../config/site";
 import Base from "../../../layouts/Base.astro";
 import Spot from "../../../components/Spot.astro";
 import ReadingsPart from "../../../components/ReadingsPart.astro";
@@ -87,7 +88,7 @@ const articleLd = text && now ? {
       <HoroscopeArticle lang={lang} sign={sign} day={now} />
       {next && <template data-next-day><HoroscopeArticle lang={lang} sign={sign} day={next} /></template>}
       <NextDay lang={lang} />
-      <button class="push-link" type="button" data-push-open data-push-for="daily" data-push-sign={sign}>{t("push.morning")}</button>
+      {HOROSCOPE_PUSH && <button class="push-link" type="button" data-push-open data-push-for="daily" data-push-sign={sign}>{t("push.morning")}</button>}
     </div>
   </section>
   {profile && (

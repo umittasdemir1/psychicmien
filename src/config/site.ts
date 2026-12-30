@@ -134,3 +134,8 @@ export const ACCOUNTS = {
 /** Notifications (api/src/push.ts): the public half of the site's key pair; the private half is a secret of the members
  * API. A new pair would silence every device that has notifications on. */
 export const PUSH_KEY = "BFQymus2K_0kayQIj034JYpV66gZKsFoWAZs5xIrGcEjwSDucFa8Gr2NFPVedx81kCXvKHuwBtyoPWbNrIHwbgY";
+
+/** The morning horoscope notification, suspended (user's choice, 2026-12-30: poor words, costly to write). While false no words are
+ * written for it (scripts/generate-horoscopes.ts) and nothing offers it; the API sends none (push_auto 'daily', migration 0039).
+ * To bring it back: true here, and its switch on in the panel (WizyClub → Bildirimler). */
+export const HOROSCOPE_PUSH = false;

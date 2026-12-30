@@ -64,6 +64,7 @@ function world() {
   const dir = new URL("../migrations/", import.meta.url);
   for (const f of readdirSync(dir).sort()) raw.exec(readFileSync(new URL(f, dir), "utf8"));
   raw.exec("PRAGMA foreign_keys = OFF");
+  raw.exec("UPDATE push_auto SET is_on = 1 WHERE kind = 'daily'"); // suspended since migration 0039; the code stays tested
   const stmt = (sql: string, params: unknown[] = []): any => ({
     bind: (...p: unknown[]) => stmt(sql, p),
     // D1 numbers its parameters (?1, ?2) as SQLite does

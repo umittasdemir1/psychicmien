@@ -1,5 +1,6 @@
 ---
 import ChevronRight from "@lucide/astro/icons/chevron-right";
+import { HOROSCOPE_PUSH } from "../../../config/site";
 import Base from "../../../layouts/Base.astro";
 import AstrologyTabs from "../../../components/AstrologyTabs.astro";
 import SignArt from "../../../components/SignArt.astro";
@@ -59,7 +60,7 @@ const crumbsLd = breadcrumbLd(Astro.site, [
       })}
     </div>
     <NextDay lang={lang} />
-    <button class="push-link" type="button" data-push-open data-push-for="daily">{t("push.morning")}</button>
+    {HOROSCOPE_PUSH && <button class="push-link" type="button" data-push-open data-push-for="daily">{t("push.morning")}</button>}
   </section>
   </div>
 </Base>
