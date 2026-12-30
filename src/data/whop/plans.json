@@ -802,7 +802,7 @@
     "410003": {
       "product": "prod_ZdjWKG3CXe375",
       "plan": "plan_urAi36acZkWfG",
-      "price": 4,
+      "price": 5,
       "title": "Yes or No Tarot Reading",
       "multi": true,
       "taxIncluded": true,
@@ -813,25 +813,25 @@
       "other": {
         "TRY": {
           "plan": "plan_daITsvYvkL1l3",
-          "price": 200,
+          "price": 250,
           "fullPlan": "plan_KWFoc7rcZnjFK",
           "fullPrice": 250
         },
         "EUR": {
           "plan": "plan_PISnDMLmXprta",
-          "price": 3.6,
+          "price": 4.5,
           "fullPlan": "plan_a7Yt6RO4DxHW0",
           "fullPrice": 4.5
         },
         "GBP": {
           "plan": "plan_UpCf7K5Xak7Ze",
-          "price": 3.2,
+          "price": 4,
           "fullPlan": "plan_0YGJDxHLU1HCf",
           "fullPrice": 4
         },
         "SAR": {
           "plan": "plan_AwawjRJ8nxZl5",
-          "price": 20,
+          "price": 25,
           "fullPlan": "plan_xOx9kIXjQuXdG",
           "fullPrice": 25
         }
