@@ -85,6 +85,9 @@ dosyalar dakikalar içinde çalıştı. Kalanlar `sira-N.csv`: sırada hiçbir z
 `sira-1` 29 Aralık'ta yüklendi (9 pin zamanlı göründü); `sira-2` 31 Aralık, `sira-3` 2 Ocak, `sira-4` 4 Ocak, `sira-5` 6 Ocak, `sira-6` 8 Ocak,
 hepsi 17:00-22:00 arası. Kontrol: profil → Oluşturulanlar.
 
+**Konu etiketleri (31 Aralık):** yalnız pin elle oluşturulurken eklenebiliyor; yükleme dosyasında sütunu yok, pin sonradan düzenlenirken de
+kutusu çıkmıyor (kullanıcı baktı). Dosyadaki `Keywords` etiket olarak görünmez. Yüklenen pinler etiketsiz kalır.
+
 Zengin pinler (28 Aralık): kart, burç, rüya ve kahve sayfaları Pinterest'e "makale" olarak kendini anlatıyor (`Base.astro` → `article`),
 okumalar fiyatıyla "ürün" olarak (zaten vardı). Pinterest etiketi ve Dönüşüm API'si kurulmadı: ikisi de reklam ölçümü için, ziyaretçi verisi
 gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözüne ters düşer. Reklam verilirse yeniden bakılır.
@@ -110,6 +113,10 @@ gönderir ve gizlilik politikasındaki "reklam ya da izleme çerezi yok" sözün
 2. **Tarot özetleri (5-6 pin):** 22 büyük kart, 78 kartın evet/hayırı (`src/data/tarot.ts`), dört grup, aşkta en iyi ve en zor kartlar.
 3. **Aşk pinleri:** Sevgililer Günü için, ocak ortasından itibaren.
 4. **56 küçük kart:** çizimleri hazır (`src/assets/tarot/22-…77-…`), `scripts/make-pins.mjs`'e eklenir.
+
+**Hazır (31 Aralık):** 3 ve 4. sıra, 84 pin, `scripts/make-next-pins.mjs`: 56 küçük kart (`social/pinterest/minors/`), 14 aşk listesi ve 14 burç çifti
+(`social/pinterest/love/`). 10 Ocak - 6 Şubat, günde 3 (17:00 kart, 22:00 aşk, 02:00 kart; Türkiye). Dosyalar `sira-7.csv` … `sira-16.csv`, her biri üç gün,
+9 pin (sonuncusu 3); her dosya ilk gününde 02:00-17:00 arası yüklenir, bir öncekinin pinleri o zamana kadar çıkmış olur: 10, 13, 16, 19, 22, 25, 28, 31 Ocak, 3 ve 6 Şubat.
 
 Sonra denenebilir: telefon duvar kâğıdı. Yazılar sitedeki metinlerden, başkasının pini kopyalanmaz. Bakılacak: Pinterest istatistikleri ve
 panelde Kaynak: pinterest. Her yüklemede yalnız yeni pinlerin olduğu ayrı bir CSV; eski dosya yeniden yüklenirse pinler çift çıkar.

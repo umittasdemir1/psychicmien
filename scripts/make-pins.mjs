@@ -4,7 +4,8 @@
 // → social/pinterest/pins/*.jpg and social/pinterest/pins.csv. Pinterest reads the pictures from this public repo, so
 // push them before uploading the file.
 import { mkdir } from "node:fs/promises";
-import { CARDS, SIGNS, artUrl, dayAfter, draw, faces, family, logo, writePins } from "./lib/social.mjs";
+import { onePage } from "./lib/pin-pages.mjs";
+import { CARDS, SIGNS, dayAfter, draw, writePins } from "./lib/social.mjs";
 
 const start = process.argv[2];
 if (!/^\d{4}-\d\d-\d\d$/.test(start ?? "")) throw new Error("CHROME=<browser> node scripts/make-pins.mjs YYYY-MM-DD");
@@ -15,27 +16,11 @@ const FIRST = ["death", "the-lovers", "scorpio", "the-tower", "the-moon", "leo",
   "the-sun", "wheel-of-fortune", "cancer", "the-empress", "the-hermit", "aries", "the-hanged-man", "strength", "virgo", "the-world", "libra", "the-magician",
   "taurus", "judgement", "sagittarius", "temperance", "capricorn", "the-chariot", "aquarius", "the-emperor", "justice", "the-hierophant"];
 
-const html = (card, [, art, name, line]) => {
-  const pic = artUrl(card, art);
-  return `<!doctype html><meta charset="utf-8"><style>${faces}
-*{box-sizing:border-box;margin:0}
-body{width:1000px;height:1500px;background:#fad9bd;color:#1c1615;font-family:${family};text-align:center;position:relative}
-.pic{position:absolute;${card ? "inset:0;width:1000px;height:1500px" : "left:90px;top:322px;width:820px;height:820px;border-radius:50%;box-shadow:0 22px 60px #0002"}}
-.top{position:absolute;inset-inline:70px;top:${card ? 1106 : 62}px}
-.kind{font-size:${card ? 34 : 36}px;font-weight:600;color:#a81d12}
-h1{display:inline-block;white-space:nowrap;font-size:${card ? 100 : 112}px;line-height:1.15;font-weight:700;font-variation-settings:"FLAR" 100}
-p{font-size:41px;line-height:1.32;font-weight:500;text-wrap:balance;${card ? "margin-top:12px;font-size:39px;line-height:1.28" : "position:absolute;inset-inline:80px;top:1240px"}}
-.logo{position:absolute;inset-inline:0;top:${card ? 1420 : 1394}px}.logo svg{height:${card ? 58 : 66}px;width:auto}.logo path{stroke:none}
-</style><img class="pic" src="${pic}"><div class="top">${card ? `<h1>${name}</h1><div class="kind">Tarot card meaning</div><p>${line}</p>` : `<div class="kind">Zodiac sign</div><h1>${name}</h1>`}</div>
-${card ? "" : `<p>${line}</p>`}<div class="logo">${logo}</div>
-<script>document.fonts.ready.then(()=>{const h=document.querySelector("h1");for(let s=${card ? 100 : 112};h.offsetWidth>860;s-=2)h.style.fontSize=s+"px"})</script>`;
-};
-
 const OUT = "social/pinterest/pins";
 await mkdir(OUT, { recursive: true });
 const pins = [...CARDS.map((p) => [true, p]), ...SIGNS.map((p) => [false, p])];
 if (FIRST.length !== pins.length || pins.some(([, [slug]]) => !FIRST.includes(slug))) throw new Error("FIRST must name every pin once");
-await draw(pins.map(([card, pin]) => ({ name: pin[0], html: html(card, pin) })), OUT, 1000, 1500);
+await draw(pins.map(([card, pin]) => ({ name: pin[0], html: onePage(card, pin) })), OUT, 1000, 1500);
 
 await writePins("social/pinterest/pins.csv", FIRST.map((slug, i) => {
   const [card, [, , name, line]] = pins.find(([, p]) => p[0] === slug);

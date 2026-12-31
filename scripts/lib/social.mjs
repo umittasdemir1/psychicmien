@@ -1,4 +1,4 @@
-// What the pictures for our social accounts share (make-pins.mjs, make-lists.mjs, make-posts.mjs): the cards and signs with their
+// What the pictures for our social accounts share (make-pins.mjs, make-lists.mjs, make-next-pins.mjs, make-posts.mjs): the cards and signs with their
 // lines, the site's own fonts and logo (from the build in dist/), and drawing a page with the browser in CHROME.
 import { execFile } from "node:child_process";
 import { readdirSync } from "node:fs";
@@ -56,7 +56,7 @@ export const family = css.match(/--font-sans:\s*([^;}]+)/)[1];
 export const logo = await readFile("public/images/logo-light.svg", "utf8");
 
 /** The picture of a card or a sign, as an address the browser opens. */
-export const artUrl = (card, art) => `file://${resolve(card ? "src/assets/tarot" : "src/assets/signs", art)}${card ? ".png" : ".webp"}`;
+export const artUrl = (card, art) => `file://${resolve(card ? "src/assets/tarot" : "src/assets/signs", art)}${card && art < "22" ? ".png" : ".webp"}`;
 
 /** Draws [{ name, html }] as JPEGs of this size in a folder, three at a time. */
 export async function draw(jobs, folder, width, height) {
@@ -81,7 +81,7 @@ const cell = (s) => `"${s.replaceAll('"', '""')}"`;
 export async function writePins(file, pins) {
   for (const p of pins) if (p.title.length > 100 || p.description.length > 500) throw new Error(`too long: ${p.title}`);
   const rows = pins.map((p) => [p.title, `${RAW}/${p.picture}`, p.board, "", p.description, p.link, p.date, p.keywords].map(cell).join(","));
-  await writeFile(file, ["Title,Media URL,Pinterest board,Thumbnail,Description,Link,Publish date,Keywords", ...rows].join("\r\n") + "\r\n");
+  await writeFile(file, [["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"].map(cell).join(","), ...rows].join("\r\n") + "\r\n");
 }
 /** The day this many days after another, YYYY-MM-DD. */
 export const dayAfter = (start, days) => new Date(Date.parse(start) + days * 864e5).toISOString().slice(0, 10);
