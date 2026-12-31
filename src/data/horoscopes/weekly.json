@@ -374,6 +374,381 @@
      }
     }
    }
+  },
+  {
+   "week": "2027-01-04",
+   "texts": {
+    "en": {
+     "aries": {
+      "title": "Someone sticks you with a shared bill",
+      "general": "Someone leaves you to cover a bill you agreed to split. On Monday they say their share is coming; by Wednesday the payment is due and you're still waiting. Thursday is the hardest day because covering the shortfall means canceling something you meant to do. Friday is easier once you know exactly what you have left. Ask for a specific payment date, and don't put another shared expense on your card this weekend.",
+      "love": "If you're partnered, don't agree to a night out and then spring the cost on your partner. Say what you can spend before either of you books anything. If you're single, someone picks a place you can't afford this week. Suggest somewhere cheaper. If they won't budge, skip it.",
+      "work": "A colleague asks you to send in a shared expense without giving you their receipt. Don't submit it as though the paperwork is complete. Keep your own claim separate so it goes through on time. Your regular pay arrives as expected, but the missing share of that bill doesn't."
+     },
+     "taurus": {
+      "title": "You get the work hours you asked for",
+      "general": "You get the work hours you asked for, and by Friday you have an evening that's yours again. Monday is the awkward part: your manager asks why the old schedule no longer works, and you start explaining more than you need to. Give the hours you can reliably cover and leave it there. Thursday is easy once the new rota is posted. Keep your first free evening for the thing you actually wanted to do.",
+      "love": "If you're partnered, you finally have an evening together that doesn't start with one of you watching the clock. Pick something you both want to do rather than cramming in errands. If you're single, accept a midweek date. The person who remembers when you're free also turns up on time.",
+      "work": "Your new schedule keeps the same number of paid hours. Check the first rota so a leftover shift doesn't cancel out the change. A colleague asks you to swap back on Friday out of habit. Say no if it puts you straight back on the hours you just gave up."
+     },
+     "gemini": {
+      "title": "A better job comes with a longer commute",
+      "general": "A better job is on offer, but the commute takes back much of what you'd gain. Tuesday brings the call and a salary worth considering. Thursday is the hard part: doing the trip at rush hour shows you how late you'd get home. Saturday is easier because you have time to compare an ordinary week in each job. Decide using the door-to-door travel time, not the best time shown on the map.",
+      "love": "If you're partnered, say what the longer commute would mean for the jobs you split at home. Your partner wants a straight answer about evenings, not a promise that nothing will change. If you're single, a date across town is worth keeping, but take turns choosing where to meet.",
+      "work": "The offer includes better pay and work you'd rather be doing. Ask how many days you're expected in the office before you answer. Subtract the cost of travel from the extra take-home pay. The raise is still real, just smaller than it looked when you first heard the number."
+     },
+     "cancer": {
+      "title": "A missing approval stalls your work",
+      "general": "Your work sits untouched because the person who has to sign off on it doesn't answer. Monday is straightforward: you finish your part and send it on. Wednesday is the hard day, when people start asking you for a delivery date you no longer control. Sunday is quieter because the messages stop, not because the decision comes through. Write down what's waiting, who has it and when you sent it. Stop promising a Friday finish.",
+      "love": "If you're partnered, don't leave your partner waiting on an answer just because work has kept you waiting on one. Give them a firm yes or no about Saturday. If you're single, the person you're messaging ignores two direct invitations. Don't send a third this week.",
+      "work": "The delay costs you a slot on next week's schedule, even though your part is finished. Tell the people affected before they set their own deadlines. Your usual pay stays the same, but a payment tied to finishing this job won't come through this week. Don't count it as available money."
+     },
+     "leo": {
+      "title": "Someone wants a future with you",
+      "general": "You get a clear yes in love this week. On Tuesday someone says what they want with you instead of leaving you to read between the lines. Wednesday is the harder day because you have to answer just as plainly. Don't laugh it off if you want the same thing. Saturday is easy once you've agreed on what comes next: you make a plan for an ordinary day together, not just another big night out.",
+      "love": "If you're partnered, your partner brings up a plan for later this year and asks you to help set a date. This time it's a real discussion, not something said in passing. If you're single, someone you've been seeing asks to make it official. They don't leave you guessing what they mean.",
+      "work": "Work is steady enough to leave on time this week. On Tuesday a handover is ready when you need it, so there's no reason to keep checking messages after dinner. Your money goes further on the weekend if you pick one thing you both want instead of booking a whole day out."
+     },
+     "virgo": {
+      "title": "Blunt feedback gets one thing right",
+      "general": "A trusted person tells you something you don't like hearing, and one part of it is true. Monday is easy while you're working on your own. On Wednesday, someone tells you that you explain decisions after you've already made them for everyone. Their tone is sharp; their example is fair. By Saturday you have a chance to ask before you decide. Take it, but don't accept every other complaint just because they got this one right.",
+      "love": "If you're partnered, ask your partner what they want to do on Sunday before you fill the day for both of you. Their answer isn't the one you expected. If you're single, a date tells you you've been doing all the talking. Ask them a question and let them finish the answer.",
+      "work": "A colleague wants you to run a change past them before you announce it in the team chat. Take that request seriously; they're the one fielding questions afterward. A suggestion to split the cost of a team lunch also comes up. Check the amount before you agree to it."
+     },
+     "libra": {
+      "title": "You get a room to yourself",
+      "general": "You get a room to yourself at home for part of the week, and nobody treats it as spare space. Monday is the awkward day because you have to ask the people you live with to move what they've left there. By Thursday the space is clear and the arrangement is settled. Sunday is the easiest day: you close the door and finish something you usually do in scraps of time. Don't offer the room back out of habit.",
+      "love": "If you're partnered, your partner respects the time you asked to spend alone and doesn't make you explain it twice. You enjoy seeing them afterward. If you're single, you choose when a date comes over rather than inviting them in because it feels rude to end the evening at the door.",
+      "work": "You finish a fiddly task in one stretch on Thursday because nobody keeps interrupting to ask where things are. If you work away from home, the quiet evening still helps: you get your own paperwork done before the weekend. Use the lamp and chair you already have. You don't need to buy anything."
+     },
+     "scorpio": {
+      "title": "A neighbor keeps you up at night",
+      "general": "A neighbor's late-night noise costs you sleep more than once. Monday is quiet, which is why Tuesday's racket catches you off guard. Friday is the worst night: it starts after you've gone to bed and carries on past midnight. Sunday afternoon is easier while the building is quiet. Speak to the neighbor in daylight and name the hours that are the problem. Don't start the conversation by banging on their door in the middle of the noise.",
+      "love": "If you're partnered, you snap at your partner over a small chore after a bad night. Own the remark instead of starting a second argument over who does more. If you're single, don't squeeze in a late date on Friday. You'll spend most of it checking the time and wanting to leave.",
+      "work": "An early start feels twice as long after the noise on Tuesday. Put the job that needs your full attention before the afternoon rush, and read the figures once more before you send them. You pay for a rushed breakfast you hadn't planned to buy. There isn't extra money coming in to cover it."
+     },
+     "sagittarius": {
+      "title": "You get Sundays back and someone grumbles",
+      "general": "You get your Sundays back, but the person who relied on you for a regular errand takes it badly. Monday is easy because you know what you want to say. Thursday is harder: when you tell them, they list all the times you've done it before as if that settles it. Sunday feels like your own day for once. Give them a clear end date instead of leaving them to assume you're still available next week.",
+      "love": "If you're partnered, tell your partner what you'd like to do with part of Sunday before they fill it with plans for two. You want some of the day together, not all of it. If you're single, someone suggests making brunch a weekly thing after one good date. Agree to a second date, not a standing booking.",
+      "work": "A coworker asks whether you'll be available on Sundays now that your errand is over. If you want the day off, don't offer to check messages from home. You spend less on getting around this weekend, but you don't pick up extra hours. Plan on the pay you already have."
+     },
+     "capricorn": {
+      "title": "You win a close contest",
+      "general": "You win a small contest by a narrow margin this week. It happens in a setting you know well, such as your regular quiz or a game with friends. Tuesday is the hard part because you're tempted to skip it when someone talks up the competition. Go anyway. Saturday is easy once it's your turn and you remember how much you enjoy playing. Stick with your answer unless someone gives you a better one, not just a louder one.",
+      "love": "If you're partnered, pick something you can play on the same side of for once. Your partner knows the answer you were about to guess at. If you're single, someone you meet through a regular game or group asks you to stay for a drink. Say yes if you want the conversation to continue.",
+      "work": "You get first pick of a task after finishing your current one before the others. Take the job you'd rather do, not the one that sounds most impressive. Your pay stays the same this week, and the little prize you win outside work isn't worth spending more to celebrate than you won."
+     },
+     "aquarius": {
+      "title": "Your group vote settles only half of it",
+      "general": "You win the vote on when your group meets, but lose the vote on where. Monday is easy because everyone agrees the old arrangement isn't working. On Thursday, people back the later start and pick a place farther away, so you gain time at one end and lose it at the other. Saturday runs smoothly once everyone knows where to go. Try the new arrangement once before asking for another vote, and keep the two decisions separate.",
+      "love": "If you're partnered, you agree on which day to go out and disagree about who comes along. Say if you wanted an evening for two before either of you invites anyone. If you're single, a friendly group outing isn't a date. Ask the person you like to meet separately next time.",
+      "work": "A team vote moves a meeting to a better hour but keeps it in person, which still means an extra trip for you. Put the new time in your calendar rather than waiting for another change. If travel costs more, check what your workplace covers before paying for a weekly pass."
+     },
+     "pisces": {
+      "title": "The help you counted on doesn't show",
+      "general": "Someone who's promised to help leaves you to do the job alone. Monday is easy because you agree on a time and set aside what you'll need. Saturday is the hard day: they text after they were due and say they can't come, leaving you with most of the work still ahead. Sunday morning is quieter, though you're still finishing it. Cut the job down to what has to be done and stop waiting for a second promise.",
+      "love": "If you're partnered, the sting is that your partner said they'd handle something and left you to find out they hadn't. Tell them which job is still theirs instead of finishing it without a word. If you're single, someone cancels after you've already left home. Leave the next invitation to them.",
+      "work": "A colleague promises to cover the end of a shift, then tells you late that they can't. Tell whoever sets the rota rather than assuming you have to stay. If you do work extra time, record the actual hours. It doesn't put any more money in your hands this week."
+     }
+    },
+    "es": {
+     "aries": {
+      "title": "Te dejan con una cuenta que ibais a pagar a medias",
+      "general": "Alguien te deja a cargo de una cuenta que habíais acordado pagar a medias. El lunes te dice que te va a pasar su parte; el miércoles vence el plazo y tú sigues esperando. El jueves es el día más difícil, porque poner lo que falta te obliga a cancelar algo que tenías pensado hacer. El viernes es más llevadero cuando sabes exactamente cuánto dinero te queda. Pide una fecha concreta de pago y este fin de semana no cargues otro gasto compartido a tu tarjeta.",
+      "love": "Si tienes pareja, no quedes en salir para luego darle la sorpresa con lo que cuesta. Di cuánto puedes gastar antes de que reservéis nada. Si no tienes pareja, alguien elige un sitio que esta semana no te puedes permitir. Propón uno más barato. Si no cede, no vayas.",
+      "work": "Un colega te pide que tramites un gasto compartido sin darte su justificante. No lo presentes como si tuvieras toda la documentación. Tramita tu parte por separado para que salga a tiempo. Cobras lo de siempre cuando toca, pero la parte que falta de esa cuenta no llega."
+     },
+     "taurus": {
+      "title": "Consigues el horario que pediste",
+      "general": "Consigues el horario que pediste y, para el viernes, vuelves a tener una tarde para ti. El lunes es el momento incómodo: la persona que te supervisa te pregunta por qué ya no te sirve el horario anterior y empiezas a dar más explicaciones de las necesarias. Di qué horas puedes cubrir con seguridad y déjalo ahí. El jueves todo resulta más fácil cuando publican el nuevo cuadrante. Reserva tu primera tarde libre para lo que de verdad querías hacer.",
+      "love": "Si tienes pareja, por fin tenéis una tarde juntos que no empieza con alguien pendiente del reloj. Elegid algo que os apetezca en vez de intentar meter todos los recados. Si no tienes pareja, acepta una cita entre semana. La persona que se acuerda de cuándo tienes tiempo también llega puntual.",
+      "work": "Con el nuevo horario sigues cobrando por el mismo número de horas. Revisa el primer cuadrante para que no quede algún turno antiguo que deshaga el cambio. El viernes, un colega te pide por costumbre que volváis a cambiaros un turno. Di que no si eso te devuelve de lleno al horario que acabas de dejar."
+     },
+     "gemini": {
+      "title": "Un trabajo mejor te queda más lejos",
+      "general": "Te ofrecen un trabajo mejor, pero el trayecto se come buena parte de lo que ganarías. El martes llega la llamada con un sueldo que merece la pena considerar. Lo difícil viene el jueves: hacer el recorrido en hora punta te muestra lo tarde que llegarías a casa. El sábado es más fácil porque tienes tiempo para comparar una semana normal en cada trabajo. Decide según lo que tardas de puerta a puerta, no según el tiempo más corto que marca el mapa.",
+      "love": "Si tienes pareja, di cómo afectaría el trayecto más largo al reparto de las tareas de casa. Tu pareja quiere saber con claridad cómo quedarán las tardes, no que prometas que nada va a cambiar. Si no tienes pareja, merece la pena mantener una cita en la otra punta de la ciudad, pero turnaos para elegir dónde quedar.",
+      "work": "La oferta trae un sueldo mejor y un trabajo que te apetece más. Antes de responder, pregunta cuántos días esperan que vayas a la oficina. Resta lo que gastarías en transporte a lo que ganarías de más en neto. El aumento sigue siendo real, solo que es menor de lo que parecía cuando te dijeron la cifra."
+     },
+     "cancer": {
+      "title": "Tu trabajo se atasca a falta de un visto bueno",
+      "general": "Tu trabajo no avanza porque quien tiene que dar el visto bueno no responde. El lunes no tiene complicación: terminas tu parte y la envías. El miércoles es el día difícil, cuando empiezan a pedirte una fecha de entrega que ya no depende de ti. El domingo es más tranquilo porque dejan de llegar mensajes, no porque llegue la decisión. Anota qué está pendiente, quién lo tiene y cuándo lo enviaste. Deja de prometer que estará listo el viernes.",
+      "love": "Si tienes pareja, no la dejes esperando una respuesta solo porque en el trabajo te tienen esperando a ti. Dale un sí o un no claro para el sábado. Si no tienes pareja, la persona con la que te escribes ignora dos invitaciones directas. No le mandes una tercera esta semana.",
+      "work": "Por el retraso pierdes un hueco en la planificación de la semana que viene, aunque tu parte ya esté hecha. Avisa a quienes les afecte antes de que fijen sus propios plazos. Cobras lo de siempre, pero el pago que depende de que termines este trabajo no llegará esta semana. No cuentes con ese dinero."
+     },
+     "leo": {
+      "title": "Alguien quiere un futuro contigo",
+      "general": "Esta semana recibes un sí claro en el amor. El martes alguien te dice qué quiere contigo en vez de dejarte leyendo entre líneas. El miércoles cuesta más porque te toca responder con la misma claridad. Si quieres lo mismo, no te lo quites de encima con una broma. El sábado todo es fácil una vez que acordáis el siguiente paso: hacéis planes para pasar un día normal en compañía, no para otra gran salida nocturna.",
+      "love": "Si tienes pareja, te plantea un plan para más adelante este año y te pide que le ayudes a poner fecha. Esta vez lo habláis en serio, no es un comentario de pasada. Si no tienes pareja, alguien con quien estás saliendo te propone formalizar la relación. No te deja adivinando qué quiere decir.",
+      "work": "El trabajo está lo bastante tranquilo como para salir a tu hora esta semana. El martes el relevo está listo cuando lo necesitas, así que no hay motivo para seguir mirando los mensajes después de cenar. El dinero te cunde más el fin de semana si elegís una sola cosa que os apetezca a ambos en vez de reservar planes para todo el día."
+     },
+     "virgo": {
+      "title": "Una crítica sin rodeos da en el clavo en algo",
+      "general": "Alguien de confianza te dice algo que no te gusta oír, y en parte tiene razón. El lunes es fácil mientras trabajas por tu cuenta. El miércoles alguien te dice que explicas tus decisiones cuando ya has decidido por todo el mundo. El tono es cortante, pero el ejemplo es justo. Para el sábado tienes ocasión de preguntar antes de decidir. Aprovéchala, pero no des por buenas todas las demás quejas solo porque en esta ha acertado.",
+      "love": "Si tienes pareja, pregúntale qué quiere hacer el domingo antes de llenaros el día de planes. Su respuesta no es la que esperabas. Si no tienes pareja, en una cita te dicen que no has parado de hablar. Hazle una pregunta y deja que termine de responder.",
+      "work": "Un colega quiere que le consultes un cambio antes de anunciarlo en el chat del equipo. Tómate en serio lo que te pide: es quien tendrá que responder a las preguntas después. También surge la idea de pagar entre todos una comida de equipo. Mira cuánto te toca antes de decir que sí."
+     },
+     "libra": {
+      "title": "Tienes una habitación para ti",
+      "general": "Durante parte de la semana tienes una habitación para ti en casa y nadie la trata como si fuera un cuarto de sobra. El lunes es el día incómodo, porque tienes que pedir a quienes viven contigo que retiren lo que han dejado allí. Para el jueves el espacio está despejado y el acuerdo, cerrado. El domingo es el día más fácil: cierras la puerta y terminas algo que normalmente haces a ratos. No vuelvas a ofrecer la habitación por costumbre.",
+      "love": "Si tienes pareja, respeta el tiempo que has pedido para estar por tu cuenta y no te hace explicarlo dos veces. Luego te apetece verla. Si no tienes pareja, tú decides cuándo invitas a casa a alguien con quien sales. No le digas que pase solo porque te parezca descortés despedirte en la puerta.",
+      "work": "El jueves acabas de una sentada una tarea minuciosa porque nadie te interrumpe cada dos por tres para preguntar dónde están las cosas. Si trabajas fuera de casa, la tarde tranquila también te sirve: sacas adelante tu papeleo antes del fin de semana. Usa la lámpara y la silla que ya tienes. No hace falta que compres nada."
+     },
+     "scorpio": {
+      "title": "Alguien del vecindario no te deja dormir",
+      "general": "El ruido nocturno de alguien del vecindario te quita el sueño más de una vez. El lunes hay calma, por eso el jaleo del martes te pilla por sorpresa. El viernes es la peor noche: el ruido empieza cuando ya te has acostado y sigue pasada la medianoche. El domingo por la tarde todo es más llevadero mientras el edificio está tranquilo. Habla con esa persona de día y dile a qué horas te molesta el ruido. No empieces la conversación aporreando su puerta en pleno jaleo.",
+      "love": "Si tienes pareja, después de una mala noche le sueltas una bordería por una tarea sin importancia. Hazte cargo de lo que dijiste en vez de abrir otra discusión sobre quién hace más. Si no tienes pareja, no metas con calzador una cita a última hora del viernes. Te pasarás casi todo el rato mirando la hora y con ganas de irte.",
+      "work": "Después del ruido del martes, la jornada se te hace el doble de larga cuando te toca empezar temprano. Haz la tarea que exige toda tu atención antes del ajetreo de la tarde y revisa las cifras una vez más antes de enviarlas. Con las prisas acabas pagando un desayuno que no pensabas comprar. No te va a entrar dinero extra para cubrirlo."
+     },
+     "sagittarius": {
+      "title": "Recuperas tus domingos y alguien protesta",
+      "general": "Recuperas tus domingos, pero la persona que contaba contigo para un recado habitual se lo toma mal. El lunes es fácil porque sabes lo que quieres decir. El jueves cuesta más: cuando se lo cuentas, enumera todas las veces que lo has hecho antes, como si con eso quedara zanjado. Por una vez, el domingo es tuyo. Dale una fecha clara a partir de la cual ya no harás el recado, en vez de dejar que dé por hecho que la semana que viene sigues teniendo tiempo.",
+      "love": "Si tienes pareja, dile qué te gustaría hacer durante parte del domingo antes de que te llene el día de planes para dos. Quieres compartir parte del día, no todo. Si no tienes pareja, alguien propone quedar a tomar el brunch todas las semanas después de una buena cita. Acepta una segunda cita, no un compromiso fijo.",
+      "work": "Un colega te pregunta si ahora que ya no tienes ese recado puedes trabajar los domingos. Si quieres el día libre, no te ofrezcas a mirar los mensajes desde casa. Este fin de semana gastas menos en desplazamientos, pero no haces horas extra. Haz tus cuentas con el sueldo que ya tienes."
+     },
+     "capricorn": {
+      "title": "Ganas una competición por muy poco",
+      "general": "Esta semana ganas una pequeña competición por un margen estrecho. Es en un ambiente que conoces bien, como tu concurso habitual de preguntas o una partida con amistades. Lo difícil viene el martes, cuando te entran ganas de no ir porque alguien habla de lo fuerte que viene la competencia. Ve de todos modos. El sábado resulta fácil cuando te toca y recuerdas lo mucho que disfrutas jugando. Mantén tu respuesta salvo que alguien te dé una mejor, no solo porque la diga más alto.",
+      "love": "Si tienes pareja, elegid un juego que os permita estar en el mismo equipo por una vez. Tu pareja sabe la respuesta que estabas a punto de dar a ojo. Si no tienes pareja, alguien a quien conoces en un grupo o en una partida habitual te propone que te quedes a tomar algo. Di que sí si quieres seguir hablando.",
+      "work": "Puedes elegir tarea antes que el resto porque acabas la que tenías antes que nadie. Elige la que más te apetezca, no la que suene más impresionante. Esta semana cobras lo mismo de siempre, y no merece la pena gastar en celebrar ese pequeño premio que ganaste fuera del trabajo más de lo que vale."
+     },
+     "aquarius": {
+      "title": "La votación del grupo solo resuelve la mitad",
+      "general": "Ganas la votación sobre cuándo se reúne tu grupo, pero pierdes la de dónde. El lunes es fácil porque todo el mundo está de acuerdo en que el plan anterior no funciona. El jueves el grupo vota por empezar más tarde y elige un sitio más lejos, así que el tiempo que ganas por un lado lo pierdes por el otro. El sábado todo va bien cuando cada cual sabe adónde tiene que ir. Probad el nuevo plan una vez antes de que pidas otra votación y no mezcles las dos decisiones.",
+      "love": "Si tienes pareja, os ponéis de acuerdo sobre qué día salir, pero no sobre quién viene. Si querías una salida para dos, dilo antes de que invitéis a nadie. Si no tienes pareja, una salida en grupo no es una cita. La próxima vez, propón a la persona que te gusta quedar a solas.",
+      "work": "Una votación del equipo cambia una reunión a una hora que te viene mejor, pero sigue siendo presencial y eso te obliga a hacer un desplazamiento extra. Apunta la nueva hora en el calendario en vez de esperar otro cambio. Si el transporte te sale más caro, comprueba qué cubre tu trabajo antes de pagar un abono semanal."
+     },
+     "pisces": {
+      "title": "La ayuda con la que contabas no llega",
+      "general": "Alguien que te ha prometido ayuda te deja con todo el trabajo. El lunes es fácil porque acordáis una hora y preparas lo que vas a necesitar. El sábado es el día difícil: te manda un mensaje cuando ya debería haber llegado y te dice que no puede venir. Todavía te queda casi todo por hacer. El domingo por la mañana hay más calma, aunque sigues terminando el trabajo. Haz solo lo imprescindible y deja de esperar a que te lo prometa otra vez.",
+      "love": "Si tienes pareja, lo que duele es que te dijo que se encargaría de algo y te dejó descubrir por tu cuenta que no lo había hecho. Dile qué tarea sigue siendo suya en vez de acabarla sin decir nada. Si no tienes pareja, alguien cancela la cita cuando ya has salido de casa. Deja que la próxima invitación salga de esa persona.",
+      "work": "Un colega promete cubrir el final de un turno y luego te avisa tarde de que no puede. Díselo a quien organiza los turnos en vez de dar por hecho que te toca quedarte. Si al final haces horas extra, apunta las que realmente hagas. Esta semana no vas a cobrar más por ello."
+     }
+    },
+    "ru": {
+     "aries": {
+      "title": "На вас повесили общий счёт",
+      "general": "Кое-кто оставляет вас оплачивать счёт, который вы договорились разделить. В понедельник вам обещают вот-вот перевести свою долю. В среду уже пора платить, а денег всё нет. Тяжелее всего в четверг: чтобы покрыть недостачу, придётся отменить один из своих планов. В пятницу станет легче, когда вы точно узнаете, сколько денег у вас осталось. Попросите назвать конкретную дату перевода и в эти выходные не оплачивайте своей картой новых общих расходов.",
+      "love": "Если вы в отношениях, не соглашайтесь куда-то пойти, чтобы потом ошарашить партнёра ценой. Скажите, сколько можете потратить, прежде чем кто-то из вас что-нибудь забронирует. Если вы не в отношениях, вам предложат встретиться в месте, которое на этой неделе вам не по карману. Предложите вариант подешевле. Если человек упрётся, не идите.",
+      "work": "Коллега просит подать на возмещение общих расходов, но не даёт свой чек. Не подавайте заявку так, будто все документы на месте. Подайте свою часть отдельно, чтобы её оплатили вовремя. Зарплата придёт как обычно, а недостающая доля того счёта — нет."
+     },
+     "taurus": {
+      "title": "Вам дают график, о котором вы просили",
+      "general": "Вам дают график, о котором вы просили, и к пятнице у вас снова есть вечер для себя. Неловкий момент приходится на понедельник: руководитель спрашивает, почему прежний график вам больше не подходит, и вы пускаетесь в лишние объяснения. Назовите часы, в которые точно можете работать, и на этом остановитесь. В четверг, когда опубликуют новый график, станет проще. Первый свободный вечер оставьте на то, чем вам действительно хотелось заняться.",
+      "love": "Если вы в отношениях, у вас наконец-то будет вечер вдвоём, когда никому не придётся с самого начала поглядывать на часы. Выберите то, что нравится вам обоим, вместо того чтобы втискивать в вечер кучу дел. Если вы не в отношениях, соглашайтесь на свидание посреди недели. Тот, кто запомнил, когда у вас есть время, ещё и приходит без опоздания.",
+      "work": "В новом графике оплачиваемых часов столько же. Проверьте первое расписание: не осталась ли в нём старая смена, которая сведёт на нет все изменения. В пятницу коллега по привычке предложит поменяться сменами. Откажитесь, если это вернёт вас к графику, от которого вы только что отказались."
+     },
+     "gemini": {
+      "title": "Работа лучше, но добираться до неё дольше",
+      "general": "Вам предлагают работу получше, но долгая дорога съедает немалую часть выгоды. Во вторник вам звонят и называют зарплату, над которой стоит подумать. Сложнее всего в четверг: проехав по этому маршруту в час пик, вы поймёте, как поздно будете возвращаться домой. В субботу проще: есть время сравнить, как выглядит обычная неделя на каждой из двух работ. Решайте, исходя из времени в пути от двери до двери, а не из самого быстрого варианта на карте.",
+      "love": "Если вы в отношениях, обсудите, как долгая дорога скажется на домашних делах, которые вы делите. Партнёру нужен прямой ответ о том, как теперь будут выглядеть ваши вечера, а не обещание, что ничего не изменится. Если вы не в отношениях, не отменяйте свидание на другом конце города, но место встречи выбирайте по очереди.",
+      "work": "На новой работе и платят больше, и заниматься предстоит тем, что вам больше по душе. Прежде чем ответить, спросите, сколько дней нужно быть в офисе. Вычтите расходы на дорогу из прибавки к зарплате на руки. Прибавка никуда не денется, просто окажется меньше, чем показалось, когда вам назвали сумму."
+     },
+     "cancer": {
+      "title": "Работа встала без согласования",
+      "general": "Работа встала: человек, который должен её согласовать, не отвечает. В понедельник всё просто: вы заканчиваете свою часть и отправляете её дальше. Сложнее всего в среду, когда вас начинают спрашивать о сроке сдачи, который уже не от вас зависит. В воскресенье тише, потому что перестают писать, а не потому, что вопрос решился. Запишите, что ждёт согласования, у кого это сейчас и когда вы это отправили. Перестаньте обещать, что всё будет готово к пятнице.",
+      "love": "Если вы в отношениях, не заставляйте партнёра ждать ответа только потому, что сами застряли в ожидании ответа по работе. Насчёт субботы скажите чётко: да или нет. Если вы не в отношениях, человек, с которым вы переписываетесь, оставляет без ответа два прямых приглашения. Не отправляйте третье на этой неделе.",
+      "work": "Из-за задержки для этой работы уже не остаётся места в графике на следующую неделю, хотя свою часть вы закончили. Предупредите всех, кого это касается, пока они не назначили свои сроки. Обычная зарплата не изменится, но деньги, которые вам должны заплатить по завершении этой работы, на этой неделе не придут. Не рассчитывайте на них."
+     },
+     "leo": {
+      "title": "Кое-кто хочет строить с вами будущее",
+      "general": "На этой неделе в любви вы слышите ясное «да». Во вторник вам прямо говорят, чего хотят от отношений с вами, и гадать между строк не приходится. В среду сложнее: вам нужно ответить так же прямо. Если вам хочется того же, не отшучивайтесь. В субботу становится легко: вы уже договорились, что дальше, и планируете провести вместе обычный день, а не просто снова устроить шумный вечер.",
+      "love": "Если вы в отношениях, партнёр заговаривает о планах на этот год и предлагает вместе выбрать дату. На этот раз это настоящий разговор, а не фраза мимоходом. Если вы не в отношениях, человек, с которым вы встречаетесь, предлагает стать парой. Гадать, что это значит, не придётся.",
+      "work": "На этой неделе на работе всё достаточно спокойно, чтобы уходить вовремя. Во вторник вам вовремя передают дела, так что после ужина незачем снова проверять сообщения. На выходных потратите меньше, если выберете что-то одно, чего хочется вам обоим, вместо того чтобы расписывать и оплачивать весь день."
+     },
+     "virgo": {
+      "title": "В резкой критике есть доля правды",
+      "general": "Человек, которому вы доверяете, говорит то, что вам неприятно слышать, и в одном он прав. В понедельник всё легко, пока вы работаете самостоятельно. В среду вам говорят, что вы объясняете свои решения уже после того, как всё решили за остальных. Тон резкий, но пример по делу. К субботе у вас будет возможность сначала спросить, а потом решать. Воспользуйтесь ею, но не соглашайтесь со всеми остальными претензиями только потому, что одна оказалась справедливой.",
+      "love": "Если вы в отношениях, спросите партнёра, чем хочется заняться в воскресенье, прежде чем распланировать день за двоих. Ответ вас удивит. Если вы не в отношениях, на свидании вам скажут, что всё это время говорили только вы. Задайте вопрос и дайте человеку ответить до конца.",
+      "work": "Коллега просит обсудить с ним изменение, прежде чем объявлять о нём в общем чате. Отнеситесь к просьбе серьёзно: отвечать на вопросы потом именно этому коллеге. Ещё вам предлагают скинуться на обед с командой. Узнайте сумму, прежде чем соглашаться."
+     },
+     "libra": {
+      "title": "У вас будет комната только для себя",
+      "general": "На несколько дней у вас дома появляется комната только для себя, и никто не считает её свободным местом для своих вещей. В понедельник неловко: приходится просить тех, с кем вы живёте, убрать всё, что они там оставили. К четвергу комната свободна и все обо всём договорились. Проще всего в воскресенье: вы закрываете дверь и заканчиваете дело, которым обычно занимаетесь урывками. Не отдавайте комнату обратно по привычке.",
+      "love": "Если вы в отношениях, партнёр уважает вашу просьбу побыть наедине с собой и не заставляет объяснять её дважды. После этого вам приятно снова увидеться. Если вы не в отношениях, сами решайте, когда пригласить человека к себе. Не зовите его просто потому, что кажется невежливым закончить вечер у порога.",
+      "work": "В четверг вы за один присест справляетесь с кропотливой задачей: никто то и дело не дёргает вас с вопросами, где что лежит. Даже если вы работаете не дома, тихий вечер пригодится: до выходных вы разберётесь со своими бумагами. Пользуйтесь лампой и стулом, которые у вас уже есть. Ничего покупать не нужно."
+     },
+     "scorpio": {
+      "title": "Сосед не даёт вам спать по ночам",
+      "general": "Из-за ночного шума у соседей вы не раз не высыпаетесь. В понедельник тихо, поэтому грохот во вторник застаёт вас врасплох. Хуже всего в пятницу: шум начинается, когда вы уже в постели, и продолжается за полночь. В воскресенье днём легче: в доме тихо. Поговорите с соседом засветло и назовите конкретные часы, когда шум вам мешает. Не начинайте разговор с того, что колотите в дверь в разгар шума.",
+      "love": "Если вы в отношениях, после плохой ночи вы срываетесь на партнёра из-за мелочи по дому. Признайте, что сказали лишнее, вместо того чтобы затевать вторую ссору о том, кто больше делает. Если вы не в отношениях, не втискивайте в пятницу позднее свидание. Почти весь вечер вы будете смотреть на часы и хотеть уйти.",
+      "work": "После шума во вторник рабочее утро, начавшееся спозаранку, тянется вдвое дольше. Сделайте то, что требует полного внимания, до послеобеденной суеты и ещё раз проверьте цифры перед отправкой. В спешке вы покупаете завтрак, на который не собирались тратиться. Лишних денег, чтобы покрыть эту покупку, не будет."
+     },
+     "sagittarius": {
+      "title": "Вы вернули себе воскресенья, и кое-кто недоволен",
+      "general": "Вы возвращаете себе воскресенья, но тому, кто привык каждую неделю рассчитывать на вашу помощь в одном деле, это не нравится. В понедельник легко: вы знаете, что хотите сказать. В четверг сложнее: едва вы сообщаете о своём решении, вам перечисляют все случаи, когда вы выручали раньше, будто этим всё сказано. В воскресенье день наконец-то принадлежит вам. Назовите точную дату, с которой перестанете помогать, чтобы на вас не рассчитывали и на следующей неделе.",
+      "love": "Если вы в отношениях, скажите партнёру, чем хотите заняться в воскресенье, пока у вас не распланирован весь день на двоих. Вам хочется провести вместе часть дня, а не весь день. Если вы не в отношениях, после одного удачного свидания вам предлагают каждую неделю встречаться на поздний завтрак. Соглашайтесь на второе свидание, а не на расписание наперёд.",
+      "work": "Коллега спрашивает, сможете ли вы теперь работать по воскресеньям, раз вам больше не нужно заниматься тем делом. Если хотите выходной, не предлагайте проверять рабочие сообщения из дома. В эти выходные вы меньше потратите на поездки, но дополнительных рабочих часов не будет. Планируйте расходы исходя из обычного заработка."
+     },
+     "capricorn": {
+      "title": "Вы побеждаете с небольшим отрывом",
+      "general": "На этой неделе вы выигрываете небольшое состязание с минимальным отрывом. Всё происходит в знакомой обстановке — например, на викторине, куда вы регулярно ходите, или в игре с друзьями. Сложнее всего во вторник: кто-то расхваливает соперников, и вам хочется не идти. Всё равно идите. В субботу становится легко, когда доходит ваша очередь и вы вспоминаете, как вам нравится играть. Не меняйте ответ, если вам не предложили вариант получше. Громче — не значит лучше.",
+      "love": "Если вы в отношениях, выберите игру, в которой вы хоть раз будете в одной команде. Партнёр знает ответ на вопрос, на который вы уже собирались отвечать наугад. Если вы не в отношениях, кто-то из компании, с которой вы регулярно видитесь или играете, предлагает остаться и выпить. Соглашайтесь, если хочется продолжить разговор.",
+      "work": "Вы заканчиваете текущую задачу раньше остальных и получаете право выбирать следующую первыми. Беритесь за то, что вам больше хочется делать, а не за то, что звучит солиднее. Зарплата на этой неделе не меняется, а отмечать выигрыш вне работы не стоит, если на празднование уйдёт больше, чем вам досталось."
+     },
+     "aquarius": {
+      "title": "Голосование решает только половину вопроса",
+      "general": "Группа голосует за предложенное вами время встречи, но не за место. В понедельник всё легко: все согласны, что прежний формат не работает. В четверг большинство за то, чтобы начинать позже, но встречаться дальше от вас. Вы выигрываете время до встречи и теряете его на дорогу. В субботу всё идёт гладко, когда все знают, куда ехать. Встретьтесь так хотя бы раз, прежде чем просить о новом голосовании, и не смешивайте два вопроса.",
+      "love": "Если вы в отношениях, вы договариваетесь, в какой день куда-нибудь пойти, но расходитесь во мнениях о том, кого позвать. Если вы хотели провести вечер вдвоём, скажите об этом, пока никто из вас никого не пригласил. Если вы не в отношениях, встреча в компании друзей — не свидание. В следующий раз предложите человеку, который вам нравится, встретиться вдвоём.",
+      "work": "Команда голосует за более удобное время встречи, но она остаётся очной, так что вам всё равно придётся лишний раз ехать. Внесите новое время в календарь, не дожидаясь очередного переноса. Если дорога обходится дороже, прежде чем покупать проездной на неделю, узнайте, какие расходы возмещает работодатель."
+     },
+     "pisces": {
+      "title": "Вам обещали помочь, но так и не пришли",
+      "general": "Кое-кто обещает помочь, а в итоге вам приходится делать всё самостоятельно. В понедельник всё просто: вы договариваетесь о времени и откладываете всё необходимое. Суббота — самый трудный день: вам пишут, что не придут, уже после того, как должны были прийти, а у вас впереди ещё почти вся работа. В воскресенье утром спокойнее, хотя вы всё ещё доделываете начатое. Оставьте только то, что действительно нужно сделать, и не ждите, что вас выручат со второй попытки.",
+      "love": "Если вы в отношениях, обидно то, что партнёр обещает взять дело на себя, а выяснять, что ничего не сделано, приходится вам. Скажите, какое дело всё ещё на партнёре, вместо того чтобы молча доделывать его. Если вы не в отношениях, свидание отменяют, когда вы уже вышли из дома. Пусть в следующий раз вас пригласят.",
+      "work": "Коллега обещает подменить вас в конце смены, а потом в последний момент сообщает, что не сможет. Скажите об этом тому, кто составляет график, и не считайте, что теперь вам обязательно оставаться. Если всё-таки задержитесь, запишите, сколько часов фактически отработали. На этой неделе денег от этого у вас не прибавится."
+     }
+    },
+    "tr": {
+     "aries": {
+      "title": "Biri ortak hesabı sana yıkıyor",
+      "general": "Biri, bölüşmeyi kabul ettiğiniz hesabı sana bırakıyor. Pazartesi kendi payını göndereceğini söylüyor. Çarşamba ödeme günü geliyor, sen hâlâ bekliyorsun. En zor gün perşembe, çünkü açığı kapatmak için yapmayı planladığın bir şeyi iptal etmen gerekiyor. Cuma, elinde ne kadar kaldığını tam olarak bilince işler kolaylaşıyor. Ödeme için net bir tarih iste ve bu hafta sonu başka bir ortak harcamayı kartından geçirme.",
+      "love": "Bir ilişkin varsa, dışarı çıkmaya razı olup masrafı sonradan partnerinin önüne koyma. İkinizden biri rezervasyon yapmadan önce ne kadar harcayabileceğini söyle. Bekârsan, biri bu hafta bütçeni aşan bir yer seçiyor. Daha ucuz bir yer öner. Yanaşmazsa gitme.",
+      "work": "Bir iş arkadaşın, kendi fişini vermeden ortak masrafı bildirmeni istiyor. Evraklar tammış gibi masraf bildirimini gönderme. Kendi masraf talebini ayrı ilet ki zamanında işleme alınsın. Maaşın beklendiği gibi yatıyor ama hesaptaki eksik pay gelmiyor."
+     },
+     "taurus": {
+      "title": "İstediğin çalışma saatlerini alıyorsun",
+      "general": "İstediğin çalışma saatlerini alıyorsun ve cumaya kadar yeniden kendine ayırabileceğin bir akşamın oluyor. Pazartesi biraz sıkıntılı: Yöneticin eski düzenin artık sana neden uymadığını soruyor, sen de gereğinden fazla açıklama yapmaya başlıyorsun. Düzenli olarak çalışabileceğin saatleri söyle ve konuyu orada bırak. Perşembe yeni vardiya çizelgesi yayımlanınca iş kolaylaşıyor. İlk boş akşamını gerçekten yapmak istediğin şeye ayır.",
+      "love": "Bir ilişkin varsa, sonunda birinizin gözünün saatte olmadığı bir akşamı birlikte geçiriyorsunuz. Araya bir sürü iş sıkıştırmak yerine ikinizin de yapmak istediği bir şey seç. Bekârsan, hafta içi bir buluşma teklifini kabul et. Ne zaman boş olduğunu hatırlayan kişi buluşmaya da vaktinde geliyor.",
+      "work": "Yeni programında ücretli çalışma saatin değişmiyor. İlk vardiya çizelgesini kontrol et ki eskiden kalma bir vardiya değişikliği boşa çıkarmasın. Cuma günü bir iş arkadaşın alışkanlıktan vardiyaları eskisi gibi değişmenizi istiyor. Bu seni daha yeni bıraktığın çalışma saatlerine geri döndürecekse hayır de."
+     },
+     "gemini": {
+      "title": "İş daha iyi ama yolu daha uzun",
+      "general": "Daha iyi bir iş teklifi alıyorsun ama işe gidip gelmek, kazanacaklarının önemli bir kısmını götürüyor. Salı günü telefon geliyor ve düşünmeye değer bir maaş teklif ediliyor. İşin zor kısmı perşembe: Yolu trafiğin en yoğun saatinde deneyince eve ne kadar geç döneceğini görüyorsun. Cumartesi daha rahat, çünkü iki işte de sıradan bir haftanın nasıl geçeceğini karşılaştırmaya vaktin var. Kararını haritanın gösterdiği en kısa süreye değil, kapıdan kapıya yolun ne kadar sürdüğüne göre ver.",
+      "love": "Bir ilişkin varsa, yolun uzamasının evde bölüştüğünüz işleri nasıl etkileyeceğini söyle. Partnerin hiçbir şeyin değişmeyeceğine dair söz değil, akşamların nasıl geçeceğine dair net bir cevap istiyor. Bekârsan, şehrin öbür ucundaki buluşmaya gitmeye değer ama buluşacağınız yeri sırayla seçin.",
+      "work": "Teklifte daha iyi maaş ve yapmayı daha çok isteyeceğin bir iş var. Cevap vermeden önce haftada kaç gün ofise gitmen beklendiğini sor. Yol masrafını eline geçecek net maaş farkından çıkar. Yine daha fazla kazanacaksın, sadece fark rakamı ilk duyduğunda sandığından daha küçük."
+     },
+     "cancer": {
+      "title": "Onay gelmeyince işin beklemede kalıyor",
+      "general": "Onay vermesi gereken kişi cevap vermediği için işin ilerlemiyor. Pazartesi işin kolay: Kendi üstüne düşeni bitirip onaya gönderiyorsun. Çarşamba zor gün, çünkü insanlar artık senin elinde olmayan bir teslim tarihi sormaya başlıyor. Pazar daha sakin, karar çıktığı için değil, mesajlar kesildiği için. Neyin beklediğini, kimin elinde olduğunu ve ne zaman gönderdiğini yaz. Cuma günü biteceğine söz vermeyi bırak.",
+      "love": "Bir ilişkin varsa, işte cevap bekliyorsun diye partnerini de cevapsız bırakma. Cumartesi için net bir evet ya da hayır de. Bekârsan, mesajlaştığın kişi iki açık buluşma teklifini de cevapsız bırakıyor. Bu hafta üçüncüsünü gönderme.",
+      "work": "Kendi payına düşeni bitirmiş olsan da gecikme yüzünden önümüzdeki haftanın programında sana ayrılan yeri kaybediyorsun. Bundan etkilenenlere kendi teslim tarihlerini belirlemeden önce haber ver. Her zamanki maaşın değişmiyor ama bu işin bitmesine bağlı ödeme bu hafta gelmeyecek. O parayı elindeymiş gibi hesaba katma."
+     },
+     "leo": {
+      "title": "Biri seninle bir gelecek istiyor",
+      "general": "Bu hafta aşk hayatında net bir evet duyuyorsun. Salı günü biri seni ima peşinde koşturmak yerine seninle nasıl bir ilişki istediğini açıkça söylüyor. Çarşamba daha zor, çünkü senin de aynı açıklıkla cevap vermen gerekiyor. Aynı şeyi istiyorsan gülüp geçme. Bundan sonra ne yapacağınıza karar verince cumartesi rahat geçiyor: Yine gösterişli bir gece planlamak yerine birlikte sıradan bir gün geçirmek için plan yapıyorsunuz.",
+      "love": "Bir ilişkin varsa, partnerin bu yılın ilerleyen ayları için bir plan açıyor ve birlikte bir tarih belirlemenizi istiyor. Bu kez laf arasında söylenip geçilmiyor, gerçekten konuşuyorsunuz. Bekârsan, bir süredir görüştüğün kişi ilişkinizin adını koymak istiyor. Ne demek istediğini tahmin etmek zorunda kalmıyorsun.",
+      "work": "Bu hafta işler vaktinde çıkabileceğin kadar sakin. Salı günü devralacağın iş tam gerektiği anda hazır, o yüzden akşam yemeğinden sonra mesajlara bakıp durmana gerek yok. Hafta sonu bütün bir günü dışarıda geçirecek planlar yapmak yerine ikinizin de istediği tek bir şey seçersen paran daha çok şeye yeter."
+     },
+     "virgo": {
+      "title": "Sert eleştirinin bir noktasında haklılar",
+      "general": "Güvendiğin biri hoşuna gitmeyen bir şey söylüyor ve söylediklerinin bir kısmı doğru. Pazartesi kendi başına çalışırken işin kolay. Çarşamba biri, herkes adına kararları çoktan verdikten sonra açıklama yaptığını söylüyor. Üslubu sert ama verdiği örnek yerinde. Cumartesi karar vermeden önce başkalarına sorma fırsatın oluyor. Bu fırsatı kullan ama bir konuda haklı çıktı diye diğer bütün şikâyetlerini kabul etme.",
+      "love": "Bir ilişkin varsa, pazar gününü ikiniz adına doldurmadan önce partnerine ne yapmak istediğini sor. Cevabı beklediğinden farklı. Bekârsan, buluştuğun kişi konuşmayı hep senin sürdürdüğünü söylüyor. Bir soru sor ve cevabını bitirmesine izin ver.",
+      "work": "Bir iş arkadaşın, bir değişikliği ekip sohbetinde duyurmadan önce kendisine danışmanı istiyor. Bu isteği ciddiye al, çünkü sonrasında soruları cevaplayan kişi o. Ekipçe yenilecek öğle yemeğinin masrafını bölüşmek de gündeme geliyor. Kabul etmeden önce ne kadar tutacağını öğren."
+     },
+     "libra": {
+      "title": "Bir oda sana kalıyor",
+      "general": "Haftanın bir bölümünde evde bir oda sana kalıyor ve kimse orayı boşta duran bir yer gibi görmüyor. Pazartesi biraz sıkıntılı, çünkü birlikte yaşadığın insanlardan oraya bıraktıkları eşyaları kaldırmalarını istemen gerekiyor. Perşembeye kadar oda boşalıyor ve düzen oturuyor. En rahat gün pazar: Kapıyı kapatıp normalde araya sıkıştırarak yaptığın bir işi bitiriyorsun. Sırf alışkanlıktan odayı geri vermeyi teklif etme.",
+      "love": "Bir ilişkin varsa, partnerin yalnız kalmak için istediğin zamana saygı gösteriyor ve seni bunu ikinci kez açıklamak zorunda bırakmıyor. Sonrasında görüşmek hoşuna gidiyor. Bekârsan, buluştuğun kişiyi sırf akşamı kapıda bitirmek kabalık gibi geliyor diye içeri çağırmak yerine, eve ne zaman davet edeceğine sen karar veriyorsun.",
+      "work": "Perşembe günü kimse bir şeyin nerede olduğunu sorup durmadığı için uğraştırıcı bir işi tek oturuşta bitiriyorsun. Ev dışında çalışıyorsan da sakin akşam işine yarıyor: Kendi evrak işlerini hafta sonundan önce hallediyorsun. Elindeki lambayı ve sandalyeyi kullan. Bir şey satın almana gerek yok."
+     },
+     "scorpio": {
+      "title": "Bir komşun geceleri seni uyutmuyor",
+      "general": "Bir komşunun gece geç saatte çıkardığı gürültü birden fazla kez uykuna mal oluyor. Pazartesi sessiz geçiyor, o yüzden salı günkü patırtı seni hazırlıksız yakalıyor. En kötü gece cuma: Gürültü sen yattıktan sonra başlıyor ve gece yarısını geçiyor. Pazar öğleden sonra bina sessizken biraz rahat ediyorsun. Komşunla gündüz konuş ve hangi saatlerde sorun yaşadığını açıkça söyle. Gürültünün ortasında kapısına dayanıp yumruklayarak söze başlama.",
+      "love": "Bir ilişkin varsa, kötü bir gecenin ardından ufak bir ev işi yüzünden partnerine çıkışıyorsun. Kimin daha çok iş yaptığı üzerine ikinci bir tartışma çıkarmak yerine, söylediğinin sorumluluğunu al. Bekârsan, cuma gecesine geç saatte bir buluşma sıkıştırma. Buluşmanın çoğunda gözün saatte olacak ve gitmek isteyeceksin.",
+      "work": "Salı gecesinin gürültüsünden sonra işe erken başlamak, günü iki kat uzunmuş gibi hissettiriyor. Tüm dikkatini isteyen işi öğleden sonraki yoğunluk başlamadan yap ve rakamları göndermeden önce bir kez daha kontrol et. Aceleden, almayı planlamadığın bir kahvaltıya para veriyorsun. Bu masrafı karşılayacak ek para gelmiyor."
+     },
+     "sagittarius": {
+      "title": "Pazarların yine sana kalıyor, biri de söyleniyor",
+      "general": "Pazarların yeniden sana kalıyor ama her hafta bir işini görmen için sana güvenen kişi bunu iyi karşılamıyor. Pazartesi rahat geçiyor, çünkü ne söylemek istediğini biliyorsun. Perşembe daha zor: Kararını söyleyince, sanki bu meseleyi çözecekmiş gibi o işi daha önce kaç kez yaptığını bir bir sayıyor. Pazar günü nihayet sana aitmiş gibi geliyor. Gelecek hafta da müsait olduğunu varsaymasına izin verme, bu işi ne zaman bırakacağını açıkça söyle.",
+      "love": "Bir ilişkin varsa, partnerin pazar gününü ikiniz için planlarla doldurmadan önce günün bir bölümünde ne yapmak istediğini söyle. Günün bir kısmını birlikte geçirmek istiyorsun, tamamını değil. Bekârsan, iyi geçen bir buluşmanın ardından biri pazar kahvaltısını haftalık bir alışkanlığa çevirmeyi öneriyor. İkinci bir buluşmayı kabul et, her hafta için söz verme.",
+      "work": "Bir iş arkadaşın, üstlendiğin o iş bittiğine göre artık pazarları çalışıp çalışamayacağını soruyor. O gün izin yapmak istiyorsan evden mesajlara bakmayı teklif etme. Bu hafta sonu ulaşıma daha az para harcıyorsun ama fazladan çalışma saatin de olmuyor. Planını elindeki paraya göre yap."
+     },
+     "capricorn": {
+      "title": "Yarışmayı kıl payı kazanıyorsun",
+      "general": "Bu hafta küçük bir yarışmayı kıl payı kazanıyorsun. Bu, düzenli katıldığın bir bilgi yarışması ya da arkadaşlarınla oynadığın bir oyun gibi iyi bildiğin bir ortamda oluyor. İşin zor kısmı salı: Biri rakipleri gözünde büyütünce gitmekten vazgeçmeyi düşünüyorsun. Yine de git. Cumartesi sıra sana geldiğinde ve oynamaktan ne kadar hoşlandığını hatırladığında iş kolaylaşıyor. Biri daha yüksek sesle konuştu diye cevabını değiştirme. Ancak daha iyi bir cevap verirse değiştir.",
+      "love": "Bir ilişkin varsa, bu kez birbirinize karşı değil, aynı takımda oynayabileceğiniz bir şey seç. Senin tahmin yürütmek üzere olduğun sorunun cevabını partnerin biliyor. Bekârsan, düzenli katıldığın bir oyun ya da grup sayesinde tanıştığın biri bir şeyler içmek için kalmanı istiyor. Sohbetin sürmesini istiyorsan evet de.",
+      "work": "Elindeki işi diğerlerinden önce bitirince sıradaki işi ilk seçme hakkı senin oluyor. Kulağa en havalı geleni değil, yapmayı en çok istediğin işi al. Bu hafta maaşın değişmiyor. İş dışında kazandığın küçük ödülü kutlamak için ödülün değerinden fazla para harcama."
+     },
+     "aquarius": {
+      "title": "Oylama işin sadece yarısını çözüyor",
+      "general": "Grubunuzun ne zaman buluşacağı konusunda istediğin sonuç çıkıyor ama nerede buluşacağınız konusunda çıkmıyor. Pazartesi iş kolay, çünkü eski düzenin yürümediği konusunda herkes hemfikir. Perşembe daha geç başlama önerin kabul ediliyor ama daha uzak bir yer seçiliyor. Bir yandan kazandığın zamanı öbür yandan kaybediyorsun. Cumartesi herkes nereye gideceğini bilince işler sorunsuz ilerliyor. Yeniden oylama istemeden önce yeni düzeni bir kez dene ve iki kararı birbirine karıştırma.",
+      "love": "Bir ilişkin varsa, hangi gün dışarı çıkacağınızda anlaşıyor ama kimin geleceği konusunda anlaşamıyorsunuz. Baş başa bir akşam istiyorsan, ikinizden biri başkasını davet etmeden önce söyle. Bekârsan, arkadaşça bir grup gezmesi flört buluşması sayılmaz. Hoşlandığın kişiye bir dahaki sefere baş başa buluşmayı teklif et.",
+      "work": "Ekip oylaması toplantıyı daha uygun bir saate alıyor ama toplantı yine yüz yüze. Bu da senin için fazladan bir yol demek. Bir değişiklik daha beklemek yerine yeni saati takvimine yaz. Yol masrafı artacaksa haftalık ulaşım kartı almadan önce iş yerinin ne kadarını karşıladığını öğren."
+     },
+     "pisces": {
+      "title": "Güvendiğin yardım gelmiyor",
+      "general": "Yardım edeceğine söz veren biri işi sana bırakıyor. Pazartesi rahat, çünkü bir saatte anlaşıyor ve gerekenleri hazırlıyorsun. Cumartesi zor gün: Gelmesi gereken saat geçtikten sonra mesaj atıp gelemeyeceğini söylüyor, işin büyük kısmı da hâlâ önünde duruyor. Pazar sabahı daha sakin ama sen hâlâ işi bitirmekle uğraşıyorsun. İşi mutlaka yapılması gerekenlerle sınırla ve bir söz daha vermesini bekleme.",
+      "love": "Bir ilişkin varsa, canını acıtan şey partnerinin bir işi üstleneceğini söyleyip yapmadığını sana sonradan fark ettirmesi. Hiçbir şey söylemeden işi bitirmek yerine, hangi işin hâlâ ona ait olduğunu söyle. Bekârsan, biri sen evden çıktıktan sonra buluşmayı iptal ediyor. Bir sonraki daveti ona bırak.",
+      "work": "Bir iş arkadaşın vardiyanın son kısmını devralacağına söz veriyor, sonra gelemeyeceğini geç haber veriyor. Kalmak zorunda olduğunu varsaymak yerine vardiya çizelgesini hazırlayan kişiye haber ver. Fazladan çalışırsan gerçekte kaç saat çalıştığını kaydet. Bu hafta eline fazladan para geçmeyecek."
+     }
+    },
+    "ar": {
+     "aries": {
+      "title": "أحدهم يتركك تدفع فاتورة اتفقتما على تقاسمها",
+      "general": "يتركك أحدهم تدفع فاتورة اتفقتما على تقاسمها. يوم الاثنين يقول لك إن حصته في الطريق، ويحلّ الأربعاء، موعد السداد، وأنت لا تزال تنتظر. الخميس أصعب يوم، لأن تغطية المبلغ الناقص تعني إلغاء شيء كنت تنوي فعله. الجمعة أسهل حين تعرف بالضبط كم بقي معك. اطلب موعدًا محددًا للدفع، ولا تستخدم بطاقتك لدفع أي مصروف مشترك آخر في عطلة نهاية الأسبوع.",
+      "love": "إن كنت في علاقة، فلا توافق على الخروج ثم تفاجئ شريكك بالتكلفة. قل كم يمكنك أن تنفق قبل أن يحجز أيّ منكما شيئًا. وإن لم تكن في علاقة، فهناك من يختار مكانًا لا تسمح به ميزانيتك هذا الأسبوع. اقترح مكانًا أقل كلفة. إن أصرّ على اختياره، فلا تذهب.",
+      "work": "يطلب منك زميل أن تقدّم طلب استرداد مصروف مشترك من دون أن يعطيك إيصال حصته. لا تقدّم الطلب على أن المستندات مكتملة. قدّم طلب استرداد مصروفك وحده حتى يُعالج في موعده. يصلك راتبك المعتاد كما توقعت، لكن الحصة الناقصة من تلك الفاتورة لا تصلك."
+     },
+     "taurus": {
+      "title": "تحصل على ساعات العمل التي طلبتها",
+      "general": "تحصل على ساعات العمل التي طلبتها، وبحلول الجمعة يعود إليك مساء تقضيه كما تشاء. الاثنين هو اليوم المحرج: يسألك مديرك لماذا لم يعد الجدول القديم يناسبك، فتبدأ في شرح أكثر مما يلزم. حدّد الساعات التي يمكنك الالتزام بها، واكتفِ بذلك. الخميس سهل بعد نشر جدول المناوبات الجديد. خصّص أول مساء تتفرغ فيه لما كنت تريد فعله فعلًا.",
+      "love": "إن كنت في علاقة، فأخيرًا لديكما مساء معًا لا يبدأ وأحدكما يراقب الساعة. اختارا شيئًا تريدان فعله معًا بدلًا من حشر المشاوير فيه. وإن لم تكن في علاقة، فاقبل موعدًا في منتصف الأسبوع. من يتذكّر متى تكون متفرغًا يحضر أيضًا في الموعد.",
+      "work": "لا يتغيّر عدد ساعات العمل المدفوعة في جدولك الجديد. راجع جدول المناوبات الأول حتى لا تبطل مناوبة باقية من الجدول القديم أثر التغيير. يوم الجمعة يطلب منك زميل، بحكم العادة، أن تعودا إلى تبديل المناوبات كما كنتما تفعلان. ارفض إن كان ذلك سيعيدك إلى الساعات التي تخلّيت عنها للتو."
+     },
+     "gemini": {
+      "title": "وظيفة أفضل لكن الطريق إليها أطول",
+      "general": "أمامك عرض لوظيفة أفضل، لكن طول الطريق إلى العمل يلتهم قدرًا كبيرًا مما ستكسبه. يأتيك الاتصال يوم الثلاثاء ومعه راتب يستحق التفكير فيه. الخميس هو الأصعب: حين تجرّب الطريق في ساعة الذروة، تكتشف كم ستتأخر في العودة إلى البيت. السبت أسهل لأن لديك وقتًا لتقارن بين أسبوع عادي في كل من الوظيفتين. اتخذ قرارك بناءً على مدة الرحلة من باب البيت إلى باب العمل، لا على أقصر مدة تظهر على الخريطة.",
+      "love": "إن كنت في علاقة، فقل بوضوح كيف سيؤثر طول الطريق على الأعمال التي تتقاسمانها في البيت. شريكك يريد جوابًا صريحًا عمّا سيحدث في الأمسيات، لا وعدًا بأن شيئًا لن يتغيّر. وإن لم تكن في علاقة، فهناك موعد في الطرف الآخر من المدينة يستحق الذهاب، لكن تناوبا على اختيار مكان اللقاء.",
+      "work": "العرض يشمل راتبًا أفضل وعملًا تفضّله. اسأل عن عدد الأيام التي يُنتظر منك الحضور فيها إلى المكتب قبل أن تردّ. اطرح تكاليف التنقل من الزيادة في صافي راتبك. الزيادة حقيقية، لكنها أقل مما بدت عليه حين سمعت الرقم أول مرة."
+     },
+     "cancer": {
+      "title": "موافقة معلّقة تعطّل عملك",
+      "general": "يبقى عملك معلّقًا لأن من عليه اعتماده لا يردّ. الاثنين واضح: تنهي ما عليك وترسله. الأربعاء هو اليوم الصعب، إذ يبدأ الناس بسؤالك عن موعد تسليم لم يعد بيدك. الأحد أهدأ لأن الرسائل تتوقف، لا لأن القرار يصدر. دوّن ما ينتظر الموافقة، وعند من هو، ومتى أرسلته. توقّف عن الوعد بإنهائه يوم الجمعة.",
+      "love": "إن كنت في علاقة، فلا تترك شريكك ينتظر جوابك لمجرد أنك تنتظر جوابًا في العمل. قل نعم أو لا بوضوح بشأن السبت. وإن لم تكن في علاقة، فالشخص الذي تراسله يتجاهل دعوتين صريحتين منك. لا ترسل دعوة ثالثة هذا الأسبوع.",
+      "work": "يُفقدك التأخير مكانًا في جدول الأسبوع المقبل، مع أنك أنهيت ما عليك. أخبر من سيتأثرون قبل أن يحدّدوا مواعيدهم النهائية. راتبك المعتاد لا يتغيّر، لكن الدفعة المرتبطة بإنجاز هذا العمل لن تصلك هذا الأسبوع. لا تحسبها ضمن المال المتاح لك."
+     },
+     "leo": {
+      "title": "هناك من يريد أن يبني مستقبله معك",
+      "general": "تسمع «نعم» واضحة في الحب هذا الأسبوع. يوم الثلاثاء يقول لك أحدهم ما يريده من علاقتكما بدل أن يتركك تقرأ ما بين السطور. الأربعاء أصعب لأن عليك أن تجيب بالوضوح نفسه. إن كنت تريد الشيء نفسه، فلا تحوّل الكلام إلى مزاح. السبت سهل بعد أن تتفقا على الخطوة التالية: تخططان لقضاء يوم عادي معًا، لا لمجرد سهرة مميزة أخرى.",
+      "love": "إن كنت في علاقة، فيطرح شريكك خطة لوقت لاحق من هذا العام ويطلب منك أن تختارا موعدًا لها. هذه المرة تناقشان الأمر بجدية، ولا تذكرانه في سياق الكلام فحسب. وإن لم تكن في علاقة، فمن تلتقي به منذ فترة يطلب أن تصبح علاقتكما رسمية. لا يتركك تخمّن ما يقصده.",
+      "work": "يسير العمل بهدوء يكفي لتغادر في موعدك هذا الأسبوع. يوم الثلاثاء، يكون ما سيتسلّمه منك زميل جاهزًا في وقته، فلا داعي لمواصلة تفقد الرسائل بعد العشاء. يكفيك مالك لأكثر في عطلة نهاية الأسبوع إذا اخترتما شيئًا واحدًا تريدانه معًا بدلًا من حجز برنامج ليوم كامل."
+     },
+     "virgo": {
+      "title": "نقد لاذع يصيب في نقطة واحدة",
+      "general": "يقول لك شخص تثق به كلامًا لا تحب سماعه، لكنه محق في نقطة واحدة. يمرّ الاثنين بسهولة وأنت تعمل وحدك. يوم الأربعاء يقول لك أحدهم إنك لا تشرح قراراتك للآخرين إلا بعدما تكون قد اتخذتها نيابة عنهم جميعًا. نبرته حادّة، لكن المثال الذي يذكره في محلّه. بحلول السبت تتاح لك فرصة لتسأل قبل أن تقرّر. اغتنمها، لكن لا تقبل سائر اعتراضاته لمجرد أنه أصاب في هذه المرة.",
+      "love": "إن كنت في علاقة، فاسأل شريكك عمّا يريد فعله يوم الأحد قبل أن تملأ اليوم بالخطط لكليكما. لن يكون الجواب كما توقعت. وإن لم تكن في علاقة، فمن خرجت معه في موعد يقول لك إنك استأثرت بالكلام. اطرح سؤالًا ودعه يكمل إجابته.",
+      "work": "يريد منك زميل أن تطلعه على تغيير قبل أن تعلنه في محادثة الفريق. خذ طلبه على محمل الجد، فهو من سيتولّى الرد على الأسئلة بعد ذلك. ويُطرح أيضًا اقتراح بتقاسم تكلفة غداء الفريق. اعرف كم ستدفع قبل أن توافق."
+     },
+     "libra": {
+      "title": "تحصل على غرفة لك وحدك",
+      "general": "تصبح لك غرفة في البيت لبعض أيام الأسبوع، ولا يتعامل معها أحد على أنها مكان فائض عن الحاجة. الاثنين هو اليوم المحرج، إذ عليك أن تطلب ممن يسكنون معك أن ينقلوا أغراضهم التي تركوها فيها. بحلول الخميس تكون الغرفة قد خلت ويكون الاتفاق قد استقر. الأحد هو أسهل يوم: تغلق الباب وتنهي شيئًا لا تجد له عادة إلا دقائق متفرقة. لا تعرض إعادة الغرفة إليهم لمجرد أنك اعتدت على ذلك.",
+      "love": "إن كنت في علاقة، فيحترم شريكك الوقت الذي طلبت أن تقضيه وحدك ولا يضطرك إلى شرح السبب مرتين. وتسرّك رؤيته بعد ذلك. وإن لم تكن في علاقة، فأنت من يقرّر متى تدعو من تلتقي به إلى بيتك، بدلًا من دعوته إلى الدخول لمجرد أنك ترى أن إنهاء السهرة عند الباب تصرّف غير مهذّب.",
+      "work": "تنهي يوم الخميس مهمة تتطلب الدقة في جلسة واحدة، لأن أحدًا لا يقاطعك كل حين ليسأل أين توجد الأشياء. حتى لو كنت تعمل خارج البيت، يفيدك هدوء المساء: تنتهي من أوراقك قبل عطلة نهاية الأسبوع. استخدم المصباح والكرسي الموجودين عندك. لا حاجة إلى شراء أي شيء."
+     },
+     "scorpio": {
+      "title": "ضجيج جارك يحرمك من النوم",
+      "general": "يحرمك ضجيج أحد الجيران في وقت متأخر من الليل من النوم أكثر من مرة. الاثنين هادئ، ولهذا تفاجئك جلبة الثلاثاء. ليلة الجمعة هي الأسوأ: يبدأ الضجيج بعد أن تأوي إلى فراشك ويستمر إلى ما بعد منتصف الليل. بعد ظهر الأحد أهدأ ما دامت البناية ساكنة. تحدّث إلى جارك نهارًا وحدّد الساعات التي يزعجك فيها الضجيج. لا تبدأ الحديث بالطرق بعنف على بابه والضجيج على أشدّه.",
+      "love": "إن كنت في علاقة، فتردّ على شريكك بحدّة بسبب عمل منزلي بسيط بعد ليلة سيئة. تحمّل مسؤولية ما قلته بدلًا من إشعال خلاف ثانٍ حول من يقوم بأعمال أكثر. وإن لم تكن في علاقة، فلا تحشر موعدًا في ساعة متأخرة من ليلة الجمعة. ستقضي معظمه تراقب الساعة وتريد المغادرة.",
+      "work": "بعد ضجيج الثلاثاء، تشعر بأن يوم العمل الذي يبدأ مبكرًا يطول إلى الضعف. أنجز المهمة التي تحتاج إلى كامل تركيزك قبل زحام فترة ما بعد الظهر، وراجع الأرقام مرة أخرى قبل إرسالها. تدفع ثمن فطور تشتريه على عجل من دون أن تخطط له. لن يصلك مال إضافي يغطي هذا المصروف."
+     },
+     "sagittarius": {
+      "title": "تستعيد أيام الأحد وأحدهم يتذمّر",
+      "general": "تستعيد أيام الأحد، لكن من كان يعتمد عليك في قضاء مشوار منتظم لا يتقبّل ذلك. الاثنين سهل لأنك تعرف ما تريد قوله. الخميس أصعب: حين تخبره، يسرد لك كل المرات التي قضيت فيها المشوار من قبل، وكأن هذا يحسم الأمر. تشعر يوم الأحد أخيرًا بأن اليوم لك. حدّد له موعدًا واضحًا تتوقف فيه بدلًا من أن تتركه يفترض أنك ستظل متاحًا الأسبوع المقبل.",
+      "love": "إن كنت في علاقة، فأخبر شريكك بما تريد فعله في جزء من يوم الأحد قبل أن يملأه بخطط لكليكما. تريد أن تقضيا بعض اليوم معًا، لا اليوم كلّه. وإن لم تكن في علاقة، فبعد موعد ناجح واحد يقترح أحدهم أن تجعلا الفطور المتأخر عادة أسبوعية. وافق على موعد ثانٍ، لا على التزام أسبوعي ثابت.",
+      "work": "يسألك زميل إن كان بإمكانك العمل أيام الأحد الآن بعدما توقفت عن قضاء المشوار. إن أردت يوم إجازة، فلا تعرض متابعة الرسائل من البيت. تنفق أقل على التنقل في عطلة نهاية الأسبوع، لكنك لا تعمل ساعات إضافية. رتّب مصروفك على أساس راتبك الحالي."
+     },
+     "capricorn": {
+      "title": "تفوز في مسابقة بفارق ضئيل",
+      "general": "تفوز هذا الأسبوع في مسابقة صغيرة بفارق ضئيل. يحدث ذلك في أجواء تعرفها جيدًا، مثل مسابقة الأسئلة التي تشارك فيها عادةً أو لعبة مع الأصدقاء. الثلاثاء هو الأصعب، إذ تفكّر في عدم الذهاب حين يبالغ أحدهم في وصف قوة المنافسة. اذهب على أي حال. السبت سهل حين يحين دورك وتتذكّر كم تستمتع باللعب. تمسّك بإجابتك ما لم يقدّم لك أحد إجابة أفضل، لا مجرد إجابة يقولها بصوت أعلى.",
+      "love": "إن كنت في علاقة، فاختارا هذه المرة لعبة تلعبان فيها ضمن الفريق نفسه. شريكك يعرف الإجابة التي كنت على وشك تخمينها. وإن لم تكن في علاقة، فمن تعرّفت إليه في لعبة أو مجموعة تشارك فيها بانتظام يدعوك إلى البقاء لتناول مشروب. قل نعم إن أردت أن يستمر الحديث.",
+      "work": "تنهي مهمتك الحالية قبل الآخرين، فتكون لك الأولوية في اختيار المهمة التالية. اختر العمل الذي تفضّل القيام به، لا ما يبدو أكثر إثارة للإعجاب. راتبك لا يتغيّر هذا الأسبوع، والجائزة الصغيرة التي تفوز بها خارج العمل لا تستحق أن تنفق على الاحتفال أكثر مما ربحت."
+     },
+     "aquarius": {
+      "title": "تصويت المجموعة يحسم نصف المسألة فقط",
+      "general": "يأتي التصويت على موعد لقاء المجموعة لصالحك، لكن التصويت على المكان لا يأتي كذلك. الاثنين سهل لأن الجميع متفقون على أن الترتيب القديم لم يعد مناسبًا. يوم الخميس يؤيّدون بدء اللقاء في ساعة متأخرة ويختارون مكانًا أبعد، فتكسب وقتًا من جهة وتخسره من جهة أخرى. يمرّ السبت بسلاسة حين يعرف الجميع إلى أين يذهبون. جرّب الترتيب الجديد مرة قبل أن تطلب تصويتًا آخر، وأبقِ قرار الموعد منفصلًا عن قرار المكان.",
+      "love": "إن كنت في علاقة، فتتفقان على يوم الخروج وتختلفان على من سيرافقكما. إن كنت تريد قضاء المساء مع شريكك وحدكما، فقل ذلك قبل أن يدعو أحدكما أي شخص. وإن لم تكن في علاقة، فخروجة الأصدقاء ليست موعدًا غراميًا. اطلب ممن يعجبك أن تلتقيا على انفراد في المرة المقبلة.",
+      "work": "ينقل تصويت الفريق الاجتماع إلى ساعة أنسب، لكنه يبقيه حضوريًا، وهذا يعني مشوارًا إضافيًا لك. سجّل الموعد الجديد في تقويمك بدلًا من انتظار تغيير آخر. إذا ارتفعت تكلفة التنقل، فتحقّق مما تغطيه جهة عملك قبل شراء اشتراك أسبوعي."
+     },
+     "pisces": {
+      "title": "المساعدة التي عوّلت عليها لا تأتي",
+      "general": "يتركك من وعدك بالمساعدة لتنجز العمل وحدك. الاثنين سهل لأنكما تتفقان على موعد وتجهّز ما ستحتاج إليه. السبت هو اليوم الصعب: يرسل إليك رسالة بعد الموعد المفترض لوصوله ليقول إنه لن يأتي، فيما لا يزال معظم العمل أمامك. صباح الأحد أهدأ، مع أنك لا تزال تعمل على إنهائه. اقتصر على ما لا بد من إنجازه، وتوقّف عن انتظار وعد آخر.",
+      "love": "إن كنت في علاقة، فما يؤلمك هو أن شريكك قال إنه سيتولّى أمرًا ما وتركك تكتشف بنفسك أنه لم يفعل. قل له ما العمل الذي لا يزال عليه القيام به بدلًا من أن تنجزه من دون كلمة. وإن لم تكن في علاقة، فهناك من يلغي الموعد بعدما غادرت البيت بالفعل. اترك له توجيه الدعوة التالية.",
+      "work": "يعدك زميل بتغطية الجزء الأخير من مناوبتك، ثم يخبرك متأخرًا بأنه لا يستطيع. أخبر من يضع جدول المناوبات بدلًا من افتراض أن عليك البقاء. إذا عملت وقتًا إضافيًا، فسجّل الساعات التي عملتها فعلًا. لن يصلك مقابلها أي مال إضافي هذا الأسبوع."
+     }
+    }
+   }
   }
  ]
 }
