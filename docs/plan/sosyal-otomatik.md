@@ -1,6 +1,6 @@
 # Otomatik sosyal medya sistemi (#80)
 
-29 Aralık 2026. Plan iş listesinde; Buffer hesabı açıldı (31 Aralık), Pinterest, Instagram ve TikTok bağlandı (1 Ocak 2027), sistem henüz kurulmadı. Hesap adları ve bağlantılar: `docs/hesap/sosyal-medya.md`.
+29 Aralık 2026. Plan iş listesinde; Buffer hesabı açıldı (31 Aralık), Pinterest, Instagram ve TikTok bağlandı (1 Ocak 2027), günlük burç carousel'i aynı gün denendi (bölüm 11); günlük iş henüz kurulmadı. Hesap adları ve bağlantılar: `docs/hesap/sosyal-medya.md`.
 
 Bu repo herkese açık: buraya anahtar, şifre ya da kişisel e-posta **yazılmaz**.
 
@@ -130,16 +130,37 @@ Bedeli: popüler seslerin getirebileceği ek izlenme kaçar. Çok tutan bir vide
 ## 10. Sıra
 
 1. [x] Plan iş listesine alındı (29 Aralık).
-2. [ ] **[Claude]** Örnekler: bir Instagram gönderisi, bir pin, bir müzikli video. **Sen beğenmeden hiçbir şey paylaşılmaz.**
+2. [ ] **[Claude]** Örnekler. Günlük burç carousel'i yapıldı, beğenildi ve paylaşıldı (1 Ocak, bölüm 11). Kalan: bir müzikli video. **Sen beğenmeden hiçbir şey paylaşılmaz.**
 3. [x] **[Sen]** TikTok `wizyclub` (eski hesap güncellendi, 1 Ocak 2027). TikTok web sitesi bağlantısı için işletme evrakı istedi; öneri kişisel hesap, bağlantı alanı 1.000 takipçide. Instagram işletme hesabı.
-4. [x] **[Sen]** buffer.com'da ücretsiz hesap aç, Instagram, Pinterest ve TikTok'u bağla. Hesap açıldı (31 Aralık, ücretsiz paket); üçü de bağlandı (1 Ocak 2027, 3/3). TikTok'ta otomatik paylaşımın çalıştığı ilk denemede görülecek; olmazsa işletme hesabına geçilip yeniden bağlanır.
-5. [ ] **[Sen]** Buffer anahtarını GitHub'ın gizli ayarlarına koy (adımları Claude yazar; anahtar sohbete yazılmaz).
-6. [ ] **[Claude]** Günlük işi kur, birkaç paylaşımla dene, sonra düzenli aç.
+4. [x] **[Sen]** buffer.com'da ücretsiz hesap aç, Instagram, Pinterest ve TikTok'u bağla. Hesap açıldı (31 Aralık, ücretsiz paket); üçü de bağlandı (1 Ocak 2027, 3/3). TikTok'ta otomatik paylaşım da çalıştı (1 Ocak).
+5. [x] **[Sen + Claude]** Buffer anahtarı GitHub'ın gizli ayarlarında: `BUFFER_API_KEY` (1 Ocak 2027; 1 Ocak 2028'de doluyor, #88). Denendi: üç hesap da bağlı görünüyor.
+6. [ ] **[Claude]** Günlük işi kur (carousel'i her gün çizip Buffer'a veren GitHub işi). Elle deneme tamam; kurulumu Ümit'le konuşulacak, onayı henüz yok.
 7. [ ] İki hafta düzgün giderse Türkçe hesaplar, YouTube ve Facebook; sonra İspanyolca; en son Arapça ve Rusça.
 
 Sistem açılana kadar Pinterest'te `sira-N.csv` dosyaları, Instagram'da hazır 9 gönderi sürer. Açılırken bekleyenlere bakılır, aynı şey iki kez çıkmasın.
 
-## 11. Kaynaklar
+## 11. Günlük burç carousel'i (1 Ocak 2027'de denendi)
+
+**Düzen (Ümit'in seçimi):** günde 4 gönderi, her biri 5 resim: kapak, üç burç (her burca bir sayfa), WizyClub tanıtımı. Sırayla Koç-İkizler, Yengeç-Başak, Terazi-Yay,
+Oğlak-Balık. Kapak Ümit'in resmi (`social/carousel/cover.webp`); tarihi ve burç adlarını betik yazar.
+
+- **Ek API harcaması yok (Ümit'in kuralı):** yazılar `daily.json`'daki İngilizce yorumun ilk cümleleri, olduğu gibi; çizimler sitenin kendi çizimleri.
+- **Çizmek:** `npm run build`, sonra `CHROME=… node scripts/make-horoscope-carousel.mjs 2027-01-01` → `social/carousel/<gün>/` (repoya girmez).
+- **Göndermek:** `BUFFER_API_KEY=… node scripts/post-carousel.mjs 2027-01-01 1 instagram,tiktok` (1-4: hangi gönderi). **Hemen yayınlar.** Gidenler `<gün>/sent.json`'da, aynısı iki kez gitmez.
+- **Açıklama:** burçlar ve tarih, "Swipe to read yours…", wizyclub.com, beş etiket.
+
+| Ağ | Nasıl | Öğrenilen |
+|---|---|---|
+| Instagram | Kendisi yayınlanır | Buffer carousel'e müzik koyamıyor (yalnız Reels). Yayından sonra telefonda Düzenle ile müzik eklenebiliyor: Ümit yaptı, oldu. |
+| TikTok | Telefona bildirim (`notification`) | Otomatik de çıkıyor ama müziksiz. Bildirimde Ümit müziği seçip kendisi paylaşır; telefonda Buffer uygulaması kurulu olmalı. Açıklama tek parça, başlık kutusu boş. "Kendi markan" ayarı elle açılır. |
+| Pinterest | Gönderilmiyor | Buffer pinde tek resim kabul ediyor; günlük yorum zaten ertesi gün eskiyor. |
+
+- Yayına çıkan gönderiyi Buffer ağdan silemez; uygulamadan elle silinir.
+- **Deneme:** dördü de iki ağda yayında. Instagram: [1](https://www.instagram.com/p/DhqcBVflBkW/), [2](https://www.instagram.com/p/DhqeP9olIff/), [3](https://www.instagram.com/p/DhqeQu0lJFd/), [4](https://www.instagram.com/p/DhqeR-8FHNJ/).
+- **Konuşulacak:** her gün kendiliğinden çıksın mı; önerilen saatler 14:00, 16:00, 18:00, 20:00 (Türkiye). Günde dört TikTok bildirimi çok gelirse TikTok müziksiz ve tam otomatik olabilir.
+- **Ümit'in kuralı:** paylaşmadan önce resim, açıklama, etiket ve müzik ona gösterilip sorulur.
+
+## 12. Kaynaklar
 
 - Buffer: [fiyatlar](https://buffer.com/pricing), [zamanlama](https://developers.buffer.com/guides/posts-and-scheduling.html), [sınırlar](https://developers.buffer.com/guides/api-limits.html), [resim ve video](https://developers.buffer.com/guides/hosting-media.html), [API](https://buffer.com/api)
 - [Instagram izinleri](https://developers.facebook.com/documentation/instagram-platform/app-review), [TikTok kuralları](https://developers.tiktok.com/doc/content-sharing-guidelines), [Pinterest erişimi](https://developers.pinterest.com/docs/key-concepts/access-tiers/), [Pinterest RSS](https://help.pinterest.com/en-gb/node/1616), [Postiz](https://github.com/gitroomhq/postiz-app)

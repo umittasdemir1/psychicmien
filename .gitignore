@@ -27,3 +27,8 @@ src/assets/medallions/*.png
 
 # CI only: earlier deploys' hashed files (scripts/keep-old-assets.mjs)
 .old-assets/
+/buffer*.png
+/cover.png
+
+# the daily carousels, drawn anew each day; only the cover's picture is kept (social/carousel/cover.webp)
+/social/carousel/*/

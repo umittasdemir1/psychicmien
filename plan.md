@@ -64,7 +64,8 @@ Panelde karar: D66 (`umittasdemir1/etsy`, `docs/decisions.md`).
 - [ ] #13 **[Sen]** Sosyal hesaplar (isim önerisi ve sıra: `docs/hesap/sosyal-medya.md`), dile göre (WizyClub ana hesap, WizyClub Türkiye, WizyClub Spain…): önce Pinterest, Instagram,
       TikTok; sonra Facebook, X, YouTube, Snapchat, Telegram. İkonlar alt bilgide bağlantısız duruyor. **[Ben]** bağlantıları `SOCIAL`'a yazmak (`src/config/site.ts`: footer ikonları ve schema.org sameAs).
 - [ ] #79 **[Sen + Ben]** Yeni Pinterest pinleri, 10 Ocak 2027'den itibaren (ilk 34'ü 9 Ocak'ta biter). 84 pin çizildi (2026-12-31), kullanıcı bakacak, sonra `sira-7.csv` … `sira-16.csv` yüklenecek. Ayrıntı: `docs/hesap/sosyal-medya.md` bölüm 8.
-- [ ] #80 **[Sen + Ben]** Otomatik sosyal medya: içerik GitHub Actions'ta hazırlanır, Buffer paylaşır; önce İngilizce Instagram, Pinterest, TikTok. Sırası: [plan](docs/plan/sosyal-otomatik.md) bölüm 10.
+- [ ] #80 **[Sen + Ben]** Otomatik sosyal medya: içerik GitHub Actions'ta hazırlanır, Buffer paylaşır; önce İngilizce Instagram, Pinterest, TikTok. Sırası: [plan](docs/plan/sosyal-otomatik.md) bölüm 10. Günlük burç carousel'i elle denendi (2027-01-01, bölüm 11); sıradaki: günlük iş, kullanıcıyla konuşulacak.
+- [ ] #88 **[Sen + Ben]** Buffer API anahtarı 1 Ocak 2028'de doluyor; Aralık 2027'de yenisi (Buffer → Settings → API → New Key), `.env.local` ve GitHub gizli ayarı `BUFFER_API_KEY`.
 - [ ] #18 DMARC, önce rapor sonra sıkılaştırma (kullanıcı kararı, 2026-12-26; yarın doğrudan `quarantine` yapılmaz):
       1. Bitti (2026-12-26): Cloudflare DMARC Management açık, ana alan adının kaydında rapor adresi (`rua`) var, `p=none`.
       2. Bitti (2026-12-26): aynı `rua` `_dmarc.mail` kaydında da, `p=reject`. Cloudflare'in ekranı yalnız ana alan adını

@@ -150,6 +150,9 @@ Microsoft). A finished to-do or draft is deleted, not kept (Git has it). Screens
   share sheet over our window, elsewhere the window (copy, WhatsApp, Pinterest, X, Telegram). The link carries `utm_source=share` and, for a partner, their `?a=` (`share-link.js`); anybody else sees "Share and earn 15%".
   A member's partner name is in the account (`users.partner`, migration 0040; account window → "Partner Program", a switch: off, the name goes but links already shared go on earning), a guest's in their
   browser (`site/own-partner.js`) until they sign in.
+- **The daily horoscope carousel** (user's choices, 2027-01-01, #80; `docs/plan/sosyal-otomatik.md`, part 11): four posts a day of five pictures (the user's cover, three signs, a page each, who we are), drawn by
+  `scripts/make-horoscope-carousel.mjs` from `daily.json` and the site's own pictures, no AI call; `scripts/post-carousel.mjs` publishes them **at once** through Buffer: Instagram by itself, TikTok as a reminder on the user's phone (they add the
+  music), not Pinterest (one picture a pin). Nothing is posted before the user has seen the pictures, caption, tags and music.
 - **The membership page's cards** (user's choice, 2026-12-26): WizyFree, WizyPlus, WizyPremium, each listing all it holds with an icon (the site's own icon for the thing first);
   on phones the fullest first, one open at a time, the others folded to two features (`src/scripts/plan-cards.js`). In the words `**…**` marks what is bold.
   The same cards (`PlanCards.astro`), smaller, stand on the home page under the signs, the Compass Reading beside them (user's choice, 2026-12-29; `HomeMembership.astro`, `src/scripts/home-plans.js`).
