@@ -70,7 +70,7 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 | Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; 28 Aralık'ta sitede) |
 | Instagram `wizyclub` (İngilizce) | https://www.instagram.com/wizyclub/ (28 Aralık'ta sitede) |
 
-Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta, 4 29 Aralık'ta, 5 30 Aralık'ta paylaşıldı; 6-9, 31 Aralık - 3 Ocak, günde bir. Pinterest'in Instagram'dan otomatik pinlemesi 29 Aralık'ta kapatıldı (pinler panosuz ve Instagram bağlantılı çıkıyordu).
+Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta, 4 29 Aralık'ta, 5 30 Aralık'ta, 6 31 Aralık'ta paylaşıldı; 7-9, 1-3 Ocak, günde bir. Pinterest'in Instagram'dan otomatik pinlemesi 29 Aralık'ta kapatıldı (pinler panosuz ve Instagram bağlantılı çıkıyordu).
 
 ## 7. Pinterest pinleri
 
@@ -82,7 +82,7 @@ yayınlanana kadar silinmez, yeri değişmez.
 **Yükleme (29 Aralık):** 28 Aralık'ta yüklenen `pins.csv` (34) ve `lists.csv` (12) için Pinterest "Yükleme başarılı" dedi ama hiç pin
 oluşturmadı, hata da bildirmedi; sebebi bilinmiyor (şüphe: aynı anda en çok 10 zamanlanmış pin). İkisi yeniden yüklenmez. 2 ve 8 pinlik
 dosyalar dakikalar içinde çalıştı. Kalanlar `sira-N.csv`: sırada hiçbir zaman 10'dan çok pin beklemez, saatler UTC, sütun adları tırnak içinde.
-`sira-1` 29 Aralık'ta yüklendi (9 pin zamanlı göründü); `sira-2` 31 Aralık, `sira-3` 2 Ocak, `sira-4` 4 Ocak, `sira-5` 6 Ocak, `sira-6` 8 Ocak,
+`sira-1` 29 Aralık'ta yüklendi (9 pin zamanlı göründü); `sira-2` 31 Aralık'ta yüklendi; sırada `sira-3` 2 Ocak, `sira-4` 4 Ocak, `sira-5` 6 Ocak, `sira-6` 8 Ocak,
 hepsi 17:00-22:00 arası. Kontrol: profil → Oluşturulanlar.
 
 **Konu etiketleri (31 Aralık):** yalnız pin elle oluşturulurken eklenebiliyor; yükleme dosyasında sütunu yok, pin sonradan düzenlenirken de
