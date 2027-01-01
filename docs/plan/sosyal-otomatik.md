@@ -1,6 +1,6 @@
 # Otomatik sosyal medya sistemi (#80)
 
-29 Aralık 2026. Plan iş listesinde; Buffer hesabı açıldı (31 Aralık), sistem henüz kurulmadı. Hesap adları ve bağlantılar: `docs/hesap/sosyal-medya.md`.
+29 Aralık 2026. Plan iş listesinde; Buffer hesabı açıldı (31 Aralık), Pinterest, Instagram ve TikTok bağlandı (1 Ocak 2027), sistem henüz kurulmadı. Hesap adları ve bağlantılar: `docs/hesap/sosyal-medya.md`.
 
 Bu repo herkese açık: buraya anahtar, şifre ya da kişisel e-posta **yazılmaz**.
 
@@ -131,9 +131,8 @@ Bedeli: popüler seslerin getirebileceği ek izlenme kaçar. Çok tutan bir vide
 
 1. [x] Plan iş listesine alındı (29 Aralık).
 2. [ ] **[Claude]** Örnekler: bir Instagram gönderisi, bir pin, bir müzikli video. **Sen beğenmeden hiçbir şey paylaşılmaz.**
-3. [ ] **[Sen]** TikTok'ta `wizyclub` hesabını aç, işletme hesabına çevir. Instagram'ın türü kişiselse işletme yap.
-4. [ ] **[Sen]** buffer.com'da ücretsiz hesap aç, Instagram, Pinterest ve TikTok'u bağla. Hesap açıldı (31 Aralık, ücretsiz paket); henüz hiçbir ağ bağlı değil.
-   Sıradaki: Pinterest, sonra Instagram (önce telefondan işletme hesabı olduğuna bakılır); TikTok hesabı açılınca.
+3. [x] **[Sen]** TikTok `wizyclub` (eski hesap güncellendi, 1 Ocak 2027). TikTok web sitesi bağlantısı için işletme evrakı istedi; öneri kişisel hesap, bağlantı alanı 1.000 takipçide. Instagram işletme hesabı.
+4. [x] **[Sen]** buffer.com'da ücretsiz hesap aç, Instagram, Pinterest ve TikTok'u bağla. Hesap açıldı (31 Aralık, ücretsiz paket); üçü de bağlandı (1 Ocak 2027, 3/3). TikTok'ta otomatik paylaşımın çalıştığı ilk denemede görülecek; olmazsa işletme hesabına geçilip yeniden bağlanır.
 5. [ ] **[Sen]** Buffer anahtarını GitHub'ın gizli ayarlarına koy (adımları Claude yazar; anahtar sohbete yazılmaz).
 6. [ ] **[Claude]** Günlük işi kur, birkaç paylaşımla dene, sonra düzenli aç.
 7. [ ] İki hafta düzgün giderse Türkçe hesaplar, YouTube ve Facebook; sonra İspanyolca; en son Arapça ve Rusça.
