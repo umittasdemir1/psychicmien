@@ -9,7 +9,7 @@ Son güncelleme: 2027-01-01 · Açık iş: 19 · Sıradaki yeni numara: 88
 
 ## Senin işlerin
 
-- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest: pinler 10 Ocak'a kadar hazır, küçük dosyalarla yükleniyor; ilk iki dosya yüklendi; sen 2, 4, 6 ve 8 Ocak'ta 17:00-22:00 arası sıradaki dosyayı yükle (`social/pinterest/sira-3.csv` … `sira-6.csv`). Instagram açık: ilk 7 gönderi paylaşıldı, 2 ve 3 Ocak'ta birer tane daha. TikTok da açık (`wizyclub`). Üçü de sitede.
+- [ ] **13. Sosyal hesapları aç:** Önce Pinterest, Instagram, TikTok. Bağlantıları Claude siteye ekler. Pinterest: pinler 10 Ocak'a kadar hazır, küçük dosyalarla yükleniyor; ilk iki dosya yüklendi; sen 2, 4, 6 ve 8 Ocak'ta 17:00-22:00 arası sıradaki dosyayı yükle (`social/pinterest/sira-3.csv` … `sira-6.csv`). Instagram açık: ilk 7 gönderi paylaşıldı, 2 ve 3 Ocak'ta birer tane daha. TikTok ve YouTube da açık (`wizyclub`). Dördü de sitede.
 - [ ] **22. Yurt dışından Apple Pay / Google Pay:** İlan açıldı, başvuru bekleniyor (27 Aralık). ABD'den bağlanınca Google Pay açılıyor, yani sorun Türkiye'den bağlanmaktı. Kalan: ABD'den, iPhone'lu biri Apple Pay ile 2,50 $'lık gerçek alışveriş yapsın; Claude ödemeyi kontrol etsin, sonra panelden iade et.
 - [ ] **15. Yeni rüya metinlerine göz at:** 23 numara bitince.
 

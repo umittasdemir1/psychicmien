@@ -57,7 +57,7 @@ Tanıtım yazıları (80 harfin altında, TikTok'a da sığar):
 ## 5. Kararlar
 
 - [ ] İsimler bu tablodaki gibi mi?
-- [ ] Instagram `wizyclub` ve YouTube `@WizyClub` bizim mi?
+- [x] Instagram `wizyclub` ve YouTube `@WizyClub` bizim mi? İkisi de bizim (1 Ocak 2027).
 - [x] (28 Aralık: çevrildi, wizyclub.com onaylandı) Pinterest: "PsychicMien" hesabı WizyClub'a mı çevrilsin, yoksa yeni hesap mı? Öneri: çevrilsin (ad, resim, bağlantı); `wizyclub` adresi zaten oraya gidiyor. Etsy için kullanılıyorsa yeni hesap.
 - [ ] Haftada kaç paylaşım, kim hazırlıyor? Otomatik sistem (#80): `docs/plan/sosyal-otomatik.md`.
 
@@ -70,6 +70,7 @@ Açtıkça bağlantıyı buraya yaz; Claude siteye ekler (`SOCIAL`, `src/config/
 | Pinterest `wizyclub` (İngilizce) | https://www.pinterest.com/wizyclub/ (e-posta social@wizyclub.com; 28 Aralık'ta sitede) |
 | Instagram `wizyclub` (İngilizce) | https://www.instagram.com/wizyclub/ (28 Aralık'ta sitede) |
 | TikTok `wizyclub` (İngilizce) | https://www.tiktok.com/@wizyclub (1 Ocak 2027'de sitede) |
+| YouTube `@wizyclub` (İngilizce) | https://www.youtube.com/@wizyclub (1 Ocak 2027'de sitede; Ümit'in eski kanalı, Google hesabıyla açılıyor; Buffer'da değil, ücretsiz üç yer dolu) |
 
 Instagram profilindeki bağlantı `https://wizyclub.com/ig`: siteye gider, satışta "instagram, bio" yazar (`astro.config.ts` → `shortLinks`). Hesap `wizyclub` (28 Aralık: profil düzenlendi, paylaşım yoktu). İlk 9 gönderi ve açıklamaları: `social/instagram/posts/captions.md`, çizen `scripts/make-posts.mjs`. 1-3 28 Aralık'ta, 4 29 Aralık'ta, 5 30 Aralık'ta, 6 31 Aralık'ta, 7 1 Ocak'ta paylaşıldı; 8 ve 9, 2 ve 3 Ocak'ta. Pinterest'in Instagram'dan otomatik pinlemesi 29 Aralık'ta kapatıldı (pinler panosuz ve Instagram bağlantılı çıkıyordu).
 

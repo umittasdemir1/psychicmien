@@ -23,7 +23,7 @@ export const SOCIAL: Record<"instagram" | "facebook" | "pinterest" | "x" | "tikt
   pinterest: { en: "https://www.pinterest.com/wizyclub/" },
   x: {},
   tiktok: { en: "https://www.tiktok.com/@wizyclub" },
-  youtube: {},
+  youtube: { en: "https://www.youtube.com/@wizyclub" },
   snapchat: {},
   telegram: {},
 };
