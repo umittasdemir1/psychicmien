@@ -1,129 +1,139 @@
 {
- "made": "2026-12-31",
+ "made": "2027-01-01",
  "langs": {
   "en": {
    "readings": [
     310012,
-    110010,
-    320013,
-    120011,
     330003,
+    120011,
+    320013,
+    110010,
+    120012,
     510003,
     120010,
-    120012,
     210003,
     320010,
     310003,
-    610004
+    110008
    ],
    "signs": [
-    "sagittarius",
     "virgo"
    ],
    "explore": [
-    "free-tarot",
+    "dream-meanings",
     "tarot-cards",
-    "dream-meanings/slaughtering-a-sheep"
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "free-tarot",
+    "dream-meanings/t"
    ]
   },
   "es": {
    "readings": [
     310012,
-    110010,
-    320013,
-    120011,
     330003,
+    120011,
+    320013,
+    110010,
+    120012,
     510003,
     120010,
-    120012,
     210003,
     320010,
     310003,
-    610004
+    440001
    ],
    "signs": [
-    "sagittarius",
     "virgo"
    ],
    "explore": [
-    "dream-meanings/slaughtering-a-sheep",
-    "free-tarot",
-    "tarot-cards"
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "dream-meanings/t",
+    "free-tarot"
    ]
   },
   "tr": {
    "readings": [
     310012,
-    110010,
-    320013,
-    120011,
     330003,
+    120011,
+    110010,
+    120012,
+    320013,
     510003,
     120010,
-    120012,
+    440001,
     210003,
     320010,
-    310003,
-    610004
+    310003
    ],
    "signs": [
-    "virgo",
-    "sagittarius"
+    "virgo"
    ],
    "explore": [
-    "dream-meanings/slaughtering-a-sheep",
-    "free-tarot",
-    "tarot-cards"
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/t",
+    "dream-meanings/c",
+    "free-tarot"
    ]
   },
   "ar": {
    "readings": [
     310012,
-    110010,
-    320013,
-    120011,
     330003,
+    120011,
+    320013,
+    110010,
+    120012,
     510003,
     120010,
-    120012,
     210003,
     320010,
     310003,
-    610004
+    440001
    ],
    "signs": [
-    "sagittarius",
     "virgo"
    ],
    "explore": [
-    "dream-meanings/slaughtering-a-sheep",
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
     "free-tarot",
-    "tarot-cards"
+    "dream-meanings/c",
+    "dream-meanings/t"
    ]
   },
   "ru": {
    "readings": [
-    110010,
     310012,
-    320013,
-    120011,
     330003,
+    110010,
+    120011,
+    320013,
+    120012,
     510003,
     120010,
-    120012,
     210003,
     320010,
     310003,
-    610004
+    440001
    ],
    "signs": [
-    "sagittarius",
     "virgo"
    ],
    "explore": [
-    "dream-meanings/slaughtering-a-sheep",
-    "free-tarot",
-    "tarot-cards"
+    "dream-meanings",
+    "tarot-cards",
+    "coffee-reading/symbols",
+    "dream-meanings/c",
+    "dream-meanings/t",
+    "free-tarot"
    ]
   }
  }
